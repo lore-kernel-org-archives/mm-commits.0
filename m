@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795922551;
-	b=pAkc4Lq1F9xso1ZE344WEhWlEClPpbPNFB1XhXNj8zKgtdlElJDhJ1wX7C6rQPBcO/2n
-	 9D2T2qZed4ehn5woR85dTtCaJTH0anJ6hvsDuy7bNiOVTezaKaiIFeesn3IAaB37zYHhf
-	 wirRgXmCj0h5LXwk1/hqsKc13p71groYJOZKwS2kiuAAsn3YvXOtX9Rei/Lr8C2pbRDDE
-	 l+B0kYwLY2/6RlqK9abG2oz48TI0IlnxR6y64/9XyHpNJn5PiHxvWA0kyd8eMycyirbi3
-	 Mm/ZmfPy9rMrD1it7apSNp/6zkGjPk1g39ITmLwB5D2PUdfCX1RfGoRl5CKUBV5Miyg==
+	t=1795922828;
+	b=RFTv+2ZwtrAQt+BqpJGw/ffzXxkUOJmaD+AfA7ZnEn+VhpPmHcrSWriwQgiH0mIqpJHY
+	 UB6g8zkkEAiW1MYdOn6qJtQvuTBuP0BzvlK4GY+oX1TKr5rVgdwqepl5QOWixHejVGngU
+	 rsmTAFqr9J2a2JRjnfeguDnREJlqUvigjsZ8RVTdhdmjJc1m4Mm6oBfKEXFnn6dmdb+1O
+	 F0CIk6iLd1JGZ5wWdasXTq8Q+WGyxKjsNNHyvWj3J1y0i2e7fgppO9VQ3fSuYM3a70Fpk
+	 Y0PtFcuif8VH+BtuUlPcxqIljONrYuT/Y4lhS/whaf0mT7NfRy05mI40dn1En2cGFjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795922551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795922828;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Btpfcykar2WCOVWgiV8gfohpPRFyoMwYYqYCXh466dI=;
-	b=lDzKdKEPE38d3r/2WiBCh38omdOt2IAcxOsSv55ZC0ih2tdacVgZQYbpaaWrvA63tFzl
-	 70WDETVrFCw8xmgh5/aAGmctYoq0g1jh5X/AxNnqUvzqdERr+lQrnxmPglzoRznCk4q0l
-	 1Tx7lEcSC8w/Ls2GveLGUH6niddFbMoUrBmP8I3/kJswiKP/o2GdIzS6Ucu861MO9zoAc
-	 Qzvo48v/SdNpMSN51KQ5TbgfEWb7HxhnDkDD6Jswtykqp6zq4IZY76fiako3F0hbbKmur
-	 BVvM2gzBS9/qEXGoK6tmJewVa+gZb3rbNb6pIAer9cBFVN89gM5bLMxFrY5TlnfUd7A==
+	bh=xG4EwMZAvFWmne1aonuffsVIRnC8+lNqzvMyMlE4Km4=;
+	b=lKeVdbtvAkB/LTBs27MDGsmLpsJFtT5Zof1MWjUrEkzGAuofu5TaEqXhjgTAqevieUba
+	 fnISOD7scbLcexGaKI/RkftxNjJMeHuK7KzfBzFIwKk/RNuWwBhGQgpk7Oej6Y5zdzpUu
+	 VJ0VlDhxI6BTYtrrsim+KKpvLQZTjJ3jmkmEd7RaDLNP7VepwZfTg3TW0jyTfw4YdtiLv
+	 y8mt7Vrj3MbHdEuOxTJXJGssg/Kuf9TFFJ0YGoDVWUeiGiZ749rOfBiBm2VzlwMSG02CW
+	 hVTJNPTtv6S4rqmDHMQmDOgqZO00PrmB30AL3CSd8Zn2Q5H/qL/21JgqYm/4730Fqig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XBFufDGE;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="ZEIZjo/n";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC41A606A31C;
-	Sun, 29 Nov 2026 03:22:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80171606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 03:27:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XBFufDGE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C5BE1F000C1;
-	Sun, 29 Nov 2026 03:22:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZEIZjo/n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09AD11F00896;
+	Sun, 29 Nov 2026 03:27:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795922551;
-	bh=Btpfcykar2WCOVWgiV8gfohpPRFyoMwYYqYCXh466dI=;
+	d=linux-foundation.org; s=korg; t=1795922828;
+	bh=xG4EwMZAvFWmne1aonuffsVIRnC8+lNqzvMyMlE4Km4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=XBFufDGEZ5i8OIpiks9C7en8anNGqTlqruT7GvCkuC9d0ROFJuT2s7jfQIkRXdSeL
-	 F8YsMkRQ+hFHJYyHjg/c3fKbURkrr8y5mJZbE7DFgDOSkQ2qqFwNK5nrtvf68bfLEJ
-	 GJb7i09Ny9rgCul5xe6MWxC13eA+74vbxAFye4Bk=
-Date: Sat, 28 Nov 2026 19:22:30 -0800
-To: mm-commits@vger.kernel.org,willy@infradead.org,wangjinchao600@gmail.com,
-	stable@vger.kernel.org,jack@suse.cz,axboe@kernel.dk,zhaogongyi@bytedance.com,
-	akpm@linux-foundation.org
+	b=ZEIZjo/nBgsZEkPUKSkXIjfDFWZO/tvRdGDhSX9Ioee3fkwrcZCnloD/kVaGqCa9x
+	 DBjdJKNK8dSXUYKt8CPGI/WTcah2Jc2Gvs5WLZz9RJU41picdUhWXsaY/p8wmQ7sbT
+	 qOK7REau8w2G7v40nlbGfMmCPpvGFtkx3jCl9MiE=
+Date: Sat, 28 Nov 2026 19:27:07 -0800
+To: mm-commits@vger.kernel.org,ynorov@nvidia.com,vkoskiv@gmail.com,
+	edumazet@kernel.org,mfo@igalia.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261127072340.73758-1-zhaogongyi@bytedance.com>
-References: <20261127072340.73758-1-zhaogongyi@bytedance.com>
-Subject: + mm-readahead-read-folio-order-limits-under-the-invalidate-lock.patch added to mm-new branch
-Message-Id: <20261129032231.1C5BE1F000C1@smtp.kernel.org>
+In-Reply-To: <c12aa3cbb154dde7dfc1cfe8c1b9e019@igalia.com>
+References: <c12aa3cbb154dde7dfc1cfe8c1b9e019@igalia.com>
+Subject: + scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.patch added to mm-nonmm-unstable branch
+Message-Id: <20261129032708.09AD11F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,26 +55,15 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/readahead: read folio order limits under the invalidate lock
-has been added to the -mm mm-new branch.  Its filename is
-     mm-readahead-read-folio-order-limits-under-the-invalidate-lock.patch
+     Subject: scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-readahead-read-folio-order-limits-under-the-invalidate-lock.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.patch
 
-This patch will later appear in the mm-new branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -90,68 +78,47 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-Subject: mm/readahead: read folio order limits under the invalidate lock
-Date: Fri, 27 Nov 2026 15:23:40 +0800
+From: Mauricio Faria de Oliveira <mfo@igalia.com>
+Subject: scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.
+Date: Fri, 27 Nov 2026 11:33:52 -0300
 
-Block device mmap readahead can race with set_blocksize(), which updates
-the block size and minimum folio order under the exclusive invalidate
-lock.  page_cache_ra_order() reads the minimum before taking the shared
-lock and can allocate a folio smaller than the new block size.  On the
-buffer-head path this can cause a NULL dereference in guard_bio_eod().
+further help tweaks
 
-Take the existing shared invalidate lock before computing the folio order
-limits so they stay valid through allocation and I/O submission.
-
-Link: https://patch.msgid.link/20261127072340.73758-1-zhaogongyi@bytedance.com
-Fixes: 47dd67532303 ("block/bdev: lift block size restrictions to 64k")
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+Link: https://patch.msgid.link/c12aa3cbb154dde7dfc1cfe8c1b9e019@igalia.com
+Signed-off-by: Mauricio Faria de Oliveira <mfo@igalia.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: Jinchao Wang <wangjinchao600@gmail.com>
-Cc: <stable@vger.kernel.org> # 7.3+
+Cc: Yury Norov <ynorov@nvidia.com>
+Cc: Valtteri Koskivuori <vkoskiv@gmail.com>
+Cc: Eric Dumazet <edumazet@kernel.org>
 
- mm/readahead.c |   12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ scripts/bloat-o-meter |    9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
---- a/mm/readahead.c~mm-readahead-read-folio-order-limits-under-the-invalidate-lock
-+++ a/mm/readahead.c
-@@ -484,7 +484,7 @@ void page_cache_ra_order(struct readahea
- 	struct address_space *mapping = ractl->mapping;
- 	pgoff_t start = readahead_index(ractl);
- 	pgoff_t index = start;
--	unsigned int min_order = mapping_min_folio_order(mapping);
-+	unsigned int min_order;
- 	pgoff_t limit = (i_size_read(mapping->host) - 1) >> PAGE_SHIFT;
- 	pgoff_t mark;
- 	unsigned int nofs;
-@@ -506,15 +506,17 @@ void page_cache_ra_order(struct readahea
- 		mark = ULONG_MAX;
- 	}
+--- a/scripts/bloat-o-meter~scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2
++++ a/scripts/bloat-o-meter
+@@ -25,13 +25,12 @@ fields:
  
-+	/* See comment in page_cache_ra_unbounded() */
-+	nofs = memalloc_nofs_save();
-+	filemap_invalidate_lock_shared(mapping);
-+
-+	/* Serialize with set_blocksize() updating the minimum folio order. */
-+	min_order = mapping_min_folio_order(mapping);
- 	new_order = min(mapping_max_folio_order(mapping), new_order);
- 	new_order = min_t(unsigned int, new_order, ilog2(ra->size));
- 	new_order = max(new_order, min_order);
+   Symbol lines: symbol name, old size, new size, and size delta;
+                 '-' means symbol added/removed;
+-                '0' delta symbols not included.
++                '0' delta symbols (same size in both files) not included.
+ 
+-  Before:       size of all symbols in old file.
+-  After:        size of all symbols in new file.
++  Before:       size of symbols in old file.
++  After:        size of symbols in new file.
+   chg:          percent change.
 -
- 	ra->order = new_order;
+-  Symbols in both files with the same size are only counted in Before/After/chg.
++                '0' delta symbols (same size in both files) are included.
+ """
  
--	/* See comment in page_cache_ra_unbounded() */
--	nofs = memalloc_nofs_save();
--	filemap_invalidate_lock_shared(mapping);
- 	/*
- 	 * If the new_order is greater than min_order and index is
- 	 * already aligned to new_order, then this will be noop as index
+ parser = argparse.ArgumentParser(description=description, formatter_class=RawTextHelpFormatter)
 _
 
-Patches currently in -mm which might be from zhaogongyi@bytedance.com are
+Patches currently in -mm which might be from mfo@igalia.com are
 
-mm-readahead-read-folio-order-limits-under-the-invalidate-lock.patch
+mm-page_owner-document-shell-usage-of-page_owner-filters.patch
+scripts-bloat-o-meter-describe-output-fields-in-help-text.patch
+scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.patch
 
