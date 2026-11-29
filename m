@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984004;
-	b=5BdNB5SBItNr1t9HWD7gqQnisK8nue5nSQLYsjUxuDy/+xrU17Ey+VuYxgfp2vqQnoy+
-	 AH7gVf2E0ZyYcFNyn7+qK8SFB5m9RQ2UzKNnPue3QEtUyafyE5AE5hMV0mZVIPVIk7FtU
-	 u1sKu4eBAMR982StmxCe1zC3ftoJtKLY2q4Gp9pkfbx8v96Sm26O+9xZnD9lj9DCpiuR8
-	 M78R5iwy0xhpI7mKBV5TwFGYXR8fIDxaE316aQeAEcaHwEWHNH3j1q7qseEY/xlu5DVd0
-	 GHGkqvmWeTGOtC1CqdpIPtBZqoMd4BIoDUCx/OsIE+XAxuFc7/HldE93Sx1AgfHndCA==
+	t=1795984007;
+	b=x4pWmdiAL9VtyxRYgk5yOhOihlYODTuv2AVJ55TQ7rQWo+bVwdaX4+iiAkacFDatxtg1
+	 u5k+SwnICiC5obLT5jUPKMij/dS7l7W0YFAj0TRttJ5/vdL3KlL2MVSx2QMB//YbRcclP
+	 BdoTdzpYo/3N0CbbKE3Rv7srymHyiJV9ja9FIJckaWPxd7UO6tc5V9eJ38ViyirLFFcel
+	 Dj5HJWD1lhwA6OmZhEYKRgwgYIVNOSrYvLd5+W/FglDZ2tdeOy6b0IvreInydVwVJD5ri
+	 EIUlGFVACy+UVqjPTSmvbt2g5Sgw/ZehpYuH16lB7azLdLa9JMq0Se/O8K41Efq2HKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984007;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=8IGtByroseN6ZOsM/91HjufcyVmbl1TOJwTQZdNk6eQ=;
-	b=kHUCPu9cc+4tFH4J9HkQyC/tkTjFBd1b89Qy7Liau3l/e8hQdF2D1KybCdIFujP57YT5
-	 f8awyktlysmV/1WAyQUiAxfdPzuuKAS8k+XztctIzWGtGbuAKXuEaGErirwFmiIxwsI61
-	 qMsHJsJpxhnmNk5uP2YxvXIjZByIN8zkDuv59J+7DlIX0f2Rggs+hSYmLbB0J+QIT1JNJ
-	 tLRxztolhAh/VFDq7PR21vuPgo1tapXX43f+G4ysahGSACIpeHg9BWjxAOJv44jyoqgw4
-	 AmhTG+xFauuZlsJRLwcKJMPsEB5rJAaqilNW588MD14t20G3WwMat7qua8qUK1hVUDg==
+	bh=i0bhV096pMlKH+7pIIrsWcDmfNmZuGihq8PMO9Kh7K4=;
+	b=xhjyZPQr7nmqx992qjyUxPkD+85SKHilIHzYToTBuwo4tGmWdy80qifvse1NpElac6iL
+	 h4PVeZC7aS6hppep0tFOaBj0ZrUMY/b+Rb+InXuNU72fz8IgzbQa4yXMwVVHHmUln/ok7
+	 LjwyXsHT2eFlKKSlnIA6GvMYV8GzVB7CvAP6gFCewp0nPWOgDruSzq9TOZ+rec1kL7hN+
+	 RaAgGiwiZtF9bUU2hglc6Q22Jd3zEC+pNERcE8q8ABzCRNh90LUyTSiFS33tnIF3HfFj/
+	 qSBvxm6bcS1xclY8WCe7rZojiOoNnoKTuYP5Eb7Jlh8RJ2rpTbIV73KcGSQt/usf6QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Cu+TLwXw;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oFdR2FcZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC6F606A325
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34316606A327
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Cu+TLwXw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345C71F000C1;
-	Sun, 29 Nov 2026 20:26:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oFdR2FcZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F911F00924;
+	Sun, 29 Nov 2026 20:26:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795984004;
-	bh=8IGtByroseN6ZOsM/91HjufcyVmbl1TOJwTQZdNk6eQ=;
+	d=linux-foundation.org; s=korg; t=1795984006;
+	bh=i0bhV096pMlKH+7pIIrsWcDmfNmZuGihq8PMO9Kh7K4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Cu+TLwXw5RyJeeCXhtD6+kRfrlzeuIF4e5NvcuvfCIiRm7anAqsnDaKaCS/nmj/y4
-	 JMcq/Gl7verEaOJFo4Byh0EjcpdldKhu9VFW85xAngkeRRZ10p+SrD8smo5jReO+wI
-	 erWSgcZRwcBYsJ1rxEJN5c6efONRBSDAK2Fs6Z7w=
-Date: Sun, 29 Nov 2026 12:26:43 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,sj@kernel.org,
-	akpm@linux-foundation.org
+	b=oFdR2FcZkQ9waMqvfQr9BZVnd4LYTvyyNbEocCaryV55DbkuSsBc/ZxmR27yDmVmb
+	 JJe5eFoygJJo4FtJt2Wd1YTGhiHoA4QdeSFc9fjpfI0yERh6Nmx02reFU2lmHfFI+P
+	 MFyxfKWLMFvifzakn/VpkaFXZbg+ru0qYYLBeccE=
+Date: Sun, 29 Nov 2026 12:26:46 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129191416.92575-7-sj@kernel.org>
-References: <20261129191416.92575-7-sj@kernel.org>
-Subject: + selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch added to mm-unstable branch
-Message-Id: <20261129202644.345C71F000C1@smtp.kernel.org>
+In-Reply-To: <20261129191416.92575-8-sj@kernel.org>
+References: <20261129191416.92575-8-sj@kernel.org>
+Subject: + mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch added to mm-unstable branch
+Message-Id: <20261129202646.D5F911F00924@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: selftests/damon: remove unused imports of sys and time modules
+     Subject: mm/damon: update file intro comments to call DAMON just DAMON
 has been added to the -mm mm-unstable branch.  Its filename is
-     selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
+     mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,44 +78,97 @@ and is updated there most days
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: selftests/damon: remove unused imports of sys and time modules
-Date: Sun, 29 Nov 2026 11:14:14 -0800
+Subject: mm/damon: update file intro comments to call DAMON just DAMON
+Date: Sun, 29 Nov 2026 11:14:15 -0800
 
-sysfs_no_op_commit_break.py imports 'sys' module but never uses it.
-sysfs_update_schemes_tried_regions_hang imports 'time' module but never
-uses it.  Remove the unnecessary imports.
+DAMON source file intro comments call DAMON as Data Access Monitor.
+Since the introduction of DAMOS, DAMON has been somewhat more than a
+Data Access Monitor.  Update the comments to call it just DAMON.  Also
+some of the comments are not appropriate.  Update those together.
 
-The issue is found using flake8.
-
-Link: https://patch.msgid.link/20261129191416.92575-7-sj@kernel.org
+Link: https://patch.msgid.link/20261129191416.92575-8-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>
 
- tools/testing/selftests/damon/sysfs_no_op_commit_break.py                |    1 -
- tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_hang.py |    1 -
- 2 files changed, 2 deletions(-)
+ mm/damon/core.c              |    2 +-
+ mm/damon/ops-common.c        |    2 +-
+ mm/damon/ops-common.h        |    2 +-
+ mm/damon/tests/core-kunit.h  |    2 +-
+ mm/damon/tests/paddr-kunit.h |    2 +-
+ mm/damon/tests/sysfs-kunit.h |    2 +-
+ mm/damon/tests/vaddr-kunit.h |    2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
 
---- a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py~selftests-damon-remove-unused-imports-of-sys-and-time-modules
-+++ a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-@@ -4,7 +4,6 @@
- import json
- import os
- import subprocess
--import sys
+--- a/mm/damon/core.c~mm-damon-update-file-intro-comments-to-call-damon-just-damon
++++ a/mm/damon/core.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+- * Data Access Monitor
++ * DAMON Core
+  */
  
- import _damon_sysfs
+ #define pr_fmt(fmt) "damon: " fmt
+--- a/mm/damon/ops-common.c~mm-damon-update-file-intro-comments-to-call-damon-just-damon
++++ a/mm/damon/ops-common.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+- * Common Code for Data Access Monitoring
++ * Common Code for DAMON Operation Set
+  */
  
---- a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_hang.py~selftests-damon-remove-unused-imports-of-sys-and-time-modules
-+++ a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_hang.py
-@@ -4,7 +4,6 @@
- import os
- import subprocess
- import sys
--import time
+ #include <linux/hugetlb.h>
+--- a/mm/damon/ops-common.h~mm-damon-update-file-intro-comments-to-call-damon-just-damon
++++ a/mm/damon/ops-common.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Common Code for Data Access Monitoring
++ * Common Code for DAMON Operation Set
+  */
  
- sys.path.append(os.path.dirname(os.path.abspath(__file__)))
- import _damon_sysfs
+ #include <linux/damon.h>
+--- a/mm/damon/tests/core-kunit.h~mm-damon-update-file-intro-comments-to-call-damon-just-damon
++++ a/mm/damon/tests/core-kunit.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Data Access Monitor Unit Tests
++ * DAMON Core Unit Tests
+  */
+ 
+ #ifdef CONFIG_DAMON_KUNIT_TEST
+--- a/mm/damon/tests/paddr-kunit.h~mm-damon-update-file-intro-comments-to-call-damon-just-damon
++++ a/mm/damon/tests/paddr-kunit.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Data Access Monitor Unit Tests
++ * DAMON Physical Address Space Operation Set Unit Tests
+  */
+ 
+ #ifdef CONFIG_DAMON_PADDR_KUNIT_TEST
+--- a/mm/damon/tests/sysfs-kunit.h~mm-damon-update-file-intro-comments-to-call-damon-just-damon
++++ a/mm/damon/tests/sysfs-kunit.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Data Access Monitor Unit Tests
++ * DAMON sysfs Interface Unit Tests
+  */
+ 
+ #ifdef CONFIG_DAMON_SYSFS_KUNIT_TEST
+--- a/mm/damon/tests/vaddr-kunit.h~mm-damon-update-file-intro-comments-to-call-damon-just-damon
++++ a/mm/damon/tests/vaddr-kunit.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ /*
+- * Data Access Monitor Unit Tests
++ * DAMON Virtual Address Space Operation Set Unit Tests
+  */
+ 
+ #ifdef CONFIG_DAMON_VADDR_KUNIT_TEST
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
