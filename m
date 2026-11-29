@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795921481;
-	b=Z8vKeTl2woBzRHDdMcbJrnaY+qs28PGBAHaHmIBYItVuVeEsV1j+L85vzkX46On+Ft87
-	 YhtAHqKgUfOtjnDIZSNlD3uXpVd7kTAcOdaGETXf9to9d1XykxQqRWdY9/muO7CkmR9QK
-	 1Lam+wRCSIdHjXTQMAMGNJ+Knuxv5JlO7HnL8Z16sl2QMPOk4GwQ9gUb1aqwgaGOpQn14
-	 B2biFPTnNftKLj4J02GdyTHMBwh3w7IaowRvAS3+Am1GTX2VhUGr6pYd5dFRgWGuT9vjP
-	 ZKbgbV46fPHwMQAKutyFpDn4kTIRk/91s/bQaQ6G6px5h6bR2RtvU7PfkGSgriOlnkw==
+	t=1795922170;
+	b=33MBCikIAdsZiNRKMbBl+mJCwtCYjW7HgTaHxKJyNKpq6u0/UwOHbWmlrr7u2CJltqSb
+	 5VPyW5551NxhQ7dSB842Tgqc2RE2d2U1m30O6ws6hGfhD86foU/kAiTippmgrJstvL4dc
+	 bBJxa8jH52BKuaZ9bbwRyKT+v+Ipy3gQUaH0UTcuau6jd9btHPUTwo0v2dzS9jZ//BGe1
+	 MkuJTxMbR0pBQVeQq0JzAx5fSvY2SN4HBEQxRtc87ZPJleCh4LlWRAfDlwJFwvR+yKotp
+	 cgbqNB+eAFxtvOIqBFeAGReOkX2yZhZIF3Lh16NNL58fPs4OdHPuiOrGBwyF3W3cKBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795921481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795922170;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=N5xDjAJ0JorD6OjssrhHovBVdoz4SxHgSEe7VtSOSzE=;
-	b=CBv88IHCHxRf4n72/JWC/Dh0PNl/5KxvsYf7QUjelR2j3iav6vguG5/xfQUU9Lrx8F+j
-	 XKYAh5q4qyF5fj+ZGKB/4XXkdrxlGd3ONDyEJVxBqCqREu0hi3juKodx9AWiZ4GaA7giZ
-	 F/o4rrsa9pRC64yF/bG7nL1zx4HpiHawLp0So4J9vJG+nmATZpI9ffHeg6lLPvukW3cYb
-	 5sJPwnt97NU5CgbEhSPWKZ9vfJ3qTKm6HhFyVqNPgcy25Vvsf0yw1Haza79ppAOrnyZku
-	 QKCukzWoYdVAwiTpgCe6HuklQcBXZqtY3YdgGVbHWgWdB+mz6tsaavQugtu1mEh63zQ==
+	bh=RHjHuj3K9kL8FNejrB3H6OnDF+qb+tjQhQFUfl4N6JE=;
+	b=p/eioouqBYwshCgIAkOGQFJ6LunLXnznZaJQZnOghFQTKZLXaAoLxCNTp6PtiFlKa2Xy
+	 86lJ7d6IunwUS64V4ULZYYMLnrTY5lgZFGXcFX3zhSJjUcc+jrh4Xw34NTEvXnLLyz/GM
+	 PVCgzvcjoqcc06YXBnVedMm43rKi5wQLqM+hNDeEq/7D3LRQiJ2CzGY9Krxj7Fuw25/L6
+	 tn/LWUB7vqPyHmKbBMs0+Ybmhzi/65r31eIlA1htlloXjb0gsSvxDzRSloFJarH0/cuF/
+	 0JJeDxvcqw8EJv3K1DQsEPBrd6JEmWC1z3DDzkvk6Q6rLXTf8G22Q2DjT2ISH/Gs55Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kBOmMqgk;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=es4wkLrF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AEE606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 03:04:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4F2606A31C;
+	Sun, 29 Nov 2026 03:16:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kBOmMqgk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911EB1F000C1;
-	Sun, 29 Nov 2026 03:04:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=es4wkLrF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8F31F00896;
+	Sun, 29 Nov 2026 03:16:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795921480;
-	bh=N5xDjAJ0JorD6OjssrhHovBVdoz4SxHgSEe7VtSOSzE=;
+	d=linux-foundation.org; s=korg; t=1795922170;
+	bh=RHjHuj3K9kL8FNejrB3H6OnDF+qb+tjQhQFUfl4N6JE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=kBOmMqgkASCtz6F1Gogg6UzLgbwen8HyyroKfDRJXhRloXmbL5opwUBHLhgeCuLHu
-	 mwJJnKUA83CplW6aTpVYbtDnnYcktEA0lcGbka3WBlK2uVCIsB8yyrGxnz6dJ6Vfce
-	 7e41oY8cRu2TdzjzwO7iFFXHbZ1VjyEI2wBcalh4=
-Date: Sat, 28 Nov 2026 19:04:40 -0800
-To: mm-commits@vger.kernel.org,listdansp@mail.ru,akpm@linux-foundation.org
+	b=es4wkLrFslNL6PJZcKxhRsiWtp1PDfQEbfrTV/hefcqeigKV5KbFAPN5IIRUA8709
+	 3gnZdbm6Bn+RfoqMSl9wu5k8rXNfVsIgcb/USptc8YmK7JaEK7P93+l6jhA3AGKLu6
+	 t/CkC/YIwdPIklmObd/FAUEVxMG5uY9296jHTN2o=
+Date: Sat, 28 Nov 2026 19:16:09 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261128004018.135865-1-listdansp@mail.ru>
-References: <20261128004018.135865-1-listdansp@mail.ru>
-Subject: + lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint.patch added to mm-nonmm-unstable branch
-Message-Id: <20261129030440.911EB1F000C1@smtp.kernel.org>
+In-Reply-To: <20261127203116.92895-1-sj@kernel.org>
+References: <20261127203116.92895-1-sj@kernel.org>
+Subject: + mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch added to mm-hotfixes-unstable branch
+Message-Id: <20261129031609.EB8F31F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,14 +55,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: lib: interval_tree_test: fix division by zero on a zero endpoint
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint.patch
+     Subject: mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
+has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
+     mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
 
-This patch will later appear in the mm-nonmm-unstable branch at
+This patch will later appear in the mm-hotfixes-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -77,84 +78,114 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Danila Chernetsov <listdansp@mail.ru>
-Subject: lib: interval_tree_test: fix division by zero on a zero endpoint
-Date: Sat, 28 Nov 2026 00:40:18 +0000
+From: SJ Park <sj@kernel.org>
+Subject: mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
+Date: Fri, 27 Nov 2026 12:31:15 -0800
 
-The test draws an interval endpoint with
+DAMOS walk could be unexpectedly only partially performed.  It can happen
+when there are multiple schemes and the walk is requested after the
+previous walk is canceled.
 
-  last = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
+The expectation of DAMOS walk for a setup that has multiple schemes is
+that it will walk for one snapshot for all schemes.  To know if the walk
+for the one snapshot of a given scheme is done, each damos struct has the
+walk_completed field.  It is set when the walk for the given scheme is
+completed.  The walk skips schemes having the field set.  It is reset for
+all schemes when all the schemes get it set.
 
-so last is in [0, max_endpoint), and then draws the start with
+damos_walk_cancel() cancels all existing walks.  But it does not reset the
+walk_completed field.  damos_walk_cancel() can be called at any kdamond
+loop iteration.  For example, due to DAMON context pause or DAMOS
+watermarks-caused deactivation.  It means that the function can be called
+while only some of the schemes completed their walks.  And users could
+request another walk after the canceled walk.  In the case, because some
+of the schemes still have walk_completed fields set, the walk for them is
+skipped.  As a result, DAMOS walk based user operations such as
+update_schemes_tried_bytes kdamond command could show incomplete output.
 
-  start = (prandom_u32_state(&rnd) >> 4) % last;
+Fix by unsetting the fields of all schemes in damos_walk_cancel().
 
-When last is zero this is a division by zero. The result is undefined,
-and on x86 it triggers a divide error and causes a kernel oops during
-module initialization.
+The user impact is not critical.  No crash or leak happens.  Only DAMOS
+based monitoring results retrieval could work unexpectedly, under the
+certain setup and the race.  Given the best effort nature of DAMON, such
+occasional monitoring quality degradation would be not critical.
 
-Commit c1fff9794a16 ("lib: interval_tree_test: validate benchmark
-parameters") rejects max_endpoint values below 2, so the case where
-every endpoint is zero is already excluded. It does not prevent an
-individual draw from being zero. With max_endpoint=2 about half of the
-draws are zero, and with the default max_endpoint of ~0 it takes a
-shifted random value of zero, roughly 1 in 2^28 per draw.
+The issue has found from the Sashiko bug database.
 
-The same two-statement pattern is used in init() to generate the nodes
-and in intersection_range_check() and span_iteration_check() to
-generate search ranges, so all three are affected.
-
-The only interval whose last endpoint is 0 is the point [0, 0], and the
-tree allows start == last. When last is zero, use that point and skip
-the modulo. Behavior for last > 0 is unchanged.
-
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
-
-Link: https://patch.msgid.link/20261128004018.135865-1-listdansp@mail.ru
-Fixes: a8ec14d4f6aa ("lib/interval_tree_test.c: allow users to limit scope of endpoint")
-Fixes: 82114e45131f ("lib/interval_tree: add test case for interval_tree_iter_xxx() helpers")
-Fixes: ccaf3efceefc ("lib/interval_tree: add test case for span iteration")
-Signed-off-by: Danila Chernetsov <listdansp@mail.ru>
+Link: https://patch.msgid.link/20261127203116.92895-1-sj@kernel.org
+Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Closes: https://sashiko.dev/#/bug/linux-228a4c52-0545-4c1f-90ce-41114d8272e9
+Cc: <stable@vger.kernel.org> # 6.14.x
 
- lib/interval_tree_test.c |    9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ mm/damon/core.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/lib/interval_tree_test.c~lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint
-+++ a/lib/interval_tree_test.c
-@@ -48,7 +48,8 @@ static void init(void)
+--- a/mm/damon/core.c~mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel
++++ a/mm/damon/core.c
+@@ -2703,6 +2703,7 @@ static void damos_walk_complete(struct d
+ static void damos_walk_cancel(struct damon_ctx *ctx)
+ {
+ 	struct damos_walk_control *control;
++	struct damos *s;
  
- 	for (i = 0; i < nnodes; i++) {
- 		u32 b = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
--		u32 a = (prandom_u32_state(&rnd) >> 4) % b;
-+		/* A zero endpoint is the point [0, 0], not a divisor. */
-+		u32 a = b ? (prandom_u32_state(&rnd) >> 4) % b : 0;
+ 	mutex_lock(&ctx->walk_control_lock);
+ 	control = ctx->walk_control;
+@@ -2710,6 +2711,9 @@ static void damos_walk_cancel(struct dam
  
- 		nodes[i].start = a;
- 		nodes[i].last = b;
-@@ -165,7 +166,8 @@ static int intersection_range_check(void
- 				last = ULONG_MAX;
- 			} else {
- 				last = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
--				start = (prandom_u32_state(&rnd) >> 4) % last;
-+				/* A zero endpoint is the point [0, 0], not a divisor. */
-+				start = last ? (prandom_u32_state(&rnd) >> 4) % last : 0;
- 			}
- 
- 			/* Walk nodes to mark intersection nodes */
-@@ -272,7 +274,8 @@ static int span_iteration_check(void)
- 				last = ULONG_MAX;
- 			} else {
- 				last = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
--				start = (prandom_u32_state(&rnd) >> 4) % last;
-+				/* A zero endpoint is the point [0, 0], not a divisor. */
-+				start = last ? (prandom_u32_state(&rnd) >> 4) % last : 0;
- 			}
- 
- 			mas_span.first_index = start;
+ 	if (!control)
+ 		return;
++
++	damon_for_each_scheme(s, ctx)
++		s->walk_completed = false;
+ 	control->canceled = true;
+ 	complete(&control->completion);
+ 	mutex_lock(&ctx->walk_control_lock);
 _
 
-Patches currently in -mm which might be from listdansp@mail.ru are
+Patches currently in -mm which might be from sj@kernel.org are
 
-lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint.patch
+mm-damon-core-let-kdamond-freezable.patch
+mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
+mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
+mm-damon-core-add-damos_filter_type_age_ms.patch
+mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
+docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
+docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
+mm-damon-api-define-damon_filter_type_active.patch
+mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
+mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
+docs-mm-damon-design-update-for-damon_filter_type_active.patch
+maintainers-change-damon-scm-tree-to-mm-damongit.patch
+docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
+docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
+docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
+mm-damon-api-introduce-struct-damon_report.patch
+mm-damon-core-implement-data-attribute-report-queue.patch
+mm-damon-core-introduce-damon_submit_report.patch
+mm-damon-sysfs-add-admin-reports-directory.patch
+mm-damon-sysfs-add-reports-producers-directory.patch
+mm-damon-sysfs-add-producers-nr_producers-file.patch
+mm-damon-sysfs-implement-report-producer-directory.patch
+mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
+docs-mm-damon-design-update-for-report-system.patch
+docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
+docs-abi-damon-update-for-report-producer-sysfs-files.patch
+mm-damon-core-introduce-damon_filter_type_report_made.patch
+mm-damon-core-introduce-damon_report_exist.patch
+mm-damon-paddr-support-report_made-type-probe-filter.patch
+mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
+mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
+docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
+docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
+docs-abi-damon-update-for-report_made-probe-filter.patch
+mm-damon-api-introduce-user_report-report-type.patch
+mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
+mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
+mm-damon-sysfs-implement-submit-command-for-report-producer.patch
+selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
+docs-mm-damon-design-update-for-user-report-support.patch
+docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
+docs-abi-damon-update-for-user_report-report-support.patch
 
