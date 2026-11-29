@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795919374;
-	b=aP4VNOYVQeUC/99p6tSubGfmDyIIrvC8gR5PilVOXPPGwXbu6RUalEq2bjb8ZsjsIimC
-	 x3EULiq+l6JkCoud+q+H+3yPMYnjbH2YRpx12V1vdoYfY7tOlaJ4wyK0S7ScJEnWwZIsJ
-	 1dAgcNhnwQG/al7uvV3Vc0hFTopeuc66hEjZSZN9C0Oh3MoFhMKrwNz6APZ8WgTBQJzTR
-	 4oZVGM96yZlGcGftSxjZwuNd3ot/a6qCkdFDRw/6rYshn2i5KkK3/hDtDlAhGfLYpCHFD
-	 wfMx11fV5iMv4gZlbtscbUbr2VkNxQVdwocHErN09AoB1vK5lySlnSWy9DRE4PxGTog==
+	t=1795921362;
+	b=Mr4di9GrAgnjQ9ghtP8oETO+HruCGFe4eIsRlyO80U4LmltLeaCKapF5MU0tCEfsbvOH
+	 ya+FhS/gGmNR9Oo1FOT/RqxTYT0RQaXXIcicPK0Fxuv7AhJB1XTKrMJct2aDYBKsqB70x
+	 a4Uq81kvyvFo+HIqxHthMlqFCvKIhK/QaYWK8fncfwfGxCzaba4bTmewAbRwt7gjRMqAM
+	 3wstgFepHJEr6a+5p1ymUbATd1mVVYkb/74+ZOYvjxDsyIStsGGdhfv1nqlqxmUGzWaoT
+	 Mz9j9kpzmIhfY2rZkhzDR/5vLDotKfXlzo1yC3le7RQBBV58e7LXACbAMb2HChwNeaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795919374;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=KWJmUBRFkBbgiFG/XWPWrm0aBK6xQcAr550cGLpY1Vo=;
-	b=dB+hRDC3iJBAUU3/N85TNLYssi5gh0m/QDVVdDfJaMHV9uqCY3UrN+nYUesE12aw/QZA
-	 UmbPWBRtIKjZHAAsr9/Yc7uTwkwSKWQALpDoUL/x1BwR+r5MKDIZDbCfb2YMrzREIwivA
-	 j3eumZkkrtk3I5WLt+UxRpr0Exreelr5HCSTeUwTVaqceTKTprziB5aGz7dpnInz0vJVK
-	 taEoyw6/dnyOFkCGOEORa+LFLao7/HoanCdRymAMhFJLJ2QPPzTWFE/1sY1OXS/2jSjyW
-	 TZw4XjatWlzshjVCSM6E3WtS+8Mo8v5j6D9vIyHfNoFdqZP/OvCnx5kr3ZLOO6JxOig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795921362;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=wrdvpTJMTGCAhEZVKUCDSrsMaN09kJ4N8HPVoUDnQV8=;
+	b=Q3SsTzqSzlXCRQZEAR67ZTJlxip6Il6pCMFq3L1rjgDY/n+9dlKwG7dt7vrBqn9PzHGH
+	 XrRfGOwU3GliqMnisaioTXJ8o789IWphGId6eVdkwiUAAEeUkaUo/TueuVB3ZM1djbH2W
+	 SINnGn+pW+Q8rgtmGWOQes84E6VzFsX433BvqMdFWwgbQ9HYNeV9fIZqbFMv3Bwp31Cue
+	 TmeqYAdEp6pQOQguvPzKE4udLJShihi+lqcumaUxdgMlRLCS/53bVpmHLIb+GlWD2zO4u
+	 SofvX3fDTG4gQqKD/UhnQb+o2LgI5bVIm6hzR+ab/CfU1T4BTCm1iX4PX7Pt68WQpiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GNjVYqCT;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ahw4jDiO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D3F606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 02:29:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F550606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 03:02:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GNjVYqCT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 763D61F000C1;
-	Sun, 29 Nov 2026 02:29:33 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ahw4jDiO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00C211F000C1;
+	Sun, 29 Nov 2026 03:02:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795919373;
-	bh=KWJmUBRFkBbgiFG/XWPWrm0aBK6xQcAr550cGLpY1Vo=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=GNjVYqCTWy0YSO7iVctDYeUKWQzVvuYZLaeOKlCGcRd1PmxYu85smvQ0V1Ml0H9eB
-	 tI3QOlcAIXoRRtWU10xapMgqSv+FWGLWHMo+5WjVRv6iNe7XSGNyccm9EnwSqd8xXc
-	 XB3Ok4R5kZelfhpiT8NisL+3TYaBAakI+V0ovKXo=
-Date: Sat, 28 Nov 2026 18:29:33 -0800
-To: mm-commits@vger.kernel.org,hirofumi@mail.parknet.co.jp,
-	artem122novak@gmail.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1795921362;
+	bh=wrdvpTJMTGCAhEZVKUCDSrsMaN09kJ4N8HPVoUDnQV8=;
+	h=Date:To:From:Subject;
+	b=ahw4jDiOf8TOFpA4yonN+muLW6APC9LkRGMcZVfsNCg4CeOS+ypWSfO+gtj7ATa3r
+	 WmwF4HWJqmJ1tWPOxRc3t+iQCm1kQaNq5tUsjKr0BH2n450pnFXnzKxL5zCawkpY4Q
+	 Xm2fBtiMrCxz/Z5NTV7OQuts/lvMI3Lb8mw93YPU=
+Date: Sat, 28 Nov 2026 19:02:41 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,viro@zeniv.linux.org.uk,
+	tom.leiming@gmail.com,tj@kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,qi.zheng@linux.dev,muchun.song@linux.dev,
+	mhocko@kernel.org,ljs@kernel.org,jack@suse.cz,hch@lst.de,hannes@cmpxchg.org,
+	gthelen@google.com,greg@kroah.com,david@kernel.org,chris@chrisdown.name,
+	brauner@kernel.org,axboe@kernel.dk,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261126213723.36535-1-artem122novak@gmail.com>
-References: <20261126213723.36535-1-artem122novak@gmail.com>
-Subject: + fs-fat-fix-typos-in-comments.patch added to mm-nonmm-unstable branch
-Message-Id: <20261129022933.763D61F000C1@smtp.kernel.org>
+Subject: + mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch added to mm-new branch
+Message-Id: <20261129030242.00C211F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,15 +56,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: fs/fat: fix typos in comments
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     fs-fat-fix-typos-in-comments.patch
+     Subject: mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix
+has been added to the -mm mm-new branch.  Its filename is
+     mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/fs-fat-fix-typos-in-comments.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
 
-This patch will later appear in the mm-nonmm-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -78,51 +90,84 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Artem Novak <artem122novak@gmail.com>
-Subject: fs/fat: fix typos in comments
-Date: Thu, 26 Nov 2026 15:37:23 -0600
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix
+Date: Sat Nov 28 07:00:09 PM PST 2026
 
-Correct spelling and grammar in two FIXME comments in the FAT inode and
-FAT entry code.
+update memcg_struct_check(), per Chris DOwn
 
-Link: https://patch.msgid.link/20261126213723.36535-1-artem122novak@gmail.com
-Signed-off-by: Artem Novak <artem122novak@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+Cc: Chris Down <chris@chrisdown.name>
+Cc: Al Viro <viro@zeniv.linux.org.uk>
+Cc: Christian Brauner (Amutable) <brauner@kernel.org>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Greg Kroah-Hartman <greg@kroah.com>
+Cc: Greg Thelen <gthelen@google.com>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Ming Lei <tom.leiming@gmail.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Tejun Heo <tj@kernel.org>
 
- fs/fat/fatent.c |    2 +-
- fs/fat/inode.c  |    6 ++++--
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ mm/memcontrol.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/fs/fat/fatent.c~fs-fat-fix-typos-in-comments
-+++ a/fs/fat/fatent.c
-@@ -376,7 +376,7 @@ int fat_ent_read(struct inode *inode, st
- 	return ops->ent_get(fatent);
- }
- 
--/* FIXME: We can write the blocks as more big chunk. */
-+/* FIXME: We can write the blocks as a bigger chunk. */
- static int fat_mirror_bhs(struct super_block *sb, struct buffer_head **bhs,
- 			  int nr_bhs)
- {
---- a/fs/fat/inode.c~fs-fat-fix-typos-in-comments
-+++ a/fs/fat/inode.c
-@@ -109,8 +109,10 @@ int fat_add_clusters(struct inode *inode
- 	err = fat_alloc_chain(inode, &cluster, nr_cluster);
- 	if (err)
- 		return err;
--	/* FIXME: this cluster should be added after data of this
--	 * cluster is writed */
-+	/*
-+	 * FIXME: this cluster should be added after data of this
-+	 * cluster is written
-+	 */
- 	err = fat_chain_add(inode, cluster, nr_cluster);
- 	if (err)
- 		fat_free_clusters(inode, cluster);
+--- a/mm/memcontrol.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix
++++ a/mm/memcontrol.c
+@@ -5929,6 +5929,8 @@ static void __init memcg_struct_check(vo
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      peaks_lock);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
++				      wb_wait_skip);
++	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      events_file);
+ 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
+ 				      events_local_file);
 _
 
-Patches currently in -mm which might be from artem122novak@gmail.com are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-fs-fat-fix-typos-in-comments.patch
+mm-vma-drop-mm-asynchronously-in-vma_start_read-fix.patch
+mm-vma-drop-mm-asynchronously-in-vma_start_read-fix-2.patch
+kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
+selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
+selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test-fix.patch
+selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix.patch
+selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
+lib-test_xarray-check-unused-spare-node-after-range-creation.patch
+mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio-fix.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
+mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats-fix.patch
+mm-prevent-pre-content-bypass-through-mremap-and-remap_file_pages.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-0.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-1.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-2.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-3.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-4.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-5.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-6.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-7.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+ocfs2-unregister-the-jbd2-shrinker-before-journal-shutdown.patch
+ipc-msg-clamp-negative-msg_info-usage-counts.patch
+squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
+ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
+selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
+lib-asn1_encoder-fix-encoding-of-zero-oid-components.patch
+scripts-bloat-o-meter-describe-output-fields-in-help-text-fix.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
