@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987125;
-	b=SsEmB5U1XuRoo3+SZ3uqwEQeW9mN4+zvQ81GAdEbyvPjC88AYNt3ZwC9/do5BvNt3JMl
-	 7I0u3M2/b2jVFm5Rlo9wm/Zkc7dXCS2DCacbqaXuqa5TorKAGbwKIzlsypV3LlT0Is/Ub
-	 GM0VeTmIP5xfaRzspWqvon6IaG2cCHN166IF+tON5ZTPUdsbkKaA/8m9RjZ26O5Lfuhej
-	 CW/NKa5Mvn6iAUAVus4h7CMHjj7/ISk0ziiS5h93OVqOAZVWaps8yDz1fK8NPGy4ML1v8
-	 b9ycSG6/fdftaUraEoqmOyEbYZMD+0797QKtWUznEXzJc52pUbT+8f/xP+2JhCoUI9g==
+	t=1795987127;
+	b=r0FOE6Lau+rMOOog44mF+Ujzuc2F9BPkjQrARV8JuF6XRoL0Ok4JrMitOuArfzLIgLR0
+	 Jre8aLpWVEeLLai2fcUKZWLKgisVu2GCvXxcmLufgh0iKBBQ5/XdD9XZEKjAQf6YMFMNN
+	 HBGEAabcm5gMuGcjpqZoyEmCK05iuCnOJhOhuRf+Qae1N3ZzF1sE6j87nL5u8Kmtampul
+	 zZ5AzOUxUQEx/PKmzQWudWOB96X22VqypznVTdWo1oVrcoBVEiuQs8Yo1tDGEHczuwM/0
+	 7jgJxOnT8NYV0eygeVnjvYZM95s+FPYlxrch6Cu9r8bF/qMbsjm2Cs6Csjd8Wo5wZTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987127;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Af3H043Ri7wee26lHvPweWcGOkeCJl1HJHO357kYSSY=;
-	b=3GPW9JMiDhrOUrFJyJCRcOnYzx21iujX6H8pgGUU6lI32R4yVEwVONnA/XfT/cXK8Ydy
-	 lc1mpIFQMpSLXyaQNHZ8lWnqkBPGhgDKkhT91y9SOm4/Qd4ZTpu91WF30lwKug0PONF9a
-	 dlyN8k5zpXpwTuIS51NBUgp13Dhd26tB5EBjEQKfrUhf2jynzu/76ga/fHYClJlkRchL8
-	 5A5qkVYW9TnD/uIH+4ZyTwzP84vR3wfWfvw8zxHUZDP3AT8aA9iOt3Fm5EDqe9/KugVDm
-	 XliA7+ikGTxrjIf3AIniqKaW+4X20adBJ6THjtM9R7vx/NiRlV7Ud30nw9xA3vB2tDQ==
+	bh=8pNd32jqHo4pNzV59xqwJ/rC6mgT7E+mTQk4tNUQXO8=;
+	b=utXEjQbhgg4wLc4CNNnKDLtQ36JO+uRKzmHIVDszZSSonPie4Mu45PAIVQf96kQV3l3u
+	 YUQp8nk66Gkd++HLiznQJndRHPWU1Ql19TU434Cdm0iNrWxMkZkfFnBV+TVnxiL4wy5zY
+	 NWWEUfY1DoMFORF07SriM7gGo7YoTs2k6n8eXUmOqJ20MEpqTjY9tvBBfCYgmicaiVBXw
+	 YOmfDrOVuJAEgjL2gMHD0JInbh18/4sDLVaz1ccQ436I+n/zE1JkA++Yf+DHu+qkM3lI+
+	 7rvpNTMAAnGFqamDTekb2mBKBEZlA6MSohYRVz3bQWS3v5AqtWzAYdWs2CFLHVejFZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=meBGgZKa;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SLF6erxp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A380606A31C;
-	Sun, 29 Nov 2026 21:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F891606A329
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 21:18:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=meBGgZKa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 523061F00899;
-	Sun, 29 Nov 2026 21:18:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SLF6erxp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 886121F00919;
+	Sun, 29 Nov 2026 21:18:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795987124;
-	bh=Af3H043Ri7wee26lHvPweWcGOkeCJl1HJHO357kYSSY=;
+	d=linux-foundation.org; s=korg; t=1795987126;
+	bh=8pNd32jqHo4pNzV59xqwJ/rC6mgT7E+mTQk4tNUQXO8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=meBGgZKaav7MehSsEF0hT4lihyHFniHVKxIDKejpabb6JUpmehTqh+KAS6GzbsCJy
-	 5x5A/tflAabE7eRgm3GbUOJTHIyI1NT7H2ekU95VsGQk1UIj1rgv/XyUFwJjZtZV4L
-	 F+xzdWa6mDcncT+tEp9vBwIVBOMATvzRqDM5mkY0=
-Date: Sun, 29 Nov 2026 13:18:43 -0800
+	b=SLF6erxpuI61PAbIqoiatzDA8Niqv8vu+R+x6pokRgisFW5KIvbqNoyD2dCh3kCt9
+	 +DfXTS0RoHgVQQ3zSAY2uVs3QRmUT3eljdMzo6LDNAmaojL7fblFgGKL6dqzOAu/BL
+	 rdXu2B9gQnbt8Jzlc8Eq1FfyapT04riQv7kg9KFI=
+Date: Sun, 29 Nov 2026 13:18:46 -0800
 To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
-	ridong.chen@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,
-	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
-	mason@kernel.org,akpm@linux-foundation.org
+	weixugc@google.com,shakeel.butt@linux.dev,ridong.chen@linux.dev,
+	qi.zheng@linux.dev,mhocko@kernel.org,kasong@tencent.com,hannes@cmpxchg.org,
+	david@kernel.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
+	baohua@kernel.org,axelrasmussen@google.com,mason@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129143759.96221-3-baohua@kernel.org>
-References: <20261129143759.96221-3-baohua@kernel.org>
-Subject: + mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch added to mm-new branch
-Message-Id: <20261129211844.523061F00899@smtp.kernel.org>
+In-Reply-To: <20261129143759.96221-4-baohua@kernel.org>
+References: <20261129143759.96221-4-baohua@kernel.org>
+Subject: + mm-mglru-report-root-reclaim-to-memorypressure_level.patch added to mm-new branch
+Message-Id: <20261129211846.886121F00919@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,12 +59,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: test PG_lru before taking a folio reference
+     Subject: mm/mglru: report root reclaim to memory.pressure_level
 has been added to the -mm mm-new branch.  Its filename is
-     mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+     mm-mglru-report-root-reclaim-to-memorypressure_level.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-report-root-reclaim-to-memorypressure_level.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -94,53 +94,37 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: mm/mglru: test PG_lru before taking a folio reference
-Date: Sun, 29 Nov 2026 22:37:58 +0800
+Subject: mm/mglru: report root reclaim to memory.pressure_level
+Date: Sun, 29 Nov 2026 22:37:59 +0800
 
-With MGLRU, reclaim that races with compaction for a folio can deadlock
-on the lruvec->lru_lock that it already holds.
+With MGLRU enabled, memory.pressure_level listeners on the cgroup v1
+root can miss global reclaim: kswapd sends them no events, and direct
+reclaim only "critical" ones.
 
-isolate_folio() runs under the lru_lock. It takes a reference, and drops
-it again if another isolator has already cleared PG_lru. That
-folio_put() must not be the last one, since the free path takes the
-lru_lock if PG_lru is set. But compaction can release the lru_lock while
-the folio is still on the list with PG_lru clear. If the folio is
-truncated or unmapped meanwhile, the two isolators hold the only
-references:
+On v1 the eventfds are only fed by vmpressure() calls with tree=true.
+shrink_node() makes that call after walking the memcgs, but it hands
+root reclaim to lru_gen_shrink_node() and returns first. The MGLRU walk
+only calls vmpressure() from shrink_one(), with tree=false, which has no
+consumer on v1. That leaves vmpressure_prio() in direct reclaim.
 
-    isolate_migratepages_block()  evict_folios()
-    ============================  ==============
-    folio_get_nontail_page()
-    folio_test_clear_lru()
-    goto isolate_abort
-    lruvec_unlock_irqrestore()
-                                  lruvec_lock_irq()
-                                  isolate_folio()
-                                    folio_try_get()
-                                    folio_test_clear_lru() fails
-    folio_set_lru()
-    folio_put()
-                                    folio_put()
-                                      __page_cache_release()
-                                        folio_lruvec_lock_irqsave()
+The fix used here is to make the same subtree report at the end of the
+MGLRU walk of a node.
 
-The fix used here is to leave a folio alone if PG_lru is already clear,
-before a reference is taken, as isolate_lru_folios() does. An isolator
-that clears PG_lru after that test has to take the lru_lock before it
-drops its own reference.
+Listeners for "medium" and "critical" can miss events they got before,
+since a vmpressure_prio() report is now averaged with the pages that the
+walk freed in the same window.
 
-[kasong@tencent.com: Improved the comment]
-Link: https://patch.msgid.link/20261129143759.96221-3-baohua@kernel.org
-Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
+Link: https://patch.msgid.link/20261129143759.96221-4-baohua@kernel.org
+Fixes: e4dde56cd208 ("mm: multi-gen LRU: per-node lru_gen_folio lists")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Kairui Song <kasong@tencent.com>
 Cc: Axel Rasmussen <axelrasmussen@google.com>
 Cc: Yuanchu Xie <yuanchu@google.com>
 Cc: Wei Xu <weixugc@google.com>
@@ -148,29 +132,32 @@ Cc: Baoquan He <baoquan.he@linux.dev>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Ridong Chen <ridong.chen@linux.dev>
 Cc: Yu Zhao <yuzhao@google.com>
-Cc: <stable@vger.kernel.org>
 
- mm/vmscan.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ mm/vmscan.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/mm/vmscan.c~mm-mglru-test-pg_lru-before-taking-a-folio-reference
+--- a/mm/vmscan.c~mm-mglru-report-root-reclaim-to-memorypressure_level
 +++ a/mm/vmscan.c
-@@ -4802,6 +4802,15 @@ static bool isolate_folio(struct lruvec
+@@ -5511,6 +5511,7 @@ static void lru_gen_shrink_lruvec(struct
+ static void lru_gen_shrink_node(struct pglist_data *pgdat, struct scan_control *sc)
  {
- 	bool success;
+ 	struct blk_plug plug;
++	unsigned long scanned = sc->nr_scanned;
+ 	unsigned long reclaimed = sc->nr_reclaimed;
  
-+	/*
-+	 * If PG_lru is set, the folio_put() below can't be the last one and
-+	 * free the folio: whoever clears the flag keeps its reference until
-+	 * it sets the flag again or takes the folio off the list, and it has
-+	 * to take the lru_lock we hold before it can do either.
-+	 */
-+	if (!folio_test_lru(folio))
-+		return false;
+ 	VM_WARN_ON_ONCE(!root_reclaim(sc));
+@@ -5545,6 +5546,11 @@ static void lru_gen_shrink_node(struct p
+ 	clear_mm_walk();
+ 
+ 	blk_finish_plug(&plug);
 +
- 	/* raced with release_pages() */
- 	if (!folio_try_get(folio))
- 		return false;
++	/* Record the subtree's reclaim efficiency */
++	if (!sc->proactive)
++		vmpressure(sc->gfp_mask, sc->order, sc->target_mem_cgroup, true,
++			   sc->nr_scanned - scanned, sc->nr_reclaimed - reclaimed);
+ done:
+ 	if (sc->nr_reclaimed > reclaimed)
+ 		kswapd_try_clear_hopeless(pgdat, sc->order, sc->reclaim_idx);
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
