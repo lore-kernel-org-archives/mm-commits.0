@@ -1,50 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795921362;
-	b=Mr4di9GrAgnjQ9ghtP8oETO+HruCGFe4eIsRlyO80U4LmltLeaCKapF5MU0tCEfsbvOH
-	 ya+FhS/gGmNR9Oo1FOT/RqxTYT0RQaXXIcicPK0Fxuv7AhJB1XTKrMJct2aDYBKsqB70x
-	 a4Uq81kvyvFo+HIqxHthMlqFCvKIhK/QaYWK8fncfwfGxCzaba4bTmewAbRwt7gjRMqAM
-	 3wstgFepHJEr6a+5p1ymUbATd1mVVYkb/74+ZOYvjxDsyIStsGGdhfv1nqlqxmUGzWaoT
-	 Mz9j9kpzmIhfY2rZkhzDR/5vLDotKfXlzo1yC3le7RQBBV58e7LXACbAMb2HChwNeaA==
+	t=1795921481;
+	b=Z8vKeTl2woBzRHDdMcbJrnaY+qs28PGBAHaHmIBYItVuVeEsV1j+L85vzkX46On+Ft87
+	 YhtAHqKgUfOtjnDIZSNlD3uXpVd7kTAcOdaGETXf9to9d1XykxQqRWdY9/muO7CkmR9QK
+	 1Lam+wRCSIdHjXTQMAMGNJ+Knuxv5JlO7HnL8Z16sl2QMPOk4GwQ9gUb1aqwgaGOpQn14
+	 B2biFPTnNftKLj4J02GdyTHMBwh3w7IaowRvAS3+Am1GTX2VhUGr6pYd5dFRgWGuT9vjP
+	 ZKbgbV46fPHwMQAKutyFpDn4kTIRk/91s/bQaQ6G6px5h6bR2RtvU7PfkGSgriOlnkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795921362;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=wrdvpTJMTGCAhEZVKUCDSrsMaN09kJ4N8HPVoUDnQV8=;
-	b=Q3SsTzqSzlXCRQZEAR67ZTJlxip6Il6pCMFq3L1rjgDY/n+9dlKwG7dt7vrBqn9PzHGH
-	 XrRfGOwU3GliqMnisaioTXJ8o789IWphGId6eVdkwiUAAEeUkaUo/TueuVB3ZM1djbH2W
-	 SINnGn+pW+Q8rgtmGWOQes84E6VzFsX433BvqMdFWwgbQ9HYNeV9fIZqbFMv3Bwp31Cue
-	 TmeqYAdEp6pQOQguvPzKE4udLJShihi+lqcumaUxdgMlRLCS/53bVpmHLIb+GlWD2zO4u
-	 SofvX3fDTG4gQqKD/UhnQb+o2LgI5bVIm6hzR+ab/CfU1T4BTCm1iX4PX7Pt68WQpiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795921481;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=N5xDjAJ0JorD6OjssrhHovBVdoz4SxHgSEe7VtSOSzE=;
+	b=CBv88IHCHxRf4n72/JWC/Dh0PNl/5KxvsYf7QUjelR2j3iav6vguG5/xfQUU9Lrx8F+j
+	 XKYAh5q4qyF5fj+ZGKB/4XXkdrxlGd3ONDyEJVxBqCqREu0hi3juKodx9AWiZ4GaA7giZ
+	 F/o4rrsa9pRC64yF/bG7nL1zx4HpiHawLp0So4J9vJG+nmATZpI9ffHeg6lLPvukW3cYb
+	 5sJPwnt97NU5CgbEhSPWKZ9vfJ3qTKm6HhFyVqNPgcy25Vvsf0yw1Haza79ppAOrnyZku
+	 QKCukzWoYdVAwiTpgCe6HuklQcBXZqtY3YdgGVbHWgWdB+mz6tsaavQugtu1mEh63zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ahw4jDiO;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kBOmMqgk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F550606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 03:02:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AEE606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 03:04:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ahw4jDiO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00C211F000C1;
-	Sun, 29 Nov 2026 03:02:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kBOmMqgk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 911EB1F000C1;
+	Sun, 29 Nov 2026 03:04:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795921362;
-	bh=wrdvpTJMTGCAhEZVKUCDSrsMaN09kJ4N8HPVoUDnQV8=;
-	h=Date:To:From:Subject;
-	b=ahw4jDiOf8TOFpA4yonN+muLW6APC9LkRGMcZVfsNCg4CeOS+ypWSfO+gtj7ATa3r
-	 WmwF4HWJqmJ1tWPOxRc3t+iQCm1kQaNq5tUsjKr0BH2n450pnFXnzKxL5zCawkpY4Q
-	 Xm2fBtiMrCxz/Z5NTV7OQuts/lvMI3Lb8mw93YPU=
-Date: Sat, 28 Nov 2026 19:02:41 -0800
-To: mm-commits@vger.kernel.org,willy@infradead.org,viro@zeniv.linux.org.uk,
-	tom.leiming@gmail.com,tj@kernel.org,shakeel.butt@linux.dev,
-	roman.gushchin@linux.dev,qi.zheng@linux.dev,muchun.song@linux.dev,
-	mhocko@kernel.org,ljs@kernel.org,jack@suse.cz,hch@lst.de,hannes@cmpxchg.org,
-	gthelen@google.com,greg@kroah.com,david@kernel.org,chris@chrisdown.name,
-	brauner@kernel.org,axboe@kernel.dk,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1795921480;
+	bh=N5xDjAJ0JorD6OjssrhHovBVdoz4SxHgSEe7VtSOSzE=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=kBOmMqgkASCtz6F1Gogg6UzLgbwen8HyyroKfDRJXhRloXmbL5opwUBHLhgeCuLHu
+	 mwJJnKUA83CplW6aTpVYbtDnnYcktEA0lcGbka3WBlK2uVCIsB8yyrGxnz6dJ6Vfce
+	 7e41oY8cRu2TdzjzwO7iFFXHbZ1VjyEI2wBcalh4=
+Date: Sat, 28 Nov 2026 19:04:40 -0800
+To: mm-commits@vger.kernel.org,listdansp@mail.ru,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: + mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch added to mm-new branch
-Message-Id: <20261129030242.00C211F000C1@smtp.kernel.org>
+In-Reply-To: <20261128004018.135865-1-listdansp@mail.ru>
+References: <20261128004018.135865-1-listdansp@mail.ru>
+Subject: + lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint.patch added to mm-nonmm-unstable branch
+Message-Id: <20261129030440.911EB1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,26 +54,15 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix
-has been added to the -mm mm-new branch.  Its filename is
-     mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+     Subject: lib: interval_tree_test: fix division by zero on a zero endpoint
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint.patch
 
-This patch will later appear in the mm-new branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -90,84 +77,84 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix
-Date: Sat Nov 28 07:00:09 PM PST 2026
+From: Danila Chernetsov <listdansp@mail.ru>
+Subject: lib: interval_tree_test: fix division by zero on a zero endpoint
+Date: Sat, 28 Nov 2026 00:40:18 +0000
 
-update memcg_struct_check(), per Chris DOwn
+The test draws an interval endpoint with
 
+  last = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
+
+so last is in [0, max_endpoint), and then draws the start with
+
+  start = (prandom_u32_state(&rnd) >> 4) % last;
+
+When last is zero this is a division by zero. The result is undefined,
+and on x86 it triggers a divide error and causes a kernel oops during
+module initialization.
+
+Commit c1fff9794a16 ("lib: interval_tree_test: validate benchmark
+parameters") rejects max_endpoint values below 2, so the case where
+every endpoint is zero is already excluded. It does not prevent an
+individual draw from being zero. With max_endpoint=2 about half of the
+draws are zero, and with the default max_endpoint of ~0 it takes a
+shifted random value of zero, roughly 1 in 2^28 per draw.
+
+The same two-statement pattern is used in init() to generate the nodes
+and in intersection_range_check() and span_iteration_check() to
+generate search ranges, so all three are affected.
+
+The only interval whose last endpoint is 0 is the point [0, 0], and the
+tree allows start == last. When last is zero, use that point and skip
+the modulo. Behavior for last > 0 is unchanged.
+
+Found by Linux Verification Center (linuxtesting.org) with SVACE.
+
+Link: https://patch.msgid.link/20261128004018.135865-1-listdansp@mail.ru
+Fixes: a8ec14d4f6aa ("lib/interval_tree_test.c: allow users to limit scope of endpoint")
+Fixes: 82114e45131f ("lib/interval_tree: add test case for interval_tree_iter_xxx() helpers")
+Fixes: ccaf3efceefc ("lib/interval_tree: add test case for span iteration")
+Signed-off-by: Danila Chernetsov <listdansp@mail.ru>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Chris Down <chris@chrisdown.name>
-Cc: Al Viro <viro@zeniv.linux.org.uk>
-Cc: Christian Brauner (Amutable) <brauner@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Greg Kroah-Hartman <greg@kroah.com>
-Cc: Greg Thelen <gthelen@google.com>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Ming Lei <tom.leiming@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Tejun Heo <tj@kernel.org>
 
- mm/memcontrol.c |    2 ++
- 1 file changed, 2 insertions(+)
+ lib/interval_tree_test.c |    9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
---- a/mm/memcontrol.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix
-+++ a/mm/memcontrol.c
-@@ -5929,6 +5929,8 @@ static void __init memcg_struct_check(vo
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
- 				      peaks_lock);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
-+				      wb_wait_skip);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
- 				      events_file);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
- 				      events_local_file);
+--- a/lib/interval_tree_test.c~lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint
++++ a/lib/interval_tree_test.c
+@@ -48,7 +48,8 @@ static void init(void)
+ 
+ 	for (i = 0; i < nnodes; i++) {
+ 		u32 b = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
+-		u32 a = (prandom_u32_state(&rnd) >> 4) % b;
++		/* A zero endpoint is the point [0, 0], not a divisor. */
++		u32 a = b ? (prandom_u32_state(&rnd) >> 4) % b : 0;
+ 
+ 		nodes[i].start = a;
+ 		nodes[i].last = b;
+@@ -165,7 +166,8 @@ static int intersection_range_check(void
+ 				last = ULONG_MAX;
+ 			} else {
+ 				last = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
+-				start = (prandom_u32_state(&rnd) >> 4) % last;
++				/* A zero endpoint is the point [0, 0], not a divisor. */
++				start = last ? (prandom_u32_state(&rnd) >> 4) % last : 0;
+ 			}
+ 
+ 			/* Walk nodes to mark intersection nodes */
+@@ -272,7 +274,8 @@ static int span_iteration_check(void)
+ 				last = ULONG_MAX;
+ 			} else {
+ 				last = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
+-				start = (prandom_u32_state(&rnd) >> 4) % last;
++				/* A zero endpoint is the point [0, 0], not a divisor. */
++				start = last ? (prandom_u32_state(&rnd) >> 4) % last : 0;
+ 			}
+ 
+ 			mas_span.first_index = start;
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from listdansp@mail.ru are
 
-mm-vma-drop-mm-asynchronously-in-vma_start_read-fix.patch
-mm-vma-drop-mm-asynchronously-in-vma_start_read-fix-2.patch
-kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
-selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
-selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test-fix.patch
-selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix.patch
-selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
-lib-test_xarray-check-unused-spare-node-after-range-creation.patch
-mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio-fix.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
-mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats-fix.patch
-mm-prevent-pre-content-bypass-through-mremap-and-remap_file_pages.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-0.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-1.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-2.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-3.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-4.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-5.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-6.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-7.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-ocfs2-unregister-the-jbd2-shrinker-before-journal-shutdown.patch
-ipc-msg-clamp-negative-msg_info-usage-counts.patch
-squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
-ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
-selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
-lib-asn1_encoder-fix-encoding-of-zero-oid-components.patch
-scripts-bloat-o-meter-describe-output-fields-in-help-text-fix.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint.patch
 
