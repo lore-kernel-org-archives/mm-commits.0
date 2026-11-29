@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795919168;
-	b=SfMB0vQAgSckgxqMyKg4wQZV2AwVX+wEL+yIBUAt/nO8OFX04/fg2ol90gTJExr38xo6
-	 lDZx4sLUT/GGeZtaRsRQCJOy+KgpR+qotNOXxFChTQQGVHBe5kDM+fZxXkwjMLihoF2Fv
-	 eRhwZ69Lh55/nlIY5dWnfeR0qpZ57C57kPn9j0r/F3vWmtYIbNZRNZCsINmU7UHPuQ9nR
-	 ue1j5OKm0SNga3Jyq19nFLWk6MfjRupLENHaxGl9lXqRXS6gTW0ch9variSAMcD1m0mHe
-	 zHDaYjFopJ88jFRaDl4ifl16wpDijm4bLfmNY/vu7vN4YNdnXulgnwELzTdXJUN9QQA==
+	t=1795919170;
+	b=P2HIh+nF9aqhMGbwHlunuP7VsnwwFJGVy/YW8yiPidqub89zaHSul5znRpfDAGumfi90
+	 /qBvEsapi3iK+Fgx4BegU3zSdJh9bMcwdC6AXUxoMUowsP64Y5kZNSFler5Q1RliDfqs3
+	 ysmi5pgbqjs8x0o2Z40Iht3B5DUFRvPizc8Whj4bLoqIn//Xatcs/d7AmaZfW2s92RyOL
+	 7EsLEhFzWYLxLm5ckWDzFUoNU4BJS3h3tp73Agl88PgsPNgisuHnNtGIQ24AvFzlcBT2y
+	 NF4mXewv7UaTRmLHXDePXi53A3vBpXF7AqF0iM5Rw88Rgj0sZhMvy0C56DgOUxVUO2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795919168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795919170;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=AYjhmconBTG8LRNqwotJl2ww73EXkeD7o3ipBsj6n9w=;
-	b=RbPxja2pPD/FL+GQG/Ee1Ay23dmf+mI1pUoCzbK977xkDdZojIm9FlrDCHEEzOJL0gZk
-	 qmB/BRMrER42hkK+PlhULXfZWwsecvf+Hpc9W+Mbpw5rtxz1kR/QQ/YKHva3hSog7stpv
-	 pNkb/QLPnca7ksi8kMSxJJg5gdZ5XTdV6caYoo7TqIi3PyReVRtB+9yuQbMjXT6xTYrFh
-	 RWtFRnJ+WXq08D6Z9gTJbupcIthaVsYihDdW4VRgkE1TaxcfYaiOk888tVZb76EE/PXQu
-	 ZOyQSV+U8z4e8ImM2tvZ1k0ROaFps2rPkUH59lg9/s229B6oe6rz70G3UuyKlhmSuSg==
+	bh=boyqzV4j3QvoyzCeQgAiO/IPyU3e8LvBy8SxAIxpwB0=;
+	b=lXC+Fgc44HgsINECOYY+VOXJwmNLXB3eTmpvHGJbX5IVAgxBQzwZfRY5fb4OzshHlpLe
+	 zrmcUEZi23pwwDvf2qQzhsluEPD0SZoEz/vBiCBfel+QKS2yadK5hmDNSDSiUrbZq3GUS
+	 9AyXwT6hIlX7mlEE+uALfzCZLgzWvy8EpvIMpo48Kws7aBTvpz7gnqnvvMJKBhQkwOyNy
+	 shlV+ttlzmLZLuj1uUhd9uLmfltarzmdP8c8w+8P4i5+9tVwH9FZEc9y1BLkUxKLTdcfY
+	 3oe57fLa/7GTVamJpJkm5B9r9Q0gdouVL4RCboAp65wY+DCyGUtzUhDVTJSN6wLdiUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zIEcpoyn;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=M4ANsX0k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543EB606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 02:26:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D378C606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 02:26:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zIEcpoyn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7E1D1F000C1;
-	Sun, 29 Nov 2026 02:26:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=M4ANsX0k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C53C1F00898;
+	Sun, 29 Nov 2026 02:26:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795919168;
-	bh=AYjhmconBTG8LRNqwotJl2ww73EXkeD7o3ipBsj6n9w=;
+	d=linux-foundation.org; s=korg; t=1795919170;
+	bh=boyqzV4j3QvoyzCeQgAiO/IPyU3e8LvBy8SxAIxpwB0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=zIEcpoyn0fPigB+NMsRbQDDRYbweybS4wpuxQKqIyMdqR8zBX8W5AZzDm3ccLj/np
-	 /N40BEnWpCTBCwwCxA+cuwMA3N47OjxsdbMAGVfA3Uhgsy+lkh/jvHZEIAvROTVQ1F
-	 op9DWVcr6daWnnBRyjp1I8DhEYg/+IENWYAyUL4s=
-Date: Sat, 28 Nov 2026 18:26:07 -0800
+	b=M4ANsX0kUZlUMECjYdAjCWLILw4gbyzguxaZUqq2sR5i216bQzv8hK5u/SxGpMluo
+	 iRCzqAsWEklDSbMvhR9xnJJ+pWN0BUckbNEiEMQvpZjLk0PaVLHfOduOgSmXdIyWtZ
+	 t03BgTGQy5gtmARzDJmme7XkLad+2prm/vsHdFUs=
+Date: Sat, 28 Nov 2026 18:26:09 -0800
 To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
 	stephen.smalley.work@gmail.com,shakeel.butt@linux.dev,rppt@kernel.org,
 	pfalcato@suse.de,peterz@infradead.org,paul@paul-moore.com,oleg@redhat.com,
@@ -47,10 +47,10 @@ To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
 	alexander.shishkin@linux.intel.com,adrian.hunter@intel.com,acme@kernel.org,
 	david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261128-cow_pfnmap_pgoff-v1-1-ad3733299f24@kernel.org>
-References: <20261128-cow_pfnmap_pgoff-v1-1-ad3733299f24@kernel.org>
-Subject: + uprobes-skip-mappings-not-managed-by-core-mm.patch added to mm-new branch
-Message-Id: <20261129022607.E7E1D1F000C1@smtp.kernel.org>
+In-Reply-To: <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
+References: <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
+Subject: + mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch added to mm-new branch
+Message-Id: <20261129022610.4C53C1F00898@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -62,12 +62,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: uprobes: skip mappings not managed by core mm
+     Subject: mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
 has been added to the -mm mm-new branch.  Its filename is
-     uprobes-skip-mappings-not-managed-by-core-mm.patch
+     mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/uprobes-skip-mappings-not-managed-by-core-mm.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -97,88 +97,40 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: uprobes: skip mappings not managed by core mm
-Date: Sat, 28 Nov 2026 23:15:10 +0100
+Subject: mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
+Date: Sat, 28 Nov 2026 23:15:11 +0100
 
-Patch series "mm: don't leak PFNs of CoW PFNMAP mappings to user space".
+remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
+first PFN of the range in CoW mappings, such that __vm_normal_page() can
+reliably identify CoW'ed anon folios without arch support for pte_special.
 
-remap_pfn_range() stores the first PFN of CoW mappings in vm_pgoff, which
-is exposed to user space as the file offset, for example through
-/proc/pid/maps. Ever since commit 8be71e1ba093 ("selinux: mark status and
-policy inodes as immutable, drop status mmap write checks"), this exposes
-the PFN of the selinux status page to any process. Let's store it in the
-anon page offset instead.
+However, vm_pgoff is also exposed to user space as the file offset,
+through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
+and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
+reports PFNs to CAP_SYS_ADMIN.
 
-In patch #1, we teach uprobes to skip any mappings not managed by core
-mm. So far, uprobes only skipped CoW PFNMAP mappings by accident,
-because the lookup by file offset did not find them. This also fixes
-existing issues with VM_MIXEDMAP mappings, such as cramfs XIP files.
+Consequently, such mappings can leak physical addresses to user space. In
+particular, since commit 8be71e1ba093 ("selinux: mark status and policy
+inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
+mapping of /sys/fs/selinux/status can leak PFNs that way.
 
-In patch #2, we then stop storing the PFN of CoW PFNMAP mappings in
-vm_pgoff and instead store it in the anon page offset that Lorenzo
-introduced recently. In contrast to vm_pgoff, the anon page offset is
-never exposed to user space.
+We don't want to expose the PFNs of mapped pages to user space.
 
-As a side effect, such mappings are now found in the i_mmap tree by
-their file offset, and cramfs direct mappings no longer report the
-physical address in /proc/pid/maps.
+Now that we have the anon page offset per VMA, let's fix it by storing
+the PFN in there instead. That value is never exported to user space.
 
-In ran targeted tests (PFN leak, CoW behavior, fork, mremap) on x86-64 and
-32bit arm (without LPAE -> no pte_special() support) and selftests on
-x86-64.
+We already handle the anon page offset properly during VMA splits etc.
+Only copy_vma() must be taught to not reset it for unmergeable VMAs,
+which includes any PFNMAP mappings.
 
+This has medium urgency. Do not CC stable, as backports would be tricky
+either way and not worth it.
 
-This patch (of 2):
-
-Uprobe writes breakpoints and updates the reference counters of SDT
-markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
-cannot access the parts of VM_MIXEDMAP mappings that are not backed by
-"struct page".
-
-However, valid_vma() and valid_ref_ctr_vma() never excluded such
-mappings. For example, cramfs XIP file mappings use either
-remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
-enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
-enabled before such a mapping appeared fails with -EFAULT as well,
-leaking the uprobe.
-
-Further, since commit 83e3dc9a5d4d ("uprobes: simplify
-find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
-the VMA flags, assuming that a trap instruction in a VMA implies that we
-installed a breakpoint there. But we never install breakpoints into
-some VMAs, such as MAP_SHARED mappings. If the file itself contains a
-trap instruction at the offset of a uprobe, executing it in such a VMA
-will find the uprobe, and instead of delivering SIGTRAP, we let the task
-loop on that trap instruction forever.
-
-Let's fix it by only considering VMAs managed by core mm, using
-vma_is_mm_managed().
-
-Move the existing VMA flag checks in valid_vma() into a new helper
-valid_vma_flags(), and call vma_is_mm_managed() from there.
-
-Then, check valid_vma() also in find_active_uprobe_rcu(), and
-valid_vma_flags() in find_active_uprobe_speculative(), essentially
-reverting 83e3dc9a5d4d.
-
-In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
-valid_vma_flags() would be wrong as we don't need exec permissions.
-
-vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
-covers VM_IO mappings as well for anything we would probe. For example,
-remap_pfn_range() sets VM_IO together with VM_PFNMAP.
-
-This has low urgency and is likely not stable-worthy.
-
-Link: https://lore.kernel.org/20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org
-Link: https://patch.msgid.link/20261128-cow_pfnmap_pgoff-v1-1-ad3733299f24@kernel.org
-Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
-Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
+Link: https://patch.msgid.link/20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org
+Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Chris Mason <mason@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Ingo Molnar <mingo@redhat.com>
 Cc: Arnaldo Carvalho de Melo <acme@kernel.org>
@@ -190,6 +142,8 @@ Cc: Ian Rogers <irogers@google.com>
 Cc: Adrian Hunter <adrian.hunter@intel.com>
 Cc: James Clark <james.clark@linaro.org>
 Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Andrii Nakryiko <andrii@kernel.org>
 Cc: Nicolas Pitre <nico@fluxnic.net>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
@@ -204,76 +158,217 @@ Cc: Jan Kara <jack@suse.cz>
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
 Cc: Paul Moore <paul@paul-moore.com>
 
- kernel/events/uprobes.c |   30 ++++++++++++++++++++----------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+ fs/cramfs/inode.c               |    7 ---
+ include/linux/mm.h              |   10 +++--
+ mm/memory.c                     |   55 ++++++++++++++----------------
+ mm/vma.c                        |    6 +--
+ mm/vma.h                        |    3 -
+ tools/testing/vma/include/dup.h |    3 +
+ 6 files changed, 41 insertions(+), 43 deletions(-)
 
---- a/kernel/events/uprobes.c~uprobes-skip-mappings-not-managed-by-core-mm
-+++ a/kernel/events/uprobes.c
-@@ -124,6 +124,22 @@ static void uprobe_warn(struct task_stru
- 	pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
- }
+--- a/fs/cramfs/inode.c~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/fs/cramfs/inode.c
+@@ -402,12 +402,7 @@ static int cramfs_physmem_mmap(struct fi
+ 	}
  
-+static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
-+{
-+	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-+					     VMA_MAYSHARE_BIT);
-+
-+	/* We can only write breakpoints to mappings managed by core mm. */
-+	if (!vma_is_mm_managed(vma))
-+		return false;
-+
-+	if (is_register)
-+		vma_flags_set(&forbidden, VMA_WRITE_BIT);
-+
-+	return vma_test(vma, VMA_MAYEXEC_BIT) &&
-+	       !vma_test_any_mask(vma, forbidden);
-+}
-+
- /*
-  * valid_vma: Verify if the specified vma is an executable vma
-  * Relax restrictions while unregistering: vm_flags might have
-@@ -134,14 +150,7 @@ static void uprobe_warn(struct task_stru
-  */
- static bool valid_vma(struct vm_area_struct *vma, bool is_register)
- {
--	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
--					     VMA_MAYSHARE_BIT);
--
--	if (is_register)
--		vma_flags_set(&forbidden, VMA_WRITE_BIT);
--
--	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
--		!vma_test_any_mask(vma, forbidden);
-+	return vma->vm_file && valid_vma_flags(vma, is_register);
- }
- 
- static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
-@@ -287,6 +296,7 @@ static bool valid_ref_ctr_vma(struct upr
- 
- 	return uprobe->ref_ctr_offset &&
- 		vma->vm_file &&
-+		vma_is_mm_managed(vma) &&
- 		file_inode(vma->vm_file) == uprobe->inode &&
- 		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
- 		vma->vm_start <= vaddr &&
-@@ -2449,7 +2459,7 @@ static struct uprobe *find_active_uprobe
- 	 * that whatever we speculatively found is correct
+ 	if (pages == vma_pages(vma)) {
+-		/*
+-		 * The entire vma is mappable. remap_pfn_range() will
+-		 * make it distinguishable from a non-direct mapping
+-		 * in /proc/<pid>/maps by substituting the file offset
+-		 * with the actual physical address.
+-		 */
++		/* The entire vma is mappable. */
+ 		ret = remap_pfn_range(vma, vma->vm_start, address >> PAGE_SHIFT,
+ 				      pages * PAGE_SIZE, vma->vm_page_prot);
+ 	} else {
+--- a/include/linux/mm.h~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/include/linux/mm.h
+@@ -1766,7 +1766,8 @@ static inline bool vma_flags_can_merge(c
+ 	 * mapping not embodied in any attribute of the VMA.
+ 	 *
+ 	 * Additionally, private (CoW) PFN maps encode the source PFN of the
+-	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
++	 * range in the anonymous page offset, which may otherwise cause
++	 * spurious merges.
  	 */
- 	vm_file = READ_ONCE(vma->vm_file);
--	if (!vm_file)
-+	if (!vm_file || !valid_vma_flags(vma, false))
- 		return NULL;
+ 	if (!vma_flags_is_mm_backed(flags))
+ 		return false;
+@@ -4625,8 +4626,7 @@ static inline unsigned long vma_pages(co
+  * If @vma is a MAP_PRIVATE file-backed mapping, then this returns the
+  * page offset within the file.
+  *
+- * Edge cases: nommu does not abide by these and CoW MAP_PRIVATE-pfnmap regions
+- * have their page offset set to the first PFN in the range.
++ * Edge cases: nommu does not abide by these.
+  *
+  * Returns: The page offset of the start of @vma.
+  */
+@@ -4680,6 +4680,10 @@ static inline pgoff_t vma_last_pgoff(con
+  * This value is used for tracking MAP_PRIVATE file-backed mappings by their
+  * anonymous page offset.
+  *
++ * Edge cases: unmergeable VMAs keep their anonymous page offset when moved
++ * while unfaulted, and CoW MAP_PRIVATE-pfnmap regions have it set to the
++ * first PFN in the range.
++ *
+  * Returns: The anonymous page offset of the start of @vma.
+  */
+ static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
+--- a/mm/memory.c~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/mm/memory.c
+@@ -687,10 +687,11 @@ static void print_bad_pte(struct vm_area
+  *
+  * The way we recognize COWed pages within VM_PFNMAP mappings is through the
+  * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
+- * set, and the vm_pgoff will point to the first PFN mapped: thus every special
+- * mapping will always honor the rule
++ * set, and the anonymous page offset will point to the first PFN mapped: thus
++ * every special mapping will always honor the rule
+  *
+- *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
++ *	pfn_of_page == vma_start_anon_pgoff(vma) +
++ *		       ((addr - vma->vm_start) >> PAGE_SHIFT)
+  *
+  * And for normal mappings this is false.
+  *
+@@ -745,13 +746,11 @@ static inline struct page *__vm_normal_p
+ 				if (!pfn_valid(pfn))
+ 					return NULL;
+ 			} else {
+-				const pgoff_t index = linear_page_index(vma, addr);
+-
+ 				/* Only CoW'ed anon folios are "normal". */
+-				if (pfn == index)
+-					return NULL;
+ 				if (!vma_is_cow_mapping(vma))
+ 					return NULL;
++				if (pfn == linear_anon_page_index(vma, addr))
++					return NULL;
+ 			}
+ 		}
  
- 	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
-@@ -2479,7 +2489,7 @@ static struct uprobe *find_active_uprobe
- 	mmap_read_lock(mm);
- 	vma = vma_lookup(mm, bp_vaddr);
- 	if (vma) {
--		if (vma->vm_file) {
-+		if (valid_vma(vma, false)) {
- 			struct inode *inode = file_inode(vma->vm_file);
- 			loff_t offset = vaddr_to_offset(vma, bp_vaddr);
+@@ -3217,22 +3216,17 @@ static inline int remap_p4d_range(struct
+ 	return 0;
+ }
  
+-static int get_remap_pgoff(bool is_cow, unsigned long addr,
+-		unsigned long end, unsigned long vm_start, unsigned long vm_end,
+-		unsigned long pfn, pgoff_t *vm_pgoff_p)
++static int check_cow_pfnmap_range(unsigned long addr, unsigned long end,
++		unsigned long vm_start, unsigned long vm_end)
+ {
+ 	/*
+ 	 * There's a horrible special case to handle copy-on-write
+ 	 * behaviour that some programs depend on. We mark the "original"
+-	 * un-COW'ed pages by matching them up with "vma->vm_pgoff".
+-	 * See vm_normal_page() for details.
++	 * un-COW'ed pages by matching them up with the anonymous page
++	 * offset. See vm_normal_page() for details.
+ 	 */
+-	if (is_cow) {
+-		if (addr != vm_start || end != vm_end)
+-			return -EINVAL;
+-		*vm_pgoff_p = pfn;
+-	}
+-
++	if (addr != vm_start || end != vm_end)
++		return -EINVAL;
+ 	return 0;
+ }
+ 
+@@ -3370,17 +3364,18 @@ int remap_pfn_range_prepare(struct vm_ar
+ 	const struct mmap_action *action = &desc->action;
+ 	const unsigned long start = action->remap.start;
+ 	const unsigned long end = start + action->remap.size;
+-	const unsigned long pfn = action->remap.start_pfn;
+ 	const bool is_cow = vma_desc_is_cow_mapping(desc);
+ 	int err;
+ 
+ 	if (!range_in_vma_desc(desc, start, end))
+ 		return -EFAULT;
+ 
+-	err = get_remap_pgoff(is_cow, start, end, desc->start, desc->end, pfn,
+-			      &desc->pgoff);
+-	if (err)
+-		return err;
++	if (is_cow) {
++		err = check_cow_pfnmap_range(start, end, desc->start,
++					     desc->end);
++		if (err)
++			return err;
++	}
+ 
+ 	vma_desc_set_flags_mask(desc, VMA_REMAP_FLAGS);
+ 	return 0;
+@@ -3394,11 +3389,13 @@ static int remap_pfn_range_prepare_vma(s
+ 	const bool is_cow = vma_is_cow_mapping(vma);
+ 	int err;
+ 
+-	err = get_remap_pgoff(is_cow, addr, end, vma->vm_start, vma->vm_end,
+-			      pfn, &vma->vm_pgoff);
+-	if (err)
+-		return err;
+-
++	if (is_cow) {
++		err = check_cow_pfnmap_range(addr, end, vma->vm_start,
++					     vma->vm_end);
++		if (err)
++			return err;
++		vma_set_anon_pgoff(vma, pfn);
++	}
+ 	vma_set_flags_mask(vma, VMA_REMAP_FLAGS);
+ 	return 0;
+ }
+@@ -3436,6 +3433,8 @@ int remap_pfn_range_complete(struct vm_a
+ 	const unsigned long size = action->remap.size;
+ 	const pgprot_t prot = action->remap.pgprot;
+ 
++	if (vma_is_cow_mapping(vma))
++		vma_set_anon_pgoff(vma, pfn);
+ 	return do_remap_pfn_range(vma, start, pfn, size, prot);
+ }
+ 
+--- a/mm/vma.c~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/mm/vma.c
+@@ -2006,10 +2006,10 @@ struct vm_area_struct *copy_vma(struct v
+ 	VMG_VMA_STATE(vmg, &vmi, NULL, vma, addr, addr + len);
+ 
+ 	/*
+-	 * If a vma has not yet been faulted, update its anonymous pgoff to
+-	 * match the new location to increase its chance of merging.
++	 * If a vma has not yet been faulted and can merge, update its anonymous
++	 * pgoff to match the new location to increase its chance of merging.
+ 	 */
+-	if (!vma_has_anon_rmap(vma)) {
++	if (!vma_has_anon_rmap(vma) && vma_can_merge(vma)) {
+ 		anon_pgoff = addr >> PAGE_SHIFT;
+ 
+ 		if (vma_is_anonymous(vma)) {
+--- a/mm/vma.h~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/mm/vma.h
+@@ -290,8 +290,7 @@ static inline void assert_sane_pgoff(str
+ 		return;
+ 	/*
+ 	 * File-backed VMAs have arbitrary page offset (either page offset into
+-	 * file or for pfnmap the PFN of the start of the range or drivers may
+-	 * set arbitrary page offset).
++	 * file or drivers may set arbitrary page offset).
+ 	 */
+ 	if (!vma_is_anonymous(vma))
+ 		return;
+--- a/tools/testing/vma/include/dup.h~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/tools/testing/vma/include/dup.h
+@@ -1741,7 +1741,8 @@ static inline bool vma_flags_can_merge(c
+ 	 * mapping not embodied in any attribute of the VMA.
+ 	 *
+ 	 * Additionally, private (CoW) PFN maps encode the source PFN of the
+-	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
++	 * range in the anonymous page offset, which may otherwise cause
++	 * spurious merges.
+ 	 */
+ 	if (!vma_flags_is_mm_backed(flags))
+ 		return false;
 _
 
 Patches currently in -mm which might be from david@kernel.org are
