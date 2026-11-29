@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795940628;
-	b=yZ4Fx1zMfJs63gFfWvqr36XBY5Ve33+60vRCyzlVnmxwjmZsIJbQSC9xshwlnlRL8JDG
-	 A1KWZsKmxJbec2TVeDcq4/VAcbpxzZYiA9F5q5/gAyldSuswWtDrrYkDTb2pARSRQJoKv
-	 aZ1sAAC/CM+L5IfBJr85OadLFCUGq5iWaa7IFEXmZE/qnB1rmLAendfpfH0tBNBzzbUut
-	 70SgE0naI18Tah9rY2/kHtQIE316jliH1uqtmQKBPLHLeMSu1Hix2/cu57QyPT5mOCmLd
-	 VfqJmjjbt2JnqhkuPPC49mlX2fm6HoxyUFQt8ntDsAkWtUdYwEkktojzHZB5Ge/0gPA==
+	t=1795940631;
+	b=5XQQpDPCC8Xj5oNtqyO+kTqg2e9YvfmPLsmRXJuL5krCRe3Zl5nPuTF42wcmyHolH3z5
+	 MaLF07OyNMK9XNa6/hDuVdGUF6tp036/dAZx2c9G1xFqd+JYCKMerjZ+nFCFbXcf1Y2RT
+	 pj5bSUSOAp4hBhhoYQyLc0ijAm4X/AC5Ki/Gqbk+y4FPSI4rNm6qbku/lYAYjagjbXs79
+	 iaqCZyjmFtF7i3/uZ4xgtij9hA2TmwZFuPHfm4rcHdQJwAsmLnoZwPCHVTQwa12a1rB9Z
+	 2UuFRUPWGTByOSf5Annte7XCfkcXlSycWjv0hVAHIBTNR19y3HUtjGHz/gE2SxbIk4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795940628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795940631;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=jtxd8cMh8308ZA0ZwLd67J3eNdX3mpMXaz8758j4CZM=;
-	b=XzsNWEjg7+bf/H1MormeELEmjzdXcren2lID9YtLTOFGEFOQtBOZkNiDL+ZuGS0G9Qcm
-	 S3IneJNzjZHkLEstvnXMtBhrqs0p1A1iZMntdsy0qW5RL34n5kzWk0aM3D7//Ht2azxWM
-	 7lodltM6c6SQnK+qdViUBrm/u51Z22lTgm1C7L5BVy6cjyVIOq8zA1wQ9bRbjuG+8DO2G
-	 bcBkQbsJbn8PdS3mqSxCbxx7ueOCO22Kxv3ughGjd9PSigAIThsbGto0hZR//7ivm5++M
-	 L2p8trgZ+iFCwzaO8NTx/9aPXU0ULGDPCtYzmlE/PzeZz090N7onQS/DobzAkggm0RQ==
+	bh=tnEPBxwaKW/UT80TEk310682ILWcWZzjG9bcDENkFDs=;
+	b=VbpCHdKvv2cZGDJWMhq16UEfpjhAcUC7e+lEDd1Uvh4svW4YTtRC0PYqMYAa/c3HWKrn
+	 dvno2dlKIFUxFvQo9+OYY1bmf90F9L08o1oDZDrFNy8Q//4HrY3GSv5UE/06IsmllZzHu
+	 1msmg3qaRiHEULfjC8F5aizogrsQDheji91pdsg0lss8a7mtN+AywV4efJ24gVh2odEvW
+	 jDuLVPOi4W6NAJ4u8mAyfM1kN0yAsmf2BI7lzNTj2NRUGIgKpCUlbBFc4P/dB041FQKmI
+	 hqcj1cNqPbKDWJ8kgovvydYaKxt1AWs4HtUNHPJGRM4Uh+hpJvIXYj5Oqwx0Wdc1wcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zXGh8LjN;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dtJWlacw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC43606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 08:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B82606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 08:23:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zXGh8LjN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5541F00896;
-	Sun, 29 Nov 2026 08:23:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dtJWlacw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79411F00898;
+	Sun, 29 Nov 2026 08:23:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795940628;
-	bh=jtxd8cMh8308ZA0ZwLd67J3eNdX3mpMXaz8758j4CZM=;
+	d=linux-foundation.org; s=korg; t=1795940630;
+	bh=tnEPBxwaKW/UT80TEk310682ILWcWZzjG9bcDENkFDs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=zXGh8LjNTWqTNxXRItD8pw5WWVPNw3MVNRDxoklz1+xGP04HINUnxE6KOYZ8LUHuD
-	 9eVYY4FUlO6QV5hlm1pHpWXseudUaK1UVZjwfNLYKZkXCHfuZPQbGwCABGFrsQO3QY
-	 At+Uh5I6JnutdeEa1T3U6Vfpc9Dbs2ufSz0vF8zk=
-Date: Sun, 29 Nov 2026 00:23:47 -0800
+	b=dtJWlacwMbE3l08nhhp/pw0ITu629caZZQanRNDn3E3mYCEK3YIbLhQAhhxTxTS+h
+	 CcxZBkjaiudVdLA+Ah4/wIvF0DB060SJ9wbpEbZIdVznzQQpdEvFZTopn9H8JdJffd
+	 4njM9LwKVRlMIB5q7FUmutKZg2UKFlMuY8rqWm/g=
+Date: Sun, 29 Nov 2026 00:23:50 -0800
 To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,vbabka@kernel.org,shakeel.butt@linux.dev,ryncsn@gmail.com,
-	rppt@kernel.org,qi.zheng@linux.dev,mhocko@suse.com,liam@infradead.org,
-	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
+	weixugc@google.com,vbabka@kernel.org,shakeel.butt@linux.dev,rppt@kernel.org,
+	qi.zheng@linux.dev,mhocko@suse.com,liam@infradead.org,kasong@tencent.com,
+	hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
 	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
 	chenridong@xiaomi.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261127031110.1034854-2-ridong.chen@linux.dev>
-References: <20261127031110.1034854-2-ridong.chen@linux.dev>
-Subject: + mm-mglru-pass-a-seq-range-to-lru_gen_add_folio.patch added to mm-new branch
-Message-Id: <20261129082347.DF5541F00896@smtp.kernel.org>
+In-Reply-To: <20261127031110.1034854-3-ridong.chen@linux.dev>
+References: <20261127031110.1034854-3-ridong.chen@linux.dev>
+Subject: + mm-mglru-deactivate-anon-folios-into-the-oldest-generation.patch added to mm-new branch
+Message-Id: <20261129082350.B79411F00898@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,12 +59,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: pass a seq range to lru_gen_add_folio()
+     Subject: mm/mglru: deactivate anon folios into the oldest generation
 has been added to the -mm mm-new branch.  Its filename is
-     mm-mglru-pass-a-seq-range-to-lru_gen_add_folio.patch
+     mm-mglru-deactivate-anon-folios-into-the-oldest-generation.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-pass-a-seq-range-to-lru_gen_add_folio.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-deactivate-anon-folios-into-the-oldest-generation.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -94,63 +94,57 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Ridong Chen <chenridong@xiaomi.com>
-Subject: mm/mglru: pass a seq range to lru_gen_add_folio()
-Date: Fri, 27 Nov 2026 11:11:09 +0800
+Subject: mm/mglru: deactivate anon folios into the oldest generation
+Date: Fri, 27 Nov 2026 11:11:10 +0800
 
-Patch series "mm/mglru: deactivate anon folios into the oldest generation",
-v4.
+folio_deactivate() is used by MADV_COLD and DAMOS_LRU_DEPRIO to move a
+folio towards eviction.  lru_deactivate() does that by deleting the folio
+from its LRU list, clearing PG_active and PG_referenced, and adding it
+back with lruvec_add_folio().
 
-With MGLRU, folio_deactivate() puts anon folios that are not in the
-swap cache into max_seq - 1, the second youngest generation, so
-MADV_COLD and DAMOS_LRU_DEPRIO move them away from eviction instead of
-towards it.
+With MGLRU, lru_gen_folio_seq() places a swap-backed folio that is not in
+the swap cache, i.e.  an anon or shmem folio, into max_seq - 1, regardless
+of its refs.  So a folio that has aged into an older generation, e.g. 
+min_seq + 1, is moved to a younger generation instead, while PGDEACTIVATE
+is still counted.  Other folios go to an older generation with their refs
+cleared: the oldest one, or the second oldest if PG_workingset is set. 
+The ones that have PG_reclaim set and are dirty or under writeback also go
+to max_seq - 1.
 
-Patch 1 lets lru_gen_add_folio() take a [min_seq, max_seq] range for the
-target generation and renames "reclaiming" to "tail", as Kairui
-suggested. No functional change intended.
+As a result, MADV_COLD can make anon memory less likely to be reclaimed. 
+It can be reproduced with a single process in a memcg with swap enabled:
 
-Patch 2 uses it in lru_deactivate() to add the folio to the head of the
-oldest generation, which matches the classic LRU, as Barry suggested.
+  1) map two 64MB anon regions A and B, and fault in A;
+  2) age the memcg once through /sys/kernel/debug/lru_gen, then fault
+     in B, so that B is one generation younger than A;
+  3) apply MADV_COLD to B only, A is the control;
+  4) reclaim the size of one region from anon only:
+     echo "64M swappiness=max" > memory.reclaim;
+  5) count the swapped out pages of A and B from /proc/self/pagemap.
 
+B is expected to be swapped out instead of A.  Before this patch, B stays
+in its generation after MADV_COLD, so A is swapped out instead.  After it,
+B is moved to min_seq.  Three runs on mm-new with this patch:
 
-This patch (of 2):
+  A swapped out        B (MADV_COLD) swapped out
+  0 ~ 190 pages        16384 pages
 
-lru_gen_add_folio() and lru_gen_add_rejected_folio() are wrappers around
-__lru_gen_add_folio(), which can only raise the generation picked by
-lru_gen_folio_seq(), through scanned_seq. There is no way for a caller
-to lower it, e.g. to put a folio into the oldest generation without
-also adding it to the tail.
+Cap the generation to min_seq[type] for MGLRU, so that the folio is added
+to the head of the oldest generation.  This matches the classic LRU, which
+adds a deactivated folio to the head of the inactive list, and is where
+most file folios already go.  Folios that have PG_reclaim set and are
+dirty or under writeback are now placed there too, as the classic LRU puts
+them on the inactive list.  min_seq only advances under the LRU lock,
+which is held here.
 
-Let lru_gen_add_folio() take a range [min_seq, max_seq] that the target
-generation is capped to, and drop the two wrappers. MIN_SEQ_UNBOUNDED (0)
-and MAX_SEQ_UNBOUNDED (ULONG_MAX) mean no limit on that side. They leave
-the seq unchanged when capped to, so no special case is needed for them.
-move_folios_to_lru() passes scanned_seq + 1 as min_seq for rejected
-folios, as before.
-
-Also rename "reclaiming" to "tail", and make it only pick which end of
-the list the folio is added to. The generation is now only decided by
-lru_gen_folio_seq() and the range, so lru_gen_folio_seq() no longer
-needs the argument. The two callers that add to the tail of the oldest
-generation, lruvec_add_folio_tail() and fill_evictable() for inactive
-folios, pass min_seq[type] as max_seq instead.
-
-This does not change behavior. lru_gen_folio_seq() never returns a seq
-below min_seq[type], so capping it to min_seq[type] gives min_seq[type],
-which is what the old reclaiming branch resulted in. That branch was
-only skipped for active folios, and none of the callers that pass true
-add an active folio.
-
-No functional change intended.
-
-Link: https://lore.kernel.org/20261127031110.1034854-1-ridong.chen@linux.dev
-Link: https://patch.msgid.link/20261127031110.1034854-2-ridong.chen@linux.dev
+Link: https://patch.msgid.link/20261127031110.1034854-3-ridong.chen@linux.dev
+Fixes: 081488051d28 ("mm/mglru: fix underprotected page cache")
 Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Kairui Song <kasong@tencent.com>
 Suggested-by: Barry Song <baohua@kernel.org>
 Reviewed-by: Barry Song <baohua@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
@@ -164,184 +158,47 @@ Cc: Wei Xu <weixugc@google.com>
 Cc: Baoquan He <baoquan.he@linux.dev>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Yu Zhao <yuzhao@google.com>
-Cc: Kairui Song <ryncsn@gmail.com>
 
- include/linux/mm_inline.h |   57 +++++++++++++++++-------------------
- mm/vmscan.c               |   16 +++++-----
- 2 files changed, 36 insertions(+), 37 deletions(-)
+ mm/folio.c |   21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
---- a/include/linux/mm_inline.h~mm-mglru-pass-a-seq-range-to-lru_gen_add_folio
-+++ a/include/linux/mm_inline.h
-@@ -106,6 +106,10 @@ static __always_inline enum lru_list fol
- 	return lru;
+--- a/mm/folio.c~mm-mglru-deactivate-anon-folios-into-the-oldest-generation
++++ a/mm/folio.c
+@@ -599,6 +599,25 @@ static void lru_deactivate_file(struct l
+ 	}
  }
  
-+/* no limit on that side of the seq range for lru_gen_add_folio() */
-+#define MIN_SEQ_UNBOUNDED	0UL
-+#define MAX_SEQ_UNBOUNDED	ULONG_MAX
-+
- #ifdef CONFIG_LRU_GEN
- 
- static inline bool lru_gen_switching(void)
-@@ -299,8 +303,7 @@ static inline void lru_gen_update_size(s
- }
- 
- static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
--					      const struct folio *folio,
--					      bool reclaiming)
-+					      const struct folio *folio)
- {
- 	int gen;
- 	int type = folio_is_file_lru(folio);
-@@ -320,8 +323,6 @@ static inline unsigned long lru_gen_foli
- 	 */
- 	if (folio_test_active(folio))
- 		gen = MIN_NR_GENS - folio_test_workingset(folio);
--	else if (reclaiming)
--		gen = MAX_NR_GENS;
- 	else if ((!folio_is_file_lru(folio) && !folio_test_swapcache(folio)) ||
- 		 (folio_test_reclaim(folio) &&
- 		  (folio_test_dirty(folio) || folio_test_writeback(folio))))
-@@ -332,8 +333,14 @@ static inline unsigned long lru_gen_foli
- 	return max(READ_ONCE(lrugen->max_seq) - gen + 1, READ_ONCE(lrugen->min_seq[type]));
- }
- 
--static inline bool __lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
--		unsigned long scanned_seq, bool reclaiming)
-+/*
-+ * Cap the seq to [min_seq, max_seq], see MIN_SEQ_UNBOUNDED and
-+ * MAX_SEQ_UNBOUNDED for no limit. tail only picks which end of the list
-+ * the folio is added to.
-+ */
-+static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
-+				     unsigned long min_seq, unsigned long max_seq,
-+				     bool tail)
- {
- 	unsigned long seq;
- 	unsigned long flags;
-@@ -347,9 +354,9 @@ static inline bool __lru_gen_add_folio(s
- 	if (folio_test_unevictable(folio) || !lrugen->enabled)
- 		return false;
- 
--	seq = lru_gen_folio_seq(lruvec, folio, reclaiming);
--	if (scanned_seq != -1UL)
--		seq = max(seq, min(scanned_seq + 1, lrugen->max_seq));
-+	seq = lru_gen_folio_seq(lruvec, folio);
-+	seq = max(seq, min(min_seq, lrugen->max_seq));
-+	seq = min(seq, max_seq);
- 	gen = lru_gen_from_seq(seq);
- 	flags = (gen + 1UL) << LRU_GEN_PGOFF;
- 	/* see the comment on MIN_NR_GENS about PG_active */
-@@ -357,7 +364,7 @@ static inline bool __lru_gen_add_folio(s
- 
- 	lru_gen_update_size(lruvec, folio, -1, gen);
- 	/* for folio_rotate_reclaimable() */
--	if (reclaiming)
-+	if (tail)
- 		list_add_tail(&folio->lru, &lrugen->folios[gen][type][zone]);
- 	else
- 		list_add(&folio->lru, &lrugen->folios[gen][type][zone]);
-@@ -365,17 +372,6 @@ static inline bool __lru_gen_add_folio(s
- 	return true;
- }
- 
--static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio, bool reclaiming)
--{
--	return __lru_gen_add_folio(lruvec, folio, -1UL, reclaiming);
--}
--
--static inline bool lru_gen_add_rejected_folio(struct lruvec *lruvec, struct folio *folio,
--		unsigned long scanned_seq)
--{
--	return __lru_gen_add_folio(lruvec, folio, scanned_seq, false);
--}
--
- static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio, bool reclaiming)
- {
- 	unsigned long flags;
-@@ -429,13 +425,9 @@ static inline bool lru_gen_in_fault(void
- 	return false;
- }
- 
--static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio, bool reclaiming)
--{
--	return false;
--}
--
--static inline bool lru_gen_add_rejected_folio(struct lruvec *lruvec, struct folio *folio,
--		unsigned long scanned_seq)
-+static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
-+				     unsigned long min_seq, unsigned long max_seq,
-+				     bool tail)
- {
- 	return false;
- }
-@@ -459,7 +451,7 @@ void lruvec_add_folio(struct lruvec *lru
- 
- 	VM_WARN_ON_ONCE_FOLIO(!folio_matches_lruvec(folio, lruvec), folio);
- 
--	if (lru_gen_add_folio(lruvec, folio, false))
-+	if (lru_gen_add_folio(lruvec, folio, MIN_SEQ_UNBOUNDED, MAX_SEQ_UNBOUNDED, false))
- 		return;
- 
- 	update_lru_size(lruvec, lru, folio_zonenum(folio),
-@@ -475,8 +467,13 @@ void lruvec_add_folio_tail(struct lruvec
- 
- 	VM_WARN_ON_ONCE_FOLIO(!folio_matches_lruvec(folio, lruvec), folio);
- 
--	if (lru_gen_add_folio(lruvec, folio, true))
 +#ifdef CONFIG_LRU_GEN
-+	/* the tail of the LRU is the tail of the oldest gen */
-+	if (lru_gen_add_folio(lruvec, folio, MIN_SEQ_UNBOUNDED,
-+			      READ_ONCE(lruvec->lrugen.min_seq[folio_is_file_lru(folio)]),
-+			      true))
- 		return;
++/* with MGLRU, add the folio to the head of the oldest generation */
++static inline void lruvec_add_deactivated_folio(struct lruvec *lruvec,
++						struct folio *folio)
++{
++	int type = folio_is_file_lru(folio);
++	unsigned long seq = lruvec->lrugen.min_seq[type];
++
++	if (!lru_gen_add_folio(lruvec, folio, MIN_SEQ_UNBOUNDED, seq, false))
++		lruvec_add_folio(lruvec, folio);
++}
++#else
++static inline void lruvec_add_deactivated_folio(struct lruvec *lruvec,
++						struct folio *folio)
++{
++	lruvec_add_folio(lruvec, folio);
++}
 +#endif
++
+ static void lru_deactivate(struct lruvec *lruvec, struct folio *folio)
+ {
+ 	long nr_pages = folio_nr_pages(folio);
+@@ -609,7 +628,7 @@ static void lru_deactivate(struct lruvec
+ 	lruvec_del_folio(lruvec, folio);
+ 	folio_clear_active(folio);
+ 	folio_clear_referenced(folio);
+-	lruvec_add_folio(lruvec, folio);
++	lruvec_add_deactivated_folio(lruvec, folio);
  
- 	update_lru_size(lruvec, lru, folio_zonenum(folio),
- 			folio_nr_pages(folio));
---- a/mm/vmscan.c~mm-mglru-pass-a-seq-range-to-lru_gen_add_folio
-+++ a/mm/vmscan.c
-@@ -1978,7 +1978,8 @@ static unsigned int move_folios_to_lru(s
- 		    !folio_test_referenced(folio) &&
- 		    folio_ref_count(folio) == folio_expected_ref_count(folio))
- 			lruvec_add_folio_tail(lruvec, folio);
--		else if (seq == -1UL || !lru_gen_add_rejected_folio(lruvec, folio, seq))
-+		else if (seq == -1UL ||
-+			 !lru_gen_add_folio(lruvec, folio, seq + 1, MAX_SEQ_UNBOUNDED, false))
- 			lruvec_add_folio(lruvec, folio);
- 
- 		nr_pages = folio_nr_pages(folio);
-@@ -5577,10 +5578,11 @@ static bool fill_evictable(struct lruvec
- 		while (!list_empty(head)) {
- 			bool success;
- 			struct folio *folio;
-+			unsigned long max_seq;
- 
- 			/*
- 			 * lru_gen_add_folio() uses list_add_tail() rather
--			 * than list_add() when reclaiming is true.  Match
-+			 * than list_add() when tail is true.  Match
- 			 * its ordering to avoid cold/hot inversion.
- 			 */
- 			if (active)
-@@ -5594,11 +5596,11 @@ static bool fill_evictable(struct lruvec
- 			VM_WARN_ON_ONCE_FOLIO(folio_lru_gen(folio) != -1, folio);
- 
- 			lruvec_del_folio(lruvec, folio);
--			/*
--			 * Borrow reclaiming=true to place inactive folios in
--			 * the older gens.
--			 */
--			success = lru_gen_add_folio(lruvec, folio, !active);
-+			/* inactive folios go to the tail of the oldest gen */
-+			max_seq = active ? MAX_SEQ_UNBOUNDED :
-+				  READ_ONCE(lruvec->lrugen.min_seq[type]);
-+			success = lru_gen_add_folio(lruvec, folio, MIN_SEQ_UNBOUNDED,
-+						    max_seq, !active);
- 			VM_WARN_ON_ONCE(!success);
- 
- 			if (!--remaining)
+ 	__count_vm_events(PGDEACTIVATE, nr_pages);
+ 	count_memcg_events(lruvec_memcg(lruvec), PGDEACTIVATE, nr_pages);
 _
 
 Patches currently in -mm which might be from chenridong@xiaomi.com are
