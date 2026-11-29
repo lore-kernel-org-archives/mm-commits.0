@@ -1,48 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984007;
-	b=x4pWmdiAL9VtyxRYgk5yOhOihlYODTuv2AVJ55TQ7rQWo+bVwdaX4+iiAkacFDatxtg1
-	 u5k+SwnICiC5obLT5jUPKMij/dS7l7W0YFAj0TRttJ5/vdL3KlL2MVSx2QMB//YbRcclP
-	 BdoTdzpYo/3N0CbbKE3Rv7srymHyiJV9ja9FIJckaWPxd7UO6tc5V9eJ38ViyirLFFcel
-	 Dj5HJWD1lhwA6OmZhEYKRgwgYIVNOSrYvLd5+W/FglDZ2tdeOy6b0IvreInydVwVJD5ri
-	 EIUlGFVACy+UVqjPTSmvbt2g5Sgw/ZehpYuH16lB7azLdLa9JMq0Se/O8K41Efq2HKw==
+	t=1795986959;
+	b=Iy/hV+Gj0dBkzklsNXs4JBLwlzbhMYOJZ/iRw/CCB7qBj0zmW/PdN/6N3flAuar1Frao
+	 mHssBX6MJZV52pt2+yaqsotEdSQ8iknyf6Qdiz0S+e+BacRmdAphK0Ecq/za8nA2ytqLk
+	 oxAZEwhB+g7ZGvCiPyoJa16TYKrWetsNU25ci4EeV+3hgPUbn2dGqteM2oPbY/1sYiYDb
+	 0of+I/5MskNWlFC27+tPHG43B0WILHxOEvkhrI5y5jH5RtLPZTMP/0KD4jpIpvt1UiuB+
+	 oPuc+9wVhGYCzec075kcHifvSX+NNNcYoFCUyGAZetmF7hO8TiMSPceHFd8zORCNYMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986959;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=i0bhV096pMlKH+7pIIrsWcDmfNmZuGihq8PMO9Kh7K4=;
-	b=xhjyZPQr7nmqx992qjyUxPkD+85SKHilIHzYToTBuwo4tGmWdy80qifvse1NpElac6iL
-	 h4PVeZC7aS6hppep0tFOaBj0ZrUMY/b+Rb+InXuNU72fz8IgzbQa4yXMwVVHHmUln/ok7
-	 LjwyXsHT2eFlKKSlnIA6GvMYV8GzVB7CvAP6gFCewp0nPWOgDruSzq9TOZ+rec1kL7hN+
-	 RaAgGiwiZtF9bUU2hglc6Q22Jd3zEC+pNERcE8q8ABzCRNh90LUyTSiFS33tnIF3HfFj/
-	 qSBvxm6bcS1xclY8WCe7rZojiOoNnoKTuYP5Eb7Jlh8RJ2rpTbIV73KcGSQt/usf6QA==
+	bh=porC+Ldj8MTfNsPJEfSG3E3KEzkVfV76kZhO+CZd6KU=;
+	b=pHBGu0ajDzcMJ8xcP/PPiLeH+CMJsBO8vOOWetEvarc6r6MmA8E0vSsUB+VL++0CxgwZ
+	 NHpkU3rUUh3IC6BOFL44HvQY8385iFMpYQ8+hCUfSJ1LQFMcumwm6XGWxWEeptqfmuWfi
+	 CjNBm+t48POHLX/iOUKg0q0GW1fKNCnJpzMpEGCDf0t1tFqDO1meU8Ad16wMLC5Lp4Ja4
+	 zgEe9BS2dRaPJBpAgwWrBOiOmYLWyLq3QYI9weaJ5Y29/XTYJ5iMWQUtL8eUcq138+Qd1
+	 xtzEJmfP8Uy6rGkJf4bT9EXMmyNTJGMCsnuR+C34EwR/0sflNB0Tw+uvuM9SQwuAwzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oFdR2FcZ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=t6X3pMnX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34316606A327
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C918606A31C;
+	Sun, 29 Nov 2026 21:15:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oFdR2FcZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F911F00924;
-	Sun, 29 Nov 2026 20:26:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=t6X3pMnX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0848F1F00896;
+	Sun, 29 Nov 2026 21:15:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795984006;
-	bh=i0bhV096pMlKH+7pIIrsWcDmfNmZuGihq8PMO9Kh7K4=;
+	d=linux-foundation.org; s=korg; t=1795986959;
+	bh=porC+Ldj8MTfNsPJEfSG3E3KEzkVfV76kZhO+CZd6KU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=oFdR2FcZkQ9waMqvfQr9BZVnd4LYTvyyNbEocCaryV55DbkuSsBc/ZxmR27yDmVmb
-	 JJe5eFoygJJo4FtJt2Wd1YTGhiHoA4QdeSFc9fjpfI0yERh6Nmx02reFU2lmHfFI+P
-	 MFyxfKWLMFvifzakn/VpkaFXZbg+ru0qYYLBeccE=
-Date: Sun, 29 Nov 2026 12:26:46 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,akpm@linux-foundation.org
+	b=t6X3pMnXwhOFRvVZZq41uQrK+0zfKMDXxDH9M4G6lMxHNUW9k7V/7khBzJ3kvhMnp
+	 BVSEZmdVO1sObqxCyNm1EeNBsQALnnIz+uWCMsX/9sijgDjhvfR4pFtzNEqFUYjsKt
+	 ZmTByP/svyIC7P/hag8qSnShX23Ritbn2+gYPdyM=
+Date: Sun, 29 Nov 2026 13:15:58 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
+	leon@kernel.org,jgg@ziepe.ca,james.bottomley@hansenpartnership.com,
+	hagen@jauu.net,david@kernel.org,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129191416.92575-8-sj@kernel.org>
-References: <20261129191416.92575-8-sj@kernel.org>
-Subject: + mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch added to mm-unstable branch
-Message-Id: <20261129202646.D5F911F00924@smtp.kernel.org>
+In-Reply-To: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
+References: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
+Subject: + mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch added to mm-new branch
+Message-Id: <20261129211559.0848F1F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,15 +56,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon: update file intro comments to call DAMON just DAMON
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
+     Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+has been added to the -mm mm-new branch.  Its filename is
+     mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -77,156 +90,84 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: mm/damon: update file intro comments to call DAMON just DAMON
-Date: Sun, 29 Nov 2026 11:14:15 -0800
+From: Chris Mason <mason@kernel.org>
+Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+Date: Sun, 29 Nov 2026 09:47:02 +0100
 
-DAMON source file intro comments call DAMON as Data Access Monitor.
-Since the introduction of DAMOS, DAMON has been somewhat more than a
-Data Access Monitor.  Update the comments to call it just DAMON.  Also
-some of the comments are not appropriate.  Update those together.
+secretmem folios are removed from the directmap.  GUP refuses secretmem
+VMAs for that reason, but hmm_range_fault() hands out secretmem folios to
+drivers.
 
-Link: https://patch.msgid.link/20261129191416.92575-8-sj@kernel.org
-Signed-off-by: SJ Park <sj@kernel.org>
+Consequently, drivers that are not aware of this might access these folios
+through the direct map, resulting in a kernel page fault.  For example,
+the rxe ODP code accesses the folios through kmap_local_page() when
+copying data or performing atomic operations on a memory region.
+
+Let's fix it by refusing secretmem VMAs in hmm_range_fault(), just like
+GUP does.
+
+This has low urgency, as it requires registering secretmem with a driver
+that uses hmm_range_fault(), such as rxe ODP.
+
+[david@kernel.org: adjust description and comment]
+Link: https://patch.msgid.link/20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org
+Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: James Bottomley <james.bottomley@hansenpartnership.com>
+Cc: Hagen Paul Pfeifer <hagen@jauu.net>
+Cc: <stable@vger.kernel.org>
 
- mm/damon/core.c              |    2 +-
- mm/damon/ops-common.c        |    2 +-
- mm/damon/ops-common.h        |    2 +-
- mm/damon/tests/core-kunit.h  |    2 +-
- mm/damon/tests/paddr-kunit.h |    2 +-
- mm/damon/tests/sysfs-kunit.h |    2 +-
- mm/damon/tests/vaddr-kunit.h |    2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+ mm/hmm.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/mm/damon/core.c~mm-damon-update-file-intro-comments-to-call-damon-just-damon
-+++ a/mm/damon/core.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * Data Access Monitor
-+ * DAMON Core
-  */
+--- a/mm/hmm.c~mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault
++++ a/mm/hmm.c
+@@ -28,6 +28,7 @@
+ #include <linux/pci-p2pdma.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/memory_hotplug.h>
++#include <linux/secretmem.h>
  
- #define pr_fmt(fmt) "damon: " fmt
---- a/mm/damon/ops-common.c~mm-damon-update-file-intro-comments-to-call-damon-just-damon
-+++ a/mm/damon/ops-common.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * Common Code for Data Access Monitoring
-+ * Common Code for DAMON Operation Set
-  */
+ #include "internal.h"
  
- #include <linux/hugetlb.h>
---- a/mm/damon/ops-common.h~mm-damon-update-file-intro-comments-to-call-damon-just-damon
-+++ a/mm/damon/ops-common.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Common Code for Data Access Monitoring
-+ * Common Code for DAMON Operation Set
-  */
+@@ -598,7 +599,7 @@ static int hmm_vma_walk_test(unsigned lo
  
- #include <linux/damon.h>
---- a/mm/damon/tests/core-kunit.h~mm-damon-update-file-intro-comments-to-call-damon-just-damon
-+++ a/mm/damon/tests/core-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON Core Unit Tests
-  */
+ 	if (!vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT) &&
+ 	    !vma_test_single_mask(vma, VMA_SHADOW_STACK) &&
+-	    vma_test(vma, VMA_READ_BIT))
++	    !vma_is_secretmem(vma) && vma_test(vma, VMA_READ_BIT))
+ 		return 0;
  
- #ifdef CONFIG_DAMON_KUNIT_TEST
---- a/mm/damon/tests/paddr-kunit.h~mm-damon-update-file-intro-comments-to-call-damon-just-damon
-+++ a/mm/damon/tests/paddr-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON Physical Address Space Operation Set Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_PADDR_KUNIT_TEST
---- a/mm/damon/tests/sysfs-kunit.h~mm-damon-update-file-intro-comments-to-call-damon-just-damon
-+++ a/mm/damon/tests/sysfs-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON sysfs Interface Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_SYSFS_KUNIT_TEST
---- a/mm/damon/tests/vaddr-kunit.h~mm-damon-update-file-intro-comments-to-call-damon-just-damon
-+++ a/mm/damon/tests/vaddr-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON Virtual Address Space Operation Set Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_VADDR_KUNIT_TEST
+ 	/*
+@@ -611,6 +612,9 @@ static int hmm_vma_walk_test(unsigned lo
+ 	 *
+ 	 * Devices must not gain ordinary write access to shadow stacks.
+ 	 *
++	 * secretmem folios have no directmap and drivers are not aware of
++	 * that; refuse such mappings, just like GUP does.
++	 *
+ 	 * If a fault is requested for an unsupported range then it is a hard
+ 	 * failure.
+ 	 */
 _
 
-Patches currently in -mm which might be from sj@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-damon-core-let-kdamond-freezable.patch
-mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
-mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
-mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
-mm-damon-core-add-damos_filter_type_age_ms.patch
-mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
-docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
-mm-damon-api-define-damon_filter_type_active.patch
-mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
-mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
-docs-mm-damon-design-update-for-damon_filter_type_active.patch
-maintainers-change-damon-scm-tree-to-mm-damongit.patch
-docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
-docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
-docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
-mm-damon-api-introduce-struct-damon_report.patch
-mm-damon-core-implement-data-attribute-report-queue.patch
-mm-damon-core-introduce-damon_submit_report.patch
-mm-damon-sysfs-add-admin-reports-directory.patch
-mm-damon-sysfs-add-reports-producers-directory.patch
-mm-damon-sysfs-add-producers-nr_producers-file.patch
-mm-damon-sysfs-implement-report-producer-directory.patch
-mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
-docs-mm-damon-design-update-for-report-system.patch
-docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
-docs-abi-damon-update-for-report-producer-sysfs-files.patch
-mm-damon-core-introduce-damon_filter_type_report_made.patch
-mm-damon-core-introduce-damon_report_exist.patch
-mm-damon-paddr-support-report_made-type-probe-filter.patch
-mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
-mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
-docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
-docs-abi-damon-update-for-report_made-probe-filter.patch
-mm-damon-api-introduce-user_report-report-type.patch
-mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
-mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
-mm-damon-sysfs-implement-submit-command-for-report-producer.patch
-selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
-docs-mm-damon-design-update-for-user-report-support.patch
-docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
-docs-abi-damon-update-for-user_report-report-support.patch
-mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
-mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
-mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
-mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
-mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
-mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
-mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
-mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
-selftests-damon-damos_apply_interval-remove-unused-variables.patch
-selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
-mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
+mm-swap-fix-large-swap-in-across-swap-file-extents.patch
+hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
+mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
+mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
 
