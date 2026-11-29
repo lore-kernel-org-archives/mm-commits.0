@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983859;
-	b=Hxmj3k2tS4zP37Csq5c8OcaIrC7tW0b0dstYVKbM3fjOYPMoPRDgvTwrZDcxuH5+dujF
-	 9TfYaAqpAsZ5gJXjyK2v3+oACD1j4uaQkRrR6HbmUyIQkkPK1++SghpR04Svu7ZOgH8YL
-	 ysRXEWXAtuZOvfYXtAcU4OgiFsbhXGE38JdjB3W1XiiZT9VMQ+RTc098t91arUqgRTKLf
-	 lEr5oTQ+DRf/DAleyH5VIHTZMRCBrsEqGeQDSP5bqnTJlnhwQ532dUhnAZAvxfu3bl9Fr
-	 0zy3jB5k+eel+rM3n16QEV/Sp+RR/anAZwStgyiKd+n1AiycMbpbE9QxgXM+zMn+yfg==
+	t=1795983861;
+	b=bmNHaE35bgJ42s68uTVchmIyXXspPv/EGVOUEpqvcUW5xSgtr5TIMQG0KcTshryYn5Bk
+	 ofI3kDSNxPQkKtj6JO4oiTQcrCfDfc3jnsJqFbxeWxbgL4Oe0vRktdu1I/CA/DB3gHbsJ
+	 eFgAQ+kHT5qzppnIdiJ0U2bihxMJRUQR2nLk1CDqGxM4Vh70FAdd7FmhkjOT953jS+7DE
+	 3sVzPHjDLjIBZON6B8ognD6OGJTu372ZmOGL0Na3Oe+i5d+7TMKYrp1amWIyS0bR8nm5I
+	 eW4/xYv76r39dRxj+NFYYO+FcbyuZp0bELDbnkLMb4Ab2kVj8BYfkyav4Krs4JytKyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983861;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=I6uA4jdhksLH9w5Qi+/3v3FLnZWtkBu9D83Qjv3pUmo=;
-	b=MTwoEaTCXphpNpagCOv+DPB3hiivV0UU50rOithoMdtAzwmBjPTy0erocl72KOrzNwJy
-	 6sJcY1ydYX4M1qyJkErCUEBaW0+kNDiI2vcJEIx/oWNVcLkSIczFwBPnT4LoajeMlsPkn
-	 IhMELsn+VdG7xGwpTjur/x8bmNnLeBdeNl/aj+2rVwnylO15NdX2a3vvs4j43NOlXtpEi
-	 kqESXREW4swn8341n8XA/0wNVHvLL5oKwQ4bqwq9ocuTEUpxbNJG4tSOvT/MFnxLpOAwB
-	 nrpFsA5BjBxyZ0exWPfFjjGwytdhSMjvA6fyrQplRB3pHzK3kNOaV1n+gIDcHDl5XCg==
+	bh=5tRFwzlPjM9i4NM3IOZcwuu6IOEnzgxoBTDXU+CbmE8=;
+	b=IFycgIBw0h4YdP0+GxVr0TTf7XLmCyx8trcFkaDVGK8L08IEo7HOXQfOW4RPkZUM/erA
+	 tjHg69tO04kizw96g7pxwh7ITpaeNsuhRW/Res8xl2ned2atMh7h8BSo1+Wr0gQnnQy+Y
+	 eM8gDSiBTTMIpJhZ3F8MwNbe0kFhHfpYy4jQcthIC+RP22hWInFYBq70VZgH2IjGn7E4k
+	 WaabEAxYbEI+GK1yc2xOqhH2r2ozxZXgfkAeWsixkBaL99VYEtlyRHDRYziOQQrxhYSzu
+	 wTUlPWiG6b/FKH5d1N4GIX/e/bhp/u5f8zMYosPag2O0L97wminXPYdo6g75AilUDPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=b+Vb+9EK;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=usVnX26P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E280606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:24:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AE5606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:24:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=b+Vb+9EK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63151F000C1;
-	Sun, 29 Nov 2026 20:24:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=usVnX26P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18BCB1F00897;
+	Sun, 29 Nov 2026 20:24:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795983859;
-	bh=I6uA4jdhksLH9w5Qi+/3v3FLnZWtkBu9D83Qjv3pUmo=;
+	d=linux-foundation.org; s=korg; t=1795983861;
+	bh=5tRFwzlPjM9i4NM3IOZcwuu6IOEnzgxoBTDXU+CbmE8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=b+Vb+9EKcSMkyapuFh3oHz3uqgXvJbeABuoIxW1KOuwIFTC/hWgb02imyv6LSsLEu
-	 o5c15ZsTEKb0aLXaXaWP+vaHIC5BAtxFh/PT9hzEXoLuKGluppZTocEdFn2SQU6Gxw
-	 YeAgkozpXD7M+q6vpHgUtwKPyU14s3xEtLkxCpPw=
-Date: Sun, 29 Nov 2026 12:24:18 -0800
+	b=usVnX26P/7EyJ2U9yNezh77NlJE6zFD7w+PSBRdWXS86PcA2GuWKzIUThW6W/MLO6
+	 Xh9jwK3YzI/l0wZkpB0aZnohl+Z+w+8USGeu6FB2GlhP+R1P5sFdGY35XNR5JJu8r+
+	 JyJ/GpFYgvpjIHWDWQ+00sGnjkFe23f8S6IxyDfA=
+Date: Sun, 29 Nov 2026 12:24:20 -0800
 To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
 	jm5905938@gmail.com,enze.li@linux.dev,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129190152.89889-4-sj@kernel.org>
-References: <20261129190152.89889-4-sj@kernel.org>
-Subject: + mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch added to mm-unstable branch
-Message-Id: <20261129202418.D63151F000C1@smtp.kernel.org>
+In-Reply-To: <20261129190152.89889-5-sj@kernel.org>
+References: <20261129190152.89889-5-sj@kernel.org>
+Subject: + mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch added to mm-unstable branch
+Message-Id: <20261129202421.18BCB1F00897@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon/sysfs: use damon_sysfs_cmd_names in state_show()
+     Subject: mm/damon/sysfs: remove damon_sysfs_cmd_strs and NR_DAMON_SYSFS_CMDS
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
+     mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,13 +79,13 @@ and is updated there most days
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/sysfs: use damon_sysfs_cmd_names in state_show()
-Date: Sun, 29 Nov 2026 11:01:50 -0800
+Subject: mm/damon/sysfs: remove damon_sysfs_cmd_strs and NR_DAMON_SYSFS_CMDS
+Date: Sun, 29 Nov 2026 11:01:51 -0800
 
-Update kdamond state file read handling function to use
-damon_sysfs_cmd_names instead of damon_sysfs_cmd_strs.
+Remove damon_sysfs_cmd_strs and NR_DAMON_SYSFS_CMDS, which are not being
+used.
 
-Link: https://patch.msgid.link/20261129190152.89889-4-sj@kernel.org
+Link: https://patch.msgid.link/20261129190152.89889-5-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
@@ -93,39 +93,36 @@ Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Cc: Aveline Noir <jm5905938@gmail.com>
 Cc: Enze Li <enze.li@linux.dev>
 
- mm/damon/sysfs.c |   14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ mm/damon/sysfs.c |   18 ------------------
+ 1 file changed, 18 deletions(-)
 
---- a/mm/damon/sysfs.c~mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show
+--- a/mm/damon/sysfs.c~mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds
 +++ a/mm/damon/sysfs.c
-@@ -2309,6 +2309,8 @@ static ssize_t state_show(struct kobject
- 			struct damon_sysfs_kdamond, kobj);
- 	struct damon_ctx *ctx;
- 	bool running = false;
-+	enum damon_sysfs_cmd cmd;
-+	int i;
+@@ -2234,24 +2234,6 @@ enum damon_sysfs_cmd {
+ 	 * intervals.
+ 	 */
+ 	DAMON_SYSFS_CMD_UPDATE_TUNED_INTERVALS,
+-	/*
+-	 * @NR_DAMON_SYSFS_CMDS: Total number of DAMON sysfs commands.
+-	 */
+-	NR_DAMON_SYSFS_CMDS,
+-};
+-
+-/* Should match with enum damon_sysfs_cmd */
+-static const char * const damon_sysfs_cmd_strs[] = {
+-	"on",
+-	"off",
+-	"commit",
+-	"commit_schemes_quota_goals",
+-	"update_schemes_stats",
+-	"update_schemes_tried_bytes",
+-	"update_schemes_tried_regions",
+-	"clear_schemes_tried_regions",
+-	"update_schemes_effective_quotas",
+-	"update_tuned_intervals",
+ };
  
- 	if (!mutex_trylock(&damon_sysfs_lock))
- 		return -EBUSY;
-@@ -2319,9 +2321,15 @@ static ssize_t state_show(struct kobject
- 
- 	mutex_unlock(&damon_sysfs_lock);
- 
--	return sysfs_emit(buf, "%s\n", running ?
--			damon_sysfs_cmd_strs[DAMON_SYSFS_CMD_ON] :
--			damon_sysfs_cmd_strs[DAMON_SYSFS_CMD_OFF]);
-+	cmd = running ? DAMON_SYSFS_CMD_ON : DAMON_SYSFS_CMD_OFF;
-+	for (i = 0; i < ARRAY_SIZE(damon_sysfs_cmd_names); i++) {
-+		const struct damon_sysfs_cmd_name *cmd_name;
-+
-+		cmd_name = &damon_sysfs_cmd_names[i];
-+		if (cmd_name->cmd == cmd)
-+			return sysfs_emit(buf, "%s\n", cmd_name->name);
-+	}
-+	return -EINVAL;
- }
- 
- static int damon_sysfs_set_attrs(struct damon_ctx *ctx,
+ struct damon_sysfs_cmd_name {
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
