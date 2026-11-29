@@ -1,49 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795891903;
-	b=d7k4qAbsHbYbIblG8FfrME04R+1iFzygRdAxbwtlumAtqTXsfaeLXIodPPVyISZM3aMz
-	 VOAXtvnxydTUS4Rvm5O01DhTB3F+jRP6lekhAAHXS/8EGFZmeMqNbw508hh1l1aYZ4Q7K
-	 MujuDNks2mwQy7z671d21bogJnYqxIfUmer3H6DyajCaoHW1azkFTEeGNVaAI1N717VkV
-	 X88fd35NTdoQSvicjT5agisnapS+JqAJkweIniVrNxrt/vmlIXmQ5ELLUTnb4XPG14k9g
-	 1XDJQv2rMMgyy/sMDZ86ErEppdLQ7jPjeReOl65KqLX20bCil5t3vnVWEbE5TcpZ2Og==
+	t=1795917253;
+	b=WXWlwzh8jlW/xwVbIQE4HZ8xburulAwAV/0S0PEqyvb9hG6C0xZsXoflNlNPJkbdSe7x
+	 es+k88rnMSSYYjXdfZb3v2S06iG/dLlAbrGKELPgCX3k1LkFP9jNayRw6ONM0xkII43Jb
+	 CFNRiU4CNP3BvuAtDnTLjmx/SD4WtmrljtMjZH4MaaLiW4uk3+rqUxMUCZaOdUCMDLMgg
+	 5hpIfF4MTqtnY+g9atOxq+agiafOO97Bz7HoJAb6YPiwXjNBUukVIoKja3MWW1NQXA2Oy
+	 O364nK0xL7O/tWqGU7xss9frRg8p7wUlrjqGxfi7DWG8K8nMqCcH7pwzB4NrhawHqBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795891903;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795917253;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=6UY2zCyUDsZwRke+bDmcggDJpwK/lUOLuN8MR/gBOFQ=;
-	b=4pwCs3VrOYmSA14rBcEt7/khB+s7l4ySXAeLLgUzL/0N3NRVhRo1yQxQNrC4qCU/JSQE
-	 4HEeGpccJda8HBIfG4crFdXw46KCLLIiCGxv/xl2lGeABo9vXgMyo+acDIyAftuY78VG4
-	 lf/8DNekYktHeEHpOfZrAcrJZALggEJOJdN1rdjVTvdhigkAyhuj8zD0dkK/LL9PkfXty
-	 Eg5ZqCMGzQnt0aKLCnyECIk1Fi9BcaY52me/2fD/Y+ldLT8XvoVd5xc02FPH4olHLglXf
-	 8z+IyvX8zR7LVUuRCLqNZsSTbOm574yOSXyMaygM2zE721m7lEUQg37Ph3NdA7tFYUw==
+	bh=whr+FwWKiDUwhL+L1xu0Te0nAc59fyyFee16UC4dWSo=;
+	b=FXnkyowaCohH+GRVvKzy8eCS18oinpV9Tf6Fe128ysyDblHBn49NQ5lMjQ7CSB2lEuh5
+	 DCQ1SpMKgPyYttg8+m0nvCuFUzmIZXWwfXcrRQc5GYjylerqUdXepVpw50mQ83CZ+xBUZ
+	 APRmYQuIZl2VuLYZu2iP20QP1oX/NdYupAIY/z4D6XZdp80WHfKRNU1qq3QSKlYQh6bkU
+	 q17edwGxRHq8MINt5jIfKWrdbkdicMnL/Y930CoUVQOY8Xkc5r6iq7q1EvLJSM50XNIRn
+	 OUVugdAWg4Pw3wyZLxWTqvai1kR+7C9V1g4IZJBjpjIlM5PbRkuiwquJX9N4j26WRgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YlxVYd1g;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cvVPo7le;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0BE8606A31C;
-	Sat, 28 Nov 2026 18:51:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE142606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 01:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YlxVYd1g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B0A11F00897;
-	Sat, 28 Nov 2026 18:51:43 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cvVPo7le
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639E01F00896;
+	Sun, 29 Nov 2026 01:54:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795891903;
-	bh=6UY2zCyUDsZwRke+bDmcggDJpwK/lUOLuN8MR/gBOFQ=;
+	d=linux-foundation.org; s=korg; t=1795917252;
+	bh=whr+FwWKiDUwhL+L1xu0Te0nAc59fyyFee16UC4dWSo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=YlxVYd1gffJ95aw6Kxk1aHNOjzvJ+O8vrD1oI4IE/W9Qgm0morQQe2VkSZTRSNttZ
-	 kv4BVSAwbMIG9cVADe7HMDKiI+z35vsqnZE17CGXDwkdBUUeFTUfWzBakqEU6u7Xu2
-	 V/zt4e8j8RoDHYBwV1r7JxqsEuZ6kIkf8UsdO/sc=
-Date: Sat, 28 Nov 2026 10:51:42 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,linruifeng4@huawei.com,
-	sj@kernel.org,akpm@linux-foundation.org
+	b=cvVPo7leCp6UNNycBwK6UuKxbq5YsK3uhzsz4sX1X6zPaOoiTLgyaJBaYDinPu4wh
+	 X9Q1lqc69Jr9GbNOU7WomRyaE/RJv+XpZxwoRsA7/s9QYmpSUPuULBmj+HoEmXwoSH
+	 LYloPxltya2A3N3LPI8aUFHw1jQ+KSYt+bbYq9z0=
+Date: Sat, 28 Nov 2026 17:54:11 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	shakeel.butt@linux.dev,rppt@kernel.org,riel@surriel.com,mhocko@suse.com,
+	ljs@kernel.org,liam@infradead.org,kuba@kernel.org,jp.kobryn@linux.dev,
+	hannes@cmpxchg.org,david@kernel.org,baohua@kernel.org,
+	xueyuan.chen21@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261128184311.161492-1-sj@kernel.org>
-References: <20261128184311.161492-1-sj@kernel.org>
-Subject: + mm-damon-core-let-kdamond-freezable.patch added to mm-hotfixes-unstable branch
-Message-Id: <20261128185143.2B0A11F00897@smtp.kernel.org>
+In-Reply-To: <20261127-socket_pressure-v1-1-1d3a60c1dbb7@gmail.com>
+References: <20261127-socket_pressure-v1-1-1d3a60c1dbb7@gmail.com>
+Subject: + mm-vmpressure-exclude-costly-order-reclaim-from-socket-pressure-accounting.patch added to mm-unstable branch
+Message-Id: <20261129015412.639E01F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,14 +58,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon/core: make kdamond freezable
-has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
-     mm-damon-core-let-kdamond-freezable.patch
+     Subject: mm/vmpressure: exclude costly-order reclaim from socket pressure accounting
+has been added to the -mm mm-unstable branch.  Its filename is
+     mm-vmpressure-exclude-costly-order-reclaim-from-socket-pressure-accounting.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-core-let-kdamond-freezable.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmpressure-exclude-costly-order-reclaim-from-socket-pressure-accounting.patch
 
-This patch will later appear in the mm-hotfixes-unstable branch at
+This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -78,106 +81,77 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: make kdamond freezable
-Date: Sat, 28 Nov 2026 10:43:10 -0800
+From: Xueyuan Chen <xueyuan.chen21@gmail.com>
+Subject: mm/vmpressure: exclude costly-order reclaim from socket pressure accounting
+Date: Fri, 27 Nov 2026 20:27:02 +0800
 
-DAMON's worker threads, kdamonds, are not freezable.  If DAMOS is set, it
-could migrate or reclaim pages while the hibernation image is being
-copied.  It could corrupt the resulting image.  As a result the system
-could run with the corrupted memory after resuming from hibernation.
+vmpressure() accumulates reclaim statistics but only checks the order of
+the last sample when closing a window.  As a result, costly-order reclaim
+can still trigger socket pressure indirectly or discard accumulated
+low-order reclaim statistics.
 
-Users could work around by stopping or pausing the kdamond before the
-hibernation imaging is started.  But it is easy to forget.  Just make it
-freezable.
+Skip costly-order reclaim before updating the counters.
 
-The user impact is quite bad.  Nonetheless, the problem is only found by
-the theory.  No real issue from such memory corruption is found and
-reported so far.
-
-This change was originally suggested [1] by Lin Ruifeng.
-
-Link: https://patch.msgid.link/20261128184311.161492-1-sj@kernel.org
-Fixes: af122dd8f3c0 ("mm/damon/dbgfs: support DAMON-based Operation Schemes")
-Signed-off-by: SJ Park <sj@kernel.org>
+Link: https://patch.msgid.link/20261127-socket_pressure-v1-1-1d3a60c1dbb7@gmail.com
+Fixes: f2a950170f7a ("mm/vmpressure: skip socket pressure for costly order reclaim")
+Signed-off-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Lin Ruifeng <linruifeng4@huawei.com>
-Link: https://lore.kernel.org/20260408080652.1745410-1-linruifeng4@huawei.com [1]
-Cc: <stable@vger.kernel.org> # 5.16.x
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Reviewed-by: Rik van Riel <riel@surriel.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: JP Kobryn <jp.kobryn@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
 
- mm/damon/core.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ mm/vmpressure.c |   18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
---- a/mm/damon/core.c~mm-damon-core-let-kdamond-freezable
-+++ a/mm/damon/core.c
-@@ -7,6 +7,7 @@
+--- a/mm/vmpressure.c~mm-vmpressure-exclude-costly-order-reclaim-from-socket-pressure-accounting
++++ a/mm/vmpressure.c
+@@ -156,6 +156,14 @@ void vmpressure(gfp_t gfp, int order, st
+ 		if (!memcg || mem_cgroup_is_root(memcg))
+ 			return;
  
- #include <linux/damon.h>
- #include <linux/delay.h>
-+#include <linux/freezer.h>
- #include <linux/kthread.h>
- #include <linux/memcontrol.h>
- #include <linux/mm.h>
-@@ -3845,7 +3846,7 @@ static bool kdamond_need_stop(struct dam
- {
- 	struct damon_target *t;
++		/*
++		 * Costly-order reclaim relies on compaction, so its efficiency
++		 * is a poor signal for socket pressure. Exclude these samples
++		 * before they can affect the window.
++		 */
++		if (order > PAGE_ALLOC_COSTLY_ORDER)
++			return;
++
+ 		spin_lock(&vmpr->sr_lock);
+ 		scanned = vmpr->scanned += scanned;
+ 		reclaimed = vmpr->reclaimed += reclaimed;
+@@ -168,15 +176,7 @@ void vmpressure(gfp_t gfp, int order, st
  
--	if (kthread_should_stop())
-+	if (kthread_freezable_should_stop(NULL))
- 		return true;
+ 		level = vmpressure_calc_level(scanned, reclaimed);
  
- 	if (!ctx->ops.target_valid)
-@@ -4056,6 +4057,7 @@ static int kdamond_fn(void *data)
- 
- 	sz_limit = damon_apply_min_nr_regions(ctx);
- 
-+	set_freezable();
- 	while (!kdamond_need_stop(ctx)) {
- 		/*
- 		 * ctx->attrs and ctx->next_{aggregation,ops_update}_sis could
+-		/*
+-		 * Once we go above COSTLY_ORDER, reclaim relies heavily on
+-		 * compaction to make progress. Reclaim efficiency was never a
+-		 * great proxy for pressure to begin with, but it's outright
+-		 * misleading with these high orders. Don't throttle sockets
+-		 * because somebody is attempting something crazy like an order-7
+-		 * and predictably struggling.
+-		 */
+-		if (level > VMPRESSURE_LOW && order <= PAGE_ALLOC_COSTLY_ORDER) {
++		if (level > VMPRESSURE_LOW) {
+ 			/*
+ 			 * Let the socket buffer allocator know that
+ 			 * we are having trouble reclaiming LRU pages.
 _
 
-Patches currently in -mm which might be from sj@kernel.org are
+Patches currently in -mm which might be from xueyuan.chen21@gmail.com are
 
-mm-damon-core-let-kdamond-freezable.patch
-mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
-mm-damon-core-add-damos_filter_type_age_ms.patch
-mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
-docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
-mm-damon-api-define-damon_filter_type_active.patch
-mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
-mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
-docs-mm-damon-design-update-for-damon_filter_type_active.patch
-maintainers-change-damon-scm-tree-to-mm-damongit.patch
-docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
-docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
-docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
-mm-damon-api-introduce-struct-damon_report.patch
-mm-damon-core-implement-data-attribute-report-queue.patch
-mm-damon-core-introduce-damon_submit_report.patch
-mm-damon-sysfs-add-admin-reports-directory.patch
-mm-damon-sysfs-add-reports-producers-directory.patch
-mm-damon-sysfs-add-producers-nr_producers-file.patch
-mm-damon-sysfs-implement-report-producer-directory.patch
-mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
-docs-mm-damon-design-update-for-report-system.patch
-docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
-docs-abi-damon-update-for-report-producer-sysfs-files.patch
-mm-damon-core-introduce-damon_filter_type_report_made.patch
-mm-damon-core-introduce-damon_report_exist.patch
-mm-damon-paddr-support-report_made-type-probe-filter.patch
-mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
-mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
-docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
-docs-abi-damon-update-for-report_made-probe-filter.patch
-mm-damon-api-introduce-user_report-report-type.patch
-mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
-mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
-mm-damon-sysfs-implement-submit-command-for-report-producer.patch
-selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
-docs-mm-damon-design-update-for-user-report-support.patch
-docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
-docs-abi-damon-update-for-user_report-report-support.patch
+mm-zsmalloc-remove-config_zsmalloc_stat.patch
+mm-vmpressure-exclude-costly-order-reclaim-from-socket-pressure-accounting.patch
+mm-memcontrol-expose-anon-and-file-reclaim-statistics-in-memorystat.patch
 
