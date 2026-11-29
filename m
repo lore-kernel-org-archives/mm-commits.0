@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987122;
-	b=nY8A7ZSkmEm3zOtuFJ1jrzr3n2f2lG8UeAvHOkeBVEWzJWiopkHOXqvFvCwR8hvXt5X+
-	 +u8sBiyK+enoe21Jij69/nkzbYFCXOz48n4+FHjUpFCvNWbG7lzKj7j+sK6MilTlp8Ouz
-	 p5DMYU1lZL+Y1yzpLycNuMvLnOQLnVldVN9ZCcJEYvqfEcxlyWh/v2pec91MYDcYz4ir9
-	 PuXF9BSQ/gJuieRU0qSUXaSfjGm+3olsOhaF2or5xJBzKpcl/L3E/cMVi6G+tiPHpqwUd
-	 a3UJSg+NGXNJ/vrvJ8xuKSSn+jgvfKXv0PEDBbdkEG/OkACiORvqnDV2jf4Bpk6tybw==
+	t=1795987125;
+	b=SsEmB5U1XuRoo3+SZ3uqwEQeW9mN4+zvQ81GAdEbyvPjC88AYNt3ZwC9/do5BvNt3JMl
+	 7I0u3M2/b2jVFm5Rlo9wm/Zkc7dXCS2DCacbqaXuqa5TorKAGbwKIzlsypV3LlT0Is/Ub
+	 GM0VeTmIP5xfaRzspWqvon6IaG2cCHN166IF+tON5ZTPUdsbkKaA/8m9RjZ26O5Lfuhej
+	 CW/NKa5Mvn6iAUAVus4h7CMHjj7/ISk0ziiS5h93OVqOAZVWaps8yDz1fK8NPGy4ML1v8
+	 b9ycSG6/fdftaUraEoqmOyEbYZMD+0797QKtWUznEXzJc52pUbT+8f/xP+2JhCoUI9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987125;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=cYe8F6yOEyLHHfC3UHARdWnMk0rJ4GnKqQ04xZ7nIL8=;
-	b=dM53Vy+/3SIzhdTwpuwC7qil8xbA2MbxGvb+IBjD1VX6MP7ZQgc61LeufxMiR5gRPZN4
-	 1AlfSwhdgPbXM01B+owjXgv3SSWwNiPvtyJbIZqbuh4eDECI65yYX6h83DPB3gCbagrsb
-	 0MnDRZANaLLjvu6o6OG0X+El8rXyOc1s+ZWxkK9KHbb/u3CFnUFTpNmWjHOeXOqKzRqGK
-	 DGij2NKkMaXl+kBP7wn89PfSZQDEISpZmv2WlD0ez+AOfRnosm8l3pZXb2TUFXky7D3te
-	 PEzv+cu0xt3ola8EZipA551fCpR04DMVsFuacxG/QTFSHmtUcCQSPdIpT2odvM4h+Hw==
+	bh=Af3H043Ri7wee26lHvPweWcGOkeCJl1HJHO357kYSSY=;
+	b=3GPW9JMiDhrOUrFJyJCRcOnYzx21iujX6H8pgGUU6lI32R4yVEwVONnA/XfT/cXK8Ydy
+	 lc1mpIFQMpSLXyaQNHZ8lWnqkBPGhgDKkhT91y9SOm4/Qd4ZTpu91WF30lwKug0PONF9a
+	 dlyN8k5zpXpwTuIS51NBUgp13Dhd26tB5EBjEQKfrUhf2jynzu/76ga/fHYClJlkRchL8
+	 5A5qkVYW9TnD/uIH+4ZyTwzP84vR3wfWfvw8zxHUZDP3AT8aA9iOt3Fm5EDqe9/KugVDm
+	 XliA7+ikGTxrjIf3AIniqKaW+4X20adBJ6THjtM9R7vx/NiRlV7Ud30nw9xA3vB2tDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vNAzfbTn;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=meBGgZKa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42439606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 21:18:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A380606A31C;
+	Sun, 29 Nov 2026 21:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vNAzfbTn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AE5B1F00A17;
-	Sun, 29 Nov 2026 21:18:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=meBGgZKa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 523061F00899;
+	Sun, 29 Nov 2026 21:18:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795987121;
-	bh=cYe8F6yOEyLHHfC3UHARdWnMk0rJ4GnKqQ04xZ7nIL8=;
+	d=linux-foundation.org; s=korg; t=1795987124;
+	bh=Af3H043Ri7wee26lHvPweWcGOkeCJl1HJHO357kYSSY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=vNAzfbTnCe2ucXjWgUkzrPNGF8hBiYh2yK41uflV12GeIGfSUJXhHsi44tvUP2VAP
-	 B2Na6NsH+35avAywFFshOIKKEgFPhQeXnVFzOIuEm162/u+JU/18XdaRmG7cCJUTvH
-	 xToNRfDz996gzYkA7RkQgMi+xBj8Ono1dF8lTGkE=
-Date: Sun, 29 Nov 2026 13:18:41 -0800
+	b=meBGgZKaav7MehSsEF0hT4lihyHFniHVKxIDKejpabb6JUpmehTqh+KAS6GzbsCJy
+	 5x5A/tflAabE7eRgm3GbUOJTHIyI1NT7H2ekU95VsGQk1UIj1rgv/XyUFwJjZtZV4L
+	 F+xzdWa6mDcncT+tEp9vBwIVBOMATvzRqDM5mkY0=
+Date: Sun, 29 Nov 2026 13:18:43 -0800
 To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,shakeel.butt@linux.dev,ridong.chen@linux.dev,
-	qi.zheng@linux.dev,mhocko@kernel.org,kasong@tencent.com,hannes@cmpxchg.org,
-	david@kernel.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,axelrasmussen@google.com,mason@kernel.org,
-	akpm@linux-foundation.org
+	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
+	ridong.chen@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,
+	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
+	mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129143759.96221-2-baohua@kernel.org>
-References: <20261129143759.96221-2-baohua@kernel.org>
-Subject: + mm-mglru-count-all-generations-as-evictable.patch added to mm-new branch
-Message-Id: <20261129211841.9AE5B1F00A17@smtp.kernel.org>
+In-Reply-To: <20261129143759.96221-3-baohua@kernel.org>
+References: <20261129143759.96221-3-baohua@kernel.org>
+Subject: + mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch added to mm-new branch
+Message-Id: <20261129211844.523061F00899@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,12 +59,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: count all generations as evictable
+     Subject: mm/mglru: test PG_lru before taking a folio reference
 has been added to the -mm mm-new branch.  Its filename is
-     mm-mglru-count-all-generations-as-evictable.patch
+     mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-count-all-generations-as-evictable.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -94,74 +94,53 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: mm/mglru: count all generations as evictable
-Date: Sun, 29 Nov 2026 22:37:57 +0800
+Subject: mm/mglru: test PG_lru before taking a folio reference
+Date: Sun, 29 Nov 2026 22:37:58 +0800
 
-Patch series "mm/mglru: fix a few reclaim issues".
+With MGLRU, reclaim that races with compaction for a folio can deadlock
+on the lruvec->lru_lock that it already holds.
 
-This series contains three MGLRU fixes originally proposed by Chris
-Mason and passed on to us by David Hildenbrand.
+isolate_folio() runs under the lru_lock. It takes a reference, and drops
+it again if another isolator has already cleared PG_lru. That
+folio_put() must not be the last one, since the free path takes the
+lru_lock if PG_lru is set. But compaction can release the lru_lock while
+the folio is still on the list with PG_lru clear. If the folio is
+truncated or unmapped meanwhile, the two isolators hold the only
+references:
 
-The issues addressed are:
+    isolate_migratepages_block()  evict_folios()
+    ============================  ==============
+    folio_get_nontail_page()
+    folio_test_clear_lru()
+    goto isolate_abort
+    lruvec_unlock_irqrestore()
+                                  lruvec_lock_irq()
+                                  isolate_folio()
+                                    folio_try_get()
+                                    folio_test_clear_lru() fails
+    folio_set_lru()
+    folio_put()
+                                    folio_put()
+                                      __page_cache_release()
+                                        folio_lruvec_lock_irqsave()
 
-1. Reparented folios becoming unreclaimable due to generation accounting
-   falling outside the parent's [min_seq, max_seq] range.
-2. A potential deadlock between reclaim and compaction when isolating
-   folios.
-3. Missing vmpressure notifications for global reclaim on cgroup v1.
+The fix used here is to leave a folio alone if PG_lru is already clear,
+before a reference is taken, as isolate_lru_folios() does. An isolator
+that clears PG_lru after that test has to take the lru_lock before it
+drops its own reference.
 
-Kairui and I have reviewed the fixes and made minor adjustments where
-necessary.
-
-The series is based on mm-new.
-
-
-This patch (of 3):
-
-With MGLRU enabled, clean page cache that was reparented from a removed
-memory cgroup can stay unreclaimable for as long as the parent has no
-other evictable folios on the same node.
-
-try_to_shrink_lruvec() derives its scan count from
-lruvec_evictable_size(), and with a count of 0 it runs neither eviction
-nor aging. lruvec_evictable_size() adds up nr_pages[] only for the
-generations from min_seq to max_seq. That sum is complete only if the
-count of a generation is 0 by the time min_seq advances past it.
-
-But try_to_inc_min_seq() ignores the counts: it advances min_seq past a
-generation as soon as the lists of that generation are empty. A folio
-that folio_update_gen() promoted is counted in its new generation, but
-stays on the list of the generation that it came from. Normally min_seq
-stops at that list, before it reaches the new generation.
-
-Reparenting moves each list and each count to the same index in the
-parent, where that index can stand for a different age:
-
-    index (seq % MAX_NR_GENS)    0  1  2  3
-    seq in the child             0  1  2  3
-    seq in the parent            4  5  6  3
-
-    folio F:  on folios[0], counted in nr_pages[3]
-    child:    folios[0] holds min_seq at 0
-    parent:   folios[3] is empty, so min_seq goes from 3 to 4
-    sum:      nr_pages[0] + nr_pages[1] + nr_pages[2] = 0, without F
-
-The fix used here is to add up nr_pages[] of all MAX_NR_GENS generations
-in lruvec_evictable_size().
-
-[baohua@kernel.org: Rebased onto mm-new and added comments]
-Link: https://lore.kernel.org/20261129143759.96221-1-baohua@kernel.org
-Link: https://patch.msgid.link/20261129143759.96221-2-baohua@kernel.org
-Fixes: 163bc3d68c9f ("mm/mglru: restructure the reclaim loop")
+[kasong@tencent.com: Improved the comment]
+Link: https://patch.msgid.link/20261129143759.96221-3-baohua@kernel.org
+Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Kairui Song <kasong@tencent.com>
 Cc: Axel Rasmussen <axelrasmussen@google.com>
 Cc: Yuanchu Xie <yuanchu@google.com>
 Cc: Wei Xu <weixugc@google.com>
@@ -169,35 +148,29 @@ Cc: Baoquan He <baoquan.he@linux.dev>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Ridong Chen <ridong.chen@linux.dev>
 Cc: Yu Zhao <yuzhao@google.com>
+Cc: <stable@vger.kernel.org>
 
- mm/vmscan.c |    9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ mm/vmscan.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/mm/vmscan.c~mm-mglru-count-all-generations-as-evictable
+--- a/mm/vmscan.c~mm-mglru-test-pg_lru-before-taking-a-folio-reference
 +++ a/mm/vmscan.c
-@@ -4272,8 +4272,6 @@ static void lruvec_evictable_size(struct
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
- 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
- 	int nid = lruvec_pgdat(lruvec)->node_id;
--	DEFINE_MAX_SEQ(lruvec);
--	DEFINE_MIN_SEQ(lruvec);
+@@ -4802,6 +4802,15 @@ static bool isolate_folio(struct lruvec
+ {
+ 	bool success;
  
- 	nr[LRU_GEN_ANON] = 0;
- 	nr[LRU_GEN_FILE] = 0;
-@@ -4281,7 +4279,12 @@ static void lruvec_evictable_size(struct
- 	for_each_evictable_type(type, swappiness) {
- 		if (type == LRU_GEN_ANON && !can_reclaim_anon_pages(memcg, nid, sc))
- 			continue;
--		for (seq = min_seq[type]; seq <= max_seq; seq++)
-+		/*
-+		 * Reparenting can leave folios accounted for in
-+		 * generations outside [min_seq, max_seq]. Count
-+		 * them as well to ensure reclaim makes progress.
-+		 */
-+		for (seq = 0; seq < MAX_NR_GENS; seq++)
- 			nr[type] += lruvec_gen_size(lrugen, type, seq, max_zone);
- 	}
- }
++	/*
++	 * If PG_lru is set, the folio_put() below can't be the last one and
++	 * free the folio: whoever clears the flag keeps its reference until
++	 * it sets the flag again or takes the folio off the list, and it has
++	 * to take the lru_lock we hold before it can do either.
++	 */
++	if (!folio_test_lru(folio))
++		return false;
++
+ 	/* raced with release_pages() */
+ 	if (!folio_try_get(folio))
+ 		return false;
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
