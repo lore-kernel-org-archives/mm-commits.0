@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987127;
-	b=r0FOE6Lau+rMOOog44mF+Ujzuc2F9BPkjQrARV8JuF6XRoL0Ok4JrMitOuArfzLIgLR0
-	 Jre8aLpWVEeLLai2fcUKZWLKgisVu2GCvXxcmLufgh0iKBBQ5/XdD9XZEKjAQf6YMFMNN
-	 HBGEAabcm5gMuGcjpqZoyEmCK05iuCnOJhOhuRf+Qae1N3ZzF1sE6j87nL5u8Kmtampul
-	 zZ5AzOUxUQEx/PKmzQWudWOB96X22VqypznVTdWo1oVrcoBVEiuQs8Yo1tDGEHczuwM/0
-	 7jgJxOnT8NYV0eygeVnjvYZM95s+FPYlxrch6Cu9r8bF/qMbsjm2Cs6Csjd8Wo5wZTQ==
+	t=1795987334;
+	b=jnO4lJ6FGpt2YnZvMOG8hgpq6btcHZRufKyV+5hXe03A5pAZQxj3sCwz3+Iw8DAyTeCe
+	 JHAPHf6SlWNx7Idisebq1YICWceRrsQp2OYQKaoiEn3K7lCj4OirpYPLIZVeP7ZKuAgGb
+	 ZaMuztY99gX8G98/LWzMUfPA9BunRE2pdW4Nubsc1FVq/gAGKgKHwJCOcOz7ptcQ7jniU
+	 zhvxabylMQVe8i1NLIHHXiluqAMGmv6ZfKpKF+eVsrKepm/1UNXZPCCo7Sgc87lPgzyVZ
+	 YOWwpskuCK43FC2XC5Ucvjw7iWSO883cpZmM/Hl1Ed27zIw8bi1RZsnh0dphegVcqyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987334;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=8pNd32jqHo4pNzV59xqwJ/rC6mgT7E+mTQk4tNUQXO8=;
-	b=utXEjQbhgg4wLc4CNNnKDLtQ36JO+uRKzmHIVDszZSSonPie4Mu45PAIVQf96kQV3l3u
-	 YUQp8nk66Gkd++HLiznQJndRHPWU1Ql19TU434Cdm0iNrWxMkZkfFnBV+TVnxiL4wy5zY
-	 NWWEUfY1DoMFORF07SriM7gGo7YoTs2k6n8eXUmOqJ20MEpqTjY9tvBBfCYgmicaiVBXw
-	 YOmfDrOVuJAEgjL2gMHD0JInbh18/4sDLVaz1ccQ436I+n/zE1JkA++Yf+DHu+qkM3lI+
-	 7rvpNTMAAnGFqamDTekb2mBKBEZlA6MSohYRVz3bQWS3v5AqtWzAYdWs2CFLHVejFZg==
+	bh=yNnUqFpKkUCBJxrxFA0T1GpopitOmvLZyGb7TBa3BKQ=;
+	b=R47r2XvkaIRLI9v7fGwsnMFhn+RwtAhWSsT3e5jUigSt1NGgm+2UnFqMm/p/G692qArL
+	 Bx2gNnNTiVxGbxN2tfXKHc78K9aUC4h/Bito/vNradUm0dPfVSWUYs74hWAH9XmpZG9pO
+	 14R8Ie3w7LZ6q5QANz828gOTY25UNrIAFvrva4Aobgqf/r89M35CNkTcGc7J3lMbdJQFT
+	 HJ4/+ZMAbpB+A6UpTpkHeKRUotMefiHOBSYTLn2ZQzSxO/wAXBdhRCpKud9pNGEaRaWQp
+	 5MpXTUVs/tI0Em9Q8EQt/QN8Usz0y98AvqBJnvVsscG6qhQGfidX5SwjcakJq6UR9Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SLF6erxp;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MPDkfa8b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F891606A329
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 21:18:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7D5606A325
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 21:22:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SLF6erxp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 886121F00919;
-	Sun, 29 Nov 2026 21:18:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MPDkfa8b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 740B21F00925;
+	Sun, 29 Nov 2026 21:22:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795987126;
-	bh=8pNd32jqHo4pNzV59xqwJ/rC6mgT7E+mTQk4tNUQXO8=;
+	d=linux-foundation.org; s=korg; t=1795987333;
+	bh=yNnUqFpKkUCBJxrxFA0T1GpopitOmvLZyGb7TBa3BKQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=SLF6erxpuI61PAbIqoiatzDA8Niqv8vu+R+x6pokRgisFW5KIvbqNoyD2dCh3kCt9
-	 +DfXTS0RoHgVQQ3zSAY2uVs3QRmUT3eljdMzo6LDNAmaojL7fblFgGKL6dqzOAu/BL
-	 rdXu2B9gQnbt8Jzlc8Eq1FfyapT04riQv7kg9KFI=
-Date: Sun, 29 Nov 2026 13:18:46 -0800
-To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,shakeel.butt@linux.dev,ridong.chen@linux.dev,
-	qi.zheng@linux.dev,mhocko@kernel.org,kasong@tencent.com,hannes@cmpxchg.org,
-	david@kernel.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,axelrasmussen@google.com,mason@kernel.org,
+	b=MPDkfa8bhNvjnIefbCdprdmYc+4EpWR34oVrDQ5sSCzSHJXjTSu40J2OZGyGpsmxc
+	 cGyE5LHb207UThIE6Uo2mYQNpu0BOKWZ7b+LE+aPVih7HZawC+G/yLbGERNNLDXkXH
+	 moPdI1usd8yNu6Oi7J3Av4QzvA7HT0wdLjUaxwk8=
+Date: Sun, 29 Nov 2026 13:22:12 -0800
+To: mm-commits@vger.kernel.org,glider@google.com,elver@google.com,
+	dvyukov@google.com,david@kernel.org,mason@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129143759.96221-4-baohua@kernel.org>
-References: <20261129143759.96221-4-baohua@kernel.org>
-Subject: + mm-mglru-report-root-reclaim-to-memorypressure_level.patch added to mm-new branch
-Message-Id: <20261129211846.886121F00919@smtp.kernel.org>
+In-Reply-To: <20261129-kfence_guard_zero-v2-1-d99b004b1671@kernel.org>
+References: <20261129-kfence_guard_zero-v2-1-d99b004b1671@kernel.org>
+Subject: + kfence-use-a-nofault-store-to-zero-the-guard-page.patch added to mm-new branch
+Message-Id: <20261129212213.740B21F00925@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: report root reclaim to memory.pressure_level
+     Subject: kfence: use a nofault store to zero the guard page
 has been added to the -mm mm-new branch.  Its filename is
-     mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+     kfence-use-a-nofault-store-to-zero-the-guard-page.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/kfence-use-a-nofault-store-to-zero-the-guard-page.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -94,70 +91,78 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: mm/mglru: report root reclaim to memory.pressure_level
-Date: Sun, 29 Nov 2026 22:37:59 +0800
+Subject: kfence: use a nofault store to zero the guard page
+Date: Sun, 29 Nov 2026 11:35:42 +0100
 
-With MGLRU enabled, memory.pressure_level listeners on the cgroup v1
-root can miss global reclaim: kswapd sends them no events, and direct
-reclaim only "critical" ones.
+After an out-of-bounds report, freeing the reported object can deadlock on
+its own meta->lock with interrupts disabled, or trigger a false
+out-of-bounds report on a neighbouring object.
 
-On v1 the eventfds are only fed by vmpressure() calls with tree=true.
-shrink_node() makes that call after walking the memcgs, but it hands
-root reclaim to lru_gen_shrink_node() and returns first. The MGLRU walk
-only calls vmpressure() from shrink_one(), with tree=false, which has no
-consumer on v1. That leaves vmpressure_prio() in direct reclaim.
+With kfence.fault=oops, this can happen more reliably, without races.
 
-The fix used here is to make the same subtree report at the end of the
-MGLRU walk of a node.
+kfence_guarded_free() zeroes the guard page that meta->unprotected_page
+points at while holding meta->lock, assuming that the page is unprotected.
+However, the page might still be protected:
 
-Listeners for "medium" and "critical" can miss events they got before,
-since a vmpressure_prio() report is now averaged with the pages that the
-walk freed in the same window.
+ - kfence_handle_page_fault() calls kfence_unprotect() only after
+   dropping the lock, so a concurrent free is possible.
 
-Link: https://patch.msgid.link/20261129143759.96221-4-baohua@kernel.org
-Fixes: e4dde56cd208 ("mm: multi-gen LRU: per-node lru_gen_folio lists")
+ - With kfence.fault=oops, kfence_handle_fault() calls BUG(), so we
+   never get to kfence_unprotect().
+
+ - If both neighbours of a guard page recorded it, freeing the first one
+   protects it again.
+
+The store then faults, and kfence_handle_page_fault() either tries to take
+the meta->lock we are holding, or reports a bogus out-of-bounds access on
+the other neighbour.
+
+Let's fix it by zeroing the page with copy_to_kernel_nofault(), so that a
+store to a protected page simply fails.  All architectures that support
+KFENCE try exception fixups before they call kfence_handle_page_fault().
+
+Skipping the zeroing is fine: either the other neighbour zeroed the page
+before protecting it, or it was never unprotected.
+
+[david@kernel.org: adjust comment and description]
+Link: https://patch.msgid.link/20261129-kfence_guard_zero-v2-1-d99b004b1671@kernel.org
+Fixes: 94868a1e127b ("kfence: zero guard page after out-of-bounds access")
+Fixes: da735962d05c ("kfence: add kfence.fault parameter")
 Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Ridong Chen <ridong.chen@linux.dev>
-Cc: Yu Zhao <yuzhao@google.com>
+Acked-by: Marco Elver <elver@google.com>
+Cc: Alexander Potapenko <glider@google.com>
+Cc: Dmitry Vyukov <dvyukov@google.com>
 
- mm/vmscan.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ mm/kfence/core.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/mm/vmscan.c~mm-mglru-report-root-reclaim-to-memorypressure_level
-+++ a/mm/vmscan.c
-@@ -5511,6 +5511,7 @@ static void lru_gen_shrink_lruvec(struct
- static void lru_gen_shrink_node(struct pglist_data *pgdat, struct scan_control *sc)
- {
- 	struct blk_plug plug;
-+	unsigned long scanned = sc->nr_scanned;
- 	unsigned long reclaimed = sc->nr_reclaimed;
+--- a/mm/kfence/core.c~kfence-use-a-nofault-store-to-zero-the-guard-page
++++ a/mm/kfence/core.c
+@@ -33,6 +33,7 @@
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <linux/string.h>
++#include <linux/uaccess.h>
  
- 	VM_WARN_ON_ONCE(!root_reclaim(sc));
-@@ -5545,6 +5546,11 @@ static void lru_gen_shrink_node(struct p
- 	clear_mm_walk();
+ #include <asm/kfence.h>
  
- 	blk_finish_plug(&plug);
-+
-+	/* Record the subtree's reclaim efficiency */
-+	if (!sc->proactive)
-+		vmpressure(sc->gfp_mask, sc->order, sc->target_mem_cgroup, true,
-+			   sc->nr_scanned - scanned, sc->nr_reclaimed - reclaimed);
- done:
- 	if (sc->nr_reclaimed > reclaimed)
- 		kswapd_try_clear_hopeless(pgdat, sc->order, sc->reclaim_idx);
+@@ -553,7 +554,13 @@ static void kfence_guarded_free(void *ad
+ 
+ 	/* Restore page protection if there was an OOB access. */
+ 	if (meta->unprotected_page) {
+-		memzero_explicit((void *)ALIGN_DOWN(meta->unprotected_page, PAGE_SIZE), PAGE_SIZE);
++		/*
++		 * The fault handler may not have unprotected the page, or
++		 * freeing a neighbouring object may have re-protected it. Don't
++		 * fault, otherwise we can deadlock on meta->lock.
++		 */
++		copy_to_kernel_nofault((void *)ALIGN_DOWN(meta->unprotected_page, PAGE_SIZE),
++				       page_address(ZERO_PAGE(0)), PAGE_SIZE);
+ 		kfence_protect(meta->unprotected_page);
+ 		meta->unprotected_page = 0;
+ 	}
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
@@ -177,4 +182,5 @@ mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
 mm-mglru-count-all-generations-as-evictable.patch
 mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
 mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
 
