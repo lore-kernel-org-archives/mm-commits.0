@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987334;
-	b=jnO4lJ6FGpt2YnZvMOG8hgpq6btcHZRufKyV+5hXe03A5pAZQxj3sCwz3+Iw8DAyTeCe
-	 JHAPHf6SlWNx7Idisebq1YICWceRrsQp2OYQKaoiEn3K7lCj4OirpYPLIZVeP7ZKuAgGb
-	 ZaMuztY99gX8G98/LWzMUfPA9BunRE2pdW4Nubsc1FVq/gAGKgKHwJCOcOz7ptcQ7jniU
-	 zhvxabylMQVe8i1NLIHHXiluqAMGmv6ZfKpKF+eVsrKepm/1UNXZPCCo7Sgc87lPgzyVZ
-	 YOWwpskuCK43FC2XC5Ucvjw7iWSO883cpZmM/Hl1Ed27zIw8bi1RZsnh0dphegVcqyw==
+	t=1795987548;
+	b=FOMIYoywqDV5UecvGRKKsYdpccn7AfrcnjNgmQmbXe4Qk0qM+WsP2y218rfH69gJtTDA
+	 FEsONkwrocM24bwDA8DDVPMCi010JOlpxIaMnk1TZstV8pvwABEGlg13nnTLwNco/yCoF
+	 KZbkLt2nKOO/INGUGj26WdsIggzqdkBZ/jNGlstj8X29WGS3kIoGx7JRmLAcM4EwoFayd
+	 ExsipnP4OzSRjEhIfBJ5liffe0Qq7VMblLvWW3Uwg3YhR7viYPSNj50kAnn2gnesZ2+p3
+	 deK6Xum20PUBKMK61/awP7wcajijB6TDUtWJ3xWnIbgrehLIWjq0xdeEdLf6KH0HyXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987548;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=yNnUqFpKkUCBJxrxFA0T1GpopitOmvLZyGb7TBa3BKQ=;
-	b=R47r2XvkaIRLI9v7fGwsnMFhn+RwtAhWSsT3e5jUigSt1NGgm+2UnFqMm/p/G692qArL
-	 Bx2gNnNTiVxGbxN2tfXKHc78K9aUC4h/Bito/vNradUm0dPfVSWUYs74hWAH9XmpZG9pO
-	 14R8Ie3w7LZ6q5QANz828gOTY25UNrIAFvrva4Aobgqf/r89M35CNkTcGc7J3lMbdJQFT
-	 HJ4/+ZMAbpB+A6UpTpkHeKRUotMefiHOBSYTLn2ZQzSxO/wAXBdhRCpKud9pNGEaRaWQp
-	 5MpXTUVs/tI0Em9Q8EQt/QN8Usz0y98AvqBJnvVsscG6qhQGfidX5SwjcakJq6UR9Mw==
+	bh=2yO8mFHpLvc2Ep/uNDd/NkxUlwmRs5nwp3xpk7XgLtc=;
+	b=KBMj3HCDxkRVlb5D9mGrF54ryCjlva8I5b7ljYLOrwN8tAQ3rbEs7BLOLKNbyVPUR+ui
+	 xFplcMTjulU/RnXB67wdJYz/wBFGZ1RkltyOzk70IV2tWDxTIgd9jLiWZbA4wwerEWQvB
+	 gj86fQe1rBykudfEBS7hYHcHlpOpA/gAE+mpNRqwzC2L2G+uRlYZCkcZNvL3/8SG8VRgj
+	 ecDF4o8wrvhiWOUuN+saO8h2HNWkOGqy7fOLeCTV3M+UWQAzGGKI6Kx/o5EmftPev10lj
+	 VdROfhSE+pE6oJ2UKbfhH00U/6dwMoFvaVcY1SF5c6gRXDEZ7ba3wTIwdVns2hNS2qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MPDkfa8b;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TH4ZFH0V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A7D5606A325
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 21:22:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C84D606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 21:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MPDkfa8b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 740B21F00925;
-	Sun, 29 Nov 2026 21:22:13 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TH4ZFH0V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15B2C1F00897;
+	Sun, 29 Nov 2026 21:25:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795987333;
-	bh=yNnUqFpKkUCBJxrxFA0T1GpopitOmvLZyGb7TBa3BKQ=;
+	d=linux-foundation.org; s=korg; t=1795987548;
+	bh=2yO8mFHpLvc2Ep/uNDd/NkxUlwmRs5nwp3xpk7XgLtc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=MPDkfa8bhNvjnIefbCdprdmYc+4EpWR34oVrDQ5sSCzSHJXjTSu40J2OZGyGpsmxc
-	 cGyE5LHb207UThIE6Uo2mYQNpu0BOKWZ7b+LE+aPVih7HZawC+G/yLbGERNNLDXkXH
-	 moPdI1usd8yNu6Oi7J3Av4QzvA7HT0wdLjUaxwk8=
-Date: Sun, 29 Nov 2026 13:22:12 -0800
-To: mm-commits@vger.kernel.org,glider@google.com,elver@google.com,
-	dvyukov@google.com,david@kernel.org,mason@kernel.org,
+	b=TH4ZFH0VhbxzB8BmAIty5pxMQ8n22eyBIjdwlTcr6lnEoa7f7lOzTqGYMV9vAhDbF
+	 E1QYgU9VZpE77L4cHHyWwScJD15H8Y4HRU50v0gyWJbkgApSzSC5X1zzLeU+a8uWkd
+	 Z8tORlL6Ja9IgNGmepMQAdHl+FE/zQH+UGrf7rM0=
+Date: Sun, 29 Nov 2026 13:25:47 -0800
+To: mm-commits@vger.kernel.org,hughd@google.com,gthelen@google.com,
+	david@kernel.org,baolin.wang@linux.alibaba.com,evanfengff@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129-kfence_guard_zero-v2-1-d99b004b1671@kernel.org>
-References: <20261129-kfence_guard_zero-v2-1-d99b004b1671@kernel.org>
-Subject: + kfence-use-a-nofault-store-to-zero-the-guard-page.patch added to mm-new branch
-Message-Id: <20261129212213.740B21F00925@smtp.kernel.org>
+In-Reply-To: <20261127230015.30733-1-evanfengff@gmail.com>
+References: <20261127230015.30733-1-evanfengff@gmail.com>
+Subject: [-] tmpfs-reset-the-memory-policy-on-remount-with-mpol=default.patch removed from -mm tree
+Message-Id: <20261129212548.15B2C1F00897@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,132 +55,74 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: kfence: use a nofault store to zero the guard page
-has been added to the -mm mm-new branch.  Its filename is
-     kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+The quilt patch titled
+     Subject: tmpfs: reset the memory policy on remount with mpol=default
+has been removed from the -mm tree.  Its filename was
+     tmpfs-reset-the-memory-policy-on-remount-with-mpol=default.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-
-This patch will later appear in the mm-new branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because David is taking it
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: kfence: use a nofault store to zero the guard page
-Date: Sun, 29 Nov 2026 11:35:42 +0100
+From: Yifan Feng <evanfengff@gmail.com>
+Subject: tmpfs: reset the memory policy on remount with mpol=default
+Date: Fri, 27 Nov 2026 15:00:15 -0800
 
-After an out-of-bounds report, freeing the reported object can deadlock on
-its own meta->lock with interrupts disabled, or trigger a false
-out-of-bounds report on a neighbouring object.
+mpol_parse_str() returns a NULL policy for "default", and
+shmem_reconfigure() takes a NULL ctx->mpol to mean that no mpol option was
+given.  So a remount with mpol=default succeeds but keeps the old policy:
 
-With kfence.fault=oops, this can happen more reliably, without races.
+  # mount -t tmpfs -o mpol=bind:1 none /mnt
+  # mount -o remount,mpol=default /mnt
+  # grep /mnt /proc/mounts
+  none /mnt tmpfs rw,relatime,mpol=bind:1 0 0
 
-kfence_guarded_free() zeroes the guard page that meta->unprotected_page
-points at while holding meta->lock, assuming that the page is unprotected.
-However, the page might still be protected:
+Record that an mpol option was parsed, and replace the policy whenever
+one was.
 
- - kfence_handle_page_fault() calls kfence_unprotect() only after
-   dropping the lock, so a concurrent free is possible.
-
- - With kfence.fault=oops, kfence_handle_fault() calls BUG(), so we
-   never get to kfence_unprotect().
-
- - If both neighbours of a guard page recorded it, freeing the first one
-   protects it again.
-
-The store then faults, and kfence_handle_page_fault() either tries to take
-the meta->lock we are holding, or reports a bogus out-of-bounds access on
-the other neighbour.
-
-Let's fix it by zeroing the page with copy_to_kernel_nofault(), so that a
-store to a protected page simply fails.  All architectures that support
-KFENCE try exception fixups before they call kfence_handle_page_fault().
-
-Skipping the zeroing is fine: either the other neighbour zeroed the page
-before protecting it, or it was never unprotected.
-
-[david@kernel.org: adjust comment and description]
-Link: https://patch.msgid.link/20261129-kfence_guard_zero-v2-1-d99b004b1671@kernel.org
-Fixes: 94868a1e127b ("kfence: zero guard page after out-of-bounds access")
-Fixes: da735962d05c ("kfence: add kfence.fault parameter")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261127230015.30733-1-evanfengff@gmail.com
+Fixes: 5f00110f7273 ("tmpfs: fix use-after-free of mempolicy object")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Marco Elver <elver@google.com>
-Cc: Alexander Potapenko <glider@google.com>
-Cc: Dmitry Vyukov <dvyukov@google.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Greg Thelen <gthelen@google.com>
 
- mm/kfence/core.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ mm/shmem.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/mm/kfence/core.c~kfence-use-a-nofault-store-to-zero-the-guard-page
-+++ a/mm/kfence/core.c
-@@ -33,6 +33,7 @@
- #include <linux/slab.h>
- #include <linux/spinlock.h>
- #include <linux/string.h>
-+#include <linux/uaccess.h>
+--- a/mm/shmem.c~tmpfs-reset-the-memory-policy-on-remount-with-mpol=default
++++ a/mm/shmem.c
+@@ -134,6 +134,7 @@ struct shmem_options {
+ #define SHMEM_SEEN_HUGE 4
+ #define SHMEM_SEEN_INUMS 8
+ #define SHMEM_SEEN_QUOTA 16
++#define SHMEM_SEEN_MPOL 32
+ };
  
- #include <asm/kfence.h>
- 
-@@ -553,7 +554,13 @@ static void kfence_guarded_free(void *ad
- 
- 	/* Restore page protection if there was an OOB access. */
- 	if (meta->unprotected_page) {
--		memzero_explicit((void *)ALIGN_DOWN(meta->unprotected_page, PAGE_SIZE), PAGE_SIZE);
-+		/*
-+		 * The fault handler may not have unprotected the page, or
-+		 * freeing a neighbouring object may have re-protected it. Don't
-+		 * fault, otherwise we can deadlock on meta->lock.
-+		 */
-+		copy_to_kernel_nofault((void *)ALIGN_DOWN(meta->unprotected_page, PAGE_SIZE),
-+				       page_address(ZERO_PAGE(0)), PAGE_SIZE);
- 		kfence_protect(meta->unprotected_page);
- 		meta->unprotected_page = 0;
- 	}
+ #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+@@ -4905,6 +4906,7 @@ static int shmem_parse_one(struct fs_con
+ 			ctx->mpol = NULL;
+ 			if (mpol_parse_str(param->string, &ctx->mpol))
+ 				goto bad_value;
++			ctx->seen |= SHMEM_SEEN_MPOL;
+ 			break;
+ 		}
+ 		goto unsupported_parameter;
+@@ -5117,7 +5119,7 @@ static int shmem_reconfigure(struct fs_c
+ 	/*
+ 	 * Preserve previous mempolicy unless mpol remount option was specified.
+ 	 */
+-	if (ctx->mpol) {
++	if (ctx->seen & SHMEM_SEEN_MPOL) {
+ 		mpol = sbinfo->mpol;
+ 		sbinfo->mpol = ctx->mpol;	/* transfers initial ref */
+ 		ctx->mpol = NULL;
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from evanfengff@gmail.com are
 
-mm-swap-fix-large-swap-in-across-swap-file-extents.patch
-hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
-mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
-mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-vma-fix-uncharge-after-failed-stack-relocation.patch
-mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
-mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
-mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-damon-core-fix-damos_walk-hang-with-zero-watermarks-interval.patch
+mm-damon-core-do-not-overwrite-wmarksactivated-in-damos_commit.patch
+tools-mm-page_owner_sort-fix-slab-allocator-labelling.patch
 
