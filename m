@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984000;
-	b=j2a+oj7CoHLrUnqmcP6M49i7ZGSszLdPixHuobxU2OW+CeOu4E3j20gG/kqWQyE5Yxwg
-	 9GKk+u1npeQ4xh+YA5vpJofsolQYjY2s861ohwAsWuSmun2uD32imRWzuhazLFn18/VD/
-	 yBUIx2ez7h2GvkE+ww15gLrQEKaDThul8SBlRpv3tZet5KgDJs+rDlDRMKb5ZUULx+6Fe
-	 /lgB0x/rLexb4ssEwCXdzOuHnZDfOPDSRq/+DovPbKI10Tdk5smV75n8jympv9847kZsf
-	 yDISIOLg2fImQ9k6r8CrSnltfSm2vuRTa5dwfRqqzfRlzDYyFuW6dWa83MTTGfDcOpA==
+	t=1795984002;
+	b=K2sVQchD78LlT9/PDwgDzSaHu0o6UDLHyTtAG/AcroFvlVNyioTAWbuA9119s11z4fX0
+	 y8pS51L7C31OVCkWtT6P3QXpQrSXnfRF0kycqCMOp22XC1nV6Bm0EcgoN4YPAXgdSysQY
+	 TL0O2QlxADgpjlQEj50IcUoD9Mc8HM1V3/dUjjzngaX1USf9igkhinCwYEJ3WmaHYXUuM
+	 Lj/rvG4wDIwOjWMy8vUqu2BIoNWmiN9b+OQICSTf+CrtAAWiwpwTvjf3c0THWzG/FSw6i
+	 a5uKSkPIsb5tC/a1Qk/AV7M7ZbT7CMy7T0rsuWco0lNqzjtS0KgHqG+CTxsSA9okORA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984002;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=c/0kuxpUlBzPvUHs9OCk4NqUPeisJKIdMDhK7qp51uo=;
-	b=oxIzT/N26BBXH+KQfuu2vZHWHAyneMpL1hGOoF5bqDKmcEil//d6TVAXBPn9QvAO03hP
-	 DFM5Vt0bDb09fQw2JbLD+bF/yIGPFjrx0MXXbKyNG9dUf4Wp+PqH3HipLstNaaoO03n2k
-	 Fs27kd48OLaK/8cJqSAmLOo9zetUeksmCSO/xRLZuNMunbita/xOo/pbLN4xTPCuvJhrW
-	 AdeLBpwWGqo6E5L5gQASC3ZYL1Zqyb5nRA1sj4+7ur6kreVacFrvfpzfzUUQ1MzkmOe+4
-	 a1Wyd4EDqDrhyRAEwY4A834UOrefFSPn6POuwKggemxogQHRlKQYgvYjJZNnufRyfxw==
+	bh=bdWzYdflyUoT9XCxWqGsQJTUjNvp19IAaXQ3Tkho1Yk=;
+	b=Wzf461QbzX6M8TnsLzQPppgrlN6biK9SbRigStOvFa6SRcowpVxldS3fP+r6ulzPnHCP
+	 YDGwph+X6iM2S2B5AIj8rj7XNr/pIP7R2gLYOwxhGmPIr3BW93WF1sUr7wO/5QlGPhM+w
+	 /vN3SL4bRn7EhKsPSRgURDPYI5K3+c/2f95200LWbCVRMEMHM9XWUUP+d4hm81869kzz0
+	 VQa4EYIyEkjkesOnS5N8B1tMElwOMBmL8Na1R0m+IkWeO4HppTG6nZd/Ha34BUDgPiTsZ
+	 7o6zhH1WbOUwXJbmGatw2CIoDO9clTSc/L1Lrjq9P3vD78JwlVEy1nzst66T//EGbhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SlzI0MoI;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Zyc4082G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE0D606A329
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28728606A33B
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SlzI0MoI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C2E1F008A0;
-	Sun, 29 Nov 2026 20:26:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Zyc4082G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3EFA1F00898;
+	Sun, 29 Nov 2026 20:26:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795983999;
-	bh=c/0kuxpUlBzPvUHs9OCk4NqUPeisJKIdMDhK7qp51uo=;
+	d=linux-foundation.org; s=korg; t=1795984001;
+	bh=bdWzYdflyUoT9XCxWqGsQJTUjNvp19IAaXQ3Tkho1Yk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=SlzI0MoIZjqYZyfzPvleOagxUk81R+rNpMGCGGQanspoAVo6UcZ2G5nqpk8PK16Hp
-	 3MfO4K2Ym49S/VUayRnRJgAIn3JA1Kql3XxFUnveP10OubELUnCw9aiIaP39IOfBz4
-	 o2tO2BHFdiRcv2atmft5dBAwgM1Xjk6SFWorgctY=
-Date: Sun, 29 Nov 2026 12:26:39 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,akpm@linux-foundation.org
+	b=Zyc4082GqDWjd4WTzUY3xUYGEzj2mtYtSTBldDfvGYnFcMyIeOTNhPE+XwJqRNuUu
+	 llVD9zvhAhxEws2EKdvu7bGsOglfGHelyHxqcKWOfKuHJm4HzqQal9DS5YIa2xbCR1
+	 hmNhnl6pRc53vI2APqioj/sxULwCpiaZUQW4rOZc=
+Date: Sun, 29 Nov 2026 12:26:41 -0800
+To: mm-commits@vger.kernel.org,shuah@kernel.org,sj@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129191416.92575-5-sj@kernel.org>
-References: <20261129191416.92575-5-sj@kernel.org>
-Subject: + mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch added to mm-unstable branch
-Message-Id: <20261129202639.92C2E1F008A0@smtp.kernel.org>
+In-Reply-To: <20261129191416.92575-6-sj@kernel.org>
+References: <20261129191416.92575-6-sj@kernel.org>
+Subject: + selftests-damon-damos_apply_interval-remove-unused-variables.patch added to mm-unstable branch
+Message-Id: <20261129202641.B3EFA1F00898@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon/sysfs-schemes: drop redundant and racy zero target_value check
+     Subject: selftests/damon/damos_apply_interval: remove unused variables
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
+     selftests-damon-damos_apply_interval-remove-unused-variables.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-damon-damos_apply_interval-remove-unused-variables.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,43 +79,33 @@ and is updated there most days
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/sysfs-schemes: drop redundant and racy zero target_value check
-Date: Sun, 29 Nov 2026 11:14:12 -0800
+Subject: selftests/damon/damos_apply_interval: remove unused variables
+Date: Sun, 29 Nov 2026 11:14:13 -0800
 
-DAMON sysfs interface disallowed zero target_value because it could
-result in divide-by-zero in damos_quota_store().  Because similar checks
-were duplicated to other DAMON API callers, a patch series that starts
-with commit 610c4438fb66 ("mm/damon/core: error
-damos_commit_quota_goal() for zero target_value") added a same check in
-the core layer central parameters, and dropped redundant checks in
-DAMON_LRU_SORT and DAMON_SAMPLIE_MTIER.  It forgot to drop that in the
-DAMON sysfs interface.
+wss_collected and nr_quota_exceeds in damos_apply_interval.py are
+assigned to but never used.  Remove.
 
-Now the zero target_value check in DAMON sysfs interface is only
-redundant.  Further, it has a time-of-check to time-of-use (toctou) race
-with target_value_store().  It can confuse readers to believe [1] the
-division-by-zero can still happen.  Drop the redundant and racy check.
+The issue is found using flake8.
 
-Link: https://patch.msgid.link/20261129191416.92575-5-sj@kernel.org
-Link: https://lore.kernel.org/20261021005234.94107-1-sj@kernel.org [1]
+Link: https://patch.msgid.link/20261129191416.92575-6-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>
 
- mm/damon/sysfs-schemes.c |    3 ---
- 1 file changed, 3 deletions(-)
+ tools/testing/selftests/damon/damos_apply_interval.py |    2 --
+ 1 file changed, 2 deletions(-)
 
---- a/mm/damon/sysfs-schemes.c~mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check
-+++ a/mm/damon/sysfs-schemes.c
-@@ -2917,9 +2917,6 @@ static int damos_sysfs_add_quota_score(
- 		struct damos_sysfs_quota_goal *sysfs_goal =
- 			sysfs_goals->goals_arr[i];
+--- a/tools/testing/selftests/damon/damos_apply_interval.py~selftests-damon-damos_apply_interval-remove-unused-variables
++++ a/tools/testing/selftests/damon/damos_apply_interval.py
+@@ -42,8 +42,6 @@ def main():
+         print('kdamond start failed: %s' % err)
+         exit(1)
  
--		if (!sysfs_goal->target_value)
--			continue;
--
- 		goal = damos_new_quota_goal(sysfs_goal->metric,
- 				sysfs_goal->complement,
- 				sysfs_goal->target_value);
+-    wss_collected = []
+-    nr_quota_exceeds = 0
+     while proc.poll() == None:
+         time.sleep(0.1)
+         err = kdamonds.kdamonds[0].update_schemes_stats()
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
