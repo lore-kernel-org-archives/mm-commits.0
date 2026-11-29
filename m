@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795922170;
-	b=33MBCikIAdsZiNRKMbBl+mJCwtCYjW7HgTaHxKJyNKpq6u0/UwOHbWmlrr7u2CJltqSb
-	 5VPyW5551NxhQ7dSB842Tgqc2RE2d2U1m30O6ws6hGfhD86foU/kAiTippmgrJstvL4dc
-	 bBJxa8jH52BKuaZ9bbwRyKT+v+Ipy3gQUaH0UTcuau6jd9btHPUTwo0v2dzS9jZ//BGe1
-	 MkuJTxMbR0pBQVeQq0JzAx5fSvY2SN4HBEQxRtc87ZPJleCh4LlWRAfDlwJFwvR+yKotp
-	 cgbqNB+eAFxtvOIqBFeAGReOkX2yZhZIF3Lh16NNL58fPs4OdHPuiOrGBwyF3W3cKBg==
+	t=1795922551;
+	b=pAkc4Lq1F9xso1ZE344WEhWlEClPpbPNFB1XhXNj8zKgtdlElJDhJ1wX7C6rQPBcO/2n
+	 9D2T2qZed4ehn5woR85dTtCaJTH0anJ6hvsDuy7bNiOVTezaKaiIFeesn3IAaB37zYHhf
+	 wirRgXmCj0h5LXwk1/hqsKc13p71groYJOZKwS2kiuAAsn3YvXOtX9Rei/Lr8C2pbRDDE
+	 l+B0kYwLY2/6RlqK9abG2oz48TI0IlnxR6y64/9XyHpNJn5PiHxvWA0kyd8eMycyirbi3
+	 Mm/ZmfPy9rMrD1it7apSNp/6zkGjPk1g39ITmLwB5D2PUdfCX1RfGoRl5CKUBV5Miyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795922170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795922551;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=RHjHuj3K9kL8FNejrB3H6OnDF+qb+tjQhQFUfl4N6JE=;
-	b=p/eioouqBYwshCgIAkOGQFJ6LunLXnznZaJQZnOghFQTKZLXaAoLxCNTp6PtiFlKa2Xy
-	 86lJ7d6IunwUS64V4ULZYYMLnrTY5lgZFGXcFX3zhSJjUcc+jrh4Xw34NTEvXnLLyz/GM
-	 PVCgzvcjoqcc06YXBnVedMm43rKi5wQLqM+hNDeEq/7D3LRQiJ2CzGY9Krxj7Fuw25/L6
-	 tn/LWUB7vqPyHmKbBMs0+Ybmhzi/65r31eIlA1htlloXjb0gsSvxDzRSloFJarH0/cuF/
-	 0JJeDxvcqw8EJv3K1DQsEPBrd6JEmWC1z3DDzkvk6Q6rLXTf8G22Q2DjT2ISH/Gs55Q==
+	bh=Btpfcykar2WCOVWgiV8gfohpPRFyoMwYYqYCXh466dI=;
+	b=lDzKdKEPE38d3r/2WiBCh38omdOt2IAcxOsSv55ZC0ih2tdacVgZQYbpaaWrvA63tFzl
+	 70WDETVrFCw8xmgh5/aAGmctYoq0g1jh5X/AxNnqUvzqdERr+lQrnxmPglzoRznCk4q0l
+	 1Tx7lEcSC8w/Ls2GveLGUH6niddFbMoUrBmP8I3/kJswiKP/o2GdIzS6Ucu861MO9zoAc
+	 Qzvo48v/SdNpMSN51KQ5TbgfEWb7HxhnDkDD6Jswtykqp6zq4IZY76fiako3F0hbbKmur
+	 BVvM2gzBS9/qEXGoK6tmJewVa+gZb3rbNb6pIAer9cBFVN89gM5bLMxFrY5TlnfUd7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=es4wkLrF;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XBFufDGE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4F2606A31C;
-	Sun, 29 Nov 2026 03:16:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC41A606A31C;
+	Sun, 29 Nov 2026 03:22:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=es4wkLrF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8F31F00896;
-	Sun, 29 Nov 2026 03:16:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XBFufDGE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C5BE1F000C1;
+	Sun, 29 Nov 2026 03:22:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795922170;
-	bh=RHjHuj3K9kL8FNejrB3H6OnDF+qb+tjQhQFUfl4N6JE=;
+	d=linux-foundation.org; s=korg; t=1795922551;
+	bh=Btpfcykar2WCOVWgiV8gfohpPRFyoMwYYqYCXh466dI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=es4wkLrFslNL6PJZcKxhRsiWtp1PDfQEbfrTV/hefcqeigKV5KbFAPN5IIRUA8709
-	 3gnZdbm6Bn+RfoqMSl9wu5k8rXNfVsIgcb/USptc8YmK7JaEK7P93+l6jhA3AGKLu6
-	 t/CkC/YIwdPIklmObd/FAUEVxMG5uY9296jHTN2o=
-Date: Sat, 28 Nov 2026 19:16:09 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
+	b=XBFufDGEZ5i8OIpiks9C7en8anNGqTlqruT7GvCkuC9d0ROFJuT2s7jfQIkRXdSeL
+	 F8YsMkRQ+hFHJYyHjg/c3fKbURkrr8y5mJZbE7DFgDOSkQ2qqFwNK5nrtvf68bfLEJ
+	 GJb7i09Ny9rgCul5xe6MWxC13eA+74vbxAFye4Bk=
+Date: Sat, 28 Nov 2026 19:22:30 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,wangjinchao600@gmail.com,
+	stable@vger.kernel.org,jack@suse.cz,axboe@kernel.dk,zhaogongyi@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261127203116.92895-1-sj@kernel.org>
-References: <20261127203116.92895-1-sj@kernel.org>
-Subject: + mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch added to mm-hotfixes-unstable branch
-Message-Id: <20261129031609.EB8F31F00896@smtp.kernel.org>
+In-Reply-To: <20261127072340.73758-1-zhaogongyi@bytedance.com>
+References: <20261127072340.73758-1-zhaogongyi@bytedance.com>
+Subject: + mm-readahead-read-folio-order-limits-under-the-invalidate-lock.patch added to mm-new branch
+Message-Id: <20261129032231.1C5BE1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,15 +56,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
-has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
-     mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
+     Subject: mm/readahead: read folio order limits under the invalidate lock
+has been added to the -mm mm-new branch.  Its filename is
+     mm-readahead-read-folio-order-limits-under-the-invalidate-lock.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-readahead-read-folio-order-limits-under-the-invalidate-lock.patch
 
-This patch will later appear in the mm-hotfixes-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -78,114 +90,68 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
-Date: Fri, 27 Nov 2026 12:31:15 -0800
+From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Subject: mm/readahead: read folio order limits under the invalidate lock
+Date: Fri, 27 Nov 2026 15:23:40 +0800
 
-DAMOS walk could be unexpectedly only partially performed.  It can happen
-when there are multiple schemes and the walk is requested after the
-previous walk is canceled.
+Block device mmap readahead can race with set_blocksize(), which updates
+the block size and minimum folio order under the exclusive invalidate
+lock.  page_cache_ra_order() reads the minimum before taking the shared
+lock and can allocate a folio smaller than the new block size.  On the
+buffer-head path this can cause a NULL dereference in guard_bio_eod().
 
-The expectation of DAMOS walk for a setup that has multiple schemes is
-that it will walk for one snapshot for all schemes.  To know if the walk
-for the one snapshot of a given scheme is done, each damos struct has the
-walk_completed field.  It is set when the walk for the given scheme is
-completed.  The walk skips schemes having the field set.  It is reset for
-all schemes when all the schemes get it set.
+Take the existing shared invalidate lock before computing the folio order
+limits so they stay valid through allocation and I/O submission.
 
-damos_walk_cancel() cancels all existing walks.  But it does not reset the
-walk_completed field.  damos_walk_cancel() can be called at any kdamond
-loop iteration.  For example, due to DAMON context pause or DAMOS
-watermarks-caused deactivation.  It means that the function can be called
-while only some of the schemes completed their walks.  And users could
-request another walk after the canceled walk.  In the case, because some
-of the schemes still have walk_completed fields set, the walk for them is
-skipped.  As a result, DAMOS walk based user operations such as
-update_schemes_tried_bytes kdamond command could show incomplete output.
-
-Fix by unsetting the fields of all schemes in damos_walk_cancel().
-
-The user impact is not critical.  No crash or leak happens.  Only DAMOS
-based monitoring results retrieval could work unexpectedly, under the
-certain setup and the race.  Given the best effort nature of DAMON, such
-occasional monitoring quality degradation would be not critical.
-
-The issue has found from the Sashiko bug database.
-
-Link: https://patch.msgid.link/20261127203116.92895-1-sj@kernel.org
-Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
-Signed-off-by: SJ Park <sj@kernel.org>
+Link: https://patch.msgid.link/20261127072340.73758-1-zhaogongyi@bytedance.com
+Fixes: 47dd67532303 ("block/bdev: lift block size restrictions to 64k")
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-228a4c52-0545-4c1f-90ce-41114d8272e9
-Cc: <stable@vger.kernel.org> # 6.14.x
+Reviewed-by: Jan Kara <jack@suse.cz>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Jinchao Wang <wangjinchao600@gmail.com>
+Cc: <stable@vger.kernel.org> # 7.3+
 
- mm/damon/core.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ mm/readahead.c |   12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
---- a/mm/damon/core.c~mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel
-+++ a/mm/damon/core.c
-@@ -2703,6 +2703,7 @@ static void damos_walk_complete(struct d
- static void damos_walk_cancel(struct damon_ctx *ctx)
- {
- 	struct damos_walk_control *control;
-+	struct damos *s;
+--- a/mm/readahead.c~mm-readahead-read-folio-order-limits-under-the-invalidate-lock
++++ a/mm/readahead.c
+@@ -484,7 +484,7 @@ void page_cache_ra_order(struct readahea
+ 	struct address_space *mapping = ractl->mapping;
+ 	pgoff_t start = readahead_index(ractl);
+ 	pgoff_t index = start;
+-	unsigned int min_order = mapping_min_folio_order(mapping);
++	unsigned int min_order;
+ 	pgoff_t limit = (i_size_read(mapping->host) - 1) >> PAGE_SHIFT;
+ 	pgoff_t mark;
+ 	unsigned int nofs;
+@@ -506,15 +506,17 @@ void page_cache_ra_order(struct readahea
+ 		mark = ULONG_MAX;
+ 	}
  
- 	mutex_lock(&ctx->walk_control_lock);
- 	control = ctx->walk_control;
-@@ -2710,6 +2711,9 @@ static void damos_walk_cancel(struct dam
- 
- 	if (!control)
- 		return;
++	/* See comment in page_cache_ra_unbounded() */
++	nofs = memalloc_nofs_save();
++	filemap_invalidate_lock_shared(mapping);
 +
-+	damon_for_each_scheme(s, ctx)
-+		s->walk_completed = false;
- 	control->canceled = true;
- 	complete(&control->completion);
- 	mutex_lock(&ctx->walk_control_lock);
++	/* Serialize with set_blocksize() updating the minimum folio order. */
++	min_order = mapping_min_folio_order(mapping);
+ 	new_order = min(mapping_max_folio_order(mapping), new_order);
+ 	new_order = min_t(unsigned int, new_order, ilog2(ra->size));
+ 	new_order = max(new_order, min_order);
+-
+ 	ra->order = new_order;
+ 
+-	/* See comment in page_cache_ra_unbounded() */
+-	nofs = memalloc_nofs_save();
+-	filemap_invalidate_lock_shared(mapping);
+ 	/*
+ 	 * If the new_order is greater than min_order and index is
+ 	 * already aligned to new_order, then this will be noop as index
 _
 
-Patches currently in -mm which might be from sj@kernel.org are
+Patches currently in -mm which might be from zhaogongyi@bytedance.com are
 
-mm-damon-core-let-kdamond-freezable.patch
-mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
-mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
-mm-damon-core-add-damos_filter_type_age_ms.patch
-mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
-docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
-mm-damon-api-define-damon_filter_type_active.patch
-mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
-mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
-docs-mm-damon-design-update-for-damon_filter_type_active.patch
-maintainers-change-damon-scm-tree-to-mm-damongit.patch
-docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
-docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
-docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
-mm-damon-api-introduce-struct-damon_report.patch
-mm-damon-core-implement-data-attribute-report-queue.patch
-mm-damon-core-introduce-damon_submit_report.patch
-mm-damon-sysfs-add-admin-reports-directory.patch
-mm-damon-sysfs-add-reports-producers-directory.patch
-mm-damon-sysfs-add-producers-nr_producers-file.patch
-mm-damon-sysfs-implement-report-producer-directory.patch
-mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
-docs-mm-damon-design-update-for-report-system.patch
-docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
-docs-abi-damon-update-for-report-producer-sysfs-files.patch
-mm-damon-core-introduce-damon_filter_type_report_made.patch
-mm-damon-core-introduce-damon_report_exist.patch
-mm-damon-paddr-support-report_made-type-probe-filter.patch
-mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
-mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
-docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
-docs-abi-damon-update-for-report_made-probe-filter.patch
-mm-damon-api-introduce-user_report-report-type.patch
-mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
-mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
-mm-damon-sysfs-implement-submit-command-for-report-producer.patch
-selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
-docs-mm-damon-design-update-for-user-report-support.patch
-docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
-docs-abi-damon-update-for-user_report-report-support.patch
+mm-readahead-read-folio-order-limits-under-the-invalidate-lock.patch
 
