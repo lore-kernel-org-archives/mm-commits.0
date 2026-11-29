@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983156;
-	b=U0xTVGBOJyjGijPybeWcANfF4u0yMT9aUe3/fIGFmwsxLzuQLUUEkCI7HwvdyA9WoGCL
-	 IMvVpGqp4zC52sE33cBAm95TJTuPVaNEEfrYzZH3KkB8u+ZFkcGczYiraOttumhg5qB04
-	 e3skS8LukWRNqOD3ulTuA3VHbHrgDwLgnLV1jadoB3725R2kdI174AAiLJjZZMhnlajxA
-	 mo4r0XTNwSui95DURnKc4NEW7+3WJJ1XrSkykY8fmIFnuFv1MMKkeClYAdE/HzlBtYKIY
-	 Fkejoc/LD7cHfviT3LxN3ZZjNJyeoJckgzbMxuIFmsYen6Nzrn2hy1EVrT8XfUYp1bw==
+	t=1795983855;
+	b=svQzeeDttexat6NkrTxivpJw60H8qSqTY8nI/HHPi8l0NrXtxg7lwyVEWv2+Uc6fr6rL
+	 AGCWZSOofxN5+v28KjvzL0WPxYGC7ljE9mVfNVp2qVUzv8zHgtQMbQJCY9y/l5p4CiNmD
+	 i3zBhvXKcnphhiPPYiz7mA68vCKarwfvknRRFFFn3skFBrbZELS04E6ZO0/n21Q3N4I2V
+	 ZPbfvAmHsqWbnahy4lChSm32a8TY9zM88f/ETr8MEg0GULx6Fo0EL8ROIWBm1hbDn4TF0
+	 /sBES1Gz4wTNIdmXYVCOtnI7tD3JRzCvsiT5NaGxafa1b2CeV6XYgw1bNBRE19H0Kuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983855;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=PstFPfwr3hgAkmbLhGs+rCPO+OiQKL6AduRwoIy6GYE=;
-	b=2C+WvwkgXEqGbmIRxujAsc4gqAAhIcPtgy4ebcQF65rsWN2nZiJxrYAVGWr/TWjVQLd7
-	 yC+Oz4Zw6kN3fZ/GVKlqI9ErTdZwE3cONfysRSJ6mcIvvZ2kwQlNc4lyYtq0kGZ/S8/WK
-	 6CvE4xyvEIdIm0BgTEvo8h5I7Hs4OhItEbUn7elNT9VdnTtxfGIq2llQi+Zlh/B4FV1GW
-	 1HeTIMQMjidndAND89GaGqxObDkyfugh7n4/bl+DdKRz6HtN9wYFCypVln5Lq19mPGe5L
-	 UjXcCYdEqo2XOuT1nmH56iRRJ1CyenB0V1+D09oFolY3qPN1qC/AE7Ybi6IOCM2jTZw==
+	bh=TtdmBU7htsdBRcBvshoE+BWROoevAkjQuwnG5/D3Wt4=;
+	b=1ZEikDLCF7Iukdo8JYOA8Wyfzn2u0DjQIL9fYym595iOug0+U8YBgYlsOMeoiHCgLFYq
+	 e3xym/MDNTq20J6y0COeoOvjFKxVg2E3WGeVh6/MfpzFC/RDW+hOwpmOl8194Uf1fOypI
+	 uY0uq2XUQ1SvW+qlbOzzCoczw+Hocko3v/iZqnn+/rNDreFrii/4xdRSsK4W41zISMrTO
+	 eXGTWfXirGOdWShJUlJLEHnSkLuLs4X3SAmjMa3uCj93iUqpitbA45dRUl+ZTqkhUuVAz
+	 WDAbiYB+0UV/TCBbzqsrQxaaVNlCprwM0Tm+8PDaJRomnZ12KDZrISO7fhhNfeP0Jcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="UlzEBaC/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rmv5+oUC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6294606A31C;
-	Sun, 29 Nov 2026 20:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098FA606A325
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UlzEBaC/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36D981F000C1;
-	Sun, 29 Nov 2026 20:12:36 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rmv5+oUC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652A91F000C1;
+	Sun, 29 Nov 2026 20:24:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795983156;
-	bh=PstFPfwr3hgAkmbLhGs+rCPO+OiQKL6AduRwoIy6GYE=;
+	d=linux-foundation.org; s=korg; t=1795983854;
+	bh=TtdmBU7htsdBRcBvshoE+BWROoevAkjQuwnG5/D3Wt4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=UlzEBaC/DVTv8Dfs3OvFhuOFnnz2MfZagJ6XFo1c7eAFSFqWWNDNrsHUoGypRht1G
-	 coZqwl5WomvKowhfX0C7zLc7/pxIqiTYCW8TdmtMse/R1gD/9Zx5kDhiU/ruDSfsFW
-	 m2jWzbdc7cD3FUaaUzgSyycINOa/X/pFAJugO18o=
-Date: Sun, 29 Nov 2026 12:12:35 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
-	akpm@linux-foundation.org
+	b=Rmv5+oUCs5ab+rXSYsp6jR+plir3J5PbhiQT8AoZwCXxb0NRskVlg683Gzg+sTzmn
+	 fQAhPoO43+/Vk6WjrNGWe8GbHeUx0VjHGq5dgWA/mBOY+clOAYQbfH0XAZP3v1FXTo
+	 rA+izAHuD4T9hxM4LbIHrV4uuQeDUpMBMto0ftfI=
+Date: Sun, 29 Nov 2026 12:24:13 -0800
+To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
+	jm5905938@gmail.com,enze.li@linux.dev,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129185631.89391-1-sj@kernel.org>
-References: <20261129185631.89391-1-sj@kernel.org>
-Subject: + mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch added to mm-hotfixes-unstable branch
-Message-Id: <20261129201236.36D981F000C1@smtp.kernel.org>
+In-Reply-To: <20261129190152.89889-2-sj@kernel.org>
+References: <20261129190152.89889-2-sj@kernel.org>
+Subject: + mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch added to mm-unstable branch
+Message-Id: <20261129202414.652A91F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,14 +55,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon/core: do not update stat for core filter rejecting region
-has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
-     mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
+     Subject: mm/damon/sysfs: define damon_sysfs_cmd_name type and array
+has been added to the -mm mm-unstable branch.  Its filename is
+     mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
 
-This patch will later appear in the mm-hotfixes-unstable branch at
+This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -79,55 +79,101 @@ and is updated there most days
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: do not update stat for core filter rejecting region
-Date: Sun, 29 Nov 2026 10:56:29 -0800
+Subject: mm/damon/sysfs: define damon_sysfs_cmd_name type and array
+Date: Sun, 29 Nov 2026 11:01:48 -0800
 
-damos_apply_scheme() update stats for regions that were unable to apply
-the scheme due to the quota.  Those are counted as tried and failed.  It
-doesn't update stats for regions that were rejected by DAMOS core filters.
-Those are counted as not tried at all.
+Patch series "mm/damon/sysfs: refactor state input matching".
 
-However, the DAMOS quota-driven failure is handled before DAMOS core
-filters.  Regions that would be rejected by the core filter can, hence, be
-accounted as tried and failed.  As a result, users could show confusing
-stat changes.
+DAMON sysfs interface uses an array of strings, damon_sysfs_cmd_strs,
+for kdamond state file input matching.  The array has expected input
+strings in an order that matches that of enum damon_sysfs_cmd.
 
-Fix by handling core filters before quotas.
+It is easy to mistakenly make the order broken.  Other file input
+handling functions use dedicated structs for such matching.  Use the
+pattern for kdamond state file.
 
-The user impact is not critical.  No crash or leak happens.  Only the
-DAMOS stat could occasionally move in an unexpected way.
+Define a dedicated struct for the matching, and an array of the structs
+for the existing inputs, via patch 1.  Change kdamond state file write
+and read handling functions to use the array of the new struct, via
+patches 2 and 3.  Finally, remove the input string array,
+damon_sysfs_cmd_strs, which is no more being used, via patch 4.
 
-Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
-Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
+
+This patch (of 4):
+
+Define a new struct for kdamond state file user input handling.  The
+struct explains what user inputs are for what kdamond commands.  Define
+an array of the structs for all existing inputs.
+
+Link: https://lore.kernel.org/20261129190152.89889-1-sj@kernel.org
+Link: https://patch.msgid.link/20261129190152.89889-2-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
-Cc: <stable@vger.kernel.org> # 6.6.x
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Reviewed-by: Enze Li <lienze@kylinos.cn>
+Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+Cc: Enze Li <enze.li@linux.dev>
 
- mm/damon/core.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ mm/damon/sysfs.c |   48 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
---- a/mm/damon/core.c~mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region
-+++ a/mm/damon/core.c
-@@ -2790,6 +2790,9 @@ static void damos_apply_scheme(struct da
- 	}
+--- a/mm/damon/sysfs.c~mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array
++++ a/mm/damon/sysfs.c
+@@ -2254,6 +2254,54 @@ static const char * const damon_sysfs_cm
+ 	"update_tuned_intervals",
+ };
  
- 	if (c->ops.apply_scheme) {
-+		if (damos_core_filter_out(c, t, r, s))
-+			return;
-+		sz = damon_sz_region(r);
- 		if (damos_quota_is_set(quota) &&
- 				quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
-@@ -2799,8 +2802,6 @@ static void damos_apply_scheme(struct da
- 			if (damon_split_region_at(t, r, sz))
- 				goto update_stat;
- 		}
--		if (damos_core_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		ktime_get_coarse_ts64(&begin);
- 		trace_damos_before_apply(cidx, sidx, tidx, r, nr_accesses,
++struct damon_sysfs_cmd_name {
++	enum damon_sysfs_cmd cmd;
++	char *name;
++};
++
++static const struct damon_sysfs_cmd_name damon_sysfs_cmd_names[] = {
++	{
++		.cmd = DAMON_SYSFS_CMD_ON,
++		.name = "on",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_OFF,
++		.name = "off",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_COMMIT,
++		.name = "commit",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_COMMIT_SCHEMES_QUOTA_GOALS,
++		.name = "commit_schemes_quota_goals",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_STATS,
++		.name = "update_schemes_stats",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_TRIED_BYTES,
++		.name = "update_schemes_tried_bytes",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_TRIED_REGIONS,
++		.name = "update_schemes_tried_regions",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_CLEAR_SCHEMES_TRIED_REGIONS,
++		.name = "clear_schemes_tried_regions",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_EFFECTIVE_QUOTAS,
++		.name = "update_schemes_effective_quotas",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_UPDATE_TUNED_INTERVALS,
++		.name = "update_tuned_intervals",
++	},
++};
++
+ static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
+ 		char *buf)
+ {
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
@@ -175,4 +221,8 @@ selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
 docs-mm-damon-design-update-for-user-report-support.patch
 docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
 docs-abi-damon-update-for-user_report-report-support.patch
+mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
+mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
+mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
+mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
 
