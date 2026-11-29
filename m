@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983997;
-	b=emVpuJ+WqDyqVfihkqIo6K2nt4w+hAESydcrFFEE5LmO3oL6nkavv3Zw8jj+cF0tCaSa
-	 dRjx5jAjVN9bNCwH0241tA+svs44Ic9DDK5tnAe5tRP/VJP41KUpH1xM6AKlTXU4c6kbX
-	 emxAERSC4/UiCADpheVCEIDLfTlLdZu8cJnrvGLSKKmceAllfYL6IP7jZU7ghQ1POkQfy
-	 IgHotV7oA38AcC+9GnvNWi9BP48IvQ7N2FmHByVdEZxkbCXgb3BWcUBnmOOx4QNUZiP+w
-	 H3AjOGtO78jgF0NwXx6ORrux0UfTk9m23IUVW7b+YMO/zREI25aptcTJ99be1AkPCEA==
+	t=1795984000;
+	b=j2a+oj7CoHLrUnqmcP6M49i7ZGSszLdPixHuobxU2OW+CeOu4E3j20gG/kqWQyE5Yxwg
+	 9GKk+u1npeQ4xh+YA5vpJofsolQYjY2s861ohwAsWuSmun2uD32imRWzuhazLFn18/VD/
+	 yBUIx2ez7h2GvkE+ww15gLrQEKaDThul8SBlRpv3tZet5KgDJs+rDlDRMKb5ZUULx+6Fe
+	 /lgB0x/rLexb4ssEwCXdzOuHnZDfOPDSRq/+DovPbKI10Tdk5smV75n8jympv9847kZsf
+	 yDISIOLg2fImQ9k6r8CrSnltfSm2vuRTa5dwfRqqzfRlzDYyFuW6dWa83MTTGfDcOpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984000;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=VbWuGxfpvgI+3FTB4lwsbSNWtwlaQdP8uTY8115srBg=;
-	b=hEmgUu6VQvNwPbKu4X7FRXxxIiGsh6vaNJVIY6H3TRNRZclenx67Nh2HsFw7QIDte/cp
-	 lOwcXZ6I7c/ciaYG60ZNsRwRjqIr+o7+z9+TajVSX4YIftNZK3iKNURpf7jhvWjDn/CUk
-	 ZiVIBbPeWMXOi5mBp4B+VfgkN/uRgbzc7GImosy/87ZP9hk3/MLQ8c0/J8h70Jpq4V5qn
-	 YIQ9skgWW4SwmwT1FFBfrwqk6xvdhbgQTr1GWx5C0ufYm6J6BYabKjAAvt0JOWGDt/ky2
-	 t4SAJJxCeKn1rtfFFH6OXFSfs1vMZ9Do2h+tCBrhQxHemBlK7d3SsPfoZfUqFpmHTjw==
+	bh=c/0kuxpUlBzPvUHs9OCk4NqUPeisJKIdMDhK7qp51uo=;
+	b=oxIzT/N26BBXH+KQfuu2vZHWHAyneMpL1hGOoF5bqDKmcEil//d6TVAXBPn9QvAO03hP
+	 DFM5Vt0bDb09fQw2JbLD+bF/yIGPFjrx0MXXbKyNG9dUf4Wp+PqH3HipLstNaaoO03n2k
+	 Fs27kd48OLaK/8cJqSAmLOo9zetUeksmCSO/xRLZuNMunbita/xOo/pbLN4xTPCuvJhrW
+	 AdeLBpwWGqo6E5L5gQASC3ZYL1Zqyb5nRA1sj4+7ur6kreVacFrvfpzfzUUQ1MzkmOe+4
+	 a1Wyd4EDqDrhyRAEwY4A834UOrefFSPn6POuwKggemxogQHRlKQYgvYjJZNnufRyfxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xeHHRy4T;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SlzI0MoI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9922C606A329
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE0D606A329
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xeHHRy4T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D150C1F00896;
-	Sun, 29 Nov 2026 20:26:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SlzI0MoI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C2E1F008A0;
+	Sun, 29 Nov 2026 20:26:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795983996;
-	bh=VbWuGxfpvgI+3FTB4lwsbSNWtwlaQdP8uTY8115srBg=;
+	d=linux-foundation.org; s=korg; t=1795983999;
+	bh=c/0kuxpUlBzPvUHs9OCk4NqUPeisJKIdMDhK7qp51uo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=xeHHRy4TQKm6uBW1X+okgq+r8PgEtV0DYj68+gt21NoHbM7p1/hDEfWjMp+84Syu4
-	 qpkOMh09JzKShJc0bBB/pyDD2pzWAP4b4zSH4CKCRRfi6nPl51LeSG3UG3mqHMPEmG
-	 tMQKH/sDRoEfVdcrBnqZ6aRG+ruEIYqdGsV/o5fk=
-Date: Sun, 29 Nov 2026 12:26:36 -0800
+	b=SlzI0MoIZjqYZyfzPvleOagxUk81R+rNpMGCGGQanspoAVo6UcZ2G5nqpk8PK16Hp
+	 3MfO4K2Ym49S/VUayRnRJgAIn3JA1Kql3XxFUnveP10OubELUnCw9aiIaP39IOfBz4
+	 o2tO2BHFdiRcv2atmft5dBAwgM1Xjk6SFWorgctY=
+Date: Sun, 29 Nov 2026 12:26:39 -0800
 To: mm-commits@vger.kernel.org,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129191416.92575-4-sj@kernel.org>
-References: <20261129191416.92575-4-sj@kernel.org>
-Subject: + mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch added to mm-unstable branch
-Message-Id: <20261129202636.D150C1F00896@smtp.kernel.org>
+In-Reply-To: <20261129191416.92575-5-sj@kernel.org>
+References: <20261129191416.92575-5-sj@kernel.org>
+Subject: + mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch added to mm-unstable branch
+Message-Id: <20261129202639.92C2E1F008A0@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon/vaddr: implement sz_filter_passed for migrate_{hot,cold} action
+     Subject: mm/damon/sysfs-schemes: drop redundant and racy zero target_value check
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
+     mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,70 +78,43 @@ and is updated there most days
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/vaddr: implement sz_filter_passed for migrate_{hot,cold} action
-Date: Sun, 29 Nov 2026 11:14:11 -0800
+Subject: mm/damon/sysfs-schemes: drop redundant and racy zero target_value check
+Date: Sun, 29 Nov 2026 11:14:12 -0800
 
-Support of DAMOS ops filter and sz_filter_passed support is up to each
-operation set.  DAMON_VADDR supports both for only damos_stat action.
-It intentionally does not support those for madvise-based actions
-because applying filters could make it unnecessarily complicated and
-expensive.  The vaddr implementation of migrate_{hot,cold} action does
-support DAMOS ops filters but sz_filter_passed.  There is no real reason
-to not support sz_filter_passed.  Add the support.
+DAMON sysfs interface disallowed zero target_value because it could
+result in divide-by-zero in damos_quota_store().  Because similar checks
+were duplicated to other DAMON API callers, a patch series that starts
+with commit 610c4438fb66 ("mm/damon/core: error
+damos_commit_quota_goal() for zero target_value") added a same check in
+the core layer central parameters, and dropped redundant checks in
+DAMON_LRU_SORT and DAMON_SAMPLIE_MTIER.  It forgot to drop that in the
+DAMON sysfs interface.
 
-Pass the sz_filter_passed pointer to the filter applying logic and
-accumulate the number.
+Now the zero target_value check in DAMON sysfs interface is only
+redundant.  Further, it has a time-of-check to time-of-use (toctou) race
+with target_value_store().  It can confuse readers to believe [1] the
+division-by-zero can still happen.  Drop the redundant and racy check.
 
-Link: https://patch.msgid.link/20261129191416.92575-4-sj@kernel.org
+Link: https://patch.msgid.link/20261129191416.92575-5-sj@kernel.org
+Link: https://lore.kernel.org/20261021005234.94107-1-sj@kernel.org [1]
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-986e8b64-8e65-4e32-970f-4d3ebdf8206e
 
- mm/damon/vaddr.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ mm/damon/sysfs-schemes.c |    3 ---
+ 1 file changed, 3 deletions(-)
 
---- a/mm/damon/vaddr.c~mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action
-+++ a/mm/damon/vaddr.c
-@@ -776,6 +776,7 @@ static bool damos_va_filter_out(struct d
- struct damos_va_migrate_private {
- 	struct list_head *migration_lists;
- 	struct damos *scheme;
-+	unsigned long *sz_filter_passed;
- };
+--- a/mm/damon/sysfs-schemes.c~mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check
++++ a/mm/damon/sysfs-schemes.c
+@@ -2917,9 +2917,6 @@ static int damos_sysfs_add_quota_score(
+ 		struct damos_sysfs_quota_goal *sysfs_goal =
+ 			sysfs_goals->goals_arr[i];
  
- /*
-@@ -849,6 +850,7 @@ static int damos_va_migrate_pmd_entry(pm
- 	struct damos_va_migrate_private *priv = walk->private;
- 	struct list_head *migration_lists = priv->migration_lists;
- 	struct damos *s = priv->scheme;
-+	unsigned long *sz_filter_passed = priv->sz_filter_passed;
- 	struct folio *folio;
- 	spinlock_t *ptl;
- 	pte_t *start_pte, *pte, ptent;
-@@ -867,6 +869,7 @@ static int damos_va_migrate_pmd_entry(pm
- 		s->last_applied = folio;
- 		if (damos_va_filter_out(s, folio, walk->vma, addr, NULL, pmd))
- 			goto huge_out;
-+		*sz_filter_passed += folio_size(folio);
- 		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
- 				migration_lists);
- huge_out:
-@@ -897,6 +900,7 @@ huge_out:
- 		s->last_applied = folio;
- 		if (damos_va_filter_out(s, folio, walk->vma, addr, pte, NULL))
- 			continue;
-+		*sz_filter_passed += folio_size(folio);
- 		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
- 				migration_lists);
- 	}
-@@ -975,6 +979,7 @@ static unsigned long damos_va_migrate(st
- 	priv.migration_lists = kmalloc_objs(*priv.migration_lists, nr_dests);
- 	if (!priv.migration_lists)
- 		return 0;
-+	priv.sz_filter_passed = sz_filter_passed;
- 
- 	for (int i = 0; i < nr_dests; i++)
- 		INIT_LIST_HEAD(&priv.migration_lists[i]);
+-		if (!sysfs_goal->target_value)
+-			continue;
+-
+ 		goal = damos_new_quota_goal(sysfs_goal->metric,
+ 				sysfs_goal->complement,
+ 				sysfs_goal->target_value);
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
