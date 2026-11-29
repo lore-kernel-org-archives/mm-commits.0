@@ -1,49 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795922828;
-	b=RFTv+2ZwtrAQt+BqpJGw/ffzXxkUOJmaD+AfA7ZnEn+VhpPmHcrSWriwQgiH0mIqpJHY
-	 UB6g8zkkEAiW1MYdOn6qJtQvuTBuP0BzvlK4GY+oX1TKr5rVgdwqepl5QOWixHejVGngU
-	 rsmTAFqr9J2a2JRjnfeguDnREJlqUvigjsZ8RVTdhdmjJc1m4Mm6oBfKEXFnn6dmdb+1O
-	 F0CIk6iLd1JGZ5wWdasXTq8Q+WGyxKjsNNHyvWj3J1y0i2e7fgppO9VQ3fSuYM3a70Fpk
-	 Y0PtFcuif8VH+BtuUlPcxqIljONrYuT/Y4lhS/whaf0mT7NfRy05mI40dn1En2cGFjA==
+	t=1795922838;
+	b=0HcICUljUtNxjpYOH8IIz47txKDjTWdRF4NxazWthGu/61TbHYC8XDYuB6Au7FvYt4tB
+	 HCPdgmW4p3PhhUn0sid6TVfHNVxonrz2N8Xh554YcGk8cI99nV/cQ5e7lPMNghAhk2ujy
+	 6tDKSHQJtLrskUJHFVlIMuHJB7EhBrwa9sZGxkps13O1Z1rzZ7OACie7S6DqI3gzw386r
+	 2wC0uM+zKGq9L33HmdJDeWN9cQS6L0OcxgPOM7Xe0lvU3swJ49c9Gf2JvPqiHRErDBCSl
+	 Hx2p2ggUmdmLusaXCRVrUkZUkC/fRI39g9vbOiKdXZYKnlWHIael515Iqq89Dpfd/gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795922828;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=xG4EwMZAvFWmne1aonuffsVIRnC8+lNqzvMyMlE4Km4=;
-	b=lKeVdbtvAkB/LTBs27MDGsmLpsJFtT5Zof1MWjUrEkzGAuofu5TaEqXhjgTAqevieUba
-	 fnISOD7scbLcexGaKI/RkftxNjJMeHuK7KzfBzFIwKk/RNuWwBhGQgpk7Oej6Y5zdzpUu
-	 VJ0VlDhxI6BTYtrrsim+KKpvLQZTjJ3jmkmEd7RaDLNP7VepwZfTg3TW0jyTfw4YdtiLv
-	 y8mt7Vrj3MbHdEuOxTJXJGssg/Kuf9TFFJ0YGoDVWUeiGiZ749rOfBiBm2VzlwMSG02CW
-	 hVTJNPTtv6S4rqmDHMQmDOgqZO00PrmB30AL3CSd8Zn2Q5H/qL/21JgqYm/4730Fqig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795922838;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=HRgax806YRKeQO6FHbR9BA8KeizMrHsq5UwJM7oFa1M=;
+	b=Hwuq/Imy8XTFJbZxlaudyK3Bz6WEpFhNuP8YddK6NCflE7yhl7fI8RmwK30SMti69htg
+	 yTKEI/d0p2bKo0RgSwYtsGD08lDdgyrJ6E2ktE2MS2T7o7GoPpyXJN74+F2ecQGEsNTJr
+	 pQI8t9fy65li0i1xqdMUxLUVzHKY1RC0+ScqH37B8UoAMl8ZcMDczgs1KBeBWrAmZkIv6
+	 wy+ujTWYD0I6FsVcAs8tFYjWSiTh/qW4O8ghKY9/M4BL5ADuxh0TVBGzSsB375/053bsL
+	 0ZMLjiYJG9d03YgRBMEnTG9U5Jx3RbyiU4lmJil0gPCr+4GLD7pPEtAweJNXbhNP0Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="ZEIZjo/n";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iAGnm+UC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80171606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 03:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0582D606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 03:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZEIZjo/n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09AD11F00896;
-	Sun, 29 Nov 2026 03:27:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iAGnm+UC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89DF21F000C1;
+	Sun, 29 Nov 2026 03:27:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795922828;
-	bh=xG4EwMZAvFWmne1aonuffsVIRnC8+lNqzvMyMlE4Km4=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ZEIZjo/nBgsZEkPUKSkXIjfDFWZO/tvRdGDhSX9Ioee3fkwrcZCnloD/kVaGqCa9x
-	 DBjdJKNK8dSXUYKt8CPGI/WTcah2Jc2Gvs5WLZz9RJU41picdUhWXsaY/p8wmQ7sbT
-	 qOK7REau8w2G7v40nlbGfMmCPpvGFtkx3jCl9MiE=
-Date: Sat, 28 Nov 2026 19:27:07 -0800
+	d=linux-foundation.org; s=korg; t=1795922837;
+	bh=HRgax806YRKeQO6FHbR9BA8KeizMrHsq5UwJM7oFa1M=;
+	h=Date:To:From:Subject;
+	b=iAGnm+UCRt6rsO/9Nl00BSdSVbgZOGXfVodlcLkA2Sj+Kk/HvFrXzNwDQf9UmKolx
+	 U/1r+saDKHcWEjQXywZE2rXmFcpwO6L7Ao41AS9kpqSb5tL91PkscDLq5HyBZIp5er
+	 jglpzqidcvIezrvmE9uAqMMDnc8mN2Htw2FR2vJo=
+Date: Sat, 28 Nov 2026 19:27:17 -0800
 To: mm-commits@vger.kernel.org,ynorov@nvidia.com,vkoskiv@gmail.com,
-	edumazet@kernel.org,mfo@igalia.com,akpm@linux-foundation.org
+	mfo@igalia.com,edumazet@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <c12aa3cbb154dde7dfc1cfe8c1b9e019@igalia.com>
-References: <c12aa3cbb154dde7dfc1cfe8c1b9e019@igalia.com>
-Subject: + scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.patch added to mm-nonmm-unstable branch
-Message-Id: <20261129032708.09AD11F00896@smtp.kernel.org>
+Subject: [to-be-updated] scripts-bloat-o-meter-describe-output-fields-in-help-text-fix.patch removed from -mm tree
+Message-Id: <20261129032717.89DF21F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,71 +51,80 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.patch
+The quilt patch titled
+     Subject: scripts/bloat-o-meter: clarify Before and After help text
+has been removed from the -mm tree.  Its filename was
+     scripts-bloat-o-meter-describe-output-fields-in-help-text-fix.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.patch
-
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Mauricio Faria de Oliveira <mfo@igalia.com>
-Subject: scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.
-Date: Fri, 27 Nov 2026 11:33:52 -0300
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: scripts/bloat-o-meter: clarify Before and After help text
+Date: Thu, 26 Nov 2026 17:15:17 -0800
 
-further help tweaks
+bloat-o-meter selects symbol types according to its options and filters
+some names. Mauricio Faria de Oliveira's new help text describes Before
+and After as the sizes of all symbols in each file, which includes
+symbols that the script does not count. Say "selected symbols" instead.
 
-Link: https://patch.msgid.link/c12aa3cbb154dde7dfc1cfe8c1b9e019@igalia.com
-Signed-off-by: Mauricio Faria de Oliveira <mfo@igalia.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Mauricio Faria de Oliveira <mfo@igalia.com>
 Cc: Yury Norov <ynorov@nvidia.com>
 Cc: Valtteri Koskivuori <vkoskiv@gmail.com>
 Cc: Eric Dumazet <edumazet@kernel.org>
 
- scripts/bloat-o-meter |    9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ scripts/bloat-o-meter |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/scripts/bloat-o-meter~scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2
+--- a/scripts/bloat-o-meter~scripts-bloat-o-meter-describe-output-fields-in-help-text-fix
 +++ a/scripts/bloat-o-meter
-@@ -25,13 +25,12 @@ fields:
- 
-   Symbol lines: symbol name, old size, new size, and size delta;
+@@ -27,8 +27,8 @@ fields:
                  '-' means symbol added/removed;
--                '0' delta symbols not included.
-+                '0' delta symbols (same size in both files) not included.
+                 '0' delta symbols not included.
  
 -  Before:       size of all symbols in old file.
 -  After:        size of all symbols in new file.
-+  Before:       size of symbols in old file.
-+  After:        size of symbols in new file.
++  Before:       size of selected symbols in old file.
++  After:        size of selected symbols in new file.
    chg:          percent change.
--
--  Symbols in both files with the same size are only counted in Before/After/chg.
-+                '0' delta symbols (same size in both files) are included.
- """
  
- parser = argparse.ArgumentParser(description=description, formatter_class=RawTextHelpFormatter)
+   Symbols in both files with the same size are only counted in Before/After/chg.
 _
 
-Patches currently in -mm which might be from mfo@igalia.com are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-mm-page_owner-document-shell-usage-of-page_owner-filters.patch
-scripts-bloat-o-meter-describe-output-fields-in-help-text.patch
-scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.patch
+mm-vma-drop-mm-asynchronously-in-vma_start_read-fix.patch
+mm-vma-drop-mm-asynchronously-in-vma_start_read-fix-2.patch
+kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
+selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
+selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test-fix.patch
+selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix.patch
+selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
+lib-test_xarray-check-unused-spare-node-after-range-creation.patch
+mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio-fix.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
+mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats-fix.patch
+mm-prevent-pre-content-bypass-through-mremap-and-remap_file_pages.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-0.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-1.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-2.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-3.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-4.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-5.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-6.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache-fix-7.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+ocfs2-unregister-the-jbd2-shrinker-before-journal-shutdown.patch
+ipc-msg-clamp-negative-msg_info-usage-counts.patch
+squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
+ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
+selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
