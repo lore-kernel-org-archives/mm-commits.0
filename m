@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795941420;
-	b=guLRcivTk/GFahJFxmjQ6+QQkP10aTNzQb6mHpBcO1adXPuCq744xFx2sVoB1WRBNVfL
-	 eB4kGQIA5etJMLeKeu4mL66svvxGPIWfhorcqDuQ/bEu3InT0zEf3YrKKKGxhTa6Dl2m6
-	 brqyuS8TgbOb9hBJ5SVbc6MCK/NlT3VPbd3TP9b1zDX1T5Zrk/Yx+mZ9ks+Yx6gHhpe66
-	 Vp7IokjZ+lwR2CsKVzafhcCcMyPrpKNnvWEuKS8RW0/0B1uZWJx0iU6///ti2qw34RXgn
-	 koKcNJh0bQHuQcXD19mtXQ9hXiGodlpGig5v3aMDk1VxlWFhEQWwQhZI/mXlR6U/FeA==
+	t=1795941460;
+	b=WXZPEwblbQ+JuZQOwvMr8tY2QHksjAtNZftGdfzQWzMPNMNcdARSosttw/DBoaQxzVL3
+	 sG0k6eW9wAATGJDb6OP/L/zKNMKN1KRx7ys7XOeC9Uq1HyrX+v05uzNxu78jDVGi8lu9x
+	 bbES9LsYJYE3Ye7bHhxUNDxoD/Q8xNaxZQg2YwC3IVUZAexcq5AewDZgccW7Shtx1N6LU
+	 hsYBPO1Sv1JmcQcUSqSOAZg1eF2U2MYysEOnwnm7elOPlXqofnMa5YG7mZQHKxsqhUt5o
+	 sJpVTNe4Tt2kD+HFVhpETNqMMwHYQn/3hj3nXLFHCnKMFZzZ3PXASEOKeSbdpSpEtTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795941420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795941460;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=URCYuADCZ7cmKx1poPibTI9OkvhY3GfVPvQCHnYhurA=;
-	b=mUGNPHwljVw5GNB4El0UejpEgHSs0LB0fBNmcXJXsbKwwr3O3u6Np2Ajn8+y73rnyL4r
-	 YeU21WuRAXXF+TtUQ7cpxLzLvEOgworQAAooVeF+W6BCvAfvS9U1acoU5wDS2ktcmbEj3
-	 4f8wI2jp+WuTJaiJvEnqv/Vl7V9BPSWuc+2kQaHn1s3KJzp8OrazzTLtyJiXK39Ao0GN4
-	 13GhiNvx4pnGP7Uk7HBqqTHptf2jw9v5Wq3tZlnKrLtxf7vIsuwWmMxnc8P+yc+z22QuJ
-	 dOrJPEK+i5qx9pubGxn/dqHz1GHztDS0VKYLFFCs1VcqRgK5rmFkk7jpzIDpdtH5Qsg==
+	bh=C47WxgXRzKJ+0BTp6/WNDDuqVD5sJ7ME9+zhHs5N80c=;
+	b=Rowq+DRTLkbrFQeWZC/LihkoCjzHMQMxYloue6KV+PvLkw1m9dAc5GqhSUu5voNd7L1Y
+	 9lhwv5kYg1Ileamqq2OzQ2t1Bc2Lf92v25lTH9VQ4+nnFNdOqdEIqJXHzWDxsobzxWRIL
+	 lBzjFkwsavrCcm42dFxHaopuJMLT9Ed3sWZTTm8R9ypHib4trlMzuAiIeNi4q1HUIRCPz
+	 Pep+VCuwa4hSBwUBsyCF3VnBCuqx+gBg4KhNciNyidAvN5qeM1PXx/Hyw1l8G2zudQF96
+	 zGtMId9yzK60OQgUJRs+Y3c2KdLht6dSmee0a5aHh34BhTJsmxwDOWHchfiVXB5oSRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dmexlR/+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UifhHckU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80310606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 08:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F91B606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 08:37:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmexlR/+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C771F00899;
-	Sun, 29 Nov 2026 08:36:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UifhHckU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 561241F00898;
+	Sun, 29 Nov 2026 08:37:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795941420;
-	bh=URCYuADCZ7cmKx1poPibTI9OkvhY3GfVPvQCHnYhurA=;
+	s=k20260515; t=1795941459;
+	bh=C47WxgXRzKJ+0BTp6/WNDDuqVD5sJ7ME9+zhHs5N80c=;
 	h=Date:Subject:To:References:From:In-Reply-To;
-	b=dmexlR/+bN6MVXryVrtx00w27DEKbd0YCsCst/1z2IonQn/vKF3rBB5yPpUHVbgAZ
-	 I3B560LY2dhbWMeWDL7cA9JC3oJehoWrEJ3MfJoFe8J894IewOD20WSHOj/IoIvioS
-	 jfQWeikO080dQ5cdcoJ+Q9kzo6gTUIyBJfeafZUxKiZW7ZRAIjHTe3O1dE0+m5HX8C
-	 QY2s4XuO03UQItzH6hKUyDCJ3X43SPd+tBmIcSx2VcJlqtvoN5HlMpq97BREabQEiI
-	 uWrKkyWVdgKi+pAkjHww4c6aBjv8YIJb04hqhrUgtypb1Y2GjKlUbVkPq87YlJwoBk
-	 0IKyp8zIxXJ+w==
-Message-ID: <a4101304-0007-46f1-b9d9-934289d2d85e@kernel.org>
-Date: Sun, 29 Nov 2026 09:36:52 +0100
+	b=UifhHckUnsuSLPy+2HnW+UAx+tju48vek5YO2v83JYnHQfM8+OcQ/qayV3C3g02I2
+	 +841M+W7ESpD9Rk2MqXTiIEQPswbH2dj49ztpw4IO50QC9YCE0RyRkpM+9aNb2Jx1J
+	 cZJeTIlFVVLA2eJVUx5Bhhkl+HojtTRmw6H0SsTZQdtH/KvTq6p6Jar7gAnr2uWbuZ
+	 piv75YMkET8ofAfnTlcKP0CxzMtMK3eEFTntgsbXsFGCR9NdnKanQBaMe2ubN5/Vws
+	 PxFXDetBVygNspLsx8uFtObwyvspwTV4/zPTiZmXxELb2cicKdhDNJ3l3Yp8BdzLAf
+	 ATU2yV//qPSFQ==
+Message-ID: <d5399d97-d795-4060-b485-1267fb8cdce5@kernel.org>
+Date: Sun, 29 Nov 2026 09:37:35 +0100
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,13 +53,11 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: +
- tmpfs-reset-the-memory-policy-on-remount-with-mpol=default.patch added to
- mm-new branch
-To: Andrew Morton <akpm@linux-foundation.org>, mm-commits@vger.kernel.org,
- hughd@google.com, gthelen@google.com, baolin.wang@linux.alibaba.com,
- evanfengff@gmail.com
-References: <20261127230015.30733-1-evanfengff@gmail.com>
- <20261128001125.477FA1F00893@smtp.kernel.org>
+ mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
+ added to mm-unstable branch
+To: Andrew Morton <akpm@linux-foundation.org>, mm-commits@vger.kernel.org
+References: <20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org>
+ <20261127224054.6E8201F00893@smtp.kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -106,17 +104,69 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261128001125.477FA1F00893@smtp.kernel.org>
+In-Reply-To: <20261127224054.6E8201F00893@smtp.kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/28/26 01:11, Andrew Morton wrote:
+On 11/27/26 23:40, Andrew Morton wrote:
 > The patch titled
->      Subject: tmpfs: reset the memory policy on remount with mpol=default
-> has been added to the -mm mm-new branch.  Its filename is
->      tmpfs-reset-the-memory-policy-on-remount-with-mpol=default.patch
+>      Subject: mm/huge_memory: pass false to __tlb_remove_page_size()
+> has been added to the -mm mm-unstable branch.  Its filename is
+>      mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
+> 
+> This patch will shortly appear at
+>      https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
+> 
+> This patch will later appear in the mm-unstable branch at
+>     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+> 
+> Before you just go and hit "reply", please:
+>    a) Consider who else should be cc'ed
+>    b) Prefer to cc a suitable mailing list as well
+>    c) Ideally: find the original patch on the mailing list and do a
+>       reply-to-all to that, adding suitable additional cc's
+> 
+> *** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+> 
+> The -mm tree is included into linux-next via various
+> branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+> and is updated there most days
+> 
+> ------------------------------------------------------
+> From: Andrew Morton <akpm@linux-foundation.org>
+> Subject: mm/huge_memory: pass false to __tlb_remove_page_size()
+> Date: Fri, 27 Nov 2026 14:38:54 -0800
+> 
+> "mm/hugetlb: delay anon folio rmap removal until after the TLB flush" adds
+> a delay_rmap argument to __tlb_remove_page_size(), but misses the call in
+> zap_huge_pmd_folio().  This breaks the build.
+> 
+> Pass false.  zap_huge_pmd_folio() removes the PMD rmap itself, either
+> before queueing the page or after its explicit TLB flush when handling a
+> dirty file-backed PMD.  Passing true would also queue the rmap for removal
+> by tlb_flush_rmaps(), removing it twice.
+> 
+> Link: https://lore.kernel.org/r/20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Cc: David Hildenbrand (Arm) <david@kernel.org>
+> 
+>  mm/huge_memory.c |    2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> --- a/mm/huge_memory.c~mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2
+> +++ a/mm/huge_memory.c
+> @@ -2543,7 +2543,7 @@ static void zap_huge_pmd_folio(struct mm
+>  	/* Device private folios are pinned and don't need a TLB flush. */
+>  	if (is_device_private)
+>  		folio_put(folio);
+> -	else if (__tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE))
+> +	else if (__tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE, false))
+>  		*force_flush = true;
+>  
+>  	if (delay_rmap) {
+> _
 
-I'll take care of this after sufficient review.
+Yeah, I was carrying both fixups on mm-next. LGTM.
 
 -- 
 Cheers,
