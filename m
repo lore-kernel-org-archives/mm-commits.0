@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795941460;
-	b=WXZPEwblbQ+JuZQOwvMr8tY2QHksjAtNZftGdfzQWzMPNMNcdARSosttw/DBoaQxzVL3
-	 sG0k6eW9wAATGJDb6OP/L/zKNMKN1KRx7ys7XOeC9Uq1HyrX+v05uzNxu78jDVGi8lu9x
-	 bbES9LsYJYE3Ye7bHhxUNDxoD/Q8xNaxZQg2YwC3IVUZAexcq5AewDZgccW7Shtx1N6LU
-	 hsYBPO1Sv1JmcQcUSqSOAZg1eF2U2MYysEOnwnm7elOPlXqofnMa5YG7mZQHKxsqhUt5o
-	 sJpVTNe4Tt2kD+HFVhpETNqMMwHYQn/3hj3nXLFHCnKMFZzZ3PXASEOKeSbdpSpEtTw==
+	t=1795983156;
+	b=U0xTVGBOJyjGijPybeWcANfF4u0yMT9aUe3/fIGFmwsxLzuQLUUEkCI7HwvdyA9WoGCL
+	 IMvVpGqp4zC52sE33cBAm95TJTuPVaNEEfrYzZH3KkB8u+ZFkcGczYiraOttumhg5qB04
+	 e3skS8LukWRNqOD3ulTuA3VHbHrgDwLgnLV1jadoB3725R2kdI174AAiLJjZZMhnlajxA
+	 mo4r0XTNwSui95DURnKc4NEW7+3WJJ1XrSkykY8fmIFnuFv1MMKkeClYAdE/HzlBtYKIY
+	 Fkejoc/LD7cHfviT3LxN3ZZjNJyeoJckgzbMxuIFmsYen6Nzrn2hy1EVrT8XfUYp1bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795941460;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=C47WxgXRzKJ+0BTp6/WNDDuqVD5sJ7ME9+zhHs5N80c=;
-	b=Rowq+DRTLkbrFQeWZC/LihkoCjzHMQMxYloue6KV+PvLkw1m9dAc5GqhSUu5voNd7L1Y
-	 9lhwv5kYg1Ileamqq2OzQ2t1Bc2Lf92v25lTH9VQ4+nnFNdOqdEIqJXHzWDxsobzxWRIL
-	 lBzjFkwsavrCcm42dFxHaopuJMLT9Ed3sWZTTm8R9ypHib4trlMzuAiIeNi4q1HUIRCPz
-	 Pep+VCuwa4hSBwUBsyCF3VnBCuqx+gBg4KhNciNyidAvN5qeM1PXx/Hyw1l8G2zudQF96
-	 zGtMId9yzK60OQgUJRs+Y3c2KdLht6dSmee0a5aHh34BhTJsmxwDOWHchfiVXB5oSRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983156;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=PstFPfwr3hgAkmbLhGs+rCPO+OiQKL6AduRwoIy6GYE=;
+	b=2C+WvwkgXEqGbmIRxujAsc4gqAAhIcPtgy4ebcQF65rsWN2nZiJxrYAVGWr/TWjVQLd7
+	 yC+Oz4Zw6kN3fZ/GVKlqI9ErTdZwE3cONfysRSJ6mcIvvZ2kwQlNc4lyYtq0kGZ/S8/WK
+	 6CvE4xyvEIdIm0BgTEvo8h5I7Hs4OhItEbUn7elNT9VdnTtxfGIq2llQi+Zlh/B4FV1GW
+	 1HeTIMQMjidndAND89GaGqxObDkyfugh7n4/bl+DdKRz6HtN9wYFCypVln5Lq19mPGe5L
+	 UjXcCYdEqo2XOuT1nmH56iRRJ1CyenB0V1+D09oFolY3qPN1qC/AE7Ybi6IOCM2jTZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UifhHckU;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="UlzEBaC/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F91B606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 08:37:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6294606A31C;
+	Sun, 29 Nov 2026 20:12:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UifhHckU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 561241F00898;
-	Sun, 29 Nov 2026 08:37:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795941459;
-	bh=C47WxgXRzKJ+0BTp6/WNDDuqVD5sJ7ME9+zhHs5N80c=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=UifhHckUnsuSLPy+2HnW+UAx+tju48vek5YO2v83JYnHQfM8+OcQ/qayV3C3g02I2
-	 +841M+W7ESpD9Rk2MqXTiIEQPswbH2dj49ztpw4IO50QC9YCE0RyRkpM+9aNb2Jx1J
-	 cZJeTIlFVVLA2eJVUx5Bhhkl+HojtTRmw6H0SsTZQdtH/KvTq6p6Jar7gAnr2uWbuZ
-	 piv75YMkET8ofAfnTlcKP0CxzMtMK3eEFTntgsbXsFGCR9NdnKanQBaMe2ubN5/Vws
-	 PxFXDetBVygNspLsx8uFtObwyvspwTV4/zPTiZmXxELb2cicKdhDNJ3l3Yp8BdzLAf
-	 ATU2yV//qPSFQ==
-Message-ID: <d5399d97-d795-4060-b485-1267fb8cdce5@kernel.org>
-Date: Sun, 29 Nov 2026 09:37:35 +0100
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UlzEBaC/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36D981F000C1;
+	Sun, 29 Nov 2026 20:12:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1795983156;
+	bh=PstFPfwr3hgAkmbLhGs+rCPO+OiQKL6AduRwoIy6GYE=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=UlzEBaC/DVTv8Dfs3OvFhuOFnnz2MfZagJ6XFo1c7eAFSFqWWNDNrsHUoGypRht1G
+	 coZqwl5WomvKowhfX0C7zLc7/pxIqiTYCW8TdmtMse/R1gD/9Zx5kDhiU/ruDSfsFW
+	 m2jWzbdc7cD3FUaaUzgSyycINOa/X/pFAJugO18o=
+Date: Sun, 29 Nov 2026 12:12:35 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261129185631.89391-1-sj@kernel.org>
+References: <20261129185631.89391-1-sj@kernel.org>
+Subject: + mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch added to mm-hotfixes-unstable branch
+Message-Id: <20261129201236.36D981F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -50,125 +52,127 @@ List-Subscribe: <mailto:mm-commits+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: +
- mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
- added to mm-unstable branch
-To: Andrew Morton <akpm@linux-foundation.org>, mm-commits@vger.kernel.org
-References: <20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org>
- <20261127224054.6E8201F00893@smtp.kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261127224054.6E8201F00893@smtp.kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 11/27/26 23:40, Andrew Morton wrote:
-> The patch titled
->      Subject: mm/huge_memory: pass false to __tlb_remove_page_size()
-> has been added to the -mm mm-unstable branch.  Its filename is
->      mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
-> 
-> This patch will shortly appear at
->      https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
-> 
-> This patch will later appear in the mm-unstable branch at
->     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-> 
-> Before you just go and hit "reply", please:
->    a) Consider who else should be cc'ed
->    b) Prefer to cc a suitable mailing list as well
->    c) Ideally: find the original patch on the mailing list and do a
->       reply-to-all to that, adding suitable additional cc's
-> 
-> *** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-> 
-> The -mm tree is included into linux-next via various
-> branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-> and is updated there most days
-> 
-> ------------------------------------------------------
-> From: Andrew Morton <akpm@linux-foundation.org>
-> Subject: mm/huge_memory: pass false to __tlb_remove_page_size()
-> Date: Fri, 27 Nov 2026 14:38:54 -0800
-> 
-> "mm/hugetlb: delay anon folio rmap removal until after the TLB flush" adds
-> a delay_rmap argument to __tlb_remove_page_size(), but misses the call in
-> zap_huge_pmd_folio().  This breaks the build.
-> 
-> Pass false.  zap_huge_pmd_folio() removes the PMD rmap itself, either
-> before queueing the page or after its explicit TLB flush when handling a
-> dirty file-backed PMD.  Passing true would also queue the rmap for removal
-> by tlb_flush_rmaps(), removing it twice.
-> 
-> Link: https://lore.kernel.org/r/20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Cc: David Hildenbrand (Arm) <david@kernel.org>
-> 
->  mm/huge_memory.c |    2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> --- a/mm/huge_memory.c~mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2
-> +++ a/mm/huge_memory.c
-> @@ -2543,7 +2543,7 @@ static void zap_huge_pmd_folio(struct mm
->  	/* Device private folios are pinned and don't need a TLB flush. */
->  	if (is_device_private)
->  		folio_put(folio);
-> -	else if (__tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE))
-> +	else if (__tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE, false))
->  		*force_flush = true;
->  
->  	if (delay_rmap) {
-> _
 
-Yeah, I was carrying both fixups on mm-next. LGTM.
+The patch titled
+     Subject: mm/damon/core: do not update stat for core filter rejecting region
+has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
+     mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
 
--- 
-Cheers,
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
 
-David
+This patch will later appear in the mm-hotfixes-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: SJ Park <sj@kernel.org>
+Subject: mm/damon/core: do not update stat for core filter rejecting region
+Date: Sun, 29 Nov 2026 10:56:29 -0800
+
+damos_apply_scheme() update stats for regions that were unable to apply
+the scheme due to the quota.  Those are counted as tried and failed.  It
+doesn't update stats for regions that were rejected by DAMOS core filters.
+Those are counted as not tried at all.
+
+However, the DAMOS quota-driven failure is handled before DAMOS core
+filters.  Regions that would be rejected by the core filter can, hence, be
+accounted as tried and failed.  As a result, users could show confusing
+stat changes.
+
+Fix by handling core filters before quotas.
+
+The user impact is not critical.  No crash or leak happens.  Only the
+DAMOS stat could occasionally move in an unexpected way.
+
+Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
+Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
+Cc: <stable@vger.kernel.org> # 6.6.x
+
+ mm/damon/core.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+--- a/mm/damon/core.c~mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region
++++ a/mm/damon/core.c
+@@ -2790,6 +2790,9 @@ static void damos_apply_scheme(struct da
+ 	}
+ 
+ 	if (c->ops.apply_scheme) {
++		if (damos_core_filter_out(c, t, r, s))
++			return;
++		sz = damon_sz_region(r);
+ 		if (damos_quota_is_set(quota) &&
+ 				quota->charged_sz + sz > quota->esz) {
+ 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
+@@ -2799,8 +2802,6 @@ static void damos_apply_scheme(struct da
+ 			if (damon_split_region_at(t, r, sz))
+ 				goto update_stat;
+ 		}
+-		if (damos_core_filter_out(c, t, r, s))
+-			return;
+ 		sz = damon_sz_region(r);
+ 		ktime_get_coarse_ts64(&begin);
+ 		trace_damos_before_apply(cidx, sidx, tidx, r, nr_accesses,
+_
+
+Patches currently in -mm which might be from sj@kernel.org are
+
+mm-damon-core-let-kdamond-freezable.patch
+mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
+mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
+mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
+mm-damon-core-add-damos_filter_type_age_ms.patch
+mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
+docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
+docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
+mm-damon-api-define-damon_filter_type_active.patch
+mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
+mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
+docs-mm-damon-design-update-for-damon_filter_type_active.patch
+maintainers-change-damon-scm-tree-to-mm-damongit.patch
+docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
+docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
+docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
+mm-damon-api-introduce-struct-damon_report.patch
+mm-damon-core-implement-data-attribute-report-queue.patch
+mm-damon-core-introduce-damon_submit_report.patch
+mm-damon-sysfs-add-admin-reports-directory.patch
+mm-damon-sysfs-add-reports-producers-directory.patch
+mm-damon-sysfs-add-producers-nr_producers-file.patch
+mm-damon-sysfs-implement-report-producer-directory.patch
+mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
+docs-mm-damon-design-update-for-report-system.patch
+docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
+docs-abi-damon-update-for-report-producer-sysfs-files.patch
+mm-damon-core-introduce-damon_filter_type_report_made.patch
+mm-damon-core-introduce-damon_report_exist.patch
+mm-damon-paddr-support-report_made-type-probe-filter.patch
+mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
+mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
+docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
+docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
+docs-abi-damon-update-for-report_made-probe-filter.patch
+mm-damon-api-introduce-user_report-report-type.patch
+mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
+mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
+mm-damon-sysfs-implement-submit-command-for-report-producer.patch
+selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
+docs-mm-damon-design-update-for-user-report-support.patch
+docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
+docs-abi-damon-update-for-user_report-report-support.patch
+
