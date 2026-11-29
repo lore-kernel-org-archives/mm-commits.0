@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983861;
-	b=bmNHaE35bgJ42s68uTVchmIyXXspPv/EGVOUEpqvcUW5xSgtr5TIMQG0KcTshryYn5Bk
-	 ofI3kDSNxPQkKtj6JO4oiTQcrCfDfc3jnsJqFbxeWxbgL4Oe0vRktdu1I/CA/DB3gHbsJ
-	 eFgAQ+kHT5qzppnIdiJ0U2bihxMJRUQR2nLk1CDqGxM4Vh70FAdd7FmhkjOT953jS+7DE
-	 3sVzPHjDLjIBZON6B8ognD6OGJTu372ZmOGL0Na3Oe+i5d+7TMKYrp1amWIyS0bR8nm5I
-	 eW4/xYv76r39dRxj+NFYYO+FcbyuZp0bELDbnkLMb4Ab2kVj8BYfkyav4Krs4JytKyA==
+	t=1795983910;
+	b=SxRK3rodVpXzZO06TJLrzJU8hhwUkxze3d/OU7HUB4P6sT1fuSYnLSASo8trWBlJFXZj
+	 lKwBA+/bKuimxT7dguJtaf+JnZ8IVXJdFURFlYoikAGGZ3loH44EUpx6ir6FffdP41i0I
+	 AqGTXbc+dPE7Sq2U3b5bl/QfXI4D1rqonxjzd2mQbP6d3FudJrXtZvaHGRPaxx1ldGRGF
+	 JwiOvciIKq/CQXBSb1x5MFkVYGjE/TaQS4GNPMIQ4+J+N78XeJ+4eK8QVDDtN2eQ/UC1O
+	 AXs7mfnGeqTdGEoSuckPdwRa8C0CcPszIuYIfUH6NCPH0G59twgV0nBigOZCI9w47kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983910;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=5tRFwzlPjM9i4NM3IOZcwuu6IOEnzgxoBTDXU+CbmE8=;
-	b=IFycgIBw0h4YdP0+GxVr0TTf7XLmCyx8trcFkaDVGK8L08IEo7HOXQfOW4RPkZUM/erA
-	 tjHg69tO04kizw96g7pxwh7ITpaeNsuhRW/Res8xl2ned2atMh7h8BSo1+Wr0gQnnQy+Y
-	 eM8gDSiBTTMIpJhZ3F8MwNbe0kFhHfpYy4jQcthIC+RP22hWInFYBq70VZgH2IjGn7E4k
-	 WaabEAxYbEI+GK1yc2xOqhH2r2ozxZXgfkAeWsixkBaL99VYEtlyRHDRYziOQQrxhYSzu
-	 wTUlPWiG6b/FKH5d1N4GIX/e/bhp/u5f8zMYosPag2O0L97wminXPYdo6g75AilUDPg==
+	bh=mzP8LIpRIQrHqftYIBCue+VrD9wuTl+mUoHvOcEL/RU=;
+	b=MY/UTPRb3uvhtQ3wjNiQqAUF4wlcwPHButIx+Zhkt49UkJynJHx1xb1xPjzZ4WgwScAq
+	 00aCfEVabL+5XQ4KpHQ9fkPzEwiQVeQN7RV2wZf+oEjtb9FPQAGXIdbdIUqe5rfXoQdj1
+	 J6j6I8XiU7a0d/aC7uhogiv3/hor5a4WmDFv8y4kjbarLoe54s9J60Xr/Y0rGheMy8N9+
+	 OhKGhk8UcOKEzeBGtR93bEkVIcq7PvZqb8gI9XKTFJjPQ2bDD7TxIedqqVmY0oZMX//1I
+	 UVJIZ35+yfM00yl5R7dzK2x1booqKl+7KreEaL7LoOhQcNeP3BJ6xftB6n+pUfK2ccg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=usVnX26P;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yDuBxG+O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AE5606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:24:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B869C606A31C
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:25:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=usVnX26P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18BCB1F00897;
-	Sun, 29 Nov 2026 20:24:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yDuBxG+O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 438001F00897;
+	Sun, 29 Nov 2026 20:25:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795983861;
-	bh=5tRFwzlPjM9i4NM3IOZcwuu6IOEnzgxoBTDXU+CbmE8=;
+	d=linux-foundation.org; s=korg; t=1795983910;
+	bh=mzP8LIpRIQrHqftYIBCue+VrD9wuTl+mUoHvOcEL/RU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=usVnX26P/7EyJ2U9yNezh77NlJE6zFD7w+PSBRdWXS86PcA2GuWKzIUThW6W/MLO6
-	 Xh9jwK3YzI/l0wZkpB0aZnohl+Z+w+8USGeu6FB2GlhP+R1P5sFdGY35XNR5JJu8r+
-	 JyJ/GpFYgvpjIHWDWQ+00sGnjkFe23f8S6IxyDfA=
-Date: Sun, 29 Nov 2026 12:24:20 -0800
-To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
-	jm5905938@gmail.com,enze.li@linux.dev,sj@kernel.org,akpm@linux-foundation.org
+	b=yDuBxG+OKsjMY+Muxj35lVolsdxqItNGieg0R+RD9ITiqFBQCgb9GrqqZHQ+LKINi
+	 HWDxk6lePwoxtuMJCxdCOSJt5PGocBfIc1g3G2yBptYEojIjq/bQCrHSSEBRR0k5lL
+	 PLYY1ZgfDLFsjpkhrujoCl5S8sRCYfQ8ZKbWklks=
+Date: Sun, 29 Nov 2026 12:25:09 -0800
+To: mm-commits@vger.kernel.org,lienze@kylinos.cn,jm5905938@gmail.com,
+	enze.li@linux.dev,david@davidgow.net,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129190152.89889-5-sj@kernel.org>
-References: <20261129190152.89889-5-sj@kernel.org>
-Subject: + mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch added to mm-unstable branch
-Message-Id: <20261129202421.18BCB1F00897@smtp.kernel.org>
+In-Reply-To: <20261129190821.91390-2-sj@kernel.org>
+References: <20261129190821.91390-2-sj@kernel.org>
+Subject: + mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch added to mm-unstable branch
+Message-Id: <20261129202510.438001F00897@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon/sysfs: remove damon_sysfs_cmd_strs and NR_DAMON_SYSFS_CMDS
+     Subject: mm/damon/Kconfig: update for features other than access monitoring
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
+     mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,50 +79,100 @@ and is updated there most days
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/sysfs: remove damon_sysfs_cmd_strs and NR_DAMON_SYSFS_CMDS
-Date: Sun, 29 Nov 2026 11:01:51 -0800
+Subject: mm/damon/Kconfig: update for features other than access monitoring
+Date: Sun, 29 Nov 2026 11:08:15 -0800
 
-Remove damon_sysfs_cmd_strs and NR_DAMON_SYSFS_CMDS, which are not being
-used.
+Patch series "mm/damon/Kconfig: update documentation for features and kunit
+scopes".
 
-Link: https://patch.msgid.link/20261129190152.89889-5-sj@kernel.org
+At the beginning, DAMON was doing only data access monitoring.  DAMON
+evolved a lot to do many more works in addition to the access
+monitoring.  Kconfig documentation is not updated for the fact.  It also
+does not clearly explain the kunit test scopes.
+
+Update the documentation for all features via patch 1.  Clarify the
+kunit test scope via patch 2.
+
+
+This patch (of 2):
+
+DAMON was initially introduced as a data access monitoring tool.  It has
+been extended for access-aware system operations with DAMOS.  Recently
+it has further extended for general data attributes monitoring and
+attributes aware operations.  The Kconfig documentation is still
+introducing DAMON as a data access monitoring framework.  Update the
+documentation.
+
+Link: https://lore.kernel.org/20261129190821.91390-1-sj@kernel.org
+Link: https://patch.msgid.link/20261129190821.91390-2-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-Cc: Aveline Noir <jm5905938@gmail.com>
+Cc: David Gow <david@davidgow.net>
 Cc: Enze Li <enze.li@linux.dev>
 
- mm/damon/sysfs.c |   18 ------------------
- 1 file changed, 18 deletions(-)
+ mm/damon/Kconfig |   23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
---- a/mm/damon/sysfs.c~mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds
-+++ a/mm/damon/sysfs.c
-@@ -2234,24 +2234,6 @@ enum damon_sysfs_cmd {
- 	 * intervals.
- 	 */
- 	DAMON_SYSFS_CMD_UPDATE_TUNED_INTERVALS,
--	/*
--	 * @NR_DAMON_SYSFS_CMDS: Total number of DAMON sysfs commands.
--	 */
--	NR_DAMON_SYSFS_CMDS,
--};
--
--/* Should match with enum damon_sysfs_cmd */
--static const char * const damon_sysfs_cmd_strs[] = {
--	"on",
--	"off",
--	"commit",
--	"commit_schemes_quota_goals",
--	"update_schemes_stats",
--	"update_schemes_tried_bytes",
--	"update_schemes_tried_regions",
--	"clear_schemes_tried_regions",
--	"update_schemes_effective_quotas",
--	"update_tuned_intervals",
- };
+--- a/mm/damon/Kconfig~mm-damon-kconfig-update-for-features-other-than-access-monitoring
++++ a/mm/damon/Kconfig
+@@ -1,13 +1,12 @@
+ # SPDX-License-Identifier: GPL-2.0-only
  
- struct damon_sysfs_cmd_name {
+-menu "Data Access Monitoring"
++menu "Data access/attribute monitoring and operation"
+ 
+ config DAMON
+-	bool "DAMON: Data Access Monitoring Framework"
++	bool "Build DAMON core"
+ 	help
+-	  This builds a framework that allows kernel subsystems to monitor
+-	  access frequency of each memory region. The information can be useful
+-	  for performance-centric DRAM level memory management.
++	  This builds the core of DAMON, which allows efficient data
++	  access/attribute monitoring and operations.
+ 
+ 	  See https://www.kernel.org/doc/html/latest/mm/damon/index.html for
+ 	  more information.
+@@ -36,22 +35,22 @@ config DAMON_KUNIT_TEST
+ 	  If unsure, say N.
+ 
+ config DAMON_VADDR
+-	bool "Data access monitoring operations for virtual address spaces"
++	bool "DAMON operation set for virtual address spaces"
+ 	depends on DAMON && MMU
+ 	select PAGE_IDLE_FLAG
+ 	default DAMON
+ 	help
+-	  This builds the default data access monitoring operations for DAMON
+-	  that work for virtual address spaces.
++	  This builds the default DAMON operation set that works for virtual
++	  address spaces.
+ 
+ config DAMON_PADDR
+-	bool "Data access monitoring operations for the physical address space"
++	bool "DAMON operation set for the physical address space"
+ 	depends on DAMON && MMU
+ 	select PAGE_IDLE_FLAG
+ 	default DAMON
+ 	help
+-	  This builds the default data access monitoring operations for DAMON
+-	  that works for the physical address space.
++	  This builds the default DAMON operation set that works for the
++	  physical address space.
+ 
+ config DAMON_VADDR_KUNIT_TEST
+ 	bool "Test for DAMON operations" if !KUNIT_ALL_TESTS
+@@ -83,7 +82,7 @@ config DAMON_SYSFS
+ 	default DAMON
+ 	help
+ 	  This builds the sysfs interface for DAMON.  The user space can use
+-	  the interface for arbitrary data access monitoring.
++	  the interface for data access/attribute monitoring and operations.
+ 
+ config DAMON_SYSFS_KUNIT_TEST
+ 	bool "Test for damon sysfs interface" if !KUNIT_ALL_TESTS
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
@@ -174,4 +224,6 @@ mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
 mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
 mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
 mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
+mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
+mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
 
