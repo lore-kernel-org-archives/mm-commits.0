@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984002;
-	b=K2sVQchD78LlT9/PDwgDzSaHu0o6UDLHyTtAG/AcroFvlVNyioTAWbuA9119s11z4fX0
-	 y8pS51L7C31OVCkWtT6P3QXpQrSXnfRF0kycqCMOp22XC1nV6Bm0EcgoN4YPAXgdSysQY
-	 TL0O2QlxADgpjlQEj50IcUoD9Mc8HM1V3/dUjjzngaX1USf9igkhinCwYEJ3WmaHYXUuM
-	 Lj/rvG4wDIwOjWMy8vUqu2BIoNWmiN9b+OQICSTf+CrtAAWiwpwTvjf3c0THWzG/FSw6i
-	 a5uKSkPIsb5tC/a1Qk/AV7M7ZbT7CMy7T0rsuWco0lNqzjtS0KgHqG+CTxsSA9okORA==
+	t=1795984004;
+	b=5BdNB5SBItNr1t9HWD7gqQnisK8nue5nSQLYsjUxuDy/+xrU17Ey+VuYxgfp2vqQnoy+
+	 AH7gVf2E0ZyYcFNyn7+qK8SFB5m9RQ2UzKNnPue3QEtUyafyE5AE5hMV0mZVIPVIk7FtU
+	 u1sKu4eBAMR982StmxCe1zC3ftoJtKLY2q4Gp9pkfbx8v96Sm26O+9xZnD9lj9DCpiuR8
+	 M78R5iwy0xhpI7mKBV5TwFGYXR8fIDxaE316aQeAEcaHwEWHNH3j1q7qseEY/xlu5DVd0
+	 GHGkqvmWeTGOtC1CqdpIPtBZqoMd4BIoDUCx/OsIE+XAxuFc7/HldE93Sx1AgfHndCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984004;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=bdWzYdflyUoT9XCxWqGsQJTUjNvp19IAaXQ3Tkho1Yk=;
-	b=Wzf461QbzX6M8TnsLzQPppgrlN6biK9SbRigStOvFa6SRcowpVxldS3fP+r6ulzPnHCP
-	 YDGwph+X6iM2S2B5AIj8rj7XNr/pIP7R2gLYOwxhGmPIr3BW93WF1sUr7wO/5QlGPhM+w
-	 /vN3SL4bRn7EhKsPSRgURDPYI5K3+c/2f95200LWbCVRMEMHM9XWUUP+d4hm81869kzz0
-	 VQa4EYIyEkjkesOnS5N8B1tMElwOMBmL8Na1R0m+IkWeO4HppTG6nZd/Ha34BUDgPiTsZ
-	 7o6zhH1WbOUwXJbmGatw2CIoDO9clTSc/L1Lrjq9P3vD78JwlVEy1nzst66T//EGbhw==
+	bh=8IGtByroseN6ZOsM/91HjufcyVmbl1TOJwTQZdNk6eQ=;
+	b=kHUCPu9cc+4tFH4J9HkQyC/tkTjFBd1b89Qy7Liau3l/e8hQdF2D1KybCdIFujP57YT5
+	 f8awyktlysmV/1WAyQUiAxfdPzuuKAS8k+XztctIzWGtGbuAKXuEaGErirwFmiIxwsI61
+	 qMsHJsJpxhnmNk5uP2YxvXIjZByIN8zkDuv59J+7DlIX0f2Rggs+hSYmLbB0J+QIT1JNJ
+	 tLRxztolhAh/VFDq7PR21vuPgo1tapXX43f+G4ysahGSACIpeHg9BWjxAOJv44jyoqgw4
+	 AmhTG+xFauuZlsJRLwcKJMPsEB5rJAaqilNW588MD14t20G3WwMat7qua8qUK1hVUDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Zyc4082G;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Cu+TLwXw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28728606A33B
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC6F606A325
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Zyc4082G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3EFA1F00898;
-	Sun, 29 Nov 2026 20:26:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Cu+TLwXw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345C71F000C1;
+	Sun, 29 Nov 2026 20:26:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795984001;
-	bh=bdWzYdflyUoT9XCxWqGsQJTUjNvp19IAaXQ3Tkho1Yk=;
+	d=linux-foundation.org; s=korg; t=1795984004;
+	bh=8IGtByroseN6ZOsM/91HjufcyVmbl1TOJwTQZdNk6eQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Zyc4082GqDWjd4WTzUY3xUYGEzj2mtYtSTBldDfvGYnFcMyIeOTNhPE+XwJqRNuUu
-	 llVD9zvhAhxEws2EKdvu7bGsOglfGHelyHxqcKWOfKuHJm4HzqQal9DS5YIa2xbCR1
-	 hmNhnl6pRc53vI2APqioj/sxULwCpiaZUQW4rOZc=
-Date: Sun, 29 Nov 2026 12:26:41 -0800
+	b=Cu+TLwXw5RyJeeCXhtD6+kRfrlzeuIF4e5NvcuvfCIiRm7anAqsnDaKaCS/nmj/y4
+	 JMcq/Gl7verEaOJFo4Byh0EjcpdldKhu9VFW85xAngkeRRZ10p+SrD8smo5jReO+wI
+	 erWSgcZRwcBYsJ1rxEJN5c6efONRBSDAK2Fs6Z7w=
+Date: Sun, 29 Nov 2026 12:26:43 -0800
 To: mm-commits@vger.kernel.org,shuah@kernel.org,sj@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129191416.92575-6-sj@kernel.org>
-References: <20261129191416.92575-6-sj@kernel.org>
-Subject: + selftests-damon-damos_apply_interval-remove-unused-variables.patch added to mm-unstable branch
-Message-Id: <20261129202641.B3EFA1F00898@smtp.kernel.org>
+In-Reply-To: <20261129191416.92575-7-sj@kernel.org>
+References: <20261129191416.92575-7-sj@kernel.org>
+Subject: + selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch added to mm-unstable branch
+Message-Id: <20261129202644.345C71F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: selftests/damon/damos_apply_interval: remove unused variables
+     Subject: selftests/damon: remove unused imports of sys and time modules
 has been added to the -mm mm-unstable branch.  Its filename is
-     selftests-damon-damos_apply_interval-remove-unused-variables.patch
+     selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-damon-damos_apply_interval-remove-unused-variables.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,33 +79,44 @@ and is updated there most days
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: selftests/damon/damos_apply_interval: remove unused variables
-Date: Sun, 29 Nov 2026 11:14:13 -0800
+Subject: selftests/damon: remove unused imports of sys and time modules
+Date: Sun, 29 Nov 2026 11:14:14 -0800
 
-wss_collected and nr_quota_exceeds in damos_apply_interval.py are
-assigned to but never used.  Remove.
+sysfs_no_op_commit_break.py imports 'sys' module but never uses it.
+sysfs_update_schemes_tried_regions_hang imports 'time' module but never
+uses it.  Remove the unnecessary imports.
 
 The issue is found using flake8.
 
-Link: https://patch.msgid.link/20261129191416.92575-6-sj@kernel.org
+Link: https://patch.msgid.link/20261129191416.92575-7-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Shuah Khan <shuah@kernel.org>
 
- tools/testing/selftests/damon/damos_apply_interval.py |    2 --
- 1 file changed, 2 deletions(-)
+ tools/testing/selftests/damon/sysfs_no_op_commit_break.py                |    1 -
+ tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_hang.py |    1 -
+ 2 files changed, 2 deletions(-)
 
---- a/tools/testing/selftests/damon/damos_apply_interval.py~selftests-damon-damos_apply_interval-remove-unused-variables
-+++ a/tools/testing/selftests/damon/damos_apply_interval.py
-@@ -42,8 +42,6 @@ def main():
-         print('kdamond start failed: %s' % err)
-         exit(1)
+--- a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py~selftests-damon-remove-unused-imports-of-sys-and-time-modules
++++ a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
+@@ -4,7 +4,6 @@
+ import json
+ import os
+ import subprocess
+-import sys
  
--    wss_collected = []
--    nr_quota_exceeds = 0
-     while proc.poll() == None:
-         time.sleep(0.1)
-         err = kdamonds.kdamonds[0].update_schemes_stats()
+ import _damon_sysfs
+ 
+--- a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_hang.py~selftests-damon-remove-unused-imports-of-sys-and-time-modules
++++ a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_hang.py
+@@ -4,7 +4,6 @@
+ import os
+ import subprocess
+ import sys
+-import time
+ 
+ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+ import _damon_sysfs
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
