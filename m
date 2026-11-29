@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983994;
-	b=44eL5lG4vDkfIBC2sYI4OoQ0UVYTVhlGROZEwMHs+m0Rc4iHWlz3covYCvYvPLRdLxv3
-	 NQFQSY4UyQCoueRuxGpOPJZ/NnQiNBdqwBeyPcvYTjmMmIWB52oZRTYAz7ZTz8PgAduZI
-	 p8u/wzT64mSZHMP464FmFg3lXFzWhC/PcT0BkcFwkROyLtjukgNA2vjnwygu1682pnkCu
-	 NJYFhKpWulpdT63RrhaW5VcNl8qb6iiamlQI5WXFCeg+m8OAlcJc+WTZgjXd+YKk4c3MC
-	 /B6SURr19ikqDXhOk+vKwHSH4ohGQR36IgnSZb+9NlnKi6f3pcPTqCOqqGTse/2NK+w==
+	t=1795983997;
+	b=emVpuJ+WqDyqVfihkqIo6K2nt4w+hAESydcrFFEE5LmO3oL6nkavv3Zw8jj+cF0tCaSa
+	 dRjx5jAjVN9bNCwH0241tA+svs44Ic9DDK5tnAe5tRP/VJP41KUpH1xM6AKlTXU4c6kbX
+	 emxAERSC4/UiCADpheVCEIDLfTlLdZu8cJnrvGLSKKmceAllfYL6IP7jZU7ghQ1POkQfy
+	 IgHotV7oA38AcC+9GnvNWi9BP48IvQ7N2FmHByVdEZxkbCXgb3BWcUBnmOOx4QNUZiP+w
+	 H3AjOGtO78jgF0NwXx6ORrux0UfTk9m23IUVW7b+YMO/zREI25aptcTJ99be1AkPCEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983997;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=PiweUV0l9u3p9/LMC3KoNjuicvltE6eZZCjAmenAXMk=;
-	b=gQc4Vp1hfL/biGFY/Y5DWoPb2TM7qBg7p4xFGfq0RVXyKaHdnwqJ/bzRsCB4Wy/JCRXY
-	 yxam1mkg1wbVoY0mXsKZhJhCiRG0p6pz5UchmojCNwtpw6+OFrsakVR8nttbCjpu8nMkm
-	 SvPcADkIrZsWQoZM9JQ+aGMkpMdnYlmeSxNLoR0HM6gA4ZDOEYvgzPhkFJ211UwwtUFCi
-	 Psxmjee5OjSLGVdT4Ax+F8EHxdgVLSzcUeLXJ8XcspMyxnoJzFWjqj9KKmpVvt5X228Sp
-	 /ORbkhH/fZfsu6V8vDxad6OrQq7HRxt5w4t4IgF7/KxoYJp3S8riR1CxmS37ICsULMQ==
+	bh=VbWuGxfpvgI+3FTB4lwsbSNWtwlaQdP8uTY8115srBg=;
+	b=hEmgUu6VQvNwPbKu4X7FRXxxIiGsh6vaNJVIY6H3TRNRZclenx67Nh2HsFw7QIDte/cp
+	 lOwcXZ6I7c/ciaYG60ZNsRwRjqIr+o7+z9+TajVSX4YIftNZK3iKNURpf7jhvWjDn/CUk
+	 ZiVIBbPeWMXOi5mBp4B+VfgkN/uRgbzc7GImosy/87ZP9hk3/MLQ8c0/J8h70Jpq4V5qn
+	 YIQ9skgWW4SwmwT1FFBfrwqk6xvdhbgQTr1GWx5C0ufYm6J6BYabKjAAvt0JOWGDt/ky2
+	 t4SAJJxCeKn1rtfFFH6OXFSfs1vMZ9Do2h+tCBrhQxHemBlK7d3SsPfoZfUqFpmHTjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="lKIz/uU9";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xeHHRy4T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D35DC606A31C
-	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9922C606A329
+	for <mm-commits@vger.kernel.org>; Sun, 29 Nov 2026 20:26:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lKIz/uU9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D9561F00897;
-	Sun, 29 Nov 2026 20:26:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xeHHRy4T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D150C1F00896;
+	Sun, 29 Nov 2026 20:26:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795983994;
-	bh=PiweUV0l9u3p9/LMC3KoNjuicvltE6eZZCjAmenAXMk=;
+	d=linux-foundation.org; s=korg; t=1795983996;
+	bh=VbWuGxfpvgI+3FTB4lwsbSNWtwlaQdP8uTY8115srBg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=lKIz/uU98UcahfIwqrw4AEAehQFzQZkVh5FVFq/0xdXkkC55XTnNewBCu15CRYxun
-	 vnut1kcXkDMGIA/hiYg+Vt+boJ49LwbdZKNAlzhL+IltAomMefW4Pg9nQx1pAPm+BC
-	 aylgCLlEAuXg4OFrKE0f0WciQcSuqVOmlK+fti2Q=
-Date: Sun, 29 Nov 2026 12:26:34 -0800
+	b=xeHHRy4TQKm6uBW1X+okgq+r8PgEtV0DYj68+gt21NoHbM7p1/hDEfWjMp+84Syu4
+	 qpkOMh09JzKShJc0bBB/pyDD2pzWAP4b4zSH4CKCRRfi6nPl51LeSG3UG3mqHMPEmG
+	 tMQKH/sDRoEfVdcrBnqZ6aRG+ruEIYqdGsV/o5fk=
+Date: Sun, 29 Nov 2026 12:26:36 -0800
 To: mm-commits@vger.kernel.org,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129191416.92575-3-sj@kernel.org>
-References: <20261129191416.92575-3-sj@kernel.org>
-Subject: + mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch added to mm-unstable branch
-Message-Id: <20261129202634.9D9561F00897@smtp.kernel.org>
+In-Reply-To: <20261129191416.92575-4-sj@kernel.org>
+References: <20261129191416.92575-4-sj@kernel.org>
+Subject: + mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch added to mm-unstable branch
+Message-Id: <20261129202636.D150C1F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon/vaddr: use damos->last_applied for migrate action
+     Subject: mm/damon/vaddr: implement sz_filter_passed for migrate_{hot,cold} action
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
+     mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,71 +78,70 @@ and is updated there most days
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/vaddr: use damos->last_applied for migrate action
-Date: Sun, 29 Nov 2026 11:14:10 -0800
+Subject: mm/damon/vaddr: implement sz_filter_passed for migrate_{hot,cold} action
+Date: Sun, 29 Nov 2026 11:14:11 -0800
 
-To avoid applying the same DAMOS action multiple times to folios that
-are located across adjacent regions, damos->last_applied was introduced.
-DAMOS_MIGRATE_{HOT,COLD} action support in vaddr is not utilizing it.
-Use it to avoid unnecessarily applying the same action to the same folio
-multiple times.
+Support of DAMOS ops filter and sz_filter_passed support is up to each
+operation set.  DAMON_VADDR supports both for only damos_stat action.
+It intentionally does not support those for madvise-based actions
+because applying filters could make it unnecessarily complicated and
+expensive.  The vaddr implementation of migrate_{hot,cold} action does
+support DAMOS ops filters but sz_filter_passed.  There is no real reason
+to not support sz_filter_passed.  Add the support.
 
-Link: https://patch.msgid.link/20261129191416.92575-3-sj@kernel.org
+Pass the sz_filter_passed pointer to the filter applying logic and
+accumulate the number.
+
+Link: https://patch.msgid.link/20261129191416.92575-4-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Closes: https://sashiko.dev/#/bug/linux-986e8b64-8e65-4e32-970f-4d3ebdf8206e
 
- mm/damon/vaddr.c |   18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ mm/damon/vaddr.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/mm/damon/vaddr.c~mm-damon-vaddr-use-damos-last_applied-for-migrate-action
+--- a/mm/damon/vaddr.c~mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action
 +++ a/mm/damon/vaddr.c
-@@ -837,6 +837,12 @@ check_nid:
- 	list_add(&folio->lru, &migration_lists[i]);
- }
- 
-+static inline bool damos_va_invalid_folio(struct folio *folio,
-+		struct damos *s)
-+{
-+	return !folio || folio == s->last_applied;
-+}
-+
- static int damos_va_migrate_pmd_entry(pmd_t *pmd, unsigned long addr,
- 		unsigned long next, struct mm_walk *walk)
- {
-@@ -856,8 +862,9 @@ static int damos_va_migrate_pmd_entry(pm
- 		if (!pmd_present(pmde))
- 			goto huge_out;
- 		folio = vm_normal_folio_pmd(walk->vma, addr, pmde);
--		if (!folio)
-+		if (damos_va_invalid_folio(folio, s))
- 			goto huge_out;
-+		s->last_applied = folio;
- 		if (damos_va_filter_out(s, folio, walk->vma, addr, NULL, pmd))
- 			goto huge_out;
- 		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
-@@ -885,6 +892,9 @@ huge_out:
- 			continue;
- 		page_idx = folio_page_idx(folio, pte_page(ptent));
- 		nr = folio_nr_pages(folio) - page_idx;
-+		if (damos_va_invalid_folio(folio, s))
-+			continue;
-+		s->last_applied = folio;
- 		if (damos_va_filter_out(s, folio, walk->vma, addr, pte, NULL))
- 			continue;
- 		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
-@@ -993,12 +1003,6 @@ struct damos_va_stat_private {
- 	unsigned long *sz_filter_passed;
+@@ -776,6 +776,7 @@ static bool damos_va_filter_out(struct d
+ struct damos_va_migrate_private {
+ 	struct list_head *migration_lists;
+ 	struct damos *scheme;
++	unsigned long *sz_filter_passed;
  };
  
--static inline bool damos_va_invalid_folio(struct folio *folio,
--		struct damos *s)
--{
--	return !folio || folio == s->last_applied;
--}
--
- static int damos_va_stat_pmd_entry(pmd_t *pmd, unsigned long addr,
- 		unsigned long next, struct mm_walk *walk)
- {
+ /*
+@@ -849,6 +850,7 @@ static int damos_va_migrate_pmd_entry(pm
+ 	struct damos_va_migrate_private *priv = walk->private;
+ 	struct list_head *migration_lists = priv->migration_lists;
+ 	struct damos *s = priv->scheme;
++	unsigned long *sz_filter_passed = priv->sz_filter_passed;
+ 	struct folio *folio;
+ 	spinlock_t *ptl;
+ 	pte_t *start_pte, *pte, ptent;
+@@ -867,6 +869,7 @@ static int damos_va_migrate_pmd_entry(pm
+ 		s->last_applied = folio;
+ 		if (damos_va_filter_out(s, folio, walk->vma, addr, NULL, pmd))
+ 			goto huge_out;
++		*sz_filter_passed += folio_size(folio);
+ 		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
+ 				migration_lists);
+ huge_out:
+@@ -897,6 +900,7 @@ huge_out:
+ 		s->last_applied = folio;
+ 		if (damos_va_filter_out(s, folio, walk->vma, addr, pte, NULL))
+ 			continue;
++		*sz_filter_passed += folio_size(folio);
+ 		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
+ 				migration_lists);
+ 	}
+@@ -975,6 +979,7 @@ static unsigned long damos_va_migrate(st
+ 	priv.migration_lists = kmalloc_objs(*priv.migration_lists, nr_dests);
+ 	if (!priv.migration_lists)
+ 		return 0;
++	priv.sz_filter_passed = sz_filter_passed;
+ 
+ 	for (int i = 0; i < nr_dests; i++)
+ 		INIT_LIST_HEAD(&priv.migration_lists[i]);
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
