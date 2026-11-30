@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007159;
-	b=v3M1Pu58WQ8e61lf2HiN4h3rgmn1CaQkuGhST/86RV8J5+LUI9F29dNR6ap3khSI+6Ui
-	 PZ5eVO7FlU38zPTV5GTzeW9vZeQCzlKWFiXDndfrdKyzTkpyvbXr7ofwRBT38hfSgDJab
-	 NVu1GYCW/Etqdtv2TgzqUBqBHvqR1sPnPDgucVHpA+vdTTdX+dYoAYThJoQgm1wF3bkZU
-	 ce1xWYrJ1lS0l3OfvJx4r3DnXv7aipjGatt76/7SDFdt2JdE06zMpzPPG7AJAqevEB9Zu
-	 GMk6sepV7Vt/2gMxtIeAqlhEE2WYC4flh+RKhZk9T5XjakcffH5ea5kO59bsl8af9dw==
+	t=1796007161;
+	b=Pa+mGsbrHaAB+CMmyzeXcPj0gTAak+v9KP/RBSGZtJxrtiMM92b+IGKmdemKxJunC8Bk
+	 UU0rJSJWG7bpyKKH9l1jHuyHbGRdNzRcKoR8QtxTgl/hO8x3ghdnXbLLf9uVhAHYUY4/Y
+	 +6dJIzwDHXmgutaL8AuWl3q1J5WGu+SKwgaA8PSGC9D+cWxIkXHyGLjAotCYYKSZrFdJA
+	 VlZqdvXzDQCmr9dGdkLj1wtmJ8HtKChVycvs2JZXHD48h6HE8LJL7ClsIESdBJdKXE0IM
+	 kaKl7dfhF1OUwrRGVs9nEEw3tCtJ8GeTLIoUbTPrOErawOe/96A4T/GC2Ux5swN6iSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007161;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ZRTiCg4w7aS0S1f9LxRVQ0uKOejunXnguYTvxxqqIFQ=;
-	b=PkJ0zb4k00U1k4kpPSxWsp4Yqea7mbKnCLMK0w0G+XrsQwUS2BnleWOubBLYrG9NitmR
-	 TiWohvKhleJA7LBCQcSlRxxmnjqcX1pR/JGp84orp5Yz7eh178JceDqTCV5+JireQqXUk
-	 OYmjy1tUwSWf0X7O/asKFz7RWOLYDNx/+ABO68n6NqnyiWMbITxddWj7KweLKX2DyKS32
-	 CeJVVAIo1FDMSEe3CVH6hPCRXzQ2RHUJMd9Hpz7e1Fw9xdDp/LWqig3bUkKncpZRcaXoy
-	 E2JJMcjqOSknK1PTtAbi8aRlhAX7LZdNPyVlYFLcC1XQZMHJDAVerluLn9FBMpVBIPg==
+	bh=/I0gGEHFe5qRMXaenOIVT54MoZxyMpCuBEYzQYUqtn0=;
+	b=1TbhnV2pT7UH2j6luVMxf1M9WpGpMA1YTQrVq9bMbLVmr3RpaVJD6mcDKj/+i50VARyT
+	 jTx3chZI38ggUf2g4wJLxsBkEWrwDoQAeNllp1HsUsbLk1fOmRBSzIkVYFCODUP5G0PIp
+	 7dFkHrtWy2zVwGzWYFGjnx1rEplapPwvhq0AHldcIn/Sq9nG0MRTeI1Hb2alQXR+KccWT
+	 QEzDyoe0M3dvBzPBFQQWMVulmgmU7OEVVkutgxjDOj+Q8B6NSmr3WeNq64yxj1yjhaBHx
+	 YVP38GSOXpljZ3Wmlz/WYLkiw585TQq35h56DUGFUiY3Yc1GM/VBMc30zdDFpWV2Aog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RhMKrojR;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Q7VqHGDJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705CA606A31C
-	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D729C606A31C
+	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:52:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RhMKrojR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E425C1F000C1;
-	Mon, 30 Nov 2026 02:52:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Q7VqHGDJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 491501F00897;
+	Mon, 30 Nov 2026 02:52:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796007159;
-	bh=ZRTiCg4w7aS0S1f9LxRVQ0uKOejunXnguYTvxxqqIFQ=;
+	d=linux-foundation.org; s=korg; t=1796007161;
+	bh=/I0gGEHFe5qRMXaenOIVT54MoZxyMpCuBEYzQYUqtn0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=RhMKrojRkuWH0ztDqApinZjDTbzL3GAPBBoys9uLxKan7CeRF2PCTjPyKQKnRGm6L
-	 uGWAKIqU1xjXlRx5wXkU/OGf+FPQ38KQ/cJlcF2VlO+afeZ3t75yxJbAKhM7Bwrq9q
-	 CJCw/sbgqTPJ8E/7WA4AC4SId1I1/kGjB2jIQxC8=
-Date: Sun, 29 Nov 2026 18:52:38 -0800
+	b=Q7VqHGDJXaM3z5DzrxlwTEdWORJ2we86uat3RHqVBhNWIpQEm1jUJwMwPGT5OjDBh
+	 p4VrNCIAmbYtqSRT9hDgMrt/fsGjU8KsP+I59YXk0m+NUD2096o8qrVu5Y7U6iPAHy
+	 fzJnXxxRpukNbxgxThKSd+jJ8sVi5/lcKjdu/Uiw=
+Date: Sun, 29 Nov 2026 18:52:40 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-18-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-18-db27fd2f71a8@kernel.org>
-Subject: + fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch added to mm-new branch
-Message-Id: <20261130025238.E425C1F000C1@smtp.kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org>
+Subject: + mm-hugetlb-use-the-vma-lock-to-stabilize-flags-for-pmd-sharing.patch added to mm-new branch
+Message-Id: <20261130025241.491501F00897@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
+     Subject: mm/hugetlb: use the VMA lock to stabilize flags for PMD sharing
 has been added to the -mm mm-new branch.  Its filename is
-     fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+     mm-hugetlb-use-the-vma-lock-to-stabilize-flags-for-pmd-sharing.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-use-the-vma-lock-to-stabilize-flags-for-pmd-sharing.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -89,44 +89,26 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
-Date: Wed, 25 Nov 2026 23:33:16 +0100
+Subject: mm/hugetlb: use the VMA lock to stabilize flags for PMD sharing
+Date: Wed, 25 Nov 2026 23:33:17 +0100
 
-hugetlb does not support soft-dirty tracking: since commit f96f7a40874d
-("mm/hugetlb: fix hugetlb not supporting softdirty tracking"),
-vma_wants_writenotify() ignores VM_SOFTDIRTY for hugetlb VMAs, and
-clear_refs never clears the soft-dirty bits of hugetlb entries.
+huge_pmd_share() currently only shares the page tables of another VMA if
+it can read-lock the mmap lock of the corresponding mm. That refuses
+sharing whenever that mm is write-locked or if the mmap lock is
+contended.
 
-However, clear_refs still clears VM_SOFTDIRTY on hugetlb VMAs. With
-CONFIG_MEM_SOFT_DIRTY, a FOLL_FORCE write to a private hugetlb mapping
-without VM_WRITE can then loop in __get_user_pages() until the task is
-killed, with the mmap_lock held for reading:
+mprotect() holds the VMA write lock while changing the flags and the
+page table entries, so let's read-lock only that VMA instead. As we hold
+i_mmap_rwsem, that VMA remains part of its mm and cannot go away.
 
-    __get_user_pages()
-    retry:
-      follow_page_mask()
-        follow_huge_pmd()
-          can_follow_write_pmd()
-            pmd_needs_soft_dirty_wp() is true
-          returns NULL
-      faultin_page()
-        hugetlb_wp()
-          set_huge_ptep_maybe_writable()
-            no VM_WRITE: the entry stays as it is
-        returns 0
-      goto retry
+Add vma_trylock_read(), a variant of vma_start_read(), that does not
+require being called with the RCU read lock held, and will also not drop
+it itself.
 
-Let's fix it by not clearing VM_SOFTDIRTY on hugetlb VMAs, so we always
-treat hugetlb pages as soft-dirty.
-
-This has low urgency, as the loop can be killed.
-
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-18-db27fd2f71a8@kernel.org
-Fixes: 052ccfbcc6cd ("mm/hugetlb: support FOLL_FORCE|FOLL_WRITE")
+Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-19-db27fd2f71a8@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
@@ -179,29 +161,178 @@ Cc: Sasha Levin <sasha.levin@oracle.com>
 Cc: Guillaume Morin <guillaume@morinfr.org>
 Cc: Wanpeng Li <liwp.linux@gmail.com>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Chris Mason <mason@kernel.org>
 Cc: luojiajun <luojiajun3@huawei.com>
 Cc: Josef Bacik <josef@toxicpanda.com>
 Cc: Daehyeon Ko <4ncienth@gmail.com>
 Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
-Cc: <stable@vger.kernel.org>
 
- fs/proc/task_mmu.c |    3 +++
- 1 file changed, 3 insertions(+)
+ include/linux/mmap_lock.h |    1 
+ mm/hugetlb.c              |    4 -
+ mm/mmap_lock.c            |   78 ++++++++++++++++++++++++------------
+ 3 files changed, 55 insertions(+), 28 deletions(-)
 
---- a/fs/proc/task_mmu.c~fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas
-+++ a/fs/proc/task_mmu.c
-@@ -1801,6 +1801,9 @@ static ssize_t clear_refs_write(struct f
+--- a/include/linux/mmap_lock.h~mm-hugetlb-use-the-vma-lock-to-stabilize-flags-for-pmd-sharing
++++ a/include/linux/mmap_lock.h
+@@ -278,6 +278,7 @@ static inline bool vma_start_read_locked
  
- 		if (type == CLEAR_REFS_SOFT_DIRTY) {
- 			for_each_vma(vmi, vma) {
-+				/* hugetlb does not support soft-dirty tracking. */
-+				if (vma_is_hugetlb(vma))
-+					continue;
- 				if (!vma_test(vma, VMA_SOFTDIRTY_BIT))
- 					continue;
- 				vma_start_write(vma);
+ struct vm_area_struct *vma_start_read_unlocked(struct mm_struct *mm,
+ 					       unsigned long address);
++bool vma_trylock_read(struct vm_area_struct *vma);
+ 
+ static inline void vma_end_read(struct vm_area_struct *vma)
+ {
+--- a/mm/hugetlb.c~mm-hugetlb-use-the-vma-lock-to-stabilize-flags-for-pmd-sharing
++++ a/mm/hugetlb.c
+@@ -7264,7 +7264,7 @@ pte_t *huge_pmd_share(struct mm_struct *
+ 		 * Stabilize the svma flags, as mprotect() changes flags
+ 		 * before adjusting page tables.
+ 		 */
+-		if (!mmap_read_trylock(svma->vm_mm))
++		if (!vma_trylock_read(svma))
+ 			continue;
+ 
+ 		saddr = page_table_shareable(svma, vma, addr, idx);
+@@ -7274,7 +7274,7 @@ pte_t *huge_pmd_share(struct mm_struct *
+ 			if (spte)
+ 				ptdesc_pmd_pts_inc(virt_to_ptdesc(spte));
+ 		}
+-		mmap_read_unlock(svma->vm_mm);
++		vma_end_read(svma);
+ 		if (spte)
+ 			break;
+ 	}
+--- a/mm/mmap_lock.c~mm-hugetlb-use-the-vma-lock-to-stabilize-flags-for-pmd-sharing
++++ a/mm/mmap_lock.c
+@@ -212,26 +212,17 @@ static bool vma_seqcount_is_write_locked
+ }
+ 
+ /*
+- * Try to read-lock a vma. The function is allowed to occasionally yield false
+- * locked result to avoid performance overhead, in which case we fall back to
+- * using mmap_lock. The function should never yield false unlocked result.
+- * False locked result is possible if vma gets reused and attached to a
+- * different mm before we lock it.
+- * Returns the vma on success, NULL on failure to lock and EAGAIN if vma got
+- * detached.
+- *
+- * IMPORTANT: RCU lock must be held upon entering the function, but upon error
+- *            IT IS RELEASED. The caller must handle this correctly.
++ * Like vma_start_read(), but without RCU handling: the caller must make sure
++ * that the vma cannot be freed, for example by holding the RCU lock.
+  */
+-static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
+-					     struct vm_area_struct *vma)
++static struct vm_area_struct *__vma_start_read(struct mm_struct *mm,
++		struct vm_area_struct *vma)
+ {
+ 	unsigned int vma_seq;
+ 	unsigned int mm_seq;
+ 	struct mm_struct *other_mm;
+ 	int oldcnt;
+ 
+-	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu lock held");
+ 	/*
+ 	 * Check before locking. A race might cause false locked result.
+ 	 * We can use READ_ONCE() for the mm_lock_seq here, and don't need
+@@ -241,10 +232,8 @@ static struct vm_area_struct *vma_start_
+ 	 */
+ 	vma_seq = READ_ONCE(vma->vm_lock_seq);
+ 	mm_seq = READ_ONCE(mm->mm_lock_seq.sequence);
+-	if (vma_seqcount_is_write_locked(vma_seq, mm_seq)) {
+-		vma = NULL;
+-		goto err;
+-	}
++	if (vma_seqcount_is_write_locked(vma_seq, mm_seq))
++		return NULL;
+ 
+ 	/*
+ 	 * If VM_REFCNT_EXCLUDE_READERS_FLAG is set,
+@@ -257,8 +246,7 @@ static struct vm_area_struct *vma_start_
+ 	if (unlikely(!__refcount_inc_not_zero_limited_acquire(&vma->vm_refcnt, &oldcnt,
+ 							      VM_REFCNT_LIMIT))) {
+ 		/* return EAGAIN if vma got detached from under us */
+-		vma = oldcnt ? NULL : ERR_PTR(-EAGAIN);
+-		goto err;
++		return oldcnt ? NULL : ERR_PTR(-EAGAIN);
+ 	}
+ 
+ 	__vma_lockdep_acquire_read(vma);
+@@ -288,15 +276,10 @@ static struct vm_area_struct *vma_start_
+ 	mm_seq = raw_read_seqcount(&mm->mm_lock_seq);
+ 	if (unlikely(vma_seqcount_is_write_locked(vma_seq, mm_seq))) {
+ 		vma_refcount_put(vma);
+-		vma = NULL;
+-		goto err;
++		return NULL;
+ 	}
+ 
+ 	return vma;
+-err:
+-	rcu_read_unlock();
+-
+-	return vma;
+ err_unstable:
+ 	/*
+ 	 * If vma got attached to another mm from under us, that mm is not
+@@ -309,11 +292,54 @@ err_unstable:
+ 	mmgrab(other_mm);
+ 	vma_refcount_put(vma);
+ 	mmdrop_async(other_mm);
+-	rcu_read_unlock();
+ 
+ 	return NULL;
+ }
+ 
++/**
++ * vma_start_read() - Try to read-lock a vma looked up under RCU.
++ * @mm: The mm the vma is expected to belong to.
++ * @vma: The vma to read-lock.
++ *
++ * The function is allowed to occasionally yield false locked result to avoid
++ * performance overhead, in which case we fall back to using mmap_lock. The
++ * function should never yield false unlocked result. False locked result is
++ * possible if vma gets reused and attached to a different mm before we lock it.
++ *
++ * Context: RCU lock must be held upon entering the function, but upon error
++ * IT IS RELEASED. The caller must handle this correctly.
++ *
++ * Return: The vma on success, NULL on failure to lock and ERR_PTR(-EAGAIN) if
++ * the vma got detached.
++ */
++static struct vm_area_struct *vma_start_read(struct mm_struct *mm,
++		struct vm_area_struct *vma)
++{
++	RCU_LOCKDEP_WARN(!rcu_read_lock_held(), "no rcu lock held");
++
++	vma = __vma_start_read(mm, vma);
++	if (IS_ERR_OR_NULL(vma))
++		rcu_read_unlock();
++	return vma;
++}
++
++/**
++ * vma_trylock_read() - Try to read-lock a VMA that belongs to its mm.
++ * @vma: The VMA to read-lock.
++ *
++ * Unlike vma_start_read(), this function does not deal with VMAs that might
++ * get freed and reused in another mm concurrently.
++ *
++ * Context: The caller must make sure that @vma remains part of @vma->vm_mm
++ * and cannot go away.
++ *
++ * Return: true if @vma is read-locked, false otherwise.
++ */
++bool vma_trylock_read(struct vm_area_struct *vma)
++{
++	return !IS_ERR_OR_NULL(__vma_start_read(vma->vm_mm, vma));
++}
++
+ /*
+  * Lookup and lock a VMA under RCU protection. Returned VMA is guaranteed to be
+  * stable and not isolated. If the VMA is not found or is being modified the
 _
 
 Patches currently in -mm which might be from david@kernel.org are
