@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007110;
-	b=KSs59uB5mizSdYn3SuESZsnubj5RerLp3Wbq0w/tgfVSvUNY2YP1QuTim9flCPIkEHtR
-	 YAatbC2ztciy79qNsk4ZfKUyxt7fy18yLWRbaxdbIXL6UBwEb9mwGvD3M7nucY2p/6QZG
-	 lxLjR+ZKqoIOjNadCr3OZPDQzf52KUIBsKMXFOt8Utv78RuHYJYgYhq5PxlccGMDcUjdf
-	 yjDfn68tgB9jxGh250pMb4XGtM2Nox/CgD6caoITDO1f2Jv43Yrb8aFSojX6PatwDBu1T
-	 QFJceeiVbL4pwznCl6LLpe82LDqkwQWNXTAzwuBPcv1/c49zORyTa4vfVgPh6jNMEAg==
+	t=1796007113;
+	b=OQEYud0pLmqhTboLt3g5d/ciaR5xkbFsgC1aTg1BCQkuzt2BWNxhs3ITgKiEYgG8JLSz
+	 8mUUdFzeK4Psu5EXjFN1gduemTOyllnA1AvcXmMfgypVglpmNuieyMQH0ay1YLCmN46ML
+	 mmuv3rC2NDnSLsoQ9IPRyRrUti7pr8ZK4vr/MDLao1qXmFYbL40hIv7OBya2pUclPkrav
+	 8ojf6IhZWX3PQcgbkH10j8l7s3+5RAdpAJCslX45jaLZJYwQyN6DxUfNzQm0fK7Z7j1yk
+	 aRnxk9q5luGKADDO6hpGi393F82ibWfr5zZTbnUi4Se5Maz+Cxc43jQpt82n9Wx1/5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007113;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=3y4U6/UjlCEQLHqBXRx4Uuwjm1hJFbwijJu6b7m9Zoo=;
-	b=ynwgCYEG5Nv5me4s42Dm/SUufr3YLnzoNP9b9Mw+YL8AJwa1IQ5Ul5zKxyTKul2OHtjd
-	 E6hPwAKuK7o477pl5wm7dfWRi2F2URWd0Qszie+igd6vFfpzWB7HXSiFyw+ZS5ScHO3To
-	 c7MBY/C60JFxwVwO1O2T9iyFt1EcyFOygdXAs4Mu2RcTR5CFTBwffdmjT9NUap+ajWULl
-	 R7hKH5ARxe0nE0I/1KHV6gvX5e6CPU1wR44AL0MBtoBKSgBWrLLXbfcj9BVenoQCV3S/m
-	 iIf10Tq56BN067nqRKq/Dzqp++kR949ghKDjD6rgA5fYBWKvBid2vlU7q8bbDlkup0w==
+	bh=QXUKzHcDVgWzPUmuqxdRo7OVNk7zDis9he69RMsz4M4=;
+	b=HRj6l0DkWLM20SCFzfyiA2dzpiVNvQVLjlw3x060N+GvhZfL6Hw0DRkrYQsELX2Hh/aZ
+	 i18oFCciyX/HWWYMUTvO0XL7EKPPRujVei/OGPQL/UL5sownxSH3L7SCuySCaR1ua9Co5
+	 Ir3xMbgLGlUIyXCQfLl/qL9BSY3vCtz0SruM4PKS6O1Ll9U1Uzv0ZbRzXAFixvBCSdhtE
+	 DiGl49uFqFHDOi/jT/2BhgF1hGAG8HydZPEE1/fMwigE5DkNZSCPuCVDWvFwWMnrI+TGQ
+	 IzvZq29NDhSbiKkhElQQ27J9e7/P/1J6AcXYWyvWJ7g+1CEiHVsfGTNdzuvIZPNA12w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D3yydcbQ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=S5XtXYCn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF37A606A31C
-	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:51:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 636E5606A31C
+	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:51:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D3yydcbQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B2E61F00896;
-	Mon, 30 Nov 2026 02:51:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=S5XtXYCn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4C71F00896;
+	Mon, 30 Nov 2026 02:51:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796007110;
-	bh=3y4U6/UjlCEQLHqBXRx4Uuwjm1hJFbwijJu6b7m9Zoo=;
+	d=linux-foundation.org; s=korg; t=1796007112;
+	bh=QXUKzHcDVgWzPUmuqxdRo7OVNk7zDis9he69RMsz4M4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=D3yydcbQctqB8d+b+P5wCRLOuOxCXrljDLafvNM1vVFquMZxlGyzyGk1iuGrJnH//
-	 ZK56KU7fYlLTFABTscqgH68gMcSdXHs0G5o0hbmG/M+73GnDu7LcJzmBaKzn0/g3Bg
-	 BfAfdbe+Ag4W/JIiifO8ZMJ6nWwLpcnLhG7d6E4w=
-Date: Sun, 29 Nov 2026 18:51:49 -0800
-To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
+	b=S5XtXYCnYFCroeI+1XbZO6XoNR/TZGzTcp7qTTLOFo3hd4ZpvNHjAXXAb4vN3M56k
+	 kyhuLXQsjikeHerypzZdrpYLoh1yJSNPe4OzNf53kRgFZLiP96GnEkx57sefhlCon6
+	 3/3xQbvFqBBNPuVr9HoQF9CmNHFCSIyN3yUpxEUo=
+Date: Sun, 29 Nov 2026 18:51:52 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-2-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-2-db27fd2f71a8@kernel.org>
-Subject: + mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch added to mm-new branch
-Message-Id: <20261130025150.2B2E61F00896@smtp.kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-3-db27fd2f71a8@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-3-db27fd2f71a8@kernel.org>
+Subject: + mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch added to mm-new branch
+Message-Id: <20261130025152.7B4C71F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
+     Subject: mm/hugetlb: always mark new page cache folios migratable
 has been added to the -mm mm-new branch.  Its filename is
-     mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+     mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -88,49 +88,42 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
-Date: Wed, 25 Nov 2026 23:33:00 +0100
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: mm/hugetlb: always mark new page cache folios migratable
+Date: Wed, 25 Nov 2026 23:33:01 +0100
 
-Patch series "mm/hugetlb: various fixes (2)".
+hugetlb_no_page() and hugetlb_mfill_atomic_pte() only set
+hugetlb_migratable for a new folio once they installed the PTE.
 
-Some more hugetlb fixes, this time not as horrible and confusing stuff as
-last time:
+If they back out after adding the new folio to the page cache, for
+example because the PTE changed or is no longer empty, the folio will
+stay in the page cache without the migratable flag set.
 
- - Patch #1 - #17: a bunch of non-urgent fixes
- - Patch #18 - #19: two related improvements
- - Patch #21: an RFC for a hugetlb cgroup fix
+Later faults will find it as an existing folio and never reset the flag.
+Such a folio can never be isolated for migration, which breaks memory
+offlining, alloc_contig_range(), longterm pinning and memory failure
+handling.
 
+Worse, if the folio is not longterm pinnable, because it resides in
+ZONE_MOVABLE or CMA, memfd_pin_folios() and the longterm GUP path retry
+forever on -EAGAIN. memfd_pin_folios() cannot even be killed, which will
+be fixed independently.
 
-This patch (of 20):
+Let's fix it by setting hugetlb folios migratable whenever (1) a new
+anon folio gets mapped; or (2) a new folio was added to the page cache,
+like hugetlbfs_fallocate() already does.
 
-Folios that span more bytes than can fit into an unsigned integer (e.g.,
-16 GiB folios on arm64) are problematic with UFFDIO_COPY: the result
-from copy_folio_from_user() can be truncated, possibly indicating
-success instead of an error.
+This has low urgency.
 
-We will then continue with the folio that has stale data, and make it
-accessible to user space.
-
-For example, if copy_folio_from_user() fails such that the number of
-bytes not copied is a multiple of 4 GiB, we'll get an effective ret ==
-0.
-
-Let's fix it by simply testing the return value directly.
-
-This has medium urgency, as it's an information leak.
-
-[david@kernel.org: cleanup code and description]
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-2-db27fd2f71a8@kernel.org
-Fixes: 8fb5debc5fcd ("userfaultfd: hugetlbfs: add hugetlb_mcopy_atomic_pte for userfaultfd support")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-3-db27fd2f71a8@kernel.org
+Fixes: cb6acd01e2e4 ("hugetlbfs: fix races and page leaks during migration")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
+Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Andrea Arcangeli <aarcange@redhat.com>
 Cc: Mike Kravetz <mike.kravetz@oracle.com>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
@@ -180,6 +173,7 @@ Cc: Sasha Levin <sasha.levin@oracle.com>
 Cc: Guillaume Morin <guillaume@morinfr.org>
 Cc: Wanpeng Li <liwp.linux@gmail.com>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Chris Mason <mason@kernel.org>
 Cc: luojiajun <luojiajun3@huawei.com>
 Cc: Josef Bacik <josef@toxicpanda.com>
 Cc: Daehyeon Ko <4ncienth@gmail.com>
@@ -187,50 +181,111 @@ Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |    5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ mm/hugetlb.c |   16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy
+--- a/mm/hugetlb.c~mm-hugetlb-always-mark-new-page-cache-folios-migratable
 +++ a/mm/hugetlb.c
-@@ -6545,11 +6545,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
- 			goto out;
- 		}
+@@ -5930,12 +5930,11 @@ static vm_fault_t hugetlb_no_page(struct
+ {
+ 	const bool pagecache_folio = vmf->vma->vm_flags & VM_MAYSHARE;
+ 	u32 hash = hugetlb_fault_mutex_hash(mapping, vmf->pgoff);
+-	bool new_folio, new_anon_folio = false;
++	bool folio_locked = true, new_anon_folio = false;
+ 	struct vm_area_struct *vma = vmf->vma;
+ 	struct mm_struct *mm = vma->vm_mm;
+ 	struct hstate *h = hstate_vma(vma);
+ 	vm_fault_t ret = VM_FAULT_SIGBUS;
+-	bool folio_locked = true;
+ 	struct folio *folio;
+ 	pte_t new_pte;
  
--		ret = copy_folio_from_user(folio, (const void __user *) src_addr,
--					   false);
--
- 		/* fallback to copy_from_user outside mmap_lock */
--		if (unlikely(ret)) {
-+		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
- 			ret = -ENOENT;
- 			/* Free the allocated folio which may have
- 			 * consumed a reservation.
+@@ -5955,7 +5954,6 @@ static vm_fault_t hugetlb_no_page(struct
+ 	 * Use page lock to guard against racing truncation
+ 	 * before we get page_table_lock.
+ 	 */
+-	new_folio = false;
+ 	folio = filemap_lock_hugetlb_folio(h, mapping, vmf->pgoff);
+ 	if (IS_ERR(folio)) {
+ 		if (!hugetlb_pgoff_valid(mapping, vmf->pgoff, /* partial= */ false))
+@@ -6025,7 +6023,6 @@ static vm_fault_t hugetlb_no_page(struct
+ 		}
+ 		folio_zero_user(folio, vmf->real_address);
+ 		__folio_mark_uptodate(folio);
+-		new_folio = true;
+ 
+ 		if (pagecache_folio) {
+ 			int err = hugetlb_add_to_page_cache(folio, mapping,
+@@ -6046,6 +6043,7 @@ static vm_fault_t hugetlb_no_page(struct
+ 				goto out;
+ 			}
+ 			filemap_invalidate_unlock_shared(mapping);
++			folio_set_hugetlb_migratable(folio);
+ 		} else {
+ 			new_anon_folio = true;
+ 			folio_lock(folio);
+@@ -6128,11 +6126,10 @@ static vm_fault_t hugetlb_no_page(struct
+ 	}
+ 
+ 	/*
+-	 * Only set hugetlb_migratable in newly allocated pages.  Existing pages
+-	 * found in the pagecache may not have hugetlb_migratable if they have
+-	 * been isolated for migration.
++	 * We must set hugetlb folios migratable whenever (1) a new anon folio
++	 * gets mapped; or (2) a new folio was added to the pagecache.
+ 	 */
+-	if (new_folio)
++	if (new_anon_folio)
+ 		folio_set_hugetlb_migratable(folio);
+ 
+ 	if (folio_locked)
+@@ -6623,6 +6620,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+ 		if (ret)
+ 			goto out_release_nounlock;
+ 		folio_in_pagecache = true;
++		folio_set_hugetlb_migratable(folio);
+ 	}
+ 
+ 	ptl = huge_pte_lock(h, dst_mm, dst_pte);
+@@ -6671,7 +6669,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+ 	/* No need to invalidate - it was non-present before */
+ 	update_mmu_cache(dst_vma, dst_addr, dst_pte);
+ 
+-	if (!is_continue)
++	if (!folio_in_pagecache)
+ 		folio_set_hugetlb_migratable(folio);
+ 	if (vm_shared || is_continue)
+ 		folio_unlock(folio);
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from david@kernel.org are
 
-mm-swap-fix-large-swap-in-across-swap-file-extents.patch
-hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
-mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
-mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-vma-fix-uncharge-after-failed-stack-relocation.patch
-mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
-mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
-mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent.patch
+mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
+mm-userfaultfd-prevent-poison-marker-loss.patch
+mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
+mm-hugetlb-account-temporary-folios-separately.patch
+mm-hugetlb-account-temporary-folios-separately-fix.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
+mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
+mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+mm-userfaultfd-reject-dax-mappings.patch
+uprobes-skip-mappings-not-managed-by-core-mm.patch
+mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch
+mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
+mm-memfd-mark-new-hugetlb-folios-migratable.patch
+mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
+hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
+mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+mm-hugetlb-use-the-vma-lock-to-stabilize-flags-for-pmd-sharing.patch
+rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 
