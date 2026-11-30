@@ -1,48 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007167;
-	b=IKlJIcW5GXbaZCV3qKIxdpThSAyyjr6N7NGmFnB/z5p7zm1Z+WKuZLRh7zy4lJods/JZ
-	 qWmmO5W7osk2HxUlno88junxooSg824v4dhBOfyOm9X89Z8TNA25k84wqiYo4VLtbNeOR
-	 pu0zmVGh1Vm28AJZ4dLhyuXC0WxTqEB2Pl1A+0uMtFXXbnsQPPn1IR5tXAAqmKYj9p5Ou
-	 3Gho4663SkQDHbluAo1s08T9kr0zXzuxbUDvM6VTC0TomZ6CNcIwmWhBiYBW4bANtTg1e
-	 GbA/nkSHQ90z2n1R20CuiaiKQVXLzk9DdieS2ML4nG0w25TOudI5mdgy+MdE9rtiKZA==
+	t=1796018114;
+	b=AGddDOsK6FYJ09p58DFUQz2Ddv3eM/I3RV/+N1F/kwbrZWYpWUHG8Y7a2wR0CoR1x7c5
+	 GWWGhZcee+N2J5ZGrDiiiMWJ5HVSwOe0CTUPZceISqDv/QROO+IK3NGHD5eHl7hFqvEIr
+	 XOmPSPzsufz7o/gl4jqzsDA9c79L6I0VOfOlQxx+IYEMejmTrCBAAry33kGM89tR+07uQ
+	 Q9pqZaVAUCUzVlFm3BYzP3ErXUhfOkM49ZQXT8uzGkYv8JfC/ULugsmsUiF8LDE8/FmUK
+	 JxX9nuTNHvb3iZf7RRU5es/OGgdptipY00tb50JyL+Vt7uNFVRUp0Jqr3KNSDfokwow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018114;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=tefKm0/GLAGPvxHLFKlGI5qgbD1IB2z3sTWMpFMzWsw=;
-	b=zzK2FWflwqE40ITlSNWpq6QP/crSFHEmjrQu50O9CYYESCRFC9R4Df4Sn8fZRqLdh2OF
-	 FLeCn6wjKXboJZCXJtWNRnUK/GInveVaT8jODKhPMZQhq/ysTuxGNFtCqA6LfEhjj4NrF
-	 vjXQCrgAnmLwmYRU9Kcg211K/J5ziK1Zqy9PtIGBPFgU928drUrJwg/SXRLrr5xjp6SEn
-	 fM4wivKL9OjlJlQyuFiqiolLZvlyV2spEBgLJHd2JwoiYhbCqeEPLob7Os0JSQ1q3xpJs
-	 XrRq59zJblbYIxsNjnpArhLvXh1tysc6y+Jb3AeIYmIjtfBbCW5+F0gAE1ucQnDc4Og==
+	bh=O2QvdnBdWAirkAOzScB4tOoQeK5TpHDXDP4MuAgMv0o=;
+	b=rfYJdGU9a+askS5nHv1js2yC9eiz2ydKLO+yCLD75lxzE0FwYquLYhzFZbJ2Rxxpbvck
+	 jNLqx12ndzZwdAmH/OzV3V8TIoMUYdWeT1Q2C/tdp1yLbOa4iN8l9xZsqIF9KkQWtX+Ew
+	 ETpts61lu1K2ADvoeJdQj+vtQayYU4k2vKnKN+0fbopRE3x243yFlh51yHDiatcABIneE
+	 0ciW6TVb8Hxv4eGc2nxG5rbnQu8CCGwilB3b2pkj9/KEgbdXnMOBmIzacmUvYTC7Ay42w
+	 zerpTrhKqoYT4Alzd7w9uH8LPqEhKWQbgeZkhQFriBopdq8ThY/BX4wdKjDvPO0OwVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NmAPJIV7;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sOrERN7U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4F1606A31C
-	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:52:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B97606A31C
+	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 05:55:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NmAPJIV7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721A21F00896;
-	Mon, 30 Nov 2026 02:52:47 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sOrERN7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A23A1F00896;
+	Mon, 30 Nov 2026 05:55:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796007167;
-	bh=tefKm0/GLAGPvxHLFKlGI5qgbD1IB2z3sTWMpFMzWsw=;
+	d=linux-foundation.org; s=korg; t=1796018113;
+	bh=O2QvdnBdWAirkAOzScB4tOoQeK5TpHDXDP4MuAgMv0o=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=NmAPJIV7Ak8BXRk+1fHFAdNSEuDHi74+xlE78k8r9/9umU8tiPggjUviHIvxXTVWm
-	 KnzNeUbSfkGuYGsFXbLg2QsQnMcN/SgAWuyt0gwvc6KAzJHEu/m+mFPaXQ22dCUitm
-	 xH8MyMXo0N3ZFHevBI/sf2Up+p/urd1eqOdKPh8Q=
-Date: Sun, 29 Nov 2026 18:52:47 -0800
-To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
+	b=sOrERN7UwGEu5hn7EXLIAKu0cTa2r6szfgUyZrzZrOfjIry7nPsNQ4yOOii5e24XI
+	 IIAdgkHwtsMtbPiDkcJR/CIzmAe1K8Ri3MCLu+2+9pHkn/k6+icCxfSyO1ST+IUbZ1
+	 Y4o0gjp1zreAOPrjL6ehs0YbcZE2HRc5iTQbHMPA=
+Date: Sun, 29 Nov 2026 21:55:12 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
+	vbabka@kernel.org,surenb@google.com,shakeel.butt@linux.dev,
+	ryan.roberts@arm.com,rppt@kernel.org,riel@surriel.com,pfalcato@suse.de,
+	nico.pache@linux.dev,mhocko@suse.com,matthew.brost@intel.com,ljs@kernel.org,
+	liam@infradead.org,lance.yang@linux.dev,kas@kernel.org,
+	joshua.hahnjy@gmail.com,jannh@google.com,hannes@cmpxchg.org,
+	gourry@gourry.net,dev.jain@arm.com,david@kernel.org,chris@chrisdown.name,
+	byungchul@sk.com,baolin.wang@linux.alibaba.com,baohua@kernel.org,
+	apopple@nvidia.com,usama.arif@linux.dev,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-21-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-21-db27fd2f71a8@kernel.org>
-Subject: + rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch added to mm-new branch
-Message-Id: <20261130025247.721A21F00896@smtp.kernel.org>
+In-Reply-To: <20261125115014.4014507-2-usama.arif@linux.dev>
+References: <20261125115014.4014507-2-usama.arif@linux.dev>
+Subject: + fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch added to mm-new branch
+Message-Id: <20261130055513.7A23A1F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +62,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: RFC: mm/hugetlb_cgroup: charge faults to mm->owner
+     Subject: fs/proc/task_mmu: read the PMD once in smaps_pmd_entry()
 has been added to the -mm mm-new branch.  Its filename is
-     rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+     fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -88,292 +96,110 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: RFC: mm/hugetlb_cgroup: charge faults to mm->owner
-Date: Wed, 25 Nov 2026 23:33:19 +0100
+From: Usama Arif <usama.arif@linux.dev>
+Subject: fs/proc/task_mmu: read the PMD once in smaps_pmd_entry()
+Date: Wed, 25 Nov 2026 03:49:57 -0800
 
-We can bypass hugetlb cgroup limits when a kernel thread faults in
-hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
-charges the hugetlb cgroup of current, and kernel threads usually live
-in the root cgroup, which has no limit.
+Patch series "fs/proc/task_mmu: smaps fixes for non-present and
+device-private PMDs", v4.
 
-For example, a KVM's async page fault repeats a fault of a vCPU that
-just failed at the limit in a kworker, which then charges the root
-cgroup:
+This series contains two fixes for the smaps PMD path, plus the cleanup
+they build on. They were extracted from the work on PMD swap entries for
+anonymous THPs [1] and can be merged independently.
 
-    vCPU thread                     kworker
-    ===========                     =======
-    __kvm_mmu_faultin_pfn()
-      hva_to_pfn(), FOLL_NOWAIT
-        hugetlb_alloc_folio()
-          charge fails
-        KVM_PFN_ERR_NEEDS_IO
-      kvm_setup_async_pf()
-                                    async_pf_execute()
-                                      get_user_pages_remote()
-                                        hugetlb_alloc_folio()
-                                          charges the root
+1. Read the PMD once in smaps_pmd_entry(), the way smaps_pte_entry()
+   already does. No functional change.
 
-Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
-allocate for an mm, like memcg does. Unlike memcg, which falls back to
-the root cgroup, we fail the charge if the mm has no owner (anymore), as
-we would otherwise bypass the limits again. As mm->owner depends on
-CONFIG_MEMCG, nothing changes without it.
+2. Stop reading the accessed and dirty bits out of a non-present PMD
+   in smaps, where they encode the softleaf entry rather than
+   accessed/dirty state.
 
-This changes the charged hugetlb cgroup in these scenarios:
+3. Account device-private PMDs using mapcounts in smaps, matching the
+   PTE path. Shared mappings get proportional PSS, and exclusive
+   mappings are counted as private.
 
- (1) Kernel threads that fault on a user mm, such as KVM async page
-     faults, kvm_xen_set_evtchn() in the irqfd work item and
-     iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
-     of the root cgroup.
- (2) vhost kthread workers, which join the cgroups of the task that
-     created them, now charge the cgroup of mm->owner.
- (3) With cgroup v1, threads of a process that are in different hugetlb
-     cgroups now all charge the cgroup of mm->owner.
- (4) Processes that fault on the mm of another process, such as a
-     userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
-     /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
-     target's mm->owner instead of their own cgroup.
 
-... which should just be the right thing to do.
+This patch (of 3):
 
-This has low urgency, as it only affects hugetlb cgroup limits. Let's
-not CC stable, as this might not be particularly easy to backport.
+smaps_pmd_entry() dereferences the pmd pointer six times. Read it once
+into a local with pmdp_get(), the way smaps_pte_entry() already does
+with ptep_get(), so that every test sees the same value.
 
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-21-db27fd2f71a8@kernel.org
-Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+No functional change intended.
+
+Link: https://lore.kernel.org/20261125115014.4014507-1-usama.arif@linux.dev
+Link: https://patch.msgid.link/20261125115014.4014507-2-usama.arif@linux.dev
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
-Cc: Hongfu Li <lihongfu@kylinos.cn>
-Cc: Andrea Arcangeli <aarcange@redhat.com>
-Cc: Mike Kravetz <mike.kravetz@oracle.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Mel Gorman <mel@csn.ul.ie>
-Cc: Dave McCracken <dave.mccracken@oracle.com>
-Cc: Andy Whitcroft <apw@shadowen.org>
-Cc: Adam Litke <agl@us.ibm.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: James Houghton <jthoughton@google.com>
-Cc: Yang Shi <shy828301@gmail.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Rakie Kim <rakie.kim@sk.com>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Byungchul Park <byungchul@sk.com>
+Suggested-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Nico Pache <nico.pache@linux.dev>
 Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Wanpeng Li <liwanp@linux.vnet.ibm.com>
-Cc: Andi Kleen <ak@linux.intel.com>
-Cc: Kenneth W Chen <kenneth.w.chen@intel.com>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: Jann Horn <jannh@google.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Michal Hocko <mhocko@suse.com>
-Cc: David Rientjes <rientjes@google.com>
-Cc: Joern Engel <joern@logfs.org>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Aneesh Kumar K.V <aneesh.kumar@linux.vnet.ibm.com>
-Cc: KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Sasha Levin <sasha.levin@oracle.com>
-Cc: Guillaume Morin <guillaume@morinfr.org>
-Cc: Wanpeng Li <liwp.linux@gmail.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: luojiajun <luojiajun3@huawei.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
-Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Chris Down <chris@chrisdown.name>
 
- include/linux/hugetlb_cgroup.h |   10 +++++-----
- mm/hugetlb.c                   |   11 ++++++-----
- mm/hugetlb_cgroup.c            |   30 +++++++++++++++++++++++-------
- 3 files changed, 34 insertions(+), 17 deletions(-)
+ fs/proc/task_mmu.c |   11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
---- a/include/linux/hugetlb_cgroup.h~rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner
-+++ a/include/linux/hugetlb_cgroup.h
-@@ -139,9 +139,9 @@ static inline void resv_map_put_hugetlb_
+--- a/fs/proc/task_mmu.c~fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry
++++ a/fs/proc/task_mmu.c
+@@ -1022,14 +1022,15 @@ static void smaps_pmd_entry(pmd_t *pmd,
+ 	struct page *page = NULL;
+ 	bool present = false;
+ 	struct folio *folio;
++	const pmd_t pmdval = pmdp_get(pmd);
+ 
+-	if (pmd_none(*pmd))
++	if (pmd_none(pmdval))
+ 		return;
+-	if (pmd_present(*pmd)) {
+-		page = vm_normal_page_pmd(vma, addr, *pmd);
++	if (pmd_present(pmdval)) {
++		page = vm_normal_page_pmd(vma, addr, pmdval);
+ 		present = true;
+ 	} else if (unlikely(thp_migration_supported())) {
+-		const softleaf_t entry = softleaf_from_pmd(*pmd);
++		const softleaf_t entry = softleaf_from_pmd(pmdval);
+ 
+ 		if (softleaf_has_pfn(entry))
+ 			page = softleaf_to_page(entry);
+@@ -1046,7 +1047,7 @@ static void smaps_pmd_entry(pmd_t *pmd,
+ 	else
+ 		mss->file_thp += HPAGE_PMD_SIZE;
+ 
+-	smaps_account(mss, page, true, pmd_young(*pmd), pmd_dirty(*pmd),
++	smaps_account(mss, page, true, pmd_young(pmdval), pmd_dirty(pmdval),
+ 		      locked, present);
  }
- 
- extern int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
--					struct hugetlb_cgroup **ptr);
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
- extern int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
--					     struct hugetlb_cgroup **ptr);
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
- extern void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
- 					 struct hugetlb_cgroup *h_cg,
- 					 struct folio *folio);
-@@ -225,14 +225,14 @@ static inline void resv_map_put_hugetlb_
- }
- 
- static inline int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
--					       struct hugetlb_cgroup **ptr)
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
- {
- 	return 0;
- }
- 
- static inline int hugetlb_cgroup_charge_cgroup_rsvd(int idx,
--						    unsigned long nr_pages,
--						    struct hugetlb_cgroup **ptr)
-+		unsigned long nr_pages, struct mm_struct *mm,
-+		struct hugetlb_cgroup **ptr)
- {
- 	return 0;
- }
---- a/mm/hugetlb.c~rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner
-+++ a/mm/hugetlb.c
-@@ -2305,7 +2305,7 @@ struct folio *alloc_hugetlb_folio_reserv
- 	int idx = hstate_index(h);
- 	int ret;
- 
--	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg))
-+	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, NULL, &h_cg))
- 		return NULL;
- 
- 	spin_lock_irq(&hugetlb_lock);
-@@ -3002,7 +3002,8 @@ void wait_for_freed_hugetlb_folios(void)
-  * hugetlb_alloc_folio - Allocate a hugetlb folio.
-  * @h: Hugetlb state control block.
-  * @mpoli: Interpreted memory policy to use for allocation.
-- * @mm: Memory descriptor of the allocation target.
-+ * @mm: Memory descriptor of the allocation target. With CONFIG_MEMCG, the
-+ *      hugetlb cgroup of the owner of @mm is charged.
-  * @alloc_flags: Flags controlling the allocation behavior.
-  *
-  * Allocates a hugetlb folio and handles cgroup charging and global hstate
-@@ -3028,10 +3029,10 @@ struct folio *hugetlb_alloc_folio(struct
- 	int ret;
- 
- 	if (charge_hugetlb_cgroup_rsvd &&
--	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, &h_cg_rsvd))
-+	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, mm, &h_cg_rsvd))
- 		return ERR_PTR(-ENOSPC);
- 
--	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg)) {
-+	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, &h_cg)) {
- 		ret = -ENOSPC;
- 		goto err_uncharge_hugetlb_cgroup_rsvd;
- 	}
-@@ -6988,7 +6989,7 @@ retry:
- 	}
- 
- 	err = hugetlb_cgroup_charge_cgroup_rsvd(hstate_index(h),
--				chg * pages_per_huge_page(h), &h_cg);
-+						chg * pages_per_huge_page(h), NULL, &h_cg);
- 	if (err < 0)
- 		goto out_err;
- 
---- a/mm/hugetlb_cgroup.c~rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner
-+++ a/mm/hugetlb_cgroup.c
-@@ -281,9 +281,20 @@ static inline void hugetlb_event(struct
- 		 !hugetlb_cgroup_is_root(hugetlb));
- }
- 
-+static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
-+{
-+	struct task_struct *task = current;
-+
-+#ifdef CONFIG_MEMCG
-+	/* Like memcg, charge the owner of the mm we allocate for. */
-+	if (mm)
-+		task = rcu_dereference(mm->owner);
-+#endif
-+	return task ? hugetlb_cgroup_from_task(task) : NULL;
-+}
-+
- static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
--					  struct hugetlb_cgroup **ptr,
--					  bool rsvd)
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr, bool rsvd)
- {
- 	int ret = 0;
- 	struct page_counter *counter;
-@@ -293,7 +304,12 @@ static int __hugetlb_cgroup_charge_cgrou
- 		goto done;
- again:
- 	rcu_read_lock();
--	h_cg = hugetlb_cgroup_from_task(current);
-+	h_cg = hugetlb_cgroup_from_mm(mm);
-+	if (!h_cg) {
-+		rcu_read_unlock();
-+		ret = -ENOMEM;
-+		goto done;
-+	}
- 	if (!css_tryget(&h_cg->css)) {
- 		rcu_read_unlock();
- 		goto again;
-@@ -318,15 +334,15 @@ done:
- }
- 
- int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
--				 struct hugetlb_cgroup **ptr)
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
- {
--	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, false);
-+	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, false);
- }
- 
- int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
--				      struct hugetlb_cgroup **ptr)
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
- {
--	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, true);
-+	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, true);
- }
- 
- /* Should be called with hugetlb_lock held */
+ #else
 _
 
-Patches currently in -mm which might be from david@kernel.org are
+Patches currently in -mm which might be from usama.arif@linux.dev are
 
-mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent.patch
-mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
-mm-userfaultfd-prevent-poison-marker-loss.patch
-mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
-mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
-mm-hugetlb-account-temporary-folios-separately.patch
-mm-hugetlb-account-temporary-folios-separately-fix.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
-mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
-mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
-mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
-mm-userfaultfd-reject-dax-mappings.patch
-uprobes-skip-mappings-not-managed-by-core-mm.patch
-mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch
-mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
-mm-memfd-mark-new-hugetlb-folios-migratable.patch
-mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
-hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
-mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
-mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
-mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
-mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
-fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
-mm-hugetlb-use-the-vma-lock-to-stabilize-flags-for-pmd-sharing.patch
-rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+mm-zswap-use-separate-compression-and-decompression-requests.patch
+mm-zswap-use-stack-requests-for-synchronous-decompression.patch
+fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch
+fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps.patch
+fs-proc-task_mmu-account-device-private-pmds-as-present-in-smaps.patch
 
