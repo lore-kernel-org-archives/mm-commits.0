@@ -1,67 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006456;
-	b=P3GyAZ2fnxIJR5SbOED7uAoudZMWIaZg/jCtYZXy1Ancowlz3P0kBbDgFvFF4ipmOt+Z
-	 Jsl5ZuLhqBRC0eAjmc3rTNGQ1pCli8hVrjMsVxWOXWG2ZDPjvL1MyKuj+JLpF0RgkY5y5
-	 //4gZiWHBZ27Jtxclns19Jyjc3oLlQcXjkVQPaf3BaMlq8lvX8jmB00t8qbqcfUTX8BFV
-	 F3bd+Rug+K3KYiIQZxXVIla8m/9rMjI+KoyC+XhKj8xZxOUT293bMRCkSxLvHiPjl01Td
-	 O37zN05gok2tzZjklzSEJrL/tjn8iVhZKRHEsScHhZU69FvCSBJYyax9GZbsUFuU+gg==
+	t=1796007110;
+	b=KSs59uB5mizSdYn3SuESZsnubj5RerLp3Wbq0w/tgfVSvUNY2YP1QuTim9flCPIkEHtR
+	 YAatbC2ztciy79qNsk4ZfKUyxt7fy18yLWRbaxdbIXL6UBwEb9mwGvD3M7nucY2p/6QZG
+	 lxLjR+ZKqoIOjNadCr3OZPDQzf52KUIBsKMXFOt8Utv78RuHYJYgYhq5PxlccGMDcUjdf
+	 yjDfn68tgB9jxGh250pMb4XGtM2Nox/CgD6caoITDO1f2Jv43Yrb8aFSojX6PatwDBu1T
+	 QFJceeiVbL4pwznCl6LLpe82LDqkwQWNXTAzwuBPcv1/c49zORyTa4vfVgPh6jNMEAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007110;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=q5Q8tHa/AZQuF9DIDg1mrhqKuVst/Ou4wimBUo6Oftc=;
-	b=amya8ANd+heHOkD32gYhVuaUDd9d3ITFU5V4S5bfDAQGVeKoube5Gw9g2b7LC7obmbOJ
-	 0pZyoxVTPRkhgwe5HvQ6k61kxN+dxbFFgW16PRkQIpTba/ldvgYUGafPcn74pUIDEih0Y
-	 RYwyA4TprVFE5PKCH3AxJkdoKZpnilRzmNpgxITyBHcq2Nb/+7IHJX2jcqLnHiDj80e1s
-	 4FrHwCZbmheewQPgVjhfQWFrdhSu+YXC/7NqnYbop3z4eBu3yJvCbagjcjJN7iNvJDS/X
-	 NHwH9GhMlr/CkScjKknFWmcW1a1/A8dYQKl8hqaBIKAfMTXyE8Tq4d5279QByHU4riQ==
+	bh=3y4U6/UjlCEQLHqBXRx4Uuwjm1hJFbwijJu6b7m9Zoo=;
+	b=ynwgCYEG5Nv5me4s42Dm/SUufr3YLnzoNP9b9Mw+YL8AJwa1IQ5Ul5zKxyTKul2OHtjd
+	 E6hPwAKuK7o477pl5wm7dfWRi2F2URWd0Qszie+igd6vFfpzWB7HXSiFyw+ZS5ScHO3To
+	 c7MBY/C60JFxwVwO1O2T9iyFt1EcyFOygdXAs4Mu2RcTR5CFTBwffdmjT9NUap+ajWULl
+	 R7hKH5ARxe0nE0I/1KHV6gvX5e6CPU1wR44AL0MBtoBKSgBWrLLXbfcj9BVenoQCV3S/m
+	 iIf10Tq56BN067nqRKq/Dzqp++kR949ghKDjD6rgA5fYBWKvBid2vlU7q8bbDlkup0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s2s2t+Ts;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D3yydcbQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA6B606A31C
-	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF37A606A31C
+	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:51:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s2s2t+Ts
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEB0A1F00897;
-	Mon, 30 Nov 2026 02:40:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D3yydcbQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B2E61F00896;
+	Mon, 30 Nov 2026 02:51:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796006456;
-	bh=q5Q8tHa/AZQuF9DIDg1mrhqKuVst/Ou4wimBUo6Oftc=;
+	d=linux-foundation.org; s=korg; t=1796007110;
+	bh=3y4U6/UjlCEQLHqBXRx4Uuwjm1hJFbwijJu6b7m9Zoo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=s2s2t+TsLesNkKp/6fB0uOOPoOR2vPD693clEXSAv/dm3FukHBttiXLUN93Ttb2sA
-	 Ua1D3uRBOFpaAiK3vVQVzNUbanfCG0txASRZ+O0e9LxHorVrqgiVFw0q/D0jLeEIGc
-	 ObRmXdPyxVgh3/gNXOf1Ui41SgsTbbj7m3yrdMNY=
-Date: Sun, 29 Nov 2026 18:40:55 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
-	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
-	skhan@linuxfoundation.org,shy828301@gmail.com,shakeel.butt@linux.dev,
-	sasha.levin@oracle.com,rppt@kernel.org,rientjes@google.com,riel@surriel.com,
-	rdunlap@infradead.org,rakie.kim@sk.com,pfalcato@suse.de,osalvador@suse.de,
-	osalvador@kernel.org,nao.horiguchi@gmail.com,muchun.song@linux.dev,
-	mike.kravetz@oracle.com,mhocko@suse.cz,mhocko@suse.com,mel@csn.ul.ie,
-	matthew.brost@intel.com,mason@kernel.org,luojiajun3@huawei.com,
-	ljs@kernel.org,liwp.linux@gmail.com,liwanp@linux.vnet.ibm.com,
-	lihongfu@kylinos.cn,liam@infradead.org,lance.yang@linux.dev,
-	kraxel@redhat.com,kenneth.w.chen@intel.com,kas@kernel.org,
-	kamezawa.hiroyu@jp.fujitsu.com,jthoughton@google.com,joshua.hahnjy@gmail.com,
-	josef@toxicpanda.com,joern@logfs.org,jinmengzhou22@gmail.com,
-	jiaqiyan@google.com,jgg@ziepe.ca,jannh@google.com,hughd@google.com,
-	harry@kernel.org,guillaume@morinfr.org,gourry@gourry.net,
-	dave.mccracken@oracle.com,corbet@lwn.net,byungchul@sk.com,
-	baolin.wang@linux.alibaba.com,apw@shadowen.org,apopple@nvidia.com,
-	aneesh.kumar@linux.vnet.ibm.com,ak@linux.intel.com,airlied@redhat.com,
-	agl@us.ibm.com,ackerleytng@google.com,aarcange@redhat.com,4ncienth@gmail.com,
-	david@kernel.org,akpm@linux-foundation.org
+	b=D3yydcbQctqB8d+b+P5wCRLOuOxCXrljDLafvNM1vVFquMZxlGyzyGk1iuGrJnH//
+	 ZK56KU7fYlLTFABTscqgH68gMcSdXHs0G5o0hbmG/M+73GnDu7LcJzmBaKzn0/g3Bg
+	 BfAfdbe+Ag4W/JIiifO8ZMJ6nWwLpcnLhG7d6E4w=
+Date: Sun, 29 Nov 2026 18:51:49 -0800
+To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org>
-Subject: + mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent.patch added to mm-hotfixes-unstable branch
-Message-Id: <20261130024055.EEB0A1F00897@smtp.kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-2-db27fd2f71a8@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-2-db27fd2f71a8@kernel.org>
+Subject: + mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch added to mm-new branch
+Message-Id: <20261130025150.2B2E61F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -73,15 +54,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb: charge the copy made at fork to the parent
-has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
-     mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent.patch
+     Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
+has been added to the -mm mm-new branch.  Its filename is
+     mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
 
-This patch will later appear in the mm-hotfixes-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -96,31 +88,47 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: charge the copy made at fork to the parent
-Date: Wed, 25 Nov 2026 23:32:59 +0100
+From: Chris Mason <mason@kernel.org>
+Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
+Date: Wed, 25 Nov 2026 23:33:00 +0100
 
-When copying page tables during fork(), the child is not yet assigned to
-the right memcg.  When copying possibly pinned anon hugetlb folios, we
-must charge them to the parent's memcg, otherwise we can end up allocating
-more hugetlb folios than allowed.
+Patch series "mm/hugetlb: various fixes (2)".
 
-Let's fix it by charging the copy to the parent's mm, like we do when
-copying small folios in copy_present_page(), introducing a new helper
-function alloc_hugetlb_folio_for_fork().
+Some more hugetlb fixes, this time not as horrible and confusing stuff as
+last time:
 
-Link: https://lore.kernel.org/20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org
-Fixes: c2deb1356d82 ("mm/hugetlb: charge folios to the target mm's memcg")
+ - Patch #1 - #17: a bunch of non-urgent fixes
+ - Patch #18 - #19: two related improvements
+ - Patch #21: an RFC for a hugetlb cgroup fix
+
+
+This patch (of 20):
+
+Folios that span more bytes than can fit into an unsigned integer (e.g.,
+16 GiB folios on arm64) are problematic with UFFDIO_COPY: the result
+from copy_folio_from_user() can be truncated, possibly indicating
+success instead of an error.
+
+We will then continue with the folio that has stale data, and make it
+accessible to user space.
+
+For example, if copy_folio_from_user() fails such that the number of
+bytes not copied is a multiple of 4 GiB, we'll get an effective ret ==
+0.
+
+Let's fix it by simply testing the return value directly.
+
+This has medium urgency, as it's an information leak.
+
+[david@kernel.org: cleanup code and description]
+Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-2-db27fd2f71a8@kernel.org
+Fixes: 8fb5debc5fcd ("userfaultfd: hugetlbfs: add hugetlb_mcopy_atomic_pte for userfaultfd support")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Michal Hocko <mhocko@suse.com>
-Tested-by: Hongfu Li <lihongfu@kylinos.cn>
-  Link: https://lore.kernel.org/5dc5ea66-ba09-48d3-8c72-bcc5c141b6d9@kylinos.cn
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
 Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
 Cc: Andrea Arcangeli <aarcange@redhat.com>
@@ -159,12 +167,12 @@ Cc: Alistair Popple <apopple@nvidia.com>
 Cc: Wanpeng Li <liwanp@linux.vnet.ibm.com>
 Cc: Andi Kleen <ak@linux.intel.com>
 Cc: Kenneth W Chen <kenneth.w.chen@intel.com>
+Cc: Michal Hocko <mhocko@suse.com>
 Cc: David Rientjes <rientjes@google.com>
 Cc: Joern Engel <joern@logfs.org>
 Cc: Jonathan Corbet <corbet@lwn.net>
 Cc: Shuah Khan <skhan@linuxfoundation.org>
 Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Michal Hocko <mhocko@suse.cz>
 Cc: Aneesh Kumar K.V <aneesh.kumar@linux.vnet.ibm.com>
 Cc: KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>
 Cc: Kiryl Shutsemau <kas@kernel.org>
@@ -177,96 +185,52 @@ Cc: Josef Bacik <josef@toxicpanda.com>
 Cc: Daehyeon Ko <4ncienth@gmail.com>
 Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ mm/hugetlb.c |    5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent
+--- a/mm/hugetlb.c~mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy
 +++ a/mm/hugetlb.c
-@@ -3005,8 +3005,9 @@ typedef enum {
-  * allocation).  New call sites should (probably) never set it to true!!
-  * When it's set, the allocation will bypass all vma level reservations.
-  */
--struct folio *alloc_hugetlb_folio(struct vm_area_struct *vma,
--				    unsigned long addr, bool cow_from_owner)
-+static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
-+		unsigned long addr, bool cow_from_owner,
-+		struct mm_struct *memcg_mm)
- {
- 	struct hugepage_subpool *spool = subpool_vma(vma);
- 	struct hstate *h = hstate_vma(vma);
-@@ -3089,7 +3090,7 @@ struct folio *alloc_hugetlb_folio(struct
- 		.nodemask = nodemask,
- 	};
+@@ -6545,11 +6545,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+ 			goto out;
+ 		}
  
--	folio = hugetlb_alloc_folio(h, &mpoli, vma->vm_mm, alloc_flags);
-+	folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
- 
- 	mpol_cond_put(mpol);
- 
-@@ -3143,6 +3144,23 @@ out_end_reservation:
- 	return ERR_PTR(ret);
- }
- 
-+struct folio *alloc_hugetlb_folio(struct vm_area_struct *vma,
-+		unsigned long addr, bool cow_from_owner)
-+{
-+	return __alloc_hugetlb_folio(vma, addr, cow_from_owner, vma->vm_mm);
-+}
-+
-+/*
-+ * Allocate a folio for a copy in the child VMA during fork(), charged to the
-+ * parent's mm: the child is not in its memory cgroup yet.
-+ */
-+static struct folio *alloc_hugetlb_folio_for_fork(struct vm_area_struct *dst_vma,
-+		unsigned long addr, struct mm_struct *src_mm)
-+{
-+	return __alloc_hugetlb_folio(dst_vma, addr, /* cow_from_owner = */ false,
-+				     src_mm);
-+}
-+
- static __init void *alloc_bootmem(struct hstate *h, int nid, bool node_exact)
- {
- 	if (hugetlb_early_cma(h))
-@@ -5081,7 +5099,7 @@ again:
- 				spin_unlock(src_ptl);
- 				spin_unlock(dst_ptl);
- 				/* Do not use reserve as it's private owned */
--				new_folio = alloc_hugetlb_folio(dst_vma, addr, false);
-+				new_folio = alloc_hugetlb_folio_for_fork(dst_vma, addr, src);
- 				if (IS_ERR(new_folio)) {
- 					folio_put(pte_folio);
- 					ret = PTR_ERR(new_folio);
+-		ret = copy_folio_from_user(folio, (const void __user *) src_addr,
+-					   false);
+-
+ 		/* fallback to copy_from_user outside mmap_lock */
+-		if (unlikely(ret)) {
++		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
+ 			ret = -ENOENT;
+ 			/* Free the allocated folio which may have
+ 			 * consumed a reservation.
 _
 
-Patches currently in -mm which might be from david@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent.patch
-mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
-mm-userfaultfd-prevent-poison-marker-loss.patch
-mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
-mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
-mm-hugetlb-account-temporary-folios-separately.patch
-mm-hugetlb-account-temporary-folios-separately-fix.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
-mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
-mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
-mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
-mm-userfaultfd-reject-dax-mappings.patch
-uprobes-skip-mappings-not-managed-by-core-mm.patch
-mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch
-mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
-mm-memfd-mark-new-hugetlb-folios-migratable.patch
-mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
-hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
-mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
-mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
-mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
-mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
-fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
-mm-hugetlb-use-the-vma-lock-to-stabilize-flags-for-pmd-sharing.patch
-rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+mm-swap-fix-large-swap-in-across-swap-file-extents.patch
+hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
+mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
+mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
 
