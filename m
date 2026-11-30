@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007153;
-	b=zf3T9IJnqmvXBemKN4m9NYxg65w3WaNm8or8RqN0ro1JwVp/z0plZc2EtDDQIl5dx1R3
-	 E6vit62X1upAWGJ0/wnV/rm1lGcznI9U4OP2HaQHihNPKcrH7bvgUBQ/4IvqsQA2wJLoK
-	 p0qfKIvFMxj2Y9v/iekUaWMam+YGF2+kZTMA0VkxhE0262/fEnhKRp5e7aw2cTNlt5K/U
-	 KEGukQFELX+lBctCxv0yS9qFlF6JULeEyElbALYwUcG1oqa2t9ECRPVc0smgTFa9rYWHL
-	 9aXx9U3dr+H9xxR1pRFZC9VfLGEJA0ROmhYIQezamYKm8IzozWtRGHVzHAEDEaY/dXg==
+	t=1796007156;
+	b=QDEoVaPwljQdDb7MHQqKROtcav3Upo2kBfGixY8xI+/e9NK8sj98yonUNAa2n+rnmhEf
+	 mEPlQ/U5ijVwpQfYTqX7ryhC7w54gqb0l/JmzcYiI11t8cL9DtQD1uRrSIUwfCBpTBOYF
+	 cl3Ftdgwk42RbmOe/uB6whfneysZxPSUamtzUthQ8ShppGLUYjRFbl6jgZprnH+t7pwHP
+	 ZU1KPRED1x09p7vf0IqjO+/EV8TuVzJ3S3DqNQtdYfRFHorjsxM30oky6aw2dzV46O2Iu
+	 bdZMNTpSDU+HjGrM0WYBIloilaexdyDUJjXseUgZqbO3WPLxGjaxHvqJyLRw2606jdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007156;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Yf/aPg4oUIW1fUUPR3gx5UglWGjjT9F1jfE9oAQK2QU=;
-	b=ejmed8HERxbQc6ZUJDlWr1zNGJ7dFBenyugXFbfB+YTut8FhA6FE90/ZPg3TOFBJOToJ
-	 t9iNh085S9jgz4ceKtRd05PduLfApvoOUM3XbgnzdHXmqgcAWWnKa4bEfX+QkxogQILkN
-	 WqkS8SNYiKAQxXRPzyUFOoY2rlkNEI9+ze9c9PspSQUHMh14RVb31JpmMu2CNOsz9j0/W
-	 f1SKZGC3g4vMG+Bze8KEPWh5mOWCk4dVfXBoOwugTwNtKI4D8qCK+vTJ0BT34y+tJUPFj
-	 h6RbXna0bwCbmD05t25qJO2T4XwqAy4MiDkk8GR+wstRa5o6EqyYHmcCRR4gF4BCTdg==
+	bh=x/wI1mogXdRNt7ULhTP/sp6tv9/zGuQ/pztNoGCHq7M=;
+	b=Odadb2CF+23g8yyB90eFwm08dAJLHqnLzqpaIzAwYieZVghJPJKgnq3wVXTjjF3WzEiR
+	 hGYQ9I53LpcGB68ExD2i80Zh+hq72GoIkslmo1lCPKXkseexVzuwL0GkC35L6TjXCQuC1
+	 swJrdZpeQFqA3T86hfFMLVtt97nlYYcG/wCoBCy/9yNsuqczK2pWK091uzK+CtXWpuQkt
+	 +tCHs2FHcrQa1PKlCupOA7K8TNL8Fp2Gjlnv7AlS6mm/sDkHBcFWelZnpjAbRbX022zxH
+	 R3lSl3hRpYBx/Se/WKDoA3691/yZkGiBHoZjebqT1mas4t2HW015RGti9bpYFauNA5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sZrepKnR;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2nMDLDxl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5FE606A31D
-	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:52:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC31B606A31C
+	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:52:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sZrepKnR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E42F31F00896;
-	Mon, 30 Nov 2026 02:52:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2nMDLDxl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95C431F00896;
+	Mon, 30 Nov 2026 02:52:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796007153;
-	bh=Yf/aPg4oUIW1fUUPR3gx5UglWGjjT9F1jfE9oAQK2QU=;
+	d=linux-foundation.org; s=korg; t=1796007156;
+	bh=x/wI1mogXdRNt7ULhTP/sp6tv9/zGuQ/pztNoGCHq7M=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=sZrepKnREQ1jNDBiJjJc+iXwqls8c+2/oCSRx7qp2PW/x2Ahv5Vm64qUiQXlvIHsR
-	 BzWiwOES+jOoEdr5DoT0oJjvHLROzAKSvvM3Fnb505FB1YVXv+MiwfYXcRQv6jMhN0
-	 8/wKCa48Zk0sWa+1nIGzXtJ1M1NHNsU0PHDS1MVE=
-Date: Sun, 29 Nov 2026 18:52:32 -0800
+	b=2nMDLDxldzfDUKZIKjwaUlaU1rcyK/X0gHeUAfE2lPtZZ+3FicQ9HzC3yR1nWr1Jr
+	 YMCJuLIudvVU7822tUtxR5AkxO7p0muFpfKoiHvsaL5aMQYOdpEVW57ZJjt8tu5FP/
+	 GSZAORxufVrvXhYS2kWLhpFtvXFPBZpPH3dgiA4c=
+Date: Sun, 29 Nov 2026 18:52:36 -0800
 To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-16-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-16-db27fd2f71a8@kernel.org>
-Subject: + mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch added to mm-new branch
-Message-Id: <20261130025232.E42F31F00896@smtp.kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org>
+Subject: + hugetlbfs-seal-shm_hugetlb-files-against-growth.patch added to mm-new branch
+Message-Id: <20261130025236.95C431F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb_cgroup: track in-use folios per cgroup
+     Subject: hugetlbfs: seal SHM_HUGETLB files against growth
 has been added to the -mm mm-new branch.  Its filename is
-     mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+     hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -89,30 +89,41 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: mm/hugetlb_cgroup: track in-use folios per cgroup
-Date: Wed, 25 Nov 2026 23:33:14 +0100
+Subject: hugetlbfs: seal SHM_HUGETLB files against growth
+Date: Wed, 25 Nov 2026 23:33:15 +0100
 
-When offlining a hugetlb cgroup, hugetlb_cgroup_css_offline() walks the
-list of all in-use hugetlb folios of each hstate with hugetlb_lock held
-and interrupts disabled, to reparent the folios charged to the dying
-cgroup. With many in-use hugetlb folios, that can keep interrupts
-disabled for a long time on every hugetlb cgroup removal, even for
-cgroups that never charged any hugetlb folios.
+The size of a SysV shared memory segment is fixed at shmget(), and
+do_shmat() relies on that by mapping i_size bytes of the backing file.
 
-Let's fix it by keeping in-use folios that are charged to a hugetlb
-cgroup on per-cgroup lists, so offlining only has to walk the folios of
-the dying cgroup.
+However, with SHM_HUGETLB, the hugetlbfs file can be grown through an
+fd obtained from /proc/<pid>/map_files with ftruncate() or fallocate().
+Also, remap_file_pages() with a pgoff beyond the segment can grow it,
+because hugetlbfs_file_mmap() grows the file to the end of a writable
+mapping:
 
-Process in batches to not keep interrupts disabled for too long when a
-single cgroup has many folios. Use batches of 32, like reclaim does with
-SWAP_CLUSTER_MAX.
+    shmget(key, 4M, SHM_HUGETLB)            i_size = 4M
+    addr = shmat(id, NULL, 0)
+    remap_file_pages(addr, 2M, 0, 6M >> PAGE_SHIFT, 0)
+                                            i_size = 8M
+    shmat(id, NULL, 0)                      maps 8M
 
-This has low urgency, as it only matters with a lot of hugetlb folios;
-let's not CC stable.
+Later calls to shmat() will map the bigger size.
 
-[david@kernel.org: add lock checks, add HUGETLB_CGROUP_OFFLINE_BATCH, simplify comments and description]
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-16-db27fd2f71a8@kernel.org
-Fixes: da1def55919f ("hugetlb/cgroup: add support for cgroup removal")
+Using /proc/<pid>/map_files requires CAP_CHECKPOINT_RESTORE, but
+remap_file_pages() does not require any privileges, so we focus on the
+latter.
+
+Let's fix it by setting F_SEAL_GROW on the inode when creating it for a
+segment. remap_file_pages() beyond the segment still succeeds, like for
+shmem segments, but accessing pages there now correctly results in
+SIGBUS.
+
+This has low urgency, and likely nobody ever ran into this in practice.
+Let's not CC stable.
+
+[david@kernel.org: adjust description]
+Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org
+Fixes: c8d78c1823f4 ("mm: replace remap_file_pages() syscall with emulation")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
@@ -176,173 +187,24 @@ Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 
- include/linux/hugetlb_cgroup.h |   20 ++++++++++++++++++
- mm/hugetlb.c                   |    4 +--
- mm/hugetlb_cgroup.c            |   34 ++++++++++++++-----------------
- 3 files changed, 38 insertions(+), 20 deletions(-)
+ fs/hugetlbfs/inode.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/include/linux/hugetlb_cgroup.h~mm-hugetlb_cgroup-track-in-use-folios-per-cgroup
-+++ a/include/linux/hugetlb_cgroup.h
-@@ -54,6 +54,9 @@ struct hugetlb_cgroup {
- 	/* Handle for "hugetlb.events.local" */
- 	struct cgroup_file events_local_file[HUGE_MAX_HSTATE];
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-seal-shm_hugetlb-files-against-growth
++++ a/fs/hugetlbfs/inode.c
+@@ -1559,8 +1559,11 @@ struct file *hugetlb_file_setup(const ch
+ 				    S_IFREG | S_IRWXUGO, 0);
+ 	if (!inode)
+ 		goto out;
+-	if (creat_flags == HUGETLB_SHMFS_INODE)
++	if (creat_flags == HUGETLB_SHMFS_INODE) {
+ 		inode->i_flags |= S_PRIVATE;
++		/* The size of a segment is fixed at shmget(). */
++		HUGETLBFS_I(inode)->seals |= F_SEAL_GROW;
++	}
  
-+	/* In-use folios whose usage is charged here, under hugetlb_lock. */
-+	struct list_head activelist[HUGE_MAX_HSTATE];
-+
- 	struct hugetlb_cgroup_per_node *nodeinfo[];
- };
- 
-@@ -100,6 +103,17 @@ static inline void set_hugetlb_cgroup_rs
- 	__set_hugetlb_cgroup(folio, h_cg, true);
- }
- 
-+static inline struct list_head *hugetlb_folio_activelist(struct folio *folio)
-+{
-+	struct hugetlb_cgroup *h_cg = hugetlb_cgroup_from_folio(folio);
-+	struct hstate *h = folio_hstate(folio);
-+
-+	lockdep_assert_held(&hugetlb_lock);
-+	if (!h_cg)
-+		return &h->hugepage_activelist;
-+	return &h_cg->activelist[hstate_index(h)];
-+}
-+
- static inline bool hugetlb_cgroup_disabled(void)
- {
- 	return !cgroup_subsys_enabled(hugetlb_cgrp_subsys);
-@@ -185,6 +199,12 @@ static inline void set_hugetlb_cgroup_rs
- {
- }
- 
-+static inline struct list_head *hugetlb_folio_activelist(struct folio *folio)
-+{
-+	lockdep_assert_held(&hugetlb_lock);
-+	return &folio_hstate(folio)->hugepage_activelist;
-+}
-+
- static inline bool hugetlb_cgroup_disabled(void)
- {
- 	return true;
---- a/mm/hugetlb.c~mm-hugetlb_cgroup-track-in-use-folios-per-cgroup
-+++ a/mm/hugetlb.c
-@@ -7585,7 +7585,7 @@ void folio_putback_hugetlb(struct folio
- {
- 	spin_lock_irq(&hugetlb_lock);
- 	folio_set_hugetlb_migratable(folio);
--	list_move_tail(&folio->lru, &(folio_hstate(folio))->hugepage_activelist);
-+	list_move_tail(&folio->lru, hugetlb_folio_activelist(folio));
- 	spin_unlock_irq(&hugetlb_lock);
- 	folio_put(folio);
- }
-@@ -7661,7 +7661,7 @@ void move_hugetlb_state(struct folio *ol
- 	 */
- 	spin_lock_irq(&hugetlb_lock);
- 	folio_set_hugetlb_migratable(new_folio);
--	list_move_tail(&new_folio->lru, &(folio_hstate(new_folio))->hugepage_activelist);
-+	list_move_tail(&new_folio->lru, hugetlb_folio_activelist(new_folio));
- 	spin_unlock_irq(&hugetlb_lock);
- }
- 
---- a/mm/hugetlb_cgroup.c~mm-hugetlb_cgroup-track-in-use-folios-per-cgroup
-+++ a/mm/hugetlb_cgroup.c
-@@ -28,6 +28,8 @@
- #define DFL_TMPL_SIZE		ARRAY_SIZE(hugetlb_dfl_tmpl)
- #define LEGACY_TMPL_SIZE	ARRAY_SIZE(hugetlb_legacy_tmpl)
- 
-+#define HUGETLB_CGROUP_OFFLINE_BATCH	32
-+
- static struct hugetlb_cgroup *root_h_cgroup __read_mostly;
- static struct cftype *dfl_files;
- static struct cftype *legacy_files;
-@@ -123,6 +125,8 @@ static void hugetlb_cgroup_init(struct h
- 		VM_WARN_ON_ONCE(ret);
- 		ret = page_counter_set_max(rsvd, limit);
- 		VM_WARN_ON_ONCE(ret);
-+
-+		INIT_LIST_HEAD(&h_cgroup->activelist[idx]);
- 	}
- }
- 
-@@ -219,18 +223,8 @@ static void hugetlb_cgroup_move_parent(i
- {
- 	unsigned int nr_pages;
- 	struct page_counter *counter;
--	struct hugetlb_cgroup *hcg;
- 	struct hugetlb_cgroup *parent = parent_hugetlb_cgroup(h_cg);
- 
--	hcg = hugetlb_cgroup_from_folio(folio);
--	/*
--	 * We can have pages in active list without any cgroup
--	 * ie, hugepage with less than 3 pages. We can safely
--	 * ignore those pages.
--	 */
--	if (!hcg || hcg != h_cg)
--		goto out;
--
- 	nr_pages = folio_nr_pages(folio);
- 	if (!parent) {
- 		parent = root_h_cgroup;
-@@ -244,8 +238,7 @@ static void hugetlb_cgroup_move_parent(i
- 	hugetlb_cgroup_move_usage(h_cg, parent, folio, folio);
- 
- 	set_hugetlb_cgroup(folio, parent);
--out:
--	return;
-+	list_move(&folio->lru, hugetlb_folio_activelist(folio));
- }
- 
- /*
-@@ -255,15 +248,20 @@ out:
- static void hugetlb_cgroup_css_offline(struct cgroup_subsys_state *css)
- {
- 	struct hugetlb_cgroup *h_cg = hugetlb_cgroup_from_css(css);
-+	struct folio *folio, *next;
- 	struct hstate *h;
--	struct folio *folio;
- 
- 	do {
- 		for_each_hstate(h) {
--			spin_lock_irq(&hugetlb_lock);
--			list_for_each_entry(folio, &h->hugepage_activelist, lru)
--				hugetlb_cgroup_move_parent(hstate_index(h), h_cg, folio);
-+			int idx = hstate_index(h);
-+			unsigned int nr = 0;
- 
-+			spin_lock_irq(&hugetlb_lock);
-+			list_for_each_entry_safe(folio, next, &h_cg->activelist[idx], lru) {
-+				hugetlb_cgroup_move_parent(idx, h_cg, folio);
-+				if (++nr == HUGETLB_CGROUP_OFFLINE_BATCH)
-+					break;
-+			}
- 			spin_unlock_irq(&hugetlb_lock);
- 		}
- 		cond_resched();
-@@ -367,6 +365,7 @@ static void __hugetlb_cgroup_commit_char
- 		 */
- 		WRITE_ONCE(h_cg->nodeinfo[folio_nid(folio)]->usage[idx],
- 			   usage + nr_pages);
-+		list_move(&folio->lru, hugetlb_folio_activelist(folio));
- 	}
- out:
- 	if (!rsvd && charged_h_cg)
-@@ -940,7 +939,6 @@ void hugetlb_cgroup_migrate(struct folio
- {
- 	struct hugetlb_cgroup *h_cg;
- 	struct hugetlb_cgroup *h_cg_rsvd;
--	struct hstate *h = folio_hstate(old_folio);
- 
- 	if (hugetlb_cgroup_disabled())
- 		return;
-@@ -957,7 +955,7 @@ void hugetlb_cgroup_migrate(struct folio
- 
- 	hugetlb_cgroup_move_usage(h_cg, h_cg, old_folio, new_folio);
- 
--	list_move(&new_folio->lru, &h->hugepage_activelist);
-+	list_move(&new_folio->lru, hugetlb_folio_activelist(new_folio));
- 	spin_unlock_irq(&hugetlb_lock);
- }
- 
+ 	inode->i_size = size;
+ 	clear_nlink(inode);
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
