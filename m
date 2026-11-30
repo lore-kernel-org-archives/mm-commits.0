@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796018114;
-	b=AGddDOsK6FYJ09p58DFUQz2Ddv3eM/I3RV/+N1F/kwbrZWYpWUHG8Y7a2wR0CoR1x7c5
-	 GWWGhZcee+N2J5ZGrDiiiMWJ5HVSwOe0CTUPZceISqDv/QROO+IK3NGHD5eHl7hFqvEIr
-	 XOmPSPzsufz7o/gl4jqzsDA9c79L6I0VOfOlQxx+IYEMejmTrCBAAry33kGM89tR+07uQ
-	 Q9pqZaVAUCUzVlFm3BYzP3ErXUhfOkM49ZQXT8uzGkYv8JfC/ULugsmsUiF8LDE8/FmUK
-	 JxX9nuTNHvb3iZf7RRU5es/OGgdptipY00tb50JyL+Vt7uNFVRUp0Jqr3KNSDfokwow==
+	t=1796018116;
+	b=v5FeK9D3NqoVtNGSpYVfZL6ggImONyyA5yZJg9VcaKlUEDns/x3vbcoadFz8z3puPKcE
+	 7y9DDRxGVGusd4aLHVmdl3N+QKjdjBW37bQY7RNA0G2JOpAp3nNAAnZBdvPItaAXth5QH
+	 6uEVX85zmvY+HjuDwvUA4PzL9vFgkAAKbU1fYKh+k/HfDsFhP317CX7wUpywxtpu6XWyD
+	 mxbOjobu7ATyIbI9ZSxYZrir/HOdSIW5JkTP0UW7n/bU/IPIxg4oXacgdgo/p+jsMQLEd
+	 RGBxDJLnK4giTmpApz1ZXxcwmneBzrnknSkJBqqF5Ig8Fm3p4TJDBKKtB9AC62pGyYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796018114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018116;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=O2QvdnBdWAirkAOzScB4tOoQeK5TpHDXDP4MuAgMv0o=;
-	b=rfYJdGU9a+askS5nHv1js2yC9eiz2ydKLO+yCLD75lxzE0FwYquLYhzFZbJ2Rxxpbvck
-	 jNLqx12ndzZwdAmH/OzV3V8TIoMUYdWeT1Q2C/tdp1yLbOa4iN8l9xZsqIF9KkQWtX+Ew
-	 ETpts61lu1K2ADvoeJdQj+vtQayYU4k2vKnKN+0fbopRE3x243yFlh51yHDiatcABIneE
-	 0ciW6TVb8Hxv4eGc2nxG5rbnQu8CCGwilB3b2pkj9/KEgbdXnMOBmIzacmUvYTC7Ay42w
-	 zerpTrhKqoYT4Alzd7w9uH8LPqEhKWQbgeZkhQFriBopdq8ThY/BX4wdKjDvPO0OwVw==
+	bh=dkbztppuvAf0DcqoVf7RWJ1Jmf21GM26YKosK7cmjpw=;
+	b=q47GZ6vocNoGZ6IZTBSnCaNkCKH0rVNnTWiAiTog+xmDsIb/GdQHA4Qb7P8oQy7hLmF8
+	 PeS2kPVsQZ1tb5+R5ddZruLCrKEMtDfK2nPcOTakAy/D+z75teNImSdHhOOkbVuWUdfSz
+	 JzQ6vaPQlzG1ubbEM182yy7duYD0O3YrlivHIsFa3QEYd0fIn5Be1oA3O4of76bW+6T7l
+	 yoUquivFAcGZ/KU1NXKlNfkF63jCNFCMTxPeBxALp7yHHrQDvldvdW6+xuGKk139J/q/G
+	 bDjDNHNRpAV2fuBA1v7cMphdyzH64vX6tG5gZbkKUICsY6hohDRL1f+vDKW9D8vb4Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sOrERN7U;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AHDVUErP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B97606A31C
-	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 05:55:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDE5606A31C;
+	Mon, 30 Nov 2026 05:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sOrERN7U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A23A1F00896;
-	Mon, 30 Nov 2026 05:55:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AHDVUErP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B832B1F00897;
+	Mon, 30 Nov 2026 05:55:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796018113;
-	bh=O2QvdnBdWAirkAOzScB4tOoQeK5TpHDXDP4MuAgMv0o=;
+	d=linux-foundation.org; s=korg; t=1796018115;
+	bh=dkbztppuvAf0DcqoVf7RWJ1Jmf21GM26YKosK7cmjpw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=sOrERN7UwGEu5hn7EXLIAKu0cTa2r6szfgUyZrzZrOfjIry7nPsNQ4yOOii5e24XI
-	 IIAdgkHwtsMtbPiDkcJR/CIzmAe1K8Ri3MCLu+2+9pHkn/k6+icCxfSyO1ST+IUbZ1
-	 Y4o0gjp1zreAOPrjL6ehs0YbcZE2HRc5iTQbHMPA=
-Date: Sun, 29 Nov 2026 21:55:12 -0800
+	b=AHDVUErP3NujfgcN+zddAn44tlikb86+j62AFb8qD1O7GD6gSH46rc9IUz08xBE2H
+	 0JhHF8Jy8qh6cVWmUUAZOgVdyxlxUB6gpbhTG8YOz9Ue1WqACP+5A50Y43GMmif28K
+	 OCuliqPyURbt5zj9Ir1eRQHyjrJremML4EtHoL+4=
+Date: Sun, 29 Nov 2026 21:55:15 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
-	vbabka@kernel.org,surenb@google.com,shakeel.butt@linux.dev,
-	ryan.roberts@arm.com,rppt@kernel.org,riel@surriel.com,pfalcato@suse.de,
-	nico.pache@linux.dev,mhocko@suse.com,matthew.brost@intel.com,ljs@kernel.org,
-	liam@infradead.org,lance.yang@linux.dev,kas@kernel.org,
-	joshua.hahnjy@gmail.com,jannh@google.com,hannes@cmpxchg.org,
-	gourry@gourry.net,dev.jain@arm.com,david@kernel.org,chris@chrisdown.name,
-	byungchul@sk.com,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	apopple@nvidia.com,usama.arif@linux.dev,akpm@linux-foundation.org
+	vbabka@kernel.org,surenb@google.com,stable@vger.kernel.org,
+	shakeel.butt@linux.dev,ryan.roberts@arm.com,rppt@kernel.org,riel@surriel.com,
+	pfalcato@suse.de,nico.pache@linux.dev,mhocko@suse.com,
+	matthew.brost@intel.com,ljs@kernel.org,liam@infradead.org,
+	lance.yang@linux.dev,kas@kernel.org,joshua.hahnjy@gmail.com,jannh@google.com,
+	hannes@cmpxchg.org,gourry@gourry.net,dev.jain@arm.com,david@kernel.org,
+	chris@chrisdown.name,byungchul@sk.com,baolin.wang@linux.alibaba.com,
+	baohua@kernel.org,apopple@nvidia.com,usama.arif@linux.dev,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125115014.4014507-2-usama.arif@linux.dev>
-References: <20261125115014.4014507-2-usama.arif@linux.dev>
-Subject: + fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch added to mm-new branch
-Message-Id: <20261130055513.7A23A1F00896@smtp.kernel.org>
+In-Reply-To: <20261125115014.4014507-3-usama.arif@linux.dev>
+References: <20261125115014.4014507-3-usama.arif@linux.dev>
+Subject: + fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps.patch added to mm-new branch
+Message-Id: <20261130055515.B832B1F00897@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -62,12 +63,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: fs/proc/task_mmu: read the PMD once in smaps_pmd_entry()
+     Subject: fs/proc/task_mmu: don't read young/dirty from a non-present PMD in smaps
 has been added to the -mm mm-new branch.  Its filename is
-     fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch
+     fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -97,44 +98,30 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Usama Arif <usama.arif@linux.dev>
-Subject: fs/proc/task_mmu: read the PMD once in smaps_pmd_entry()
-Date: Wed, 25 Nov 2026 03:49:57 -0800
+Subject: fs/proc/task_mmu: don't read young/dirty from a non-present PMD in smaps
+Date: Wed, 25 Nov 2026 03:49:58 -0800
 
-Patch series "fs/proc/task_mmu: smaps fixes for non-present and
-device-private PMDs", v4.
+smaps_pmd_entry() passes pmd_young() and pmd_dirty() to smaps_account()
+for every PMD, including softleaf entries (migration and device-private),
+where those bits encode the entry rather than accessed/dirty state.
+smaps_pte_entry() only reads them when the entry is present.
 
-This series contains two fixes for the smaps PMD path, plus the cleanup
-they build on. They were extracted from the work on PMD swap entries for
-anonymous THPs [1] and can be merged independently.
+On x86_64 the entry's offset is stored inverted across bits 9-58, which
+overlap _PAGE_SAVED_DIRTY, so pmd_dirty() returns garbage: a clean 2MB
+device-private mapping is accounted as 2048 kB dirty, and lazyfree
+accounting is suppressed. pgtable_64.h also warns that the hardware can
+set the accessed and dirty bits on non-present entries by mistake.
 
-1. Read the PMD once in smaps_pmd_entry(), the way smaps_pte_entry()
-   already does. No functional change.
+Only read the bits when the PMD is present.
 
-2. Stop reading the accessed and dirty bits out of a non-present PMD
-   in smaps, where they encode the softleaf entry rather than
-   accessed/dirty state.
-
-3. Account device-private PMDs using mapcounts in smaps, matching the
-   PTE path. Shared mappings get proportional PSS, and exclusive
-   mappings are counted as private.
-
-
-This patch (of 3):
-
-smaps_pmd_entry() dereferences the pmd pointer six times. Read it once
-into a local with pmdp_get(), the way smaps_pte_entry() already does
-with ptep_get(), so that every test sees the same value.
-
-No functional change intended.
-
-Link: https://lore.kernel.org/20261125115014.4014507-1-usama.arif@linux.dev
-Link: https://patch.msgid.link/20261125115014.4014507-2-usama.arif@linux.dev
+Link: https://patch.msgid.link/20261125115014.4014507-3-usama.arif@linux.dev
+Fixes: c94b6923fa0a ("/proc/PID/smaps: Add PMD migration entry parsing")
 Signed-off-by: Usama Arif <usama.arif@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 Reviewed-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Cc: Nico Pache <nico.pache@linux.dev>
 Cc: Alistair Popple <apopple@nvidia.com>
 Cc: Byungchul Park <byungchul@sk.com>
@@ -149,50 +136,50 @@ Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Rik van Riel <riel@surriel.com>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Dev Jain <dev.jain@arm.com>
 Cc: Barry Song <baohua@kernel.org>
 Cc: Lance Yang <lance.yang@linux.dev>
 Cc: Chris Down <chris@chrisdown.name>
+Cc: <stable@vger.kernel.org>
 
- fs/proc/task_mmu.c |   11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ fs/proc/task_mmu.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/fs/proc/task_mmu.c~fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry
+--- a/fs/proc/task_mmu.c~fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps
 +++ a/fs/proc/task_mmu.c
-@@ -1022,14 +1022,15 @@ static void smaps_pmd_entry(pmd_t *pmd,
+@@ -1020,7 +1020,7 @@ static void smaps_pmd_entry(pmd_t *pmd,
+ 	struct vm_area_struct *vma = walk->vma;
+ 	bool locked = vma_test(vma, VMA_LOCKED_BIT);
  	struct page *page = NULL;
- 	bool present = false;
+-	bool present = false;
++	bool present = false, young = false, dirty = false;
  	struct folio *folio;
-+	const pmd_t pmdval = pmdp_get(pmd);
+ 	const pmd_t pmdval = pmdp_get(pmd);
  
--	if (pmd_none(*pmd))
-+	if (pmd_none(pmdval))
+@@ -1028,6 +1028,8 @@ static void smaps_pmd_entry(pmd_t *pmd,
  		return;
--	if (pmd_present(*pmd)) {
--		page = vm_normal_page_pmd(vma, addr, *pmd);
-+	if (pmd_present(pmdval)) {
-+		page = vm_normal_page_pmd(vma, addr, pmdval);
+ 	if (pmd_present(pmdval)) {
+ 		page = vm_normal_page_pmd(vma, addr, pmdval);
++		young = pmd_young(pmdval);
++		dirty = pmd_dirty(pmdval);
  		present = true;
  	} else if (unlikely(thp_migration_supported())) {
--		const softleaf_t entry = softleaf_from_pmd(*pmd);
-+		const softleaf_t entry = softleaf_from_pmd(pmdval);
- 
- 		if (softleaf_has_pfn(entry))
- 			page = softleaf_to_page(entry);
-@@ -1046,7 +1047,7 @@ static void smaps_pmd_entry(pmd_t *pmd,
+ 		const softleaf_t entry = softleaf_from_pmd(pmdval);
+@@ -1047,8 +1049,7 @@ static void smaps_pmd_entry(pmd_t *pmd,
  	else
  		mss->file_thp += HPAGE_PMD_SIZE;
  
--	smaps_account(mss, page, true, pmd_young(*pmd), pmd_dirty(*pmd),
-+	smaps_account(mss, page, true, pmd_young(pmdval), pmd_dirty(pmdval),
- 		      locked, present);
+-	smaps_account(mss, page, true, pmd_young(pmdval), pmd_dirty(pmdval),
+-		      locked, present);
++	smaps_account(mss, page, true, young, dirty, locked, present);
  }
  #else
+ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
 _
 
 Patches currently in -mm which might be from usama.arif@linux.dev are
