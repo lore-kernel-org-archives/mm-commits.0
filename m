@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796007150;
-	b=ki8x0xvQjWQdLf7Zao+oodeXJ9GpSnB6844AEopDNyBpl7+CYXXOqrJh4y9egduIvKoK
-	 omhx61kkKNS6D8Y/bEgY7BXP/mvTnyiUUfkAQZmioHcs5fkj3xRcLfn2Jb+SwLfAmHClQ
-	 ne5OGEP9eGeDhRM6BPz655orXLSNfGBSL6c9GG1LwGUKxiYIjdUMPN93WKtCf3St8hWfB
-	 Wr4Oeb+psciKUESLIx4pPPEFVmuZCsbmbm3ovzykoACMKK+vw2RXKoAEd8Vlh/tYPiZK4
-	 liNzUPa9i8ZCKFSw9NEeiek1x9ZgAIoe692Q5YBynOWDPWehXZNxBnzzbHBl2fvZOCQ==
+	t=1796007153;
+	b=zf3T9IJnqmvXBemKN4m9NYxg65w3WaNm8or8RqN0ro1JwVp/z0plZc2EtDDQIl5dx1R3
+	 E6vit62X1upAWGJ0/wnV/rm1lGcznI9U4OP2HaQHihNPKcrH7bvgUBQ/4IvqsQA2wJLoK
+	 p0qfKIvFMxj2Y9v/iekUaWMam+YGF2+kZTMA0VkxhE0262/fEnhKRp5e7aw2cTNlt5K/U
+	 KEGukQFELX+lBctCxv0yS9qFlF6JULeEyElbALYwUcG1oqa2t9ECRPVc0smgTFa9rYWHL
+	 9aXx9U3dr+H9xxR1pRFZC9VfLGEJA0ROmhYIQezamYKm8IzozWtRGHVzHAEDEaY/dXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007153;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=FYxZxKxLGZDvIRyMpK8R8ovIcXAhqUpG9nf5MDXrac4=;
-	b=p1HDceGTuV8tK6Iaqg75g3dAhp0+uQ087eNTFxl8wCCX8uVeK36AfxapR1wRqMGirM2A
-	 MFIAjLNWF9vhKgkI38iAWbynK3VVNCcNwSlBFaFRIfWprTRqvqJ0t1HweYN9/Io4gIvPP
-	 ZGJwDz1orcVv5R3kz7UXd0G/k8opbtGLVDgBYqcuTHNkXCR/6Zr6W23hgm3T/aftTYQwj
-	 niv6kIrpORkFKcvAnV34CStsPExTCnsmH+hbJvy+9wGjyZh8BzaIDmktxcMfJMaqz5KnX
-	 +exZkVOgR+BrEautI/jAGuUpVKIuS6BQ7nBo1GkytwlZLmrMkIE4n5xdZhWYzJtMcvw==
+	bh=Yf/aPg4oUIW1fUUPR3gx5UglWGjjT9F1jfE9oAQK2QU=;
+	b=ejmed8HERxbQc6ZUJDlWr1zNGJ7dFBenyugXFbfB+YTut8FhA6FE90/ZPg3TOFBJOToJ
+	 t9iNh085S9jgz4ceKtRd05PduLfApvoOUM3XbgnzdHXmqgcAWWnKa4bEfX+QkxogQILkN
+	 WqkS8SNYiKAQxXRPzyUFOoY2rlkNEI9+ze9c9PspSQUHMh14RVb31JpmMu2CNOsz9j0/W
+	 f1SKZGC3g4vMG+Bze8KEPWh5mOWCk4dVfXBoOwugTwNtKI4D8qCK+vTJ0BT34y+tJUPFj
+	 h6RbXna0bwCbmD05t25qJO2T4XwqAy4MiDkk8GR+wstRa5o6EqyYHmcCRR4gF4BCTdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Qk18lQUF;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sZrepKnR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94170606A31C
-	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:52:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5FE606A31D
+	for <mm-commits@vger.kernel.org>; Mon, 30 Nov 2026 02:52:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Qk18lQUF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19E581F00896;
-	Mon, 30 Nov 2026 02:52:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sZrepKnR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E42F31F00896;
+	Mon, 30 Nov 2026 02:52:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796007150;
-	bh=FYxZxKxLGZDvIRyMpK8R8ovIcXAhqUpG9nf5MDXrac4=;
+	d=linux-foundation.org; s=korg; t=1796007153;
+	bh=Yf/aPg4oUIW1fUUPR3gx5UglWGjjT9F1jfE9oAQK2QU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Qk18lQUFamlLImOPL7uehGtaDAu6GkmXrkHGsrTNQmvfgUKPAoY69jDOuFBjHQvV+
-	 S9TquEiLrn0qL+nuRaaRdIZcxrCZKAhGxadw/qwvTJjndVgyYvYGrz+RPpMED4prrd
-	 dPMeEdzMB5Ohgr4338FJtNiuWsTo4i1PdoxqKWjw=
-Date: Sun, 29 Nov 2026 18:52:29 -0800
-To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
+	b=sZrepKnREQ1jNDBiJjJc+iXwqls8c+2/oCSRx7qp2PW/x2Ahv5Vm64qUiQXlvIHsR
+	 BzWiwOES+jOoEdr5DoT0oJjvHLROzAKSvvM3Fnb505FB1YVXv+MiwfYXcRQv6jMhN0
+	 8/wKCa48Zk0sWa+1nIGzXtJ1M1NHNsU0PHDS1MVE=
+Date: Sun, 29 Nov 2026 18:52:32 -0800
+To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-15-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-15-db27fd2f71a8@kernel.org>
-Subject: + mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch added to mm-new branch
-Message-Id: <20261130025230.19E581F00896@smtp.kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-16-db27fd2f71a8@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-16-db27fd2f71a8@kernel.org>
+Subject: + mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch added to mm-new branch
+Message-Id: <20261130025232.E42F31F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb: stop accounting HugetlbPages once PMD tables were shared
+     Subject: mm/hugetlb_cgroup: track in-use folios per cgroup
 has been added to the -mm mm-new branch.  Its filename is
-     mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+     mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -88,32 +88,34 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: stop accounting HugetlbPages once PMD tables were shared
-Date: Wed, 25 Nov 2026 23:33:13 +0100
+From: Chris Mason <mason@kernel.org>
+Subject: mm/hugetlb_cgroup: track in-use folios per cgroup
+Date: Wed, 25 Nov 2026 23:33:14 +0100
 
-Sharing hugetlb PMD tables can leave HugetlbPages in /proc/<pid>/status
-too low or too high, or make it underflow: when (un)mapping a folio in a
-shared PMD table, we only adjust mm->hugetlb_usage of the MM we process,
-not of the other sharers.
+When offlining a hugetlb cgroup, hugetlb_cgroup_css_offline() walks the
+list of all in-use hugetlb folios of each hstate with hugetlb_lock held
+and interrupts disabled, to reparent the folios charged to the dying
+cgroup. With many in-use hugetlb folios, that can keep interrupts
+disabled for a long time on every hugetlb cgroup removal, even for
+cgroups that never charged any hugetlb folios.
 
-Accounting this precisely is not worth it for a statistic, so let's just
-give up: once an MM shares a PMD table, set mm->hugetlb_usage of both
-MMs to LONG_MIN / 2, and report negative values as 0. Later updates
-cannot realistically make it positive again, as PMD table sharing is
-64-bit only.
+Let's fix it by keeping in-use folios that are charged to a hugetlb
+cgroup on per-cgroup lists, so offlining only has to walk the folios of
+the dying cgroup.
 
-Document that HugetlbPages is 0 once a process shared hugetlb PMD page
-tables.
+Process in batches to not keep interrupts disabled for too long when a
+single cgroup has many folios. Use batches of 32, like reclaim does with
+SWAP_CLUSTER_MAX.
 
-This has low urgency, as it only affects a statistic. Let's not CC
-stable.
+This has low urgency, as it only matters with a lot of hugetlb folios;
+let's not CC stable.
 
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-15-db27fd2f71a8@kernel.org
-Fixes: 5d317b2b6536 ("mm: hugetlb: proc: add HugetlbPages field to /proc/PID/status")
+[david@kernel.org: add lock checks, add HUGETLB_CGROUP_OFFLINE_BATCH, simplify comments and description]
+Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-16-db27fd2f71a8@kernel.org
+Fixes: da1def55919f ("hugetlb/cgroup: add support for cgroup removal")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -174,78 +176,199 @@ Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 
- Documentation/filesystems/proc.rst |    3 ++-
- mm/hugetlb.c                       |    9 ++++++++-
- 2 files changed, 10 insertions(+), 2 deletions(-)
+ include/linux/hugetlb_cgroup.h |   20 ++++++++++++++++++
+ mm/hugetlb.c                   |    4 +--
+ mm/hugetlb_cgroup.c            |   34 ++++++++++++++-----------------
+ 3 files changed, 38 insertions(+), 20 deletions(-)
 
---- a/Documentation/filesystems/proc.rst~mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared
-+++ a/Documentation/filesystems/proc.rst
-@@ -268,7 +268,8 @@ It's slow but very precise.
-  VmPTE                       size of page table entries
-  VmSwap                      amount of swap used by anonymous private data
-                              (shmem swap usage is not included)
-- HugetlbPages                size of hugetlb memory portions
-+ HugetlbPages                size of hugetlb memory portions (0 once the
-+                             process shared hugetlb PMD page tables)
-  CoreDumping                 process's memory is currently being dumped
-                              (killing the process may lead to a corrupted core)
-  THP_enabled                 process is allowed to use THP (returns 0 when
---- a/mm/hugetlb.c~mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared
-+++ a/mm/hugetlb.c
-@@ -4746,8 +4746,9 @@ void hugetlb_show_meminfo_node(int nid)
+--- a/include/linux/hugetlb_cgroup.h~mm-hugetlb_cgroup-track-in-use-folios-per-cgroup
++++ a/include/linux/hugetlb_cgroup.h
+@@ -54,6 +54,9 @@ struct hugetlb_cgroup {
+ 	/* Handle for "hugetlb.events.local" */
+ 	struct cgroup_file events_local_file[HUGE_MAX_HSTATE];
  
- void hugetlb_report_usage(struct seq_file *m, struct mm_struct *mm)
- {
-+	/* Negative once the MM shared PMD tables, see huge_pmd_share(). */
- 	seq_printf(m, "HugetlbPages:\t%8lu kB\n",
--		   K(atomic_long_read(&mm->hugetlb_usage)));
-+		   K(max(atomic_long_read(&mm->hugetlb_usage), 0L)));
++	/* In-use folios whose usage is charged here, under hugetlb_lock. */
++	struct list_head activelist[HUGE_MAX_HSTATE];
++
+ 	struct hugetlb_cgroup_per_node *nodeinfo[];
+ };
+ 
+@@ -100,6 +103,17 @@ static inline void set_hugetlb_cgroup_rs
+ 	__set_hugetlb_cgroup(folio, h_cg, true);
  }
  
- /* Return the number pages of memory we physically have, in PAGE_SIZE units. */
-@@ -7287,6 +7288,12 @@ pte_t *huge_pmd_share(struct mm_struct *
- 				(pmd_t *)((unsigned long)spte & PAGE_MASK));
- 		hugetlbfs_pmd_sharing_inc(file_inode(vma->vm_file));
- 		mm_inc_nr_pmds(mm);
-+		/*
-+		 * (Un)mapping folios with shared PMD tables would require
-+		 * updating statistics of all MMs. Instead, give up accounting.
-+		 */
-+		atomic_long_set(&mm->hugetlb_usage, LONG_MIN / 2);
-+		atomic_long_set(&svma->vm_mm->hugetlb_usage, LONG_MIN / 2);
- 	} else {
- 		ptdesc_pmd_pts_dec(virt_to_ptdesc(spte));
++static inline struct list_head *hugetlb_folio_activelist(struct folio *folio)
++{
++	struct hugetlb_cgroup *h_cg = hugetlb_cgroup_from_folio(folio);
++	struct hstate *h = folio_hstate(folio);
++
++	lockdep_assert_held(&hugetlb_lock);
++	if (!h_cg)
++		return &h->hugepage_activelist;
++	return &h_cg->activelist[hstate_index(h)];
++}
++
+ static inline bool hugetlb_cgroup_disabled(void)
+ {
+ 	return !cgroup_subsys_enabled(hugetlb_cgrp_subsys);
+@@ -185,6 +199,12 @@ static inline void set_hugetlb_cgroup_rs
+ {
+ }
+ 
++static inline struct list_head *hugetlb_folio_activelist(struct folio *folio)
++{
++	lockdep_assert_held(&hugetlb_lock);
++	return &folio_hstate(folio)->hugepage_activelist;
++}
++
+ static inline bool hugetlb_cgroup_disabled(void)
+ {
+ 	return true;
+--- a/mm/hugetlb.c~mm-hugetlb_cgroup-track-in-use-folios-per-cgroup
++++ a/mm/hugetlb.c
+@@ -7585,7 +7585,7 @@ void folio_putback_hugetlb(struct folio
+ {
+ 	spin_lock_irq(&hugetlb_lock);
+ 	folio_set_hugetlb_migratable(folio);
+-	list_move_tail(&folio->lru, &(folio_hstate(folio))->hugepage_activelist);
++	list_move_tail(&folio->lru, hugetlb_folio_activelist(folio));
+ 	spin_unlock_irq(&hugetlb_lock);
+ 	folio_put(folio);
+ }
+@@ -7661,7 +7661,7 @@ void move_hugetlb_state(struct folio *ol
+ 	 */
+ 	spin_lock_irq(&hugetlb_lock);
+ 	folio_set_hugetlb_migratable(new_folio);
+-	list_move_tail(&new_folio->lru, &(folio_hstate(new_folio))->hugepage_activelist);
++	list_move_tail(&new_folio->lru, hugetlb_folio_activelist(new_folio));
+ 	spin_unlock_irq(&hugetlb_lock);
+ }
+ 
+--- a/mm/hugetlb_cgroup.c~mm-hugetlb_cgroup-track-in-use-folios-per-cgroup
++++ a/mm/hugetlb_cgroup.c
+@@ -28,6 +28,8 @@
+ #define DFL_TMPL_SIZE		ARRAY_SIZE(hugetlb_dfl_tmpl)
+ #define LEGACY_TMPL_SIZE	ARRAY_SIZE(hugetlb_legacy_tmpl)
+ 
++#define HUGETLB_CGROUP_OFFLINE_BATCH	32
++
+ static struct hugetlb_cgroup *root_h_cgroup __read_mostly;
+ static struct cftype *dfl_files;
+ static struct cftype *legacy_files;
+@@ -123,6 +125,8 @@ static void hugetlb_cgroup_init(struct h
+ 		VM_WARN_ON_ONCE(ret);
+ 		ret = page_counter_set_max(rsvd, limit);
+ 		VM_WARN_ON_ONCE(ret);
++
++		INIT_LIST_HEAD(&h_cgroup->activelist[idx]);
  	}
+ }
+ 
+@@ -219,18 +223,8 @@ static void hugetlb_cgroup_move_parent(i
+ {
+ 	unsigned int nr_pages;
+ 	struct page_counter *counter;
+-	struct hugetlb_cgroup *hcg;
+ 	struct hugetlb_cgroup *parent = parent_hugetlb_cgroup(h_cg);
+ 
+-	hcg = hugetlb_cgroup_from_folio(folio);
+-	/*
+-	 * We can have pages in active list without any cgroup
+-	 * ie, hugepage with less than 3 pages. We can safely
+-	 * ignore those pages.
+-	 */
+-	if (!hcg || hcg != h_cg)
+-		goto out;
+-
+ 	nr_pages = folio_nr_pages(folio);
+ 	if (!parent) {
+ 		parent = root_h_cgroup;
+@@ -244,8 +238,7 @@ static void hugetlb_cgroup_move_parent(i
+ 	hugetlb_cgroup_move_usage(h_cg, parent, folio, folio);
+ 
+ 	set_hugetlb_cgroup(folio, parent);
+-out:
+-	return;
++	list_move(&folio->lru, hugetlb_folio_activelist(folio));
+ }
+ 
+ /*
+@@ -255,15 +248,20 @@ out:
+ static void hugetlb_cgroup_css_offline(struct cgroup_subsys_state *css)
+ {
+ 	struct hugetlb_cgroup *h_cg = hugetlb_cgroup_from_css(css);
++	struct folio *folio, *next;
+ 	struct hstate *h;
+-	struct folio *folio;
+ 
+ 	do {
+ 		for_each_hstate(h) {
+-			spin_lock_irq(&hugetlb_lock);
+-			list_for_each_entry(folio, &h->hugepage_activelist, lru)
+-				hugetlb_cgroup_move_parent(hstate_index(h), h_cg, folio);
++			int idx = hstate_index(h);
++			unsigned int nr = 0;
+ 
++			spin_lock_irq(&hugetlb_lock);
++			list_for_each_entry_safe(folio, next, &h_cg->activelist[idx], lru) {
++				hugetlb_cgroup_move_parent(idx, h_cg, folio);
++				if (++nr == HUGETLB_CGROUP_OFFLINE_BATCH)
++					break;
++			}
+ 			spin_unlock_irq(&hugetlb_lock);
+ 		}
+ 		cond_resched();
+@@ -367,6 +365,7 @@ static void __hugetlb_cgroup_commit_char
+ 		 */
+ 		WRITE_ONCE(h_cg->nodeinfo[folio_nid(folio)]->usage[idx],
+ 			   usage + nr_pages);
++		list_move(&folio->lru, hugetlb_folio_activelist(folio));
+ 	}
+ out:
+ 	if (!rsvd && charged_h_cg)
+@@ -940,7 +939,6 @@ void hugetlb_cgroup_migrate(struct folio
+ {
+ 	struct hugetlb_cgroup *h_cg;
+ 	struct hugetlb_cgroup *h_cg_rsvd;
+-	struct hstate *h = folio_hstate(old_folio);
+ 
+ 	if (hugetlb_cgroup_disabled())
+ 		return;
+@@ -957,7 +955,7 @@ void hugetlb_cgroup_migrate(struct folio
+ 
+ 	hugetlb_cgroup_move_usage(h_cg, h_cg, old_folio, new_folio);
+ 
+-	list_move(&new_folio->lru, &h->hugepage_activelist);
++	list_move(&new_folio->lru, hugetlb_folio_activelist(new_folio));
+ 	spin_unlock_irq(&hugetlb_lock);
+ }
+ 
 _
 
-Patches currently in -mm which might be from david@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent.patch
-mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
-mm-userfaultfd-prevent-poison-marker-loss.patch
-mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
-mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
-mm-hugetlb-account-temporary-folios-separately.patch
-mm-hugetlb-account-temporary-folios-separately-fix.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
-mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
-mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
-mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
-mm-userfaultfd-reject-dax-mappings.patch
-uprobes-skip-mappings-not-managed-by-core-mm.patch
-mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch
-mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
-mm-memfd-mark-new-hugetlb-folios-migratable.patch
-mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
-hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
-mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
-mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
-mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
-mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
-fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
-mm-hugetlb-use-the-vma-lock-to-stabilize-flags-for-pmd-sharing.patch
-rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+mm-swap-fix-large-swap-in-across-swap-file-extents.patch
+hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
+mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
+mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
 
