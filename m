@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157941;
-	b=pB3W1WAiXrfEErsowq5FR47Prvi9ZPxpOyHtv4j+/uIvIFPChKPPt1SNCLbbusCDnI4S
-	 NCjcsE7hwwcHmqXj/+S76fus22TfI2Kq2BIyqqgAXLpVlr09JYznhJ03URDcDwKpkxGTB
-	 OWbsNTI5XBKQgDFT5BlO1gDbKmPZ5qsjF+dBA+GNbFKVXWyyI3h+9HwZvgoKp68oU2zu5
-	 9hLJjVq3IPo29Aj4uI6Pmea2VS7z6fr4xm79hRuouS+d7mioLOfrE745p/wG4K68xdN4y
-	 ggAzGaoDrdm1cvWWNiVOff58eIYbyBrk6wNbuDV1kFWtPwS22bwiXTvxSB2tRBgLuvg==
+	t=1796157944;
+	b=Pdlt7s3tRwZgifxEmrz2BEwGa9CB2Cs7rjMWxqACH6NM3995OiFEOaP3/jzqSv4k2mhF
+	 09LDg6JOzPUTt2AlyefB1eGc+IEabf46Xj1HOXo49eWSPSkMplQ2DDSGi5/FbflMGeaZm
+	 1eStb1gFbQqvHwq81Z4pTL7Elx/PFe2cP7OeOsv2ncsTnIiPVWKTnnyZZw4EufbBebiOh
+	 +K3pmo92yyHZa5+/6iOnhaDprNU7J5xV7VG5chu2wzsiBDlDIy03un3zCPe5Ob2OdsZTN
+	 Wk2ylMxxTjfwczAxAxolfkzu7gOVEtAlfLqXfSzRSAvPHabFmHB6RJAZSf3GjV1iN/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157944;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=n9zn0718Es7H/1YQxed5mfuWRTXqqGrKkjVk6bOkJ0Q=;
-	b=bGdJlAZBx7+a3jJl8/NWxUon1xynLv9C0bY+zkil4rAmX3WpUiFxdwSFD4+ODteKfFFr
-	 LlCFvtj5JbiGQh+RGbhElivFcfqvZiM1GDquQa7snlSo0BAKpJlSFJe+J7Q6H4xMFHIBj
-	 k0WRULTyzpQvP6RWh2genBELYf+VttVASLBPsZ0YhJmJT33csWzzw7RxrGhK5N30MotHZ
-	 PelNAewXV360Ze0ViraxHTn2Dj0nvHQYrAuOz7M6BWo+50od4lBHeypozgKwmcZXYkqBc
-	 wL3vOCsEonv+YVHMkW6Fetg3eVjmct1L8jbAUZXuZ/andNhcCQrby0Fy3Mm4lveEARQ==
+	bh=mHqHVm8o7PDGaAK5bDOcbXiKXI43aaiAUDGJeKurlwQ=;
+	b=Q6vJlOBNzYx0+F54dO5GvI+bGfWyZwSneCmp19236HlymwYGpvIefuRL4lDVuc47LsPT
+	 LJKZ+LZhBlZo7K6lQOW1Dnc4svov8XxhcnjVnTMh8zKmdYFnWichzf0Z7Be8UPaftgo8m
+	 PLaS3iNinx34FdEkPyMR+8TNWhxHXKpQTziQi7574qsaafnhjhFDhO+xxCpLUD7wKQTuf
+	 Vtin1FF1SILmzlu2Bk7/jg8HyfOHeJudCc56PDrUiUhLsUtAfK3wL6OLj1Np8rcE6MCFl
+	 4liIO2tiv7+fj+PCLfrP3EWmKfQHBgUZimZ6lgeLj89vstrflo1SlIUdpDw7VmeJ+mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QLXRLPcd;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OwC7L7ap;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E2DC606A320
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B41606A31A
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:45:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QLXRLPcd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73D1F1F00897;
-	Tue,  1 Dec 2026 20:45:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OwC7L7ap
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048411F000C1;
+	Tue,  1 Dec 2026 20:45:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796157940;
-	bh=n9zn0718Es7H/1YQxed5mfuWRTXqqGrKkjVk6bOkJ0Q=;
+	d=linux-foundation.org; s=korg; t=1796157943;
+	bh=mHqHVm8o7PDGaAK5bDOcbXiKXI43aaiAUDGJeKurlwQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=QLXRLPcdPcQHZnbSctQMzR469g0mf66oXNP8n2OL77V0J/kR2e324ZDspIJFzTJKw
-	 1BQQHPeSsgFeF9CIHfBt307vYI8Az7JfCYadTB4TxaD75Xlup3B2WsabQOgh8Mfjqf
-	 5Vuf9obEJ8ZrgDdJhC5ARGzvPR7fp2O5kEZX6O10=
-Date: Tue, 01 Dec 2026 12:45:40 -0800
+	b=OwC7L7apq0e8ySSagk7tuPqSKV5/Rkkr11c04a8PzzR/4gbm2e/rhWnpOlkNzt5ym
+	 0ki2ynRxBklyWe0TjJzKfaYEEGsH7+6LFqKDEnXjQSpe0lhqNcDU628ko/ppZhT0+5
+	 hFnFIK6F3E/S1WIoDUK83KI3JUQgpnyeXm2EbNv0=
+Date: Tue, 01 Dec 2026 12:45:42 -0800
 To: mm-commits@vger.kernel.org,richardycc@google.com,minchan@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201090703.1040645-5-senozhatsky@chromium.org>
-References: <20261201090703.1040645-5-senozhatsky@chromium.org>
-Subject: + zram-remove-out-label-in-recompress_store.patch added to mm-new branch
-Message-Id: <20261201204540.73D1F1F00897@smtp.kernel.org>
+In-Reply-To: <20261201090703.1040645-6-senozhatsky@chromium.org>
+References: <20261201090703.1040645-6-senozhatsky@chromium.org>
+Subject: + zram-create-debugfs-dir-after-register_blkdev-in-zram_init.patch added to mm-new branch
+Message-Id: <20261201204543.048411F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: zram: remove out label in recompress_store()
+     Subject: zram: create debugfs dir after register_blkdev() in zram_init()
 has been added to the -mm mm-new branch.  Its filename is
-     zram-remove-out-label-in-recompress_store.patch
+     zram-create-debugfs-dir-after-register_blkdev-in-zram_init.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-remove-out-label-in-recompress_store.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-create-debugfs-dir-after-register_blkdev-in-zram_init.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -90,69 +90,42 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: remove out label in recompress_store()
-Date: Tue, 01 Dec 2026 18:06:37 +0900
+Subject: zram: create debugfs dir after register_blkdev() in zram_init()
+Date: Tue, 01 Dec 2026 18:06:38 +0900
 
-The only two jumps to the out label in recompress_store() are the
-alloc_page() and init_pp_ctl() failure paths.  Return directly on those
-two paths instead and simplify the function return path.
+Move zram_debugfs_create() after register_blkdev() to slightly simplify
+error handling.
 
-Link: https://patch.msgid.link/20261201090703.1040645-5-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261201090703.1040645-6-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 
- drivers/block/zram/zram_drv.c |   18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ drivers/block/zram/zram_drv.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/block/zram/zram_drv.c~zram-remove-out-label-in-recompress_store
+--- a/drivers/block/zram/zram_drv.c~zram-create-debugfs-dir-after-register_blkdev-in-zram_init
 +++ a/drivers/block/zram/zram_drv.c
-@@ -2600,11 +2600,11 @@ static ssize_t recompress_store(struct d
- 	char *args, *param, *val, *algo = NULL;
- 	u64 num_recomp_pages = ULLONG_MAX;
- 	char *kbuf __free(kfree) = NULL;
--	struct zram_pp_ctl *ctl = NULL;
-+	struct zram_pp_ctl *ctl;
- 	s32 prio = ZRAM_SECONDARY_COMP;
- 	u32 mode = 0, threshold = 0;
- 	struct zram_pp_slot *pps;
--	struct page *page = NULL;
-+	struct page *page;
- 	bool prio_param = false;
- 	ssize_t ret;
- 
-@@ -2695,15 +2695,13 @@ static ssize_t recompress_store(struct d
- 		return -EINVAL;
- 
- 	page = alloc_page(GFP_KERNEL);
--	if (!page) {
--		ret = -ENOMEM;
--		goto out;
--	}
-+	if (!page)
-+		return -ENOMEM;
- 
- 	ctl = init_pp_ctl();
- 	if (!ctl) {
--		ret = -ENOMEM;
--		goto out;
-+		__free_page(page);
-+		return -ENOMEM;
+@@ -3345,16 +3345,16 @@ static int __init zram_init(void)
+ 		return ret;
  	}
  
- 	scan_slots_for_recompress(zram, mode, prio, ctl);
-@@ -2733,9 +2731,7 @@ next:
- 		cond_resched();
+-	zram_debugfs_create();
+ 	zram_major = register_blkdev(0, "zram");
+ 	if (zram_major <= 0) {
+ 		pr_err("Unable to get major number\n");
+ 		class_unregister(&zram_control_class);
+-		zram_debugfs_destroy();
+ 		cpuhp_remove_multi_state(CPUHP_ZCOMP_PREPARE);
+ 		return -EBUSY;
  	}
  
--out:
--	if (page)
--		__free_page(page);
-+	__free_page(page);
- 	release_pp_ctl(zram, ctl);
- 	return ret;
- }
++	zram_debugfs_create();
++
+ 	while (num_devices != 0) {
+ 		mutex_lock(&zram_index_mutex);
+ 		ret = zram_add();
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
