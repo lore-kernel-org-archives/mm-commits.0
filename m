@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157944;
-	b=Pdlt7s3tRwZgifxEmrz2BEwGa9CB2Cs7rjMWxqACH6NM3995OiFEOaP3/jzqSv4k2mhF
-	 09LDg6JOzPUTt2AlyefB1eGc+IEabf46Xj1HOXo49eWSPSkMplQ2DDSGi5/FbflMGeaZm
-	 1eStb1gFbQqvHwq81Z4pTL7Elx/PFe2cP7OeOsv2ncsTnIiPVWKTnnyZZw4EufbBebiOh
-	 +K3pmo92yyHZa5+/6iOnhaDprNU7J5xV7VG5chu2wzsiBDlDIy03un3zCPe5Ob2OdsZTN
-	 Wk2ylMxxTjfwczAxAxolfkzu7gOVEtAlfLqXfSzRSAvPHabFmHB6RJAZSf3GjV1iN/Q==
+	t=1796157946;
+	b=w19cqfUu9FQbvFEgczwqpbKINiSAj5t+V+cfyCPKM/LqtG8+mlr8oM7VRrNx1Vy3EJn5
+	 BTQyC52+8thcd8OiDYVRGjAc+4CnG7a1hIcI0kVPtRhvRVsvPwurZuM55PjLzocvBBFcb
+	 EBmLUDKUBnRjPl3zEji0rsOIlfHZIfzOPJJ1WuMf1G4DiY4z1pG5Rukt9hpW25yuA+8Vq
+	 Gf31oahMFv3cM/hJ/0Hu2wpSV/huN2J32OKHbW4W6iPqH5bmKykRMYYODoxn+ed+Y38rc
+	 WaxouoVH9pGn12Rsj322ZE506L1lgFY6KcaIMlQBGXRQa2sY9JFmJ/FndOiIB1xsiLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157946;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=mHqHVm8o7PDGaAK5bDOcbXiKXI43aaiAUDGJeKurlwQ=;
-	b=Q6vJlOBNzYx0+F54dO5GvI+bGfWyZwSneCmp19236HlymwYGpvIefuRL4lDVuc47LsPT
-	 LJKZ+LZhBlZo7K6lQOW1Dnc4svov8XxhcnjVnTMh8zKmdYFnWichzf0Z7Be8UPaftgo8m
-	 PLaS3iNinx34FdEkPyMR+8TNWhxHXKpQTziQi7574qsaafnhjhFDhO+xxCpLUD7wKQTuf
-	 Vtin1FF1SILmzlu2Bk7/jg8HyfOHeJudCc56PDrUiUhLsUtAfK3wL6OLj1Np8rcE6MCFl
-	 4liIO2tiv7+fj+PCLfrP3EWmKfQHBgUZimZ6lgeLj89vstrflo1SlIUdpDw7VmeJ+mw==
+	bh=BbsgIFeaYEyaffG4x4FzNQPF2Wg6LOKkm5HRQOYTfXU=;
+	b=WdkOXYC9qtNgZT1J9MSz5i8QnRWuDoImIzGpA1Ya9RVPNpWDG/XP6m+YRqBpvyFIruMP
+	 ljC7aqzdxm1v49qCnz6oZ7VRRdn7NC1XkwB+PeuKaNKyzHM9T2tbY9Mm1moR2oyQbsYKt
+	 4rScIfbjPi0Eye/M40QDFSweAmrgiNOJGGsRbykXbyyFstWDMr9hn8QFgQA9VhALe0F02
+	 zZS/arm5zik1G/5yumZSANVz97R94S5ZkGsBYU55jUBREaqnIl1n5Wr5lWVyI+Q7mkkY5
+	 7k/jQOqDg3nOVUWF7ffN3lyQisjC4cPaRewJlVtty5OnM+98SqpXLgUjS/3SN3r8cSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OwC7L7ap;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fcTm2YEV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B41606A31A
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:45:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49367606A31A
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:45:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OwC7L7ap
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048411F000C1;
-	Tue,  1 Dec 2026 20:45:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fcTm2YEV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBAE81F00899;
+	Tue,  1 Dec 2026 20:45:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796157943;
-	bh=mHqHVm8o7PDGaAK5bDOcbXiKXI43aaiAUDGJeKurlwQ=;
+	d=linux-foundation.org; s=korg; t=1796157945;
+	bh=BbsgIFeaYEyaffG4x4FzNQPF2Wg6LOKkm5HRQOYTfXU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=OwC7L7apq0e8ySSagk7tuPqSKV5/Rkkr11c04a8PzzR/4gbm2e/rhWnpOlkNzt5ym
-	 0ki2ynRxBklyWe0TjJzKfaYEEGsH7+6LFqKDEnXjQSpe0lhqNcDU628ko/ppZhT0+5
-	 hFnFIK6F3E/S1WIoDUK83KI3JUQgpnyeXm2EbNv0=
-Date: Tue, 01 Dec 2026 12:45:42 -0800
+	b=fcTm2YEVEBM4LLBx0+r5Z0Q8JGTwVlQXZvWJcGvX6LnVPeWGI/DXYXKctDaKq246U
+	 d2NLOVguoac/8ZlhKcttyA43SFmeFgqmii2NnZ9d5OqGS94xZHna5FILpfcVXADYZI
+	 ZrEKFIJG/a5Bx4W6KJCA6QszIy/FYC8Qma3ZJsbY=
+Date: Tue, 01 Dec 2026 12:45:45 -0800
 To: mm-commits@vger.kernel.org,richardycc@google.com,minchan@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201090703.1040645-6-senozhatsky@chromium.org>
-References: <20261201090703.1040645-6-senozhatsky@chromium.org>
-Subject: + zram-create-debugfs-dir-after-register_blkdev-in-zram_init.patch added to mm-new branch
-Message-Id: <20261201204543.048411F000C1@smtp.kernel.org>
+In-Reply-To: <20261201090703.1040645-7-senozhatsky@chromium.org>
+References: <20261201090703.1040645-7-senozhatsky@chromium.org>
+Subject: + zram-respect-80-cols-limit-in-zram_meta_alloc.patch added to mm-new branch
+Message-Id: <20261201204545.BBAE81F00899@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: zram: create debugfs dir after register_blkdev() in zram_init()
+     Subject: zram: respect 80-cols limit in zram_meta_alloc()
 has been added to the -mm mm-new branch.  Its filename is
-     zram-create-debugfs-dir-after-register_blkdev-in-zram_init.patch
+     zram-respect-80-cols-limit-in-zram_meta_alloc.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-create-debugfs-dir-after-register_blkdev-in-zram_init.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-respect-80-cols-limit-in-zram_meta_alloc.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -90,42 +90,32 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: create debugfs dir after register_blkdev() in zram_init()
-Date: Tue, 01 Dec 2026 18:06:38 +0900
+Subject: zram: respect 80-cols limit in zram_meta_alloc()
+Date: Tue, 01 Dec 2026 18:06:39 +0900
 
-Move zram_debugfs_create() after register_blkdev() to slightly simplify
-error handling.
+Make lockdep_init_map() call follow the 80-cols limit.
 
-Link: https://patch.msgid.link/20261201090703.1040645-6-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261201090703.1040645-7-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 
- drivers/block/zram/zram_drv.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/block/zram/zram_drv.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/block/zram/zram_drv.c~zram-create-debugfs-dir-after-register_blkdev-in-zram_init
+--- a/drivers/block/zram/zram_drv.c~zram-respect-80-cols-limit-in-zram_meta_alloc
 +++ a/drivers/block/zram/zram_drv.c
-@@ -3345,16 +3345,16 @@ static int __init zram_init(void)
- 		return ret;
- 	}
+@@ -2075,7 +2075,8 @@ static bool zram_meta_alloc(struct zram
+ 		huge_class_size = zs_huge_class_size(zram->mem_pool);
  
--	zram_debugfs_create();
- 	zram_major = register_blkdev(0, "zram");
- 	if (zram_major <= 0) {
- 		pr_err("Unable to get major number\n");
- 		class_unregister(&zram_control_class);
--		zram_debugfs_destroy();
- 		cpuhp_remove_multi_state(CPUHP_ZCOMP_PREPARE);
- 		return -EBUSY;
- 	}
+ 	lockdep_register_key(&zram->table_lock_key);
+-	lockdep_init_map(&zram->table_lock_map, "zram->table[index].lock", &zram->table_lock_key, 0);
++	lockdep_init_map(&zram->table_lock_map, "zram->table[index].lock",
++			 &zram->table_lock_key, 0);
  
-+	zram_debugfs_create();
-+
- 	while (num_devices != 0) {
- 		mutex_lock(&zram_index_mutex);
- 		ret = zram_add();
+ 	return true;
+ }
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
