@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796155984;
-	b=nKlHliqx/jAfFxTefQp7vcqukGd3IAfHf0YmFKEJdLReiJqBMixJ/wEflF1r82zp8QyZ
-	 d+zkXRvg5t1qy4nAXK0Xvw891k7NWMSgJKiapoY5YRZtjLMQbowV5Swc4PbytgwsIYxGj
-	 j2GkorqXaJubccOWOONcRsM5zKs5d9CzXo1ioAZYF3pl8hv4YOxkGQNQvdw8S2m6MtrH3
-	 SCWh4I14BbSnqPtTXmk8t4NpVvHYCaqVlv2Wg/7ebf2Iur2UzJKHCD7QUMLjRegw6AhHV
-	 jhS29bnv0PIZ/apPbsWCukmn+oU97AUT11PiJirHS0iZARG2/u21GlmJ8fwXi5mmUGw==
+	t=1796156176;
+	b=xZ8Sj4L/CR4RliFEVLlv2Q4TyOuMtgcqAplw7mEpYTAVB+K3jfagkHEar9hfrcqqCe76
+	 uXrNL2fMAiQATPuW4354JhIYL7Y9OOCd39y0vSMN6J9pPy9m9TW/rpWu5qLrWesBysO3w
+	 wATAW380giFCxUOBmgWWmhvbWeN8l6aD6mAxaP5czAMnH0CoeLAGmncdiaH3VyM++5Jb9
+	 Gxtao/mpnUpR96jyDfIY6f1jJgA22hZ3Tm4TXqv52SMoCaLlaSxce/Z4ZlxojkcuAmxgM
+	 w7FiRESno3sG7z6pn8laEIr+yueFFYC83lTOqLxv64DcT3lNteDq2N5yohU3FfdJGKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796155984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156176;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=83hwlCUwHkAgR6ePTQvVuZFBbZCIDaWLcguBdOEDzxY=;
-	b=RoYnLtFeT5Z6RLNkonRjXRxvwhEXogZOSjnzpjNVGuHFOwQ05nk6d7bB1Iq7d2u5fgVi
-	 hExPD1CikqC1WrhdI7yNwwev2rJ3tX4Wlm2T0MiJTe+bN2FYqg3P5byapl59N/1jfMRQa
-	 tesdtDhAZS+AgIznhW/P1iZZ7+rBrUCUIUWalFlg9oDA1YYbF3H4/BsCui2u1FmOqxjv8
-	 7uxSfDCu0pq8gZfTpDF20YdeD9TTzhFhrb9x1ciGUeXXtT0oWTola8wdNS2Vijee25B6h
-	 IOz2gwoppIJPgUv3WdVAxQo5bsNd8Rget3/wbZALd603ScUcUxEUqFWd3+GEoYxH9SA==
+	bh=7K+i3l4Nc22Brh9t6oiNSY1IOxJvc/GGQrtYUCEZSXY=;
+	b=rszGFOzu46i/AEjanebcpJGt6hE1Hw1AmHl9SBgvPEl9ww7lRUtMmvGhf+IgmgK2OVPI
+	 eKmxT7IsmhjmYqOdK4QbOzEFgziDIrsG7MmmKmKWb4QeD6RdDKKqobuEIVMgn8R9F2R7/
+	 JtRNxsqMCHzJ2q1uQ9Zsok0KaOSnrqhO/+0/eI/gsqH4DOruKV+58zSbppYKM5wdvHnXn
+	 ZscfhnN15K8TVTan1UMi3rbJ0TaZ7WWCEIhYNgsVIHz5FynzVyLH2PDwCx4AmH6/yY7I+
+	 MUGKuHNBUw5CzLnDeQkP3ngQdwxhAiD/pJ4kq7LUmiBEJfo/Sw9ybKCLOPklhLBI+fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QQaP5RG3;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="wjag//2K";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05398606A31A
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:13:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64043606A31A
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:16:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QQaP5RG3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D46E1F00897;
-	Tue,  1 Dec 2026 20:13:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wjag//2K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17F001F000C1;
+	Tue,  1 Dec 2026 20:16:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796155983;
-	bh=83hwlCUwHkAgR6ePTQvVuZFBbZCIDaWLcguBdOEDzxY=;
+	d=linux-foundation.org; s=korg; t=1796156176;
+	bh=7K+i3l4Nc22Brh9t6oiNSY1IOxJvc/GGQrtYUCEZSXY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=QQaP5RG38oWVQdjZ/5fP55rtz3xQ3NjOD4bSu+/TOL4gfH9MkypahvLDwzXaz2llF
-	 GL/uRbMFFk6GST7h87GPoAQJVAuOo/motRmN1+PXzp/yq0zT9ufm6RHpcZ5DvwCKcA
-	 7l1MBZ3qLXtDjEssT2SWlPEL/Wl+hT2bqQ/Ckt1A=
-Date: Tue, 01 Dec 2026 12:13:02 -0800
-To: mm-commits@vger.kernel.org,thomas.hellstrom@linux.intel.com,
-	skinsburskii@gmail.com,matthew.brost@intel.com,leon@kernel.org,
-	jgg@nvidia.com,nitin.r.gote@intel.com,akpm@linux-foundation.org
+	b=wjag//2KziaLWGS8BDypPgjkonBG2zw/FftNQd+L4ql3ZavB8wMhmEBhi7u3OcPit
+	 dn+aSEKPSG73+//TsODu/2DHwpMMxLlk6cxZjEiUqQmhnv08zD5tkeX/PrY8SrkTNN
+	 GN/foO+EIRvi5kTWTzZqddYUqA9xAzcHGgolOphA=
+Date: Tue, 01 Dec 2026 12:16:15 -0800
+To: mm-commits@vger.kernel.org,quic_afilipov@quicinc.com,afilipov@mm-sol.com,
+	afilipov@codeaurora.org,atanas.filipov@oss.qualcomm.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201130627.3544416-2-nitin.r.gote@intel.com>
-References: <20261201130627.3544416-2-nitin.r.gote@intel.com>
-Subject: + mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout.patch added to mm-new branch
-Message-Id: <20261201201303.3D46E1F00897@smtp.kernel.org>
+In-Reply-To: <20261201114340.1709916-1-atanas.filipov@oss.qualcomm.com>
+References: <20261201114340.1709916-1-atanas.filipov@oss.qualcomm.com>
+Subject: + mailmap-add-entries-for-atanas-filipov.patch added to mm-nonmm-hotfixes-unstable branch
+Message-Id: <20261201201616.17F001F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,26 +56,15 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hmm: fix premature -EBUSY in hmm_range_fault_unlocked_timeout()
-has been added to the -mm mm-new branch.  Its filename is
-     mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout.patch
+     Subject: mailmap: add entries for Atanas Filipov
+has been added to the -mm mm-nonmm-hotfixes-unstable branch.  Its filename is
+     mailmap-add-entries-for-atanas-filipov.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mailmap-add-entries-for-atanas-filipov.patch
 
-This patch will later appear in the mm-new branch at
+This patch will later appear in the mm-nonmm-hotfixes-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -90,78 +79,40 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Nitin Gote <nitin.r.gote@intel.com>
-Subject: mm/hmm: fix premature -EBUSY in hmm_range_fault_unlocked_timeout()
-Date: Tue,  1 Dec 2026 18:36:28 +0530
+From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+Subject: mailmap: add entries for Atanas Filipov
+Date: Tue,  1 Dec 2026 13:43:40 +0200
 
-hmm_range_fault_unlocked_timeout() starts its retry deadline before
-mmu_interval_read_begin() and mmap_read_lock_killable(), and checks it
-before calling hmm_range_fault_locked().  Both calls can sleep for a long
-time if another thread is invalidating or holds mmap_lock for write. 
-Today, if that sleep is longer than the timeout, we return -EBUSY without
-even trying the fault, although nothing invalidated our range.
+Map the old afilipov@codeaurora.org, afilipov@mm-sol.com and
+quic_afilipov@quicinc.com addresses to the current
+atanas.filipov@oss.qualcomm.com address, so that tools like
+get_maintainer.pl use the current address.
 
-This is seen with igt@xe_exec_threads@threads-hang-*userptr-invalidate*:
-one thread's mmap(MAP_FIXED) holds mmap_lock for write while the xe
-notifier waits for a hung job to time out.  Another thread repinning its
-own userptr waits behind it for more than HMM_RANGE_DEFAULT_TIMEOUT, and
-DRM_IOCTL_XE_EXEC fails with -EBUSY:
-
-  xe/xe_ioctl-CRITICAL: Failed assertion: __xe_exec(fd, exec) == 0
-  xe/xe_ioctl-CRITICAL: error: -16 != 0
-
-Time spent waiting in mmu_interval_read_begin() and
-mmap_read_lock_killable() still counts toward the deadline, but only check
-for expiry after hmm_range_fault_locked() returns -EBUSY with mmap_lock
-still held, i.e.  after an actual invalidation collision.  A long wait
-therefore no longer fails on its own; the fault is always attempted at
-least once.  The deadline is still reset when a fault drops mmap_lock.
-
-For drm_gpusvm_get_pages() this restores the behaviour of the open-coded
-loop the helper replaced, which only checked the deadline after
-hmm_range_fault() returned -EBUSY.
-
-Link: https://patch.msgid.link/20261201130627.3544416-2-nitin.r.gote@intel.com
-Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support")
-Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
+Link: https://patch.msgid.link/20261201114340.1709916-1-atanas.filipov@oss.qualcomm.com
+Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9096
-Reviewed-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
+Cc: <afilipov@codeaurora.org>
+Cc: <afilipov@mm-sol.com>
+Cc: Atanas Filipov <quic_afilipov@quicinc.com>
 
- mm/hmm.c |   12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .mailmap |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/hmm.c~mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout
-+++ a/mm/hmm.c
-@@ -823,15 +823,15 @@ int hmm_range_fault_unlocked_timeout(str
- 			return -EFAULT;
- 		}
- 
--		if (timeout && time_after(jiffies, deadline)) {
--			mmap_read_unlock(mm);
--			return -EBUSY;
--		}
--
- 		locked = true;
- 		ret = hmm_range_fault_locked(range, &locked);
--		if (locked)
-+		if (locked) {
- 			mmap_read_unlock(mm);
-+			/* Only act on an expired deadline after an invalidation collision */
-+			if (ret == -EBUSY && timeout &&
-+			    time_after(jiffies, deadline))
-+				return -EBUSY;
-+		}
- 	} while (ret == -EBUSY);
- 
- 	return ret;
+--- a/.mailmap~mailmap-add-entries-for-atanas-filipov
++++ a/.mailmap
+@@ -132,6 +132,9 @@ Asahi Lina <lina+kernel@asahilina.net> <
+ Ashok Raj Nagarajan <quic_arnagara@quicinc.com> <arnagara@codeaurora.org>
+ Ashwin Chaugule <quic_ashwinc@quicinc.com> <ashwinc@codeaurora.org>
+ Asutosh Das <quic_asutoshd@quicinc.com> <asutoshd@codeaurora.org>
++Atanas Filipov <atanas.filipov@oss.qualcomm.com> <afilipov@codeaurora.org>
++Atanas Filipov <atanas.filipov@oss.qualcomm.com> <afilipov@mm-sol.com>
++Atanas Filipov <atanas.filipov@oss.qualcomm.com> <quic_afilipov@quicinc.com>
+ Atish Patra <atish.patra@linux.dev> <atishp@atishpatra.org>
+ Atish Patra <atish.patra@linux.dev> <atish.patra@wdc.com>
+ Avaneesh Kumar Dwivedi <quic_akdwived@quicinc.com> <akdwived@codeaurora.org>
 _
 
-Patches currently in -mm which might be from nitin.r.gote@intel.com are
+Patches currently in -mm which might be from atanas.filipov@oss.qualcomm.com are
 
-mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout.patch
+mailmap-add-entries-for-atanas-filipov.patch
 
