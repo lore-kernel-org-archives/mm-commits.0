@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154972;
-	b=Os3jqVRvdAD4gv0UTicapZSJ9HDM8Jaa2NPx/NGsjJ1A5DL+XRwIQtOfMGXVXL39K5Ns
-	 CHFhZssEl1/Nqp175srS4sS0Mp3WpMWnnTQXn79dNHwx0CiItgbica44GqcxbKIKNUd0v
-	 HtVOqKcEXVYpFcmMucgNxjlIyaJHQkvVUzcZc47GZhycnTOonXHvBHecqDX/Tx2bhfdRQ
-	 OAAwSmmDNWTgE0WYwPMaUpkDndI/cpM2bH6mJSscWPiLuifwcQMn/KitWgCU2edeklA3R
-	 or3lLbrQx6NVi5wCnCQaaRoA7MyEv2j0KG6oUCjPiPCUXi30citQNdCbQuZ82v6QgXw==
+	t=1796155313;
+	b=nKyjsOV6/xvuIyE+kC3FFRtC70XO1yFnxjb1vMOFk5920h7lnFfuvbKXgMz4EYHAsaJ8
+	 3mnduYrbZBltpD0H/SyWx/X3PKwYDsfgqqok/AYxXCDo2rhCaWphSuQuI8l0PFR/fPgsV
+	 UfPY5zK5/XUnXw+duU2QSYck28AAormcCwSmngWUlt1lhW6ycsoc3flrPBbQs/gqqUSap
+	 yPIo9CmbRPwzoZKR3KccuoWoLeV4QWI3c7SmU99FLh9lWiI4abm0gheIrbwziPKh7GlZC
+	 yKeeUXe1Cn0RykaIyE5MN029kfPTRYmTLNfSi2sAL5G0PvJbJ690ovXrvlsWTj82JFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154972;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=skkaQSTtPDOTLrzYDAbpgzL4Z+Czqv2QJ8pewP4xgqo=;
-	b=iExQKNKvnxUE7JKqBb1mohW5UffcL+aERrN4DGTpcYBianGvvgQc9SEx+p6Ni+QPyq3l
-	 oLdyhL5QW6kDvypLR95JWr3eTKjeK78eYI2WXIP9WQcVtWksLU6PLdL8ffuOW7ljNZ81P
-	 xWcpNEmjA6g9LiT1LAoXf89zMKz6C/1DgAfYwm77wfy1LxcWCYhMyRJiuZ1/HFAPmtGRB
-	 VpdlcoVulUINGCamF7cBvg0N8htPjwPkWiKB/nt2gaQhR5Su/+WhOfNYr4NlFjnjX6ldl
-	 FfMNP7WFKf5VQnSuWVkMwOxW+dtqVO2x3FEFVc5ijKnlsNvJ8MgeFX+pheQg6JSGI9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796155313;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=hdEVrK0irnikd4rsbWr0VQ62LPzk0o87IbQM3G3yeoE=;
+	b=uLaSVYJFL/uhBCLhvuKXe+G/GwgVmsgxj+fnDCdarWorT7lUBFkSbgCKLrX3wsGJI12V
+	 IhkpxixTGtH912bcCcR+A6jQ0Jn/jk7PPYEWwsxFv+pymhmlpgU8wpImD5YWtaEpcHexv
+	 lXCCJ5kjeSa98ZSwWb6xUWnth7SdlIsmyAGCFTki/+XL7lINCCn/Vr+YdaJZYD9hsdAE5
+	 3ZxNjHPzbmgRBGRuUeMN1rRgSr5S8PbtVldU2GIMmlD6CI2CAhQaVJZ89AXrtm2x06rG2
+	 PuGgdes4NDWwGBc79+DzrCPfduq22v35dBv1RILZ1v+/n4mjm8jGP13LMNF3dBakoNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1N9gwKC;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1yVElObl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EF2606A320
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 19:56:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 266A4606A31A
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c1N9gwKC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9FEB1F000C1;
-	Tue,  1 Dec 2026 19:56:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154971;
-	bh=skkaQSTtPDOTLrzYDAbpgzL4Z+Czqv2QJ8pewP4xgqo=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=c1N9gwKCqA9eBubnvGIVrAL+eMGzYz5YxrCA/TLP5AM6e3j3ZluO9KfLXheHlGgVL
-	 nMG5wuLlNMoH9GHEQAFbmLDi5lPdNWxZ0oimUNQowXQihuR/Ombp9DxkO989CO5fpm
-	 1Pu0K+EQTpn3yv5Tq+jNljpJVZDC0ktpErCmoo4HimlURCxt5y5X4nh4wpsR7hWzkK
-	 Bk/F+UPT4+CRRs35U8WEbDrZD32psjDE6jCm9q2r+YzjMvWDiXcsLLn+M4IDwzvq61
-	 VRP4xpJeENXasVfKU4OYeqUepo97oaxGF65A7BCcVycnXWeAvf8AqKZxy2O4m//KR2
-	 jquHgqc0tezMA==
-Message-ID: <f6101e29-d3ce-4086-8af5-bd7dfec85feb@kernel.org>
-Date: Tue, 1 Dec 2026 20:56:01 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1yVElObl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812891F000C1;
+	Tue,  1 Dec 2026 20:01:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796155312;
+	bh=hdEVrK0irnikd4rsbWr0VQ62LPzk0o87IbQM3G3yeoE=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=1yVElOblfv4SXX3ZuXJeMHCRg+5qcczL85isR2af0z0VkSvnVRxwNiUZbgAiEJ9hA
+	 pGier0+1PGy3A81iK08pFRaVsURFFQgXHbZPZ1+ExUWiBFqs7zTQ5EFgzILxX1p+Wf
+	 jKsALJRawIvklv5NvMy8R8Fr/xDVcTUXGic8XaJY=
+Date: Tue, 01 Dec 2026 12:01:52 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	stephen.smalley.work@gmail.com,shakeel.butt@linux.dev,rppt@kernel.org,
+	pfalcato@suse.de,peterz@infradead.org,paul@paul-moore.com,oleg@redhat.com,
+	nico@fluxnic.net,namhyung@kernel.org,mingo@redhat.com,mhocko@suse.com,
+	mhiramat@kernel.org,mason@kernel.org,mark.rutland@arm.com,ljs@kernel.org,
+	liam@infradead.org,jolsa@kernel.org,jannh@google.com,james.clark@linaro.org,
+	jack@suse.cz,irogers@google.com,andrii@kernel.org,
+	alexander.shishkin@linux.intel.com,adrian.hunter@intel.com,acme@kernel.org,
+	david@kernel.org,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
+References: <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
+Subject: [-] mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch removed from -mm tree
+Message-Id: <20261201200152.812891F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -50,115 +59,318 @@ List-Subscribe: <mailto:mm-commits+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: +
- mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch
- added to mm-new branch
-To: Andrew Morton <akpm@linux-foundation.org>, mm-commits@vger.kernel.org,
- vbabka@kernel.org, surenb@google.com, stephen.smalley.work@gmail.com,
- shakeel.butt@linux.dev, rppt@kernel.org, pfalcato@suse.de,
- peterz@infradead.org, paul@paul-moore.com, oleg@redhat.com,
- nico@fluxnic.net, namhyung@kernel.org, mingo@redhat.com, mhocko@suse.com,
- mhiramat@kernel.org, mason@kernel.org, mark.rutland@arm.com, ljs@kernel.org,
- liam@infradead.org, jolsa@kernel.org, jannh@google.com,
- james.clark@linaro.org, jack@suse.cz, irogers@google.com, andrii@kernel.org,
- alexander.shishkin@linux.intel.com, adrian.hunter@intel.com, acme@kernel.org
-References: <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
- <20261129022610.4C53C1F00898@smtp.kernel.org>
+
+
+The quilt patch titled
+     Subject: mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
+has been removed from the -mm tree.  Its filename was
+     mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch
+
+This patch was dropped because David is taking it
+
+------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261129022610.4C53C1F00898@smtp.kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Subject: mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
+Date: Sat, 28 Nov 2026 23:15:11 +0100
 
-On 11/29/26 03:26, Andrew Morton wrote:
-> The patch titled
->      Subject: mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
-> has been added to the -mm mm-new branch.  Its filename is
->      mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch
-> 
-> This patch will shortly appear at
->      https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset.patch
-> 
-> This patch will later appear in the mm-new branch at
->     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-> 
-> Note, mm-new is a provisional staging ground for work-in-progress
-> patches, and acceptance into mm-new is a notification for others take
-> notice and to finish up reviews.  Please do not hesitate to respond to
-> review feedback and post updated versions to replace or incrementally
-> fixup patches in mm-new.
-> 
-> The mm-new branch of mm.git is not included in linux-next
-> 
-> If a few days of testing in mm-new is successful, the patch will me moved
-> into mm.git's mm-unstable branch, which is included in linux-next
-> 
-> Before you just go and hit "reply", please:
->    a) Consider who else should be cc'ed
->    b) Prefer to cc a suitable mailing list as well
->    c) Ideally: find the original patch on the mailing list and do a
->       reply-to-all to that, adding suitable additional cc's
-> 
-> *** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-> 
-> The -mm tree is included into linux-next via various
-> branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-> and is updated there most days
-> 
-> ------------------------------------------------------
-> From: "David Hildenbrand (Arm)" <david@kernel.org>
-> Subject: mm/memory: store the PFN of CoW PFNMAP mappings in the anon page offset
-> Date: Sat, 28 Nov 2026 23:15:11 +0100
+remap_pfn_range() and its mmap_prepare variant overwrite vm_pgoff with the
+first PFN of the range in CoW mappings, such that __vm_normal_page() can
+reliably identify CoW'ed anon folios without arch support for pte_special.
 
-I'll route this through my tree once Lorenzo is happy with #2.
+However, vm_pgoff is also exposed to user space as the file offset,
+through /proc/pid/maps, /proc/pid/smaps, PROCMAP_QUERY, PERF_RECORD_MMAP
+and the NT_FILE note of core dumps, whereas /proc/pid/pagemap only
+reports PFNs to CAP_SYS_ADMIN.
 
--- 
-Cheers,
+Consequently, such mappings can leak physical addresses to user space. In
+particular, since commit 8be71e1ba093 ("selinux: mark status and policy
+inodes as immutable, drop status mmap write checks"), a MAP_PRIVATE
+mapping of /sys/fs/selinux/status can leak PFNs that way.
 
-David
+We don't want to expose the PFNs of mapped pages to user space.
+
+Now that we have the anon page offset per VMA, let's fix it by storing
+the PFN in there instead. That value is never exported to user space.
+
+We already handle the anon page offset properly during VMA splits etc.
+Only copy_vma() must be taught to not reset it for unmergeable VMAs,
+which includes any PFNMAP mappings.
+
+This has medium urgency. Do not CC stable, as backports would be tricky
+either way and not worth it.
+
+Link: https://patch.msgid.link/20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org
+Fixes: 8be71e1ba093 ("selinux: mark status and policy inodes as immutable, drop status mmap write checks")
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: Ian Rogers <irogers@google.com>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: James Clark <james.clark@linaro.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Nicolas Pitre <nico@fluxnic.net>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Jann Horn <jannh@google.com>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: Paul Moore <paul@paul-moore.com>
+
+ fs/cramfs/inode.c               |    7 ---
+ include/linux/mm.h              |   10 +++--
+ mm/memory.c                     |   55 ++++++++++++++----------------
+ mm/vma.c                        |    6 +--
+ mm/vma.h                        |    3 -
+ tools/testing/vma/include/dup.h |    3 +
+ 6 files changed, 41 insertions(+), 43 deletions(-)
+
+--- a/fs/cramfs/inode.c~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/fs/cramfs/inode.c
+@@ -402,12 +402,7 @@ static int cramfs_physmem_mmap(struct fi
+ 	}
+ 
+ 	if (pages == vma_pages(vma)) {
+-		/*
+-		 * The entire vma is mappable. remap_pfn_range() will
+-		 * make it distinguishable from a non-direct mapping
+-		 * in /proc/<pid>/maps by substituting the file offset
+-		 * with the actual physical address.
+-		 */
++		/* The entire vma is mappable. */
+ 		ret = remap_pfn_range(vma, vma->vm_start, address >> PAGE_SHIFT,
+ 				      pages * PAGE_SIZE, vma->vm_page_prot);
+ 	} else {
+--- a/include/linux/mm.h~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/include/linux/mm.h
+@@ -1766,7 +1766,8 @@ static inline bool vma_flags_can_merge(c
+ 	 * mapping not embodied in any attribute of the VMA.
+ 	 *
+ 	 * Additionally, private (CoW) PFN maps encode the source PFN of the
+-	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
++	 * range in the anonymous page offset, which may otherwise cause
++	 * spurious merges.
+ 	 */
+ 	if (!vma_flags_is_mm_backed(flags))
+ 		return false;
+@@ -4625,8 +4626,7 @@ static inline unsigned long vma_pages(co
+  * If @vma is a MAP_PRIVATE file-backed mapping, then this returns the
+  * page offset within the file.
+  *
+- * Edge cases: nommu does not abide by these and CoW MAP_PRIVATE-pfnmap regions
+- * have their page offset set to the first PFN in the range.
++ * Edge cases: nommu does not abide by these.
+  *
+  * Returns: The page offset of the start of @vma.
+  */
+@@ -4680,6 +4680,10 @@ static inline pgoff_t vma_last_pgoff(con
+  * This value is used for tracking MAP_PRIVATE file-backed mappings by their
+  * anonymous page offset.
+  *
++ * Edge cases: unmergeable VMAs keep their anonymous page offset when moved
++ * while unfaulted, and CoW MAP_PRIVATE-pfnmap regions have it set to the
++ * first PFN in the range.
++ *
+  * Returns: The anonymous page offset of the start of @vma.
+  */
+ static inline pgoff_t vma_start_anon_pgoff(const struct vm_area_struct *vma)
+--- a/mm/memory.c~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/mm/memory.c
+@@ -687,10 +687,11 @@ static void print_bad_pte(struct vm_area
+  *
+  * The way we recognize COWed pages within VM_PFNMAP mappings is through the
+  * rules set up by "remap_pfn_range()": the vma will have the VM_PFNMAP bit
+- * set, and the vm_pgoff will point to the first PFN mapped: thus every special
+- * mapping will always honor the rule
++ * set, and the anonymous page offset will point to the first PFN mapped: thus
++ * every special mapping will always honor the rule
+  *
+- *	pfn_of_page == vma->vm_pgoff + ((addr - vma->vm_start) >> PAGE_SHIFT)
++ *	pfn_of_page == vma_start_anon_pgoff(vma) +
++ *		       ((addr - vma->vm_start) >> PAGE_SHIFT)
+  *
+  * And for normal mappings this is false.
+  *
+@@ -745,13 +746,11 @@ static inline struct page *__vm_normal_p
+ 				if (!pfn_valid(pfn))
+ 					return NULL;
+ 			} else {
+-				const pgoff_t index = linear_page_index(vma, addr);
+-
+ 				/* Only CoW'ed anon folios are "normal". */
+-				if (pfn == index)
+-					return NULL;
+ 				if (!vma_is_cow_mapping(vma))
+ 					return NULL;
++				if (pfn == linear_anon_page_index(vma, addr))
++					return NULL;
+ 			}
+ 		}
+ 
+@@ -3217,22 +3216,17 @@ static inline int remap_p4d_range(struct
+ 	return 0;
+ }
+ 
+-static int get_remap_pgoff(bool is_cow, unsigned long addr,
+-		unsigned long end, unsigned long vm_start, unsigned long vm_end,
+-		unsigned long pfn, pgoff_t *vm_pgoff_p)
++static int check_cow_pfnmap_range(unsigned long addr, unsigned long end,
++		unsigned long vm_start, unsigned long vm_end)
+ {
+ 	/*
+ 	 * There's a horrible special case to handle copy-on-write
+ 	 * behaviour that some programs depend on. We mark the "original"
+-	 * un-COW'ed pages by matching them up with "vma->vm_pgoff".
+-	 * See vm_normal_page() for details.
++	 * un-COW'ed pages by matching them up with the anonymous page
++	 * offset. See vm_normal_page() for details.
+ 	 */
+-	if (is_cow) {
+-		if (addr != vm_start || end != vm_end)
+-			return -EINVAL;
+-		*vm_pgoff_p = pfn;
+-	}
+-
++	if (addr != vm_start || end != vm_end)
++		return -EINVAL;
+ 	return 0;
+ }
+ 
+@@ -3370,17 +3364,18 @@ int remap_pfn_range_prepare(struct vm_ar
+ 	const struct mmap_action *action = &desc->action;
+ 	const unsigned long start = action->remap.start;
+ 	const unsigned long end = start + action->remap.size;
+-	const unsigned long pfn = action->remap.start_pfn;
+ 	const bool is_cow = vma_desc_is_cow_mapping(desc);
+ 	int err;
+ 
+ 	if (!range_in_vma_desc(desc, start, end))
+ 		return -EFAULT;
+ 
+-	err = get_remap_pgoff(is_cow, start, end, desc->start, desc->end, pfn,
+-			      &desc->pgoff);
+-	if (err)
+-		return err;
++	if (is_cow) {
++		err = check_cow_pfnmap_range(start, end, desc->start,
++					     desc->end);
++		if (err)
++			return err;
++	}
+ 
+ 	vma_desc_set_flags_mask(desc, VMA_REMAP_FLAGS);
+ 	return 0;
+@@ -3394,11 +3389,13 @@ static int remap_pfn_range_prepare_vma(s
+ 	const bool is_cow = vma_is_cow_mapping(vma);
+ 	int err;
+ 
+-	err = get_remap_pgoff(is_cow, addr, end, vma->vm_start, vma->vm_end,
+-			      pfn, &vma->vm_pgoff);
+-	if (err)
+-		return err;
+-
++	if (is_cow) {
++		err = check_cow_pfnmap_range(addr, end, vma->vm_start,
++					     vma->vm_end);
++		if (err)
++			return err;
++		vma_set_anon_pgoff(vma, pfn);
++	}
+ 	vma_set_flags_mask(vma, VMA_REMAP_FLAGS);
+ 	return 0;
+ }
+@@ -3436,6 +3433,8 @@ int remap_pfn_range_complete(struct vm_a
+ 	const unsigned long size = action->remap.size;
+ 	const pgprot_t prot = action->remap.pgprot;
+ 
++	if (vma_is_cow_mapping(vma))
++		vma_set_anon_pgoff(vma, pfn);
+ 	return do_remap_pfn_range(vma, start, pfn, size, prot);
+ }
+ 
+--- a/mm/vma.c~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/mm/vma.c
+@@ -2006,10 +2006,10 @@ struct vm_area_struct *copy_vma(struct v
+ 	VMG_VMA_STATE(vmg, &vmi, NULL, vma, addr, addr + len);
+ 
+ 	/*
+-	 * If a vma has not yet been faulted, update its anonymous pgoff to
+-	 * match the new location to increase its chance of merging.
++	 * If a vma has not yet been faulted and can merge, update its anonymous
++	 * pgoff to match the new location to increase its chance of merging.
+ 	 */
+-	if (!vma_has_anon_rmap(vma)) {
++	if (!vma_has_anon_rmap(vma) && vma_can_merge(vma)) {
+ 		anon_pgoff = addr >> PAGE_SHIFT;
+ 
+ 		if (vma_is_anonymous(vma)) {
+--- a/mm/vma.h~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/mm/vma.h
+@@ -290,8 +290,7 @@ static inline void assert_sane_pgoff(str
+ 		return;
+ 	/*
+ 	 * File-backed VMAs have arbitrary page offset (either page offset into
+-	 * file or for pfnmap the PFN of the start of the range or drivers may
+-	 * set arbitrary page offset).
++	 * file or drivers may set arbitrary page offset).
+ 	 */
+ 	if (!vma_is_anonymous(vma))
+ 		return;
+--- a/tools/testing/vma/include/dup.h~mm-memory-store-the-pfn-of-cow-pfnmap-mappings-in-the-anon-page-offset
++++ a/tools/testing/vma/include/dup.h
+@@ -1741,7 +1741,8 @@ static inline bool vma_flags_can_merge(c
+ 	 * mapping not embodied in any attribute of the VMA.
+ 	 *
+ 	 * Additionally, private (CoW) PFN maps encode the source PFN of the
+-	 * range in vma->vm_pgoff, which may otherwise cause spurious merges.
++	 * range in the anonymous page offset, which may otherwise cause
++	 * spurious merges.
+ 	 */
+ 	if (!vma_flags_is_mm_backed(flags))
+ 		return false;
+_
+
+Patches currently in -mm which might be from david@kernel.org are
+
+mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent.patch
+mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
+mm-userfaultfd-prevent-poison-marker-loss.patch
+mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
+mm-hugetlb-account-temporary-folios-separately.patch
+mm-hugetlb-account-temporary-folios-separately-fix.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
+mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
+mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+mm-userfaultfd-reject-dax-mappings.patch
+uprobes-skip-mappings-not-managed-by-core-mm.patch
+mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
+mm-memfd-mark-new-hugetlb-folios-migratable.patch
+mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
+hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
+mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
+
