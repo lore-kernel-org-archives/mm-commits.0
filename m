@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102718;
-	b=ZOsCK736kKoCoLB40a2JiAkkYi2Fzgn3FyLfpnDzLkK+LShMnl+0Pi1nG8ZqXqrzJ21O
-	 xjgVLBeNbmzrM3Y7cexH47BFG0dQouCkpWtQNIelXJKQ8WxUiU92jSAX4z1n5nTA5LPH+
-	 anw7DhnPyFtdleqQKjPF5ZLNUztBAmgOx0ZKrFoOIhOZ789cD4/kfNjdmRdpyW4enu+2x
-	 maR2FocEoccQxN3LI66T6qNIhP46x5s2m3+C+fzhLEOD9ZONkkjI0g/1Phbx36wr83HQM
-	 1duTUWXb/XZulS1n4cHQPQaq94+c9rtcxu8XyQmBxqaez6uAdpFHcuc7P2E52HONqbg==
+	t=1796104343;
+	b=ou2w7/+3bWXnclHK1KtxT2ZdLXs/SJwJyAIAyzypWDgPa2vTaiiFWV2Frezh+3ZHORN+
+	 C+ftkKcO/bFrKWsd09z+EdnYXEqufE3cMmef7eZK2YpgmadAc+7aW2NvzT9aP0r+NtE0j
+	 mCLe0RevDgzz9glHi1hCSkBGbhZeW1Em/gEUUWRubOdUY7uFHpei118A9Rm5SdLVFTn4i
+	 DF8ejyjjdN4HE6vBepxtFZIJQIk3Sgu4fOXELY0yhWkw9IuS66393waYZMCHEGBu8266T
+	 4p+xcnbYVG4YNyUgWIvd6XGWq0tdraXa3nu/IvR1C2VgLgKEJscBlFu/NX/HfF+UroA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104343;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=iWgBWUYNCP6s9KwKHXIHnyHbhwknrklo3ybSsZJbNiI=;
-	b=Bkwljkk/0XbmvtbVGGlQbYW5+4eqWtpecUKvRQzWZ8k98bSafdVE8iB7hzmqpUjn+w/n
-	 iXZtLMl/mI6mlJtBREvg7K840FP35dYWGQKp+h8aK61nNgDy9Gn9K9aP3eVG9jYgWroV7
-	 SkywgRaoNlVb7SjAIWQkdpgntSsNI5OZ/GWmhzxQlNvbtPSlP6MwoR82Vr/piPwJqqx9J
-	 irUcSIpenO8bY6lkIsrVFpEY6t58TNiv8hBx8zuvyXb+KUXq8h/y1wbElGNQVNsmezIX2
-	 a5Ykec+fXc3VWz6MWpVJwH3eNy+gv79Vf2FhBABGYbcVar0zrvcDaHMRPRB8fxaVpHQ==
+	bh=BcOFn5c11s7ueFKXBbLqUFZDVffBDWcG9V0W8ntVHS0=;
+	b=lnu7v0l1jNApVClStxU7r2/JNT1QlFCHeWoZ2JJ6W0u6c5Bv1V5tNb/17LffTzehWtPm
+	 szsNewsWkojPHtzqu8UGhGk/mZzQxwHqHHIYv5w9dBJZ9SIHw1n55FTsx/aRh2TY0E084
+	 eR5NaacFcJA+YS6z+lT128+NJAKQ/ZK7RsdGf93NYmznXXwUIT7R7ZtD1dWb+qEENf8zk
+	 7L7oXNaLPcW0rQbSjqv/5xdqpEhQ/gihdSxTLIJcmVTgx8JiztEzqaqmITaYpeYsWeCyM
+	 ONSTRPAixB/CJDnCMO246ZcKsiEVN6W8JgifJqriUkkLd7Rcn1BN2B0xY6h71AyodZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kAgLCMCc;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PyhaxABQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBC7606A325
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 05:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D5A4606A31A
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 05:52:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kAgLCMCc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2CA1F000C1;
-	Tue,  1 Dec 2026 05:25:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PyhaxABQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9490A1F00893;
+	Tue,  1 Dec 2026 05:52:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796102718;
-	bh=iWgBWUYNCP6s9KwKHXIHnyHbhwknrklo3ybSsZJbNiI=;
+	d=linux-foundation.org; s=korg; t=1796104342;
+	bh=BcOFn5c11s7ueFKXBbLqUFZDVffBDWcG9V0W8ntVHS0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=kAgLCMCchL3UzLIviit9WJeMpoHp0Wm+ZgzO3HA2wLo+MUedaJg8pNqYjaXo0nnwu
-	 WxpjPQIGHIt/2Q1oVHX4BQEpESho4QQE8voK2XOOvb28Qw31bN+Is935L5uBMUco9g
-	 4++YxKfmNz/o/4QWIvAGFMF78/FuScvgTL0pJMp4=
-Date: Mon, 30 Nov 2026 21:25:17 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,willy@infradead.org,
-	vbabka@kernel.org,usama.arif@linux.dev,surenb@google.com,
-	shakeel.butt@linux.dev,ryan.roberts@arm.com,roman.gushchin@linux.dev,
-	nico.pache@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
-	liam@infradead.org,lance.yang@linux.dev,kas@kernel.org,hannes@cmpxchg.org,
-	escape@deepseek.com,dev.jain@arm.com,david@kernel.org,
-	brendan.jackman@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	daejun7.park@samsung.com,akpm@linux-foundation.org
+	b=PyhaxABQGsw0f6mZ7rX9hXN56pOkX3UUaYZi3GSJw8bXDOPeZUKfzeil1b4nYazR9
+	 D0Fd12j/UQppbxaZ3D5rKrY0B3PVDW3hT2oRvr5pz+u7QrDipewBZ7eQUsfwGM2y4O
+	 du+2fkzHqk2DGzVrvm1D/3OCNoW2cphrGMlQC/rk=
+Date: Mon, 30 Nov 2026 21:52:22 -0800
+To: mm-commits@vger.kernel.org,yosry@kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
+	littleswimmingwhale@gmail.com,hannes@cmpxchg.org,mingyu.he@shopee.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261104-kpagecgroup-split-v1-2-f70e947fec85@samsung.com>
-References: <20261104-kpagecgroup-split-v1-2-f70e947fec85@samsung.com>
-Subject: + mm-page_owner-also-check-pagetail-before-reading-memcg_data.patch added to mm-new branch
-Message-Id: <20261201052518.4C2CA1F000C1@smtp.kernel.org>
+In-Reply-To: <20261112041348.66915-1-mingyu.he@shopee.com>
+References: <20261112041348.66915-1-mingyu.he@shopee.com>
+Subject: + mm-bpf-always-flush-memcg-stats-when-explicitly-requested.patch added to mm-new branch
+Message-Id: <20261201055222.9490A1F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,12 +57,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/page_owner: also check PageTail before reading memcg_data
+     Subject: mm/bpf: always flush memcg stats when explicitly requested
 has been added to the -mm mm-new branch.  Its filename is
-     mm-page_owner-also-check-pagetail-before-reading-memcg_data.patch
+     mm-bpf-always-flush-memcg-stats-when-explicitly-requested.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-page_owner-also-check-pagetail-before-reading-memcg_data.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-bpf-always-flush-memcg-stats-when-explicitly-requested.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -95,69 +91,126 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Daejun Park <daejun7.park@samsung.com>
-Subject: mm/page_owner: also check PageTail before reading memcg_data
-Date: Wed, 04 Nov 2026 18:59:09 +0900
+From: Runli <mingyu.he@shopee.com>
+Subject: mm/bpf: always flush memcg stats when explicitly requested
+Date: Thu, 12 Nov 2026 12:13:48 +0800
 
-print_page_owner_memcg() loads memcg_data before it tests PageTail().  In
-the first tail page, memcg_data holds the folio's _nr_pages.  A split can
-make the page a folio between the two loads.  The stale _nr_pages then
-passes the PageTail() test and is used as an objcg pointer.
+memcg_rstat_updated() stops walking the ancestors when a memcg exceeds
+the flush threshold. A concurrent flush can leave an ancestor below the
+threshold, so the early exit prevents it from receiving further updates.
 
-__split_folio_to_order() stores memcg_data before the smp_wmb() that
-precedes clear_compound_head().  Also test PageTail() before the load,
-with a paired smp_rmb().  Keep the test after the load for a page that
-becomes a tail in between.
+Consider root and leaf on a 4-CPU system, with a threshold of 256.
+CPU 0 is flushing another CPU's stats after CPU 1's stats have already
+been flushed. The counts below are shared stats_updates counters:
 
-Link: https://patch.msgid.link/20261104-kpagecgroup-split-v1-2-f70e947fec85@samsung.com
-Fixes: 4996fc547f5b ("mm: let _folio_nr_pages overlay memcg_data in first tail page")
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+  CPU 0 (root flush)                CPU 1 (leaf updates)
+  ------------------               --------------------
+  clear leaf->stats_updates
+                                   add 64 to leaf and root
+  clear root->stats_updates
+  finish flush
+                                   leaf = 64, root = 0
+                                   4 more batches of 64:
+                                     leaf = 320, root = 256
+                                   next update:
+                                     leaf > threshold
+                                     break; root is not updated
+
+Root remains at the threshold, which is insufficient to trigger a flush,
+while further leaf updates keep taking the early exit. The periodic
+forced flush restores progress, but until then the root's aggregated
+statistics can fall far behind. For example, page cache grows at rate of
+1 GiB/s, a two-second wait can leave the reported usage about 2 GiB below
+the actual usage.
+
+Make bpf_mem_cgroup_flush_stats() force a flush without waiting for the
+periodic flusher, while preserving the memcg flush bookkeeping.
+
+Link: https://patch.msgid.link/20261112041348.66915-1-mingyu.he@shopee.com
+Signed-off-by: Runli <mingyu.he@shopee.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Cc: Tao Yi <escape@deepseek.com>
+Suggested-by: Shakeel Butt <shakeel.butt@linux.dev>
+Link: https://lore.kernel.org/all/avKy9oMwDRjKjfzm@linux.dev/
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Muchun Song <muchun.song@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
+Cc: Yosry Ahmed <yosry@kernel.org>
+Cc: <littleswimmingwhale@gmail.com>
 
- mm/page_owner.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ include/linux/memcontrol.h |    5 +++++
+ mm/bpf_memcontrol.c        |    5 +++--
+ mm/memcontrol.c            |   17 +++++++++++++++++
+ 3 files changed, 25 insertions(+), 2 deletions(-)
 
---- a/mm/page_owner.c~mm-page_owner-also-check-pagetail-before-reading-memcg_data
-+++ a/mm/page_owner.c
-@@ -564,6 +564,13 @@ static inline int print_page_owner_memcg
- 	char name[80];
+--- a/include/linux/memcontrol.h~mm-bpf-always-flush-memcg-stats-when-explicitly-requested
++++ a/include/linux/memcontrol.h
+@@ -975,6 +975,7 @@ void mod_memcg_lruvec_state(struct lruve
+ 			    enum node_stat_item idx, int val);
  
- 	rcu_read_lock();
-+	if (PageTail(page))
-+		goto out_unlock;
-+	/*
-+	 * Order the memcg_data load after the PageTail() load. Pairs with
-+	 * smp_wmb() in __split_folio_to_order().
-+	 */
-+	smp_rmb();
- 	memcg_data = READ_ONCE(page->memcg_data);
- 	if (!memcg_data || PageTail(page))
- 		goto out_unlock;
+ void mem_cgroup_flush_stats(struct mem_cgroup *memcg);
++void mem_cgroup_flush_stats_force(struct mem_cgroup *memcg);
+ void mem_cgroup_flush_stats_ratelimited(struct mem_cgroup *memcg);
+ 
+ void mod_lruvec_kmem_state(void *p, enum node_stat_item idx, int val);
+@@ -1441,6 +1442,10 @@ static inline void mem_cgroup_flush_stat
+ {
+ }
+ 
++static inline void mem_cgroup_flush_stats_force(struct mem_cgroup *memcg)
++{
++}
++
+ static inline void mem_cgroup_flush_stats_ratelimited(struct mem_cgroup *memcg)
+ {
+ }
+--- a/mm/bpf_memcontrol.c~mm-bpf-always-flush-memcg-stats-when-explicitly-requested
++++ a/mm/bpf_memcontrol.c
+@@ -154,11 +154,12 @@ __bpf_kfunc unsigned long bpf_mem_cgroup
+  * bpf_mem_cgroup_flush_stats - Flush memory cgroup's statistics
+  * @memcg: memory cgroup
+  *
+- * Propagate memory cgroup's statistics up the cgroup tree.
++ * Flush the memory cgroup subtree and propagate its statistics up the cgroup
++ * tree, regardless of the number of pending updates.
+  */
+ __bpf_kfunc void bpf_mem_cgroup_flush_stats(struct mem_cgroup *memcg)
+ {
+-	mem_cgroup_flush_stats(memcg);
++	mem_cgroup_flush_stats_force(memcg);
+ }
+ 
+ /**
+--- a/mm/memcontrol.c~mm-bpf-always-flush-memcg-stats-when-explicitly-requested
++++ a/mm/memcontrol.c
+@@ -824,6 +824,23 @@ void mem_cgroup_flush_stats(struct mem_c
+ 	__mem_cgroup_flush_stats(memcg, false);
+ }
+ 
++/**
++ * mem_cgroup_flush_stats_force - unconditionally flush memory cgroup statistics
++ * @memcg: root of the subtree to flush, or NULL for the root memory cgroup
++ *
++ * Flush the statistics regardless of the number of pending updates.
++ */
++void mem_cgroup_flush_stats_force(struct mem_cgroup *memcg)
++{
++	if (mem_cgroup_disabled())
++		return;
++
++	if (!memcg)
++		memcg = root_mem_cgroup;
++
++	__mem_cgroup_flush_stats(memcg, true);
++}
++
+ void mem_cgroup_flush_stats_ratelimited(struct mem_cgroup *memcg)
+ {
+ 	/* Only flush if the periodic flusher is one full cycle late */
 _
 
-Patches currently in -mm which might be from daejun7.park@samsung.com are
+Patches currently in -mm which might be from mingyu.he@shopee.com are
 
-mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio.patch
-mm-page_owner-also-check-pagetail-before-reading-memcg_data.patch
+mm-bpf-always-flush-memcg-stats-when-explicitly-requested.patch
 
