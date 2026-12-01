@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160424;
-	b=lYL1gW6NXFWeU1X0XNHzzLIUfutFVcXW9KBQha75VV+yr62ZWMvpt71r+DyXgIW0AK/W
-	 v/3amuvC4WzCyk5k0wBh9GOFtmMXDBsEvdMFcTRUH82tZxVm8Ig9AZJ0QHA6gpjIGYOV0
-	 13203EOlrKv5cSvEKWrIfcIEnuY2mazpJSTuOOq4W0AOk3mFgs1G+P+PkeVtCwX3PHwiP
-	 IlOUtxcsYFV53ASRDFq5TksskgFUWJkfZfCeYzbo32pDhqXfXf2mGGVZ+8aLpvgMYVGFN
-	 yAt5DzCUkXPzHBKYF1aAY+NoOQSZurKaHhRDcrGeDuwrgCgEZcfPt8K63ign4vVRljA==
+	t=1796160426;
+	b=HPk6A0Eh29oeK82SBPl63o7siibNeb+tb7VoQmrDttoUmU7YKcBGxsN3dMVLQHVvcIHZ
+	 5pGjmQzrCMYBVix8TGo+QToKQ3nh/di6QXu44HOdzAiBmkIhMRwccSlEwKGz+OmF2F2Pw
+	 TlibJFuJ/key4JlQjQOwB3Qpi1hXMEnHNhwFUaspHdA/Cq/uiQ4BBNWLOXlNYkJSqaauL
+	 doCK+ghvILoTAY6MVU2yCwLArfEOJ6mv7rO2XZuHO8AAQuOJog42C7nEnF6rMld8+wLYV
+	 YGjd4sVa28Nty5l5t6Mf7yumF5FmG5cP8TTIbWFEJo/ZiINygOuU2qEMRPctUYwf2Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160426;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=z1DzM4hst8wVqNtEvKWTmqHY2WENyMnqhwidS5gYeAY=;
-	b=s8EUstjE1YxPHaqLCUIKdJYG16OFYb/dX7JQgTyphy4sdYBjl+/w0L3N4luc4zOpsNnG
-	 bblWDS2eWyn/3a7UmLcMzFICKYDeu5U3tFVAodji6xc0tZ+2D2jJpudAWHmnYXtHrhuv+
-	 Um/7H0q0R6Vce4j2qlFJJOitrLlld0p6gEsuXkmdLaNcdCvQeSbn6knFZ3qVmLhY8TUys
-	 zjNks3O2nzFAgggH9wjfj2P8JHy+Fq335coy13Zcl04hVTmF0UAsE9WDmGO08RnRgDPxL
-	 mcgy6B/ZzZ4JgR4INhmxVSg3X20FL8D9C8Gff3JEgJAislJTDMGhcYwf+BhYVUNB1Kg==
+	bh=AUdooNPhXgxiAb+ArRIzpJ9ducMgkD3YRDQ7RqHE0CQ=;
+	b=Vh+V38qEyuSj4+fUdOwVKrkOT9iNke7VBUekqEKk2iHg7w7Hm3rGrPzVuYUNh6e3B6Rg
+	 EmsZurYEyxnR9vmbQXphy4RVckjpvoJ16RPoVNex2FszDKfxfIlHz04AVX+BUhykG9uho
+	 pEuB3+ZQCWksbtJh7a9TE7M2GHFxgw4NxtceJxSztY8oZ8xTsWIPNIJsFKZBxh8iLtpG6
+	 DB1zi1GGeUM6X7PyXA2K9acEGUWuYDydiPr8l++ndiy/o2jzEm9HC6+iVNNdbQGCujnu2
+	 rEAHGs316/iAxrirm6/6FtrGyQWIXSqloCKF7xGfzyQWwuoMB3NRrCrs1mcdtDmhjhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uVJ21yDZ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="uEGYQAL/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08513606A31A
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 21:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8D1606A32F
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 21:27:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uVJ21yDZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3B0A1F000C1;
-	Tue,  1 Dec 2026 21:27:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uEGYQAL/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0303F1F0089F;
+	Tue,  1 Dec 2026 21:27:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796160423;
-	bh=z1DzM4hst8wVqNtEvKWTmqHY2WENyMnqhwidS5gYeAY=;
+	d=linux-foundation.org; s=korg; t=1796160426;
+	bh=AUdooNPhXgxiAb+ArRIzpJ9ducMgkD3YRDQ7RqHE0CQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=uVJ21yDZWG42otfInW0zHFan3xohGKu3BHtcEdcjbolzmKYvUU5MSwDPOG8iVpOdO
-	 R8B6O6TxABuZwiKFgRtcqfnYq2685PKxryZEGLmzPIHf03YK0wUneYUfFyJ99ETkyy
-	 ku2iHfne5oCb2UE4iR4sTtPFeUOgXURCzSJraSsw=
-Date: Tue, 01 Dec 2026 13:27:03 -0800
+	b=uEGYQAL/Xzm9E+AMIfw+ZdU3E2hWQXfJH3OFx5xEiI20CG1aKei7//L9eql/P8C5J
+	 GxZ980M43fTf+ydcFJUgjeIZlTIlMp2S8piaXuqYpxMo7zG8VcKiLaWRc7yH1630dK
+	 PW3cl7MYmSQ3aY6x+LBfBctvSWlX+ZD/LeL3oKog=
+Date: Tue, 01 Dec 2026 13:27:05 -0800
 To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
 	osalvador@suse.de,nobody@kernel.org,lance.yang@linux.dev,david@kernel.org,
 	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201095840.3034368-6-songmuchun@bytedance.com>
-References: <20261201095840.3034368-6-songmuchun@bytedance.com>
-Subject: + mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch added to mm-new branch
-Message-Id: <20261201212703.A3B0A1F000C1@smtp.kernel.org>
+In-Reply-To: <20261201095840.3034368-7-songmuchun@bytedance.com>
+References: <20261201095840.3034368-7-songmuchun@bytedance.com>
+Subject: + mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch added to mm-new branch
+Message-Id: <20261201212706.0303F1F0089F@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb_vmemmap: drop obsolete restore refcount warning
+     Subject: mm/vmemmap-optimization: centralize the vmemmap optimization support check
 has been added to the -mm mm-new branch.  Its filename is
-     mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
+     mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -91,31 +91,19 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/hugetlb_vmemmap: drop obsolete restore refcount warning
-Date: Tue, 01 Dec 2026 17:58:39 +0800
+Subject: mm/vmemmap-optimization: centralize the vmemmap optimization support check
+Date: Tue, 01 Dec 2026 17:58:40 +0800
 
-Commit bd225530a4c7 ("mm/hugetlb_vmemmap: fix race with speculative
-PFN walkers") added this warning alongside RCU protection that
-serialized page_ref_add_unless() against HVO remapping. The zero head
-refcount was part of that protocol while the vmemmap was folded or
-unfolded.
+Whether vmemmap optimization is supported depends on both the configuration
+and struct page having a power-of-two size. Open-coding this condition
+in several places makes the support contract easy to duplicate.
 
-That RCU protection was later removed by commit 32c440d67e6c ("mm:
-drop fake head checks") and commit 01b1d0ffb6f7 ("hugetlb: remove
-VMEMMAP_SYNCHRONIZE_RCU"). Commit 0120a603afad
-("mm/hugetlb_vmemmap: map the shared tail page writable") now handles
-the original race by allowing a late cmpxchg to fail safely against
-the zero refcount on the shared tail page.
+Express this contract once in vmemmap_optimization_supported(). Make the
+existing checks use it.
 
-The head folio refcount no longer participates in this protection.
-Drop the stale warning from the restore path.
+No functional change intended.
 
-The matching warning in the optimize path remains necessary because
-that path copies the head struct page. A zero refcount prevents
-concurrent users from acquiring a reference and writing to it during
-the copy. Document this requirement at the warning.
-
-Link: https://patch.msgid.link/20261201095840.3034368-6-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261201095840.3034368-7-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
@@ -125,31 +113,73 @@ Cc: David Hildenbrand <david@kernel.org>
 Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: nobody <nobody@kernel.org>
 
- mm/hugetlb_vmemmap.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ include/linux/page-flags.h           |   10 ++++++----
+ include/linux/vmemmap-optimization.h |   14 +++-----------
+ 2 files changed, 9 insertions(+), 15 deletions(-)
 
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning
-+++ a/mm/hugetlb_vmemmap.c
-@@ -348,6 +348,11 @@ static int vmemmap_optimize_folio(const
+--- a/include/linux/page-flags.h~mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check
++++ a/include/linux/page-flags.h
+@@ -193,6 +193,11 @@ enum pageflags {
+ #define PAGEFLAGS_MASK		((1UL << NR_PAGEFLAGS) - 1)
  
- 	rwsem_assert_held(&vmemmap_remap_rwsem);
+ #ifndef __GENERATING_BOUNDS_H
++static __always_inline bool vmemmap_optimization_supported(void)
++{
++	return IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION) &&
++	       is_power_of_2(sizeof(struct page));
++}
  
-+	/*
-+	 * The refcount must remain zero to prevent concurrent users from
-+	 * acquiring a reference and writing to the head struct page while it
-+	 * is copied during remapping.
-+	 */
- 	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
+ /*
+  * For tail pages, if the size of struct page is power-of-2 ->compound_info
+@@ -210,10 +215,7 @@ static __always_inline bool compound_inf
+ 	 * but it requires validating that struct pages are naturally aligned
+ 	 * for all orders up to the MAX_FOLIO_ORDER, which can be tricky.
+ 	 */
+-	if (!IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION))
+-		return false;
+-
+-	return is_power_of_2(sizeof(struct page));
++	return vmemmap_optimization_supported();
+ }
  
- 	if (!vmemmap_optimizable_order(folio_order(folio)))
-@@ -408,7 +413,6 @@ static int __hugetlb_vmemmap_restore_fol
- 	int ret;
+ static __always_inline unsigned long _compound_head(const struct page *page)
+--- a/include/linux/vmemmap-optimization.h~mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check
++++ a/include/linux/vmemmap-optimization.h
+@@ -21,9 +21,7 @@
+  * HVO which is only active if the size of struct page is a power of 2.
+  */
+ #define MAX_FOLIO_VMEMMAP_ALIGN					\
+-	(IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION) &&		\
+-	 is_power_of_2(sizeof(struct page)) ?			\
+-	 MAX_FOLIO_NR_PAGES * sizeof(struct page) : 0)
++	(vmemmap_optimization_supported() ? MAX_FOLIO_NR_PAGES * sizeof(struct page) : 0)
  
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
--	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
+ /* The number of retained vmemmap pages with HVO enabled. */
+ #define VMEMMAP_OPTIMIZATION_PAGES		1
+@@ -33,10 +31,7 @@
  
- 	if (!folio_test_hugetlb_vmemmap_optimized(folio))
- 		return 0;
+ static inline bool vmemmap_optimizable_order(unsigned int order)
+ {
+-	if (!IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION))
+-		return false;
+-
+-	if (!is_power_of_2(sizeof(struct page)))
++	if (!vmemmap_optimization_supported())
+ 		return false;
+ 
+ 	return order >= VMEMMAP_OPTIMIZATION_MIN_ORDER;
+@@ -115,10 +110,7 @@ static inline bool vmemmap_optimizable_p
+ {
+ 	const unsigned long nr_pages = 1UL << order;
+ 
+-	if (!IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION))
+-		return false;
+-
+-	if (!is_power_of_2(sizeof(struct page)))
++	if (!vmemmap_optimization_supported())
+ 		return false;
+ 
+ 	return (pfn & (nr_pages - 1)) >= VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
