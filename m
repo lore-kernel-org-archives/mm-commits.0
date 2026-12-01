@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796089256;
-	b=AemJIw+yanSKe+2GTIP3LvHgnhLQxj/UyL7K/N3YV/fBDGRdtRMQK6Yi9cBNPXZXlpIN
-	 Oq1hL0qWuHnAWiYeUjMcxJ7Hdi6xgVKQeg+rh1IYnu4ydDjc+xIctCfT4ta0mfc04QE+L
-	 sHkZcYJeI5Tl+8SvvQcu2+LX53bFmf1ffQ/ST62vs+KOpVmDp3bZVjeGmIkRMeqoTITfJ
-	 MKDfYiH+VqmnrF3HUPUcZqN5mXGKFj7lRH+nQ+LD+FE1tNxPDFaWcSLFbqpZBd5BmdowE
-	 fdzBOtVbcOi/sF+2urczEPhNhuWI8v9e8gE1Vk30dcETlXj5/wyUldEyS/x1EKpjl9g==
+	t=1796089258;
+	b=svOTvrii6XhuoTEaonx2gOjtoK5NKAXB5wxX3joQ1K1zcBfDBnHUuR0l55aWxJDSKw7H
+	 qw7v8AdVwO6x8zbR0B7NUVytttviAl68g+uPrfSAxN4vnOhYlx8AfWS/86VJwlUbaT3pH
+	 Vetau0zlQBwRKNqG/03zTQj5fAI8lC/tZGw6z/mNUEbCHLN/H3BCXjYfrOYU6G+HckIYT
+	 KxGQUROa/JbJDndsbU1UFyUWCmXQwelnKvH1pvGWTk4DCcM5tNqv52zaQimHWCvP4uTDh
+	 LUmHXFObLGvKpzIgGXLmbGm5KgWvG/RQ6abGE+3eCzNeIW1m8ssoD8GyeVjSh5CWoug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796089256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796089258;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=kkzh5bvjkItMwzbnVFRU9wqTWgvc+LvP/oUDdelltfI=;
-	b=iZr5WX5wV3Z6tD0Um6w3ifJoqRZVliseq+F4ka6zyVSlNub8V3VTGoF+E6Ps1I9ahYPR
-	 zYj35j3NIKBp4iN7edflT+iay2QYb2gvt3PLPnwBZKAh0V+XL+dj6r3HQ+g5Ifi1Tk9bm
-	 DcIhwQtsI2LW8Jjuy9l/fWoLp7usqXWPLxnX++eV8YGxbNfH9hZ2pM9QJ2qz1Jm4sFMbX
-	 gR9IqxMR/4lH4wmQEv/U4ycYmkPUSk9HUSsbsmVAJ25NhWxn8YuU8pqwXaHiVSpBIV6sx
-	 wvdBeXa2hcTBzkvMeHkVOvu9nkFmnM/ded1vJgUvDyH82FE3COoiCdvP6sjfjiaP+9g==
+	bh=n6FasFYs1Y4SazQwvrd72Ev9QNGSIXefEY5JG4WKhUg=;
+	b=ZVFYthMkS48nt3QuOFGxbhcc7Imt7OiJcwBBwa6HdmCnQJ4H9kCHfxUoyGnPxFT9Q2Sp
+	 1xaiUd5yFmz0l/ULvh/P7Jxrbc9RGSWN5OlV78VZFJCLmtvTsZGYMLZ6k4E+0L1JhPL58
+	 w6KVMQ60G1x9oTpeimPD4fz3/+b/sbFmNn0sjt1dlYoT9Mkzmgx4eoIbcvM3MxgiGsBEm
+	 4/JCUqZYicuu43l4eJ5OrMDdtsXlfbC8SbPerdGohu/jMBoDPNtlYRw7IkBXnceqYiML5
+	 Ufvg/b9W/PWWtXinapTZeOpZdHalTB1LPuqBjvDZIF3DVuKDeemUKbJ4NuxtEWOZ/tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EJ1YbtQI;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=e8CTeFyS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8044B606A31A
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 01:40:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1EF0606A31A
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 01:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EJ1YbtQI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF151F00893;
-	Tue,  1 Dec 2026 01:40:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=e8CTeFyS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 306BE1F000C1;
+	Tue,  1 Dec 2026 01:40:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796089256;
-	bh=kkzh5bvjkItMwzbnVFRU9wqTWgvc+LvP/oUDdelltfI=;
+	d=linux-foundation.org; s=korg; t=1796089258;
+	bh=n6FasFYs1Y4SazQwvrd72Ev9QNGSIXefEY5JG4WKhUg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=EJ1YbtQIFfQIy3TNz6bwbqt30nWY9cP1L5H9qHh2j1mdFWYw7JNg2iCcagNoUNXAV
-	 ajrh1nYHQU7jq+sFWJxTGDRDbIwDyMUODi+dGMR0YTcsgVGM/pb7zSM+iM5Q3mGIXD
-	 AfcSP63orhytoEDJjZs/T/SWuTtmcUI5eaCXnClQ=
-Date: Mon, 30 Nov 2026 17:40:55 -0800
+	b=e8CTeFySZl/65t9fme9WOWLy9XfiPMp4ULGrfMoPYsygU1CmoAuSQKJaBNtOnsibA
+	 LFX0o1cF3vNLipQv4cnOo7Pzwulh+DhwE7ntaFH3gvVIXQ2rqinq4odlvHZ8hs7d4j
+	 rMpcDHQBqaKND713Y5wInjuPuUzQwF6scHvZQ9l8=
+Date: Mon, 30 Nov 2026 17:40:57 -0800
 To: mm-commits@vger.kernel.org,simona.vetter@ffwll.ch,paulmck@kernel.org,
 	nilay@linux.ibm.com,elver@google.com,ecree@solarflare.com,
 	dhowells@redhat.com,david@davidgow.net,corbet@lwn.net,
 	andriy.shevchenko@linux.intel.com,ajordanr@google.com,zhangcoder@yeah.net,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261130032224.15372-2-zhangcoder@yeah.net>
-References: <20261130032224.15372-2-zhangcoder@yeah.net>
-Subject: + list-add-missing-empty-list-check-to-list_cut_before.patch added to mm-nonmm-unstable branch
-Message-Id: <20261201014055.EEF151F00893@smtp.kernel.org>
+In-Reply-To: <20261130032224.15372-3-zhangcoder@yeah.net>
+References: <20261130032224.15372-3-zhangcoder@yeah.net>
+Subject: + list-add-kunit-test-for-list_cut_before-empty-list-case.patch added to mm-nonmm-unstable branch
+Message-Id: <20261201014058.306BE1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: list: add missing empty list check to list_cut_before()
+     Subject: list: add KUnit test for list_cut_before() empty list case
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     list-add-missing-empty-list-check-to-list_cut_before.patch
+     list-add-kunit-test-for-list_cut_before-empty-list-case.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/list-add-missing-empty-list-check-to-list_cut_before.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/list-add-kunit-test-for-list_cut_before-empty-list-case.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -82,36 +82,18 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Ziran Zhang <zhangcoder@yeah.net>
-Subject: list: add missing empty list check to list_cut_before()
-Date: Mon, 30 Nov 2026 11:22:23 +0800
+Subject: list: add KUnit test for list_cut_before() empty list case
+Date: Mon, 30 Nov 2026 11:22:24 +0800
 
-Patch series "list: add missing empty list check to list_cut_before()", v4.
+Add a test case covering list_cut_before() with an empty head
+and an entry not on the list.  Without the empty list guard,
+the call would corrupt the head list.
 
-Patch 1 adds the missing list_empty() guard; patch 2 adds a KUnit
-test case.
-
-
-This patch (of 2):
-
-list_cut_before() lacks the list_empty() guard present in
-list_cut_position().  With an empty head, the function falls through
-to the pointer updates instead of returning early.
-
-Both helpers share the same kernel-doc wording:
-
-  'You should pass on @entry an element you know is on @head.'
-
-Nevertheless, list_cut_position() returns early for an empty head,
-and list_splice() also checks its source list before doing any
-pointer updates.  Make list_cut_before() consistent with them for
-the empty-list case.
-
-Link: https://lore.kernel.org/20261130032224.15372-1-zhangcoder@yeah.net
-Link: https://patch.msgid.link/20261130032224.15372-2-zhangcoder@yeah.net
+Link: https://patch.msgid.link/20261130032224.15372-3-zhangcoder@yeah.net
 Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: David Gow <david@davidgow.net>
+Acked-by: David Gow <david@davidgow.net>
 Cc: Paul E. McKenney <paulmck@kernel.org>
 Cc: David Howells <dhowells@redhat.com>
 Cc: Jonathan Corbet <corbet@lwn.net>
@@ -121,23 +103,43 @@ Cc: Nilay Shroff <nilay@linux.ibm.com>
 Cc: Edward Cree <ecree@solarflare.com>
 Cc: Simona Vetter <simona.vetter@ffwll.ch>
 
- include/linux/list.h |    5 +++++
- 1 file changed, 5 insertions(+)
+ lib/tests/list-test.c |   18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
---- a/include/linux/list.h~list-add-missing-empty-list-check-to-list_cut_before
-+++ a/include/linux/list.h
-@@ -555,6 +555,11 @@ static inline void list_cut_before(struc
- 				   struct list_head *head,
- 				   struct list_head *entry)
- {
-+	if (list_empty(head)) {
-+		INIT_LIST_HEAD(list);
-+		return;
-+	}
+--- a/lib/tests/list-test.c~list-add-kunit-test-for-list_cut_before-empty-list-case
++++ a/lib/tests/list-test.c
+@@ -446,6 +446,23 @@ static void list_test_list_cut_before(st
+ 	KUNIT_EXPECT_EQ(test, i, 3);
+ }
+ 
++static void list_test_list_cut_before_empty(struct kunit *test)
++{
++	LIST_HEAD(entry);
++	LIST_HEAD(head);
++	LIST_HEAD(list);
 +
- 	if (head->next == entry) {
- 		INIT_LIST_HEAD(list);
- 		return;
++	/*
++	 * entry is initialized but not on head.  With an empty head
++	 * this used to corrupt the list.
++	 */
++	list_cut_before(&list, &head, &entry);
++
++	KUNIT_EXPECT_TRUE(test, list_empty(&head));
++	KUNIT_EXPECT_TRUE(test, list_empty(&list));
++	KUNIT_EXPECT_TRUE(test, list_empty(&entry));
++}
++
+ static void list_test_list_splice(struct kunit *test)
+ {
+ 	struct list_head entries[5], *cur;
+@@ -788,6 +805,7 @@ static struct kunit_case list_test_cases
+ 	KUNIT_CASE(list_test_list_is_singular),
+ 	KUNIT_CASE(list_test_list_cut_position),
+ 	KUNIT_CASE(list_test_list_cut_before),
++	KUNIT_CASE(list_test_list_cut_before_empty),
+ 	KUNIT_CASE(list_test_list_splice),
+ 	KUNIT_CASE(list_test_list_splice_tail),
+ 	KUNIT_CASE(list_test_list_splice_init),
 _
 
 Patches currently in -mm which might be from zhangcoder@yeah.net are
