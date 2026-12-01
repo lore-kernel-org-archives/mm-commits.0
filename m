@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150900;
-	b=MW2dDZIKvfuCehdkO9eQcuvAjA8SNmijwNwGdXcgryO83xXulutXgO15raDsiSBRjvqC
-	 Ue//Smc6//5eCtQb42TcxDkn8SfuUZiqxh1ruZwWIZMYIuDuGqxC9hhcUgJ9QelJfmTRW
-	 R8GHiR4SAH1ABGuwnqGBWH1Jf7jmLAOAKVjbXqUHWuwRtDhcG1Vrhu81ez+2aau7taPGi
-	 6rL2P4RAaQajy7QX+7hFK24e22tcz4N7IjtHt3EoMtS9dH8r40VIrYKVOwQCtZTGOv7Cl
-	 bm2r9hzS0XhyK3kcgs9DD9O20YFHY2Fy01/QZvHw4oPMroyoTxIceTxBX0ieIupKDgQ==
+	t=1796150906;
+	b=QVUlrkFT44qZZ2RlzFSF4tHpHf3GPi2udt2TsRNok2kBPHU0Qw11fQGz628HWlQWN68p
+	 wvZ+G5ZMfUqBMjdNKEjUceZVCEYsLd3U0G/oUvxAkfwU5eOWZgBWhsYS8B5sYJ+ePyfvV
+	 oXtTvMlc0dszgsxhtvgdef4vO4SiqhCJOZrtSlbUNzGM/XftAwk8RRt+ZL+LvmqbAHbjb
+	 kUFzfSuhDiWeOPqLEWe4ODiJKkq6AkDu0i//jxS5gyd2mJxfHauMAQr7Tb9IUrgNtkEm6
+	 JyG9rjAllyEkV/B/9/5KKjMxJswDYYOOLSuJutasWgGUqobmAOu9w6+rqBGqBt2rxwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796150906;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=jiRzap7EdhUgeJaHM7dDVO8xuR0KuYZztYcomBXfIg0=;
-	b=vLdSKRUkJXVmyBRw4Z3p9VwRIP1NtBcShPMDeVNQFgq2M0xzXvaHlosFGTE8ZdShh3Is
-	 zu7PtgMlYYiP3LtbD11hYf15+nnvwR4QUDIgKX2Fyjj1aWGoGvdHEyOe2nA5hKNzZRuWL
-	 TJV2HrgkZp75z2tpfjDC43b8MPrwM7eod3LXSLfKdraA1tkiUPuKMZ3Bgf5WdnzvtHmFJ
-	 mEY+QKlY2YoaAgP3tKFnUAz4aQcRi5RAgzvuOwfjWYf/Xv2PTUsybkjxLUb2F88BWvqK0
-	 3+bEFgbbycN3gjuPfhaWmuqCSg903qn4QrZndgFJD1PJ5h9JO/Hx2U9gQ4LJlS8+kzQ==
+	bh=mho9Lb53SnwpvkQKZrnR0MdrU3bfFRn0/bklnOj0LzU=;
+	b=12xvdbjdkCuGLRySi76WpAJznMRLPVzxoeyU7ziK/zdpoL9PCRVRmHn5kY+PRZxkDLof
+	 eP35FY+rlDnlUziPPt+AkvldxINQhWHcp7zrewJj4t9ytqbZvIlMr87YHi7dYwNW2Zh1o
+	 OmRk8MCGASJ1UoxDgun/N36kAJN7g4Xk06cTq8w4QucBuDOnjzkhZt6nqB4G68Lwjtgm8
+	 x6UDZyAtNFUwzR0QOhGTr4rKUzsaJBPizSmOYMHEP2dbrpYcxqNiTymewod1LsYmj+3MZ
+	 qjNKNXh71/nMqYHjSIet4WHCjc2vYH/63/W7UqCnR+K6PgkM87GanW1pPjIvENqWvww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FK8Bg8Mg;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r20UvguE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42592606A320;
-	Tue,  1 Dec 2026 18:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B06606A320
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 18:48:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FK8Bg8Mg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7A1F1F000C1;
-	Tue,  1 Dec 2026 18:48:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r20UvguE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 958AE1F000C1;
+	Tue,  1 Dec 2026 18:48:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796150899;
-	bh=jiRzap7EdhUgeJaHM7dDVO8xuR0KuYZztYcomBXfIg0=;
+	d=linux-foundation.org; s=korg; t=1796150906;
+	bh=mho9Lb53SnwpvkQKZrnR0MdrU3bfFRn0/bklnOj0LzU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=FK8Bg8MgFPP1D2ZXOwG7MfWSoSCKwvfMoQcaI7/6aQLaBiF3+Wm6eQx4u52fEfXIo
-	 gPvpPd3keIt52nLEbYyhqB4j4clm98XjZolhZkhl8XumUkAB9We9o5zjgmjHXuGpyz
-	 0Yx7P+sjtluV9NXPrUdGluh/ySnFn2ojhYJrqBzA=
-Date: Tue, 01 Dec 2026 10:48:19 -0800
+	b=r20UvguEzejA1zuKSXrdaWoF3ZzyNlaeET5pARFjDNTcIZ1NgXcTFstgKxWN3sBsr
+	 ex1Qf7qguLPXbvY+UHwQ7KhqITaRlgrPLbHFVUHQY5xis3FdKhNbMvZprqUfxvGZTh
+	 l1TiFhYlKi6IhHORQuarrIeH5I+xfMLXSkm670MU=
+Date: Tue, 01 Dec 2026 10:48:26 -0800
 To: mm-commits@vger.kernel.org,vbabka@kernel.org,usama.anjum@arm.com,
-	surenb@google.com,stable@vger.kernel.org,skhan@linuxfoundation.org,
-	sfr@canb.auug.org.au,rppt@kernel.org,rientjes@google.com,riel@redhat.com,
-	rdunlap@infradead.org,pfalcato@suse.de,mirq-linux@rere.qmqm.pl,
-	mhocko@suse.com,mason@kernel.org,liam@infradead.org,jannh@google.com,
-	jaharkes@cs.cmu.edu,hughd@google.com,hannes@cmpxchg.org,david@readahead.eu,
-	david@kernel.org,corbet@lwn.net,avagin@gmail.com,arnd@arndb.de,
-	alexs@kernel.org,akpm@linux-foundation.org,ljs@kernel.org
+	surenb@google.com,skhan@linuxfoundation.org,sfr@canb.auug.org.au,
+	rppt@kernel.org,rientjes@google.com,riel@redhat.com,rdunlap@infradead.org,
+	pfalcato@suse.de,mirq-linux@rere.qmqm.pl,mhocko@suse.com,mason@kernel.org,
+	liam@infradead.org,jannh@google.com,jaharkes@cs.cmu.edu,hughd@google.com,
+	hannes@cmpxchg.org,david@readahead.eu,david@kernel.org,corbet@lwn.net,
+	avagin@gmail.com,arnd@arndb.de,alexs@kernel.org,ljs@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
-References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
-Subject: + coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch added to mm-new branch
-Message-Id: <20261201184819.C7A1F1F000C1@smtp.kernel.org>
+In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org>
+References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org>
+Subject: + fs-proc-task_mmu-write-protect-only-with-ptrace-attach.patch added to mm-new branch
+Message-Id: <20261201184826.958AE1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,12 +61,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: coda: never point a file's f_mapping at a container's mapping
+     Subject: fs/proc/task_mmu: write-protect only with ptrace attach
 has been added to the -mm mm-new branch.  Its filename is
-     coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch
+     fs-proc-task_mmu-write-protect-only-with-ptrace-attach.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/fs-proc-task_mmu-write-protect-only-with-ptrace-attach.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -96,98 +96,44 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: coda: never point a file's f_mapping at a container's mapping
-Date: Fri, 27 Nov 2026 19:45:40 +0000
+Subject: fs/proc/task_mmu: write-protect only with ptrace attach
+Date: Fri, 27 Nov 2026 19:45:43 +0000
 
-Patch series "mm: AI-generated fixes for coda, madvise, mprotect and
-PAGEMAP_SCAN".
+The abomination known as PM_SCAN_WP_MATCHING, which makes PAGEMAP_SCAN not
+scan but mutate for eldritch uffd-wp purposes, also lacks a permission
+check when scanning the mm of another process.
 
-The usual stuff - glorious gifts of AI goodness transmuted into a smoother
-form by yours truly.
+It defaults to PTRACE_MODE_READ, which is insufficient for this accursed
+operation.
 
+Therefore actually check for permissions correctly, and also make sure the
+mm is as expected when doing so.
 
-This patch (of 4):
+As it stands, a task may currently manipulate page tables of the remote
+process, write-protecting uffd-wp marked pages, allocating page tables and
+splitting THP, and invoking MMU notifiers as needed.
 
-Coda file systems stack differently from other stacked file systems.
+The check is made at the time of the ioctl against its caller, as
+lock_trace() does for other /proc files, rather than at open.
 
-On mmap(), coda_file_mmap() switches both the Coda inode's i_mapping and
-the Coda file's f_mapping for the mapping of the container file. This
-causes two problems.
+A tracker which passes READ but not ATTACH on another process now gets
+EACCES for PM_SCAN_WP_MATCHING, whether it opened the pagemap file itself
+or was handed the descriptor.
 
-Firstly, the container file may not remain pinned, at which point this may
-result in a dangling reference in coda_file->f_mapping, and so a
-use-after-free in mmap() or lseek().
+Also update the pagemap documentation to reflect the change.
 
-This can happen when you open the same inode across two files, mmap()'ing
-in one, which assigns the i_mapping, and open()'ing another, which assigns
-that i_mapping to the file's f_mapping, if the cache manager gave the two
-files different containers. Each file pins only its own container.
-
-Consider (A, B = separate open files of the same inode):
-
-    A, with container C1            B, with container C2
-    ====================            ====================
-    mmap()
-      coda_file_mmap()
-        i_mapping = C1's mapping
-                                    open()
-                                      do_dentry_open()
-                                        f_mapping = i_mapping
-                                        coda_open()
-                                          cfi_container = C2
-    munmap()
-    close()
-      coda_release()
-        i_mapping = &i_data
-        fput(C1), the last one
-                                    mmap()
-                                      mmap_region()
-                                        mapping_map_writable(f_mapping)
-
-Secondly, mmap_region() takes a temporary i_mmap_writable count on
-file->f_mapping ahead of the mmap hook, and drops it on file->f_mapping
-afterwards. As the hook changes f_mapping in between, the count is dropped
-on the container's mapping rather than on the mapping it was taken on:
-
-    i_mmap_writable of                          Coda  container
-    mmap_region()
-      mapping_map_writable(file->f_mapping)       1       0
-      __mmap_region()
-        coda_file_mmap()
-          coda_file->f_mapping = host_file->f_mapping
-          vma->vm_file = get_file(host_file)
-        vma_link_file()
-          mapping_allow_writable()                1       1
-      mapping_unmap_writable(file->f_mapping)     1       0
-    munmap()
-      mapping_unmap_writable()                    1      -1
-
-The container's count is negative after munmap(), so the next shared
-mapping of that Coda file, if it is open for writing, fails with -EPERM.
-
-Fix both issues by no longer updating coda_file->f_mapping in
-coda_file_mmap(), and by having coda_open() always assign the canonical
-mapping of the inode, as do_dentry_open() may have propagated an i_mapping
-which coda_file_mmap() redirected.
-
-Link: https://lore.kernel.org/20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org
-Link: https://patch.msgid.link/20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: 4bb5f5d9395b ("mm: allow drivers to prevent new writable mappings")
-Fixes: 5de195060b2e ("mm: resolve faulty mmap_region() error path behaviour")
+Link: https://patch.msgid.link/20261127-mlock-madvise-mprotect-ai-fixes-v1-4-e46b2b1eb435@kernel.org
+Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Acked-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-  Link: https://lore.kernel.org/aw2EjGyP_g-VGVGf@gremlin
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Cc: Jan Harkes <jaharkes@cs.cmu.edu>
 Cc: David Rheinsberg <david@readahead.eu>
 Cc: Hugh Dickins <hughd@google.com>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
-Cc: David Hildenbrand <david@kernel.org>
 Cc: Jann Horn <jannh@google.com>
 Cc: Alex Shi <alexs@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
@@ -204,41 +150,114 @@ Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Stephen Rothwell <sfr@canb.auug.org.au>
 Cc: Muhammad Usama Anjum <usama.anjum@arm.com>
 Cc: Andrei Vagin <avagin@gmail.com>
-Cc: <stable@vger.kernel.org> # 5.3.x
 
- fs/coda/file.c |   14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ Documentation/admin-guide/mm/pagemap.rst |    4 +
+ fs/proc/task_mmu.c                       |   47 ++++++++++++++++++---
+ 2 files changed, 44 insertions(+), 7 deletions(-)
 
---- a/fs/coda/file.c~coda-never-point-a-files-f_mapping-at-a-containers-mapping
-+++ a/fs/coda/file.c
-@@ -182,7 +182,6 @@ coda_file_mmap(struct file *coda_file, s
+--- a/Documentation/admin-guide/mm/pagemap.rst~fs-proc-task_mmu-write-protect-only-with-ptrace-attach
++++ a/Documentation/admin-guide/mm/pagemap.rst
+@@ -240,7 +240,9 @@ in this IOCTL:
+ - Write-protect the pages. The ``PM_SCAN_WP_MATCHING`` is used to write-protect
+   the pages of interest. The ``PM_SCAN_CHECK_WPASYNC`` aborts the operation if
+   non-Async Write Protected pages are found. The ``PM_SCAN_WP_MATCHING`` can be
+-  used with or without ``PM_SCAN_CHECK_WPASYNC``.
++  used with or without ``PM_SCAN_CHECK_WPASYNC``. On the pagemap file of another
++  process, ``PM_SCAN_WP_MATCHING`` requires that the caller is allowed to attach
++  to that process with ptrace. Otherwise the IOCTL fails with ``EACCES``.
+ - Both of those operations can be combined into one atomic operation where we can
+   get and write protect the pages as well.
  
- 	cii = ITOC(coda_inode);
- 	spin_lock(&cii->c_lock);
--	coda_file->f_mapping = host_file->f_mapping;
- 	if (coda_inode->i_mapping == &coda_inode->i_data)
- 		coda_inode->i_mapping = host_inode->i_mapping;
+--- a/fs/proc/task_mmu.c~fs-proc-task_mmu-write-protect-only-with-ptrace-attach
++++ a/fs/proc/task_mmu.c
+@@ -3164,11 +3164,41 @@ static long pagemap_scan_flush_buffer(st
+ 	return n;
+ }
  
-@@ -248,6 +247,19 @@ int coda_open(struct inode *coda_inode,
- 
- 	host_file->f_flags |= coda_file->f_flags & (O_APPEND | O_SYNC);
- 
-+	/*
-+	 * On mmap coda_inode->i_mapping is updated to point at the mapping of
-+	 * the mmap()'d file's container, and do_dentry_open() propagates that
-+	 * to coda_file->f_mapping.
-+	 *
-+	 * However coda_file's container may differ, in which case the lifetime
-+	 * of that mapping may not match that of coda_file.
-+	 *
-+	 * To avoid a dangling pointer, reassign the mapping to the canonical
-+	 * one.
-+	 */
-+	coda_file->f_mapping = &coda_inode->i_data;
+-static long do_pagemap_scan(struct mm_struct *mm, unsigned long uarg)
++/*
++ * Ensure the caller has PTRACE_MODE_ATTACH_FSCREDS permission for wp scan, and
++ * that the file's mm still matches the process's.
++ */
++static int pagemap_scan_check_wp(struct file *file, struct mm_struct *mm)
++{
++	struct task_struct *task;
++	struct mm_struct *task_mm;
++	bool same_mm;
 +
- 	cfi->cfi_magic = CODA_MAGIC;
- 	cfi->cfi_mapcount = 0;
- 	cfi->cfi_container = host_file;
++	if (mm == current->mm)
++		return 0;
++
++	task = get_proc_task(file_inode(file));
++	if (!task)
++		return -ESRCH;
++
++	task_mm = mm_access(task, PTRACE_MODE_ATTACH_FSCREDS);
++	put_task_struct(task);
++	if (IS_ERR(task_mm))
++		return PTR_ERR(task_mm);
++
++	same_mm = task_mm == mm;
++	mmput(task_mm);
++
++	return same_mm ? 0 : -EACCES;
++}
++
++static long do_pagemap_scan(struct file *file, unsigned long uarg)
+ {
+ 	struct pagemap_scan_private p = {0};
++	struct mm_struct *mm = file->private_data;
+ 	unsigned long walk_start;
+ 	size_t n_ranges_out = 0;
++	bool scan_wp;
+ 	int ret;
+ 
+ 	if (!mmget_not_zero(mm))
+@@ -3178,6 +3208,13 @@ static long do_pagemap_scan(struct mm_st
+ 	if (ret)
+ 		goto out_mmput;
+ 
++	scan_wp = p.arg.flags & PM_SCAN_WP_MATCHING;
++	if (scan_wp) {
++		ret = pagemap_scan_check_wp(file, mm);
++		if (ret)
++			goto out_mmput;
++	}
++
+ 	p.masks_of_interest = p.arg.category_mask | p.arg.category_anyof_mask |
+ 			      p.arg.return_mask;
+ 	ret = pagemap_scan_init_bounce_buffer(&p);
+@@ -3199,7 +3236,7 @@ static long do_pagemap_scan(struct mm_st
+ 			break;
+ 
+ 		/* Protection change for the range is going to happen. */
+-		if (p.arg.flags & PM_SCAN_WP_MATCHING) {
++		if (scan_wp) {
+ 			mmu_notifier_range_init(&range, MMU_NOTIFY_PROTECTION_VMA, 0,
+ 						mm, walk_start, p.arg.end);
+ 			mmu_notifier_invalidate_range_start(&range);
+@@ -3209,7 +3246,7 @@ static long do_pagemap_scan(struct mm_st
+ 		ret = walk_page_range(mm, walk_start, p.arg.end,
+ 				      &pagemap_scan_ops, &p);
+ 
+-		if (p.arg.flags & PM_SCAN_WP_MATCHING)
++		if (scan_wp)
+ 			mmu_notifier_invalidate_range_end(&range);
+ 
+ 		mmap_read_unlock(mm);
+@@ -3246,11 +3283,9 @@ out_mmput:
+ static long do_pagemap_cmd(struct file *file, unsigned int cmd,
+ 			   unsigned long arg)
+ {
+-	struct mm_struct *mm = file->private_data;
+-
+ 	switch (cmd) {
+ 	case PAGEMAP_SCAN:
+-		return do_pagemap_scan(mm, arg);
++		return do_pagemap_scan(file, arg);
+ 
+ 	default:
+ 		return -ENOIOCTLCMD;
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
