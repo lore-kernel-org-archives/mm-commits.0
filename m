@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149049;
-	b=0KuGk3entuD4S+UimtXBaMEugIRy/s4LUSM6Ak86dngzdPOYmDXqzmjhxtmiVqoaCwVA
-	 kV2SEn+k0N+reHXi7y9mm/zEMLYsd5duwJXJ2KGm0bhJYz66jaUmlfAT4kyj8nYrg8rxk
-	 Vs/C4Y6LSg/bDTzbq0C32tyu5MCYIG59AFQU+fdt6ceu/q40rAxGyHyArp+63cN6Hfjb3
-	 zoHs5PUpKRyhcYJ1hpbiMm9ihsg/oKAmsAJENZ1+Dnyyw5sFOkJ/yiJdQEB3nr94aF4vd
-	 iSkUsZq3YBf9E/pBL1V4zbjqMK6SEXSV7uJkq58T6vYlWNc263L/okkQNt3PbXjP8zQ==
+	t=1796149257;
+	b=OKroFUkpMER7bS/XY/ZQxM+Dlw6KPiqog7rl9OlJMTL/FXnNfIlzGwdrEDl1W6RrHCdE
+	 7l6j0laEcJGA/d1oGSmhc0+2CqoiCNzxpjTPVgq+h0D1KvvHr/E/ERaGi+VKOnrHbqZRS
+	 kD5S1iJK8UGI25caZuydfQzct7wOZhWnJemW6ka4Tr6UwJBjpWPctEG8jKlmlND+9DVkp
+	 BTeN1UwFw3ONBGVQXpNaGVV7RrvpJ4UUe6SfTC4mhvdliM1BQg/pw8AIRbvpHDtmdobbY
+	 l/q6huIIZG0V1Tov12BANiBTnOlYqH/dNz0GZsC48MONOB/9InsBGp+T/hl8V2tfpEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796149257;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=65kv9/s+n/PCc97j9/VwcjuLKF//vho0tgVOVAWHFC4=;
-	b=QSIqs0gEDOCv1gCHsvLhdW0BAjDdpmSWuvAFwz80EyjYdQxJBvR+Ojop1ySYeYLAQx1F
-	 uOR7yWfDFO3vBWxNHGesbgFJbpQxAW+pAlI08DCv3GlJpu6yMU6jvOf6/g059VwR+Gvrd
-	 cFfH69GI4P8UteELDntf2LSJLxCJKwfnX0PQxIqS9rOkQvmLH1sDlgVT/IydNQUqI3iGu
-	 LsgwBf8LbeysQk6s+yohoyJ+gHZEg38Uzm0i3my2OyQ/Sv7GyQ+RrvICfDwfovN4R+HCO
-	 KOkspNpG+9YMSpCptqKKM0ROlEz/q6ly9XPbh5NleWhd/iNht3r0aAVo1Kc5ZrwgNqw==
+	bh=d4bH+ryVyioMabalAKnaFEv/NbIsCZ95VynSsr5Igio=;
+	b=eKpstw7jzdnPcGy5PLv6L3yLb607wScpXUG3Haji6e6Sj9m5bav7vxB/GMg5jgWD+TEl
+	 BPOylP9ZFYdhwDMzPrnQgsf5SG6Vl2YHLnXhE711uMmzX4ECyfslSbZlwSQin0uUK0oyW
+	 s2ulUZX0/8xlTzm0gm4XMNZFOINbNsl4MK27j59Mlzz1urPSeCyzeLz/H9tOUCrAyVnFx
+	 f0KLGsdkvBVdlVTfN3Km8EDizhU6GIbCIP+wOLvaNqPt48NnKoR8n6XVK0XNM646L5wJr
+	 Zmi5JbQmRCoGCrNttBTHXQ4t33PmpFGmOaBAnhJcjCzAhV6tSoAnjTnZ0MVqHmWEZjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QWFeH9ev;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="LeFN/efP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6AC2606A330
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 18:17:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDDA606A31A;
+	Tue,  1 Dec 2026 18:20:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QWFeH9ev
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 554F61F00925;
-	Tue,  1 Dec 2026 18:17:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LeFN/efP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3798A1F000C1;
+	Tue,  1 Dec 2026 18:20:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796149049;
-	bh=65kv9/s+n/PCc97j9/VwcjuLKF//vho0tgVOVAWHFC4=;
+	d=linux-foundation.org; s=korg; t=1796149257;
+	bh=d4bH+ryVyioMabalAKnaFEv/NbIsCZ95VynSsr5Igio=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=QWFeH9evYmhiMPXlH4HrTgCvJ1Hliuvu06cVbckaeo/uuggLs2bZiUDPYg4ZESPh+
-	 uirR+8sQVgcBp8r6VKfPdGtXLmuwJ0c3bYqKBppXvA5DN54QmbBewj29VVarSvVehf
-	 hrxoJ3BYXI4IoJ3yriTRq6NbEZybxJfyy+zxZzC4=
-Date: Tue, 01 Dec 2026 10:17:28 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,nathan@kernel.org,
-	cyyzero16@gmail.com,balbirs@nvidia.com,sashal@kernel.org,
-	akpm@linux-foundation.org
+	b=LeFN/efP4mO16dRcKqCCZodTfl+PnKwlwf8rhzlz34fIitDutlxljuieun2DGjdwC
+	 2GSTWJphJBs22Qbbxe8BTJZ3YVy4QDS1hRLJSmfizBP2qJ7SYE1l28wuY1zIbLJQCh
+	 sVKA/rtqIHH4s1AHKI/tnW4wSIAmJxzzLdLdUsMo=
+Date: Tue, 01 Dec 2026 10:20:56 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,david@kernel.org,
+	baoquan.he@linux.dev,urezki@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201180855.740952-2-sashal@kernel.org>
-References: <20261201180855.740952-2-sashal@kernel.org>
-Subject: + selftests-acct-make-the-busy-loop-sink-volatile.patch added to mm-nonmm-unstable branch
-Message-Id: <20261201181729.554F61F00925@smtp.kernel.org>
+In-Reply-To: <20261026102503.30860-1-urezki@gmail.com>
+References: <20261026102503.30860-1-urezki@gmail.com>
+Subject: [to-be-updated] mm-vmalloc-bail-out-if-in-softirq-context.patch removed from -mm tree
+Message-Id: <20261201182057.3798A1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,76 +54,77 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: selftests/acct: make the busy loop sink volatile
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     selftests-acct-make-the-busy-loop-sink-volatile.patch
+The quilt patch titled
+     Subject: mm/vmalloc: bail out if in softirq context
+has been removed from the -mm tree.  Its filename was
+     mm-vmalloc-bail-out-if-in-softirq-context.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-acct-make-the-busy-loop-sink-volatile.patch
-
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Sasha Levin <sashal@kernel.org>
-Subject: selftests/acct: make the busy loop sink volatile
-Date: Tue,  1 Dec 2026 13:08:50 -0500
+From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
+Subject: mm/vmalloc: bail out if in softirq context
+Date: Mon, 26 Oct 2026 11:25:03 +0100
 
-burn_cpu_for_ns() stores the result of its busy loop in busy_sink, which
-nothing reads. clang 23 warns about that:
+vmalloc() is not allowed to be invoked from the NMI, hard-irq and softirq
+contexts because doing so may deadlock on internal locks.
 
-  taskstats_fill_stats_tgid.c:31:22: warning: variable 'busy_sink' set but not used [-Wunused-but-set-global]
+Commit 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled
+context") replaced the deprecated in_interrupt() macro with explicit
+in_nmi() and in_hardirq() checks, but unintentionally dropped the softirq
+context check.
 
-Make busy_sink volatile, so that the store has to happen.
+Example:
 
-Link: https://patch.msgid.link/20261201180855.740952-2-sashal@kernel.org
-Fixes: 20e4b31f8e83 ("selftests/acct: add taskstats TGID retention test")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+<snip>
+vzalloc() in a task
+ spin_lock(&vn->busy.lock)
+  <------ Hard irq
+   irq_exit()
+    process softirq on the same CPU
+     vmalloc()
+      spin_lock(&vn->busy.lock)
+       spins forever
+<snip>
+
+Restore the check by checking the caller's context with the
+in_serving_softirq() helper.  Note that, it is still allowed to invoke
+vmalloc() with disabled bottom halves.
+
+Replace BUG_ON() with WARN_ON_ONCE() for in_nmi() and
+in_hardirq() case.
+
+Link: https://patch.msgid.link/20261026102503.30860-1-urezki@gmail.com
+Fixes: 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled context")
+Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Yiyang Chen <cyyzero16@gmail.com>
-Cc: Balbir Singh <balbirs@nvidia.com>
-Cc: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+Cc: David Hildenbrand (Arm) <david@kernel.org>
+Cc: <stable@vger.kernel.org>
 
- tools/testing/selftests/acct/taskstats_fill_stats_tgid.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/vmalloc.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c~selftests-acct-make-the-busy-loop-sink-volatile
-+++ a/tools/testing/selftests/acct/taskstats_fill_stats_tgid.c
-@@ -28,7 +28,7 @@ struct worker_ctx {
- 	bool release;
- };
+--- a/mm/vmalloc.c~mm-vmalloc-bail-out-if-in-softirq-context
++++ a/mm/vmalloc.c
+@@ -3266,7 +3266,13 @@ struct vm_struct *__get_vm_area_node(uns
+ 	struct vm_struct *area;
+ 	unsigned long requested_size = size;
  
--static unsigned long busy_sink;
-+static volatile unsigned long busy_sink;
- 
- static uint64_t timespec_diff_ns(const struct timespec *start,
- 				 const struct timespec *end)
+-	BUG_ON(in_nmi() || in_hardirq());
++	/* IRQ re-entrancy -> irq_exit() -> process softirq. */
++	if (in_serving_softirq())
++		return NULL;
++
++	if (WARN_ON_ONCE(in_nmi() || in_hardirq()))
++		return NULL;
++
+ 	size = ALIGN(size, 1ul << shift);
+ 	if (unlikely(!size))
+ 		return NULL;
 _
 
-Patches currently in -mm which might be from sashal@kernel.org are
+Patches currently in -mm which might be from urezki@gmail.com are
 
-selftests-proc-cast-the-procmap_query-address-through-uintptr_t.patch
-selftests-mm-fix-pointer-width-warnings-on-32-bit-architectures.patch
-selftests-mm-uffd-wp-mremap-keep-the-thp-sizes-in-unsigned-long.patch
-kselftest-alloc_tag-use-the-ll64-types-on-powerpc64.patch
-selftests-proc-search-the-kernel-headers-before-the-tools-copies.patch
-selftests-prctl-select-the-tests-by-arch-alone.patch
-selftests-prctl-skip-the-anonymous-vma-naming-test-when-unsupported.patch
-selftests-kexec-select-tests-using-the-target-compiler.patch
-selftests-size-use-nolibc-startup-and-syscall-wrappers.patch
-selftests-acct-make-the-busy-loop-sink-volatile.patch
+mm-vmalloc-use-dedicated-unbound-workqueues-for-vmap-drain.patch
 
