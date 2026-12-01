@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157932;
-	b=XPQ3WpZp+YT37k6kBwyyckInq/yCUP44DlaecoroeXaBMQQU4xL9QPhEVenBKD+xYMA2
-	 XkqeTIkscGjiPZi3Ygl5ynwPwb9gsDcssHISjpKkDGVNsnn4TfwsShdf63VkY09+OZqe0
-	 t+Id62BBwBjn0xrJjGQCQX9Fq2NqFK2KBy3a/PjKWngQxNI2tVajbJhsMOrS5ZS7wAAz/
-	 kcAZBhTcVDN758V8G+b4E70VkUuHfZEKW4OO9lc0BgHuzsF+nKy6iPpJceKqSEUVXUFAb
-	 nv7Y7ZmAADxlvK6vJeUUy9EHovvH6SGmfh6p7FTcIeaBqRiYahme0mITZWaU4mXAp4w==
+	t=1796157936;
+	b=zur053tCXktUx6R9VkYabWgX9XACK3dusixbKljwytCUAW9s8bwWzI6KTrEml0mDah1Y
+	 9NEUtnPxfWKQBbOgy/+Ip1dZiJpnEel98LTHofDJq+RR5DgVAzmGnOs/byEPH7i3zqgyM
+	 /7WwA2kswO1pRnChGjYn4o5wJ2b4r3OX1TLzpgPZkhXwhdh9/UZ3LSqn4kXLDSdb3UN+v
+	 yhY25i8DU1QgOU77tUMwTML5ix3Qj8TtyxTIOIu0LifmBYcKL4z9/YEKRp2vW8TgBGjXt
+	 Yy7Hhk4mwQn6AaywCb8fAkujdxHriGg6uS79ZgccDfYN0rUpozLGJGN1mxLuS28THxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157936;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=8tcYBncnBAueNN7HJpfP6YfmiVHmDPDR8jnq6wALxKY=;
-	b=Yjdz5yERxSZlkwdRn4VG25BWSsAxyQroASc3DkL/McGakw/4ZfWz9qYgjAq4FQA6+vyf
-	 VFzjHBEZ5PAfUurkurEPB/HapkRe3m3XrqQI0bV50j1BoP8fnO1pN3d6q7/3vVjiMEUOZ
-	 NCnhyEJWCuKkENHZYH9p99aHRyChfmrEnjbNrPKKkbh7qrD6MDUX0irMxpRbvsMcW+vKg
-	 n8K3ma+fxnevZtxucfCkjBqUJkJhSSAAxb4wCUKskqGMUytXcO5/P6W/8u+XGyB6FUAuT
-	 denu1rm4k1oRI8uR+l49el/14ENmYbVRRWhMUu2ovaQWKLbw1pBIjKQWn6TQvI5y0kw==
+	bh=3wUardmb+odn6LvV0NYaZmcETjZeq5n1K6TrAIREcig=;
+	b=pB2MwzJfATxseq7I4iTMBxyQweCPWq5L7Kpab6QORL+mEqZrgCFWypk2qIntTcR+gaKz
+	 8wGSOpZZF9XI7il0Rx3XEEqOxvL6GrEl89TC2dMOlNbx3Gzzg81gOVKcTJAkzWfkEneCM
+	 FLDGArVprlhmsnTKP5eKN2GYQavI1E7wrb5zBXvBjTWZ8rSoy4GpwYcLizRFZOiPmVSaj
+	 N4HR3UvxPsUuCcKVGBMKGxVxsGkNJaBgMsAIbd7+KKtCp/dRsScicvck+V1fVKd4kQo8F
+	 JdG+dQlcOujoNG1qTb2GSV202e4GMVqhVZPE7nGWjsIa0XlgL9wSFCJGIIx++aGB3Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rk5Lab8K;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TDMQjgyb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5285606A322
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:45:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CED7606A325
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:45:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rk5Lab8K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01B811F00919;
-	Tue,  1 Dec 2026 20:45:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TDMQjgyb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3B381F00893;
+	Tue,  1 Dec 2026 20:45:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796157932;
-	bh=8tcYBncnBAueNN7HJpfP6YfmiVHmDPDR8jnq6wALxKY=;
+	d=linux-foundation.org; s=korg; t=1796157935;
+	bh=3wUardmb+odn6LvV0NYaZmcETjZeq5n1K6TrAIREcig=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Rk5Lab8KPuBYo4UlvBHZWz0DFp9FhgCqDo7lvZOMQ+5nJgDvc8vQLM5Nh+BiEduHR
-	 GLSrCTkJZql6Yt+0Hwx5vcXeP8vm/ToWskdTfDE0AXJ97Fne6FSFV/xFuFnroqquWr
-	 CaRU5TMLntlEzgCgLPq5pOI7lPOxLTsIBmCgmEVM=
-Date: Tue, 01 Dec 2026 12:45:31 -0800
+	b=TDMQjgybT9cjc0KXHTZfcqwz5/EOnTMmKS5vI54zN9g60fkIVAG9gmQIQaDrZQKIe
+	 FZ/bA3OJ9kJEXNuchWGGxQKiFQI3PmFRKpsklAPXZGJBtvtQbrBYIXho6Q34wOXZKz
+	 Jbcqs+tqeullUgfWDld2vj7Td429yIwALf+c301c=
+Date: Tue, 01 Dec 2026 12:45:34 -0800
 To: mm-commits@vger.kernel.org,richardycc@google.com,minchan@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201090703.1040645-2-senozhatsky@chromium.org>
-References: <20261201090703.1040645-2-senozhatsky@chromium.org>
-Subject: + zram-allocate-comp-only-if-it-is-supported.patch added to mm-new branch
-Message-Id: <20261201204532.01B811F00919@smtp.kernel.org>
+In-Reply-To: <20261201090703.1040645-3-senozhatsky@chromium.org>
+References: <20261201090703.1040645-3-senozhatsky@chromium.org>
+Subject: + zram-validate-level-before-allocation-in-zstd_setup_params.patch added to mm-new branch
+Message-Id: <20261201204534.E3B381F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: zram: allocate comp only if it is supported
+     Subject: zram: validate level before allocation in zstd_setup_params()
 has been added to the -mm mm-new branch.  Its filename is
-     zram-allocate-comp-only-if-it-is-supported.patch
+     zram-validate-level-before-allocation-in-zstd_setup_params.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-allocate-comp-only-if-it-is-supported.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-validate-level-before-allocation-in-zstd_setup_params.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -90,64 +90,83 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: allocate comp only if it is supported
-Date: Tue, 01 Dec 2026 18:06:34 +0900
+Subject: zram: validate level before allocation in zstd_setup_params()
+Date: Tue, 01 Dec 2026 18:06:35 +0900
 
-Patch series "zram: a set of trivial code cleanups and tweaks".
+zstd_setup_params() currently allocates ->drv_data before checking
+params->level.  Validate params->level before allocating zstd_params and
+compute zstd_get_cparams() only when a dictionary is present, so that we
+can drop the error label.
 
-Trivial cleanups, like allocating memory only after params validation
-succeeds, dropping some goto labels, etc.  Most of these were spotted
-during recent zcomp redesign work, but were not critical to the redesign
-itself, so they are split out.
-
-
-This patch (of 7):
-
-Currently comp allocation happens before zram checks if requested
-algorithm is even supported.  Defer comp allocation.
-
-Link: https://lore.kernel.org/20261201090703.1040645-1-senozhatsky@chromium.org
-Link: https://patch.msgid.link/20261201090703.1040645-2-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261201090703.1040645-3-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 
- drivers/block/zram/zcomp.c |   12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/block/zram/backend_zstd.c |   24 ++++++++++--------------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
---- a/drivers/block/zram/zcomp.c~zram-allocate-comp-only-if-it-is-supported
-+++ a/drivers/block/zram/zcomp.c
-@@ -506,6 +506,7 @@ void zcomp_destroy(struct zcomp *comp)
- struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params,
- 			   bool recomp)
- {
-+	const struct zcomp_ops *ops;
- 	struct zcomp *comp;
- 	int error;
+--- a/drivers/block/zram/backend_zstd.c~zram-validate-level-before-allocation-in-zstd_setup_params
++++ a/drivers/block/zram/backend_zstd.c
+@@ -60,47 +60,43 @@ static int zstd_setup_params(struct zcom
+ 	zstd_compression_parameters prm;
+ 	struct zstd_params *zp;
  
-@@ -517,16 +518,15 @@ struct zcomp *zcomp_create(const char *a
- 	 */
- 	BUILD_BUG_ON(ARRAY_SIZE(backends) <= 1);
- 
-+	ops = lookup_backend_ops(alg);
-+	if (!ops)
-+		return ERR_PTR(-EINVAL);
-+
- 	comp = kzalloc_obj(struct zcomp);
- 	if (!comp)
- 		return ERR_PTR(-ENOMEM);
- 
--	comp->ops = lookup_backend_ops(alg);
--	if (!comp->ops) {
--		kfree(comp);
--		return ERR_PTR(-EINVAL);
--	}
+-	zp = kzalloc_obj(*zp);
+-	if (!zp)
+-		return -ENOMEM;
 -
-+	comp->ops = ops;
- 	error = zcomp_init(comp, params, recomp);
- 	if (error) {
- 		kfree(comp);
+-	params->drv_data = zp;
+ 	if (params->level == ZCOMP_PARAM_NOT_SET) {
+ 		params->level = zstd_default_clevel();
+ 	} else if (params->level < zstd_min_clevel() ||
+ 		   params->level > zstd_max_clevel()) {
+ 		pr_err("invalid compression level %d\n", params->level);
+-		goto error;
++		return -EINVAL;
+ 	}
+ 
++	zp = kzalloc_obj(*zp);
++	if (!zp)
++		return -ENOMEM;
++
++	params->drv_data = zp;
+ 	zp->cprm = zstd_get_params(params->level, PAGE_SIZE);
+ 
+ 	zp->custom_mem.customAlloc = zstd_custom_alloc;
+ 	zp->custom_mem.customFree = zstd_custom_free;
+ 
+-	prm = zstd_get_cparams(params->level, PAGE_SIZE,
+-			       params->dict_sz);
+-
+ 	if (!params->dict || !params->dict_sz)
+ 		return 0;
+ 
++	prm = zstd_get_cparams(params->level, PAGE_SIZE,
++			       params->dict_sz);
+ 	zp->cdict = zstd_create_cdict_byreference(params->dict,
+ 						  params->dict_sz,
+ 						  prm,
+ 						  zp->custom_mem);
+ 	if (!zp->cdict)
+-		goto error;
++		return -EINVAL;
+ 
+ 	zp->ddict = zstd_create_ddict_byreference(params->dict,
+ 						  params->dict_sz,
+ 						  zp->custom_mem);
+ 	if (!zp->ddict)
+-		goto error;
++		return -EINVAL;
+ 
+ 	return 0;
+-
+-error:
+-	return -EINVAL;
+ }
+ 
+ static void zstd_destroy_cctx(struct zcomp_ctx *ctx)
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
