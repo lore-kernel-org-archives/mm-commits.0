@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157936;
-	b=zur053tCXktUx6R9VkYabWgX9XACK3dusixbKljwytCUAW9s8bwWzI6KTrEml0mDah1Y
-	 9NEUtnPxfWKQBbOgy/+Ip1dZiJpnEel98LTHofDJq+RR5DgVAzmGnOs/byEPH7i3zqgyM
-	 /7WwA2kswO1pRnChGjYn4o5wJ2b4r3OX1TLzpgPZkhXwhdh9/UZ3LSqn4kXLDSdb3UN+v
-	 yhY25i8DU1QgOU77tUMwTML5ix3Qj8TtyxTIOIu0LifmBYcKL4z9/YEKRp2vW8TgBGjXt
-	 Yy7Hhk4mwQn6AaywCb8fAkujdxHriGg6uS79ZgccDfYN0rUpozLGJGN1mxLuS28THxg==
+	t=1796157938;
+	b=trafKCRFio3SSdTOhm/fVK5bC+I9UEvmVT6sIPn7LD9PkT3XqJGlHLtt8VdD29khJAVG
+	 lv+XUmpfwRI5mFUGj5jZpdJPskeqW/1YRebkFNRu9Syk21X7iATFml7Xn03l9+A1LnLqV
+	 bWKyudBAlJoe8zbRG/5+xgLGVLguC7MB19VFENHKiCcVY8qzhp4fK4kqzW3MkgiwHOVph
+	 fI+I0ntpfkMm74JYDl5KeriXuiQ2+fx3EDnopS4LdACtRJr4b0KRPzU4fzSYkoDN46eP4
+	 dcXeVgdZPMp+bEi7MNOYF+5mDBx+XF1uaQhqxOwr9n0gpGzloU0CxDJ5rBXk324Dvkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157938;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=3wUardmb+odn6LvV0NYaZmcETjZeq5n1K6TrAIREcig=;
-	b=pB2MwzJfATxseq7I4iTMBxyQweCPWq5L7Kpab6QORL+mEqZrgCFWypk2qIntTcR+gaKz
-	 8wGSOpZZF9XI7il0Rx3XEEqOxvL6GrEl89TC2dMOlNbx3Gzzg81gOVKcTJAkzWfkEneCM
-	 FLDGArVprlhmsnTKP5eKN2GYQavI1E7wrb5zBXvBjTWZ8rSoy4GpwYcLizRFZOiPmVSaj
-	 N4HR3UvxPsUuCcKVGBMKGxVxsGkNJaBgMsAIbd7+KKtCp/dRsScicvck+V1fVKd4kQo8F
-	 JdG+dQlcOujoNG1qTb2GSV202e4GMVqhVZPE7nGWjsIa0XlgL9wSFCJGIIx++aGB3Zw==
+	bh=Codz/IHh8W4oWfOB+fkRtgklH6dVVz+y0W9KkgFiwN0=;
+	b=l7AczeoIiNrSXh1a5s4bw+KxZmdzeleEtNlBzD+FEyxWAddodwGhrg+LrMEuW1Lk03rC
+	 6iPlK7RYSURvAM1QO7g+FzUnUHY0LVHkl/MPsMxlaE3R6OMXbkE+7N8BFdRHTRToogN8F
+	 YBplTqVlax+nViV7a8M6PeEsJ/mDscBN3z6QTYChNwkSLMTrgU8uDncNeoyHEbGG6B6Ag
+	 IO8UskX9ePbyA/i1b/jAGcS4f7nirp07Zj+78OiggO7JbdSaPlzHaw2GUXxcI+E8ex6J1
+	 J9f9UJzMqkIO+gARRkgAps5z/NsGqEmL1fmPhWQ4yCTeSQiiJMj4Q3tIThksMsp5Syg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TDMQjgyb;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wKkESPyP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CED7606A325
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:45:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BFD606A320
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:45:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TDMQjgyb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3B381F00893;
-	Tue,  1 Dec 2026 20:45:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wKkESPyP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEC7B1F0089B;
+	Tue,  1 Dec 2026 20:45:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796157935;
-	bh=3wUardmb+odn6LvV0NYaZmcETjZeq5n1K6TrAIREcig=;
+	d=linux-foundation.org; s=korg; t=1796157938;
+	bh=Codz/IHh8W4oWfOB+fkRtgklH6dVVz+y0W9KkgFiwN0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TDMQjgybT9cjc0KXHTZfcqwz5/EOnTMmKS5vI54zN9g60fkIVAG9gmQIQaDrZQKIe
-	 FZ/bA3OJ9kJEXNuchWGGxQKiFQI3PmFRKpsklAPXZGJBtvtQbrBYIXho6Q34wOXZKz
-	 Jbcqs+tqeullUgfWDld2vj7Td429yIwALf+c301c=
-Date: Tue, 01 Dec 2026 12:45:34 -0800
+	b=wKkESPyPYKD6XAdkzDb6LuvsdDU/3KxfaXg2avFEhEmFm1YZLykrwitr1glcUGvay
+	 jjm6t60otJ6qggtWbvMqvZYsOvr2HpoPshb+A5n2Ih3Jwbx1punmiM18opyKqgUrW2
+	 Dl152ueBCek0731cLp1dTHFqY3smwArQOgw6uYWA=
+Date: Tue, 01 Dec 2026 12:45:37 -0800
 To: mm-commits@vger.kernel.org,richardycc@google.com,minchan@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201090703.1040645-3-senozhatsky@chromium.org>
-References: <20261201090703.1040645-3-senozhatsky@chromium.org>
-Subject: + zram-validate-level-before-allocation-in-zstd_setup_params.patch added to mm-new branch
-Message-Id: <20261201204534.E3B381F00893@smtp.kernel.org>
+In-Reply-To: <20261201090703.1040645-4-senozhatsky@chromium.org>
+References: <20261201090703.1040645-4-senozhatsky@chromium.org>
+Subject: + zram-defer-wb_ctl-allocation-in-writeback_store.patch added to mm-new branch
+Message-Id: <20261201204537.DEC7B1F0089B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: zram: validate level before allocation in zstd_setup_params()
+     Subject: zram: defer wb_ctl allocation in writeback_store()
 has been added to the -mm mm-new branch.  Its filename is
-     zram-validate-level-before-allocation-in-zstd_setup_params.patch
+     zram-defer-wb_ctl-allocation-in-writeback_store.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-validate-level-before-allocation-in-zstd_setup_params.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-defer-wb_ctl-allocation-in-writeback_store.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -90,83 +90,68 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: validate level before allocation in zstd_setup_params()
-Date: Tue, 01 Dec 2026 18:06:35 +0900
+Subject: zram: defer wb_ctl allocation in writeback_store()
+Date: Tue, 01 Dec 2026 18:06:36 +0900
 
-zstd_setup_params() currently allocates ->drv_data before checking
-params->level.  Validate params->level before allocating zstd_params and
-compute zstd_get_cparams() only when a dictionary is present, so that we
-can drop the error label.
+Defer wb_ctl allocation until writeback_store() has parsed and validated
+its parameters.
 
-Link: https://patch.msgid.link/20261201090703.1040645-3-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261201090703.1040645-4-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 
- drivers/block/zram/backend_zstd.c |   24 ++++++++++--------------
- 1 file changed, 10 insertions(+), 14 deletions(-)
+ drivers/block/zram/zram_drv.c |   18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
---- a/drivers/block/zram/backend_zstd.c~zram-validate-level-before-allocation-in-zstd_setup_params
-+++ a/drivers/block/zram/backend_zstd.c
-@@ -60,47 +60,43 @@ static int zstd_setup_params(struct zcom
- 	zstd_compression_parameters prm;
- 	struct zstd_params *zp;
+--- a/drivers/block/zram/zram_drv.c~zram-defer-wb_ctl-allocation-in-writeback_store
++++ a/drivers/block/zram/zram_drv.c
+@@ -1283,8 +1283,8 @@ static ssize_t writeback_store(struct de
+ 	struct zram *zram = dev_to_zram(dev);
+ 	unsigned long nr_pages;
+ 	unsigned long lo = 0, hi;
+-	struct zram_pp_ctl *pp_ctl = NULL;
+-	struct zram_wb_ctl *wb_ctl = NULL;
++	struct zram_pp_ctl *pp_ctl;
++	struct zram_wb_ctl *wb_ctl;
+ 	char *kbuf __free(kfree) = NULL;
+ 	char *args, *param, *val;
+ 	ssize_t ret = len;
+@@ -1308,12 +1308,6 @@ static ssize_t writeback_store(struct de
+ 	if (!pp_ctl)
+ 		return -ENOMEM;
  
--	zp = kzalloc_obj(*zp);
--	if (!zp)
--		return -ENOMEM;
+-	wb_ctl = init_wb_ctl(zram);
+-	if (!wb_ctl) {
+-		ret = -ENOMEM;
+-		goto out;
+-	}
 -
--	params->drv_data = zp;
- 	if (params->level == ZCOMP_PARAM_NOT_SET) {
- 		params->level = zstd_default_clevel();
- 	} else if (params->level < zstd_min_clevel() ||
- 		   params->level > zstd_max_clevel()) {
- 		pr_err("invalid compression level %d\n", params->level);
--		goto error;
-+		return -EINVAL;
+ 	args = skip_spaces(kbuf);
+ 	while (*args) {
+ 		args = next_arg(args, &param, &val);
+@@ -1376,13 +1370,19 @@ static ssize_t writeback_store(struct de
+ 		}
  	}
  
-+	zp = kzalloc_obj(*zp);
-+	if (!zp)
-+		return -ENOMEM;
++	wb_ctl = init_wb_ctl(zram);
++	if (!wb_ctl) {
++		ret = -ENOMEM;
++		goto out;
++	}
 +
-+	params->drv_data = zp;
- 	zp->cprm = zstd_get_params(params->level, PAGE_SIZE);
+ 	err = zram_writeback_slots(zram, pp_ctl, wb_ctl);
+ 	if (err)
+ 		ret = err;
++	release_wb_ctl(wb_ctl);
  
- 	zp->custom_mem.customAlloc = zstd_custom_alloc;
- 	zp->custom_mem.customFree = zstd_custom_free;
+ out:
+ 	release_pp_ctl(zram, pp_ctl);
+-	release_wb_ctl(wb_ctl);
  
--	prm = zstd_get_cparams(params->level, PAGE_SIZE,
--			       params->dict_sz);
--
- 	if (!params->dict || !params->dict_sz)
- 		return 0;
- 
-+	prm = zstd_get_cparams(params->level, PAGE_SIZE,
-+			       params->dict_sz);
- 	zp->cdict = zstd_create_cdict_byreference(params->dict,
- 						  params->dict_sz,
- 						  prm,
- 						  zp->custom_mem);
- 	if (!zp->cdict)
--		goto error;
-+		return -EINVAL;
- 
- 	zp->ddict = zstd_create_ddict_byreference(params->dict,
- 						  params->dict_sz,
- 						  zp->custom_mem);
- 	if (!zp->ddict)
--		goto error;
-+		return -EINVAL;
- 
- 	return 0;
--
--error:
--	return -EINVAL;
+ 	return ret;
  }
- 
- static void zstd_destroy_cctx(struct zcomp_ctx *ctx)
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
