@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796088695;
-	b=GDFN+rW/5fB4kb8rE0j6asWE/AbYHjOIr48++0IHuCgPrjZqaiasXys7XoKGy9MnyflG
-	 Lum5eG7zOsj9UidfKpjfCBLNTrmpddRW4tfdY9PA65nvA5afeJgny5rf0tZT6fp9D1hjI
-	 hBrlQe3ckFFHfwgOLlSMjXvqch6QvpE1QwEwLpNVqVPN+DCUoYmqz/Tn6TEVsjnC1cBPf
-	 BURYFAjsTvocUTHzN62gDGJDTXFVPs6BGj9NPrRibzI+fFOkgu+SWF228niD3+7ug7zcK
-	 /efFogVTShZ1ASuucot/nYH+nKCxodHx8bbefSW3l+zuEDwo7hUzPmWID/iA+7hyiAA==
+	t=1796088697;
+	b=zcHvYRHw4ZsKKSaSvVIqo8vN9jqB5P6iq9BQiA5TG98dFEM3wM3qIlEoG0bfdLaZC5MI
+	 tpelDOjlNvk51FAsG0CaeXTI8es/Y7tM4RP9Nwi96m8VNROkfigZiNb5Q2JllOGMJt1rD
+	 Nsa3CxKp0kE3C1U/SdTUTVp02orroX/tZsXGgT456096bMCPw32B0IKEI++OYWehSR4or
+	 NNnBagA1FDrZqkAb6pUHAAE0hAFd/V+O/J4pmg0DZAVU+uXHYMdFsn+cSdvh+WAY0oVtI
+	 2jey7tODCgduEQYxGxPJ+DHx3PVxsrBpXt3eiwuBa5ZMlJSryVX9iy5ALEqYFA77A7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796088695;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088697;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=gSbe0srY1OeLqkUY+eTUKGR/fh+5DT+KSjad3BHQrio=;
-	b=RTOtKKu5SntP+k07adXsBnqv/Raco7DMe2XBt5CyVgj4+t9Mh+cbwb5JLAgwitWRTk9f
-	 lT/vC2MdCmdzF/rCN05PbbjXMPm4I/oP7cy6rVSCLQcp36cburFYQH8xUHlrfaREOJWvl
-	 zIJMon/LUSF0nV6sDFsB8JsLRo2NxSstK4pXJHDC3eXQLwXc7PnBFuC/eQc931AtyarsK
-	 H86z3zGROUQx6JaU9c5D7VbyanK50mPYY0LK3dX/hKt7YnGDxU5kjaw3uZrqussTj741d
-	 NowB7CHf5hugC8vCZWRK4LTP2V7DJbGOrrd1VFcIO5Q3L6kZ0IfIq58HjVhmKxy33NA==
+	bh=NeElQ9WoUvXA5QB2j5lgZQG3ygb95Khelx57y8bfGNE=;
+	b=IyNJ/r3HhwNs2E9t9IUeiKB1VbOyG0/sJChOMBesgkby+MnUFnbtUytD0vzVR/1qPhWg
+	 ZL5sJ0pP85ajzPWjcZpzUZTF3SpTSZF6o3aRHqQ2hqAYBxNE70sh8sjqvs35d4FbWmvOr
+	 lPk6F03IXH+rRCbsvyCPrixp8KMDI2EQ+Y19/3WSfKFjCMZDyKLaG6CqeEaCkS9bVmxBe
+	 K9knV8Xb5QmRDur/GEh0m8psiVrO8maRRb5gRzbiCDp5ZB/j0PHDXCTIno9dgZKMxW6pS
+	 knEH9moUJK1rbrFBnSZkC4k9QKx2q9lw8I5NagOBzDiN+FMAu577d5ZXLTpNlwegZbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wThl0Hbn;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=x2967nPH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82014606A31A
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 01:31:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 893AD606A320
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 01:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wThl0Hbn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4D2F1F000C1;
-	Tue,  1 Dec 2026 01:31:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=x2967nPH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4385B1F000C1;
+	Tue,  1 Dec 2026 01:31:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796088695;
-	bh=gSbe0srY1OeLqkUY+eTUKGR/fh+5DT+KSjad3BHQrio=;
+	d=linux-foundation.org; s=korg; t=1796088697;
+	bh=NeElQ9WoUvXA5QB2j5lgZQG3ygb95Khelx57y8bfGNE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=wThl0HbnzCDRxbln320YydFPkMXFHDMNZ55K+0tMwQnB+i3z0hp6R1zezG9O79JA5
-	 me8t9FD8XkVqxise5PWgTBQlpFdVhCsfIGcjJ4iGeJMD5kvczClISpKvtXF9IqHCTl
-	 EgyK6rO94pA77jIf0YZA8OJ1ROrg0BsFVskPc+5E=
-Date: Mon, 30 Nov 2026 17:31:34 -0800
+	b=x2967nPHRyUM745ZBcLG5AxJhitDLDeitCXtUjui4lysGKzsblSsN/m5yHOHXQeUq
+	 kuf6gI99Ha79BQY8uI508b1Ewo39wPPPyogPt3YquzyEzDzFmpyD27YuBtUOEy9VxB
+	 xPna0VjCsLYawNceggu546PaVWY1KrpFUsOoB6QY=
+Date: Mon, 30 Nov 2026 17:31:36 -0800
 To: mm-commits@vger.kernel.org,surenb@google.com,stable+noautosel@kernel.org,
 	richardycc@google.com,minchan@kernel.org,bgeffon@google.com,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261130045410.68479-2-senozhatsky@chromium.org>
-References: <20261130045410.68479-2-senozhatsky@chromium.org>
-Subject: + zram-avoid-rollback-uaf-in-zcomp_cpu_up_prepare.patch added to mm-new branch
-Message-Id: <20261201013134.E4D2F1F000C1@smtp.kernel.org>
+In-Reply-To: <20261130045410.68479-3-senozhatsky@chromium.org>
+References: <20261130045410.68479-3-senozhatsky@chromium.org>
+Subject: + zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare.patch added to mm-new branch
+Message-Id: <20261201013137.4385B1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: zram: avoid rollback UAF in zcomp_cpu_up_prepare()
+     Subject: zram: publish streams under lock in zcomp_cpu_up_prepare()
 has been added to the -mm mm-new branch.  Its filename is
-     zram-avoid-rollback-uaf-in-zcomp_cpu_up_prepare.patch
+     zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-avoid-rollback-uaf-in-zcomp_cpu_up_prepare.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -91,47 +91,28 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: avoid rollback UAF in zcomp_cpu_up_prepare()
-Date: Mon, 30 Nov 2026 13:43:38 +0900
+Subject: zram: publish streams under lock in zcomp_cpu_up_prepare()
+Date: Mon, 30 Nov 2026 13:43:39 +0900
 
-Patch series "zram: fix pCPU stream access vs CPU-hotplug races".
+zcomp_cpu_up_prepare() writes ->ctx and assigns cstrm->buffer and
+dstrm->local_copy without taking the stream locks.  Because those unlocked
+stores do not pair with cstrm->lock or down_read(&dstrm->lock), a task
+resuming on another CPU with a stale stream pointer across an
+offline/online cycle (via raw_cpu_ptr() or for_each_online_cpu_wrap())
+races with zcomp_cpu_up_prepare(): on weakly ordered architectures such as
+arm64, it can observe a non-NULL buffer before ->ctx initialization is
+visible (missing release-acquire ordering, and a data race).
 
-Suren Baghdasaryan ran an internal model on zram and found a couple of
-pre-existing issues with per-CPU stream access in zram.  Both are very low
-risk, related to preemption and CPU-hotplug races, and have existed since
-v6.15.  Because zcomp has been redesigned since v6.15 (split into separate
-R/W streams), these patches do not apply to stable trees as-is, thus
-stable+noautosel tag.
+Publish ->buffer under cstrm->lock and ->local_copy under
+down_write(&dstrm->lock).  The GFP_KERNEL allocations must stay outside
+the locks: they can enter reclaim, and swap-out to zram takes cstrm->lock
+under fs_reclaim, so holding cstrm->lock across them would create a
+cstrm->lock -> fs_reclaim -> cstrm->lock dependency (the same reason zswap
+moved its prepare-time allocations outside the mutex in commit
+779b9955f643 ("mm: zswap: move allocations during CPU init outside the
+lock")).
 
-
-This patch (of 2):
-
-A task on CPU1 can grab CPU1's per-CPU compression stream pointer via
-raw_cpu_ptr() and get preempted before taking cstrm->lock.  If CPU1 goes
-offline, the task is migrated to another CPU while still holding its
-pointer to CPU1's cstrm, and zcomp_cpu_dead() destroys that stream under
-its lock.  When CPU1 starts coming back online, the task can resume on
-that other CPU and acquire CPU1's cstrm->lock while zcomp_cpu_up_prepare()
-is still rebuilding CPU1's streams.
-
-Currently zcomp_cpu_up_prepare() sets cstrm->buffer before calling
-zcomp_dstrm_init().  If the resumed writer acquires cstrm->lock, sees
-cstrm->buffer != NULL and starts compressing, and zcomp_dstrm_init() then
-fails, the rollback calls zcomp_cstrm_free() without cstrm->lock, freeing
-->ctx and ->buffer under the active writer.
-
-Splitting zcomp into separate R/W streams widened this window: before
-that, the rollback could only follow a failed ->local_copy allocation in
-zcomp_strm_init().
-
-Move the buffer vzalloc() calls out of zcomp_{c,d}strm_init() (renamed to
-zcomp_{c,d}strm_ctx_init(), paired with zcomp_{c,d}strm_ctx_free()) into
-zcomp_cpu_up_prepare() and zcomp_init().  Because ->buffer and
-->local_copy remain NULL and untouched on the error paths, nothing reads
-->ctx and rollback never races with a resumed writer.
-
-Link: https://lore.kernel.org/20261130045410.68479-1-senozhatsky@chromium.org
-Link: https://patch.msgid.link/20261130045410.68479-2-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261130045410.68479-3-senozhatsky@chromium.org
 Fixes: 2efa9e9eb4db ("zram: permit preemption with active compression stream")
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
@@ -141,167 +122,83 @@ Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 Cc: <stable+noautosel@kernel.org> # depends on the zram R/W stream split, not in stable trees
 
- drivers/block/zram/zcomp.c |   83 +++++++++++++++++++++++------------
- 1 file changed, 56 insertions(+), 27 deletions(-)
+ drivers/block/zram/zcomp.c |   28 +++++++++++++++++++++++-----
+ drivers/block/zram/zcomp.h |    4 ++--
+ 2 files changed, 25 insertions(+), 7 deletions(-)
 
---- a/drivers/block/zram/zcomp.c~zram-avoid-rollback-uaf-in-zcomp_cpu_up_prepare
+--- a/drivers/block/zram/zcomp.c~zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare
 +++ a/drivers/block/zram/zcomp.c
-@@ -45,16 +45,21 @@ static const struct zcomp_ops *backends[
- 	NULL
- };
- 
--static void zcomp_cstrm_free(struct zcomp *comp, struct zcomp_cstrm *zstrm)
-+static void zcomp_cstrm_ctx_free(struct zcomp *comp, struct zcomp_cstrm *zstrm)
- {
- 	if (comp->ops->destroy_cctx)
- 		comp->ops->destroy_cctx(&zstrm->ctx);
-+	zstrm->ctx.context = NULL;
-+}
-+
-+static void zcomp_cstrm_free(struct zcomp *comp, struct zcomp_cstrm *zstrm)
-+{
-+	zcomp_cstrm_ctx_free(comp, zstrm);
- 	vfree(zstrm->buffer);
- 	zstrm->buffer = NULL;
--	zstrm->ctx.context = NULL;
- }
- 
--static int zcomp_cstrm_init(struct zcomp *comp, struct zcomp_cstrm *zstrm)
-+static int zcomp_cstrm_ctx_init(struct zcomp *comp, struct zcomp_cstrm *zstrm)
- {
+@@ -162,8 +162,9 @@ struct zcomp_cstrm *zcomp_cstrm_get(stru
+ 		 * cpu_dead() from releasing this stream under us, however
+ 		 * there is still a race window between raw_cpu_ptr() and
+ 		 * mutex_lock(), during which we could have been migrated
+-		 * from a CPU that has already destroyed its stream.  If
+-		 * so then unlock and re-try on the current CPU.
++		 * from a CPU that has already destroyed its stream (or is
++		 * still rebuilding it).  If so then unlock and re-try on
++		 * the current CPU.
+ 		 */
+ 		mutex_lock(&zstrm->lock);
+ 		if (zstrm->buffer)
+@@ -192,8 +193,8 @@ static bool zcomp_dstrm_excl_trylock(str
+ 	if (mutex_is_locked(&zstrm->excl_lock))
+ 		return false;
+ 	/*
+-	 * Pin the stream.  The write side of ->lock is only taken by
+-	 * zcomp_cpu_dead(), which also sets ->local_copy to NULL.
++	 * Pin the stream.  The write side of ->lock is only taken by CPU
++	 * hotplug callbacks, which publish and clear ->local_copy.
+ 	 */
+ 	if (!down_read_trylock(&zstrm->lock))
+ 		return false;
+@@ -332,6 +333,12 @@ int zcomp_cpu_up_prepare(unsigned int cp
+ 	void *buffer = NULL, *local_copy;
  	int ret;
  
-@@ -67,28 +72,24 @@ static int zcomp_cstrm_init(struct zcomp
- 		}
- 	}
- 
--	/*
--	 * allocate 2 pages. 1 for compressed data, plus 1 extra for the
--	 * case when compressed size is larger than the original one
--	 */
--	zstrm->buffer = vzalloc(2 * PAGE_SIZE);
--	if (!zstrm->buffer) {
--		zcomp_cstrm_free(comp, zstrm);
--		return -ENOMEM;
--	}
- 	return 0;
- }
- 
--static void zcomp_dstrm_free(struct zcomp *comp, struct zcomp_dstrm *zstrm)
-+static void zcomp_dstrm_ctx_free(struct zcomp *comp, struct zcomp_dstrm *zstrm)
- {
- 	if (comp->ops->destroy_dctx)
- 		comp->ops->destroy_dctx(&zstrm->ctx);
-+	zstrm->ctx.context = NULL;
-+}
-+
-+static void zcomp_dstrm_free(struct zcomp *comp, struct zcomp_dstrm *zstrm)
-+{
-+	zcomp_dstrm_ctx_free(comp, zstrm);
- 	vfree(zstrm->local_copy);
- 	zstrm->local_copy = NULL;
--	zstrm->ctx.context = NULL;
- }
- 
--static int zcomp_dstrm_init(struct zcomp *comp, struct zcomp_dstrm *zstrm)
-+static int zcomp_dstrm_ctx_init(struct zcomp *comp, struct zcomp_dstrm *zstrm)
- {
- 	int ret;
- 
-@@ -101,11 +102,6 @@ static int zcomp_dstrm_init(struct zcomp
- 		}
- 	}
- 
--	zstrm->local_copy = vzalloc(PAGE_SIZE);
--	if (!zstrm->local_copy) {
--		zcomp_dstrm_free(comp, zstrm);
--		return -ENOMEM;
--	}
- 	return 0;
- }
- 
-@@ -333,27 +329,55 @@ int zcomp_cpu_up_prepare(unsigned int cp
- 	struct zcomp *comp = hlist_entry(node, struct zcomp, node);
- 	struct zcomp_cstrm *cstrm = NULL;
- 	struct zcomp_dstrm *dstrm;
-+	void *buffer = NULL, *local_copy;
- 	int ret;
- 
++	/*
++	 * Allocate outside stream locks: allocations use GFP_KERNEL and
++	 * may recurse into direct reclaim (zram swap), which acquires
++	 * cstrm->lock.  Initializing ->ctx in place is safe while
++	 * ->buffer / ->local_copy remain NULL.
++	 */
  	if (comp->cstream) {
  		cstrm = per_cpu_ptr(comp->cstream, cpu);
--		ret = zcomp_cstrm_init(comp, cstrm);
-+		ret = zcomp_cstrm_ctx_init(comp, cstrm);
- 		if (ret) {
- 			pr_err("Can't allocate a compression stream\n");
- 			return ret;
- 		}
-+
-+		/*
-+		 * allocate 2 pages. 1 for compressed data, plus 1 extra for
-+		 * the case when compressed size is larger than the original
-+		 * one
-+		 */
-+		buffer = vzalloc(2 * PAGE_SIZE);
-+		if (!buffer) {
-+			zcomp_cstrm_ctx_free(comp, cstrm);
-+			return -ENOMEM;
-+		}
+ 		ret = zcomp_cstrm_ctx_init(comp, cstrm);
+@@ -366,9 +373,20 @@ int zcomp_cpu_up_prepare(unsigned int cp
+ 		goto err;
  	}
  
- 	dstrm = per_cpu_ptr(comp->dstream, cpu);
--	ret = zcomp_dstrm_init(comp, dstrm);
-+	ret = zcomp_dstrm_ctx_init(comp, dstrm);
- 	if (ret) {
- 		pr_err("Can't allocate a decompression stream\n");
--		if (cstrm)
--			zcomp_cstrm_free(comp, cstrm);
--		return ret;
-+		goto err;
-+	}
-+
-+	local_copy = vzalloc(PAGE_SIZE);
-+	if (!local_copy) {
-+		zcomp_dstrm_ctx_free(comp, dstrm);
-+		ret = -ENOMEM;
-+		goto err;
- 	}
- 
-+	if (cstrm)
-+		cstrm->buffer = buffer;
-+	dstrm->local_copy = local_copy;
-+
- 	return 0;
-+
-+err:
+-	if (cstrm)
++	/*
++	 * Publish under the stream locks to serialize with tasks that may
++	 * hold a stale pointer to this CPU's stream across an offline/online
++	 * cycle and to order ->ctx initialization before buffer visibility.
++	 */
 +	if (cstrm) {
-+		vfree(buffer);
-+		zcomp_cstrm_ctx_free(comp, cstrm);
++		mutex_lock(&cstrm->lock);
+ 		cstrm->buffer = buffer;
++		mutex_unlock(&cstrm->lock);
 +	}
-+	return ret;
- }
++
++	down_write(&dstrm->lock);
+ 	dstrm->local_copy = local_copy;
++	up_write(&dstrm->lock);
  
- int zcomp_cpu_dead(unsigned int cpu, struct hlist_node *node)
-@@ -394,13 +418,18 @@ static int zcomp_init(struct zcomp *comp
- 			goto cleanup;
- 		}
- 		mutex_init(&comp->recomp_cstream->lock);
--		ret = zcomp_cstrm_init(comp, comp->recomp_cstream);
-+		ret = zcomp_cstrm_ctx_init(comp, comp->recomp_cstream);
- 		if (ret) {
--			/* zcomp_cstrm_init() cleans up after itself */
-+			/* zcomp_cstrm_ctx_init() cleans up after itself */
- 			kfree(comp->recomp_cstream);
- 			comp->recomp_cstream = NULL;
- 			goto cleanup;
- 		}
-+		comp->recomp_cstream->buffer = vzalloc(2 * PAGE_SIZE);
-+		if (!comp->recomp_cstream->buffer) {
-+			ret = -ENOMEM;
-+			goto cleanup;
-+		}
- 	} else {
- 		comp->cstream = alloc_percpu(struct zcomp_cstrm);
- 		if (!comp->cstream) {
+ 	return 0;
+ 
+--- a/drivers/block/zram/zcomp.h~zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare
++++ a/drivers/block/zram/zcomp.h
+@@ -57,8 +57,8 @@ struct zcomp_cstrm {
+ struct zcomp_dstrm {
+ 	/*
+ 	 * Pins the stream: held in read mode by every user, regardless
+-	 * of the decompression mode, and in write mode only by
+-	 * zcomp_cpu_dead().
++	 * of the decompression mode, and in write mode only by CPU
++	 * hotplug callbacks (zcomp_cpu_up_prepare() and zcomp_cpu_dead()).
+ 	 */
+ 	struct rw_semaphore lock;
+ 	/* Serializes users of the mutable stream state: ->local_copy, ->ctx */
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
