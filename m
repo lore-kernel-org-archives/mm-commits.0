@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160412;
-	b=PaSeUFQ4qbp0Ig8je3shVeNN9FM6vDPSh2FYnd3TgQGcNN0u5dDIEeoCw/j8doJU8Wl0
-	 SE1YxfC86NA7/+9B/5YdahZXDm60bzJKa9HVwi0UPLcolH8qEMYlfq+JAjllWNt4YycJY
-	 rjTwk2unlCo2hjHX+QEg+XwYh2hnU3rR8fK5YUp/Zg1B2qLRfeE/UjkbHnaV+E/4usCAX
-	 eOzq34Yk38TKUaiYw+0ew2XgumfUqy3W5UOLnHhYkmoA1ek77A6JYSvSftKuI7ayWi/oy
-	 RNWoNIs9cN2RMdp62b70YtqOyvijAMKdE3s+c80sAt2wakPjF6LS6q/Wi4zvDNWYfMQ==
+	t=1796160415;
+	b=JtMuju22ULJ/cef/5yPyyHRcneb46JP4S76EDWjKyYKV0V5T7tcmtx28MMkKK/DbLo/y
+	 OHxUZKUup29BnEoa6tJsN21dgadedt9EAmuj5KtLjdAKFsGA5WsoghRQV3GUhwdErsZSy
+	 UEZHM6CVUytrwr6u+4rFRvx4WkUNQ8UbzMvaKCwl2lJTdVmIRHFs3KMQcobVjwptAgHwQ
+	 Ehkh7PWXBUldn6CMqKrj8b1s8xHnliL6PVJHaGviJSMiG4xdTURvjfaW1b/6188LgdgFE
+	 hb4vdPrMJJWIveaoi9cMT64fUSZ5u8QW+33S5WLDntG+zneLOppTJuSUYtRrjrF6/XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160415;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=J+U3k8ItBim0zv5MKen0kaCX0rOcMrlqw7QIHJrMG5g=;
-	b=hwxtv5sz+8aw8j5gx0cj1vv0OJL+nzUlJJTkcyVTwFCFe08r0eJJQPtk3tpdE/OHCubu
-	 Elui8aIcciIPboBfY6Qh1bO+rbv2/mOATIGcvTv9ct9iZRKICIHxzCOFaFBylwwb0EwH4
-	 xAGBhPkPCaCsjgSgji5FXDuei3rebCiMZdFPzN/8SMAx34Pjxa5HLAKo9QkjSAaevsVZ0
-	 e9MHFrNqGaKVRARHL29+w/djrf6sFIUIcop0HDBV4zTPD/VRLN3PWC1CtIT4p7r561g9e
-	 BNnRU6J8M5V+ZbiokglRxEoOf8cFN/8WwfbAWULGnvo6qV8b8MYWUI9hrFrh+HQKcEA==
+	bh=ucPQewLA2Go/QReA8K0Mxh4Babu7vXaYj0/dcMSR4jg=;
+	b=Q2P7sAYlhXQnQSum333w+pwQOHRuBkf5QIA/6+pWFL1Hk3Y4xg49xNKibSuYk2eb4Hkv
+	 P5Zar3yT21jT6Bl9db0OBYXoWjztPTXFEh4UheL3EYq+3AFFHvu4Jc1+kO0Hudf8vzHoL
+	 cwGkeYHUcVNilwrfKm56vlAhPhPuosfl4UW3DPgrLhBw/4D2Iu4AnFaGtewLIU3/Ne8Re
+	 WwoVpDOLXmD5EcPJ4rsBISwYTonRvKvdYGn/tkyFuuKc+uYCaqSIm9tFi1KAwR62hcqpI
+	 H6KDQhhHTr/7mpleaqLHc+Hz8zxKoVeKaKg8E8+DdDcIbGxnRAfTChS/bs9lmG20glA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rd5pS8lQ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y0+Xt7HY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED933606A31A
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 21:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090C5606A31A
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 21:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rd5pS8lQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935E41F00897;
-	Tue,  1 Dec 2026 21:26:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y0+Xt7HY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97591F00893;
+	Tue,  1 Dec 2026 21:26:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796160411;
-	bh=J+U3k8ItBim0zv5MKen0kaCX0rOcMrlqw7QIHJrMG5g=;
+	d=linux-foundation.org; s=korg; t=1796160414;
+	bh=ucPQewLA2Go/QReA8K0Mxh4Babu7vXaYj0/dcMSR4jg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=rd5pS8lQJW99U+xTg7enGROqe9BTvGrB2R8hONHrmnaqq90ydvzgGivy0bj90FVIl
-	 FH+Y+FxPes+zXd9VKE5oioZbOgaFnHhlfX2Ej3ybEaoL+gmTPiUcCK4MG/17pUi46T
-	 bSVjXe40RSw9OelgxInFRcbHZgCfdSIwEdtbWP9o=
-Date: Tue, 01 Dec 2026 13:26:51 -0800
+	b=y0+Xt7HY8Lv2xBBvBkyHwMDpgwnpkN9ycmOS4vAk1ibGrU64MEQaU2AuGXEbwTacY
+	 e725zypc66FtIyASc57XVfyHvQN7ecYIHenDxAQ5ozX0VNzEEdloEZgjPY2m/5B55Z
+	 WFW8sZarllVgbCe7Kuc12KLrX3/326+nUoQWRjpc=
+Date: Tue, 01 Dec 2026 13:26:54 -0800
 To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
 	osalvador@suse.de,nobody@kernel.org,lance.yang@linux.dev,david@kernel.org,
 	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201095840.3034368-2-songmuchun@bytedance.com>
-References: <20261201095840.3034368-2-songmuchun@bytedance.com>
-Subject: + mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch added to mm-new branch
-Message-Id: <20261201212651.935E41F00897@smtp.kernel.org>
+In-Reply-To: <20261201095840.3034368-3-songmuchun@bytedance.com>
+References: <20261201095840.3034368-3-songmuchun@bytedance.com>
+Subject: + mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch added to mm-new branch
+Message-Id: <20261201212654.B97591F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb_vmemmap: remove the vmemmap savings boot message
+     Subject: mm/hugetlb_vmemmap: fold vmemmap_should_optimize() into its callers
 has been added to the -mm mm-new branch.  Its filename is
-     mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
+     mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -91,39 +91,23 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/hugetlb_vmemmap: remove the vmemmap savings boot message
-Date: Tue, 01 Dec 2026 17:58:35 +0800
+Subject: mm/hugetlb_vmemmap: fold vmemmap_should_optimize() into its callers
+Date: Tue, 01 Dec 2026 17:58:36 +0800
 
-Patch series "mm: Simplify HugeTLB vmemmap optimization code", v2.
+vmemmap_should_optimize_folio() combines the global HVO policy,
+per-hstate eligibility, and the already-optimized state. The latter two
+do not need to gate the normal flow: generic folio and section helpers
+check order eligibility, while optimization entry points only receive
+freshly initialized folios. Thus, only the global enable policy must be
+checked at every entry point.
 
-HugeTLB vmemmap optimization has evolved over time, leaving obsolete and
-duplicated logic spread across the implementation.  This makes the code
-harder to follow and obscures the contract shared by HugeTLB and the
-generic vmemmap optimization helpers.
+Fold the global enable check into each caller. Retain the per-hstate
+check in hugetlb_vmemmap_optimize_folios() only as an optimization, so
+an ineligible hstate is rejected before iterating the entire folio
+list. The batch path now reads the enable policy only once at entry
+instead of once per folio in both passes.
 
-Simplify the code around that common contract and align the HVO
-implementation with its current behavior.
-
-The first five patches simplify the HugeTLB-specific implementation.  The
-final patch centralizes the support condition shared by HVO and the
-generic compound-page helpers.
-
-
-This patch (of 6):
-
-The boot message reports the potential vmemmap savings for each HugeTLB
-page size. It is a static estimate and does not indicate whether HVO is
-enabled or how much vmemmap memory is actually in use.
-
-Users can query vm.hugetlb_optimize_vmemmap for the HVO enable policy
-and inspect nr_memmap_pages and nr_memmap_boot_pages in /proc/vmstat
-for the actual vmemmap usage.
-
-Remove the boot message and hugetlb_vmemmap_optimizable_size(), which is
-only used to calculate the reported estimate.
-
-Link: https://lore.kernel.org/20261201095840.3034368-1-songmuchun@bytedance.com
-Link: https://patch.msgid.link/20261201095840.3034368-2-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261201095840.3034368-3-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
@@ -133,91 +117,86 @@ Cc: David Hildenbrand <david@kernel.org>
 Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: nobody <nobody@kernel.org>
 
- include/linux/hugetlb.h |    4 ++--
- mm/hugetlb.c            |    2 --
- mm/hugetlb_vmemmap.h    |   27 ++++-----------------------
- 3 files changed, 6 insertions(+), 27 deletions(-)
+ mm/hugetlb_vmemmap.c |   38 ++++++++++----------------------------
+ 1 file changed, 10 insertions(+), 28 deletions(-)
 
---- a/include/linux/hugetlb.h~mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message
-+++ a/include/linux/hugetlb.h
-@@ -814,7 +814,7 @@ static inline unsigned long huge_page_ma
- 	return h->mask;
+--- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers
++++ a/mm/hugetlb_vmemmap.c
+@@ -488,21 +488,6 @@ long hugetlb_vmemmap_restore_folios(cons
+ 	return ret;
  }
  
--static inline unsigned int huge_page_order(struct hstate *h)
-+static inline unsigned int huge_page_order(const struct hstate *h)
- {
- 	return h->order;
- }
-@@ -1233,7 +1233,7 @@ static inline unsigned long huge_page_ma
- 	return PAGE_MASK;
- }
- 
--static inline unsigned int huge_page_order(struct hstate *h)
-+static inline unsigned int huge_page_order(const struct hstate *h)
- {
- 	return 0;
- }
---- a/mm/hugetlb.c~mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message
-+++ a/mm/hugetlb.c
-@@ -3759,8 +3759,6 @@ static void __init report_hugepages(void
- 		string_get_size(huge_page_size(h), 1, STRING_UNITS_2, buf, sizeof(buf));
- 		pr_info("registered %s page size, pre-allocated %ld pages\n",
- 			buf, h->nr_huge_pages);
--		pr_info("%d KiB vmemmap can be freed for a %s page\n",
--			hugetlb_vmemmap_optimizable_size(h) / SZ_1K, buf);
- 	}
- }
- 
---- a/mm/hugetlb_vmemmap.h~mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message
-+++ a/mm/hugetlb_vmemmap.h
-@@ -33,23 +33,6 @@ static inline void hugetlb_vmemmap_write
- 	up_write(&vmemmap_remap_rwsem);
- }
- 
--static inline unsigned int hugetlb_vmemmap_size(const struct hstate *h)
+-/* Return true iff a HugeTLB whose vmemmap should and can be optimized. */
+-static bool vmemmap_should_optimize_folio(const struct hstate *h, struct folio *folio)
 -{
--	return pages_per_huge_page(h) * sizeof(struct page);
+-	if (folio_test_hugetlb_vmemmap_optimized(folio))
+-		return false;
+-
+-	if (!READ_ONCE(vmemmap_optimize_enabled))
+-		return false;
+-
+-	if (!hugetlb_vmemmap_optimizable(h))
+-		return false;
+-
+-	return true;
 -}
 -
--/*
-- * Return how many vmemmap size associated with a HugeTLB page that can be
-- * optimized and can be freed to the buddy allocator.
-- */
--static inline unsigned int hugetlb_vmemmap_optimizable_size(const struct hstate *h)
--{
--	int size = hugetlb_vmemmap_size(h) - VMEMMAP_OPTIMIZATION_SIZE;
--
--	if (!is_power_of_2(sizeof(struct page)))
+ static int __hugetlb_vmemmap_optimize_folio(const struct hstate *h,
+ 					    struct folio *folio,
+ 					    struct list_head *vmemmap_pages,
+@@ -512,9 +497,6 @@ static int __hugetlb_vmemmap_optimize_fo
+ 
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
+ 
+-	if (!vmemmap_should_optimize_folio(h, folio))
 -		return 0;
--	return size > 0 ? size : 0;
--}
- #else
- static inline int hugetlb_vmemmap_restore_folio(const struct hstate *h, struct folio *folio)
+-
+ 	/*
+ 	 * Very Subtle
+ 	 * If VMEMMAP_DEFER_TLB_FLUSH is set, TLB flushing is not performed
+@@ -548,32 +530,32 @@ void hugetlb_vmemmap_optimize_folio(cons
  {
-@@ -80,11 +63,6 @@ static inline void hugetlb_vmemmap_write
- {
+ 	LIST_HEAD(vmemmap_pages);
+ 
++	if (!READ_ONCE(vmemmap_optimize_enabled))
++		return;
++
+ 	guard(rwsem_read)(&vmemmap_remap_rwsem);
+ 	__hugetlb_vmemmap_optimize_folio(h, folio, &vmemmap_pages, 0);
+ 	free_vmemmap_page_list(&vmemmap_pages);
  }
  
--static inline unsigned int hugetlb_vmemmap_optimizable_size(const struct hstate *h)
+-static int hugetlb_vmemmap_pteify_folio(const struct hstate *h, struct folio *folio,
+-		unsigned long flags)
 -{
--	return 0;
+-	if (!vmemmap_should_optimize_folio(h, folio))
+-		return 0;
+-
+-	return vmemmap_pteify_folio(folio, flags);
 -}
 -
- static inline void hugetlb_vmemmap_optimize_bootmem_page(unsigned long pfn, unsigned int order)
+ void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head *folio_list)
  {
- }
-@@ -95,6 +73,9 @@ DEFINE_LOCK_GUARD_0(vmemmap_remap,
+ 	struct folio *folio;
+ 	LIST_HEAD(vmemmap_pages);
+ 	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
  
- static inline bool hugetlb_vmemmap_optimizable(const struct hstate *h)
- {
--	return hugetlb_vmemmap_optimizable_size(h) != 0;
-+	if (!IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP))
-+		return false;
++	if (!READ_ONCE(vmemmap_optimize_enabled))
++		return;
 +
-+	return vmemmap_optimizable_order(huge_page_order(h));
- }
- #endif /* _LINUX_HUGETLB_VMEMMAP_H */
++	if (!hugetlb_vmemmap_optimizable(h))
++		return;
++
+ 	if (list_empty(folio_list))
+ 		return;
+ 
+ 	down_write(&vmemmap_remap_rwsem);
+ 	list_for_each_entry(folio, folio_list, lru) {
+-		int ret = hugetlb_vmemmap_pteify_folio(h, folio, flags);
++		int ret = vmemmap_pteify_folio(folio, flags);
+ 
+ 		/*
+ 		 * Splitting the PMD requires allocating a page, thus let's fail
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
