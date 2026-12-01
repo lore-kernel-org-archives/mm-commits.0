@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157938;
-	b=trafKCRFio3SSdTOhm/fVK5bC+I9UEvmVT6sIPn7LD9PkT3XqJGlHLtt8VdD29khJAVG
-	 lv+XUmpfwRI5mFUGj5jZpdJPskeqW/1YRebkFNRu9Syk21X7iATFml7Xn03l9+A1LnLqV
-	 bWKyudBAlJoe8zbRG/5+xgLGVLguC7MB19VFENHKiCcVY8qzhp4fK4kqzW3MkgiwHOVph
-	 fI+I0ntpfkMm74JYDl5KeriXuiQ2+fx3EDnopS4LdACtRJr4b0KRPzU4fzSYkoDN46eP4
-	 dcXeVgdZPMp+bEi7MNOYF+5mDBx+XF1uaQhqxOwr9n0gpGzloU0CxDJ5rBXk324Dvkw==
+	t=1796157941;
+	b=pB3W1WAiXrfEErsowq5FR47Prvi9ZPxpOyHtv4j+/uIvIFPChKPPt1SNCLbbusCDnI4S
+	 NCjcsE7hwwcHmqXj/+S76fus22TfI2Kq2BIyqqgAXLpVlr09JYznhJ03URDcDwKpkxGTB
+	 OWbsNTI5XBKQgDFT5BlO1gDbKmPZ5qsjF+dBA+GNbFKVXWyyI3h+9HwZvgoKp68oU2zu5
+	 9hLJjVq3IPo29Aj4uI6Pmea2VS7z6fr4xm79hRuouS+d7mioLOfrE745p/wG4K68xdN4y
+	 ggAzGaoDrdm1cvWWNiVOff58eIYbyBrk6wNbuDV1kFWtPwS22bwiXTvxSB2tRBgLuvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157941;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Codz/IHh8W4oWfOB+fkRtgklH6dVVz+y0W9KkgFiwN0=;
-	b=l7AczeoIiNrSXh1a5s4bw+KxZmdzeleEtNlBzD+FEyxWAddodwGhrg+LrMEuW1Lk03rC
-	 6iPlK7RYSURvAM1QO7g+FzUnUHY0LVHkl/MPsMxlaE3R6OMXbkE+7N8BFdRHTRToogN8F
-	 YBplTqVlax+nViV7a8M6PeEsJ/mDscBN3z6QTYChNwkSLMTrgU8uDncNeoyHEbGG6B6Ag
-	 IO8UskX9ePbyA/i1b/jAGcS4f7nirp07Zj+78OiggO7JbdSaPlzHaw2GUXxcI+E8ex6J1
-	 J9f9UJzMqkIO+gARRkgAps5z/NsGqEmL1fmPhWQ4yCTeSQiiJMj4Q3tIThksMsp5Syg==
+	bh=n9zn0718Es7H/1YQxed5mfuWRTXqqGrKkjVk6bOkJ0Q=;
+	b=bGdJlAZBx7+a3jJl8/NWxUon1xynLv9C0bY+zkil4rAmX3WpUiFxdwSFD4+ODteKfFFr
+	 LlCFvtj5JbiGQh+RGbhElivFcfqvZiM1GDquQa7snlSo0BAKpJlSFJe+J7Q6H4xMFHIBj
+	 k0WRULTyzpQvP6RWh2genBELYf+VttVASLBPsZ0YhJmJT33csWzzw7RxrGhK5N30MotHZ
+	 PelNAewXV360Ze0ViraxHTn2Dj0nvHQYrAuOz7M6BWo+50od4lBHeypozgKwmcZXYkqBc
+	 wL3vOCsEonv+YVHMkW6Fetg3eVjmct1L8jbAUZXuZ/andNhcCQrby0Fy3Mm4lveEARQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wKkESPyP;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QLXRLPcd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BFD606A320
-	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:45:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E2DC606A320
+	for <mm-commits@vger.kernel.org>; Tue,  1 Dec 2026 20:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wKkESPyP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEC7B1F0089B;
-	Tue,  1 Dec 2026 20:45:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QLXRLPcd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73D1F1F00897;
+	Tue,  1 Dec 2026 20:45:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796157938;
-	bh=Codz/IHh8W4oWfOB+fkRtgklH6dVVz+y0W9KkgFiwN0=;
+	d=linux-foundation.org; s=korg; t=1796157940;
+	bh=n9zn0718Es7H/1YQxed5mfuWRTXqqGrKkjVk6bOkJ0Q=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=wKkESPyPYKD6XAdkzDb6LuvsdDU/3KxfaXg2avFEhEmFm1YZLykrwitr1glcUGvay
-	 jjm6t60otJ6qggtWbvMqvZYsOvr2HpoPshb+A5n2Ih3Jwbx1punmiM18opyKqgUrW2
-	 Dl152ueBCek0731cLp1dTHFqY3smwArQOgw6uYWA=
-Date: Tue, 01 Dec 2026 12:45:37 -0800
+	b=QLXRLPcdPcQHZnbSctQMzR469g0mf66oXNP8n2OL77V0J/kR2e324ZDspIJFzTJKw
+	 1BQQHPeSsgFeF9CIHfBt307vYI8Az7JfCYadTB4TxaD75Xlup3B2WsabQOgh8Mfjqf
+	 5Vuf9obEJ8ZrgDdJhC5ARGzvPR7fp2O5kEZX6O10=
+Date: Tue, 01 Dec 2026 12:45:40 -0800
 To: mm-commits@vger.kernel.org,richardycc@google.com,minchan@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201090703.1040645-4-senozhatsky@chromium.org>
-References: <20261201090703.1040645-4-senozhatsky@chromium.org>
-Subject: + zram-defer-wb_ctl-allocation-in-writeback_store.patch added to mm-new branch
-Message-Id: <20261201204537.DEC7B1F0089B@smtp.kernel.org>
+In-Reply-To: <20261201090703.1040645-5-senozhatsky@chromium.org>
+References: <20261201090703.1040645-5-senozhatsky@chromium.org>
+Subject: + zram-remove-out-label-in-recompress_store.patch added to mm-new branch
+Message-Id: <20261201204540.73D1F1F00897@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: zram: defer wb_ctl allocation in writeback_store()
+     Subject: zram: remove out label in recompress_store()
 has been added to the -mm mm-new branch.  Its filename is
-     zram-defer-wb_ctl-allocation-in-writeback_store.patch
+     zram-remove-out-label-in-recompress_store.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-defer-wb_ctl-allocation-in-writeback_store.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-remove-out-label-in-recompress_store.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -90,66 +90,67 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: defer wb_ctl allocation in writeback_store()
-Date: Tue, 01 Dec 2026 18:06:36 +0900
+Subject: zram: remove out label in recompress_store()
+Date: Tue, 01 Dec 2026 18:06:37 +0900
 
-Defer wb_ctl allocation until writeback_store() has parsed and validated
-its parameters.
+The only two jumps to the out label in recompress_store() are the
+alloc_page() and init_pp_ctl() failure paths.  Return directly on those
+two paths instead and simplify the function return path.
 
-Link: https://patch.msgid.link/20261201090703.1040645-4-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261201090703.1040645-5-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 
- drivers/block/zram/zram_drv.c |   18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ drivers/block/zram/zram_drv.c |   18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
---- a/drivers/block/zram/zram_drv.c~zram-defer-wb_ctl-allocation-in-writeback_store
+--- a/drivers/block/zram/zram_drv.c~zram-remove-out-label-in-recompress_store
 +++ a/drivers/block/zram/zram_drv.c
-@@ -1283,8 +1283,8 @@ static ssize_t writeback_store(struct de
- 	struct zram *zram = dev_to_zram(dev);
- 	unsigned long nr_pages;
- 	unsigned long lo = 0, hi;
--	struct zram_pp_ctl *pp_ctl = NULL;
--	struct zram_wb_ctl *wb_ctl = NULL;
-+	struct zram_pp_ctl *pp_ctl;
-+	struct zram_wb_ctl *wb_ctl;
+@@ -2600,11 +2600,11 @@ static ssize_t recompress_store(struct d
+ 	char *args, *param, *val, *algo = NULL;
+ 	u64 num_recomp_pages = ULLONG_MAX;
  	char *kbuf __free(kfree) = NULL;
- 	char *args, *param, *val;
- 	ssize_t ret = len;
-@@ -1308,12 +1308,6 @@ static ssize_t writeback_store(struct de
- 	if (!pp_ctl)
- 		return -ENOMEM;
+-	struct zram_pp_ctl *ctl = NULL;
++	struct zram_pp_ctl *ctl;
+ 	s32 prio = ZRAM_SECONDARY_COMP;
+ 	u32 mode = 0, threshold = 0;
+ 	struct zram_pp_slot *pps;
+-	struct page *page = NULL;
++	struct page *page;
+ 	bool prio_param = false;
+ 	ssize_t ret;
  
--	wb_ctl = init_wb_ctl(zram);
--	if (!wb_ctl) {
+@@ -2695,15 +2695,13 @@ static ssize_t recompress_store(struct d
+ 		return -EINVAL;
+ 
+ 	page = alloc_page(GFP_KERNEL);
+-	if (!page) {
 -		ret = -ENOMEM;
 -		goto out;
 -	}
--
- 	args = skip_spaces(kbuf);
- 	while (*args) {
- 		args = next_arg(args, &param, &val);
-@@ -1376,13 +1370,19 @@ static ssize_t writeback_store(struct de
- 		}
++	if (!page)
++		return -ENOMEM;
+ 
+ 	ctl = init_pp_ctl();
+ 	if (!ctl) {
+-		ret = -ENOMEM;
+-		goto out;
++		__free_page(page);
++		return -ENOMEM;
  	}
  
-+	wb_ctl = init_wb_ctl(zram);
-+	if (!wb_ctl) {
-+		ret = -ENOMEM;
-+		goto out;
-+	}
-+
- 	err = zram_writeback_slots(zram, pp_ctl, wb_ctl);
- 	if (err)
- 		ret = err;
-+	release_wb_ctl(wb_ctl);
+ 	scan_slots_for_recompress(zram, mode, prio, ctl);
+@@ -2733,9 +2731,7 @@ next:
+ 		cond_resched();
+ 	}
  
- out:
- 	release_pp_ctl(zram, pp_ctl);
--	release_wb_ctl(wb_ctl);
- 
+-out:
+-	if (page)
+-		__free_page(page);
++	__free_page(page);
+ 	release_pp_ctl(zram, ctl);
  	return ret;
  }
 _
