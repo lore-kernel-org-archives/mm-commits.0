@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183283;
-	b=vsfybpzY0ReZdy+LIvdSaO7DERsTL2HJ67fD6RFmd1eQj57xYraGrBnVfMVl+dLZiKk8
-	 rHG7nWMpdvuvMrAihXCCKTLmHTyJ3mA/vYCj7geSqAK2Qx4v8rH9FKnAFMaLoh3jfA1eb
-	 KgE9sGue5M4e3C/Wp2WDOgTQbsFZymhxEvEofwXZy3fYErrAqn2RioIVYkvRBpnFqCtW3
-	 HwECZqJStaTPS5aiYDqSSdOvSfRA9aAO6xXXahMpxQnobIXk6POjfAXfWBD6MyG3w3YF4
-	 PowgzHZ3yAugsAIOVha8z2nD9TS4v7vLpA5nWrIufI4C40NGAYZdaxemgmyi3vrI+Dw==
+	t=1796183284;
+	b=snQvhS9l966KTCxh3zop4vqxcCkQvLXYkq1dA0Jwt4j+IqOCUrEASGJv9MUv2wOG4Guf
+	 QICwqdLUPoT2UUwG6Qf3J3XCUywWtwWwQEEi8WSM71H/XykTTHrihw2eqlcplitYDYwGt
+	 4mP9G2b6cCrBz4u15ZecwaCJ5hVXdaLvdogBXs4g6JKcfmPQaCT4edyguxFp2GYI9bKWR
+	 0l++jZyd2RB5mJ92S8hegfKDGBH95SZyl4jVdoz1sVzrha6Hkdrcm0lEzl5BT2ot1jugh
+	 O7AEsFl1G6pTd5l9pgF9XjN2l5DLPh16Gi9aoBc895IukKDQJiWbreMfzg+A9BVB4qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183284;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=2CzOQSPZUzPRmB88HCMFfHktd8ENCsMOj5CmcJjFwv0=;
-	b=RhwKKWIdBMHrYzHVI/gKh3SK3J83lz/BL7YultbWAvBi0QiR1SvYyJVksDcWdkDB3MTi
-	 spI45YKzX3i03hevPMaWpoTy2BPEkoh3lQSI/ZdzDQzdUv/7Y+9+Kc2sfnqNWz6U6Ud/T
-	 vXlzkeFocOsaKntX8GctzxzSYUrYcIf/JTnWWbSvd4CZS+oy4D+dj2+qjyqwhS73OS0Er
-	 yPp4kiPWPyAszrUPaMcRKS0Y2P49SMjP5cfL460zCnOixMZBaY5ZpOtCClBCMvQSUq+pQ
-	 UGB1KCdXyfgw4Ac0gwvhgPLcmJsDt1UzyErQ9aL9F3vHIGXZfQOoetU2n7ujykt2a9g==
+	bh=OAhP68UOKPUo4CW+Yh7drZx9YlnU4OZ2pWmIP1jVwaE=;
+	b=VLsNtF2JHihqqlJ6+SCTEYHljHW3hkGiQWkl+fTXZ9H1md0vO1g6Wxt9liiDUFzThAgz
+	 AXoTojZoa+vx3GRFJZxJf/LHTJDRFfRm/SRd719of2bhZ57XmOZ1uYNgvXiwRLo+RjOC/
+	 +GkDZz5xkQlE2QSsDZ8JFAWuQ8uxRd4pnN9U+R+tkfUA4OZvWt1t1e0xw9JIJDP3yxeJB
+	 nc+UCuXAaVw8neMDwNRoIkR7JTkclkJ/5KH71fZAdERt4XEwz0q7wQwLhGRrKL9R263DB
+	 zsZzRKDXRnkoHhHMhkCZihxOfvcveSET+jmqKWtLsfpIVM9AB5Lk3qnOVUvpZ0OvNYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0gxucMmf;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=p6kIMD3O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F292606A329;
-	Wed,  2 Dec 2026 03:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80C3606A322;
+	Wed,  2 Dec 2026 03:48:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0gxucMmf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 393C21F000C1;
-	Wed,  2 Dec 2026 03:48:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=p6kIMD3O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62C881F00893;
+	Wed,  2 Dec 2026 03:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183283;
-	bh=2CzOQSPZUzPRmB88HCMFfHktd8ENCsMOj5CmcJjFwv0=;
+	d=linux-foundation.org; s=korg; t=1796183284;
+	bh=OAhP68UOKPUo4CW+Yh7drZx9YlnU4OZ2pWmIP1jVwaE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=0gxucMmfyCzhTUD2EkeeM3yWWfIMaz/PPlz2KKK0He54rYqU5yRWlY1sqP31wWUoB
-	 Iq9Orw/4BWbjd/7mhxfCsArmbFq/wX+wKiY5oHTtk/+GrPKAxp6wgiHVSgM9hIHzXK
-	 Gy2WA1MhCcLTXMUHmyGEkyqJWa417+WHvFwdhYow=
-Date: Tue, 01 Dec 2026 19:48:02 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,linruifeng4@huawei.com,
-	sj@kernel.org,akpm@linux-foundation.org
+	b=p6kIMD3O1V3g2hJ1TZ2j4IHNHliMt46lEbBmMBw3k3ORP5fwL7Hj/2PnebHgrj4le
+	 Wirv3bGy0RLrH9zJMJUXfgOszCOzL7x6AO4A/z4MBub01YMR0bW0P9seqS1t6MThlr
+	 GJPYMWBWCmzzYCD0dG4969zyhKYbLVUDEeQa3bos=
+Date: Tue, 01 Dec 2026 19:48:04 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261128184311.161492-1-sj@kernel.org>
-References: <20261128184311.161492-1-sj@kernel.org>
-Subject: [merged mm-hotfixes-stable] mm-damon-core-let-kdamond-freezable.patch removed from -mm tree
-Message-Id: <20261202034803.393C21F000C1@smtp.kernel.org>
+In-Reply-To: <20261127203116.92895-1-sj@kernel.org>
+References: <20261127203116.92895-1-sj@kernel.org>
+Subject: [merged mm-hotfixes-stable] mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch removed from -mm tree
+Message-Id: <20261202034804.62C881F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,71 +55,78 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/core: make kdamond freezable
+     Subject: mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
 has been removed from the -mm tree.  Its filename was
-     mm-damon-core-let-kdamond-freezable.patch
+     mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: make kdamond freezable
-Date: Sat, 28 Nov 2026 10:43:10 -0800
+Subject: mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
+Date: Fri, 27 Nov 2026 12:31:15 -0800
 
-DAMON's worker threads, kdamonds, are not freezable.  If DAMOS is set, it
-could migrate or reclaim pages while the hibernation image is being
-copied.  It could corrupt the resulting image.  As a result the system
-could run with the corrupted memory after resuming from hibernation.
+DAMOS walk could be unexpectedly only partially performed.  It can happen
+when there are multiple schemes and the walk is requested after the
+previous walk is canceled.
 
-Users could work around by stopping or pausing the kdamond before the
-hibernation imaging is started.  But it is easy to forget.  Just make it
-freezable.
+The expectation of DAMOS walk for a setup that has multiple schemes is
+that it will walk for one snapshot for all schemes.  To know if the walk
+for the one snapshot of a given scheme is done, each damos struct has the
+walk_completed field.  It is set when the walk for the given scheme is
+completed.  The walk skips schemes having the field set.  It is reset for
+all schemes when all the schemes get it set.
 
-The user impact is quite bad.  Nonetheless, the problem is only found by
-the theory.  No real issue from such memory corruption is found and
-reported so far.
+damos_walk_cancel() cancels all existing walks.  But it does not reset the
+walk_completed field.  damos_walk_cancel() can be called at any kdamond
+loop iteration.  For example, due to DAMON context pause or DAMOS
+watermarks-caused deactivation.  It means that the function can be called
+while only some of the schemes completed their walks.  And users could
+request another walk after the canceled walk.  In the case, because some
+of the schemes still have walk_completed fields set, the walk for them is
+skipped.  As a result, DAMOS walk based user operations such as
+update_schemes_tried_bytes kdamond command could show incomplete output.
 
-This change was originally suggested [1] by Lin Ruifeng.
+Fix by unsetting the fields of all schemes in damos_walk_cancel().
 
-Link: https://patch.msgid.link/20261128184311.161492-1-sj@kernel.org
-Fixes: af122dd8f3c0 ("mm/damon/dbgfs: support DAMON-based Operation Schemes")
+The user impact is not critical.  No crash or leak happens.  Only DAMOS
+based monitoring results retrieval could work unexpectedly, under the
+certain setup and the race.  Given the best effort nature of DAMON, such
+occasional monitoring quality degradation would be not critical.
+
+The issue has found from the Sashiko bug database.
+
+Link: https://patch.msgid.link/20261127203116.92895-1-sj@kernel.org
+Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Lin Ruifeng <linruifeng4@huawei.com>
-Link: https://lore.kernel.org/20260408080652.1745410-1-linruifeng4@huawei.com [1]
-Cc: <stable@vger.kernel.org> # 5.16.x
+Closes: https://sashiko.dev/#/bug/linux-228a4c52-0545-4c1f-90ce-41114d8272e9
+Cc: <stable@vger.kernel.org> # 6.14.x
 
- mm/damon/core.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ mm/damon/core.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/mm/damon/core.c~mm-damon-core-let-kdamond-freezable
+--- a/mm/damon/core.c~mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel
 +++ a/mm/damon/core.c
-@@ -7,6 +7,7 @@
- 
- #include <linux/damon.h>
- #include <linux/delay.h>
-+#include <linux/freezer.h>
- #include <linux/kthread.h>
- #include <linux/memcontrol.h>
- #include <linux/mm.h>
-@@ -3845,7 +3846,7 @@ static bool kdamond_need_stop(struct dam
+@@ -2703,6 +2703,7 @@ static void damos_walk_complete(struct d
+ static void damos_walk_cancel(struct damon_ctx *ctx)
  {
- 	struct damon_target *t;
+ 	struct damos_walk_control *control;
++	struct damos *s;
  
--	if (kthread_should_stop())
-+	if (kthread_freezable_should_stop(NULL))
- 		return true;
+ 	mutex_lock(&ctx->walk_control_lock);
+ 	control = ctx->walk_control;
+@@ -2710,6 +2711,9 @@ static void damos_walk_cancel(struct dam
  
- 	if (!ctx->ops.target_valid)
-@@ -4056,6 +4057,7 @@ static int kdamond_fn(void *data)
- 
- 	sz_limit = damon_apply_min_nr_regions(ctx);
- 
-+	set_freezable();
- 	while (!kdamond_need_stop(ctx)) {
- 		/*
- 		 * ctx->attrs and ctx->next_{aggregation,ops_update}_sis could
+ 	if (!control)
+ 		return;
++
++	damon_for_each_scheme(s, ctx)
++		s->walk_completed = false;
+ 	control->canceled = true;
+ 	complete(&control->completion);
+ 	mutex_lock(&ctx->walk_control_lock);
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
