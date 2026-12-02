@@ -1,63 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176330;
-	b=ZCvyUySwrkgVmjBWgrmbUQLPIXSABXHEdqrUB/eSLPeXlfjQFT8Sdgaf04f/VFeEoHqK
-	 UQP9WTClwXZNC/lF9PESPUZvyq07ZV1CEbn47n0kf1UFFv1TShS4I8s7WzbYrCONgSSJQ
-	 UGOIJd93NsRiMMAzS0qESVTwye5qdczI3IEK0g25Y1HfktvLVmblGIQPJTk/OswA4SaC1
-	 OWEfeQpmmi5s5pS6czP4dnw3p7I0HpPHhty9ZjpfJ6J4ekm49YRgRgKj7Tc5AP5NMatb/
-	 uUIxM7o5v/asQx/v3yi9PgyeFyH2LIrqFEFBjrHsjDlNNkpqh6Td609aOK2gKa4VKGQ==
+	t=1796176339;
+	b=zshzAkAoUuflVMZyYcXpJro1uMtkikf6Fl1ZgmPG25olRRV3WqbyLSZDCtena4mXeutt
+	 y8BG1a9yyylaQW4c2wXdVAtgEtCATNJWqB8wejdVDOwFeKaBynUZt0YPI8ytw1n9d/jLh
+	 E4PZJzZR0MlzWfhz2IIiEuIKVVMmdU/Es7reyAIe1NPqReV5v5hiqm8274hQraCc4toko
+	 /BqbbVTXXBCmY4Qk3QZoobtxuEbLdhHyd10RsGL2T9b88LxZcNT6McQr8DuURX6F5pJEk
+	 b2eBWsmpiDRO4xuznpkKPLURyGogfju8CbXzOIQ1CxXWQ51E23sE0j0MEzbg3mDdfnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176339;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=J1lKQ3R0ElvDFAoqpb3oZP23vHNawlnMf412qpW4tfU=;
-	b=rDPyIyyT66v6kCnX6kq5vzCw0IuC7B5DDeEQw3GenNcusOnq32p95DcSQxngLIEWFy1a
-	 W2gCirB3kO0fWIZKnOgEhHrnaNAYu6ibo+GZ2M7Sd9oB3m2hwj7Iy30bIuAvsH8LypD7M
-	 i/LtvbyY1ENCseXqpbpmsifwJBLu16oxFcnnLenPK9dJa3bbGQkXND6oHiV7MBqetBQPQ
-	 N9MCO4QBdsO1IVIhJHUsDIkg8TTZ0SGsCimk54lEo8V3abHbehuAfGa9jLFGQOI4H0fsN
-	 JWz7RtUuYVI7jwtZ342Wo6iNHAjidCkwAYuwQUc5QHtyy+9J5b+qNxGVc7M4qSqz9tQ==
+	bh=vuS96CUU/bkiIwOSc64yln26cglpuW50J39V+HTpbpc=;
+	b=5YEWEZxRlOukoDHodnymA1gHA9AdTw0aZdCJ/eN3nU17RbEOsiyJfS8mkdBcnS0kkzrX
+	 8O/OrZYHupgfR/E5EdGv8Varch90AcvlJjv57o8fak99Y4gHSSNLC5tUWD5YN6UFRoW+b
+	 KeQrJw5F2W22o5PfOddGNjAXtO/ktUkGhnSudX5wmYpoUcgSkSoaFUIeRkLUvmHH9qglq
+	 rZg1JJBzDSPh8TyFUK3E2YQ3k9Ecb0akn/JhRAFxI630nc0iFuBTZ6N5TEZUxusheaJLT
+	 kA8e9LWZryJfbNcz6FeYnhJqrGDK8fHggmfq7N876QNQa4gOlHQ6mn8Fo3FcEB47fNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r4UGFDJu;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2ecIOCSE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6687B606A322
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 01:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D25D606A31A
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 01:52:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r4UGFDJu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F81C1F000C1;
-	Wed,  2 Dec 2026 01:52:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2ecIOCSE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A1161F00893;
+	Wed,  2 Dec 2026 01:52:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796176330;
-	bh=J1lKQ3R0ElvDFAoqpb3oZP23vHNawlnMf412qpW4tfU=;
+	d=linux-foundation.org; s=korg; t=1796176339;
+	bh=vuS96CUU/bkiIwOSc64yln26cglpuW50J39V+HTpbpc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=r4UGFDJutmJiap8flVAelYcu89Oauv1dbwctF7KxB0BjHyh4c32Q4FuUHYfIYew1p
-	 Lr/WNbTNCahpO8HFytCj2XbUKiFgCv6QGzBVTNAIOaEDgSK7CMpaYw6QJQeJQnDoQQ
-	 4kneLW7RP8Dgfo+mMBxyiJIXOq9q/fduJccbLs74=
-Date: Tue, 01 Dec 2026 17:52:09 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,zhaozhengzhuo@uniontech.com,
-	yuzhao@google.com,yuanchu@google.com,youngjun.park@lge.com,
-	ying.huang@linux.alibaba.com,willy@infradead.org,weixugc@google.com,
-	wangzicheng@honor.com,vernon2gm@gmail.com,vbabka@kernel.org,
-	usama.arif@linux.dev,tz2294@columbia.edu,surenb@google.com,sj@kernel.org,
-	shakeel.butt@linux.dev,ryncsn@gmail.com,ryan.roberts@arm.com,
-	roman.gushchin@linux.dev,rientjes@google.com,ridong.chen@linux.dev,
-	qi.zheng@linux.dev,nphamcs@gmail.com,nico.pache@linux.dev,
-	muchun.song@linux.dev,mhocko@kernel.org,maxmuzaf@gmail.com,ljs@kernel.org,
-	liuxiang.277@bytedance.com,lianux.mm@gmail.com,liam@infradead.org,
-	lance.yang@linux.dev,kunwu.chan@gmail.com,joannelkoong@gmail.com,
-	hui.zhu@linux.dev,hughd@google.com,hi@tychen.cc,hannes@cmpxchg.org,
-	gourry@gourry.net,ehab.ababneh@intel.com,dev.jain@arm.com,david@kernel.org,
-	chrisl@kernel.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,axelrasmussen@google.com,akpm@linux-foundation.org,
-	kasong@tencent.com
+	b=2ecIOCSEZ8Ih9o95G0erLPcxt2+UJeC1E7s6YOprx+klxS7+s/1ibFOoTNXm3lZyY
+	 HXY2LwN+OTxp+qva9xjs8IIfKYPhZ2U8s5RI83Pm825Jxq+CEzlckiBYBqxuXnsAI6
+	 519xDWAM87fiKvDBEOLU6enXBfzeVQGGY0GWuZIY=
+Date: Tue, 01 Dec 2026 17:52:18 -0800
+To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
+	vbabka@kernel.org,surenb@google.com,shakeel.butt@linux.dev,rppt@kernel.org,
+	ridong.chen@linux.dev,qi.zheng@linux.dev,paulmck@kernel.org,mhocko@suse.com,
+	ljs@kernel.org,liam@infradead.org,kasong@tencent.com,hannes@cmpxchg.org,
+	david@kernel.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
+	baohua@kernel.org,axelrasmussen@google.com,max.kellermann@ionos.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202-mglru-fg-v7-19-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-19-5965a96d86d0@tencent.com>
-Subject: + mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch added to mm-new branch
-Message-Id: <20261202015210.2F81C1F000C1@smtp.kernel.org>
+In-Reply-To: <20261123135200.4086519-2-max.kellermann@ionos.com>
+References: <20261123135200.4086519-2-max.kellermann@ionos.com>
+Subject: + include-linux-rculist_nulls-add-hlist_nulls_add_behind_last_rcu.patch added to mm-new branch
+Message-Id: <20261202015219.1A1161F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -69,12 +60,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: make folio_inc_lru_refs lruvec lockless
+     Subject: include/linux/rculist_nulls: add hlist_nulls_add_behind_last_rcu()
 has been added to the -mm mm-new branch.  Its filename is
-     mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+     include-linux-rculist_nulls-add-hlist_nulls_add_behind_last_rcu.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/include-linux-rculist_nulls-add-hlist_nulls_add_behind_last_rcu.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -103,290 +94,213 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Kairui Song <kasong@tencent.com>
-Subject: mm/mglru: make folio_inc_lru_refs lruvec lockless
-Date: Wed, 02 Dec 2026 04:18:59 +0800
+From: Max Kellermann <max.kellermann@ionos.com>
+Subject: include/linux/rculist_nulls: add hlist_nulls_add_behind_last_rcu()
+Date: Mon, 23 Nov 2026 14:51:56 +0100
 
-The lruvec spinlock in folio_inc_lru_refs was only taken to keep
-concurrent aging from corrupting the size counters.  This is no
-longer needed: the per-generation counters are atomic, and the
-active/inactive ABI counters are updated per folio and linearized by
-the CAS on the folio flags, so concurrent aging can no longer corrupt
-them.  The same argument is what lets folio_reset_lru_refs() update
-the counters without the lruvec lock.
+Patch series "mm: multi-gen LRU: reduce memcg rotation overhead", v4.
 
-Use folio_lruvec_live_get()/folio_lruvec_live_put() to hold the RCU
-read lock around the lruvec lookup, drop the spinlock entirely, and
-update the active/inactive counters with __update_lru_size_lockless(),
-like folio_reset_lru_refs().
+This series addresses excessive time spent rotating memcgs during
+MGLRU reclaim on systems with a large number of memcgs.
 
-Without the lock, aging can advance max_seq while a promotion is in
-flight.  Generations are indexed by seq % MAX_NR_GENS, so the folio
-flags can return to the value read earlier and the cmpxchg succeeds
-with a target gen computed from a stale max_seq.  Recheck max_seq after
-a gen-changing cmpxchg: if it moved, account the committed update and
-retry with LRU_REF_FORCE, which promotes the folio to the newest gen.
-The retry may count the access twice, which is acceptable and avoids
-folio_activate(), whose LRU lock causes latency jitter.  smp_rmb()
-orders the flags read, including the one returned by a failed
-cmpxchg(), before the max_seq read.
+On some servers with tens of thousands of cgroups, we had repeated
+soft lockups and RCU stalls:
 
-Also simplify the post-CAS accounting guards: gen is only assigned
-non-negative values after the old_gen < 0 early exit, so gen != old_gen
-implies gen >= 0, and lru_gen_update_size() needs no explicit guard.
-The active/inactive ABI update keeps its gen >= 0 check because an
-off-LRU folio has no lruvec to update.
+ rcu: INFO: rcu_sched self-detected stall on CPU
+ rcu:         60-...!: (1118 ticks this GP) idle=ca74/1/0x4000000000000000 softirq=140067260/140067260 fqs=10
+ rcu:         (t=2101 jiffies g=180256409 q=94266 ncpus=96)
+ rcu: rcu_sched kthread starved for 2073 jiffies! g180256409 f0x2 RCU_GP_WAIT_FQS(5) ->state=0x0 ->cpu=53
+ rcu:         Unless rcu_sched kthread gets sufficient CPU time, OOM is now expected behavior.
+ rcu: RCU grace-period kthread stack dump:
+ task:rcu_sched       state:R  running task     stack:0     pid:15    tgid:15    ppid:2      task_flags:0x208040 flags:0x00000010
+ Call trace:
+  __switch_to+0xc4/0x108 (T)
+  __schedule+0x2b4/0x978
+  schedule+0x2c/0xc0
+  schedule_timeout+0x7c/0x110
+  rcu_gp_fqs_loop+0xec/0x4e8
+  rcu_gp_kthread+0x12c/0x160
+  kthread+0x118/0x1e0
+  ret_from_fork+0x10/0x20
+ rcu: Stack dump where RCU GP kthread last ran:
+ Sending NMI from CPU 60 to CPUs 53:
+ NMI backtrace for cpu 53
+ CPU: 53 UID: 3758108211 PID: 4052395 Comm: php-cgi8.3 Tainted: G        W    L      6.18.52-i1-ampere #1203 NONE
+ Tainted: [W]=WARN, [L]=SOFTLOCKUP
+ Hardware name: Supermicro ARS-110M-NR/R12SPD-A, BIOS 1.1b 10/17/2023
+ pstate: 40400009 (nZcv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+ pc : handle_softirqs+0xa4/0x2e8
+ lr : __do_softirq+0x18/0x20
+ [...]
+ Call trace:
+  handle_softirqs+0xa4/0x2e8 (P)
+  __do_softirq+0x18/0x20
+  ____do_softirq+0x14/0x28
+  call_on_irq_stack+0x30/0x48
+  do_softirq_own_stack+0x20/0x38
+  __irq_exit_rcu+0xc0/0x100
+  irq_exit_rcu+0x14/0x28
+  el1_interrupt+0x3c/0x58
+  el1h_64_irq_handler+0x14/0x20
+  el1h_64_irq+0x6c/0x70
+  lru_gen_rotate_memcg+0x210/0x280 (P)
+  shrink_node+0xb14/0xcc8
+  do_try_to_free_pages+0xd0/0x508
+  try_to_free_pages+0x11c/0x230
+  __alloc_frozen_pages_noprof+0x4f8/0xe00
+  get_free_pages_noprof+0x20/0x60
+  ceph_alloc_readdir_reply_buffer+0xa4/0x160
+  ceph_readdir+0x248/0xeb0
+  wrap_directory_iterator+0x54/0x88
+  shared_ceph_readdir+0x1c/0x28
 
-Link: https://patch.msgid.link/20261202-mglru-fg-v7-19-5965a96d86d0@tencent.com
-Signed-off-by: Kairui Song <kasong@tencent.com>
+The problem was lru_gen_rotate_memcg().  Its memcg tail insertion
+walked the destination bin while holding the per-node `memcg_lru.lock`
+with interrupts disabled.  With so many cgroups, the lock duration
+grew too long and thousands of concurrent reclaimers were contending
+for the spinlock all the time.
+
+Reclaim can also repeatedly promote memcgs that are already in the
+young generation, and scans of empty or protected memcgs can bypass
+the rescheduling points in page reclaim.
+
+This patch set contains three parts:
+
+The first 3 patches add a cache for each bin's tail to make tail
+insertion constant time.
+
+The fourth patch skips redundant YOUNG rotations when the memcg is
+already in the default segment of the current young generation.
+
+The last patch adds rescheduling points between memcg reclaim attempts
+and at bin/retry boundaries to avoid potential remaining soft lockups
+under extreme pressure.
+
+I ran a micro benchmark on branch 6.18 on a 12-core Xeon 5118: 8
+concurrent workers repeatedly write `1024M swappiness=0` to the root
+cgroup's `memory.reclaim` for 60 seconds, against a previously
+prepared set of 1500 memory cgroups.  Each worker issues its next
+request when the previous one returns. The test measures request
+throughput and latency under concurrent MGLRU reclaim.  All requests
+returned EAGAIN, indicating that the requested reclaim target was not
+met; the reported throughput counts completed reclaim attempts, not
+reclaimed bytes.
+
+Results:
+
+                  Requests/sec  Mean latency  Maximum latency
+ Unpatched               4.56     1739.85 ms       4083.55 ms
+ Patches 1-3            43.42      183.53 ms        393.15 ms
+ Patches 1-4            59.22      134.03 ms        393.44 ms
+ Patches 1-5            57.80      137.63 ms        412.72 ms
+
+Constant-time insertion increases request throughput by 9.5x.
+Avoiding redundant YOUNG rotations adds another 36.4%.  The full patch
+series improves the unpatched throughput by a factor of 12.7.
+
+All requests returned EAGAIN.  These results measure reclaim attempts
+that did not meet their requested target.
+
+I did not measure scheduling-latency improvements of the last patch.
+
+This series is very similar to an earlier patch by Chen Ridong which I
+was not aware of at the time of writing:
+
+ https://lore.kernel.org/all/20251119083722.1365680-1-chenridong@huaweicloud.com/
+
+This patch (of 5):
+
+Move some code from hlist_nulls_add_tail_rcu() to the new function
+hlist_nulls_add_behind_last_rcu() for callers that already know the last
+node of an `hlist_nulls` list, to allow constant-time appends.
+
+Link: https://lore.kernel.org/20261123135200.4086519-1-max.kellermann@ionos.com
+Link: https://patch.msgid.link/20261123135200.4086519-2-max.kellermann@ionos.com
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-Tested-by: Tianyi Chen <hi@tychen.cc>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Muchun Song <muchun.song@linux.dev>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
 Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Barry Song <baohua@kernel.org>
 Cc: Axel Rasmussen <axelrasmussen@google.com>
 Cc: Yuanchu Xie <yuanchu@google.com>
 Cc: Wei Xu <weixugc@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Baoquan He <baoquan.he@linux.dev>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: SJ Park <sj@kernel.org>
-Cc: David Rientjes <rientjes@google.com>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: Vernon Yang <vernon2gm@gmail.com>
-Cc: wangzicheng <wangzicheng@honor.com>
-Cc: Tal Zussman <tz2294@columbia.edu>
-Cc: Kairui Song <ryncsn@gmail.com>
-Cc: Xiang Liu <liuxiang.277@bytedance.com>
-Cc: Ehab Ababneh <ehab.ababneh@intel.com>
-Cc: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
-Cc: Joanne Koong <joannelkoong@gmail.com>
-Cc: Hui Zhu <hui.zhu@linux.dev>
-Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Ridong Chen <ridong.chen@linux.dev>
 
- include/linux/mm_inline.h |   10 ++---
- include/linux/mmzone.h    |    3 +
- mm/vmscan.c               |   62 ++++++++++++++++++++++--------------
- 3 files changed, 46 insertions(+), 29 deletions(-)
+ include/linux/rculist_nulls.h |   36 ++++++++++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
---- a/include/linux/mm_inline.h~mm-mglru-make-folio_inc_lru_refs-lruvec-lockless
-+++ a/include/linux/mm_inline.h
-@@ -358,10 +358,9 @@ static inline bool lru_gen_is_old(struct
- 	       gen == lru_gen_from_seq(min_seq + 1);
- }
- 
--static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *folio,
--				       int old_gen, int new_gen)
-+static inline void lru_gen_update_size(struct lruvec *lruvec, int type,
-+				       struct folio *folio, int old_gen, int new_gen)
- {
--	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
-@@ -443,7 +442,7 @@ static inline bool lru_gen_add_folio(str
- 	/* use the refs from the atomic snapshot to avoid raced update */
- 	refs = lru_get_refs_flags(flags);
- 
--	lru_gen_update_size(lruvec, folio, -1, gen);
-+	lru_gen_update_size(lruvec, type, folio, -1, gen);
- 	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, delta);
-@@ -462,6 +461,7 @@ static inline bool lru_gen_del_folio(str
- 	unsigned long flags = READ_ONCE(*folio_flags(folio, 0)), new_flags;
- 	unsigned int refs;
- 	int gen;
-+	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
- 	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
-@@ -486,7 +486,7 @@ static inline bool lru_gen_del_folio(str
- 			new_flags |= BIT(PG_active);
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &flags, new_flags));
- 
--	lru_gen_update_size(lruvec, folio, gen, -1);
-+	lru_gen_update_size(lruvec, type, folio, gen, -1);
- 	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, -delta);
---- a/include/linux/mmzone.h~mm-mglru-make-folio_inc_lru_refs-lruvec-lockless
-+++ a/include/linux/mmzone.h
-@@ -540,9 +540,10 @@ enum lruvec_flags {
- #define LRU_TIER_MIN		0U
- #define LRU_TIER_MAX		(MAX_NR_TIERS - 1)
- 
--/* Access source flags for folio_inc_lru_refs() */
-+/* Flags for folio_inc_lru_refs() */
- #define LRU_REF_MAPPED		0x1U
- #define LRU_REF_EXEC		0x2U
-+#define LRU_REF_FORCE		0x4U
- 
- #define LRU_REFS_REFERENCED	0x1
- #define LRU_REFS_WORKINGSET	0x2
---- a/mm/vmscan.c~mm-mglru-make-folio_inc_lru_refs-lruvec-lockless
-+++ a/mm/vmscan.c
-@@ -876,37 +876,35 @@ void folio_inc_lru_refs(struct folio *fo
- 	long nr_pages = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen;
- 	struct lruvec *lruvec = NULL;
-+	bool aged = false;
- 
-+retry:
- 	old_flags = READ_ONCE(*folio_flags(folio, 0));
- 	do {
- 		new_flags = old_flags;
- 		old_gen = lru_get_gen_flags(old_flags);
- 		old_refs = lru_get_refs_flags(old_flags);
--		file = folio_flags_is_file_lru(&old_flags);
- 		refs = old_refs + 1;
- 		gen = old_gen;
-+		file = folio_flags_is_file_lru(&old_flags);
- 		if (old_gen < 0)
- 			goto out;
--		/*
--		 * Lock the lruvec if the folio is on-list. We are already
--		 * doing lazy promotion so in theory we don't need this,
--		 * but for now, concurrent aging would still corrupt the
--		 * size counters.  This is a temporary limitation and
--		 * will be lifted very soon, so the lock here is not a
--		 * performance concern.
--		 */
- 		if (!lruvec) {
--			lruvec = lruvec_live_lock_irq(folio_lruvec(folio));
-+			lruvec = folio_lruvec_live_get(folio);
- 			lrugen = &lruvec->lrugen;
- 		}
-+		/*
-+		 * Read the flags before max_seq, paired with the store of a
-+		 * gen, which samples max_seq first.
-+		 */
-+		smp_rmb();
- 		max_seq = READ_ONCE(lrugen->max_seq);
- 		max_gen = lru_gen_from_seq(max_seq);
- 		if (old_gen == max_gen)
- 			goto out;
--
--		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
--			/* Promote second page table access or executable */
--			if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
-+		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC | LRU_REF_FORCE)) {
-+			if (lru_refs_is_workingset(refs) ||
-+			    flags & (LRU_REF_EXEC | LRU_REF_FORCE))
- 				gen = max_gen;
- 			/* First access only defers eviction of an old generation */
- 			else if (lru_gen_is_old(lruvec, file, old_gen))
-@@ -931,18 +929,35 @@ out:
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
- 
--	if (gen != old_gen)
--		lru_gen_update_size(lruvec, folio, old_gen, gen);
--	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && old_gen >= 0) {
-+	if (gen != old_gen) {
-+		/*
-+		 * Gen-index reuse can fool cmpxchg(). Retry locklessly, accepting
-+		 * an extra reference to avoid folio_activate() latency.
-+		 */
-+		if (unlikely(READ_ONCE(lrugen->max_seq) != max_seq)) {
-+			flags = LRU_REF_FORCE;
-+			aged = true;
-+		}
-+		lru_gen_update_size(lruvec, file, folio, old_gen, gen);
-+	}
-+
-+	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && gen >= 0) {
- 		enum lru_list lru = file * LRU_INACTIVE_FILE;
-+		enum zone_type zone = folio_zonenum(folio);
- 
--		__update_lru_size(lruvec, lru + lru_refs_is_active(old_refs),
--				  folio_zonenum(folio), -nr_pages);
--		__update_lru_size(lruvec, lru + lru_refs_is_active(refs),
--				  folio_zonenum(folio), nr_pages);
-+		__update_lru_size_lockless(lruvec,
-+					   lru + lru_refs_is_active(old_refs),
-+					   zone, -nr_pages);
-+		__update_lru_size_lockless(lruvec,
-+					   lru + lru_refs_is_active(refs),
-+					   zone, nr_pages);
-+	}
-+	if (aged) {
-+		aged = false;
-+		goto retry;
- 	}
- 	if (lruvec)
--		lruvec_unlock_irq(lruvec);
-+		folio_lruvec_live_put(lruvec);
+--- a/include/linux/rculist_nulls.h~include-linux-rculist_nulls-add-hlist_nulls_add_behind_last_rcu
++++ a/include/linux/rculist_nulls.h
+@@ -116,6 +116,33 @@ static inline void hlist_nulls_add_head_
  }
  
  /**
-@@ -3592,12 +3607,13 @@ static int __folio_inc_gen(struct lruvec
- /* protect pages selected by the tier PID controller */
- static int folio_inc_gen(struct lruvec *lruvec, struct folio *folio, int old_gen)
- {
-+	int type = folio_is_file_lru(folio);
- 	int new_gen;
- 	bool gen_increased;
++ * hlist_nulls_add_behind_last_rcu - append after the last list entry
++ * @n: the new element to add to the hash list.
++ * @last: the last element in the list.
++ *
++ * Adds the specified element after @last while permitting racing RCU
++ * traversals.  @last must be the last list entry, with its next
++ * pointer holding the terminating nulls marker.
++ *
++ * The caller must take whatever precautions are necessary
++ * (such as holding appropriate locks) to avoid racing
++ * with another list-mutation primitive, such as hlist_nulls_add_head_rcu()
++ * or hlist_nulls_del_rcu(), running on this same list.
++ * However, it is perfectly legal to run concurrently with
++ * the _rcu list-traversal primitives, such as
++ * hlist_nulls_for_each_entry_rcu(), used to prevent memory-consistency
++ * problems on Alpha CPUs.  Regardless of the type of CPU, the
++ * list-traversal primitive must be guarded by rcu_read_lock().
++ */
++static inline void hlist_nulls_add_behind_last_rcu(struct hlist_nulls_node *n,
++						   struct hlist_nulls_node *last)
++{
++	WRITE_ONCE(n->next, last->next);
++	WRITE_ONCE(n->pprev, &last->next);
++	rcu_assign_pointer(hlist_nulls_next_rcu(last), n);
++}
++
++/**
+  * hlist_nulls_add_tail_rcu
+  * @n: the element to add to the hash list.
+  * @h: the list to add to.
+@@ -143,13 +170,10 @@ static inline void hlist_nulls_add_tail_
+ 	for (i = h->first; !is_a_nulls(i); i = i->next)
+ 		last = i;
  
- 	new_gen = __folio_inc_gen(lruvec, folio, old_gen, &gen_increased);
- 	if (gen_increased)
--		lru_gen_update_size(lruvec, folio, old_gen, new_gen);
-+		lru_gen_update_size(lruvec, type, folio, old_gen, new_gen);
- 
- 	return new_gen;
+-	if (last) {
+-		WRITE_ONCE(n->next, last->next);
+-		WRITE_ONCE(n->pprev, &last->next);
+-		rcu_assign_pointer(hlist_nulls_next_rcu(last), n);
+-	} else {
++	if (last)
++		hlist_nulls_add_behind_last_rcu(n, last);
++	else
+ 		hlist_nulls_add_head_rcu(n, h);
+-	}
  }
+ 
+ /* after that hlist_nulls_del will work */
 _
 
-Patches currently in -mm which might be from kasong@tencent.com are
+Patches currently in -mm which might be from max.kellermann@ionos.com are
 
-mm-mglru-report-evictable-sizes-per-type.patch
-mm-mglru-extract-lruvec_populated_min_seq-helper.patch
-mm-mglru-reclaim-from-the-oldest-populated-gen.patch
-mm-mglru-lift-the-forced-protection-of-reclaimer.patch
-mm-mglru-skip-zones-above-reclaim_idx-instead-of-rotating-them.patch
-mm-mglru-return-for-unavailable-anon-reclaim-earlier.patch
-mm-mglru-balance-anon-and-file-scan-budget-by-refault-rate.patch
-mm-mglru-lift-youngest-gen-protection-for-higher-priority.patch
-mm-memcontrol-allow-update-of-lru-statistic-without-holding-lru-lock.patch
-mm-memcontrol-avoid-potential-counter-leak-when-reparenting-local-stats.patch
-mm-mglru-make-generation-page-counters-atomic.patch
-mm-memcg-add-folio-based-lruvec-live-helper.patch
-mm-mglru-frequency-guided-workingset-promotion-mglru-fg.patch
-mm-mglru-make-folio-lru-referenced-times-count-a-generic-api.patch
-mm-mglru-move-add-del-lru-size-accounting-out-of-lru_gen_update_size.patch
-mm-mglru-gup-mark-folios-referenced-via-a-fast-helper.patch
-mm-mglru-smaps-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch
-mm-factor-out-folio_mark_accessed_vma.patch
-mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split.patch
-mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs.patch
-mm-mglru-folio-lru-refs-based-active-inactive-number-accounting.patch
-mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+include-linux-rculist_nulls-add-hlist_nulls_add_behind_last_rcu.patch
+mm-vmscan-move-code-to-lru_gen_adddel_memcg.patch
+mm-mglru-cache-the-last-memcg-node-make-tail-insertion-constant-time.patch
+mm-mglru-avoid-redundant-rotations-of-young-memcgs.patch
+mm-mglru-reschedule-between-memcg-reclaim-attempts.patch
 
