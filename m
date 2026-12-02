@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183462;
-	b=QTMn+Gadc3Yyzj94FzsUCObvTcagI+1jsQZdHFvSOM40hxDOHF12J7iTOz8lhbLiTWJs
-	 C0faRrZCYjXszyarZUhSCU7VCL5Hq4icPTKo257ZoM2hrGZuEJXG2GCZ9G7Raz76N5LS+
-	 4FX6KD96/yN6DQ2r5SrF+zKinhLnbqN/6eb1XsG3ab1OTmprGKLD61iD4yv1hYV9E5Syv
-	 KyUWF8wYs25TndFVi9OwKJj1k/VMWtKmHpVP7v/kYBD/xPvaj0pXoAwMONcQo0k8yHmwl
-	 xKWWr/gpqRc1hY7r/H58wgTpZUvYQeznHiLPhfk1T+Y7c7LCgXTR24ZAerpOrng9xOQ==
+	t=1796183464;
+	b=Zdo6IZKf2UFjVDdV8sUhsaSYV+ELAKDzSnAeM4BwvBd4cdXxItiQrr56wDfasLXFIkLL
+	 M1PAr9Svw/dWTkI62NftdzOwqxNaQhBh4C9jdTGSzBmxvY8Vf4uuLc0eUi2QOJMHki8vu
+	 qjLwLil8/dQTyRgoEsLKpVt48yY6uvUe0aWisIEKGS/7Y6/l1U0ZSOC/7GHiz3Onfgcgb
+	 /O0i6QAFdwfoPj+3O4V/P4cXold6MgfjyX4gX8ABpInMq5lEUavPJ98cN5ez1SPkupSUK
+	 8377LPgpHLkDvkDuye1ko7pOqEfh4+oBZaSDeDtDYgNa5v52WxLyScUybSvfmXXJu5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183464;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=5q+dsTtQkOB0G3jF6jOtNcZVpjknt1MBDvnP/lAbtww=;
-	b=LrAealA7/t6UVpWscdqz1hQU7IpibX6gvvUA3dClmiQXZusTuNtSGe2qFioD04Qo5q+O
-	 37kX9nFcBjj/plriGRTa59IEwiY4bGQAqvKXZxKpuDoXWpR2spmOWnbhXj6M2nRiCO0Pj
-	 N261K96GXHAqxrFGnt6r1Ed2J+2Y6nX8To5BVLLmscOndyGBMM8IhFbJtIqe3Z2jhQPTt
-	 Imc3wkTMgw8TAFzle5cMRqgUIPo4nVQADAMZPvQ2HlsuKGEBurlVgYCgj8CyqSt8CU7Ye
-	 IHbqpk1N0p9HuLVmJr5yjE0SKcfAz7+GASJeIuD54joyP/UV/19jGIowuCgAesHVL9w==
+	bh=zXARlIofiDYxdZbKZk1weGPI4xh7eEObw9I6p6E3LEE=;
+	b=ydDUvqARvseBmQBX9CZ/TEe9SeofYKr3f6x8ga+X8tOFJiTT8b5VawulLS167rVJnwYH
+	 sQvTKTYmWpMqibHe2fwY4eBpFp818XyJ2d9++ZjO5bAZP9yYbY0Sf2uedYpPB3vM78kND
+	 UOqNPs64bluPiKUwDsZMEzoD8+x/Zsptde1HL438OuxuS/7nct+4W++zN5+YW4ZX0Nx0M
+	 hePrvpvOtyVu3l/6IGznyZIHPzIXNshlAf43So7SLjDRzoH/Dwjfzkzz9ezPuuQeYf35Q
+	 O1Nx01DzGIj9RXdOJUJ+kxABGoVPmwlrjDe2U7uJVuUmPorzCLHb9oCDdWP/aUG/A3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qcTykJ62;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FZMKm2M1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C5F3606A323
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 03:51:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3B4606A322;
+	Wed,  2 Dec 2026 03:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qcTykJ62
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4606F1F00896;
-	Wed,  2 Dec 2026 03:51:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FZMKm2M1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CBFB1F00893;
+	Wed,  2 Dec 2026 03:51:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183462;
-	bh=5q+dsTtQkOB0G3jF6jOtNcZVpjknt1MBDvnP/lAbtww=;
+	d=linux-foundation.org; s=korg; t=1796183463;
+	bh=zXARlIofiDYxdZbKZk1weGPI4xh7eEObw9I6p6E3LEE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=qcTykJ62z4lFYYdOkr3k2N6+irUk5+cQxFq4uCaaNiXu63XxLV/1NcIpJFYBgOeFl
-	 C7bn12a4ArJLgoXqsfrU647Z8EbaAX+Zzgwn4dHfVYgI80UanJxxN/Q5jfPykYJhoo
-	 XMy5RFt/jt6hajrLy4qY14lSCT+H8EjCqWOb9R3s=
-Date: Tue, 01 Dec 2026 19:51:01 -0800
-To: mm-commits@vger.kernel.org,quic_afilipov@quicinc.com,afilipov@mm-sol.com,
-	afilipov@codeaurora.org,atanas.filipov@oss.qualcomm.com,
-	akpm@linux-foundation.org
+	b=FZMKm2M1z2vPkN14Teq8OVLBRcgGRhAzmstlhUiOiAwHiyJNAUs30xgr2+ivdI27w
+	 cvEuuXWQ183lm4yNLC2TJLtwirK64KFIur/iq8SFMTPIV/0eztCnTqMjsV9GFVXqfG
+	 Qb7Oyfx57hI7qeBqU5vlTsySIxvCJEl75fQ3Vv04=
+Date: Tue, 01 Dec 2026 19:51:03 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,jack@suse.cz,
+	heming.zhao@suse.com,zzjas98@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201114340.1709916-1-atanas.filipov@oss.qualcomm.com>
-References: <20261201114340.1709916-1-atanas.filipov@oss.qualcomm.com>
-Subject: [merged mm-nonmm-hotfixes-stable] mailmap-add-entries-for-atanas-filipov.patch removed from -mm tree
-Message-Id: <20261202035102.4606F1F00896@smtp.kernel.org>
+In-Reply-To: <20261130-kbug-l1059-ocfs2-quota-v1-1-ea88bd28639b@gmail.com>
+References: <20261130-kbug-l1059-ocfs2-quota-v1-1-ea88bd28639b@gmail.com>
+Subject: [merged mm-nonmm-hotfixes-stable] ocfs2-dont-free-a-null-chunk-in-ocfs2_local_quota_add_chunk.patch removed from -mm tree
+Message-Id: <20261202035103.8CBFB1F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,47 +56,85 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mailmap: add entries for Atanas Filipov
+     Subject: ocfs2: don't free a NULL chunk in ocfs2_local_quota_add_chunk()
 has been removed from the -mm tree.  Its filename was
-     mailmap-add-entries-for-atanas-filipov.patch
+     ocfs2-dont-free-a-null-chunk-in-ocfs2_local_quota_add_chunk.patch
 
 This patch was dropped because it was merged into the mm-nonmm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
-Subject: mailmap: add entries for Atanas Filipov
-Date: Tue,  1 Dec 2026 13:43:40 +0200
+From: Zijie Zhao <zzjas98@gmail.com>
+Subject: ocfs2: don't free a NULL chunk in ocfs2_local_quota_add_chunk()
+Date: Mon, 30 Nov 2026 17:56:19 -0600
 
-Map the old afilipov@codeaurora.org, afilipov@mm-sol.com and
-quic_afilipov@quicinc.com addresses to the current
-atanas.filipov@oss.qualcomm.com address, so that tools like
-get_maintainer.pl use the current address.
+ocfs2_local_quota_add_chunk() allocates the in-memory chunk only after the
+local quota file has been extended.  If ocfs2_extend_no_holes() or
+ocfs2_simple_size_update() fails, for example with -ENOSPC on a full
+filesystem, or if kmem_cache_alloc() fails, the function jumps to the out
+label with chunk still NULL.  The out label then calls
+kmem_cache_free(ocfs2_qf_chunk_cachep, NULL).
 
-Link: https://patch.msgid.link/20261201114340.1709916-1-atanas.filipov@oss.qualcomm.com
-Signed-off-by: Atanas Filipov <atanas.filipov@oss.qualcomm.com>
+Unlike kfree(), kmem_cache_free() does not accept NULL.  It calls
+virt_to_slab() on the pointer and reads the struct page derived from
+address 0.  This can oops, or warn about freeing an object that is not
+from a slab page.
+
+Allocate the chunk before the file is extended and return right away if
+the allocation fails.  Every jump to the out label then has a valid chunk
+to free.  A failed allocation also no longer leaves the local quota file
+grown by two unused blocks.
+
+Found by a static analysis tool.
+
+The fix and this changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Link: https://patch.msgid.link/20261130-kbug-l1059-ocfs2-quota-v1-1-ea88bd28639b@gmail.com
+Fixes: 9e33d69f553a ("ocfs2: Implementation of local and global quota file handling")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: <afilipov@codeaurora.org>
-Cc: <afilipov@mm-sol.com>
-Cc: Atanas Filipov <quic_afilipov@quicinc.com>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: <stable@vger.kernel.org>
 
- .mailmap |    3 +++
- 1 file changed, 3 insertions(+)
+ fs/ocfs2/quota_local.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
---- a/.mailmap~mailmap-add-entries-for-atanas-filipov
-+++ a/.mailmap
-@@ -132,6 +132,9 @@ Asahi Lina <lina+kernel@asahilina.net> <
- Ashok Raj Nagarajan <quic_arnagara@quicinc.com> <arnagara@codeaurora.org>
- Ashwin Chaugule <quic_ashwinc@quicinc.com> <ashwinc@codeaurora.org>
- Asutosh Das <quic_asutoshd@quicinc.com> <asutoshd@codeaurora.org>
-+Atanas Filipov <atanas.filipov@oss.qualcomm.com> <afilipov@codeaurora.org>
-+Atanas Filipov <atanas.filipov@oss.qualcomm.com> <afilipov@mm-sol.com>
-+Atanas Filipov <atanas.filipov@oss.qualcomm.com> <quic_afilipov@quicinc.com>
- Atish Patra <atish.patra@linux.dev> <atishp@atishpatra.org>
- Atish Patra <atish.patra@linux.dev> <atish.patra@wdc.com>
- Avaneesh Kumar Dwivedi <quic_akdwived@quicinc.com> <akdwived@codeaurora.org>
+--- a/fs/ocfs2/quota_local.c~ocfs2-dont-free-a-null-chunk-in-ocfs2_local_quota_add_chunk
++++ a/fs/ocfs2/quota_local.c
+@@ -1003,6 +1003,13 @@ static struct ocfs2_quota_chunk *ocfs2_l
+ 	struct buffer_head *bh = NULL, *dbh = NULL;
+ 	u64 p_blkno;
+ 
++	chunk = kmem_cache_alloc(ocfs2_qf_chunk_cachep, GFP_NOFS);
++	if (!chunk) {
++		status = -ENOMEM;
++		mlog_errno(status);
++		return ERR_PTR(status);
++	}
++
+ 	/* We are protected by dqio_sem so no locking needed */
+ 	status = ocfs2_extend_no_holes(lqinode, NULL,
+ 				       i_size_read(lqinode) + 2 * sb->s_blocksize,
+@@ -1018,12 +1025,6 @@ static struct ocfs2_quota_chunk *ocfs2_l
+ 		goto out;
+ 	}
+ 
+-	chunk = kmem_cache_alloc(ocfs2_qf_chunk_cachep, GFP_NOFS);
+-	if (!chunk) {
+-		status = -ENOMEM;
+-		mlog_errno(status);
+-		goto out;
+-	}
+ 	/* Local quota info and two new blocks we initialize */
+ 	handle = ocfs2_start_trans(OCFS2_SB(sb),
+ 			OCFS2_LOCAL_QINFO_WRITE_CREDITS +
 _
 
-Patches currently in -mm which might be from atanas.filipov@oss.qualcomm.com are
+Patches currently in -mm which might be from zzjas98@gmail.com are
 
 
