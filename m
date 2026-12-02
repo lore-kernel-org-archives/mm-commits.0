@@ -1,63 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796184483;
-	b=komDhuti30oSPego4vCGVPMZl3CoFM0Tkwq27PO6d2G16moxRSl0WYSNRdUhZJbZDbha
-	 o+ym7ck27mpITE84pNQMXlKObAIZsv0yI65STr9uk/8EHKqVSSTjQXP0B5CKiwp/aQiCI
-	 BKqELui9OyLbEc6a/mCF3YVNeQuKFsGURw4M4bzHuySOFdJ4YmjA699L2l0S+WBd596dH
-	 9EqftvXAzGD5MpAx+hercQRgxMTiaYjbvnHVndA5UjqzunR9vgOket+WCQSg1Loiaq7Za
-	 EptOFMqbRu9AUfmkUXypRbkY9wALCDjeMx4Tf/noGoH6b9t5vllC4TcHPcxlMkH24kg==
+	t=1796228395;
+	b=QOOaPM2GVpFMUx2FRqOLuZhJOhHh5et0LLsCusGnFT8LvaC5Xx+vpuoKbdWSkw5MzQoa
+	 1/K9fYebs+uygth0glQoSREhjjxjz3o9H4WzvNBHieMQ/4H6IKNkbj6uiKMwVTNn3G0OZ
+	 iR1/p4fLUZRAhqw4UvDYq88EVRTpPJQTMRD9kk/WRsmk/mYrCbh/e1UwPoOB0Fwr6t41Y
+	 ADemCRfn1ZBx4GLAlydLeWjaAHqbqUd0fcEvZ7OV76DIPk/aTH+ixp6aF++awRih+lgMq
+	 qcj0RMHVKVpqZnWFX566qaPdIjmiQHbG4enW2wMn/Ur34gsN41gmruCef5k4paKSNaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796184483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228395;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=w3NKae0ai8skfMP9hbHIsDimLE3jH3fDAC0RQjezx/M=;
-	b=mVYjMlA66bewcbrTaqCNAb1B6TjyzPuiR8e7LGuZ7i/FNp1E8CgObRxVdMeinOvBeXw6
-	 QiXEMnhOGBcyeJmff8DE62GGYJFvxt5RZ1FiAuY76k6PYC1sYv3S869ArAZKLg1QdrL48
-	 8BtpgK0qBg83xgkBQOTNeIp4AMFYVR8FYZmL91sHqZN6lEkRfSDr4DP4w0twrsV7I51a3
-	 FAjLJhQPWeTQMyP3OyTCs+QBfikeDi+RW9y9vb4KpkOk77Sq2xwMii4/9Vfi3NmbeA3m1
-	 WRiICezft3A31I6pQRrUsm/v4LiI7NN01Ymv2YSERYmbWDSvOO1HJ+dnF0zCh1BWPhQ==
+	bh=cThwbGDR+d3G4Zj+9m/VGAhTA5AEazN9CvfmsfrTSYE=;
+	b=DVvYnWm5w7fEcIPSF259FsrP7FzJeV/AzeQ0YldXvAYabQxV5Z7+ORnig9vBioFNmLDk
+	 rouSac531vMylU5uNlKEt1P9zdJBNfQwKlwacig01F1crAWvjpw0/Do+ErJjt5ODXaAf5
+	 A4B+De7PoJsYY94CedOrdYuLmj5Fe53I1RMZ+B9eGjFGeW4OuD9urRdrsnD2NSnfNlTP+
+	 lUVDYcM4895fg1JmzlJnU5UEObq/KP36ZVNmCVwseWOKEBOE5FoPdcWUBxM3iCZrsr4M8
+	 zWm820TYz3Sws6rgHgNPJIr+TZvVd7fh0umJkid7OHAB+VL6/OZEnds/zAC9GrWz7Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1Ww01K7n;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZuFH6Di8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CC7606A31A
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 04:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F208D606A337
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 16:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1Ww01K7n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FB061F00893;
-	Wed,  2 Dec 2026 04:08:02 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZuFH6Di8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 866E51F0089C;
+	Wed,  2 Dec 2026 16:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796184482;
-	bh=w3NKae0ai8skfMP9hbHIsDimLE3jH3fDAC0RQjezx/M=;
+	d=linux-foundation.org; s=korg; t=1796228394;
+	bh=cThwbGDR+d3G4Zj+9m/VGAhTA5AEazN9CvfmsfrTSYE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1Ww01K7nkWdJ6rjMf20pf3xBsEjQ6qDPwo/+sm6q+oxdH+QS8zVQSvtFdQA5uy2n8
-	 QbJV3jcQLe3m/MCyIrMwQOT0QIIcpVz4g/Sp3aM+ktN/ZMe5hEnQXCwVa+tOjbsViw
-	 U2GhWTy+djf8jQ/Ol5hqwpJ6A5nZBs/IUPlRiJYY=
-Date: Tue, 01 Dec 2026 20:08:01 -0800
-To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
-	tglx@kernel.org,sumit.garg@kernel.org,stephen.smalley.work@gmail.com,
-	sstabellini@kernel.org,sshegde@linux.ibm.com,scott.branden@broadcom.com,
-	ryan_chen@aspeedtech.com,ritesh.list@gmail.com,richardcochran@gmail.com,
-	paul@paul-moore.com,pabeni@redhat.com,omosnacek@gmail.com,
-	oleksandr_tyshchenko@epam.com,npiggin@gmail.com,mst@redhat.com,
-	mpe@ellerman.id.au,mingo@redhat.com,mhklinux@outlook.com,maddy@linux.ibm.com,
-	kuba@kernel.org,konradybcio@kernel.org,kameroncarr@linux.microsoft.com,
-	joel@jms.id.au,jgross@suse.com,jenswi@kernel.org,jasowangio@gmail.com,
-	jarkko@kernel.org,jack@suse.cz,hpa@zytor.com,haiyangz@microsoft.com,
-	gregkh@linuxfoundation.org,eperezma@redhat.com,edumazet@kernel.org,
-	dwmw@amazon.co.uk,decui@microsoft.com,davem@davemloft.net,
-	dave.hansen@linux.intel.com,chleroy@kernel.org,bp@alien8.de,
-	billy_tsai@aspeedtech.com,arnd@arndb.de,andrew+netdev@lunn.ch,
-	andrew@codeconstruct.com.au,andersson@kernel.org,abel.vesa@oss.qualcomm.com,
-	ljs@kernel.org,akpm@linux-foundation.org
+	b=ZuFH6Di845tgFqyNjHzKLXaBT0KgGPuRMB80DKvt+3quANaWXZ11ALusZpiMukZzP
+	 g52u1ozS+k2xqFbdh6OZNiBRY3zpyk/cnCg+Ob5BY3s6DrwrshWRIEAvrtFQpKtXF9
+	 R2CwpD47i33wzMBp4y4keuNjX+ikXE+45+wt8cGg=
+Date: Wed, 02 Dec 2026 08:19:53 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
+	surenb@google.com,sj@kernel.org,mhocko@suse.com,mgorman@techsingularity.net,
+	hannes@cmpxchg.org,dev.jain@arm.com,david@kernel.org,
+	brendan.jackman@linux.dev,kas@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
-References: <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
-Subject: [merged selinux/dev] selinuxfs-convert-mmap-hooks-to-mmap_prepare.patch removed from -mm tree
-Message-Id: <20261202040802.3FB061F00893@smtp.kernel.org>
+In-Reply-To: <20261116125746.2897395-1-kas@kernel.org>
+References: <20261116125746.2897395-1-kas@kernel.org>
+Subject: [merged _alloc/for-7.5/misc] mm-compaction-do-not-skip-the-free-scanners-periodic-lock-drop.patch removed from -mm tree
+Message-Id: <20261202161954.866E51F0089C@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -69,173 +57,80 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selinuxfs: convert mmap hooks to mmap_prepare
+     Subject: mm/compaction: do not skip the free scanner's periodic lock drop
 has been removed from the -mm tree.  Its filename was
-     selinuxfs-convert-mmap-hooks-to-mmap_prepare.patch
+     mm-compaction-do-not-skip-the-free-scanners-periodic-lock-drop.patch
 
-This patch was dropped because it was merged into selinux/dev
+This patch was dropped because it was merged into _alloc/for-7.5/misc
 
 ------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: selinuxfs: convert mmap hooks to mmap_prepare
-Date: Tue, 24 Nov 2026 14:02:49 +0000
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+Subject: mm/compaction: do not skip the free scanner's periodic lock drop
+Date: Mon, 16 Nov 2026 12:57:45 +0000
 
-Move from the deprecated mmap hook to the new mmap_prepare hook for the
-policy and status files.
+isolate_freepages_block() drops zone->lock, checks for a fatal signal
+and calls cond_resched() at every pfn that is a multiple of
+COMPACT_CLUSTER_MAX.
 
-The policy file only sets VMA flags and operations. The status file remaps
-a single page, so use the PFN remap mmap action to do so.
+With a stride above one, the scan steps over a compound page, or over a
+high-order free page it has just isolated, to a pfn that is not a
+multiple of the stride.  From there it never reaches a multiple of
+COMPACT_CLUSTER_MAX, so the rest of the pageblock is scanned without the
+check, possibly with zone->lock held and interrupts off.
 
-Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Count probes instead, and check every COMPACT_CLUSTER_MAX of them.
+
+Link: https://patch.msgid.link/20261116125746.2897395-1-kas@kernel.org
+Fixes: 4fca9730c51d ("mm, compaction: sample pageblocks for free pages")
+Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Paul Moore <paul@paul-moore.com>
-Cc: Juergen Gross <jgross@suse.com>
-Cc: Stefano Stabellini <sstabellini@kernel.org>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Christophe Leroy <chleroy@kernel.org>
-Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Haiyang Zhang <haiyangz@microsoft.com>
-Cc: Wei Liu <wei.liu@kernel.org>
-Cc: Dexuan Cui <decui@microsoft.com>
-Cc: Michael S. Tsirkin <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>
-Cc: Eugenio Pérez <eperezma@redhat.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: H. Peter Anvin <hpa@zytor.com>
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: Ondrej Mosnáček <omosnacek@gmail.com>
-Cc: Joel Stanley <joel@jms.id.au>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>
-Cc: Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>
-Cc: Jens Wiklander <jenswi@kernel.org>
-Cc: Sumit Garg <sumit.garg@kernel.org>
-Cc: Scott Branden <scott.branden@broadcom.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Richard Cochran <richardcochran@gmail.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: David S. Miller <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>
-Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: Kameron Carr <kameroncarr@linux.microsoft.com>
-Cc: Michael Kelley <mhklinux@outlook.com>
-Cc: David Woodhouse <dwmw@amazon.co.uk>
+Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Dev Jain <dev.jain@arm.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Mel Gorman <mgorman@techsingularity.net>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Brendan Jackman <brendan.jackman@linux.dev>
 
- security/selinux/selinuxfs.c |   24 +++++++++++-------------
- 1 file changed, 11 insertions(+), 13 deletions(-)
+ mm/compaction.c |   12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
---- a/security/selinux/selinuxfs.c~selinuxfs-convert-mmap-hooks-to-mmap_prepare
-+++ a/security/selinux/selinuxfs.c
-@@ -236,27 +236,25 @@ static ssize_t sel_read_handle_status(st
- 				       sizeof(struct selinux_kernel_status));
- }
- 
--static int sel_mmap_handle_status(struct file *filp,
--				  struct vm_area_struct *vma)
-+static int sel_mmap_prepare_handle_status(struct vm_area_desc *desc)
+--- a/mm/compaction.c~mm-compaction-do-not-skip-the-free-scanners-periodic-lock-drop
++++ a/mm/compaction.c
+@@ -579,7 +579,7 @@ static unsigned long isolate_freepages_b
+ 				unsigned int stride,
+ 				bool strict)
  {
--	struct page    *status = filp->private_data;
--	unsigned long	size = vma->vm_end - vma->vm_start;
-+	struct page    *status = desc->file->private_data;
+-	int nr_scanned = 0, total_isolated = 0;
++	int nr_scanned = 0, nr_probes = 0, total_isolated = 0;
+ 	struct page *page;
+ 	unsigned long flags = 0;
+ 	bool locked = false;
+@@ -599,13 +599,15 @@ static unsigned long isolate_freepages_b
+ 		/*
+ 		 * Periodically drop the lock (if held) regardless of its
+ 		 * contention, to give chance to IRQs. Abort if fatal signal
+-		 * pending.
++		 * pending. Count probes rather than pfns, as the scan does not
++		 * always land on a multiple of COMPACT_CLUSTER_MAX.
+ 		 */
+-		if (!(blockpfn % COMPACT_CLUSTER_MAX)
+-		    && compact_unlock_should_abort(&cc->zone->lock, flags,
+-								&locked, cc))
++		if (!(nr_probes % COMPACT_CLUSTER_MAX) &&
++		    compact_unlock_should_abort(&cc->zone->lock, flags,
++						&locked, cc))
+ 			break;
  
- 	BUG_ON(!status);
++		nr_probes++;
+ 		nr_scanned++;
  
- 	/* only allows one page from the head */
--	if (vma->vm_pgoff > 0 || size != PAGE_SIZE)
-+	if (desc->pgoff > 0 || vma_desc_size(desc) != PAGE_SIZE)
- 		return -EIO;
- 
--	return remap_pfn_range(vma, vma->vm_start,
--			       page_to_pfn(status),
--			       size, vma->vm_page_prot);
-+	mmap_action_remap_full(desc, page_to_pfn(status));
-+
-+	return 0;
- }
- 
- static const struct file_operations sel_handle_status_ops = {
- 	.open		= sel_open_handle_status,
- 	.read		= sel_read_handle_status,
--	.mmap		= sel_mmap_handle_status,
-+	.mmap_prepare	= sel_mmap_prepare_handle_status,
- 	.llseek		= generic_file_llseek,
- };
- 
-@@ -419,10 +417,10 @@ static const struct vm_operations_struct
- 	.page_mkwrite = sel_mmap_policy_fault,
- };
- 
--static int sel_mmap_policy(struct file *filp, struct vm_area_struct *vma)
-+static int sel_mmap_prepare_policy(struct vm_area_desc *desc)
- {
--	vm_flags_set(vma, VM_DONTEXPAND | VM_DONTDUMP);
--	vma->vm_ops = &sel_mmap_policy_ops;
-+	vma_desc_set_flags(desc, VMA_DONTEXPAND_BIT, VMA_DONTDUMP_BIT);
-+	desc->vm_ops = &sel_mmap_policy_ops;
- 
- 	return 0;
- }
-@@ -430,7 +428,7 @@ static int sel_mmap_policy(struct file *
- static const struct file_operations sel_policy_ops = {
- 	.open		= sel_open_policy,
- 	.read		= sel_read_policy,
--	.mmap		= sel_mmap_policy,
-+	.mmap_prepare	= sel_mmap_prepare_policy,
- 	.release	= sel_release_policy,
- 	.llseek		= generic_file_llseek,
- };
+ 		/*
 _
 
-Patches currently in -mm which might be from ljs@kernel.org are
+Patches currently in -mm which might be from kas@kernel.org are
 
-mm-vma-predicate-vma_assert_stabilised-on-config_debug_vm.patch
-mm-only-assert-mmap-locks-if-config_debug_vm-or-lockdep-is-set.patch
-mm-only-assert-vma-locks-if-config_debug_vm-is-set.patch
-mm-convert-warn_on_onces-to-vm_warn_on_once-in-vma-lock-code.patch
-mm-madvise-zap-markers-from-guard-regions.patch
-mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch
-percpu-fix-contig-hints-that-are-too-low.patch
-percpu-search-the-whole-reserved-chunk.patch
-xen-privcmd-convert-mmap-hook-to-mmap_prepare.patch
-kvm-ppc-book3s-convert-spapr-tce-mmap-hook-to-mmap_prepare.patch
-mshv_vtl-convert-mmap-hooks-to-mmap_prepare.patch
-x86-sgx-convert-vepc-mmap-hook-to-mmap_prepare.patch
-udf-convert-mmap-hook-to-mmap_prepare.patch
-xen-convert-xenstore-interface-mmap-hooks-to-mmap_prepare.patch
-soc-aspeed-convert-lpc-and-p2a-control-mmap-hooks-to-mmap_prepare.patch
-soc-qcom-rmtfs_mem-convert-mmap-hook-to-mmap_prepare.patch
-tee-convert-shm-mmap-hook-to-mmap_prepare.patch
-misc-bcm-vk-convert-mmap-hook-to-mmap_prepare.patch
-ptp-vmclock-convert-mmap-hook-to-mmap_prepare.patch
-vhost-vdpa-convert-mmap-hook-to-mmap_prepare.patch
-mm-vma-error-out-on-invalid-bounds-in-unmapped_area_topdown.patch
-mm-vma-lock-vmas-before-taking-mm_all_locks_mutex.patch
-mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch
-mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch
-mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch
-fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch
-fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch
-uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
-perf-convert-vma-flag-tests-to-use-vma_flags_t.patch
-apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ima-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch
-coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch
-fs-proc-task_mmu-write-protect-only-with-ptrace-attach.patch
 
