@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176301;
-	b=g+1MKy5s7t0N6kJoEKKAPXCL8ReUu15Fe8f3pdic1s2fAQkAEDJgedMNvJOQ51JOfVvL
-	 n1rGwYsFYGDc2gwC3mFzO5q+fqCAHCHY26BeC02oU1Jy6TQzCSdZ/dkUEqUaRmx7WsUQa
-	 X7FIyc3lqrwQPtlI+mXtfL2B1tzRV4YGerw9q2yoyw6vyyDw1kVWF3fAXdymW6j0jwgMS
-	 /woeEu6FEZmEdHO/DckGv6n8bQfrBwRGSBoZQPUq90gMisvri5/C1N+mcbEKQKLwSo+Zn
-	 bP+GL6mTtsF4RfY6n29imFFiiYttYoJyT6SZxVrZABiHNP2SSwDinvhcfq9x1IpijXg==
+	t=1796176303;
+	b=1ECiYGG7GWjwufhykQNmlz7niXXFBVl1a/dnRZmj1p4LbM6+4Bs+rKq51qZPDzJVmE+t
+	 r6MhtyKoa5FecY9O8DJ3RsreluMuj8av6G/esciRq2GYg1SBFMAdaIXI4vsZrWW+1zi1z
+	 6O4TRai/8hzXydRpq6s4C41DCOLVZwfL6p/3ekhU3fgEZt6v/z2YzVRBusNviDZGl1f8K
+	 h5rymZQL7l/zCZ1vepZUqX/slGEm3HBWv8rFciEtF8QiovqNUV/+DRplaAsmSMbqTOdf3
+	 660S/FV5bitU0xK/XUwtHeXQ2p3tP4B17RBBq1JB0ZwVIyWIfME5bZv8wUj8XnaFFmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176303;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=qNqPcHU6X4/KuG2NaSj5nk8TmSYBdhv6oFQAszgOtCs=;
-	b=QcA0iIMphPHBIWkx194wdScWbeVTLoN+4/mIS+B5zoQD4in+d8dcjajLogQ8sWG69R47
-	 gSfDtPmWm4xq4Jp/vGkcrRETSMc1XVbLYmdpYfc+jm3uvrJJpJw74rdVdhK4QmqI7mjMz
-	 YveK0rWM/8D8e6Pbkiw2Gfai6CrdB64ukWNUdxwjehyf6nsBuD3JZ/uR6ykJADI7Q8RmK
-	 JbBiagrs2hJOCUt0rCceqRyNQnw6QQyLL2XONiInNIyXmrfP9pzDk1qQ/FsSKpAXgjkVJ
-	 wVZ/Tyt4YRDw5nJ8kGP/DSaHAPYG6Jb/IrlY1JsDPkDYvc5HOrYtPnIvW2lSlPpTB9g==
+	bh=Fo1bFUS7+aU0k80xtx5nyAaQIKa43zbVwLyx2Njg5oQ=;
+	b=2aH097nSk+xxoIhTTbXpvd7Utebb6DlxQWdvqJ9JeaH7WOLIVXtx160Cz+23kkz1wmcU
+	 d8VNzlxQNjh3U+KKHGDEQydnJCMF0WMS2jp2U8gWyMfyTlcln2KOsjSL9PTWE+df5g81k
+	 WF6RthCu/sGyzpLCGUx9iz0vcAewt5ndHIQHKoAdIadoYt5TbNCDWw1zLry3KAltrklg0
+	 gqLVmGWJp+zR/fG7EwXktHqVBMqIGYQjlUc1qcLHb4yY1/VIhi3nVeJwCC6cUoAvFrQLZ
+	 ky2a3N2Slbm5SISkTFjwTb2TdZv4zZOgUeAuLUUrZodN/YQ1mjyjyljxaBEYmtAkmPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nH8MK6Ck;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="uR/vSNtR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A4D2606A31A
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 01:51:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C10606A31A
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 01:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nH8MK6Ck
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A617D1F000C1;
-	Wed,  2 Dec 2026 01:51:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uR/vSNtR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB0691F000C1;
+	Wed,  2 Dec 2026 01:51:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796176300;
-	bh=qNqPcHU6X4/KuG2NaSj5nk8TmSYBdhv6oFQAszgOtCs=;
+	d=linux-foundation.org; s=korg; t=1796176303;
+	bh=Fo1bFUS7+aU0k80xtx5nyAaQIKa43zbVwLyx2Njg5oQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=nH8MK6CkXWwV1mzQqAm0uBb+eNyHaXw7MNWDj3Wv6t8k+V0NYjzsrI7Gre1INjVKS
-	 +WeeB0c+HrHzKlvHNNrOJ/DNlSDAfYMDX1GeJW++k83YBiR5IUDzrI4Tc1PefSL0pJ
-	 q7U2cNRV4APk7ttxnPtDq/rYGSm17gCo4iR4g6Hw=
-Date: Tue, 01 Dec 2026 17:51:40 -0800
+	b=uR/vSNtRR4dPg9MR96RGgpawTiYQRMAvOGtE4U66CUGDHEIjkj6ahOqnvJT0oF+uT
+	 5XUtBuQbdx9uIwpj50sfu21BOw5PyJu8acGBXpTp4uLGx5Q8AoeTdoq3gxkd1LK2mu
+	 hFc4xcLypwfJgnBxC5aqneGjnDaHPv49NTosST/A=
+Date: Tue, 01 Dec 2026 17:51:42 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,zhaozhengzhuo@uniontech.com,
 	yuzhao@google.com,yuanchu@google.com,youngjun.park@lge.com,
 	ying.huang@linux.alibaba.com,willy@infradead.org,weixugc@google.com,
@@ -54,10 +54,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,zhaozhengzhuo@uniontech.com,
 	baohua@kernel.org,axelrasmussen@google.com,akpm@linux-foundation.org,
 	kasong@tencent.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202-mglru-fg-v7-8-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-8-5965a96d86d0@tencent.com>
-Subject: + mm-mglru-make-folio-lru-referenced-times-count-a-generic-api.patch added to mm-new branch
-Message-Id: <20261202015140.A617D1F000C1@smtp.kernel.org>
+In-Reply-To: <20261202-mglru-fg-v7-9-5965a96d86d0@tencent.com>
+References: <20261202-mglru-fg-v7-9-5965a96d86d0@tencent.com>
+Subject: + mm-mglru-move-add-del-lru-size-accounting-out-of-lru_gen_update_size.patch added to mm-new branch
+Message-Id: <20261202015142.EB0691F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -69,12 +69,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: make folio lru referenced times count a generic API
+     Subject: mm/mglru: move add/del LRU size accounting out of lru_gen_update_size()
 has been added to the -mm mm-new branch.  Its filename is
-     mm-mglru-make-folio-lru-referenced-times-count-a-generic-api.patch
+     mm-mglru-move-add-del-lru-size-accounting-out-of-lru_gen_update_size.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-make-folio-lru-referenced-times-count-a-generic-api.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-move-add-del-lru-size-accounting-out-of-lru_gen_update_size.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -104,25 +104,20 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Kairui Song <kasong@tencent.com>
-Subject: mm/mglru: make folio lru referenced times count a generic API
-Date: Wed, 02 Dec 2026 04:18:48 +0800
+Subject: mm/mglru: move add/del LRU size accounting out of lru_gen_update_size()
+Date: Wed, 02 Dec 2026 04:18:49 +0800
 
-Pure code shuffle, no behavior change.
+Pure code shuffle, no behavior change.  lru_gen_update_size() now only
+updates the per-generation counters plus the promotion move; the
+addition and deletion active/inactive accounting move to
+lru_gen_add_folio() and lru_gen_del_folio(), which know the generation
+and can apply the active-window test directly.
 
-Make the folio LRU refs helpers available regardless of CONFIG_LRU_GEN.
-Without MGLRU the extra bits are never set, so they are inert. Move the
-lru_gen_* helpers into the CONFIG_LRU_GEN section.  This prepares for
-unifying the API for checking folio referenced and workingset status.
+The unevictable case is untouched: unevictable folios never enter
+lru_gen_add_folio() and keep being accounted by lruvec_add_folio() as
+before.
 
-folio_migrate_lru_refs() now migrates the complete refs count,
-including PG_workingset (bit 1 of the encoding), bitwise identical to
-the direct copy dropped from folio_migrate_flags().
-
-lru_set_refs_flags() skips the nonexistent mask bits when
-LRU_REFS_WIDTH collapses to 0, preserving the two independent flags for
-!CONFIG_LRU_GEN builds.
-
-Link: https://patch.msgid.link/20261202-mglru-fg-v7-8-5965a96d86d0@tencent.com
+Link: https://patch.msgid.link/20261202-mglru-fg-v7-9-5965a96d86d0@tencent.com
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Tested-by: Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>
@@ -174,118 +169,75 @@ Cc: Hui Zhu <hui.zhu@linux.dev>
 Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
 Cc: Ridong Chen <ridong.chen@linux.dev>
 
- include/linux/mm_inline.h |   55 ++++++++++++++++++------------------
- mm/migrate.c              |    2 -
- 2 files changed, 28 insertions(+), 29 deletions(-)
+ include/linux/mm_inline.h |   28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
---- a/include/linux/mm_inline.h~mm-mglru-make-folio-lru-referenced-times-count-a-generic-api
+--- a/include/linux/mm_inline.h~mm-mglru-move-add-del-lru-size-accounting-out-of-lru_gen_update_size
 +++ a/include/linux/mm_inline.h
-@@ -206,6 +206,12 @@ static inline int lru_get_gen_flags(unsi
- 	return gen;
- }
+@@ -344,21 +344,9 @@ static inline void lru_gen_update_size(s
+ 	if (new_gen >= 0)
+ 		atomic_long_add(delta, &lrugen->nr_pages[new_gen][type][zone]);
  
-+static inline int folio_lru_gen(const struct folio *folio)
-+{
-+	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
-+}
-+#endif
+-	/* addition */
+-	if (old_gen < 0) {
+-		if (lru_gen_is_active(lruvec, new_gen))
+-			lru += LRU_ACTIVE;
+-		__update_lru_size(lruvec, lru, zone, delta);
++	/* return now if not a promotion */
++	if (old_gen < 0 || new_gen < 0)
+ 		return;
+-	}
+-
+-	/* deletion */
+-	if (new_gen < 0) {
+-		if (lru_gen_is_active(lruvec, old_gen))
+-			lru += LRU_ACTIVE;
+-		__update_lru_size(lruvec, lru, zone, -delta);
+-		return;
+-	}
+ 
+ 	/* promotion */
+ 	if (!lru_gen_is_active(lruvec, old_gen) && lru_gen_is_active(lruvec, new_gen)) {
+@@ -416,6 +404,8 @@ static inline bool lru_gen_add_folio(str
+ 	int gen = folio_lru_gen(folio);
+ 	int type = folio_is_file_lru(folio);
+ 	int zone = folio_zonenum(folio);
++	int delta = folio_nr_pages(folio);
++	enum lru_list lru = type * LRU_INACTIVE_FILE;
+ 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
+ 
+ 	BUILD_BUG_ON(BIT(LRU_GEN_WIDTH - 1) != MAX_NR_GENS);
+@@ -433,6 +423,10 @@ static inline bool lru_gen_add_folio(str
+ 	set_mask_bits(folio_flags(folio, 0), LRU_GEN_MASK | BIT(PG_active), flags);
+ 
+ 	lru_gen_update_size(lruvec, folio, -1, gen);
++	if (lru_gen_is_active(lruvec, gen))
++		lru += LRU_ACTIVE;
++	__update_lru_size(lruvec, lru, zone, delta);
 +
- /**
-  * lru_set_refs_flags - Set the LRU referenced count to folio flags.
-  * @flags: pointer to the folio flags
-@@ -228,7 +234,8 @@ static inline void lru_set_refs_flags(un
- 		*flags |= BIT(PG_referenced);
- 	if (refs & BIT(1))
- 		*flags |= BIT(PG_workingset);
--	*flags |= ((unsigned long)refs >> 2) << LRU_REFS_PGOFF;
-+	if (LRU_REFS_WIDTH)
-+		*flags |= ((unsigned long)refs >> 2) << LRU_REFS_PGOFF;
- }
- 
- /**
-@@ -274,13 +281,31 @@ static inline void folio_set_lru_refs(st
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
- }
- 
-+#ifdef CONFIG_LRU_GEN
- void folio_inc_lru_refs(struct folio *folio, unsigned int flags);
-+#else
-+static inline void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
-+{
-+	/* Should not be called with !CONFIG_LRU_GEN */
-+	WARN_ON_ONCE(1);
-+}
-+#endif
- 
--static inline int folio_lru_gen(const struct folio *folio)
-+/**
-+ * folio_migrate_lru_refs - copy the reference state to a new folio
-+ * @new: the destination folio
-+ * @old: the source folio
-+ *
-+ * Transfer the reference state to @new during migration: the MGLRU
-+ * refs count, or PG_referenced and PG_workingset (bits 0-1 of the
-+ * encoding) for the active/inactive LRU.
-+ */
-+static inline void folio_migrate_lru_refs(struct folio *new, const struct folio *old)
+ 	/* for folio_rotate_reclaimable() */
+ 	if (tail)
+ 		list_add_tail(&folio->lru, &lrugen->folios[gen][type][zone]);
+@@ -446,6 +440,9 @@ static inline bool lru_gen_del_folio(str
  {
--	return lru_get_gen_flags(READ_ONCE(*const_folio_flags(folio, 0)));
-+	folio_set_lru_refs(new, folio_lru_refs(old));
- }
+ 	unsigned long flags;
+ 	int gen = folio_lru_gen(folio);
++	int zone = folio_zonenum(folio);
++	int delta = folio_nr_pages(folio);
++	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
  
-+#ifdef CONFIG_LRU_GEN
- static inline bool lru_gen_is_old(struct lruvec *lruvec, int type, int gen)
- {
- 	unsigned long min_seq = READ_ONCE(lruvec->lrugen.min_seq[type]);
-@@ -438,20 +463,6 @@ static inline bool lru_gen_del_folio(str
+ 	if (gen < 0)
+ 		return false;
+@@ -459,6 +456,9 @@ static inline bool lru_gen_del_folio(str
+ 	gen = ((flags & LRU_GEN_MASK) >> LRU_GEN_PGOFF) - 1;
+ 
+ 	lru_gen_update_size(lruvec, folio, gen, -1);
++	if (lru_gen_is_active(lruvec, gen))
++		lru += LRU_ACTIVE;
++	__update_lru_size(lruvec, lru, zone, -delta);
+ 	list_del(&folio->lru);
  
  	return true;
- }
--
--/**
-- * folio_migrate_lru_refs - copy the reference state to a new folio
-- * @new: the destination folio
-- * @old: the source folio
-- *
-- * Transfer the reference state to @new during migration: the MGLRU
-- * refs count, including PG_referenced, or just PG_referenced for the
-- * active/inactive LRU.
-- */
--static inline void folio_migrate_lru_refs(struct folio *new, const struct folio *old)
--{
--	folio_set_lru_refs(new, folio_lru_refs(old));
--}
- #else /* !CONFIG_LRU_GEN */
- 
- static inline bool lru_gen_enabled(void)
-@@ -480,16 +491,6 @@ static inline bool lru_gen_del_folio(str
- {
- 	return false;
- }
--
--static inline void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
--{
--}
--
--static inline void folio_migrate_lru_refs(struct folio *new, const struct folio *old)
--{
--	if (folio_test_referenced(old))
--		folio_set_referenced(new);
--}
- #endif /* CONFIG_LRU_GEN */
- 
- static __always_inline
---- a/mm/migrate.c~mm-mglru-make-folio-lru-referenced-times-count-a-generic-api
-+++ a/mm/migrate.c
-@@ -807,8 +807,6 @@ void folio_migrate_flags(struct folio *n
- 		folio_set_active(newfolio);
- 	} else if (folio_test_clear_unevictable(folio))
- 		folio_set_unevictable(newfolio);
--	if (folio_test_workingset(folio))
--		folio_set_workingset(newfolio);
- 	if (folio_test_checked(folio))
- 		folio_set_checked(newfolio);
- 	/*
 _
 
 Patches currently in -mm which might be from kasong@tencent.com are
