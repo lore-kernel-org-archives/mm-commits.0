@@ -1,71 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796184374;
-	b=UgnJrL1HknzwmO75koQY7gCaCqDF05TIzH7SpGuTnPTNWvePlVtVbw6Tz2CgiWO3bePu
-	 VT4LzO2nV3HzdTt+G6qFZwHQBNOwGzoJQ7awYNgBGcFWvKM/n35XYw3Fd7BpLA0VtIk2a
-	 hvHtK2nMPtJNieXVLzwYnLsqjphiCBCJdNGEdMhrL3uvyRATqxfKEPrY22XrhhHeSQi6S
-	 oYIVdqTm2Iqp+gsHgCi9z74XqBPEEsx3X8Sd2veCB6Ug9LkSKEJM3l887JtmWwEDbqTtj
-	 +ad8WFeTAG/jt+M+90gk1aPmYRTl61q+G5jjD6U9oq2gP1Kze+HPFOLZl8FZKyf11ZQ==
+	t=1796184483;
+	b=komDhuti30oSPego4vCGVPMZl3CoFM0Tkwq27PO6d2G16moxRSl0WYSNRdUhZJbZDbha
+	 o+ym7ck27mpITE84pNQMXlKObAIZsv0yI65STr9uk/8EHKqVSSTjQXP0B5CKiwp/aQiCI
+	 BKqELui9OyLbEc6a/mCF3YVNeQuKFsGURw4M4bzHuySOFdJ4YmjA699L2l0S+WBd596dH
+	 9EqftvXAzGD5MpAx+hercQRgxMTiaYjbvnHVndA5UjqzunR9vgOket+WCQSg1Loiaq7Za
+	 EptOFMqbRu9AUfmkUXypRbkY9wALCDjeMx4Tf/noGoH6b9t5vllC4TcHPcxlMkH24kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796184374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796184483;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Mw93TfQVeN2jcY7RyYkOvYCMsH4DejJ+TjB3vGB2f7g=;
-	b=ReCmIPak6JtjXWioUMqjWdAZYrocusJSqqW0tHZfdov6xiA8txX9kDFwtV3B+dQnrMqW
-	 DWDgAeh/TrKDElUxQg/aLK8VZXow0KsrzGV4/L1G+vU9LYWuIv4rvmu5isiVZiV0fFsrC
-	 s5KSAqeXfu+XHcsEAcJ0COYBXtTSirLc04Y0RfwjYtcgXsUFUm0wisfv28m6yc1Zjz8Si
-	 DP/NyV55Peuk6U2Y/9vlqSINUc7w5uHyeJt55kfyGCcUViZkqvbHXNnmnViT0B3l8KHJw
-	 bQr0xrNe4ySnppE9Nybn17B9Ky5ERqudLrhOE8rEZD94Z7EEvcwpf9VUL4NLiXi21OA==
+	bh=w3NKae0ai8skfMP9hbHIsDimLE3jH3fDAC0RQjezx/M=;
+	b=mVYjMlA66bewcbrTaqCNAb1B6TjyzPuiR8e7LGuZ7i/FNp1E8CgObRxVdMeinOvBeXw6
+	 QiXEMnhOGBcyeJmff8DE62GGYJFvxt5RZ1FiAuY76k6PYC1sYv3S869ArAZKLg1QdrL48
+	 8BtpgK0qBg83xgkBQOTNeIp4AMFYVR8FYZmL91sHqZN6lEkRfSDr4DP4w0twrsV7I51a3
+	 FAjLJhQPWeTQMyP3OyTCs+QBfikeDi+RW9y9vb4KpkOk77Sq2xwMii4/9Vfi3NmbeA3m1
+	 WRiICezft3A31I6pQRrUsm/v4LiI7NN01Ymv2YSERYmbWDSvOO1HJ+dnF0zCh1BWPhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VqMmNgze;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1Ww01K7n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C61606A31A
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 04:06:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CC7606A31A
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 04:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VqMmNgze
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4379B1F00893;
-	Wed,  2 Dec 2026 04:06:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1Ww01K7n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FB061F00893;
+	Wed,  2 Dec 2026 04:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796184373;
-	bh=Mw93TfQVeN2jcY7RyYkOvYCMsH4DejJ+TjB3vGB2f7g=;
+	d=linux-foundation.org; s=korg; t=1796184482;
+	bh=w3NKae0ai8skfMP9hbHIsDimLE3jH3fDAC0RQjezx/M=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=VqMmNgzeT0M4CaxbCMt/faFuv7SMXxdKTHvfhLYHCB2NKlSqdeRX2Kxpd/HDYRSDQ
-	 vaQAHc5/0ztaF5GGn1gVCVwpzW9mJEp0uw6QIoqLIN0GxwFl3rYJq0MmQ1RtxCJgzo
-	 R8YIgU/HP6TYlkJ2g5h6n0cdysroHuM50Xoyoa8Q=
-Date: Tue, 01 Dec 2026 20:06:12 -0800
-To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
-	yuanchu@google.com,ying.huang@linux.alibaba.com,xu.xin@linux.dev,
-	wufan@kernel.org,willy@infradead.org,weixugc@google.com,
-	viro@zeniv.linux.org.uk,vbabka@kernel.org,usama.arif@linux.dev,
-	surenb@google.com,stephen.smalley.work@gmail.com,sshegde@linux.ibm.com,
-	sj@kernel.org,shakeel.butt@linux.dev,serge@hallyn.com,ryan.roberts@arm.com,
-	rppt@kernel.org,roberto.sassu@huawei.com,ritesh.list@gmail.com,
-	rientjes@google.com,riel@surriel.com,rakie.kim@sk.com,qi.zheng@linux.dev,
-	pfalcato@suse.de,peterz@infradead.org,peterx@redhat.com,paul@paul-moore.com,
-	omosnacek@gmail.com,oleg@redhat.com,npiggin@gmail.com,nico.pache@linux.dev,
-	namhyung@kernel.org,mpe@ellerman.id.au,mingo@redhat.com,mhocko@suse.com,
-	mhiramat@kernel.org,matthew.brost@intel.com,mark.rutland@arm.com,
-	maddy@linux.ibm.com,liam@infradead.org,leon@kernel.org,lance.yang@linux.dev,
-	kasong@tencent.com,kas@kernel.org,joshua.hahnjy@gmail.com,jolsa@kernel.org,
-	john.johansen@canonical.com,jmorris@namei.org,jhubbard@nvidia.com,
-	jgg@ziepe.ca,jannh@google.com,james.clark@linaro.org,jack@suse.cz,
-	irogers@google.com,harry@kernel.org,gourry@gourry.net,
-	georgia.garcia@canonical.com,eric.snowberg@oracle.com,
-	dmitry.kasatkin@gmail.com,dev.jain@arm.com,david@kernel.org,
-	chleroy@kernel.org,chengming.zhou@linux.dev,byungchul@sk.com,
-	brauner@kernel.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,axelrasmussen@google.com,apopple@nvidia.com,
-	alexander.shishkin@linux.intel.com,adrian.hunter@intel.com,acme@kernel.org,
+	b=1Ww01K7nkWdJ6rjMf20pf3xBsEjQ6qDPwo/+sm6q+oxdH+QS8zVQSvtFdQA5uy2n8
+	 QbJV3jcQLe3m/MCyIrMwQOT0QIIcpVz4g/Sp3aM+ktN/ZMe5hEnQXCwVa+tOjbsViw
+	 U2GhWTy+djf8jQ/Ol5hqwpJ6A5nZBs/IUPlRiJYY=
+Date: Tue, 01 Dec 2026 20:08:01 -0800
+To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
+	tglx@kernel.org,sumit.garg@kernel.org,stephen.smalley.work@gmail.com,
+	sstabellini@kernel.org,sshegde@linux.ibm.com,scott.branden@broadcom.com,
+	ryan_chen@aspeedtech.com,ritesh.list@gmail.com,richardcochran@gmail.com,
+	paul@paul-moore.com,pabeni@redhat.com,omosnacek@gmail.com,
+	oleksandr_tyshchenko@epam.com,npiggin@gmail.com,mst@redhat.com,
+	mpe@ellerman.id.au,mingo@redhat.com,mhklinux@outlook.com,maddy@linux.ibm.com,
+	kuba@kernel.org,konradybcio@kernel.org,kameroncarr@linux.microsoft.com,
+	joel@jms.id.au,jgross@suse.com,jenswi@kernel.org,jasowangio@gmail.com,
+	jarkko@kernel.org,jack@suse.cz,hpa@zytor.com,haiyangz@microsoft.com,
+	gregkh@linuxfoundation.org,eperezma@redhat.com,edumazet@kernel.org,
+	dwmw@amazon.co.uk,decui@microsoft.com,davem@davemloft.net,
+	dave.hansen@linux.intel.com,chleroy@kernel.org,bp@alien8.de,
+	billy_tsai@aspeedtech.com,arnd@arndb.de,andrew+netdev@lunn.ch,
+	andrew@codeconstruct.com.au,andersson@kernel.org,abel.vesa@oss.qualcomm.com,
 	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-8-bf3fade93064@kernel.org>
-References: <20261124-late-2026-vma-flags-v2-8-bf3fade93064@kernel.org>
-Subject: [merged selinux/dev] selinux-convert-vma-flag-tests-to-use-vma_flags_t.patch removed from -mm tree
-Message-Id: <20261202040613.4379B1F00893@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+References: <20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org>
+Subject: [merged selinux/dev] selinuxfs-convert-mmap-hooks-to-mmap_prepare.patch removed from -mm tree
+Message-Id: <20261202040802.3FB061F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -77,144 +69,137 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selinux: convert VMA flag tests to use vma_flags_t
+     Subject: selinuxfs: convert mmap hooks to mmap_prepare
 has been removed from the -mm tree.  Its filename was
-     selinux-convert-vma-flag-tests-to-use-vma_flags_t.patch
+     selinuxfs-convert-mmap-hooks-to-mmap_prepare.patch
 
 This patch was dropped because it was merged into selinux/dev
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: selinux: convert VMA flag tests to use vma_flags_t
-Date: Tue, 24 Nov 2026 17:08:00 +0000
+Subject: selinuxfs: convert mmap hooks to mmap_prepare
+Date: Tue, 24 Nov 2026 14:02:49 +0000
 
-Replace use of the legacy vm_flags_t flags with vma_flags_t values in the
-SELinux mmap backing file and mprotect LSM hooks.
+Move from the deprecated mmap hook to the new mmap_prepare hook for the
+policy and status files.
 
-No functional change intended.
+The policy file only sets VMA flags and operations. The status file remaps
+a single page, so use the PFN remap mmap action to do so.
 
-Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-8-bf3fade93064@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-6-0b0d99d655f9@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Paul Moore <paul@paul-moore.com>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: John Hubbard <jhubbard@nvidia.com>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Xu Xin <xu.xin@linux.dev>
-Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Cc: Juergen Gross <jgross@suse.com>
+Cc: Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Nicholas Piggin <npiggin@gmail.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>
 Cc: Christophe Leroy <chleroy@kernel.org>
 Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: SJ Park <sj@kernel.org>
-Cc: Rakie Kim <rakie.kim@sk.com>
-Cc: David Rientjes <rientjes@google.com>
-Cc: Al Viro <viro@zeniv.linux.org.uk>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: Michael S. Tsirkin <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>
+Cc: Eugenio Pérez <eperezma@redhat.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
 Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: Ian Rogers <irogers@google.com>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: James Clark <james.clark@linaro.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: John Johansen <john.johansen@canonical.com>
-Cc: Georgia Garcia <georgia.garcia@canonical.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: Serge E. Hallyn <serge@hallyn.com>
-Cc: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Roberto Sassu <roberto.sassu@huawei.com>
-Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Cc: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: Fan Wu <wufan@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: H. Peter Anvin <hpa@zytor.com>
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
 Cc: Ondrej Mosnáček <omosnacek@gmail.com>
+Cc: Joel Stanley <joel@jms.id.au>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>
+Cc: Jens Wiklander <jenswi@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>
+Cc: Scott Branden <scott.branden@broadcom.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Richard Cochran <richardcochran@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>
+Cc: David S. Miller <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: Kameron Carr <kameroncarr@linux.microsoft.com>
+Cc: Michael Kelley <mhklinux@outlook.com>
+Cc: David Woodhouse <dwmw@amazon.co.uk>
 
- security/selinux/hooks.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ security/selinux/selinuxfs.c |   24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
---- a/security/selinux/hooks.c~selinux-convert-vma-flag-tests-to-use-vma_flags_t
-+++ a/security/selinux/hooks.c
-@@ -4208,16 +4208,16 @@ static int selinux_mmap_backing_file(str
- {
- 	unsigned long prot = 0;
- 
--	/* translate vma->vm_flags perms into PROT perms */
--	if (vma->vm_flags & VM_READ)
-+	/* translate VMA flag perms into PROT perms */
-+	if (vma_test(vma, VMA_READ_BIT))
- 		prot |= PROT_READ;
--	if (vma->vm_flags & VM_WRITE)
-+	if (vma_test(vma, VMA_WRITE_BIT))
- 		prot |= PROT_WRITE;
--	if (vma->vm_flags & VM_EXEC)
-+	if (vma_test(vma, VMA_EXEC_BIT))
- 		prot |= PROT_EXEC;
- 
- 	return selinux_mmap_file_common(backing_file, prot,
--					vma->vm_flags & VM_SHARED,
-+					vma_test(vma, VMA_SHARED_BIT),
- 					true);
+--- a/security/selinux/selinuxfs.c~selinuxfs-convert-mmap-hooks-to-mmap_prepare
++++ a/security/selinux/selinuxfs.c
+@@ -236,27 +236,25 @@ static ssize_t sel_read_handle_status(st
+ 				       sizeof(struct selinux_kernel_status));
  }
  
-@@ -4231,13 +4231,13 @@ static int selinux_file_mprotect(struct
- 	u32 av;
- 	const struct file *file = vma->vm_file;
- 	bool backing_file;
--	bool shared = vma->vm_flags & VM_SHARED;
-+	bool shared = vma_test(vma, VMA_SHARED_BIT);
+-static int sel_mmap_handle_status(struct file *filp,
+-				  struct vm_area_struct *vma)
++static int sel_mmap_prepare_handle_status(struct vm_area_desc *desc)
+ {
+-	struct page    *status = filp->private_data;
+-	unsigned long	size = vma->vm_end - vma->vm_start;
++	struct page    *status = desc->file->private_data;
  
- 	/* check if we need to trigger the "backing files are awful" mode */
- 	backing_file = file && (file->f_mode & FMODE_BACKING);
+ 	BUG_ON(!status);
  
- 	if (default_noexec &&
--	    (prot & PROT_EXEC) && !(vma->vm_flags & VM_EXEC)) {
-+	    (prot & PROT_EXEC) && !vma_test(vma, VMA_EXEC_BIT)) {
- 		/*
- 		 * We don't use the vma_is_initial_heap() helper as it has
- 		 * a history of problems and is currently broken on systems
+ 	/* only allows one page from the head */
+-	if (vma->vm_pgoff > 0 || size != PAGE_SIZE)
++	if (desc->pgoff > 0 || vma_desc_size(desc) != PAGE_SIZE)
+ 		return -EIO;
+ 
+-	return remap_pfn_range(vma, vma->vm_start,
+-			       page_to_pfn(status),
+-			       size, vma->vm_page_prot);
++	mmap_action_remap_full(desc, page_to_pfn(status));
++
++	return 0;
+ }
+ 
+ static const struct file_operations sel_handle_status_ops = {
+ 	.open		= sel_open_handle_status,
+ 	.read		= sel_read_handle_status,
+-	.mmap		= sel_mmap_handle_status,
++	.mmap_prepare	= sel_mmap_prepare_handle_status,
+ 	.llseek		= generic_file_llseek,
+ };
+ 
+@@ -419,10 +417,10 @@ static const struct vm_operations_struct
+ 	.page_mkwrite = sel_mmap_policy_fault,
+ };
+ 
+-static int sel_mmap_policy(struct file *filp, struct vm_area_struct *vma)
++static int sel_mmap_prepare_policy(struct vm_area_desc *desc)
+ {
+-	vm_flags_set(vma, VM_DONTEXPAND | VM_DONTDUMP);
+-	vma->vm_ops = &sel_mmap_policy_ops;
++	vma_desc_set_flags(desc, VMA_DONTEXPAND_BIT, VMA_DONTDUMP_BIT);
++	desc->vm_ops = &sel_mmap_policy_ops;
+ 
+ 	return 0;
+ }
+@@ -430,7 +428,7 @@ static int sel_mmap_policy(struct file *
+ static const struct file_operations sel_policy_ops = {
+ 	.open		= sel_open_policy,
+ 	.read		= sel_read_policy,
+-	.mmap		= sel_mmap_policy,
++	.mmap_prepare	= sel_mmap_prepare_policy,
+ 	.release	= sel_release_policy,
+ 	.llseek		= generic_file_llseek,
+ };
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
@@ -232,7 +217,6 @@ kvm-ppc-book3s-convert-spapr-tce-mmap-hook-to-mmap_prepare.patch
 mshv_vtl-convert-mmap-hooks-to-mmap_prepare.patch
 x86-sgx-convert-vepc-mmap-hook-to-mmap_prepare.patch
 udf-convert-mmap-hook-to-mmap_prepare.patch
-selinuxfs-convert-mmap-hooks-to-mmap_prepare.patch
 xen-convert-xenstore-interface-mmap-hooks-to-mmap_prepare.patch
 soc-aspeed-convert-lpc-and-p2a-control-mmap-hooks-to-mmap_prepare.patch
 soc-qcom-rmtfs_mem-convert-mmap-hook-to-mmap_prepare.patch
