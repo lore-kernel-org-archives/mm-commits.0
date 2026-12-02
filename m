@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183285;
-	b=YFFhCDjE0peUsra3skHmPSaUUHTwJ16rlJpHbPl06ohM+HBxm9itEAHZ0gUbGP/BJRpK
-	 /evdp4de7RU3DCkmxdOdTvuJkKOIYxLW618WHh8QA6cVItZS4FBuDdEunIYqIMYVJjEnT
-	 D7vUEgo3kiTaEycLBIdteivOqc9eTp1Qew3Sv3bMz5ph7ogByLCSgXR2XhA6/vGUOQg1w
-	 xrImAfapXt4DMIbZPQaNp5L9AE2ELDD6izqyoPGDYsDkw+6CHkvu1zFFVvCsWZEMppGxw
-	 vXLkCiCfNlB/VHMQyuGRGUIF/pwNO2eQnLAfcugL0G4Hb2gQoqEI18VwKdcPHmcEk0w==
+	t=1796183280;
+	b=merxvB8LKRo4ufyJ0uDsHnsZmpMVO8OdQF6pBkXi3QGMul35vo5UNQ2b7rDWG4BEGAw0
+	 FxhI4iNqgmEYUJuEbiYkirZlZPBkZ19N5m32RRsbDYP1uxgeWVSg5SDfwxc7Jigzz91Qz
+	 1E8/iifgFc41ZkZMfq3pNshT5IiMf+2AsgEMSeztJCc5R2f1NbMioRWzwE45p9fDhWj2+
+	 E2wP0uVCvBDD9Ll9pbcQWtS+9XApLesLeB6lPLnOnlgalDFYztBpD/+YJsBwNf7FrhoGk
+	 SAOV6Za1Hm9dosxOyb+ce+xr33RJq8uFpnSTyLaJpBLCRGT0KxjngDwnmB6rXVpYQmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183280;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=V18LxwmAz0bJCt2QPGdkzY/qA7tWAxtO9VJIFMP8jyY=;
-	b=LccIUpJI7AJ40mw688gi44A9orXqE51XGZk9Icym8EEIVhSgCD4pYkL+nKa/QqkJtKb4
-	 9Lv3r6JzcJm6u8MJWCspXk/NGWARMGUPi6C2mCl2X1cpyjNA3pyU5RwJO97rOW81KNcTj
-	 vIpkDpI8WpveECYLB56aq/jPbti3qJVuWRfE7H1RJmmJal2R70TrLzqJsKJZ61yzPbC/W
-	 /TMm52PXK0fKpbsIBrJMNOidkebjhEjnaYohmdSukon8T2uvSezWHIy4pv+LanocrXpTu
-	 tbYa9DELEUqlssHc4dsOFBmqF1FYK1++7Mb20wo3u2N4VMB07WDd6uMfJSUqxs7hNjA==
+	bh=/X87We1ZN82e1jH8eR0lRfP0fZLS6VzsK57zxJ8EuPM=;
+	b=fILXuOOq45ykRuVSPCvcqJknka0Fu0By5bMz7EEEYCF8ZNkXFGOIfeUa4fmE5HAUqZRm
+	 QVFXpL7HckJO4Ca9cPgEYfM+1KLG0HfFURnwCy3SK1pp/Sd9YrRRLBpJMUl86OdyLOiMY
+	 naP+GxJ9uuA2WlTGMBfqKpDma1A4fhrQTA7xckI4Qll6KVhxST9QNyFXoVFoMiZF4pYIl
+	 9EbEiwqJ+dFwoBaKVO6XRR9YyeEpOQRxLr9i96MPlOYEL6EyExXopDIZ4R6K2cZprpPKW
+	 8h4wjCvYvcA5UG0d7ER5chg9rNsrC4gXq8YprM6O7jbMUDLQY6vZ/JerbQudf3FFtpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="q8XW0RS/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bk8cIuO7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5803606A322;
-	Wed,  2 Dec 2026 03:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED01606A325;
+	Wed,  2 Dec 2026 03:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=q8XW0RS/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E5881F00893;
-	Wed,  2 Dec 2026 03:48:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bk8cIuO7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B31E1F00899;
+	Wed,  2 Dec 2026 03:48:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183285;
-	bh=V18LxwmAz0bJCt2QPGdkzY/qA7tWAxtO9VJIFMP8jyY=;
+	d=linux-foundation.org; s=korg; t=1796183280;
+	bh=/X87We1ZN82e1jH8eR0lRfP0fZLS6VzsK57zxJ8EuPM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=q8XW0RS/tULhAZhDyvxrPDkps8yEPzrl9wbgK53tcg8kkoknbtUybzIHfOTPOCfNl
-	 VlyDA0YYz13H0Iyzn69A3mST3Aroyw9DT/WajkmWmXNnSWhuPanRx++dMXwHxbbaOX
-	 zcxQTxyoxBu6UW4rnesSOhJX/BdTiVkWcOrl1brM=
-Date: Tue, 01 Dec 2026 19:48:05 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
-	akpm@linux-foundation.org
+	b=bk8cIuO7Do7GHtPIgwillWRPdOMMZ6ufXGBRviR2fc60aqfWheJgnJLx7BVfhF0/D
+	 H0b5J6kCN6LReAFavuxcRjDbhB2YpvkWWTlkgWHyyB33Im+jwEcvKkx5laIaKY3NNR
+	 Esjfq1feb+VS56O+zNlTNtRkMsLHQReJm8xGQFKo=
+Date: Tue, 01 Dec 2026 19:47:59 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,liuye@kylinos.cn,
+	lirongqing@baidu.com,hdanton@sina.com,dev.jain@arm.com,bhe@redhat.com,
+	urezki@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129185631.89391-1-sj@kernel.org>
-References: <20261129185631.89391-1-sj@kernel.org>
-Subject: [merged mm-hotfixes-stable] mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch removed from -mm tree
-Message-Id: <20261202034805.8E5881F00893@smtp.kernel.org>
+In-Reply-To: <20260905152717.11711-1-urezki@gmail.com>
+References: <20260905152717.11711-1-urezki@gmail.com>
+Subject: [merged mm-hotfixes-stable] mm-vmalloc-use-dedicated-unbound-workqueues-for-vmap-drain.patch removed from -mm tree
+Message-Id: <20261202034800.5B31E1F00899@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,119 +56,203 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/core: do not update stat for core filter rejecting region
+     Subject: mm/vmalloc: use dedicated unbound workqueues for vmap drain
 has been removed from the -mm tree.  Its filename was
-     mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
+     mm-vmalloc-use-dedicated-unbound-workqueues-for-vmap-drain.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: do not update stat for core filter rejecting region
-Date: Sun, 29 Nov 2026 10:56:29 -0800
+From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
+Subject: mm/vmalloc: use dedicated unbound workqueues for vmap drain
+Date: Sat, 5 Sep 2026 17:27:17 +0200
 
-damos_apply_scheme() update stats for regions that were unable to apply
-the scheme due to the quota.  Those are counted as tried and failed.  It
-doesn't update stats for regions that were rejected by DAMOS core filters.
-Those are counted as not tried at all.
+drain_vmap_area_work() function can take >10ms to complete when there are
+many accumulated vmap areas in a system with high CPU count, causing
+workqueue watchdog warnings when run via schedule_work():
 
-However, the DAMOS quota-driven failure is handled before DAMOS core
-filters.  Regions that would be rejected by the core filter can, hence, be
-accounted as tried and failed.  As a result, users could show confusing
-stat changes.
+  workqueue: drain_vmap_area_work hogged CPU for >10000us
 
-Fix by handling core filters before quotas.
+Move the top-level drain work to a dedicated WQ_UNBOUND workqueue so the
+scheduler can run this background work on any available CPU, improving
+responsiveness.  Use the WQ_MEM_RECLAIM to ensure forward progress under
+memory pressure.
 
-The user impact is not critical.  No crash or leak happens.  Only the
-DAMOS stat could occasionally move in an unexpected way.
+Move purge helpers to separate WQ_UNBOUND | WQ_MEM_RECLAIM workqueue. 
+This allows drain_vmap_work to wait for helpers completion without
+creating dependency on the same rescuer thread and avoid a potential
+parent/child deadlock.
 
-Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
-Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
-Signed-off-by: SJ Park <sj@kernel.org>
+Simplify purge helper scheduling by removing cpumask-based iteration to
+iterating directly over vmap nodes checking work_queued state.
+
+Link: https://patch.msgid.link/20260905152717.11711-1-urezki@gmail.com
+Fixes: 72210662c5a2 ("mm: vmalloc: offload free_vmap_area_lock lock")
+Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
-Cc: <stable@vger.kernel.org> # 6.6.x
+Reported-by: Li RongQing <lirongqing@baidu.com>
+Closes: https://lore.kernel.org/all/20260319074307.2325-1-lirongqing@baidu.com/
+Reviewed-by: Baoquan He <bhe@redhat.com>
+Reviewed-by: Ye Liu <liuye@kylinos.cn>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Hillf Danton <hdanton@sina.com>
+Cc: <stable@vger.kernel.org>
 
- mm/damon/core.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ mm/vmalloc.c |   79 ++++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 52 insertions(+), 27 deletions(-)
 
---- a/mm/damon/core.c~mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region
-+++ a/mm/damon/core.c
-@@ -2790,6 +2790,9 @@ static void damos_apply_scheme(struct da
+--- a/mm/vmalloc.c~mm-vmalloc-use-dedicated-unbound-workqueues-for-vmap-drain
++++ a/mm/vmalloc.c
+@@ -978,6 +978,7 @@ static struct vmap_node {
+ 	struct list_head purge_list;
+ 	struct work_struct purge_work;
+ 	unsigned long nr_purged;
++	bool work_queued;
+ } single;
+ 
+ /*
+@@ -1096,6 +1097,8 @@ static void reclaim_and_purge_vmap_areas
+ static BLOCKING_NOTIFIER_HEAD(vmap_notify_list);
+ static void drain_vmap_area_work(struct work_struct *work);
+ static DECLARE_WORK(drain_vmap_work, drain_vmap_area_work);
++static struct workqueue_struct *drain_vmap_helpers_wq;
++static struct workqueue_struct *drain_vmap_wq;
+ 
+ static __cacheline_aligned_in_smp atomic_long_t vmap_lazy_nr;
+ 
+@@ -2357,6 +2360,16 @@ static void purge_vmap_node(struct work_
+ 	reclaim_list_global(&local_list);
+ }
+ 
++static bool
++schedule_drain_vmap_work(struct workqueue_struct *wq,
++		struct work_struct *work)
++{
++	if (wq)
++		return queue_work(wq, work);
++
++	return false;
++}
++
+ /*
+  * Purges all lazily-freed vmap areas.
+  */
+@@ -2364,19 +2377,12 @@ static bool __purge_vmap_area_lazy(unsig
+ 		bool full_pool_decay)
+ {
+ 	unsigned long nr_purged_areas = 0;
++	unsigned int nr_purge_nodes = 0;
+ 	unsigned int nr_purge_helpers;
+-	static cpumask_t purge_nodes;
+-	unsigned int nr_purge_nodes;
+ 	struct vmap_node *vn;
+-	int i;
+ 
+ 	lockdep_assert_held(&vmap_purge_lock);
+ 
+-	/*
+-	 * Use cpumask to mark which node has to be processed.
+-	 */
+-	purge_nodes = CPU_MASK_NONE;
+-
+ 	for_each_vmap_node(vn) {
+ 		INIT_LIST_HEAD(&vn->purge_list);
+ 		vn->skip_populate = full_pool_decay;
+@@ -2396,10 +2402,9 @@ static bool __purge_vmap_area_lazy(unsig
+ 		end = max(end, list_last_entry(&vn->purge_list,
+ 			struct vmap_area, list)->va_end);
+ 
+-		cpumask_set_cpu(node_to_id(vn), &purge_nodes);
++		nr_purge_nodes++;
  	}
  
- 	if (c->ops.apply_scheme) {
-+		if (damos_core_filter_out(c, t, r, s))
-+			return;
-+		sz = damon_sz_region(r);
- 		if (damos_quota_is_set(quota) &&
- 				quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
-@@ -2799,8 +2802,6 @@ static void damos_apply_scheme(struct da
- 			if (damon_split_region_at(t, r, sz))
- 				goto update_stat;
- 		}
--		if (damos_core_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		ktime_get_coarse_ts64(&begin);
- 		trace_damos_before_apply(cidx, sidx, tidx, r, nr_accesses,
+-	nr_purge_nodes = cpumask_weight(&purge_nodes);
+ 	if (nr_purge_nodes > 0) {
+ 		flush_tlb_kernel_range(start, end);
+ 
+@@ -2407,29 +2412,31 @@ static bool __purge_vmap_area_lazy(unsig
+ 		nr_purge_helpers = atomic_long_read(&vmap_lazy_nr) / lazy_max_pages();
+ 		nr_purge_helpers = clamp(nr_purge_helpers, 1U, nr_purge_nodes) - 1;
+ 
+-		for_each_cpu(i, &purge_nodes) {
+-			vn = &vmap_nodes[i];
++		for_each_vmap_node(vn) {
++			vn->work_queued = false;
++
++			if (list_empty(&vn->purge_list))
++				continue;
+ 
+ 			if (nr_purge_helpers > 0) {
+ 				INIT_WORK(&vn->purge_work, purge_vmap_node);
++				vn->work_queued = schedule_drain_vmap_work(
++					READ_ONCE(drain_vmap_helpers_wq), &vn->purge_work);
+ 
+-				if (cpumask_test_cpu(i, cpu_online_mask))
+-					schedule_work_on(i, &vn->purge_work);
+-				else
+-					schedule_work(&vn->purge_work);
+-
+-				nr_purge_helpers--;
+-			} else {
+-				vn->purge_work.func = NULL;
+-				purge_vmap_node(&vn->purge_work);
+-				nr_purged_areas += vn->nr_purged;
++				if (vn->work_queued) {
++					nr_purge_helpers--;
++					continue;
++				}
+ 			}
+-		}
+ 
+-		for_each_cpu(i, &purge_nodes) {
+-			vn = &vmap_nodes[i];
++			/* Sync path. Process locally. */
++			purge_vmap_node(&vn->purge_work);
++			nr_purged_areas += vn->nr_purged;
++		}
+ 
+-			if (vn->purge_work.func) {
++		/* Wait for completion if queued any. */
++		for_each_vmap_node(vn) {
++			if (vn->work_queued) {
+ 				flush_work(&vn->purge_work);
+ 				nr_purged_areas += vn->nr_purged;
+ 			}
+@@ -2493,7 +2500,8 @@ static void free_vmap_area_noflush(struc
+ 
+ 	/* After this point, we may free va at any time */
+ 	if (unlikely(nr_lazy > nr_lazy_max))
+-		schedule_work(&drain_vmap_work);
++		schedule_drain_vmap_work(READ_ONCE(drain_vmap_wq),
++			&drain_vmap_work);
+ }
+ 
+ /*
+@@ -5639,3 +5647,20 @@ void __init vmalloc_init(void)
+ 	vmap_node_shrinker->scan_objects = vmap_node_shrink_scan;
+ 	shrinker_register(vmap_node_shrinker);
+ }
++
++static int __init vmalloc_init_workqueue(void)
++{
++	struct workqueue_struct *drain_wq, *helpers_wq;
++	unsigned int flags = WQ_UNBOUND | WQ_MEM_RECLAIM;
++
++	drain_wq = alloc_workqueue("vmap_drain", flags, 0);
++	WARN_ON_ONCE(drain_wq == NULL);
++	WRITE_ONCE(drain_vmap_wq, drain_wq);
++
++	helpers_wq = alloc_workqueue("vmap_drain_helpers", flags, 0);
++	WARN_ON_ONCE(helpers_wq == NULL);
++	WRITE_ONCE(drain_vmap_helpers_wq, helpers_wq);
++
++	return 0;
++}
++early_initcall(vmalloc_init_workqueue);
 _
 
-Patches currently in -mm which might be from sj@kernel.org are
+Patches currently in -mm which might be from urezki@gmail.com are
 
-mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
-mm-damon-core-add-damos_filter_type_age_ms.patch
-mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
-docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
-mm-damon-api-define-damon_filter_type_active.patch
-mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
-mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
-docs-mm-damon-design-update-for-damon_filter_type_active.patch
-maintainers-change-damon-scm-tree-to-mm-damongit.patch
-docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
-docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
-docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
-mm-damon-api-introduce-struct-damon_report.patch
-mm-damon-core-implement-data-attribute-report-queue.patch
-mm-damon-core-introduce-damon_submit_report.patch
-mm-damon-sysfs-add-admin-reports-directory.patch
-mm-damon-sysfs-add-reports-producers-directory.patch
-mm-damon-sysfs-add-producers-nr_producers-file.patch
-mm-damon-sysfs-implement-report-producer-directory.patch
-mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
-docs-mm-damon-design-update-for-report-system.patch
-docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
-docs-abi-damon-update-for-report-producer-sysfs-files.patch
-mm-damon-core-introduce-damon_filter_type_report_made.patch
-mm-damon-core-introduce-damon_report_exist.patch
-mm-damon-paddr-support-report_made-type-probe-filter.patch
-mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
-mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
-docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
-docs-abi-damon-update-for-report_made-probe-filter.patch
-mm-damon-api-introduce-user_report-report-type.patch
-mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
-mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
-mm-damon-sysfs-implement-submit-command-for-report-producer.patch
-selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
-docs-mm-damon-design-update-for-user-report-support.patch
-docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
-docs-abi-damon-update-for-user_report-report-support.patch
-mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
-mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
-mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
-mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
-mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
-mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
-mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
-mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
-selftests-damon-damos_apply_interval-remove-unused-variables.patch
-selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
-mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
+mm-vmalloc-bail-out-if-in-softirq-context.patch
 
