@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177922;
-	b=GFBv+4kRFkBR8ve6YET0iZTaVb8SuCsg9iwFEgUIVEemvc24cRpx9OIMk+jtRYMBnvXF
-	 5hxFqIGcSBrAhBKfePFo+F2LHeWtyzIbDiiIAfb27wvsQFU3rLYzoPy7Y5bV3vBN5UbQX
-	 LXFNHfyzaINmi/+qpzDPdyYreiYPSKa2IPNpkGF27zziDMBtZS6oQfF3JQWZq7vTU0EDZ
-	 v7qbj8ruVZpydmqnURZcJEHgcH5Gy1xZiKKF/kJIQM67VdGgBsEKqhmkf22B1YBPIuupW
-	 iAwegxlYUTJMKdzKnJ7Lci8IKjaHvCHK4WqlpqsXy16fa5n182u52ZHRKBmWDzhjUvA==
+	t=1796178174;
+	b=Ibzi0jKy/HxlOzMI1JqPqq60hcum1G9s9M4L0GmLHTnj3UMXj+ki/JUlDffEFj5G3GEh
+	 CCypBOac2m/yi/w037WsbtGXjUJfI3upxV2n0qBcnUfP2DLFz9mNORM7JOeRs9JMDz3As
+	 Wok5/n/9gJlGz2Cn03xemiBaC043SNeO3Spvk6Ww6s4fvFcR1dOVRUMy3aNT8h3OU/1Pv
+	 UyT5LwiLYPcVfQcAGjucC8wC8Sp8msVk0zb+GrtMaEsT0UMxxkjcnTzvh1O5e045QXEoc
+	 T56nCJ0MTQVh4Wnr0owQIVZ7IJ6dl92Ne8pXuRqqeBr7NQriof878P4NIFetjnM+OMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178174;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=xhawKp7jK+f+sehB8pCtgJiLJRxXs5gWACBkCdeiYYQ=;
-	b=rb6iyrA6IAdrTPMIHVSzB+6CydTVoozOuAgiVMm4WHZ668S6OS6jIUvLC7yPjuN2uTkS
-	 JQu8804qO3XijdsEb2W20s7Xs1ul+i5QOXa9/bnmucpNZt/83nqoIRAVEwtplQlTkSzf8
-	 ElHnM5yhnRrcUaryI7kmcMWHYMWQr0TjHlJZBQaKrvSNZwqg06u1oj1ZEuA53zgyxn00U
-	 mt0x1+0OIF3SWOmFRTvlRPRgj9PAaHAWyjgzqlHSZAda6f2D/ozZaaaKc/P+nZg+kXoDu
-	 BR9FI6oUIcefP5f1ffvH18yDCrW7/Es7PbqsedhlMFLhAs5r5NcaW6/Ln0XTYgdmAZg==
+	bh=YHL2+udwpaIbHHcBaJo8SOi7t8pIGLlESG6cwc2pxGU=;
+	b=JEzlfremJdxZ10ISjRxgVNW0/x3Tv1QKUS5lwAJdKzf9l5DRZkp37GDPtPOoUSjQYTcO
+	 URhuhcbHqc5oz+2Jh88X/FW4EY8s72VEXMThT0u/7X5XyfkZxMd13xCHpIp7Dmil9zfT+
+	 fgP6jkFqMyp+hUnoYvaKTtd0uerAAOi2fH0X0RggYn3bM4PdntdaESCwzmfVtXHYowwNt
+	 scwoGjvpfD8U/s2gnX2xxEqkDu7weNwSz5YCmJkeGWo+7+EtzMyhvzuOpCv/ox+woSI75
+	 rEQiQb3/c7MpXoO+jt9jebJMvTMvzL9XCn3QLeaZoNmEunzPcf2MvI5RWcNP34Mtsmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1+Uc3gkL;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wDkNXPLE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C776606A31A
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 02:18:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CBF606A31A
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 02:22:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1+Uc3gkL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93F4F1F000C1;
-	Wed,  2 Dec 2026 02:18:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wDkNXPLE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D4BF1F000C1;
+	Wed,  2 Dec 2026 02:22:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796177921;
-	bh=xhawKp7jK+f+sehB8pCtgJiLJRxXs5gWACBkCdeiYYQ=;
+	d=linux-foundation.org; s=korg; t=1796178173;
+	bh=YHL2+udwpaIbHHcBaJo8SOi7t8pIGLlESG6cwc2pxGU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1+Uc3gkLpxZdBUfFZxLzE/MVJsCNEE5+ZKvxp7r8XrV3xPS74jiUaxBVlOFHcUHga
-	 w0yWadGFAWyPMoXtaYod+OI7Lw/Jg1yhJZpj34Q3yrZ5GxPaa1mT4RwVAdCud8CzvY
-	 s/NknJ/2FhvCJEWN1Vqm5a1w6XFEmwG4GHLUa90U=
-Date: Tue, 01 Dec 2026 18:18:41 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
-	surenb@google.com,sj@kernel.org,mhocko@suse.com,mgorman@techsingularity.net,
-	hannes@cmpxchg.org,dev.jain@arm.com,david@kernel.org,
-	brendan.jackman@linux.dev,kas@kernel.org,akpm@linux-foundation.org
+	b=wDkNXPLE5fzC9Qabuy4kJu5uhbk7ton0DyjVxWuzOEEPMsc0mtg1z6Q4v6cTnk8gB
+	 F8sycpGX9UVXZ7UTkA8tPeFvaBD5enuQtmsG+wLwrGsqysPDElpbrLZrCGww9zPJSW
+	 Z/bGg4bnx3K5aZpkerMw1eJB2YR7mLd/zz95wKkY=
+Date: Tue, 01 Dec 2026 18:22:53 -0800
+To: mm-commits@vger.kernel.org,yosry@kernel.org,xueyuan.chen@vivo.com,
+	xueyuan.chen21@gmail.com,senozhatsky@chromium.org,nphamcs@gmail.com,
+	minchan@kernel.org,hannes@cmpxchg.org,chengming.zhou@linux.dev,
+	bgeffon@google.com,baohua@kernel.org,chriswiseman@google.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261116125746.2897395-1-kas@kernel.org>
-References: <20261116125746.2897395-1-kas@kernel.org>
-Subject: + mm-compaction-do-not-skip-the-free-scanners-periodic-lock-drop.patch added to mm-new branch
-Message-Id: <20261202021841.93F4F1F000C1@smtp.kernel.org>
+In-Reply-To: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+Subject: + mm-zsmalloc-remove-shrinker.patch added to mm-new branch
+Message-Id: <20261202022253.6D4BF1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/compaction: do not skip the free scanner's periodic lock drop
+     Subject: mm/zsmalloc: remove shrinker
 has been added to the -mm mm-new branch.  Its filename is
-     mm-compaction-do-not-skip-the-free-scanners-periodic-lock-drop.patch
+     mm-zsmalloc-remove-shrinker.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-compaction-do-not-skip-the-free-scanners-periodic-lock-drop.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-zsmalloc-remove-shrinker.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -91,74 +92,217 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Subject: mm/compaction: do not skip the free scanner's periodic lock drop
-Date: Mon, 16 Nov 2026 12:57:45 +0000
+From: Chris Wiseman <chriswiseman@google.com>
+Subject: mm/zsmalloc: remove shrinker
+Date: Tue, 01 Dec 2026 15:02:30 +0000
 
-isolate_freepages_block() drops zone->lock, checks for a fatal signal
-and calls cond_resched() at every pfn that is a multiple of
-COMPACT_CLUSTER_MAX.
+zsmalloc registers a shrinker to run automatic pool compaction under
+memory pressure.  Because zs_shrinker_scan() calls zs_compact(), it
+ignores sc->nr_to_scan and compacts every size class, taking
+write_lock(&pool->lock) and per-class locks (dropping them only when a
+destination zspage fills or pool->lock is contended).  During active
+memory pressure, swap-out allocates concurrently from the same size
+classes, so physical pages freed by mid-swap compaction are immediately
+reallocated.  Incoming swap-out refills free slots on its own, while
+shrinker compaction contends with page faults and swap-out.
 
-With a stride above one, the scan steps over a compound page, or over a
-high-order free page it has just isolated, to a pfn that is not a
-multiple of the stride.  From there it never reaches a multiple of
-COMPACT_CLUSTER_MAX, so the rest of the pageblock is scanned without the
-check, possibly with zone->lock held and interrupts off.
+In the RFC discussion, Xueyuan Chen reported compaction stalls up to
+269.68 ms (p95 38.86 ms) on a 12 GB Android device.  Testing on ARM64 QEMU
+shows that removing the shrinker eliminates mid-swap compaction churn
+without increasing active pool memory usage for either zram or zswap, and
+cuts zswap page-fault latency under active swap-out:
 
-Count probes instead, and check every COMPACT_CLUSTER_MAX of them.
+ARM64 QEMU (Linux 7.3.0+, zram0, 16 boots per config, ~240 MB swap-out):
 
-Link: https://patch.msgid.link/20261116125746.2897395-1-kas@kernel.org
-Fixes: 4fca9730c51d ("mm, compaction: sample pageblocks for free pages")
-Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+                                       Before      After
+  Pages compacted mid-swap              2,218          0
+  zram mem_used_total (mid-swap)     121.0 MB   120.9 MB
+  zram mem_used_total (post-compact) 111.2 MB   110.9 MB
+
+ARM64 QEMU (Linux 7.3.0+, 4 vCPUs, zswap lz4):
+
+                                       Before      After
+  Active swap-out pool size           95.9 MB    95.1 MB
+  Active swap-out p50 fault          3,262 us   2,414 us (-26%)
+  After swap-out stops (holes held)   44.2 MB    65.1 MB (+20.9 MB)
+
+For zram, userspace can still trigger compaction explicitly via
+/sys/block/zram<id>/compact (zs_compact()), and mm_stat's pages_compacted
+now reflects manual compaction only.  For zswap, the shrinker only reduced
+pool size after new swap-outs stopped; as discussed on the RFC thread,
+reclaim-time compaction hurts active fault latency without reducing active
+pool size, and any proactive compaction interface for zswap can be
+evaluated separately.
+
+Remove the zsmalloc shrinker callbacks, registration, and header include. 
+Because zs_register_shrinker() was the only remaining reader of pool->name
+(zs_pool_stat_create() passes the name parameter directly to debugfs),
+also remove pool->name and its kstrdup()/kfree() allocation.
+
+On arm64 defconfig (4K pages, Clang), this shrinks struct zs_pool from
+2128 bytes (34 cachelines) to 2112 bytes (33 cachelines) via pahole and
+reduces mm/zsmalloc.o object size (scripts/bloat-o-meter):
+
+  arm64 defconfig (Clang):   30684 -> 30127 bytes (-557 bytes, -1.82%)
+  x86_64 minimal (GCC):      12584 -> 12169 bytes (-415 bytes, -3.30%)
+
+Link: https://patch.msgid.link/18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com
+Link: https://lore.kernel.org/cover.1786003779.git.xueyuan.chen@vivo.com
+Signed-off-by: Chris Wiseman <chriswiseman@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Reviewed-by: Dev Jain <dev.jain@arm.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
+Suggested-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+Suggested-by: Yosry Ahmed <yosry@kernel.org>
+Acked-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+Reviewed-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Acked-by: Yosry Ahmed <yosry@kernel.org>
+Cc: Minchan Kim <minchan@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Mel Gorman <mgorman@techsingularity.net>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
+Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Cc: Xueyuan Chen <xueyuan.chen@vivo.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Brian Geffon <bgeffon@google.com>
 
- mm/compaction.c |   12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ mm/zsmalloc.c |   76 ------------------------------------------------
+ 1 file changed, 76 deletions(-)
 
---- a/mm/compaction.c~mm-compaction-do-not-skip-the-free-scanners-periodic-lock-drop
-+++ a/mm/compaction.c
-@@ -579,7 +579,7 @@ static unsigned long isolate_freepages_b
- 				unsigned int stride,
- 				bool strict)
+--- a/mm/zsmalloc.c~mm-zsmalloc-remove-shrinker
++++ a/mm/zsmalloc.c
+@@ -38,7 +38,6 @@
+ #include <linux/scatterlist.h>
+ #include <linux/spinlock.h>
+ #include <linux/sprintf.h>
+-#include <linux/shrinker.h>
+ #include <linux/types.h>
+ #include <linux/debugfs.h>
+ #include <linux/zsmalloc.h>
+@@ -270,17 +269,12 @@ struct link_free {
+ static struct kmem_cache *zspage_cachep;
+ 
+ struct zs_pool {
+-	const char *name;
+-
+ 	struct size_class *size_class[ZS_SIZE_CLASSES];
+ 
+ 	atomic_long_t pages_allocated;
+ 
+ 	struct zs_pool_stats stats;
+ 
+-	/* Compact classes */
+-	struct shrinker *shrinker;
+-
+ 	struct dentry *stat_dentry;
+ #ifdef CONFIG_COMPACTION
+ 	struct work_struct free_work;
+@@ -2115,62 +2109,6 @@ void zs_pool_stats(struct zs_pool *pool,
+ }
+ EXPORT_SYMBOL_GPL(zs_pool_stats);
+ 
+-static unsigned long zs_shrinker_scan(struct shrinker *shrinker,
+-		struct shrink_control *sc)
+-{
+-	unsigned long pages_freed;
+-	struct zs_pool *pool = shrinker->private_data;
+-
+-	/*
+-	 * Compact classes and calculate compaction delta.
+-	 * Can run concurrently with a manually triggered
+-	 * (by user) compaction.
+-	 */
+-	pages_freed = zs_compact(pool);
+-
+-	return pages_freed ? pages_freed : SHRINK_STOP;
+-}
+-
+-static unsigned long zs_shrinker_count(struct shrinker *shrinker,
+-		struct shrink_control *sc)
+-{
+-	int i;
+-	struct size_class *class;
+-	unsigned long pages_to_free = 0;
+-	struct zs_pool *pool = shrinker->private_data;
+-
+-	for (i = ZS_SIZE_CLASSES - 1; i >= 0; i--) {
+-		class = pool->size_class[i];
+-		if (class->index != i)
+-			continue;
+-
+-		pages_to_free += zs_can_compact(class);
+-	}
+-
+-	return pages_to_free;
+-}
+-
+-static void zs_unregister_shrinker(struct zs_pool *pool)
+-{
+-	shrinker_free(pool->shrinker);
+-}
+-
+-static int zs_register_shrinker(struct zs_pool *pool)
+-{
+-	pool->shrinker = shrinker_alloc(0, "mm-zspool:%s", pool->name);
+-	if (!pool->shrinker)
+-		return -ENOMEM;
+-
+-	pool->shrinker->scan_objects = zs_shrinker_scan;
+-	pool->shrinker->count_objects = zs_shrinker_count;
+-	pool->shrinker->batch = 0;
+-	pool->shrinker->private_data = pool;
+-
+-	shrinker_register(pool->shrinker);
+-
+-	return 0;
+-}
+-
+ static int calculate_zspage_chain_size(int class_size)
  {
--	int nr_scanned = 0, total_isolated = 0;
-+	int nr_scanned = 0, nr_probes = 0, total_isolated = 0;
- 	struct page *page;
- 	unsigned long flags = 0;
- 	bool locked = false;
-@@ -599,13 +599,15 @@ static unsigned long isolate_freepages_b
- 		/*
- 		 * Periodically drop the lock (if held) regardless of its
- 		 * contention, to give chance to IRQs. Abort if fatal signal
--		 * pending.
-+		 * pending. Count probes rather than pfns, as the scan does not
-+		 * always land on a multiple of COMPACT_CLUSTER_MAX.
- 		 */
--		if (!(blockpfn % COMPACT_CLUSTER_MAX)
--		    && compact_unlock_should_abort(&cc->zone->lock, flags,
--								&locked, cc))
-+		if (!(nr_probes % COMPACT_CLUSTER_MAX) &&
-+		    compact_unlock_should_abort(&cc->zone->lock, flags,
-+						&locked, cc))
- 			break;
+ 	int i, min_waste = INT_MAX;
+@@ -2216,10 +2154,6 @@ struct zs_pool *zs_create_pool(const cha
+ 	rwlock_init(&pool->lock);
+ 	atomic_set(&pool->compaction_in_progress, 0);
  
-+		nr_probes++;
- 		nr_scanned++;
+-	pool->name = kstrdup(name, GFP_KERNEL);
+-	if (!pool->name)
+-		goto err;
+-
+ 	/*
+ 	 * Iterate reversely, because, size of size_class that we want to use
+ 	 * for merging should be larger or equal to current size.
+@@ -2297,14 +2231,6 @@ struct zs_pool *zs_create_pool(const cha
+ 	/* debug only, don't abort if it fails */
+ 	zs_pool_stat_create(pool, name);
  
- 		/*
+-	/*
+-	 * Not critical since shrinker is only used to trigger internal
+-	 * defragmentation of the pool which is pretty optional thing.  If
+-	 * registration fails we still can use the pool normally and user can
+-	 * trigger compaction manually. Thus, ignore return code.
+-	 */
+-	zs_register_shrinker(pool);
+-
+ 	return pool;
+ 
+ err:
+@@ -2317,7 +2243,6 @@ void zs_destroy_pool(struct zs_pool *poo
+ {
+ 	int i;
+ 
+-	zs_unregister_shrinker(pool);
+ 	zs_flush_migration(pool);
+ 	zs_pool_stat_destroy(pool);
+ 
+@@ -2341,7 +2266,6 @@ void zs_destroy_pool(struct zs_pool *poo
+ 		kfree(class);
+ 	}
+ 
+-	kfree(pool->name);
+ 	kfree(pool);
+ }
+ EXPORT_SYMBOL_GPL(zs_destroy_pool);
 _
 
-Patches currently in -mm which might be from kas@kernel.org are
+Patches currently in -mm which might be from chriswiseman@google.com are
 
-mm-compaction-do-not-skip-the-free-scanners-periodic-lock-drop.patch
+percpu-skip-sidelined-slot-in-pcpu_balance_populated.patch
+mm-zsmalloc-remove-shrinker.patch
 
