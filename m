@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176288;
-	b=yJDPD+8tpP8BRs/bQNIkljXUzMiiGWYBNz0S0yQUTgehi2VYEkAX8V5rASUJGcJHFo72
-	 v6tpOcczlXVttyEogmcn34CqZDwYTvio4FV8hwFwMfN0ShIwdL5sY7a9skCJycvWxV07d
-	 yDPVe5NJmKo+p/HqrkjtvRL9tMf4UgMoTi1UEgedYP/uQwtTb0/wjfXKXRVfbpBHFysuH
-	 tYNTfeyqVl4oCdeG5hP46ILucB3lI968g5C9HgAt409VeZmII2UfJrV21lXuhnH99q1Nj
-	 FtB2c+I0Vk/YG5vIdkyUd79EZ34CkKlmahK7ljcKBkgSO61No3FJzNCbcJE0uZci/9Q==
+	t=1796176291;
+	b=MP1kMCAVUsWhUtmlC1vsIyFnvmxhMhC/RREfV/psj2O4TfZI08Uc/A+2GZyGi2wmSbCu
+	 s59pwR26zdgk+0PsTWiu36X37AlZAuP1HCWHhu7Uwy4oFDbAXldWVeWE+SgsRixvnaG3G
+	 4UD666U7wE0pE8lArn967H3p+NWEltK6U4ZUmp8HKhbaEwEJU9Z3mx7O2OqD0Hk+p++rK
+	 1+fno67sfSgDZeA68Fz6E0GS0lksq/4ldZNARpCrLmKT1KNK/uBx4dpuUZB+xKTgTDlsN
+	 NrV8JuN89sbCiGSUA507Me69AxTYXpDdeVwzB2hG7xthiukH/TERUcDfjePJe6zdGBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176291;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=3n+OBRtvfa6epa3V4dQ7l5NEe0Xu9OZX76srvVdbeqU=;
-	b=ktPzAjOop2YAg30XwMPDNuRpmshxn46DrUDe26GSgKdkfbJes3mM9CxNN2RrjRznqFOe
-	 BV+HyG2/GY1XD/TuVKb1PEeyjOYedvwdmgdnXXwcHk3Sb0t4ryTs1uJjN8XmPwwesIgJz
-	 ch26TPq6I98tdAH0zvOzJrK4fhGqtA88KxtzcaT4v5E4PTIeQ1kqIDOxgroQyfVZsICiS
-	 zUIcW33gsU37walzhXk/STjXpVwRzJJzD+D75aJF4csKf2eVnw31HSCWPrbP8EUb7rlXv
-	 0gUBI6Or9sS0tcnmNaHH6qkcAwJq7Qsd8CwTIHtORSh4QHQi5vDJGuiS59FkWpE+ewQ==
+	bh=xhLA1XTiptHDsZlFnVit6Fw64mm0WV7QdjQRVLWysTQ=;
+	b=ZRnipCDj+YUWWhfBmmGe5CaZvW3FUhsW9NSHNw4nIqNWskOjfGJ4oyLmvb/ao7rfS6a8
+	 UUIy9huEte2DEGwRV15aEKpZYXtIzkP3pWQdy6UmydkkH3HQpvRV55yfvCjPj55UwVHm9
+	 WP93u+jSOLRv+JM2RtLV1q+0BDpbA+0oDRlc9WlpCIHtEBJMG4iKbuwMZx2M852FCAqDn
+	 zfi/89Yuw5od5A0GjE/lf5BkvTFoyJptMMRN3aJzoUTF+RIg1kXoC17uWxKIOb5lE0WYJ
+	 Id3HbgK7w8OZVUzLE9iZX5K2NIsrK2EiAcaHq1V9Y1Aee+NTROk4ntooeX3eU7K0pOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hhbP+Sm6;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0PeOE6C0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED40606A31A
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 01:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7986606A31A
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 01:51:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hhbP+Sm6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380771F000C1;
-	Wed,  2 Dec 2026 01:51:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0PeOE6C0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDC21F00893;
+	Wed,  2 Dec 2026 01:51:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796176288;
-	bh=3n+OBRtvfa6epa3V4dQ7l5NEe0Xu9OZX76srvVdbeqU=;
+	d=linux-foundation.org; s=korg; t=1796176291;
+	bh=xhLA1XTiptHDsZlFnVit6Fw64mm0WV7QdjQRVLWysTQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=hhbP+Sm6PeHsqFiHmId/6Z0zSQ7oj6bORa0No7OpBsgMRipG+rIbwKVWAwrAgcI5N
-	 sbn7M75QOYpNjM+JKSACNG3P75oEHxfyAueL0w4a14151vCLEzhh4EUtUJFxn2nwRO
-	 SrF+PGNi6vNBUa4Ca9I2rmsNBjwT6o5onUWjedU8=
-Date: Tue, 01 Dec 2026 17:51:27 -0800
+	b=0PeOE6C0tedqjuu96XtLl1eUY88UVagAztDKwfy1fiCWheRxo/+vImFfij7ijQl9b
+	 VCY9IuXyB5ZpwTCjqGEaCxidP83hL+j2hywdpVUwOzjCWFV/vqPuoqAbKT1XsGG8sk
+	 gn09PP9UIhNOlq39MrHIvKTDP+cCJBhmBrI9pD44=
+Date: Tue, 01 Dec 2026 17:51:31 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,zhaozhengzhuo@uniontech.com,
 	yuzhao@google.com,yuanchu@google.com,youngjun.park@lge.com,
 	ying.huang@linux.alibaba.com,willy@infradead.org,weixugc@google.com,
@@ -54,10 +54,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,zhaozhengzhuo@uniontech.com,
 	baohua@kernel.org,axelrasmussen@google.com,akpm@linux-foundation.org,
 	kasong@tencent.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202-mglru-fg-v7-4-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-4-5965a96d86d0@tencent.com>
-Subject: + mm-mglru-make-generation-page-counters-atomic.patch added to mm-new branch
-Message-Id: <20261202015128.380771F000C1@smtp.kernel.org>
+In-Reply-To: <20261202-mglru-fg-v7-5-5965a96d86d0@tencent.com>
+References: <20261202-mglru-fg-v7-5-5965a96d86d0@tencent.com>
+Subject: + mm-memcg-add-folio-based-lruvec-live-helper.patch added to mm-new branch
+Message-Id: <20261202015131.7FDC21F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -69,12 +69,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: make generation page counters atomic
+     Subject: mm/memcg: add folio-based lruvec live helper
 has been added to the -mm mm-new branch.  Its filename is
-     mm-mglru-make-generation-page-counters-atomic.patch
+     mm-memcg-add-folio-based-lruvec-live-helper.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-make-generation-page-counters-atomic.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-memcg-add-folio-based-lruvec-live-helper.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -104,29 +104,37 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Kairui Song <kasong@tencent.com>
-Subject: mm/mglru: make generation page counters atomic
-Date: Wed, 02 Dec 2026 04:18:44 +0800
+Subject: mm/memcg: add folio-based lruvec live helper
+Date: Wed, 02 Dec 2026 04:18:45 +0800
 
-No feature change, convert them to atomic so we can update them without
-holding the LRU lock. A temporary underflow is fine: readers clamp a
-negative value to zero, and the counters only need to be eventually
-consistent.
+Add a helper that resolves a live lruvec for a folio under RCU
+without taking the lruvec lock.  It takes a folio directly so the
+lruvec lookup happens inside the RCU read-side critical section,
+which a lruvec-based interface cannot guarantee.  The first user is
+the lockless folio_inc_lru_refs() path later in the series.
 
-Link: https://patch.msgid.link/20261202-mglru-fg-v7-4-5965a96d86d0@tencent.com
+Factor the ancestor walk out of lruvec_live_lock_irq() into
+__lruvec_get_live(), so that both entry points share it, and spell
+out why the walk is enough while only the RCU read lock is held:
+reparenting of a memcg that starts dying waits for a grace period,
+so it cannot race with the caller until the lock is released.
+
+Move memcg_is_dying() up in memcontrol.h, next to the other memcg state
+predicates, and use it for the walk rather than repeating the open coded
+css_is_dying() test a few definitions away from where it is explained.
+
+No functional change for existing callers.
+
+Link: https://patch.msgid.link/20261202-mglru-fg-v7-5-5965a96d86d0@tencent.com
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Tested-by: Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>
-Reviewed-by: Barry Song <baohua@kernel.org>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-Tested-by: Tianyi Chen <hi@tychen.cc>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: Ying Huang <ying.huang@linux.alibaba.com>
 Cc: Christopher Li <chrisl@kernel.org>
 Cc: Baoquan He <baoquan.he@linux.dev>
@@ -138,6 +146,7 @@ Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Barry Song <baohua@kernel.org>
 Cc: Axel Rasmussen <axelrasmussen@google.com>
 Cc: Yuanchu Xie <yuanchu@google.com>
 Cc: Wei Xu <weixugc@google.com>
@@ -153,6 +162,7 @@ Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Dev Jain <dev.jain@arm.com>
 Cc: Lance Yang <lance.yang@linux.dev>
 Cc: Hugh Dickins <hughd@google.com>
+Cc: SJ Park <sj@kernel.org>
 Cc: David Rientjes <rientjes@google.com>
 Cc: Yu Zhao <yuzhao@google.com>
 Cc: Vernon Yang <vernon2gm@gmail.com>
@@ -161,118 +171,147 @@ Cc: Tal Zussman <tz2294@columbia.edu>
 Cc: Kairui Song <ryncsn@gmail.com>
 Cc: Xiang Liu <liuxiang.277@bytedance.com>
 Cc: Ehab Ababneh <ehab.ababneh@intel.com>
+Cc: wang lian <lianux.mm@gmail.com>
 Cc: Joanne Koong <joannelkoong@gmail.com>
 Cc: Hui Zhu <hui.zhu@linux.dev>
 Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
+Cc: Tianyi Chen <hi@tychen.cc>
 
- include/linux/mm_inline.h |    6 ++----
- include/linux/mmzone.h    |    2 +-
- mm/vmscan.c               |   26 +++++++++++++-------------
- mm/vmscan.h               |    2 +-
- 4 files changed, 17 insertions(+), 19 deletions(-)
+ include/linux/memcontrol.h |   71 +++++++++++++++++++++++++++--------
+ 1 file changed, 56 insertions(+), 15 deletions(-)
 
---- a/include/linux/mm_inline.h~mm-mglru-make-generation-page-counters-atomic
-+++ a/include/linux/mm_inline.h
-@@ -287,11 +287,9 @@ static inline void lru_gen_update_size(s
- 	VM_WARN_ON_ONCE(old_gen == -1 && new_gen == -1);
- 
- 	if (old_gen >= 0)
--		WRITE_ONCE(lrugen->nr_pages[old_gen][type][zone],
--			   lrugen->nr_pages[old_gen][type][zone] - delta);
-+		atomic_long_sub(delta, &lrugen->nr_pages[old_gen][type][zone]);
- 	if (new_gen >= 0)
--		WRITE_ONCE(lrugen->nr_pages[new_gen][type][zone],
--			   lrugen->nr_pages[new_gen][type][zone] + delta);
-+		atomic_long_add(delta, &lrugen->nr_pages[new_gen][type][zone]);
- 
- 	/* addition */
- 	if (old_gen < 0) {
---- a/include/linux/mmzone.h~mm-mglru-make-generation-page-counters-atomic
-+++ a/include/linux/mmzone.h
-@@ -554,7 +554,7 @@ struct lru_gen_folio {
- 	/* the multi-gen LRU lists, lazily sorted on eviction */
- 	struct list_head folios[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
- 	/* the multi-gen LRU sizes, eventually consistent */
--	long nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
-+	atomic_long_t nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
- 	/* the exponential moving average of refaulted */
- 	unsigned long avg_refaulted[ANON_AND_FILE][MAX_NR_TIERS];
- 	/* the exponential moving average of evicted+protected */
---- a/mm/vmscan.c~mm-mglru-make-generation-page-counters-atomic
-+++ a/mm/vmscan.c
-@@ -3413,8 +3413,7 @@ static void reset_batch_size(struct lru_
- 			continue;
- 
- 		walk->nr_pages[gen][type][zone] = 0;
--		WRITE_ONCE(lrugen->nr_pages[gen][type][zone],
--			   lrugen->nr_pages[gen][type][zone] + delta);
-+		atomic_long_add(delta, &lrugen->nr_pages[gen][type][zone]);
- 
- 		if (lru_gen_is_active(lruvec, gen))
- 			lru += LRU_ACTIVE;
-@@ -4034,11 +4033,8 @@ static bool inc_min_seq(struct lruvec *l
- 				break;
- 		}
- 		flush_lru_batch(head, &batch_end, target_list);
--
--		WRITE_ONCE(lrugen->nr_pages[old_gen][type][zone],
--			   lrugen->nr_pages[old_gen][type][zone] - delta);
--		WRITE_ONCE(lrugen->nr_pages[target_gen][type][zone],
--			   lrugen->nr_pages[target_gen][type][zone] + delta);
-+		atomic_long_sub(delta, &lrugen->nr_pages[old_gen][type][zone]);
-+		atomic_long_add(delta, &lrugen->nr_pages[target_gen][type][zone]);
- 		if (!remaining)
- 			return false;
- 	}
-@@ -4156,8 +4152,8 @@ restart:
- 	for (type = 0; type < ANON_AND_FILE; type++) {
- 		for (zone = 0; zone < MAX_NR_ZONES; zone++) {
- 			enum lru_list lru = type * LRU_INACTIVE_FILE;
--			long delta = lrugen->nr_pages[prev][type][zone] -
--				     lrugen->nr_pages[next][type][zone];
-+			long delta = atomic_long_read(&lrugen->nr_pages[prev][type][zone]) -
-+				     atomic_long_read(&lrugen->nr_pages[next][type][zone]);
- 
- 			if (!delta)
- 				continue;
-@@ -4693,8 +4689,13 @@ static void __lru_gen_reparent_memcg(str
- 	child_lrugen = &child_lruvec->lrugen;
- 	parent_lrugen = &parent_lruvec->lrugen;
- 
-+	/*
-+	 * The child is offline and the lockless updaters, which hold
-+	 * rcu_read_lock() over the update, avoid racing with reparenting,
-+	 * so the read/set/add operations below are safe.
-+	 */
- 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
--		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
-+		long nr_pages = atomic_long_read(&child_lrugen->nr_pages[gen][type][zone]);
- 		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
- 		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
- 
-@@ -4702,9 +4703,8 @@ static void __lru_gen_reparent_memcg(str
- 		list_splice_tail_init(&child_lrugen->folios[gen][type][zone],
- 				      &parent_lrugen->folios[gen][type][zone]);
- 
--		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
--		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
--			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-+		atomic_long_set(&child_lrugen->nr_pages[gen][type][zone], 0);
-+		atomic_long_add(nr_pages, &parent_lrugen->nr_pages[gen][type][zone]);
- 
- 		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
- 			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
---- a/mm/vmscan.h~mm-mglru-make-generation-page-counters-atomic
-+++ a/mm/vmscan.h
-@@ -126,7 +126,7 @@ static inline unsigned long lruvec_gen_s
- 	unsigned long size = 0;
- 
- 	for (int zone = 0; zone < max_zone; zone++)
--		size += max(READ_ONCE(lrugen->nr_pages[gen][type][zone]), 0L);
-+		size += max(atomic_long_read(&lrugen->nr_pages[gen][type][zone]), 0L);
- 
- 	return size;
+--- a/include/linux/memcontrol.h~mm-memcg-add-folio-based-lruvec-live-helper
++++ a/include/linux/memcontrol.h
+@@ -573,6 +573,11 @@ static inline bool mem_cgroup_disabled(v
+ 	return !cgroup_subsys_enabled(memory_cgrp_subsys);
  }
+ 
++static inline bool memcg_is_dying(struct mem_cgroup *memcg)
++{
++	return memcg ? css_is_dying(&memcg->css) : false;
++}
++
+ static inline void mem_cgroup_protection(const struct mem_cgroup *root,
+ 					 const struct mem_cgroup *memcg,
+ 					 unsigned long *min,
+@@ -1352,6 +1357,11 @@ static inline bool mem_cgroup_online(str
+ 	return true;
+ }
+ 
++static inline bool memcg_is_dying(struct mem_cgroup *memcg)
++{
++	return false;
++}
++
+ static inline
+ unsigned long mem_cgroup_get_zone_lru_size(const struct lruvec *lruvec,
+ 		enum lru_list lru, int zone_idx)
+@@ -1517,28 +1527,41 @@ static inline void lruvec_lock_irq(struc
+ 	spin_lock_irq(&lruvec->lru_lock);
+ }
+ 
+-static inline struct lruvec *lruvec_live_lock_irq(struct lruvec *lruvec)
++/*
++ * Reparenting moves a dying memcg's LRU state to its parent at any time,
++ * so anything added to that LRU afterwards would be lost.  This helper
++ * walks up to the nearest live ancestor while the caller must hold the
++ * RCU read lock: reparenting of a memcg that starts dying waits for a
++ * grace period, so it cannot race with the caller until the lock is
++ * released.
++ */
++static inline struct lruvec *__lruvec_get_live(struct lruvec *lruvec)
+ {
+ #ifdef CONFIG_MEMCG
+ 	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
+ 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
+ 
+-	rcu_read_lock();
+-
+ 	/*
+ 	 * The memcg can be NULL when the memory controller is disabled.
+ 	 * Otherwise, the caller keeps the memcg owning @lruvec alive.
+ 	 */
+-	while (unlikely(memcg && css_is_dying(&memcg->css))) {
++	while (unlikely(memcg_is_dying(memcg))) {
+ 		memcg = parent_mem_cgroup(memcg);
+ 		lruvec = mem_cgroup_lruvec(memcg, pgdat);
+ 	}
++#endif
++	return lruvec;
++}
+ 
++static inline struct lruvec *lruvec_live_lock_irq(struct lruvec *lruvec)
++{
++#ifdef CONFIG_MEMCG
++	rcu_read_lock();
++	lruvec = __lruvec_get_live(lruvec);
+ 	spin_lock_irq(&lruvec->lru_lock);
+ #else
+ 	lruvec_lock_irq(lruvec);
+ #endif
+-
+ 	return lruvec;
+ }
+ 
+@@ -1568,6 +1591,34 @@ static inline bool folio_matches_lruvec(
+ 	       lruvec_memcg(lruvec) == folio_memcg(folio);
+ }
+ 
++/**
++ * folio_lruvec_live_get - get a live lruvec for a folio under RCU
++ * @folio: the folio
++ *
++ * Same as folio_lruvec(), except that a folio whose memcg is dying is
++ * accounted to the nearest live ancestor, which is where reparenting
++ * would put it anyway.
++ *
++ * Return: the live lruvec, with rcu_read_lock() held.  Pair it with
++ * folio_lruvec_live_put().
++ */
++static inline struct lruvec *folio_lruvec_live_get(const struct folio *folio)
++{
++#ifdef CONFIG_MEMCG
++	rcu_read_lock();
++	return __lruvec_get_live(folio_lruvec(folio));
++#else
++	return folio_lruvec(folio);
++#endif
++}
++
++static inline void folio_lruvec_live_put(const struct lruvec *lruvec)
++{
++#ifdef CONFIG_MEMCG
++	rcu_read_unlock();
++#endif
++}
++
+ /* Don't lock again iff page's lruvec locked */
+ static inline struct lruvec *folio_lruvec_relock_irq(const struct folio *folio,
+ 		struct lruvec *locked_lruvec)
+@@ -1833,11 +1884,6 @@ void mem_cgroup_node_filter_allowed(stru
+ 
+ void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg);
+ 
+-static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+-{
+-	return memcg ? css_is_dying(&memcg->css) : false;
+-}
+-
+ #else
+ static inline bool mem_cgroup_kmem_disabled(void)
+ {
+@@ -1908,11 +1954,6 @@ static inline void mem_cgroup_node_filte
+ static inline void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg)
+ {
+ }
+-
+-static inline bool memcg_is_dying(struct mem_cgroup *memcg)
+-{
+-	return false;
+-}
+ #endif /* CONFIG_MEMCG */
+ 
+ #if defined(CONFIG_MEMCG) && defined(CONFIG_LRU_GEN)
 _
 
 Patches currently in -mm which might be from kasong@tencent.com are
