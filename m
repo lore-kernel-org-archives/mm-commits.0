@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183455;
-	b=b3EcT/ta7LvItqh5AVPCgakNVGJQkzTKO16ej5ZUcDhEwSP70pXMLTJhIlteRQGx7Cw1
-	 GZwdECTWAtmuq4PW358WHhaAr3Vz3HGhx63DU3Q4W2Qioiq/BRt5HnPhxJMn65mZqNHe4
-	 oui5XhFoaEKM9nmvJE5eIUzyd7zVZIinqZ1arsDZs724QHmU+aiRvIwsaIcorN/S6r+Xp
-	 +P+O4WuuDw9M1nl9yx2wiKuwkSF9S6VczfbB6iSzYJMcQYwxFvn7gg5b/hE7Bas8ZhOO0
-	 8xlMqQNQud473eG8nEkxL8tG0HuI58VFrohwXCzZc4dgd3I46er53WEm9eIbHWBxgVQ==
+	t=1796183456;
+	b=2DW72yttt7hmXtuJznUT86idKyNy0fcDZakGjf8hQxGx99cgyu2VkmxjdmSw+wfHjYH/
+	 ilmHUgPhkMWQpz3+xzGiRDpjdCQE5YTEHpQ8nFH6yJMR4ij1sDrtRupibx7HbHG0jktmo
+	 0SKYf/7jcEdNadKJPKBuS6TcXeXAKrFd4zQ8NazFybFx6Gt98xspKJDicHO2MszKl5bNv
+	 zWKDY90Ggc1nfdalYXf//07Df5M/hH5tNOa2mSioR5jjHEkrM1ZdP5wMqC1PEMxjJyzrZ
+	 dAQSwhixE5VuPWB5HKcoRV0ud4KKxAgHCevNtrRCjvt0G9yvgQr9cF78Fpu6Nvta/dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183456;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=SNyW8gyErhXiv0RRuZQN9GEbBkJeW18ngDEpKYunVF4=;
-	b=fENWI5uFPMkH/ybkO+XQK02+S4EEX4xSMCDmUzy3j6/be/WLaON4yTtDiu8TlYNpxumZ
-	 soTou2Jko7If/0QFOZUCA4xmzOtUk5xwRDr48YlxzKpC6NeqolIkv5XuND6i23pYqfSro
-	 C4b1UBVZQ7XrUTutwboaXL5nngZypBQ6j45BhB0t0Xgy6RAAWvRyIham/sS+vV4f6Oyd+
-	 KaltIEF988GC8iIeNI9P8ymu71BHE6WhjWmWkFol04JaQeym1FyM3PSqCOngN6bnArby+
-	 tYuWbdnguzOo1dOMpOW/b73x+3EXXcFLVyxSUakFjdEDflVmXUmisNMm4rKIDqAezJg==
+	bh=1M2+BSyTq1Mi+oTChyE04iqqdaik4gfDK3EyLz5iKkM=;
+	b=z4EZIImuoZRMjs15LoPw2svePcmBecekvg5ujTNITSPRlxrOs5s71XN0+pLIBB66pGLW
+	 Zw/wOip8g5YeS5Ta+J34BizkiwT76vRZst7cjfyucbTvTXTfxQmwlFw7A8cnLBjzXynSY
+	 5Q8TkbRHrgc8QaQ8Kr/PmwIEro+J2MpkZL2hgWjGjXVFsl+friI0CoCfERIN9gPUDxhgx
+	 gUs9LAznGFTSIqUS8B79EBYZ18GACnnZ6uEbhbkPbz7dG6y1hw1MN6NjlXjC+ZB4j61Uk
+	 PlrhCdyBaOKt6ZPo1QUE5M8MxvO4mYQBXaQqKk2FNzYTVXVX4MYASJTs6ypArym2esg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bLmWWxgi;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QP7uXTzd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1446F606A31A
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 03:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DB1606A31A
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 03:50:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bLmWWxgi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9AC1F00896;
-	Wed,  2 Dec 2026 03:50:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QP7uXTzd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C76261F00897;
+	Wed,  2 Dec 2026 03:50:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183454;
-	bh=SNyW8gyErhXiv0RRuZQN9GEbBkJeW18ngDEpKYunVF4=;
+	d=linux-foundation.org; s=korg; t=1796183455;
+	bh=1M2+BSyTq1Mi+oTChyE04iqqdaik4gfDK3EyLz5iKkM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=bLmWWxgi7b3ahOij5281tW1SoKCyNhPX2B+d6Ybsm/fyWQjWz3EO24igTs5GoPz22
-	 hMNP/PtcQx+TcN09xn9TDzG0qHI1DPx7+P1RrIBj3WahK6vIdtbikZi2GpvnqLPHC3
-	 h+lJCWZ4Vo/50fIxKACnN+9fRs+KUYjpp7Dqxx0I=
-Date: Tue, 01 Dec 2026 19:50:54 -0800
-To: mm-commits@vger.kernel.org,radhey.shyam.pandey@amd.com,
-	michal.simek@amd.com,jeff.johnson@oss.qualcomm.com,tushar.nimkar@amd.com,
-	akpm@linux-foundation.org
+	b=QP7uXTzdrHjTGkxoZ6ictxY4V9gczPkRY9/6JV6O6Abv5lD5LnoPSUt7/ka/3RVie
+	 9F8X83r2gts45W/0ppSBY59Y6QGAlKIOsdEMWATN/dvcHYrgHFubtDLJN8kyWrrHRl
+	 rFwGJ/vQdS7UhfocNornDSBK8cYVpA2iRNKAvA9k=
+Date: Tue, 01 Dec 2026 19:50:55 -0800
+To: mm-commits@vger.kernel.org,jeff.johnson@oss.qualcomm.com,
+	yuanfang.zhang@oss.qualcomm.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261118-mailmap-update-v1-1-b7197cd9d19e@amd.com>
-References: <20261118-mailmap-update-v1-1-b7197cd9d19e@amd.com>
-Subject: [merged mm-nonmm-hotfixes-stable] mailmap-update-email-address-for-tushar-nimkar.patch removed from -mm tree
-Message-Id: <20261202035054.8A9AC1F00896@smtp.kernel.org>
+In-Reply-To: <20261120070941.2814556-1-yuanfang.zhang@oss.qualcomm.com>
+References: <20261120070941.2814556-1-yuanfang.zhang@oss.qualcomm.com>
+Subject: [merged mm-nonmm-hotfixes-stable] mailmap-add-entry-for-yuanfang-zhang.patch removed from -mm tree
+Message-Id: <20261202035055.C76261F00897@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,42 +55,40 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: .mailmap: update email address for Tushar Nimkar
+     Subject: mailmap: add entry for Yuanfang Zhang
 has been removed from the -mm tree.  Its filename was
-     mailmap-update-email-address-for-tushar-nimkar.patch
+     mailmap-add-entry-for-yuanfang-zhang.patch
 
 This patch was dropped because it was merged into the mm-nonmm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Tushar Nimkar <tushar.nimkar@amd.com>
-Subject: .mailmap: update email address for Tushar Nimkar
-Date: Wed, 18 Nov 2026 15:43:40 +0530
+From: Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>
+Subject: mailmap: add entry for Yuanfang Zhang
+Date: Thu, 19 Nov 2026 23:09:41 -0800
 
-Map my old Qualcomm email address to my current AMD email address.
+Map past iterations of my e-mail addresses to the current one.
 
-Link: https://patch.msgid.link/20261118-mailmap-update-v1-1-b7197cd9d19e@amd.com
-Signed-off-by: Tushar Nimkar <tushar.nimkar@amd.com>
+Link: https://patch.msgid.link/20261120070941.2814556-1-yuanfang.zhang@oss.qualcomm.com
+Signed-off-by: Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Cc: Michal Simek <michal.simek@amd.com>
-Cc: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 
  .mailmap |    1 +
  1 file changed, 1 insertion(+)
 
---- a/.mailmap~mailmap-update-email-address-for-tushar-nimkar
+--- a/.mailmap~mailmap-add-entry-for-yuanfang-zhang
 +++ a/.mailmap
-@@ -975,6 +975,7 @@ TripleX Chung <xxx.phy@gmail.com> <tripl
- TripleX Chung <xxx.phy@gmail.com> <zhongyu@18mail.cn>
- Tsuneo Yoshioka <Tsuneo.Yoshioka@f-secure.com>
- Tudor Ambarus <tudor.ambarus@linaro.org> <tudor.ambarus@microchip.com>
-+Tushar Nimkar <tushar.nimkar@amd.com> <quic_tnimkar@quicinc.com>
- Tvrtko Ursulin <tursulin@ursulin.net> <tvrtko.ursulin@intel.com>
- Tvrtko Ursulin <tursulin@ursulin.net> <tvrtko.ursulin@linux.intel.com>
- Tvrtko Ursulin <tursulin@ursulin.net> <tvrtko.ursulin@sophos.com>
+@@ -1046,6 +1046,7 @@ Yixun Lan <dlan@kernel.org> <dlan@gentoo
+ Yixun Lan <dlan@kernel.org> <yixun.lan@amlogic.com>
+ Yosry Ahmed <yosry@kernel.org> <yosryahmed@google.com>
+ Yosry Ahmed <yosry@kernel.org> <yosry.ahmed@linux.dev>
++Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com> <quic_yuanfang@quicinc.com>
+ Yu-Chun Lin <eleanor.lin@realtek.com> <eleanor15x@gmail.com>
+ Yusuke Goda <goda.yusuke@renesas.com>
+ Zack Rusin <zack.rusin@broadcom.com> <zackr@vmware.com>
 _
 
-Patches currently in -mm which might be from tushar.nimkar@amd.com are
+Patches currently in -mm which might be from yuanfang.zhang@oss.qualcomm.com are
 
 
