@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183272;
-	b=wMhIe92x9IT2s6JoEwlTxVaoAtsnrS0V/+OKSts26ILCe4Tgj2IAgJQgp/VExzH54Kvn
-	 fx47S71uJD6zVXS6wrB48079l4Jqj5LZ+tVzDxTqZx17FpTYpGrF/mMjGcGwf2gjW/PqT
-	 SvRj9/2xs4rKwBthD96F7AOPFrDfLrwMGivBy1ph/6/ynYch97fFKQ57uM3acKZh37bld
-	 xrmd2ax/1BkyH+w2INGr9unlBnBI8rels666yJfjmuhAIFq55Dl8HaV/ZVOXHk29a4/RN
-	 ECVy+q6KE+PqxQm1A83QA+HriUONPTPNwXN5wnzABpzHAI0x0baeg+IUWzku0XzguhA==
+	t=1796183278;
+	b=Id4q5elieCmrUSW5Oo/TlhxvfA9qmQR+GqZ1xtWO+YJeBbRD5quuTzNo6PcbUpbgiW//
+	 mXsZYyzEeAki/EUt3F2nTNAavYOTIR4k1ZUTPukYbXIeY+R3gxcFINFQW/aUG7+RI8nAK
+	 uEUwvdNppgf3ffA3JgCsNWyzeZLQR8NNwflkDA4nv+PDr1c/zcluN9p35Xh0zI46pummX
+	 1n6bSd3LebyP8XK7EDz+FnR9OzzWcgWordLmSUTR6cFz+MTcm5R2mwG9f1aXX2phWut/1
+	 RlR5n/sepdIwrIEhq2lOVq0d8VwJWCHY4x5qzA8qkZwA7NOZGgJqypqpm4LD48GqdVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183278;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=aNzZbAhg5yASizPQyZRAFtgO6OOgDAMvGVCK81rZH9k=;
-	b=Gr8DMDJpZQMkDna1HWMYg8wT192GwbDTZ/oN6x+XD0NVpL2LgHvGzaoEnbcn8UKKDY8K
-	 KNAv8flEaYciOZPSDFPezRnkLRfDF45e66cMLmCE6wX6jbi6c0i2NoqlqpUVX+NLtjtXA
-	 lQLJ6PSLmJ3fm+h6vvFyjX5xYCjt73ibFcOINtvKIF8mX22MRq7JL8dob8AJ9/QepMxjQ
-	 oGMhnxtRbj6fl9E/ju4HVdTSHO9srI2cIfWTpbf8VbcTmoJNrf2GhitqCj0u9DFFENNGz
-	 zJD7fQfEB6TKJ1YZO3r7KXUgEqC5dyJW+KnQ3ELJ+wgVG5N4NpyEx6R9uyP4LiF3S/g==
+	bh=8ZEOKOYOD+CbzdY8Wugv1u+HiwcpCMwTfboCBG+YpP0=;
+	b=NMLVr+3Tl1o2nr9RPQzaxWFp+vlOaFbDLaevahkF8NVgqj5MYPYdGC6g+d46+wTL2ul2
+	 +sNY5zRxS3D3X/bgGYVAbZxnc5QRVHZnGM0CvuAKnYJZom5rlp9VhoWNYymfzz+lcomNr
+	 n+J+fpuMNJJfdGHAKgqXnYVKs+eLaPn68Pu58vy88NGfmjG8G/9zmn+sb4ZcdOirqcNeW
+	 ykGENSGX5D0obxAPQ03yPm3S4WbtLx4BqjPWrwYfJRR1Hy2bjLsPQ4O/94AZ0ZEE/AsnG
+	 QLuVS1BTs9OvVZkUe/kCveqBySqUc7lZW/jTe/NUFe1Enok+YVNUArZOBQ+r0xzwPtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YCaafboX;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LK763bSQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78843606A322
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 03:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35431606A322;
+	Wed,  2 Dec 2026 03:47:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YCaafboX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1F311F000C1;
-	Wed,  2 Dec 2026 03:47:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LK763bSQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E43681F000C1;
+	Wed,  2 Dec 2026 03:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183272;
-	bh=aNzZbAhg5yASizPQyZRAFtgO6OOgDAMvGVCK81rZH9k=;
+	d=linux-foundation.org; s=korg; t=1796183278;
+	bh=8ZEOKOYOD+CbzdY8Wugv1u+HiwcpCMwTfboCBG+YpP0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=YCaafboXFZT7gDo2MsNs3O/xR8Blj1Xg3WN+2S31jpHYEakosd5obH+jqZ32RPXtK
-	 NFHrvmk5p6leo4ToToU+Ec35qNwvbu39R3OH93jX1agVbxnSWNH/NgoqSVK8ojTRnx
-	 d4qVv50GOicLN4SX5BtHUmuERoOzxHoW8CJyhD30=
-Date: Tue, 01 Dec 2026 19:47:51 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	sj@kernel.org,shakeel.butt@linux.dev,pfalcato@suse.de,mawupeng1@huawei.com,
-	liam@infradead.org,jannh@google.com,dingf3ng@gmail.com,david@kernel.org,
-	ljs@kernel.org,akpm@linux-foundation.org
+	b=LK763bSQ0tso8ecomUcoktllU7lHhSRC8NV5p1BgmroEvcoo0AsW5wT/tUt9nZrbk
+	 pSdENW7DAplLJiGEed3lVLyc6+6s8llIYFX5T9bJJBP2Em31UQAla7gr2OsA5V7gTx
+	 9m0NIyrXOr6NmPpxL0nBgrNEnpWQE5m5LWR1WKew=
+Date: Tue, 01 Dec 2026 19:47:57 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
+	thomas.hellstrom@linux.intel.com,stable@vger.kernel.org,sj@kernel.org,
+	patchwork@emeril.freedesktop.org,mpenttil@redhat.com,matthew.brost@intel.com,
+	ljs@kernel.org,leon@kernel.org,jgg@ziepe.ca,francois.dugast@intel.com,
+	christian.koenig@amd.com,balbirs@nvidia.com,apopple@nvidia.com,
+	akpm@linux-foundation.org,airlied@gmail.com,jm5905938@gmail.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261120-msync-enomem-fix-v1-1-80282c8c5beb@kernel.org>
-References: <20261120-msync-enomem-fix-v1-1-80282c8c5beb@kernel.org>
-Subject: [merged mm-hotfixes-stable] mm-msync-return-enomem-if-page-aligned-length-overflows.patch removed from -mm tree
-Message-Id: <20261202034751.F1F311F000C1@smtp.kernel.org>
+In-Reply-To: <179342234355.4.16705453209886955762@gmail.com>
+References: <179342234355.4.16705453209886955762@gmail.com>
+Subject: [merged mm-hotfixes-stable] mm-hmm-account-for-subpage-offsets-in-device-private-pmds.patch removed from -mm tree
+Message-Id: <20261202034757.E43681F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,106 +59,105 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/msync: return -ENOMEM if page-aligned length overflows
+     Subject: mm/hmm: account for subpage offsets in device-private PMDs
 has been removed from the -mm tree.  Its filename was
-     mm-msync-return-enomem-if-page-aligned-length-overflows.patch
+     mm-hmm-account-for-subpage-offsets-in-device-private-pmds.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: mm/msync: return -ENOMEM if page-aligned length overflows
-Date: Fri, 20 Nov 2026 10:59:56 +0000
+From: Aveline Noir <jm5905938@gmail.com>
+Subject: mm/hmm: account for subpage offsets in device-private PMDs
+Date: Sat, 31 Oct 2026 15:07:58 +1100
 
-Currently the msync() system call will simply return 0 if you provide a
-length parameter which, when page-aligned (rounding up) overflows (i.e.
-SIZE_MAX - n, where n is in the range [0, PAGE_SIZE - 1).)
+When a query starts inside a device-private PMD owned by
+range->dev_private_owner, hmm_vma_handle_absent_pmd() still fills the PFN
+array from the folio's first page.  The returned PFNs therefore refer to
+earlier pages rather than the requested subrange.
 
-This requires broken input, and nobody has complained about this, but for
-correctness this should really return -ENOMEM, so do so.
+Nouveau's GPU fault path can query one page of a device-private PMD at a
+time.  Xe's SVM fault, prefetch and userptr mapping paths can also query
+subranges of their own device-private PMDs.  An unprivileged process with
+access to the GPU render node can reach these paths on hardware supporting
+device-private THP migration.  Xe can read the wrong application data or
+silently overwrite earlier pages of the same process's device-private
+folio.
 
-Also, since error is assigned within the following loop, remove the
-unnecessary assignments prior to it.
+Nouveau aligns a one-page GPU fault to the PMD head by subtracting the
+fault offset from the returned page.  The faulty HMM PFN already refers to
+the head, so this subtraction can select a page before the folio.  If the
+preceding page belongs to another allocation, GPU access can expose or
+overwrite unrelated userspace data; an invalid page can also fault the
+kernel during its address conversion.  This worst case follows from the
+source, but has not been demonstrated on a real GPU.
 
-Link: https://patch.msgid.link/20261120-msync-enomem-fix-v1-1-80282c8c5beb@kernel.org
-Link: https://lore.kernel.org/linux-mm/20230321074035.1526157-5-mawupeng1@huawei.com/
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Add the query's PMD-relative page offset to the initial PFN, as the
+present PMD path already does.
+
+The device-private PMD migration machinery first shipped in 6.19. 
+Backport this fix to the maintained 7.3.y stable series; the HMM path
+exists in 6.18.y but cannot be reached through an in-tree PMD-producing
+device-private migration path there.
+
+Link: https://patch.msgid.link/179342234355.4.16705453209886955762@gmail.com
+Fixes: 10b9feee2d0d ("mm/hmm: populate PFNs from PMD swap entry")
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Ding Feng <dingf3ng@gmail.com>
-Closes: https://lore.kernel.org/linux-mm/20261120051413.46167-1-dingf3ng@gmail.com/
-Reviewed-by: SJ Park <sj@kernel.org>
-Reviewed-by: Wupeng Ma <mawupeng1@huawei.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Jann Horn <jannh@google.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+  Link: https://lore.kernel.org/20261121160037.1a479f3c8b4e860bc23c106d@linux-foundation.org
+Reviewed-by: Mika Penttilä <mpenttil@redhat.com>
+Reviewed-by: Balbir Singh <balbirs@nvidia.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: Francois Dugast <francois.dugast@intel.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Patchwork <patchwork@emeril.freedesktop.org>
+Cc: SJ Park <sj@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Christian König <christian.koenig@amd.com>
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: <stable@vger.kernel.org>
 
- mm/msync.c |   10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ mm/hmm.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/mm/msync.c~mm-msync-return-enomem-if-page-aligned-length-overflows
-+++ a/mm/msync.c
-@@ -46,14 +46,12 @@ SYSCALL_DEFINE3(msync, unsigned long, st
- 		goto out;
- 	if ((flags & MS_ASYNC) && (flags & MS_SYNC))
- 		goto out;
--	error = -ENOMEM;
-+	if (!len)
-+		return 0;
- 	len = (len + ~PAGE_MASK) & PAGE_MASK;
- 	end = start + len;
--	if (end < start)
--		goto out;
--	error = 0;
--	if (end == start)
--		goto out;
-+	if (end <= start)
-+		return -ENOMEM;
- 	/*
- 	 * If the interval [start,end) covers some unmapped address ranges,
- 	 * just ignore them, but return -ENOMEM at the end. Besides, if the
+--- a/mm/hmm.c~mm-hmm-account-for-subpage-offsets-in-device-private-pmds
++++ a/mm/hmm.c
+@@ -355,7 +355,8 @@ static int hmm_vma_handle_absent_pmd(str
+ 	    range->dev_private_owner) {
+ 		unsigned long cpu_flags = HMM_PFN_VALID |
+ 			hmm_pfn_flags_order(PMD_SHIFT - PAGE_SHIFT);
+-		unsigned long pfn = softleaf_to_pfn(entry);
++		unsigned long pfn = softleaf_to_pfn(entry) +
++			((start & ~PMD_MASK) >> PAGE_SHIFT);
+ 		unsigned long i;
+ 
+ 		if (softleaf_is_device_private_write(entry))
 _
 
-Patches currently in -mm which might be from ljs@kernel.org are
+Patches currently in -mm which might be from jm5905938@gmail.com are
 
-mm-vma-predicate-vma_assert_stabilised-on-config_debug_vm.patch
-mm-only-assert-mmap-locks-if-config_debug_vm-or-lockdep-is-set.patch
-mm-only-assert-vma-locks-if-config_debug_vm-is-set.patch
-mm-convert-warn_on_onces-to-vm_warn_on_once-in-vma-lock-code.patch
-mm-madvise-zap-markers-from-guard-regions.patch
-mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch
-percpu-fix-contig-hints-that-are-too-low.patch
-percpu-search-the-whole-reserved-chunk.patch
-xen-privcmd-convert-mmap-hook-to-mmap_prepare.patch
-kvm-ppc-book3s-convert-spapr-tce-mmap-hook-to-mmap_prepare.patch
-mshv_vtl-convert-mmap-hooks-to-mmap_prepare.patch
-x86-sgx-convert-vepc-mmap-hook-to-mmap_prepare.patch
-udf-convert-mmap-hook-to-mmap_prepare.patch
-selinuxfs-convert-mmap-hooks-to-mmap_prepare.patch
-xen-convert-xenstore-interface-mmap-hooks-to-mmap_prepare.patch
-soc-aspeed-convert-lpc-and-p2a-control-mmap-hooks-to-mmap_prepare.patch
-soc-qcom-rmtfs_mem-convert-mmap-hook-to-mmap_prepare.patch
-tee-convert-shm-mmap-hook-to-mmap_prepare.patch
-misc-bcm-vk-convert-mmap-hook-to-mmap_prepare.patch
-ptp-vmclock-convert-mmap-hook-to-mmap_prepare.patch
-vhost-vdpa-convert-mmap-hook-to-mmap_prepare.patch
-mm-vma-error-out-on-invalid-bounds-in-unmapped_area_topdown.patch
-mm-vma-lock-vmas-before-taking-mm_all_locks_mutex.patch
-mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch
-mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch
-mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch
-fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch
-fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch
-uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
-perf-convert-vma-flag-tests-to-use-vma_flags_t.patch
-selinux-convert-vma-flag-tests-to-use-vma_flags_t.patch
-apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ima-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch
-coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch
-fs-proc-task_mmu-write-protect-only-with-ptrace-attach.patch
+mm-damon-sysfs-skip-registration-if-damon-core-init-fails.patch
+mm-damon-ops-common-align-mmu-notifier-range-when-clearing-pmd-young-bit.patch
+mm-damon-stat-avoid-32-bit-overflow-in-idle-percentiles.patch
+mm-damon-pvaddr-skip-folios-already-on-the-migration-target-node.patch
+docs-admin-guide-mm-damon-start-fix-grammar.patch
+docs-admin-guide-mm-damon-stat-fix-pronoun-agreement.patch
+docs-admin-guide-mm-damon-usage-fix-grammar.patch
+docs-admin-guide-mm-damon-lru_sort-fix-remaining-grammar.patch
+docs-mm-damon-design-fix-grammar-and-typos.patch
+docs-mm-damon-api-fix-verb-form.patch
+docs-mm-damon-maintainer-profile-fix-subject-verb-agreement.patch
+docs-mm-damon-monitoring_intervals_tuning_example-fix-grammar-and-typos.patch
+mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion.patch
+mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion-fix.patch
+mm-damon-paddr-skip-non-lru-folios-as-a-whole-in-pageout.patch
+mm-damon-core-skip-apply_probes-when-no-probes-are-installed.patch
+selftests-damon-damos_quota-skip-the-last-sample-when-counting-exceeds.patch
+mm-hugetlb-serialize-subpool-release-with-folio-reserve-restoration.patch
 
