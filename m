@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237146;
-	b=0H1+eN3kfpFLeB+Nw/r33Z9VvpKpd+Mzv6maia5YhDwLw5crd10xW2SuXokegZ+Ez3St
-	 ymrr0RO6lyUemqG8kKiXs4eYts0bwyjMjCQXOW+9oZydTHIj5j8BaJSRreHYJG6XM1Cmp
-	 HTQXnfM/M2u9ANSsIfv97gkXBeq3CNAcUtVLiy6rOSfKIq9jCSBfr21QaZOisdc07Dbjl
-	 Bn6K8/8aAteHJU8uoPufdT69KCUIJf0mQykId8vLpblUmGdZlxTkJPmWJ8BsFGKqRuhHF
-	 OcocPMjs97MbZ12onV8MPd7vCbEWvklvJYXYZCKkDHUhLoIMn7TwOX0JNqFH0ZmFaWA==
+	t=1796237258;
+	b=ny2A2o/lAoa17sgQuEz+fIXrmSdmr7ElSI0ivEsiBVLYCgBOQXJ+/Od+KDIIW6AutICL
+	 mr7+FYIGNBYs+gJuuHW26s7KAhRUFeq1ri2u4z4wygNQfWlT2p3g0Jei6cLa/sc4tLbKV
+	 A0XyUXwH8VghPgBUX/tl/kbAf4PdP6ZtyY3KQPuBOzUmIwvylYRdH3514By6rz7lAmvPP
+	 oJcBvi0y5BJu9VmxlA5VxfcFPKyrKIpOiLvWMUWmvRae7HWzu01ZdI5Yi3YYFQgYkMTzN
+	 cfTDBOORtUS5VCUmRPDttbqJl1tzUBUJykX00DN4vIduN1O4s/8O1lfAWt3M8l4OlFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237258;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=t9ml9kPfMAOf6SQeJdQ0Xu5v0pgkfzvzFirQMFwmBF0=;
-	b=JxzGT/xCVT+TzJqMjz3rkP3B4juZeHrrRHTQExIB+98AdDbfAhn5DCbdEJmIQBknyQs5
-	 CIiS6znTLVMvUNoo/SDEg/m5bDsec+n44vSWhA4GmLxGiy2VuEyrVZGUf2CCPHVF1KFSx
-	 +oqNv/IOhTkIuEDzKz0+Elop0Z4dFR2xT1uo9ObJ0Hw+IliiTSKa4dsrUYLj4KCYBKO8P
-	 8SZfNIbg8AmwTB8MOCQcQDpgBKDiTGzhqQZqCiHDLmt3mxkvR2YWNHxFoPQmzLY+yFpUT
-	 SdfCMU6v01ds1iUq9BfvT20I0XRGU0Ya5PnG67zQogCbn2ydT0sW26uORmqmm0i6r0w==
+	bh=uqTjgn/OS2exMU+nZbZlK+gOhoddYpxfO8oIE25twqQ=;
+	b=iTke3SXZ0MYKk9v7qYs7/EjVyGLyJNsRZHMup8drcE0eXkvlJRrs1EURc/kwUpSHoBtR
+	 NrPeYhIyr7FhlCYlbcmQiiqFiZPODP3QzpyuKI5mpO9+mA34gm3OUza8Tg5xjgcJhOGuS
+	 pnG9cpO/29wjo26SaImgDfzvRZIbJdiIACjuym78ClUCY0WOYOhoVE8QO9ZFXQWGMWkH0
+	 Fckw8DpGiTsN6gnaWi9kU3R4MEMBlCQwoLMztoyErUzzErR1QxCY2O7pxEjIpxu3sKWGd
+	 sqGLXR7HzYb6HUZ0oji9tHuCXCsRaw0GsJ8G2rdoGo9Gphx2E7lDspJzvvAjV5X7y5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PL7KROF9;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ADlXRw2P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 750F0606A682
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 18:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB72606A693
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 18:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PL7KROF9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEBCE1F000C1;
-	Wed,  2 Dec 2026 18:45:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ADlXRw2P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02CC01F000C1;
+	Wed,  2 Dec 2026 18:47:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796237146;
-	bh=t9ml9kPfMAOf6SQeJdQ0Xu5v0pgkfzvzFirQMFwmBF0=;
+	d=linux-foundation.org; s=korg; t=1796237258;
+	bh=uqTjgn/OS2exMU+nZbZlK+gOhoddYpxfO8oIE25twqQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=PL7KROF9zwwzQ7zTB1F3V0r7SvO/no27+mthQK2wml8S16scRf2arE04KodFnKv7i
-	 IBYNouU20VwAEVxnaR6KR2YLjXMda87JWwnu1TRn3KaH7/tW+HVvV6uNYk4SLFddcm
-	 IQyZgPhNpuYGybCqwDdHg4jWxLtFpPb6aAeAQpxo=
-Date: Wed, 02 Dec 2026 10:45:45 -0800
+	b=ADlXRw2PFLs/iW5mCGH0H1vrDr+HwwfYSbdkhCB8xf6goo1z2Xr7ZeH4b49A3ELiC
+	 A7BX1faOqSJFORf1svaCYpiyUrIGkTnqLxQ2urppz1sPG3J1xpUihWOvZiPRx1pXm7
+	 /wwj6K2uwDKujiiMTGP5F5BEw0LIDLi3GA3o/Ydo=
+Date: Wed, 02 Dec 2026 10:47:37 -0800
 To: mm-commits@vger.kernel.org,joe@perches.com,apw@canonical.com,
 	elsk@google.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
 In-Reply-To: <20261118193921.683813-1-elsk@google.com>
 References: <20261118193921.683813-1-elsk@google.com>
 Subject: + checkpatch-externalize-function-like-type-macros.patch added to mm-nonmm-unstable branch
-Message-Id: <20261202184545.DEBCE1F000C1@smtp.kernel.org>
+Message-Id: <20261202184738.02CC01F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -118,7 +118,7 @@ missing or empty.
 Link: https://patch.msgid.link/20261118193921.683813-1-elsk@google.com
 Signed-off-by: HONG Yifan <elsk@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Joe Perches <joe@perches.com
+Acked-by: Joe Perches <joe@perches.com>
 Cc: Andy Whitcroft <apw@canonical.com>
 
  MAINTAINERS                    |    1 +
