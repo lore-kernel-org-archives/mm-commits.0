@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183040;
-	b=D4ThTlnwtDZD+bWulSiCDW2Fx99vz94v80vcQxrz3IB5K/4E1SwB0pjwjtjymlpHDZ37
-	 JAN5hIXOessq44zkuIMOEFyJRSejnq7eierSFzbQXXRCH0vYNJVa8Ew2YRzYZLDmydqmu
-	 v1eCFpMsZxlZupBLHG2vy0zvysQJgTj8uxXN+CEhbeA7kySceWSprdMb7gJpKXupx6V/3
-	 5legxp2Qf4tv6qGlM6nQvsp0sxciasXv+R5+9Kd1DNhpvg/7ynkXMPsmTb3N0klvnUjFH
-	 wS7CX+EJ0iKb0wUMTGWYsVi55x2dVFI9Dk8KLzpzDN9/xRkyMjE/lVUtqY4kyoSMwAA==
+	t=1796183042;
+	b=PMc/U7J4Aj4tINPg7M6BtlJ2WH0UVJEhXP8ET+3Y7Fj6nzOhOTYh7b5vprVt+id0dtQw
+	 mimKsxWw2mQ0iLQWrQU0KRGLFemUpKJXfTIsOK/R1nfmetRFdcaDLqi6tAbJtgMtMuCYr
+	 T4d/jlpvfJJLh855Ddq9bS7R69zDH9tx941yaK/FQX7xpRXv26gENO1OQdl2vNI5u/IsC
+	 +g8ihHU+a7XXr+cZRRYdOeKeTZkbI8hlCUYW/DTGSUuPYZEk1Z1GXgF7qpgsqHEh3xHmL
+	 E3W3quQzMY3vvRcI8nG/DAoYcHa7VXDm8mCXGaEnolZC6IBQD4JmWSSoze+dAmNnpcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183042;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=xlFBmjB0Tbn5gSynF4C3AeT3QW83mCpR+tv82RtSqPE=;
-	b=BqzHywAKNMnOWZFjuFvLkSDVb8+1tKeKd7305mNndZiu8ZS+slB6YFLDGB755AIpTE8A
-	 Y3Gk+Ok8nbKQ883skj10L5zu9BRbbmTujWoxhjnnnHsStuuJ2KpJtt2A/nmY2JDqRhuAu
-	 xKah/KD4kXtX+hSpr8AoyZcElzEbslAPNVKmKLE6R95defOc3I8n5fHTiH+Skpe5c+9E/
-	 84IvsYzA3JhI6FUL50RaaPKfqu3cyBXcDmJ6M5VdStPv4BU/OaatvILJgWNcCSLSECiM5
-	 3sFBlAsOgbIwflClsgI78vfpuvqBKueqAOZYk6qGr4MYV8HSTEuIBvEcq+h+8SP33og==
+	bh=uI6+kEN2ErKL4vackzizXFhkj5tDeyLX5kSHRmuGyLw=;
+	b=TTsojHT9HnGESqjbvJ3eJlDUt2leDb7xcFbZ+5esUB6Hhz3MTBB5AzfZ0kSzd5tBDQEx
+	 HzqFPFVDUosbMtcBSAN7Y79c2yf0g3ZahdBSPuA1M5hMdmrR/A9PI4OqD88Zxq0H8uczf
+	 IHR0f006L99MT5pDVtk+1lN5x1KRf6uzEnRY4CEDveolg6e8YcZbwV8/pyRDC4nJHbLAU
+	 vHZdox5KzAIXmSMKHu0dp7tHOLbzn8NUUog4W/gSTbAcrd9gyyDJ8sa0Ftbi7PMg1ed04
+	 yvgR19Qmb1d2liEueg3SjGmsQxsDkJ0KSliEK7uejRCg5fTXoPciJL7phFAb01pH5LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XMr8tVc1;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DluBWCX7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D37606A31A
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 03:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92890606A31A
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 03:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XMr8tVc1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B49EC1F00897;
-	Wed,  2 Dec 2026 03:43:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DluBWCX7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1F571F00919;
+	Wed,  2 Dec 2026 03:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183039;
-	bh=xlFBmjB0Tbn5gSynF4C3AeT3QW83mCpR+tv82RtSqPE=;
+	d=linux-foundation.org; s=korg; t=1796183041;
+	bh=uI6+kEN2ErKL4vackzizXFhkj5tDeyLX5kSHRmuGyLw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=XMr8tVc1UWLqdH+h+pYExguMLrLB2AqxD4w3euAxwyO1p1PYObz9xDxaKjsgkRPws
-	 2Oja45WyAbDy0MIzl7SCtM7mnZjX6D/7KMkXgTOCevUNACxabr7R/wHulcmgsyW6+G
-	 m/HtmTq3KAiIwPy0Hv9tcqW5vifgHItxgVCgydqo=
-Date: Tue, 01 Dec 2026 19:43:59 -0800
-To: mm-commits@vger.kernel.org,ljs@kernel.org,akpm@linux-foundation.org
+	b=DluBWCX7TVs62Y0+x9Yh2jcYS2KmOS/T5n6br0FFeZG9gk/xdj8sPq+fULe+N4p0D
+	 6j6uInZ2ZcsxHvVD9isjXb7FTOGdexoJHQkbb6M63C8Ftbnl6dQtUadai1bm1kUJIt
+	 UugMc/ebwbq30GS8fKe0KvNO184zrUDxE3X8Ctik=
+Date: Tue, 01 Dec 2026 19:44:01 -0800
+To: mm-commits@vger.kernel.org,surenb@google.com,ljs@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <awXHR007d8MlhJUC@gremlin>
-References: <awXHR007d8MlhJUC@gremlin>
-Subject: [folded-merged] mm-vma-drop-mm-asynchronously-in-vma_start_read-fix.patch removed from -mm tree
-Message-Id: <20261202034359.B49EC1F00897@smtp.kernel.org>
+In-Reply-To: <CAJuCfpEmFEX5iqLw_c94a97rVrC+xBWpKnO4rVpeDgkUfAPq7Q@mail.gmail.com>
+References: <CAJuCfpEmFEX5iqLw_c94a97rVrC+xBWpKnO4rVpeDgkUfAPq7Q@mail.gmail.com>
+Subject: [folded-merged] mm-vma-drop-mm-asynchronously-in-vma_start_read-fix-2.patch removed from -mm tree
+Message-Id: <20261202034401.C1F571F00919@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,43 +55,43 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm-vma-drop-mm-asynchronously-in-vma_start_read-fix
+     Subject: mm-vma-drop-mm-asynchronously-in-vma_start_read-fix-2
 has been removed from the -mm tree.  Its filename was
-     mm-vma-drop-mm-asynchronously-in-vma_start_read-fix.patch
+     mm-vma-drop-mm-asynchronously-in-vma_start_read-fix-2.patch
 
 This patch was dropped because it was folded into mm-vma-drop-mm-asynchronously-in-vma_start_read.patch
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm-vma-drop-mm-asynchronously-in-vma_start_read-fix
-Date: Tue Nov 24 09:31:33 AM PST 2026
+Subject: mm-vma-drop-mm-asynchronously-in-vma_start_read-fix-2
+Date: Tue Nov 24 02:50:40 PM PST 2026
 
-tweak comment, per Lorenzo
+comment fixup, per Suren
 
-Link: https://lore.kernel.org/awXHR007d8MlhJUC@gremlin
+Link: https://lore.kernel.org/CAJuCfpEmFEX5iqLw_c94a97rVrC+xBWpKnO4rVpeDgkUfAPq7Q@mail.gmail.com
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
 
  mm/mmap_lock.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/mmap_lock.c~mm-vma-drop-mm-asynchronously-in-vma_start_read-fix
+--- a/mm/mmap_lock.c~mm-vma-drop-mm-asynchronously-in-vma_start_read-fix-2
 +++ a/mm/mmap_lock.c
-@@ -300,7 +300,7 @@ err:
- err_unstable:
- 	/*
- 	 * If vma got attached to another mm from under us, that mm is not
--	 * stable and can be freed in the narrow window after vma->vm_refcnt
-+	 * stable and can be reused in the narrow window after vma->vm_refcnt
+@@ -304,7 +304,7 @@ err_unstable:
  	 * is dropped and before rcuwait_wake_up(mm) is called. Grab it before
  	 * releasing vma->vm_refcnt.
  	 */
+-	other_mm = vma->vm_mm; /* use a copy as vma can be freed after we drop vm_refcnt */
++	other_mm = vma->vm_mm; /* use a copy as vma can be reused after we drop vm_refcnt */
+ 
+ 	mmgrab(other_mm);
+ 	vma_refcount_put(vma);
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
 
 mm-vma-drop-mm-asynchronously-in-vma_start_read.patch
-mm-vma-drop-mm-asynchronously-in-vma_start_read-fix-2.patch
 kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
 selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
 selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test-fix.patch
