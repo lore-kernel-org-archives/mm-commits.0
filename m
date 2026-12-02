@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183284;
-	b=snQvhS9l966KTCxh3zop4vqxcCkQvLXYkq1dA0Jwt4j+IqOCUrEASGJv9MUv2wOG4Guf
-	 QICwqdLUPoT2UUwG6Qf3J3XCUywWtwWwQEEi8WSM71H/XykTTHrihw2eqlcplitYDYwGt
-	 4mP9G2b6cCrBz4u15ZecwaCJ5hVXdaLvdogBXs4g6JKcfmPQaCT4edyguxFp2GYI9bKWR
-	 0l++jZyd2RB5mJ92S8hegfKDGBH95SZyl4jVdoz1sVzrha6Hkdrcm0lEzl5BT2ot1jugh
-	 O7AEsFl1G6pTd5l9pgF9XjN2l5DLPh16Gi9aoBc895IukKDQJiWbreMfzg+A9BVB4qQ==
+	t=1796183285;
+	b=YFFhCDjE0peUsra3skHmPSaUUHTwJ16rlJpHbPl06ohM+HBxm9itEAHZ0gUbGP/BJRpK
+	 /evdp4de7RU3DCkmxdOdTvuJkKOIYxLW618WHh8QA6cVItZS4FBuDdEunIYqIMYVJjEnT
+	 D7vUEgo3kiTaEycLBIdteivOqc9eTp1Qew3Sv3bMz5ph7ogByLCSgXR2XhA6/vGUOQg1w
+	 xrImAfapXt4DMIbZPQaNp5L9AE2ELDD6izqyoPGDYsDkw+6CHkvu1zFFVvCsWZEMppGxw
+	 vXLkCiCfNlB/VHMQyuGRGUIF/pwNO2eQnLAfcugL0G4Hb2gQoqEI18VwKdcPHmcEk0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183285;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=OAhP68UOKPUo4CW+Yh7drZx9YlnU4OZ2pWmIP1jVwaE=;
-	b=VLsNtF2JHihqqlJ6+SCTEYHljHW3hkGiQWkl+fTXZ9H1md0vO1g6Wxt9liiDUFzThAgz
-	 AXoTojZoa+vx3GRFJZxJf/LHTJDRFfRm/SRd719of2bhZ57XmOZ1uYNgvXiwRLo+RjOC/
-	 +GkDZz5xkQlE2QSsDZ8JFAWuQ8uxRd4pnN9U+R+tkfUA4OZvWt1t1e0xw9JIJDP3yxeJB
-	 nc+UCuXAaVw8neMDwNRoIkR7JTkclkJ/5KH71fZAdERt4XEwz0q7wQwLhGRrKL9R263DB
-	 zsZzRKDXRnkoHhHMhkCZihxOfvcveSET+jmqKWtLsfpIVM9AB5Lk3qnOVUvpZ0OvNYw==
+	bh=V18LxwmAz0bJCt2QPGdkzY/qA7tWAxtO9VJIFMP8jyY=;
+	b=LccIUpJI7AJ40mw688gi44A9orXqE51XGZk9Icym8EEIVhSgCD4pYkL+nKa/QqkJtKb4
+	 9Lv3r6JzcJm6u8MJWCspXk/NGWARMGUPi6C2mCl2X1cpyjNA3pyU5RwJO97rOW81KNcTj
+	 vIpkDpI8WpveECYLB56aq/jPbti3qJVuWRfE7H1RJmmJal2R70TrLzqJsKJZ61yzPbC/W
+	 /TMm52PXK0fKpbsIBrJMNOidkebjhEjnaYohmdSukon8T2uvSezWHIy4pv+LanocrXpTu
+	 tbYa9DELEUqlssHc4dsOFBmqF1FYK1++7Mb20wo3u2N4VMB07WDd6uMfJSUqxs7hNjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=p6kIMD3O;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="q8XW0RS/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80C3606A322;
-	Wed,  2 Dec 2026 03:48:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5803606A322;
+	Wed,  2 Dec 2026 03:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=p6kIMD3O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62C881F00893;
-	Wed,  2 Dec 2026 03:48:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=q8XW0RS/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E5881F00893;
+	Wed,  2 Dec 2026 03:48:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183284;
-	bh=OAhP68UOKPUo4CW+Yh7drZx9YlnU4OZ2pWmIP1jVwaE=;
+	d=linux-foundation.org; s=korg; t=1796183285;
+	bh=V18LxwmAz0bJCt2QPGdkzY/qA7tWAxtO9VJIFMP8jyY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=p6kIMD3O1V3g2hJ1TZ2j4IHNHliMt46lEbBmMBw3k3ORP5fwL7Hj/2PnebHgrj4le
-	 Wirv3bGy0RLrH9zJMJUXfgOszCOzL7x6AO4A/z4MBub01YMR0bW0P9seqS1t6MThlr
-	 GJPYMWBWCmzzYCD0dG4969zyhKYbLVUDEeQa3bos=
-Date: Tue, 01 Dec 2026 19:48:04 -0800
+	b=q8XW0RS/tULhAZhDyvxrPDkps8yEPzrl9wbgK53tcg8kkoknbtUybzIHfOTPOCfNl
+	 VlyDA0YYz13H0Iyzn69A3mST3Aroyw9DT/WajkmWmXNnSWhuPanRx++dMXwHxbbaOX
+	 zcxQTxyoxBu6UW4rnesSOhJX/BdTiVkWcOrl1brM=
+Date: Tue, 01 Dec 2026 19:48:05 -0800
 To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261127203116.92895-1-sj@kernel.org>
-References: <20261127203116.92895-1-sj@kernel.org>
-Subject: [merged mm-hotfixes-stable] mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch removed from -mm tree
-Message-Id: <20261202034804.62C881F00893@smtp.kernel.org>
+In-Reply-To: <20261129185631.89391-1-sj@kernel.org>
+References: <20261129185631.89391-1-sj@kernel.org>
+Subject: [merged mm-hotfixes-stable] mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch removed from -mm tree
+Message-Id: <20261202034805.8E5881F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,78 +55,64 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
+     Subject: mm/damon/core: do not update stat for core filter rejecting region
 has been removed from the -mm tree.  Its filename was
-     mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
+     mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
-Date: Fri, 27 Nov 2026 12:31:15 -0800
+Subject: mm/damon/core: do not update stat for core filter rejecting region
+Date: Sun, 29 Nov 2026 10:56:29 -0800
 
-DAMOS walk could be unexpectedly only partially performed.  It can happen
-when there are multiple schemes and the walk is requested after the
-previous walk is canceled.
+damos_apply_scheme() update stats for regions that were unable to apply
+the scheme due to the quota.  Those are counted as tried and failed.  It
+doesn't update stats for regions that were rejected by DAMOS core filters.
+Those are counted as not tried at all.
 
-The expectation of DAMOS walk for a setup that has multiple schemes is
-that it will walk for one snapshot for all schemes.  To know if the walk
-for the one snapshot of a given scheme is done, each damos struct has the
-walk_completed field.  It is set when the walk for the given scheme is
-completed.  The walk skips schemes having the field set.  It is reset for
-all schemes when all the schemes get it set.
+However, the DAMOS quota-driven failure is handled before DAMOS core
+filters.  Regions that would be rejected by the core filter can, hence, be
+accounted as tried and failed.  As a result, users could show confusing
+stat changes.
 
-damos_walk_cancel() cancels all existing walks.  But it does not reset the
-walk_completed field.  damos_walk_cancel() can be called at any kdamond
-loop iteration.  For example, due to DAMON context pause or DAMOS
-watermarks-caused deactivation.  It means that the function can be called
-while only some of the schemes completed their walks.  And users could
-request another walk after the canceled walk.  In the case, because some
-of the schemes still have walk_completed fields set, the walk for them is
-skipped.  As a result, DAMOS walk based user operations such as
-update_schemes_tried_bytes kdamond command could show incomplete output.
+Fix by handling core filters before quotas.
 
-Fix by unsetting the fields of all schemes in damos_walk_cancel().
+The user impact is not critical.  No crash or leak happens.  Only the
+DAMOS stat could occasionally move in an unexpected way.
 
-The user impact is not critical.  No crash or leak happens.  Only DAMOS
-based monitoring results retrieval could work unexpectedly, under the
-certain setup and the race.  Given the best effort nature of DAMON, such
-occasional monitoring quality degradation would be not critical.
-
-The issue has found from the Sashiko bug database.
-
-Link: https://patch.msgid.link/20261127203116.92895-1-sj@kernel.org
-Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
+Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
+Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-228a4c52-0545-4c1f-90ce-41114d8272e9
-Cc: <stable@vger.kernel.org> # 6.14.x
+Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
+Cc: <stable@vger.kernel.org> # 6.6.x
 
- mm/damon/core.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ mm/damon/core.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/mm/damon/core.c~mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel
+--- a/mm/damon/core.c~mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region
 +++ a/mm/damon/core.c
-@@ -2703,6 +2703,7 @@ static void damos_walk_complete(struct d
- static void damos_walk_cancel(struct damon_ctx *ctx)
- {
- 	struct damos_walk_control *control;
-+	struct damos *s;
+@@ -2790,6 +2790,9 @@ static void damos_apply_scheme(struct da
+ 	}
  
- 	mutex_lock(&ctx->walk_control_lock);
- 	control = ctx->walk_control;
-@@ -2710,6 +2711,9 @@ static void damos_walk_cancel(struct dam
- 
- 	if (!control)
- 		return;
-+
-+	damon_for_each_scheme(s, ctx)
-+		s->walk_completed = false;
- 	control->canceled = true;
- 	complete(&control->completion);
- 	mutex_lock(&ctx->walk_control_lock);
+ 	if (c->ops.apply_scheme) {
++		if (damos_core_filter_out(c, t, r, s))
++			return;
++		sz = damon_sz_region(r);
+ 		if (damos_quota_is_set(quota) &&
+ 				quota->charged_sz + sz > quota->esz) {
+ 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
+@@ -2799,8 +2802,6 @@ static void damos_apply_scheme(struct da
+ 			if (damon_split_region_at(t, r, sz))
+ 				goto update_stat;
+ 		}
+-		if (damos_core_filter_out(c, t, r, s))
+-			return;
+ 		sz = damon_sz_region(r);
+ 		ktime_get_coarse_ts64(&begin);
+ 		trace_damos_before_apply(cidx, sidx, tidx, r, nr_accesses,
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
