@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183267;
-	b=S2gNQ/t8i24IYbw1IMkAOXj1OxRt7P1Z/vWBG6oZ6sDkGfLUOnBpHZkn5c+TtDRw+uay
-	 Ykjv2M8RerPxSIy+iOgeRmU/CwX5GEkk/9i3Iv9MQo80qrRF3tpOxyXhBc/h46BYMEcH8
-	 J9OAkxIWHhFcoSPQwadDgwb3rI0ZiyFlSsNKFAAsZBsqOaI/HGxndB1rpmQ8M5tSTFjr0
-	 SWJfJjFOxruQNINqyxXNnYGTib91TDlQ5pvmKRGR8kHgOTo+O1oj7LarUNC+7xQ2oSSgy
-	 xq2Prm0taEXCmvQKm4xf4nqQESdwtn/3Sc2a5QDfkHfMwhDdDHdjowYaslVyd2z2KUA==
+	t=1796183268;
+	b=MMb9IHCB+hI+pIvm+7UGc4BnSYKl6FJTuiqdYeUZYMOaVqDmaYzMBrJHREejcG6VSmS3
+	 87E0qPif/vCHvvyQTGGtuP2kdYHDKz1VrGzbIO8JVd3UGh3Pnej7g67vj4KKLhwHazjJu
+	 MorP0JJNcSxs6i2fSmzNH7n/074L0VX4wC4F5eZ3BPj5tlxik2fActDi79zWgtkCV8/qh
+	 NvVapVEjos8l5Ipd68/gIQSIOkyOp6rVdTcpYZSdiqXA7B/DXrOadk1Ip7qqHKbWgGBSy
+	 GI1F+2BPyIZLQ0ht3pRSwd3gBHPleoX38FLAUYSSk6lgrWHUM1sCzosp2LgVdDOnOMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183268;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=uZTTVSfPmTnQt77CyVgjCAXCuzxZ37+4UoXLeeaQLn8=;
-	b=mwQOmFWF/KmlqY76P9Od3ht1pId4BvI7uvsShacmWtH3zUA6FS/u6ennxSBLHp/Bs06w
-	 YGhdLh+ALwFRQfAEWkzdk9TiCOlnx27ZCEgKwK6snJN3nMFmhxKImjt9toX5eoiY4Y4Hw
-	 M0lcBHTrBGp6C5qLg1j2kWX0j63y8cpjzdSyzmR8coaMNvIZ8j+0mfCNMyotgDX86EKAS
-	 3zZaVS+H4l+ztxsSVtSgdoaNrNSXxL0ag/QBCiLyNu3ZPsoQRkqEKO+xMecP2jxZzNymG
-	 8agnQI9V6QXjmKIsYsQsmQxIq7XTV2cPTkrMsMIjyOGW6cqRp+R3voiyBhDBuyU+QhQ==
+	bh=4m3c99zjvjjN6zTLOmEEnPnn35wNxMm4FKHKdC2iPbE=;
+	b=opvEChGbaR6Op7X7EwvBEVOFBV9zFMYZQGKBUyrkcekaN9cdfpjHE5xjWStPpDbIrHMC
+	 KhCeNORUqXbkpruVXsMcvuHv+IOw9yOp0WK19k4MVENZXGNnwTHRVQX/g2gWas99+wF+U
+	 aBWXWHp4ogCimnR4H7DHTeZpDHZcFSUVNdHhmb8dFwXhKothVPfm9tjJRxtGY0gLB1Z7N
+	 FWBHAOBjU61spF2sVMKdp3/jOaop2vf6KgxWiSD7XrlYH7U0NlMurlzrSK+/4KMZQwycs
+	 RgoY39i8Rq1mLp9qRBJfgZXlNAZvCjtaS50e2bOnSP25jyQ7IRYl9yEfIfUPs95LvLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="D1/ZyLZR";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=msm7J2p1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E623E606A31A;
-	Wed,  2 Dec 2026 03:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E84606A31A;
+	Wed,  2 Dec 2026 03:47:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D1/ZyLZR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 450FD1F00893;
-	Wed,  2 Dec 2026 03:47:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=msm7J2p1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0EC01F00893;
+	Wed,  2 Dec 2026 03:47:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183266;
-	bh=uZTTVSfPmTnQt77CyVgjCAXCuzxZ37+4UoXLeeaQLn8=;
+	d=linux-foundation.org; s=korg; t=1796183268;
+	bh=4m3c99zjvjjN6zTLOmEEnPnn35wNxMm4FKHKdC2iPbE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=D1/ZyLZRY31hbxVabF/xxbgRSx/4VdKC/GSUpZZPm9vMwnOf/w60fV3WhWwCmcWqh
-	 8hC0sB/mHd55rUSk2yDc2MmpIvRufwlpXLlsaNwZV+xeNhAGuxEWbZDhNGaArq+ucz
-	 76ezx7MofJYipPH+W6MkVSazypPVfSI3KtE9c2Bw=
-Date: Tue, 01 Dec 2026 19:47:45 -0800
+	b=msm7J2p1+y5ZEWdKOsOICRUVDhVfWKsPd1QCi0KZTEWs9bwYaWQUnyleUqs5IIuf9
+	 7CCRerAiJ3fzbdjK/x9m+liTBPcqgsozujeVnYfQ2dcy8d2wVYhw1nLIhSX7qKw8KS
+	 o0/T3VsYKB377aTw4BTvhoAnuSgah04ep9UcXbPo=
+Date: Tue, 01 Dec 2026 19:47:47 -0800
 To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
-	jm5905938@gmail.com,evanfengff@gmail.com,devnexen@gmail.com,
-	akpm@linux-foundation.org
+	devnexen@gmail.com,evanfengff@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261123150049.81317-2-sj@kernel.org>
-References: <20261123150049.81317-2-sj@kernel.org>
-Subject: [merged mm-hotfixes-stable] mm-damon-stat-avoid-32-bit-overflow-in-idle-time-milliseconds.patch removed from -mm tree
-Message-Id: <20261202034746.450FD1F00893@smtp.kernel.org>
+In-Reply-To: <20261123150049.81317-3-sj@kernel.org>
+References: <20261123150049.81317-3-sj@kernel.org>
+Subject: [merged mm-hotfixes-stable] mm-damon-core-fix-damos_walk-hang-with-zero-watermarks-interval.patch removed from -mm tree
+Message-Id: <20261202034747.F0EC01F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,70 +55,85 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/stat: avoid 32-bit overflow in idle time milliseconds
+     Subject: mm/damon/core: fix damos_walk() hang with zero watermarks interval
 has been removed from the -mm tree.  Its filename was
-     mm-damon-stat-avoid-32-bit-overflow-in-idle-time-milliseconds.patch
+     mm-damon-core-fix-damos_walk-hang-with-zero-watermarks-interval.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: David Carlier <devnexen@gmail.com>
-Subject: mm/damon/stat: avoid 32-bit overflow in idle time milliseconds
-Date: Mon, 23 Nov 2026 07:00:46 -0800
+From: Yifan Feng <evanfengff@gmail.com>
+Subject: mm/damon/core: fix damos_walk() hang with zero watermarks interval
+Date: Mon, 23 Nov 2026 07:00:47 -0800
 
-Patch series "mm/damon: three fixes for idle_time overflow and damos_walk()
-hang".
+kdamond_wait_activation() cancels damos_walk() requests while all
+schemes are deactivated by their watermarks.  But it returns without
+waiting when the watermarks check interval of a deactivated scheme is
+zero, which is the default of the DAMON sysfs interface.  The kdamond
+main loop then runs with all schemes deactivated.
 
-Avoid 32-bit overflow of idle time calculation in DAMON_STAT, via
-patch 1 from David Carlier.  Fix a damos_walk() hang that can happen
-under certain watermarks setup and a watermarks commit internal state
-overwrite issue, via patches 2 and 3 from Yifan Feng.
+In that state, kdamond_apply_schemes() finds no scheme to apply and
+returns before it calls damos_walk_complete().  The walk request is
+neither completed nor cancelled, so damos_walk() waits until the
+watermarks activate a scheme again, possibly forever.
 
-This is a batched reposting of separately posted and reviewed patches
-for being merged into the mm.git.  Refer to changelog on each patch for
-changes that were made before this reposting.
+For example, with a scheme that has the free_mem_rate metric, zero
+interval_us and a high watermark below the current free memory rate,
+writing update_schemes_tried_regions to the kdamond state file never
+returns and cannot be killed.  The writer holds damon_sysfs_lock, so all
+other DAMON sysfs writes including "off" fail with -EBUSY meanwhile.
 
+Cancel the walk request in kdamond_apply_schemes() when no scheme is
+activated, as kdamond_wait_activation() does for a non-zero interval.
 
-This patch (of 3):
-
-On 32-bit, the region idle time in microseconds is computed in a long
-before the division to milliseconds. It wraps once a region has been
-idle for about 36 minutes regardless of the intervals, so the cold end
-of memory_idle_ms_percentiles reports wrong values with flipped signs.
-
-Do the multiplication in 64 bits and divide with div_s64() so the sign
-of recently accessed regions is kept.
-
-Link: https://lore.kernel.org/20261123150049.81317-1-sj@kernel.org
-Link: https://patch.msgid.link/20261123150049.81317-2-sj@kernel.org
-Fixes: e5d2585d9e85 ("mm/damon/stat: calculate and expose idle time percentiles")
-Signed-off-by: David Carlier <devnexen@gmail.com>
+Link: https://patch.msgid.link/20261123150049.81317-3-sj@kernel.org
+Link: https://lore.kernel.org/20261121025626.75981-1-evanfengff@gmail.com
+Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: SJ Park <sj@kernel.org>
 Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Aveline Noir <jm5905938@gmail.com>
-Cc: Yifan Feng <evanfengff@gmail.com>
-Cc: <stable@vger.kernel.org>
+Cc: David Carlier <devnexen@gmail.com>
+Cc: <stable@vger.kernel.org> # 6.14.x
 
- mm/damon/stat.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/damon/core.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
---- a/mm/damon/stat.c~mm-damon-stat-avoid-32-bit-overflow-in-idle-time-milliseconds
-+++ a/mm/damon/stat.c
-@@ -129,8 +129,8 @@ static void damon_stat_set_idletime_perc
- 		accounted_bytes += region->ar.end - region->ar.start;
- 		while (next_percentile <= accounted_bytes * 100 / total_sz)
- 			memory_idle_ms_percentiles[next_percentile++] =
--				damon_stat_idletime(region) *
--				(long)c->attrs.aggr_interval / USEC_PER_MSEC;
-+				div_s64((s64)damon_stat_idletime(region) *
-+				c->attrs.aggr_interval, USEC_PER_MSEC);
+--- a/mm/damon/core.c~mm-damon-core-fix-damos_walk-hang-with-zero-watermarks-interval
++++ a/mm/damon/core.c
+@@ -3492,9 +3492,13 @@ static noinline_for_stack void kdamond_a
+ 	struct damon_target *t;
+ 	struct damos *s;
+ 	bool has_schemes_to_apply = false;
++	bool has_activated_schemes = false;
+ 	unsigned long max_region_sz;
+ 
+ 	damon_for_each_scheme(s, c) {
++		if (s->wmarks.activated)
++			has_activated_schemes = true;
++
+ 		if (time_before(c->passed_sample_intervals, s->next_apply_sis))
+ 			continue;
+ 
+@@ -3506,8 +3510,12 @@ static noinline_for_stack void kdamond_a
+ 		damos_adjust_quota(c, s);
  	}
- 	kfree(sorted_regions);
- }
+ 
+-	if (!has_schemes_to_apply)
++	if (!has_schemes_to_apply) {
++		/* The walk cannot be completed while no scheme is activated */
++		if (!has_activated_schemes)
++			damos_walk_cancel(c);
+ 		return;
++	}
+ 
+ 	max_region_sz = damon_region_sz_limit(c);
+ 	mutex_lock(&c->walk_control_lock);
 _
 
-Patches currently in -mm which might be from devnexen@gmail.com are
+Patches currently in -mm which might be from evanfengff@gmail.com are
 
+tools-mm-page_owner_sort-fix-slab-allocator-labelling.patch
 
