@@ -1,49 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244702;
-	b=mRXP89KOgHyuev996qqPtGE8WY9Ng9NblEGXfQQRGzw0g3qjmaK2buBg2syi2Capqa1l
-	 EVRjlcjB74cR4ZXvJGMPEBnsjcF9WV9fVLf4O3aGftzVYgGesS6utdcVhrY5fJb90E9TU
-	 RbY9JmiJlVAEg9h5p6WHh4rI1hA4wduQJJZJai91A7h8c/us6bC28g5A2snckdYwgQw4C
-	 pFE9Y+OX1NO+rKc/0cxDiSSvWw1HAb3XCPuQvbt926NyIzd5r1bWC/PpCABD14SuYEQB2
-	 22lUaKcRvGtCXayVCrCDQkm4mKILF4OyDtP1oKNCkxLL1eGq7tqhpuIpUkfxO1UIjJg==
+	t=1796248456;
+	b=ALsaNZDc1bMmbRZ7YZwcIvXYEcH7ptY2skd7AAa3pEnzLW1tAyZyqVr/G/kppAw2eAYa
+	 wulcdWSGzJoybLmIVE6jw9KjT8gU4yQtZN28jIQfFrVXPvRjkO1nA+n0ZfQgrnBgAOjqw
+	 FBEf3Hrff3KROkJB4xM9/kyRcm/Ewy6X2VPrgFnym4pWnMMFIKdNRKx8YqXure5e28tHM
+	 aUpzHsfg800xUF8L1vW0xkJI5yaNZHbhHm8x9kXE7UgEq/3Bnym9f3R11X8I5yhvgpYB5
+	 GY77cumK3I662G2IdQ20vnl27g3YYSfG9atvJ2UxNDiyoIkQSNvP4iBGcvvUkQMCd5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248456;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=RDmDgnmwUn4NAXyK/pjuj4Hyi8Cn37OCIjQydre0FYI=;
-	b=bsT5Bm8SKqvSA5hjGoCVxfQw/U8AQ3UjnIwKE+d7e8SbfnBO7GpD/pkRgv7Kj2BwUegT
-	 5gkwEJjfVnNz5wtrKwblIaQFg0kw6YUiRrQ4l61I/XXTDbi+XSbgDGSJ6xiSALCxpj1ls
-	 6DMoQIcb/F5JNAIooj5gf4fEaaS4jADZz83QbTN+j1lGznA/asee6ElPKoXZDP1NEKbdw
-	 4thGgh605TBEIMxkp+M3Q+aT2Ukpnl3m3U0CBuyDsyf81aO1SgfJhjvPHiyp5KeQggj+U
-	 ESLF8DbeL+YHB1kFZl4H8Tkd2eLOLrbtumgJXKDEFZWQfzWOOuEJzDFYuvf6qtZGmHg==
+	bh=rvcxcrEXQAog8wIAno5xU7fbGzzdSA15iWpRZOE/y4U=;
+	b=yoOpdwXi7BdPy/8ak1gPE9ykuMGAPcllKa6cQExVYZy5JEpT6sg4K922Cx48lCjqc88m
+	 pbPl4AazCE7pafeC4ISQ/qg9b4DoK2KBikpV7NlpECIpMcxuOIulyGnMSJg3tVjUi/qAB
+	 V2bYME7c5/QRCYpaqpOGbZGK19sIq6k5G1pT9M3DdKPJ+MuLzrdSOVCyBSNCi7SXsRlll
+	 7L1EFr6gEjT1ySn9lVFr8mMQcRqxG9ZDtyKa1z9sP5VBXqgql1JVqtWcF5WNAJg2SNklt
+	 dexOWSokFQLaLpNFkI1/t6TJoADFg/4u003jt5io1+mDM5iNzJqxG0HjTuo4dTeNj7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AkLyDRqo;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Sn3EfLcz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B47606A322
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 20:51:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C89AB606A322
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 21:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AkLyDRqo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7F0F1F000C1;
-	Wed,  2 Dec 2026 20:51:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Sn3EfLcz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48AA11F000C1;
+	Wed,  2 Dec 2026 21:54:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796244701;
-	bh=RDmDgnmwUn4NAXyK/pjuj4Hyi8Cn37OCIjQydre0FYI=;
+	d=linux-foundation.org; s=korg; t=1796248456;
+	bh=rvcxcrEXQAog8wIAno5xU7fbGzzdSA15iWpRZOE/y4U=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=AkLyDRqolwcoF7lq0gF1JKa9FiseSnK/6XMyAjEx33BFG5R+RwFt2buHFiIxbRFfh
-	 lXEXhfw1Uuys9PP+x/QTLsMwke9EOdkWFTU6zOMfwLrCAQ2FXpjHe+QxxWBWleYRf6
-	 gZNnzWeL50vuZHP9CesAMWNyAGamPIvjh5kXdu7M=
-Date: Wed, 02 Dec 2026 12:51:41 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,mhocko@suse.com,
-	liam@infradead.org,david@kernel.org,rppt@kernel.org,akpm@linux-foundation.org
+	b=Sn3EfLczuY/2bX/aNciWuekBsKYGB3Vd5BAcKmKTpfrpikxr9AAU/hnj8Gf0ZRVjY
+	 eoBIK2R7kZwfN0TpDZu/ap13O27Ejx8oPEsqOO9ALvhQv/OyobLMHAqLmqFPxA/UOL
+	 uikGulebW+tYKg18prAbRIG8PsJkvNOnDdta43ag=
+Date: Wed, 02 Dec 2026 13:54:15 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
+	surenb@google.com,sj@kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
+	hannes@cmpxchg.org,brendan.jackman@linux.dev,harry@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202113910.1412130-1-rppt@kernel.org>
-References: <20261202113910.1412130-1-rppt@kernel.org>
-Subject: + mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch added to mm-new branch
-Message-Id: <20261202205141.A7F0F1F000C1@smtp.kernel.org>
+In-Reply-To: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-1-afaab853ab3a@kernel.org>
+References: <20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-1-afaab853ab3a@kernel.org>
+Subject: + maintainers-add-myself-as-reviewer-for-the-page-allocator.patch added to mm-hotfixes-unstable branch
+Message-Id: <20261202215416.48AA11F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,26 +58,15 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/cma: fix handling of free ranges that cross 4G for multi-range areas
-has been added to the -mm mm-new branch.  Its filename is
-     mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch
+     Subject: MAINTAINERS: add Harry as reviewer for the page allocator
+has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
+     maintainers-add-myself-as-reviewer-for-the-page-allocator.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/maintainers-add-myself-as-reviewer-for-the-page-allocator.patch
 
-This patch will later appear in the mm-new branch at
+This patch will later appear in the mm-hotfixes-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -89,91 +81,57 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: mm/cma: fix handling of free ranges that cross 4G for multi-range areas
-Date: Wed, 02 Dec 2026 13:39:09 +0200
+From: "Harry Yoo (Meta)" <harry@kernel.org>
+Subject: MAINTAINERS: add Harry as reviewer for the page allocator
+Date: Tue, 01 Dec 2026 16:04:18 +0000
 
-Multi-range CMA areas are placed only above 4G.  cma_find_free_range()
-enforces this by skipping free ranges that start below 4G, including the
-ranges that cross 4G.
+Patch series "page_alloc,memcg: add myself as reviewer".
 
-On systems where RAM is contiguous across 4G, like QEMU arm64 virt
-machines with more than 3G of RAM, the largest free range of a node may
-cross 4G.  When hugetlb_cma falls back to a multi-range area, it cannot
-use any part of that range and the reservation fails if the remaining
-ranges are too small.
+Looks like I have decent amount of interest (both personally, and at
+work) and some grasp of the page allocator and the cgroup memory
+controller.
 
-Use the part of such ranges above 4G instead of skipping them.
+Let me add myself as a reviewer to help reduce the burden of reviewing
+them. I'm pretty sure I can't review everything as my capacity could
+easily be saturated but guess I should to keep trying ;-)
 
-Comparing a phys_addr_t with SZ_4G causes warnings on 32-bit builds, so
-make cma_find_free_range() a stub that returns 0.
 
-Link: https://patch.msgid.link/20261202113910.1412130-1-rppt@kernel.org
-Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+This patch (of 2):
+
+Add Harry to MEMORY MANAGEMENT - PAGE ALLOCATOR.
+
+Link: https://lore.kernel.org/20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-0-afaab853ab3a@kernel.org
+Link: https://patch.msgid.link/20261201-add-myself-as-a-reviewer-for-the-page-allocator-and-memcg-v1-1-afaab853ab3a@kernel.org
+Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-59c2cbb5-4dcf-49a5-90c2-72f5b734d510
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
+Acked-by: SJ Park <sj@kernel.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Brendan Jackman <brendan.jackman@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
 
- mm/cma.c |   17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ MAINTAINERS |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/cma.c~mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas
-+++ a/mm/cma.c
-@@ -504,6 +504,7 @@ static int __init __cma_declare_contiguo
-  * Find the largest free range above 4G that can hold a part of a multi-range
-  * CMA area.
-  */
-+#ifdef CONFIG_PHYS_ADDR_T_64BIT
- static phys_addr_t __init cma_find_free_range(phys_addr_t align,
- 		phys_addr_t size_align, int nid, phys_addr_t *basep)
- {
-@@ -511,13 +512,9 @@ static phys_addr_t __init cma_find_free_
- 	phys_addr_t max = 0;
- 	u64 i;
- 
--	/* no point searching if the system can't address above 4G */
--	if (!IS_ENABLED(CONFIG_PHYS_ADDR_T_64BIT))
--		return 0;
--
- 	for_each_free_mem_range(i, nid, MEMBLOCK_NONE, &start, &end, NULL) {
--		if (!upper_32_bits(start))
--			continue;
-+		if (start < SZ_4G)
-+			start = SZ_4G;
- 
- 		start = ALIGN(start, align);
- 		if (start >= end)
-@@ -532,6 +529,14 @@ static phys_addr_t __init cma_find_free_
- 
- 	return max;
- }
-+#else
-+/* no point searching if the system can't address above 4G */
-+static inline phys_addr_t __init cma_find_free_range(phys_addr_t align,
-+		phys_addr_t size_align, int nid, phys_addr_t *basep)
-+{
-+	return 0;
-+}
-+#endif /* CONFIG_PHYS_ADDR_T_64BIT */
- 
- static int __init cma_range_cmp(const void *a, const void *b)
- {
+--- a/MAINTAINERS~maintainers-add-myself-as-reviewer-for-the-page-allocator
++++ a/MAINTAINERS
+@@ -17763,6 +17763,7 @@ R:	Suren Baghdasaryan <surenb@google.com
+ R:	Michal Hocko <mhocko@suse.com>
+ R:	Brendan Jackman <brendan.jackman@linux.dev>
+ R:	Zi Yan <ziy@nvidia.com>
++R:	Harry Yoo <harry@kernel.org>
+ L:	linux-mm@kvack.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/page_alloc.git page_alloc/for-next
 _
 
-Patches currently in -mm which might be from rppt@kernel.org are
+Patches currently in -mm which might be from harry@kernel.org are
 
-mm-cma-simplify-cma_declare_contiguous_multi.patch
-mm-fake-numa-fix-leak-of-the-distance-table-copy-on-errors.patch
-mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch
-mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch
-hibernation-make-swsusp_page-helpers-static.patch
-hibernation-ensure-secretmem-pages-dont-reach-a-snapshot.patch
-hibernate-handle-potential-errors-in-hibernate_mapunmap_page.patch
-hibernation-kfence-explicitly-map-unmap-kfence-pages.patch
-hibernation-make-hibernation-unavailable-when-debug_pagealloc-is-on.patch
+maintainers-add-myself-as-reviewer-for-the-page-allocator.patch
+maintainers-add-myself-as-reviewer-for-memcg.patch
 
