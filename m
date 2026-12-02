@@ -1,50 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183280;
-	b=merxvB8LKRo4ufyJ0uDsHnsZmpMVO8OdQF6pBkXi3QGMul35vo5UNQ2b7rDWG4BEGAw0
-	 FxhI4iNqgmEYUJuEbiYkirZlZPBkZ19N5m32RRsbDYP1uxgeWVSg5SDfwxc7Jigzz91Qz
-	 1E8/iifgFc41ZkZMfq3pNshT5IiMf+2AsgEMSeztJCc5R2f1NbMioRWzwE45p9fDhWj2+
-	 E2wP0uVCvBDD9Ll9pbcQWtS+9XApLesLeB6lPLnOnlgalDFYztBpD/+YJsBwNf7FrhoGk
-	 SAOV6Za1Hm9dosxOyb+ce+xr33RJq8uFpnSTyLaJpBLCRGT0KxjngDwnmB6rXVpYQmA==
+	t=1796183287;
+	b=QPzpwIMUbJp+16/uE2U/l7OIA2HqeZ3LbCiAlWsm0uFhFhlwAvarrAwgvNAOW9q3nd1K
+	 dzdZdez7m3xNsQtVuaF7Szsk1scU4PDJP32PAR9N/raJsSxY7RD9ZaGDPq2AzykdftYwj
+	 lXJRCMoHC/6bQ2PH6caZ4wGj5hE7cg9yhtLFhT1IyzZDyrUn3SGbE36hyKzPXHbAOO5mu
+	 bkyIIoaemHoiUxvH6hfzZFpbZlZaIGyGO0M3bfcQuk7p7csn9if6CI15DGj1Kyyo6jd/a
+	 tQBnPcq7j9xBWZtCgXq4aZtXd+hlEEpWPQmR6Lm9SGL/kTQ4C3i1aJcURH8OzFKwoMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183287;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/X87We1ZN82e1jH8eR0lRfP0fZLS6VzsK57zxJ8EuPM=;
-	b=fILXuOOq45ykRuVSPCvcqJknka0Fu0By5bMz7EEEYCF8ZNkXFGOIfeUa4fmE5HAUqZRm
-	 QVFXpL7HckJO4Ca9cPgEYfM+1KLG0HfFURnwCy3SK1pp/Sd9YrRRLBpJMUl86OdyLOiMY
-	 naP+GxJ9uuA2WlTGMBfqKpDma1A4fhrQTA7xckI4Qll6KVhxST9QNyFXoVFoMiZF4pYIl
-	 9EbEiwqJ+dFwoBaKVO6XRR9YyeEpOQRxLr9i96MPlOYEL6EyExXopDIZ4R6K2cZprpPKW
-	 8h4wjCvYvcA5UG0d7ER5chg9rNsrC4gXq8YprM6O7jbMUDLQY6vZ/JerbQudf3FFtpA==
+	bh=GMkyDtB7RTuPJw/Q2iDW4v7xqbDNyrfmWNoO+Q2tOPQ=;
+	b=Vwz5AejFqM3KtBr9JEkJ/R55HlVoYQ5qsJ4shkreIadyK9clLnU8SjGoQvOtPEE3vlN8
+	 BgSIJ8ynPf4H+vd8Y5NOnhQhqqu+llReXfk/vaGKPtM34BpteXIWM5RPxl/Z4WmVUza5V
+	 h7bduMGNyCeuWyqSiBRt/0trmSLf1ECJTpij7XaJr5SBcCiCZVAlaRarsQjyv4VsAL8E5
+	 4hH0D35DhTzu9fNUq7SXYuuVHTZdpl8QYjKqKD0M3rHGvx0CQreBpz/0DVj6SIlvTcIho
+	 igRlhrraei2w2Vq7whp1gm+Yzk7a+XKTJRs8puv/zP3yz4dEezdhoste/ey7pwx5vtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bk8cIuO7;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TqUgUQzu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED01606A325;
-	Wed,  2 Dec 2026 03:48:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C0E606A322
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 03:48:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bk8cIuO7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B31E1F00899;
-	Wed,  2 Dec 2026 03:48:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TqUgUQzu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07EE1F00896;
+	Wed,  2 Dec 2026 03:48:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183280;
-	bh=/X87We1ZN82e1jH8eR0lRfP0fZLS6VzsK57zxJ8EuPM=;
+	d=linux-foundation.org; s=korg; t=1796183286;
+	bh=GMkyDtB7RTuPJw/Q2iDW4v7xqbDNyrfmWNoO+Q2tOPQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=bk8cIuO7Do7GHtPIgwillWRPdOMMZ6ufXGBRviR2fc60aqfWheJgnJLx7BVfhF0/D
-	 H0b5J6kCN6LReAFavuxcRjDbhB2YpvkWWTlkgWHyyB33Im+jwEcvKkx5laIaKY3NNR
-	 Esjfq1feb+VS56O+zNlTNtRkMsLHQReJm8xGQFKo=
-Date: Tue, 01 Dec 2026 19:47:59 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,liuye@kylinos.cn,
-	lirongqing@baidu.com,hdanton@sina.com,dev.jain@arm.com,bhe@redhat.com,
-	urezki@gmail.com,akpm@linux-foundation.org
+	b=TqUgUQzuOt8iTcTPbQW2w6htL4qbmNugLdGE1cXUBiGr5NiQ0yKlOX0nOAoaiWmDw
+	 teGMFnmmoW8a8r7QdfS2ZyQtCnWlwl/IzoCvpBFeusw91Hsnfbq1C7HerttmdYUjCl
+	 5AJHVoMcJ3xoidVXhGExD3N9dxY2ttOXa1DwSSPg=
+Date: Tue, 01 Dec 2026 19:48:06 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
+	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
+	skhan@linuxfoundation.org,shy828301@gmail.com,shakeel.butt@linux.dev,
+	sasha.levin@oracle.com,rppt@kernel.org,rientjes@google.com,riel@surriel.com,
+	rdunlap@infradead.org,rakie.kim@sk.com,pfalcato@suse.de,osalvador@suse.de,
+	osalvador@kernel.org,nao.horiguchi@gmail.com,muchun.song@linux.dev,
+	mhocko@suse.cz,mhocko@suse.com,mel@csn.ul.ie,matthew.brost@intel.com,
+	mason@kernel.org,luojiajun3@huawei.com,ljs@kernel.org,
+	liwanp@linux.vnet.ibm.com,lihongfu@kylinos.cn,liam@infradead.org,
+	lance.yang@linux.dev,kraxel@redhat.com,kenneth.w.chen@intel.com,
+	kas@kernel.org,kamezawa.hiroyu@jp.fujitsu.com,jthoughton@google.com,
+	joshua.hahnjy@gmail.com,josef@toxicpanda.com,joern@logfs.org,
+	jinmengzhou22@gmail.com,jiaqiyan@google.com,jgg@ziepe.ca,jannh@google.com,
+	hughd@google.com,harry@kernel.org,guillaume@morinfr.org,gourry@gourry.net,
+	dave.mccracken@oracle.com,corbet@lwn.net,byungchul@sk.com,
+	baolin.wang@linux.alibaba.com,apw@shadowen.org,apopple@nvidia.com,
+	aneesh.kumar@linux.vnet.ibm.com,ak@linux.intel.com,airlied@redhat.com,
+	agl@us.ibm.com,ackerleytng@google.com,aarcange@redhat.com,4ncienth@gmail.com,
+	david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20260905152717.11711-1-urezki@gmail.com>
-References: <20260905152717.11711-1-urezki@gmail.com>
-Subject: [merged mm-hotfixes-stable] mm-vmalloc-use-dedicated-unbound-workqueues-for-vmap-drain.patch removed from -mm tree
-Message-Id: <20261202034800.5B31E1F00899@smtp.kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org>
+Subject: [merged mm-hotfixes-stable] mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent.patch removed from -mm tree
+Message-Id: <20261202034806.C07EE1F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,203 +72,180 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmalloc: use dedicated unbound workqueues for vmap drain
+     Subject: mm/hugetlb: charge the copy made at fork to the parent
 has been removed from the -mm tree.  Its filename was
-     mm-vmalloc-use-dedicated-unbound-workqueues-for-vmap-drain.patch
+     mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
-Subject: mm/vmalloc: use dedicated unbound workqueues for vmap drain
-Date: Sat, 5 Sep 2026 17:27:17 +0200
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: mm/hugetlb: charge the copy made at fork to the parent
+Date: Wed, 25 Nov 2026 23:32:59 +0100
 
-drain_vmap_area_work() function can take >10ms to complete when there are
-many accumulated vmap areas in a system with high CPU count, causing
-workqueue watchdog warnings when run via schedule_work():
+When copying page tables during fork(), the child is not yet assigned to
+the right memcg.  When copying possibly pinned anon hugetlb folios, we
+must charge them to the parent's memcg, otherwise we can end up allocating
+more hugetlb folios than allowed.
 
-  workqueue: drain_vmap_area_work hogged CPU for >10000us
+Let's fix it by charging the copy to the parent's mm, like we do when
+copying small folios in copy_present_page(), introducing a new helper
+function alloc_hugetlb_folio_for_fork().
 
-Move the top-level drain work to a dedicated WQ_UNBOUND workqueue so the
-scheduler can run this background work on any available CPU, improving
-responsiveness.  Use the WQ_MEM_RECLAIM to ensure forward progress under
-memory pressure.
-
-Move purge helpers to separate WQ_UNBOUND | WQ_MEM_RECLAIM workqueue. 
-This allows drain_vmap_work to wait for helpers completion without
-creating dependency on the same rescuer thread and avoid a potential
-parent/child deadlock.
-
-Simplify purge helper scheduling by removing cpumask-based iteration to
-iterating directly over vmap nodes checking work_queued state.
-
-Link: https://patch.msgid.link/20260905152717.11711-1-urezki@gmail.com
-Fixes: 72210662c5a2 ("mm: vmalloc: offload free_vmap_area_lock lock")
-Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Link: https://lore.kernel.org/20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org
+Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org
+Fixes: c2deb1356d82 ("mm/hugetlb: charge folios to the target mm's memcg")
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Li RongQing <lirongqing@baidu.com>
-Closes: https://lore.kernel.org/all/20260319074307.2325-1-lirongqing@baidu.com/
-Reviewed-by: Baoquan He <bhe@redhat.com>
-Reviewed-by: Ye Liu <liuye@kylinos.cn>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Hillf Danton <hdanton@sina.com>
-Cc: <stable@vger.kernel.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Acked-by: Michal Hocko <mhocko@suse.com>
+Tested-by: Hongfu Li <lihongfu@kylinos.cn>
+  Link: https://lore.kernel.org/5dc5ea66-ba09-48d3-8c72-bcc5c141b6d9@kylinos.cn
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Mel Gorman <mel@csn.ul.ie>
+Cc: Dave McCracken <dave.mccracken@oracle.com>
+Cc: Andy Whitcroft <apw@shadowen.org>
+Cc: Adam Litke <agl@us.ibm.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: James Houghton <jthoughton@google.com>
+Cc: Yang Shi <shy828301@gmail.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Rakie Kim <rakie.kim@sk.com>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Wanpeng Li <liwanp@linux.vnet.ibm.com>
+Cc: Andi Kleen <ak@linux.intel.com>
+Cc: Kenneth W Chen <kenneth.w.chen@intel.com>
+Cc: David Rientjes <rientjes@google.com>
+Cc: Joern Engel <joern@logfs.org>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Michal Hocko <mhocko@suse.cz>
+Cc: Aneesh Kumar K.V <aneesh.kumar@linux.vnet.ibm.com>
+Cc: KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Sasha Levin <sasha.levin@oracle.com>
+Cc: Guillaume Morin <guillaume@morinfr.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: luojiajun <luojiajun3@huawei.com>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Daehyeon Ko <4ncienth@gmail.com>
+Cc: Ackerley Tng <ackerleytng@google.com>
+Cc: Jiaqi Yan <jiaqiyan@google.com>
 
- mm/vmalloc.c |   79 ++++++++++++++++++++++++++++++++-----------------
- 1 file changed, 52 insertions(+), 27 deletions(-)
+ mm/hugetlb.c |   26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
---- a/mm/vmalloc.c~mm-vmalloc-use-dedicated-unbound-workqueues-for-vmap-drain
-+++ a/mm/vmalloc.c
-@@ -978,6 +978,7 @@ static struct vmap_node {
- 	struct list_head purge_list;
- 	struct work_struct purge_work;
- 	unsigned long nr_purged;
-+	bool work_queued;
- } single;
- 
- /*
-@@ -1096,6 +1097,8 @@ static void reclaim_and_purge_vmap_areas
- static BLOCKING_NOTIFIER_HEAD(vmap_notify_list);
- static void drain_vmap_area_work(struct work_struct *work);
- static DECLARE_WORK(drain_vmap_work, drain_vmap_area_work);
-+static struct workqueue_struct *drain_vmap_helpers_wq;
-+static struct workqueue_struct *drain_vmap_wq;
- 
- static __cacheline_aligned_in_smp atomic_long_t vmap_lazy_nr;
- 
-@@ -2357,6 +2360,16 @@ static void purge_vmap_node(struct work_
- 	reclaim_list_global(&local_list);
- }
- 
-+static bool
-+schedule_drain_vmap_work(struct workqueue_struct *wq,
-+		struct work_struct *work)
-+{
-+	if (wq)
-+		return queue_work(wq, work);
-+
-+	return false;
-+}
-+
- /*
-  * Purges all lazily-freed vmap areas.
+--- a/mm/hugetlb.c~mm-hugetlb-charge-the-copy-made-at-fork-to-the-parent
++++ a/mm/hugetlb.c
+@@ -3005,8 +3005,9 @@ typedef enum {
+  * allocation).  New call sites should (probably) never set it to true!!
+  * When it's set, the allocation will bypass all vma level reservations.
   */
-@@ -2364,19 +2377,12 @@ static bool __purge_vmap_area_lazy(unsig
- 		bool full_pool_decay)
+-struct folio *alloc_hugetlb_folio(struct vm_area_struct *vma,
+-				    unsigned long addr, bool cow_from_owner)
++static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
++		unsigned long addr, bool cow_from_owner,
++		struct mm_struct *memcg_mm)
  {
- 	unsigned long nr_purged_areas = 0;
-+	unsigned int nr_purge_nodes = 0;
- 	unsigned int nr_purge_helpers;
--	static cpumask_t purge_nodes;
--	unsigned int nr_purge_nodes;
- 	struct vmap_node *vn;
--	int i;
+ 	struct hugepage_subpool *spool = subpool_vma(vma);
+ 	struct hstate *h = hstate_vma(vma);
+@@ -3089,7 +3090,7 @@ struct folio *alloc_hugetlb_folio(struct
+ 		.nodemask = nodemask,
+ 	};
  
- 	lockdep_assert_held(&vmap_purge_lock);
+-	folio = hugetlb_alloc_folio(h, &mpoli, vma->vm_mm, alloc_flags);
++	folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
  
--	/*
--	 * Use cpumask to mark which node has to be processed.
--	 */
--	purge_nodes = CPU_MASK_NONE;
--
- 	for_each_vmap_node(vn) {
- 		INIT_LIST_HEAD(&vn->purge_list);
- 		vn->skip_populate = full_pool_decay;
-@@ -2396,10 +2402,9 @@ static bool __purge_vmap_area_lazy(unsig
- 		end = max(end, list_last_entry(&vn->purge_list,
- 			struct vmap_area, list)->va_end);
+ 	mpol_cond_put(mpol);
  
--		cpumask_set_cpu(node_to_id(vn), &purge_nodes);
-+		nr_purge_nodes++;
- 	}
- 
--	nr_purge_nodes = cpumask_weight(&purge_nodes);
- 	if (nr_purge_nodes > 0) {
- 		flush_tlb_kernel_range(start, end);
- 
-@@ -2407,29 +2412,31 @@ static bool __purge_vmap_area_lazy(unsig
- 		nr_purge_helpers = atomic_long_read(&vmap_lazy_nr) / lazy_max_pages();
- 		nr_purge_helpers = clamp(nr_purge_helpers, 1U, nr_purge_nodes) - 1;
- 
--		for_each_cpu(i, &purge_nodes) {
--			vn = &vmap_nodes[i];
-+		for_each_vmap_node(vn) {
-+			vn->work_queued = false;
-+
-+			if (list_empty(&vn->purge_list))
-+				continue;
- 
- 			if (nr_purge_helpers > 0) {
- 				INIT_WORK(&vn->purge_work, purge_vmap_node);
-+				vn->work_queued = schedule_drain_vmap_work(
-+					READ_ONCE(drain_vmap_helpers_wq), &vn->purge_work);
- 
--				if (cpumask_test_cpu(i, cpu_online_mask))
--					schedule_work_on(i, &vn->purge_work);
--				else
--					schedule_work(&vn->purge_work);
--
--				nr_purge_helpers--;
--			} else {
--				vn->purge_work.func = NULL;
--				purge_vmap_node(&vn->purge_work);
--				nr_purged_areas += vn->nr_purged;
-+				if (vn->work_queued) {
-+					nr_purge_helpers--;
-+					continue;
-+				}
- 			}
--		}
- 
--		for_each_cpu(i, &purge_nodes) {
--			vn = &vmap_nodes[i];
-+			/* Sync path. Process locally. */
-+			purge_vmap_node(&vn->purge_work);
-+			nr_purged_areas += vn->nr_purged;
-+		}
- 
--			if (vn->purge_work.func) {
-+		/* Wait for completion if queued any. */
-+		for_each_vmap_node(vn) {
-+			if (vn->work_queued) {
- 				flush_work(&vn->purge_work);
- 				nr_purged_areas += vn->nr_purged;
- 			}
-@@ -2493,7 +2500,8 @@ static void free_vmap_area_noflush(struc
- 
- 	/* After this point, we may free va at any time */
- 	if (unlikely(nr_lazy > nr_lazy_max))
--		schedule_work(&drain_vmap_work);
-+		schedule_drain_vmap_work(READ_ONCE(drain_vmap_wq),
-+			&drain_vmap_work);
+@@ -3143,6 +3144,23 @@ out_end_reservation:
+ 	return ERR_PTR(ret);
  }
  
- /*
-@@ -5639,3 +5647,20 @@ void __init vmalloc_init(void)
- 	vmap_node_shrinker->scan_objects = vmap_node_shrink_scan;
- 	shrinker_register(vmap_node_shrinker);
- }
-+
-+static int __init vmalloc_init_workqueue(void)
++struct folio *alloc_hugetlb_folio(struct vm_area_struct *vma,
++		unsigned long addr, bool cow_from_owner)
 +{
-+	struct workqueue_struct *drain_wq, *helpers_wq;
-+	unsigned int flags = WQ_UNBOUND | WQ_MEM_RECLAIM;
-+
-+	drain_wq = alloc_workqueue("vmap_drain", flags, 0);
-+	WARN_ON_ONCE(drain_wq == NULL);
-+	WRITE_ONCE(drain_vmap_wq, drain_wq);
-+
-+	helpers_wq = alloc_workqueue("vmap_drain_helpers", flags, 0);
-+	WARN_ON_ONCE(helpers_wq == NULL);
-+	WRITE_ONCE(drain_vmap_helpers_wq, helpers_wq);
-+
-+	return 0;
++	return __alloc_hugetlb_folio(vma, addr, cow_from_owner, vma->vm_mm);
 +}
-+early_initcall(vmalloc_init_workqueue);
++
++/*
++ * Allocate a folio for a copy in the child VMA during fork(), charged to the
++ * parent's mm: the child is not in its memory cgroup yet.
++ */
++static struct folio *alloc_hugetlb_folio_for_fork(struct vm_area_struct *dst_vma,
++		unsigned long addr, struct mm_struct *src_mm)
++{
++	return __alloc_hugetlb_folio(dst_vma, addr, /* cow_from_owner = */ false,
++				     src_mm);
++}
++
+ static __init void *alloc_bootmem(struct hstate *h, int nid, bool node_exact)
+ {
+ 	if (hugetlb_early_cma(h))
+@@ -5081,7 +5099,7 @@ again:
+ 				spin_unlock(src_ptl);
+ 				spin_unlock(dst_ptl);
+ 				/* Do not use reserve as it's private owned */
+-				new_folio = alloc_hugetlb_folio(dst_vma, addr, false);
++				new_folio = alloc_hugetlb_folio_for_fork(dst_vma, addr, src);
+ 				if (IS_ERR(new_folio)) {
+ 					folio_put(pte_folio);
+ 					ret = PTR_ERR(new_folio);
 _
 
-Patches currently in -mm which might be from urezki@gmail.com are
+Patches currently in -mm which might be from david@kernel.org are
 
-mm-vmalloc-bail-out-if-in-softirq-context.patch
+mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
+mm-userfaultfd-prevent-poison-marker-loss.patch
+mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
+mm-hugetlb-account-temporary-folios-separately.patch
+mm-hugetlb-account-temporary-folios-separately-fix.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
+mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
+mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+mm-userfaultfd-reject-dax-mappings.patch
+mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
+mm-memfd-mark-new-hugetlb-folios-migratable.patch
+mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
+hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
+mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
 
