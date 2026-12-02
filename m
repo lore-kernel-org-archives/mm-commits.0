@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183275;
-	b=ktWi9X800/eQAnmSoNPT2sDpsE3pYQAbSIc31HQyuHaiga8hh0AVfguzpBgdf75GAxjj
-	 hxJVzZCjUoKOXMK3Kv/Nv65XnXZQ4Wtj4jp1hx2XrhRTUtPRX+XGQh5ajSWpzGL8WZk2t
-	 wQ63s9Eh5+p0y2t7eXkkaHzcxj5+9b+bnWKOwcuv6KbJR32xgjeChiXPPy4ZiPm4A3TP5
-	 gTMS7pgZArd8OxZDutGgdETZzIlVJxTzU4moPOQt9AzwTuRUqyAm+MJEIjK2M9V3ybwct
-	 jyxfts6v69taXClTI7HbiB+y/Ae/DXZVx01giGm1/FR0vahl+n+kpHujs8LpA5DTyVg==
+	t=1796183272;
+	b=wMhIe92x9IT2s6JoEwlTxVaoAtsnrS0V/+OKSts26ILCe4Tgj2IAgJQgp/VExzH54Kvn
+	 fx47S71uJD6zVXS6wrB48079l4Jqj5LZ+tVzDxTqZx17FpTYpGrF/mMjGcGwf2gjW/PqT
+	 SvRj9/2xs4rKwBthD96F7AOPFrDfLrwMGivBy1ph/6/ynYch97fFKQ57uM3acKZh37bld
+	 xrmd2ax/1BkyH+w2INGr9unlBnBI8rels666yJfjmuhAIFq55Dl8HaV/ZVOXHk29a4/RN
+	 ECVy+q6KE+PqxQm1A83QA+HriUONPTPNwXN5wnzABpzHAI0x0baeg+IUWzku0XzguhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183272;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=1OBW38he46ss6d6L5eiNYWq6RFkUlZ/Zg6cVjoYARTs=;
-	b=16I7KziM9PpThbta9wtWYieO1q+dCJf66v6uvtOLu9dG0JU3bGyoGpC+XQpZr4tc0sTf
-	 4VIsy8amc+7npimHqBdYSpKNn6lsXQMRZ8duCDy9e7mLKsb0NppaHfoZ0C+X2g4wVBXaT
-	 HwopOHQTPux8YWatyS3HbRRXDSmcwDOwY+9jde3Gs79EhW3eVUot/3DMRf07DXVGVyRTx
-	 ET4qacveNISjbAXaBIaLTvFEBiRpIo5eLf2CvHW8XMM6XtVlYaTC3XD8l+KehwjWPBf/e
-	 c7lB4BEZslpksKcBCURm2+V4fVHlSmDIjgFeibbo25IwXKbFXGx4ZyyKw5FDjvjoWyA==
+	bh=aNzZbAhg5yASizPQyZRAFtgO6OOgDAMvGVCK81rZH9k=;
+	b=Gr8DMDJpZQMkDna1HWMYg8wT192GwbDTZ/oN6x+XD0NVpL2LgHvGzaoEnbcn8UKKDY8K
+	 KNAv8flEaYciOZPSDFPezRnkLRfDF45e66cMLmCE6wX6jbi6c0i2NoqlqpUVX+NLtjtXA
+	 lQLJ6PSLmJ3fm+h6vvFyjX5xYCjt73ibFcOINtvKIF8mX22MRq7JL8dob8AJ9/QepMxjQ
+	 oGMhnxtRbj6fl9E/ju4HVdTSHO9srI2cIfWTpbf8VbcTmoJNrf2GhitqCj0u9DFFENNGz
+	 zJD7fQfEB6TKJ1YZO3r7KXUgEqC5dyJW+KnQ3ELJ+wgVG5N4NpyEx6R9uyP4LiF3S/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ydZO5yYM;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YCaafboX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0608606A325;
-	Wed,  2 Dec 2026 03:47:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78843606A322
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 03:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ydZO5yYM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 924091F000C1;
-	Wed,  2 Dec 2026 03:47:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YCaafboX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1F311F000C1;
+	Wed,  2 Dec 2026 03:47:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183274;
-	bh=1OBW38he46ss6d6L5eiNYWq6RFkUlZ/Zg6cVjoYARTs=;
+	d=linux-foundation.org; s=korg; t=1796183272;
+	bh=aNzZbAhg5yASizPQyZRAFtgO6OOgDAMvGVCK81rZH9k=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ydZO5yYMXPzWoE9IZniXI7VS4PZ4W9oce0opQ/6QjOKjzlgqt/EYxDiFxI2pHyg1C
-	 bFz2SCzfknMUQTbHGTo6bUgnuQpyE8eHo5mW6PAYMpwJ6TlGln2yaRgLjv9cIZeROq
-	 P3/BBEK+ks9I69YRUTjlj02CwcNH55t0VNvbHvoA=
-Date: Tue, 01 Dec 2026 19:47:54 -0800
-To: mm-commits@vger.kernel.org,vschneid@redhat.com,vincent.guittot@linaro.org,
-	vbabka@kernel.org,surenb@google.com,stable@vger.kernel.org,
-	shakeel.butt@linux.dev,rppt@kernel.org,rostedt@goodmis.org,
-	puranjay@kernel.org,pfalcato@suse.de,peterz@infradead.org,mingo@redhat.com,
-	mhocko@suse.com,mgorman@suse.de,mason@kernel.org,liam@infradead.org,
-	kprateek.nayak@amd.com,kees@kernel.org,juri.lelli@redhat.com,
-	jannh@google.com,dietmar.eggemann@arm.com,david@kernel.org,
-	bsegall@google.com,ast@kernel.org,ljs@kernel.org,akpm@linux-foundation.org
+	b=YCaafboXFZT7gDo2MsNs3O/xR8Blj1Xg3WN+2S31jpHYEakosd5obH+jqZ32RPXtK
+	 NFHrvmk5p6leo4ToToU+Ec35qNwvbu39R3OH93jX1agVbxnSWNH/NgoqSVK8ojTRnx
+	 d4qVv50GOicLN4SX5BtHUmuERoOzxHoW8CJyhD30=
+Date: Tue, 01 Dec 2026 19:47:51 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	sj@kernel.org,shakeel.butt@linux.dev,pfalcato@suse.de,mawupeng1@huawei.com,
+	liam@infradead.org,jannh@google.com,dingf3ng@gmail.com,david@kernel.org,
+	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-vma-read-lock-mmdrop-async-v1-1-257f99f551de@kernel.org>
-References: <20261124-vma-read-lock-mmdrop-async-v1-1-257f99f551de@kernel.org>
-Subject: [merged mm-hotfixes-stable] mm-vma-drop-mm-asynchronously-in-vma_start_read.patch removed from -mm tree
-Message-Id: <20261202034754.924091F000C1@smtp.kernel.org>
+In-Reply-To: <20261120-msync-enomem-fix-v1-1-80282c8c5beb@kernel.org>
+References: <20261120-msync-enomem-fix-v1-1-80282c8c5beb@kernel.org>
+Subject: [merged mm-hotfixes-stable] mm-msync-return-enomem-if-page-aligned-length-overflows.patch removed from -mm tree
+Message-Id: <20261202034751.F1F311F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,201 +57,68 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vma: drop mm asynchronously in vma_start_read()
+     Subject: mm/msync: return -ENOMEM if page-aligned length overflows
 has been removed from the -mm tree.  Its filename was
-     mm-vma-drop-mm-asynchronously-in-vma_start_read.patch
+     mm-msync-return-enomem-if-page-aligned-length-overflows.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: mm/vma: drop mm asynchronously in vma_start_read()
-Date: Tue, 24 Nov 2026 12:26:19 +0000
+Subject: mm/msync: return -ENOMEM if page-aligned length overflows
+Date: Fri, 20 Nov 2026 10:59:56 +0000
 
-Commit bee9ef4a40a2 ("bpf: switch task_vma iterator from mmap_lock to
-per-VMA locks") open-codes a lock_next_vma() implementation that does
-roughly the same thing in bpf_iter_task_vma_find_next(), only without
-fallback to an mmap_lock.
+Currently the msync() system call will simply return 0 if you provide a
+length parameter which, when page-aligned (rounding up) overflows (i.e.
+SIZE_MAX - n, where n is in the range [0, PAGE_SIZE - 1).)
 
-This is because bpf_iter_task_vma_find_next() can be called from
-non-sleepable contexts.
+This requires broken input, and nobody has complained about this, but for
+correctness this should really return -ENOMEM, so do so.
 
-However, lock_vma_under_rcu() gave no guarantee as to which contexts it is
-safe to be called from, and indeed it turns out this assumption is unsafe.
+Also, since error is assigned within the following loop, remove the
+unnecessary assignments prior to it.
 
-Since commit 9bbffee67ffd ("mm: fix a UAF when vma->mm is freed after
-vma->vm_refcnt got dropped"), this call chain is possible on x86:
-
-lock_vma_under_rcu()
-  -> vma_start_read()
-    -> mmdrop()
-      -> __mmdrop()
-        -> mm_free_pgd()
-          -> pgd_free()
-            -> pgd_dtor()
-              -> spin_lock(&pgd_lock)
-
-Thus, a plain spin_lock() can occur when lock_vma_under_rcu() is
-called. Since bpf_iter_task_vma_find_next() can be called in softirq
-context, this can deadlock, for example:
-
-pgd_alloc()
-  -> spin_lock(&pgd_lock)
-    <softirq>
-    bpf_iter_task_vma_next()
-      -> lock_vma_under_rcu()
-        ...
-	  -> spin_lock(&pgd_lock) [ DEADLOCK ]
-
-Alexei Starovoitov also pointed out that a BPF program attached to
-trace_contention_end() can similarly cause a deadlock:
-
-  pgd_alloc()
-    spin_lock(&pgd_lock)
-      queued_spin_lock_slowpath()
-        trace_contention_end()          <- pgd_lock is held
-          tp_btf/contention_end prog
-            bpf_iter_task_vma_next()
-              lock_vma_under_rcu()
-                vma_start_read()
-                  mmdrop(other_mm)      <- last put takes pgd_lock again
-
-Resolve the issue by having vma_start_read() use mmdrop_async() instead of
-mmdrop() so the work is deferred to a work queue.
-
-Make mmdrop_async() an internal mm function, defined in mm/internal.h, to
-avoid abuse elsewhere (kernel/fork.c includes this header, so still retains
-access).
-
-Commit 0b16f8bed19c ("mm: change vma_start_read() to drop RCU lock on
-failure") accounted for the fact that the RCU lock had to be dropped for
-this operation, which is no longer applicable.
-
-For the sake of a backported fix, retain this behaviour, however drop the
-RCU lock last and remove the now irrelevant comment.
-
-[akpm@linux-foundation.org: tweak comment, per Lorenzo]
-  Link: https://lore.kernel.org/awXHR007d8MlhJUC@gremlin
-[akpm@linux-foundation.org: comment fixup, per Suren]
-  Link: https://lore.kernel.org/CAJuCfpEmFEX5iqLw_c94a97rVrC+xBWpKnO4rVpeDgkUfAPq7Q@mail.gmail.com
-Link: https://patch.msgid.link/20261124-vma-read-lock-mmdrop-async-v1-1-257f99f551de@kernel.org
-Link: https://lore.kernel.org/all/DN267JUKDRNS.2VMV07CQ58R4X@gmail.com/
-Fixes: bee9ef4a40a2 ("bpf: switch task_vma iterator from mmap_lock to per-VMA locks")
+Link: https://patch.msgid.link/20261120-msync-enomem-fix-v1-1-80282c8c5beb@kernel.org
+Link: https://lore.kernel.org/linux-mm/20230321074035.1526157-5-mawupeng1@huawei.com/
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Benjamin Segall <bsegall@google.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Valentin Schneider <vschneid@redhat.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
+Reported-by: Ding Feng <dingf3ng@gmail.com>
+Closes: https://lore.kernel.org/linux-mm/20261120051413.46167-1-dingf3ng@gmail.com/
+Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Wupeng Ma <mawupeng1@huawei.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Jann Horn <jannh@google.com>
-Cc: Puranjay Mohan <puranjay@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: <stable@vger.kernel.org>
 
- kernel/fork.c  |   16 ----------------
- mm/internal.h  |    3 +++
- mm/mmap_lock.c |   25 ++++++++++++++++++++-----
- 3 files changed, 23 insertions(+), 21 deletions(-)
+ mm/msync.c |   10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
---- a/kernel/fork.c~mm-vma-drop-mm-asynchronously-in-vma_start_read
-+++ a/kernel/fork.c
-@@ -744,22 +744,6 @@ void __mmdrop(struct mm_struct *mm)
- }
- EXPORT_SYMBOL_GPL(__mmdrop);
- 
--static void mmdrop_async_fn(struct work_struct *work)
--{
--	struct mm_struct *mm;
--
--	mm = container_of(work, struct mm_struct, async_put_work);
--	__mmdrop(mm);
--}
--
--static void mmdrop_async(struct mm_struct *mm)
--{
--	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
--		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
--		schedule_work(&mm->async_put_work);
--	}
--}
--
- static inline void free_signal_struct(struct signal_struct *sig)
- {
- 	taskstats_tgid_free(sig);
---- a/mm/internal.h~mm-vma-drop-mm-asynchronously-in-vma_start_read
-+++ a/mm/internal.h
-@@ -1692,4 +1692,7 @@ static inline bool can_spin_trylock(void
- /* char-mem.c */
- bool file_is_dev_zero(const struct file *file);
- 
-+/* mmap_lock.c */
-+void mmdrop_async(struct mm_struct *mm);
-+
- #endif	/* __MM_INTERNAL_H */
---- a/mm/mmap_lock.c~mm-vma-drop-mm-asynchronously-in-vma_start_read
-+++ a/mm/mmap_lock.c
-@@ -300,17 +300,16 @@ err:
- err_unstable:
+--- a/mm/msync.c~mm-msync-return-enomem-if-page-aligned-length-overflows
++++ a/mm/msync.c
+@@ -46,14 +46,12 @@ SYSCALL_DEFINE3(msync, unsigned long, st
+ 		goto out;
+ 	if ((flags & MS_ASYNC) && (flags & MS_SYNC))
+ 		goto out;
+-	error = -ENOMEM;
++	if (!len)
++		return 0;
+ 	len = (len + ~PAGE_MASK) & PAGE_MASK;
+ 	end = start + len;
+-	if (end < start)
+-		goto out;
+-	error = 0;
+-	if (end == start)
+-		goto out;
++	if (end <= start)
++		return -ENOMEM;
  	/*
- 	 * If vma got attached to another mm from under us, that mm is not
--	 * stable and can be freed in the narrow window after vma->vm_refcnt
-+	 * stable and can be reused in the narrow window after vma->vm_refcnt
- 	 * is dropped and before rcuwait_wake_up(mm) is called. Grab it before
- 	 * releasing vma->vm_refcnt.
- 	 */
--	other_mm = vma->vm_mm; /* use a copy as vma can be freed after we drop vm_refcnt */
-+	other_mm = vma->vm_mm; /* use a copy as vma can be reused after we drop vm_refcnt */
- 
--	/* __mmdrop() is a heavy operation, do it after dropping RCU lock. */
--	rcu_read_unlock();
- 	mmgrab(other_mm);
- 	vma_refcount_put(vma);
--	mmdrop(other_mm);
-+	mmdrop_async(other_mm);
-+	rcu_read_unlock();
- 
- 	return NULL;
- }
-@@ -560,6 +559,22 @@ void __mm_reset_vma_seqcounts(struct mm_
- }
- EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
- 
-+static void mmdrop_async_fn(struct work_struct *work)
-+{
-+	struct mm_struct *mm;
-+
-+	mm = container_of(work, struct mm_struct, async_put_work);
-+	__mmdrop(mm);
-+}
-+
-+void mmdrop_async(struct mm_struct *mm)
-+{
-+	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
-+		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
-+		schedule_work(&mm->async_put_work);
-+	}
-+}
-+
- #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
- #include <linux/extable.h>
- 
+ 	 * If the interval [start,end) covers some unmapped address ranges,
+ 	 * just ignore them, but return -ENOMEM at the end. Besides, if the
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
