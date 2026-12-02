@@ -1,52 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244303;
-	b=YF/JUvwKoMpFcyfQZCSSstnqFskypBTgAJqQqU+5z2QEGEVYVZUzo2uyPKjzd2XSL7+n
-	 yUjBuL7QiEqBv4+F9ilMXRQvXtze70wJkM6x0y+pOnKfNckBqLwDJSt5S5JlsEh01mkJK
-	 j4Ynisz+8yfAKdSeEA7vmLhrMXmD5AnjOXUn5OOqe1Iq9/w14qcc84Uc7g4rNfERBq51j
-	 xt9QWAtf7un9r1YrtfaCXY+BRPjB4aMXSVfk6xrFsK7ye03CQbiZxWOUXRsY9oYVLgZlH
-	 I7yx/JvDlmyNwEnH+kgBbiFIKhjsy8neebhlH3W0j+l2+E4wIIzGyX1OwdSoX4TgIfw==
+	t=1796244563;
+	b=Ys4AhsRtY6+RFGeN5s5Y8YxMXZgRYeicGN2zLvh7ENKxqN62jhtaq6nRhUpgN+SUgzfp
+	 TYK4CDfNzgL8hXou9uNXfZXcyTGAEAsoTKHY06F4Fsze0XXqdjnYhrnITlHW4O1fpnxkW
+	 2/eqZ8VMtoW/6wGrBkqqE5YykndyYR7b2GZzxZrGdd9s37uc0ZQtxiBpvBgCN7sLkv37V
+	 1eCX1GWGAKGT5nc8DgIgskuT8sUxTcifGfVyG0FJGqra95fpZgGyx520rD10iZ4itMC7z
+	 pJWk+fjnB1LGAmTl7n0EFkx42yb1LPll7nmcyXpo8TeGXNmtiRe4naUmS2oV1HQJw2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244563;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=jcdHyEQ8Bn/BuA9bHdferdK15XPcGx4yIb8PAK4SfQ8=;
-	b=LbviIZLQHtSMVNfzmHGbByPQ2DFwo2X1Xqc7/Bd9UH+V9VL6uXk6zDv+gCemtVAG8KWW
-	 OUPNo8kk3NtPHhqX302nqrjW4kQEHsXioZE3HNIFOeurrVcV/AKbkecDOmyOmJkSrjNGF
-	 OzvCKkNW5xE2FI9CzlaU64g0+TD04ZEd0uOrMfR1f+/1UPsqy5UTBeRDZCkZS0Aggs2p+
-	 P2Iuk10/4CIwkoKzUAqUKaCxSLvLN9szlEBTkbuz2FSyHmWNCrn3RncP9AVoDWqKJozCY
-	 w/jf2vDD6HsI7KRDKrTmB9OKiYlD4yz9gp/FewpAnJ76VZGj/cUT9uQq0aQ+KS8CAvg==
+	bh=45SAD5JzZ6fOFLRcmJ7aLXhg193Ix5y4YcmiAWHw1jk=;
+	b=Zt8hLU/ph8c2kjkVR3Fb9kJ/L1oai2IbfkwELBF7S2MKQlevQnF7yfbXpNFcwc7gqkmi
+	 KuBDSAfGk3wucFwC2ZohWYvh/EQgeVdScs3JyLD7U7GgB7CuYAuzxKLiuGzkblH9byZnr
+	 R9VOtwJYRKX/xjn41nUWOx6IxC+zdl/UEhRZSfolNf7+czrrGRjsev9r6TMHbqyBCgmlf
+	 pT9bTsQ7vpFy10TvJqUi34dU+utMtcn8S55ErEcFWGTuxmXOjpzJrfJCkL/WTBnkHPn+w
+	 HdEJZXmUZC+OHT1tZ8DJFj9nnamp482Jj8kZXh0xl8sjQdo0dGDBmXopsHnLh7jPwbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2Ge1KvwL;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zagsm9Ft;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD9E606A32C
-	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 20:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA2A606A322
+	for <mm-commits@vger.kernel.org>; Wed,  2 Dec 2026 20:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2Ge1KvwL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DAE01F0089C;
-	Wed,  2 Dec 2026 20:45:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zagsm9Ft
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF131F00893;
+	Wed,  2 Dec 2026 20:49:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796244303;
-	bh=jcdHyEQ8Bn/BuA9bHdferdK15XPcGx4yIb8PAK4SfQ8=;
+	d=linux-foundation.org; s=korg; t=1796244563;
+	bh=45SAD5JzZ6fOFLRcmJ7aLXhg193Ix5y4YcmiAWHw1jk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2Ge1KvwLjwSlnVoZ4KHs/F41u4Y1SrAD2tWPrUOH3CmXA4uWVI0q30dM+WU9bc10A
-	 fCF6U9dP8mDtoZgDaTFqBtI/S5n7vqJoEeoyFMWMtfXiPuWS7n34WZzRKqMY10Hkvs
-	 9wH7K4iksRD5IDOSjft0HBsP2ZC1uF0toU3VZR8k=
-Date: Wed, 02 Dec 2026 12:45:02 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,usama.arif@linux.dev,
-	ryan.roberts@arm.com,nico.pache@linux.dev,liam@infradead.org,
-	lance.yang@linux.dev,kas@kernel.org,irogers@google.com,dev.jain@arm.com,
-	david@kernel.org,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	elkin@google.com,akpm@linux-foundation.org
+	b=zagsm9FtdplzLfazucEN8LqmchpYuvTyVnAKZjtXEn6RtAviKlniONwybjcRtOxQH
+	 V28GwxrhwlDyn5poaR+aX+tcMYTEvvJ4r5SwVYFMVKxrfA6D5+Kv1RAnbds5UUWy1h
+	 YQ49DetRmtsUvCukSb12FJu/2VObMrMJeShfpEV0=
+Date: Wed, 02 Dec 2026 12:49:22 -0800
+To: mm-commits@vger.kernel.org,mporter@kernel.crashing.org,error27@gmail.com,
+	alex.bou9@gmail.com,haoxiang_li2024@163.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
-References: <20261202200056.3555477-1-elkin@google.com>
-Subject: + mm-huge_memory-check-vma-end-bounds-in-insert_pmd-and-insert_pud.patch added to mm-new branch
-Message-Id: <20261202204503.3DAE01F0089C@smtp.kernel.org>
+In-Reply-To: <20261202132857.158019-1-haoxiang_li2024@163.com>
+References: <20261202132857.158019-1-haoxiang_li2024@163.com>
+Subject: + rapidio-tsi721-disable-msi-msi-x-on-master-port-setup-failure.patch added to mm-nonmm-unstable branch
+Message-Id: <20261202204922.EDF131F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,26 +55,15 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/huge_memory: check VMA end bounds in insert_pmd() and insert_pud()
-has been added to the -mm mm-new branch.  Its filename is
-     mm-huge_memory-check-vma-end-bounds-in-insert_pmd-and-insert_pud.patch
+     Subject: rapidio: tsi721: disable MSI/MSI-X on master port setup failure
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     rapidio-tsi721-disable-msi-msi-x-on-master-port-setup-failure.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-huge_memory-check-vma-end-bounds-in-insert_pmd-and-insert_pud.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/rapidio-tsi721-disable-msi-msi-x-on-master-port-setup-failure.patch
 
-This patch will later appear in the mm-new branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -92,61 +78,53 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Elkin Cruz <elkin@google.com>
-Subject: mm/huge_memory: check VMA end bounds in insert_pmd() and insert_pud()
-Date: Wed, 02 Dec 2026 20:00:56 +0000
+From: Haoxiang Li <haoxiang_li2024@163.com>
+Subject: rapidio: tsi721: disable MSI/MSI-X on master port setup failure
+Date: Wed,  2 Dec 2026 21:28:57 +0800
 
-insert_pmd() and insert_pud() currently check only that addr lies within
-[vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
-mapping fits below vma->vm_end.
+tsi721_setup_mport() enables MSI-X or MSI before tsi721_request_irq().  If
+any subsequent operation fails, the allocated interrupt vectors are not
+released.  This leaks interrupt resources and leaves MSI-X or MSI enabled,
+which can prevent subsequent probe attempts from enabling either interrupt
+mode.  Disable MSI-X or MSI on error path.
 
-All current in-tree callers already validate VMA end alignment/bounds, so
-no existing user triggers this.  Harden both helpers defensively by
-requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and addr +
-HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
-
-Link: https://patch.msgid.link/20261202200056.3555477-1-elkin@google.com
-Signed-off-by: Elkin Cruz <elkin@google.com>
+Link: https://patch.msgid.link/20261202132857.158019-1-haoxiang_li2024@163.com
+Fixes: 9eaa3d9bb2c4 ("rapidio/tsi721: add DMA engine support")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Ian Rogers <irogers@google.com>
+Cc: Matt Porter <mporter@kernel.crashing.org>
+Cc: Alexandre Bounine <alex.bou9@gmail.com>
+Cc: Dan Carpenter <error27@gmail.com>
 
- mm/huge_memory.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/rapidio/devices/tsi721.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/mm/huge_memory.c~mm-huge_memory-check-vma-end-bounds-in-insert_pmd-and-insert_pud
-+++ a/mm/huge_memory.c
-@@ -1630,7 +1630,7 @@ static vm_fault_t insert_pmd(struct vm_a
- 	spinlock_t *ptl;
- 	pmd_t entry;
+--- a/drivers/rapidio/devices/tsi721.c~rapidio-tsi721-disable-msi-msi-x-on-master-port-setup-failure
++++ a/drivers/rapidio/devices/tsi721.c
+@@ -2737,7 +2737,7 @@ static int tsi721_setup_mport(struct tsi
+ 	if (err) {
+ 		tsi_err(&pdev->dev, "Unable to get PCI IRQ %02X (err=0x%x)",
+ 			pdev->irq, err);
+-		return err;
++		goto err_disable_msi;
+ 	}
  
--	if (addr < vma->vm_start || addr >= vma->vm_end)
-+	if (addr < vma->vm_start || addr + HPAGE_PMD_SIZE > vma->vm_end)
- 		return VM_FAULT_SIGBUS;
+ #ifdef CONFIG_RAPIDIO_DMA_ENGINE
+@@ -2767,6 +2767,11 @@ static int tsi721_setup_mport(struct tsi
  
- 	if (arch_needs_pgtable_deposit()) {
-@@ -1768,7 +1768,7 @@ static vm_fault_t insert_pud(struct vm_a
- 	spinlock_t *ptl;
- 	pud_t entry;
+ err_exit:
+ 	tsi721_free_irq(priv);
++err_disable_msi:
++	if (priv->flags & TSI721_USING_MSIX)
++		pci_disable_msix(pdev);
++	else if (priv->flags & TSI721_USING_MSI)
++		pci_disable_msi(pdev);
+ 	return err;
+ }
  
--	if (addr < vma->vm_start || addr >= vma->vm_end)
-+	if (addr < vma->vm_start || addr + HPAGE_PUD_SIZE > vma->vm_end)
- 		return VM_FAULT_SIGBUS;
- 
- 	ptl = pud_lock(mm, pud);
 _
 
-Patches currently in -mm which might be from elkin@google.com are
+Patches currently in -mm which might be from haoxiang_li2024@163.com are
 
-mm-huge_memory-check-vma-end-bounds-in-insert_pmd-and-insert_pud.patch
+rapidio-tsi721-disable-msi-msi-x-on-master-port-setup-failure.patch
 
