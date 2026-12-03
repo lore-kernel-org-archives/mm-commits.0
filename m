@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321624;
-	b=kSfLzZCAwsrQdRxvl3qU6jezoGFUggClLoW5dQWCZ159Ls8Hn1q1C+X8ehI5lcz8q4XQ
-	 xWfA37jDPQSpqJBjdYqleSIPuYGXO+nSTYWljIrG1la+bzfJTBNtKrnZXs7bKV4mO/LLu
-	 iuHrh7oH2TEE0w+Jea7zc950wYzJakWeJW6nm7PgPkXnZxBFLnIk5N3YnK68v2yvDzPmc
-	 IlMATJSH7OopT1FI3OwPrq11wedcPa5dontBMoAaB8H19NduSzqkF/9XCijp7qkaPSMR5
-	 977V5shhwbCEp0/cvHVEqkZWf+ZIuXOC34bGXPhFrPmFrgwcw9c506RwIJAFxYUYz6g==
+	t=1796321625;
+	b=vYirQL8teehfVSS4cMuMoUR1H8ieSyepfr/WktFkw87Ev3PMnKA4Bb4Rs4lAumiXLFaS
+	 nuxLEZsdVfEaTlf9NlEPzflfiT38pHXJxJFWIi5kKEkKLPpml7g3ILrVC7/SUCTT7u0Mh
+	 BzR2QoYo2v4WVtJUUI2ZOpWAR+YNbNuURsz/dIvPQb77fIlrYgZC+HB2yQofLV3//7GzS
+	 yjMm36IZGbpYGRpHXMu+XbJ55weyQbPAje4eWQj+xUBnTu54WodPXIBTvaDIn/tt3lF1s
+	 casKTqvYYh7aLAZkHwhj31VtbZs8btVOODtkOSctYnyxrYFZ0dzSy+7JgPAeG52lkeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321625;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=VgOOEj/JxtYvvZYYuUFp3gUHh9KVbj5SXM0f6P33C+8=;
-	b=Jdfw1R8xIrTlRM/uz6JUQ14BGKO44jcy13WHfnBfavRBmp4L0WRXTpNpb72AbWB/CtWz
-	 CgP7w5B/KIvfVqDz3nA8vBTf6TL6DahIC1zApez7DhGgV7C7zFxu5K1uHRylHlIhx1dLX
-	 seAMYLVdVl/GrUBUnH2o/I/4SOVkrDK6pWhnMc1Tauu4hu0JKaQNcLVv2ogCPTSoebVmo
-	 kPRd29mwNb+CFYknp8mSkUaR44FyaOzjQnqZnAZkVRVmL6nTsy7S6T+mSrWXy4w0P2arO
-	 cQye5WUmLTSCVNT3wRqaQwFecs2nAl1Ae77ei4YfXzENBlL5JV5bxeh8Afkm7vUcchw==
+	bh=Z5A9nZxglIj8Rx5oblo84BYlbxVVg+tSWVOWHEqYcWc=;
+	b=rgXV5xGY2M5StXAtDxK/KZ1TSUB9ejrN4LCs4xfNVRJHsVfQ3hchHxOhFsO2ywTo6RfS
+	 pXmsK1yOHN84ohaZxcw8WhNe6g6xGT47+DLdP5G7RZ/MVoB32dDI0qReyvF0d9c4eD5MC
+	 SzVEQ6NNLA+YdkQeHbKmBNHObcx7DZen9ALVyIGUg3IIwE2fJMuTTq0DtARBJjh4tnL51
+	 0tUL9wBVe5WXATVVpymQttK8CP24UZu1Sig69Pkvu7rIt/4cAf+u/ptQwVemtAaeNky8L
+	 BOqx5JG1dhjvCfEvLO3pTkrkou/ObRwDVTMeP8Ba+FkIfdcAX7WGQSazsf5yoAlVNIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J5sdGdS0;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=d4RGvp48;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45595606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B37606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:13:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J5sdGdS0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD4641F000C1;
-	Thu,  3 Dec 2026 18:13:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=d4RGvp48
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620991F00893;
+	Thu,  3 Dec 2026 18:13:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796321623;
-	bh=VgOOEj/JxtYvvZYYuUFp3gUHh9KVbj5SXM0f6P33C+8=;
+	d=linux-foundation.org; s=korg; t=1796321625;
+	bh=Z5A9nZxglIj8Rx5oblo84BYlbxVVg+tSWVOWHEqYcWc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=J5sdGdS0kj/5DDaFVrGeMfRzWLS4H9i7VlANSziMKB9bEMMVMSTO9Xz3iCYGtU5l4
-	 15xl45RoHNbzM72WbEYim3miEtT1uBHmF6EQgHRijy0Z/OSmijVxcJ0WFJ02c/b27I
-	 lNITDDNEnuNqeVS0VT9yJuNy+knpoBSp/iDDPArE=
-Date: Thu, 03 Dec 2026 10:13:43 -0800
+	b=d4RGvp48WDF2x+0c7RdzjQuF4DnXJPr2BJolg9Awuguh0/Uympmbq0XQojNjsoFtw
+	 DRHzOV7w+Uvg2o7QtcHeIcoXGsU249J3csIm/NAiE/qU5eNMmyTf1mUm44c6FEroxR
+	 fyUPKNSHRls6D9uAB4uKfsSebRHrqr6MPKbBzhw4=
+Date: Thu, 03 Dec 2026 10:13:45 -0800
 To: mm-commits@vger.kernel.org,kasong@tencent.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202-mglru-fg-v7-11-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-11-5965a96d86d0@tencent.com>
-Subject: [to-be-updated] mm-mglru-smaps-convert-to-lru-refs-based-operations-for-mglru.patch removed from -mm tree
-Message-Id: <20261203181343.BD4641F000C1@smtp.kernel.org>
+In-Reply-To: <20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com>
+References: <20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com>
+Subject: [to-be-updated] mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch removed from -mm tree
+Message-Id: <20261203181345.620991F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,41 +54,30 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mglru, smaps: convert to LRU refs based operations for MGLRU
+     Subject: mm/damon: convert to LRU refs based operations for MGLRU
 has been removed from the -mm tree.  Its filename was
-     mm-mglru-smaps-convert-to-lru-refs-based-operations-for-mglru.patch
+     mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch
 
 This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
 From: Kairui Song <kasong@tencent.com>
-Subject: mm/mglru, smaps: convert to LRU refs based operations for MGLRU
-Date: Wed, 02 Dec 2026 04:18:51 +0800
+Subject: mm/damon: convert to LRU refs based operations for MGLRU
+Date: Wed, 02 Dec 2026 04:18:52 +0800
 
-PG_referenced is only the lowest bit of the folio LRU refs count
-(LRU_REFS_FLAGS) now, and MGLRU never kept it stable: promotion used to
-clear it, and now it toggles as the count grows. But with the LRU
-referenced count as a stable API now, we can use two helpers to provide
-in-kernel users a stable and sane reading of the referenced status of
-an LRU managed folio.
+damon_pa_pageout() cleared PG_referenced directly, which under MGLRU
+corrupts the folio's refs count. That flag is now
+bit 0 of the count (LRU_REFS_FLAGS).
 
-Add folio_test_lru_refs() and folio_clear_lru_refs(), which cover the
-PG_young page-idle hint and use the refs count when MGLRU is enabled and
-PG_referenced otherwise, and switch the smaps paths over to them.
+Reset the count instead under MGLRU, with folio_clear_lru_refs(), which
+also clears PG_young.
 
-Convert smaps as the first user of them. MGLRU now reports every folio
-with a nonzero count, so the reading no longer flickers and clearing no
-longer results in an ambiguous status.
-
-The classical LRU case is unchanged, and its internals keep using the
-raw PG_referenced helpers.
-
-Link: https://patch.msgid.link/20261202-mglru-fg-v7-11-5965a96d86d0@tencent.com
+Link: https://patch.msgid.link/20261202-mglru-fg-v7-12-5965a96d86d0@tencent.com
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Zi Yan <ziy@nvidia.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Qi Zheng <qi.zheng@linux.dev>
@@ -111,6 +100,7 @@ Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Nhat Pham <nphamcs@gmail.com>
 Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: Zi Yan <ziy@nvidia.com>
 Cc: Gregory Price <gourry@gourry.net>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
@@ -127,7 +117,6 @@ Cc: Tal Zussman <tz2294@columbia.edu>
 Cc: Kairui Song <ryncsn@gmail.com>
 Cc: Xiang Liu <liuxiang.277@bytedance.com>
 Cc: Ehab Ababneh <ehab.ababneh@intel.com>
-Cc: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
 Cc: wang lian <lianux.mm@gmail.com>
 Cc: Joanne Koong <joannelkoong@gmail.com>
 Cc: Hui Zhu <hui.zhu@linux.dev>
@@ -135,92 +124,22 @@ Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
 Cc: Tianyi Chen <hi@tychen.cc>
 Cc: Ridong Chen <ridong.chen@linux.dev>
 
- fs/proc/task_mmu.c        |    8 +++-----
- include/linux/mm_inline.h |   35 +++++++++++++++++++++++++++++++++++
- 2 files changed, 38 insertions(+), 5 deletions(-)
+ mm/damon/paddr.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/fs/proc/task_mmu.c~mm-mglru-smaps-convert-to-lru-refs-based-operations-for-mglru
-+++ a/fs/proc/task_mmu.c
-@@ -890,7 +890,7 @@ static void smaps_account(struct mem_siz
+--- a/mm/damon/paddr.c~mm-damon-convert-to-lru-refs-based-operations-for-mglru
++++ a/mm/damon/paddr.c
+@@ -290,8 +290,8 @@ static unsigned long damon_pa_pageout(st
+ 		else
+ 			*sz_filter_passed += folio_size(folio) / addr_unit;
  
- 	mss->resident += size;
- 	/* Accumulate the size in pages that have been accessed. */
--	if (young || folio_test_young(folio) || folio_test_referenced(folio))
-+	if (young || folio_test_lru_refs(folio))
- 		mss->referenced += size;
- 
- 	/*
-@@ -1693,8 +1693,7 @@ static int clear_refs_pte_range(pmd_t *p
- 
- 		/* Clear accessed and referenced bits. */
- 		pmdp_test_and_clear_young(vma, addr, pmd);
--		folio_test_clear_young(folio);
 -		folio_clear_referenced(folio);
-+		folio_clear_lru_refs(folio);
- out:
- 		spin_unlock(ptl);
- 		return 0;
-@@ -1722,8 +1721,7 @@ out:
- 
- 		/* Clear accessed and referenced bits. */
- 		ptep_test_and_clear_young(vma, addr, pte);
 -		folio_test_clear_young(folio);
--		folio_clear_referenced(folio);
++		/* The region is cold, better drop the hotness info. */
 +		folio_clear_lru_refs(folio);
- 	}
- 	pte_unmap_unlock(pte - 1, ptl);
- 	cond_resched();
---- a/include/linux/mm_inline.h~mm-mglru-smaps-convert-to-lru-refs-based-operations-for-mglru
-+++ a/include/linux/mm_inline.h
-@@ -9,6 +9,7 @@
- #include <linux/string.h>
- #include <linux/userfaultfd_k.h>
- #include <linux/leafops.h>
-+#include <linux/page_idle.h>
- 
- /**
-  * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
-@@ -524,6 +525,40 @@ static __always_inline void folio_inc_lr
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
- }
- 
-+/**
-+ * folio_test_lru_refs - Test if an LRU managed folio has been referenced.
-+ * @folio: The folio to test.
-+ *
-+ * Returns true if the MGLRU refs count is nonzero, or PG_referenced is set,
-+ * which is also correct for the non-MGLRU case, or if PG_young is set. Kept
-+ * as a separate helper, to avoid splattering the lru_gen_enabled() static key.
-+ */
-+static inline bool folio_test_lru_refs(const struct folio *folio)
-+{
-+	if (folio_test_young(folio))
-+		return true;
-+	if (lru_gen_enabled())
-+		return folio_lru_refs(folio) > 0;
-+	return folio_test_referenced(folio);
-+}
-+
-+/**
-+ * folio_clear_lru_refs - Clear the referenced state of an LRU managed folio.
-+ * @folio: The folio to clear.
-+ *
-+ * Reset the MGLRU refs count to zero, or clear PG_referenced, leaving
-+ * PG_workingset alone for the non-MGLRU case, and clear PG_young. Kept as a
-+ * separate helper just like folio_test_lru_refs().
-+ */
-+static inline void folio_clear_lru_refs(struct folio *folio)
-+{
-+	folio_test_clear_young(folio);
-+	if (lru_gen_enabled())
-+		folio_set_lru_refs(folio, 0);
-+	else
-+		folio_clear_referenced(folio);
-+}
-+
- static __always_inline
- void lruvec_add_folio(struct lruvec *lruvec, struct folio *folio)
- {
+ 		if (!folio_isolate_lru(folio))
+ 			goto put_folio;
+ 		if (folio_test_unevictable(folio))
 _
 
 Patches currently in -mm which might be from kasong@tencent.com are
@@ -233,7 +152,6 @@ mm-mglru-skip-zones-above-reclaim_idx-instead-of-rotating-them.patch
 mm-mglru-return-for-unavailable-anon-reclaim-earlier.patch
 mm-mglru-balance-anon-and-file-scan-budget-by-refault-rate.patch
 mm-mglru-lift-youngest-gen-protection-for-higher-priority.patch
-mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch
 mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch
 mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch
 mm-factor-out-folio_mark_accessed_vma.patch
