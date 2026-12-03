@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325211;
-	b=4U14Zzg+8sr8tHbJYr9DgrHFAodmjb4bxksGTDeLFFDAEtS5mq5BS6EfWODns+Szvo23
-	 2gCL6OEqw99+NAkBaa/FpUliVjN5Aap+cYS74zk2/seMdoQ4sB0sm8HRvKGogr3guEhrK
-	 nDyaT5q2P/U2cfRCQfhHHmNRItVT1R0ZxhNpp0MDc5J/qW2Z0/w/JgPJUWjxFxohWpPI0
-	 2WCko4jfK/x4do/D8600GgdMoRWyKe8VE425zcM13U7XjLfKp5+qdi/UtbkIzE4fWANOv
-	 gKXQpbbCMe+kAYLwKD1VxLFbtwQyBS04l3+nM1w4MdUajG6xYTo+sQ/qDK3/YWRqEtg==
+	t=1796325213;
+	b=M5TSHLwLuDIEWfR8uedq4JON1d8wbXjf41xwiNc3Qk5YT0E6YUlnu4tRQGcoyeWMYbt/
+	 DY0Sk7VY7bl66qNhObA6jmBTlZP/sC51n1j62tAcTe4SLdsVNLcucLNqNb/9/z/Svxg5t
+	 IdsydamDFYuobA0AC2+LcBuuKSubvrF0L6t+XVa2eQ3I3IeNV/REGfxjs38SPpc+KVIiI
+	 0BqRvPaX+DVfI95S1C1AQGVRjI6u+Huvzf/YIKOqS4e+WqXw7Eo5xnNrzT2f99AZQOcO9
+	 YnTqjHCTwVkr92u1DCOxAvbHs3F8MkAX9qPxghNRuvC1sxGeClWsMgeQZw3pm9tWVTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325213;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7bTbsDlRZL9HGd5pDXClXQADydVgzuOt35qkuUCLRlQ=;
-	b=axHl1WJ+jn885RiLhXKF6oGyNf0vMw+JmzsVfQElnsKr6jDjSPcHr+WBrjBFOmJQUHIt
-	 iONjLJ+zdvD4pnXu1Eoy4i/kBper1gbly9Rzpoqax58Mw22iLlEtMD6motKc2QkHew9Lc
-	 DG09k4PwN/XTP8EiZ8tUKScrBbKfgKlV+Uqa7mHwuUYjrtlM4OGCKE6B9YhJ++bTqoj5d
-	 t6u02lKJRUWLzlAqBE3ylsGF/VB3yGLk7wSqVTTXBbj9u8lbf2GZ/hAbQi2AEWW7l9ksA
-	 xZTrjUS8a+/yrmi/sZYZLiC7Et+jk3Mtveqx+3q4xRLHlhzi0IwZ83/NdlxONdxIRfQ==
+	bh=5NsGBy7QrE6BuSnWOtXfUqoGVTgWlHTQ8CRCgx8IXr0=;
+	b=k8ocWul1Jog26IJ2psv43yWM1lFSTPpcRsrP0aJ/9MX8/elG5xF7bhTclvLyKRr37ffy
+	 Ogbn3xaQr8UZ5CGmAnpiPCsBS0bOXgZL9R2EZBiM3rvQ+Q97+ZI+n4dMisjZrGbhC4RW8
+	 mHwvIg6QxPptmTTtYEFyY6I89C1ZDmPxbAKWkF5RIw1iX/cRiRyqxg85dW1JwTmv/weJe
+	 zL2CWsBQH5VXUqWIomlbMTHDflHo6KAI305sXcygFu2z7XNWQuzFHhIPCb1kif7c0jN7U
+	 ynwjH8gflbq21agt62n8k2lZwGnbA6gj4N9rgTErvW/wGQaoht17rC+JaguR9zwjQDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sr0jaMjG;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bSRCDZd8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0587606A333
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B842D606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sr0jaMjG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F131F000C2;
-	Thu,  3 Dec 2026 19:13:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bSRCDZd8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8285E1F000C2;
+	Thu,  3 Dec 2026 19:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796325211;
-	bh=7bTbsDlRZL9HGd5pDXClXQADydVgzuOt35qkuUCLRlQ=;
+	d=linux-foundation.org; s=korg; t=1796325213;
+	bh=5NsGBy7QrE6BuSnWOtXfUqoGVTgWlHTQ8CRCgx8IXr0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=sr0jaMjG92aWhzEiX2glYGR1Z76+pfSua8uA9cdUXWyElmlWHf2KEAC/0WG3pI/iI
-	 17cBcp8jY+vYEnRLDSW/aw7wB9380jkN5flr9Vcr0rOyshiikbWnPa7X24A7g2L32u
-	 iQBcTzY3K4yaHEcvSUs59D+2dkXOeNHAotD8ULgE=
-Date: Thu, 03 Dec 2026 11:13:30 -0800
-To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
+	b=bSRCDZd8Na5WEzuWEH72Njj1mC24tk4vFq6HpX1FptHz03CvhAjTOArwmI4rSqcuA
+	 WEkq5DQATvjmu2WVpq5nLXdlc/tfaLYPczSdzM62P4X8QOvwxM5pplo8QGg50EvLpV
+	 b3D57quNmXJUkP5XwUhK/WAESXwRxJyEuQHa4yho=
+Date: Thu, 03 Dec 2026 11:13:33 -0800
+To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
-Subject: + mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch added to mm-unstable branch
-Message-Id: <20261203191331.31F131F000C2@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-12-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-12-9bbeabb555d2@kernel.org>
+Subject: + mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch added to mm-unstable branch
+Message-Id: <20261203191333.8285E1F000C2@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
+     Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
+     mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -77,44 +77,35 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
-Date: Thu, 03 Dec 2026 12:37:34 +0100
+From: Chris Mason <mason@kernel.org>
+Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
+Date: Thu, 03 Dec 2026 12:37:35 +0100
 
-With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
-huge pages. If it ends up not reserving anything, it sets
-hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
-the hugetlb CMA area exists.
+Folios that span more bytes than can fit into an unsigned integer (e.g.,
+16 GiB folios on arm64) are problematic with UFFDIO_COPY: the result
+from copy_folio_from_user() can be truncated, possibly indicating
+success instead of an error.
 
-However, if the architecture does not support hugetlb CMA,
-hugetlb_cma_reserve() only warns and returns, but leaves
-hugetlb_cma_size as set by the command line.
+We will then continue with the folio that has stale data, and make it
+accessible to user space.
 
-Consequently, we skip the boot-time allocation of gigantic huge pages,
-which matters on architectures where gigantic huge pages are allocated at
-boot, like powerpc with the hash MMU in an LPAR, where the firmware
-provides 16G pages. Further, we disable demotion of small huge pages and
-don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
-at all.
+For example, if copy_folio_from_user() fails such that the number of
+bytes not copied is a multiple of 4 GiB, we'll get an effective ret ==
+0.
 
-This only affects architectures with gigantic huge pages but without
-hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
-an LPAR.
+Let's fix it by simply testing the return value directly.
 
-The fix is trivial, so let's just reset hugetlb_cma_size like we do on
-the other paths that don't reserve anything.
+This has medium urgency, as it's an information leak.
 
-This has low urgency, as it requires passing hugetlb_cma= on one of these
-architectures. No need to CC stable.
-
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org
-Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
+[david@kernel.org: cleanup code and description]
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-12-9bbeabb555d2@kernel.org
+Fixes: 8fb5debc5fcd ("userfaultfd: hugetlbfs: add hugetlb_mcopy_atomic_pte for userfaultfd support")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@kernel.org>
-Cc: Hongfu Li <lihongfu@kylinos.cn>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
 Cc: Mina Almasry <almasrymina@google.com>
 Cc: Davidlohr Bueso <dave@stgolabs.net>
@@ -168,64 +159,58 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: <stable@vger.kernel.org>
 
- mm/hugetlb_cma.c |    1 +
- 1 file changed, 1 insertion(+)
+ mm/hugetlb.c |    5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
---- a/mm/hugetlb_cma.c~mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it
-+++ a/mm/hugetlb_cma.c
-@@ -249,6 +249,7 @@ void __init hugetlb_cma_reserve(void)
- 	order = arch_hugetlb_cma_order();
- 	if (!order) {
- 		pr_warn("hugetlb_cma: the option isn't supported by current arch\n");
-+		hugetlb_cma_size = 0;
- 		return;
- 	}
+--- a/mm/hugetlb.c~mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy
++++ a/mm/hugetlb.c
+@@ -6581,11 +6581,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+ 			goto out;
+ 		}
  
+-		ret = copy_folio_from_user(folio, (const void __user *) src_addr,
+-					   false);
+-
+ 		/* fallback to copy_from_user outside mmap_lock */
+-		if (unlikely(ret)) {
++		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
+ 			ret = -ENOENT;
+ 			/* Free the allocated folio which may have
+ 			 * consumed a reservation.
 _
 
-Patches currently in -mm which might be from david@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
-mm-userfaultfd-prevent-poison-marker-loss.patch
-mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
-mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
-mm-hugetlb-account-temporary-folios-separately.patch
-mm-hugetlb-account-temporary-folios-separately-fix.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
-mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
-mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
-mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
-mm-userfaultfd-reject-dax-mappings.patch
-mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
-mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
-mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
-mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
-mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
-mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
-mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
-mm-memfd-mark-new-hugetlb-folios-migratable.patch
-mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
-mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch
-mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
-fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
-hugetlbfs-fix-integer-overflow-when-punching-holes.patch
-hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
-hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
-hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
-hugetlbfs-dont-skip-private-vmas-when-unmapping-on-truncation.patch
-mm-hugetlb-serialize-private-faults-with-truncation.patch
-mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
-hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
-mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
-mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
-mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
-mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
-mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+mm-swap-fix-large-swap-in-across-swap-file-extents.patch
+hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
+mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
+mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-filemap-update-the-folio-order-range-atomically.patch
+mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
+mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
+mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
+mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
 
