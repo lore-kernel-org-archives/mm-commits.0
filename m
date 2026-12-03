@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322707;
-	b=B+Ua3gmWYsUlzUBBJV7CwCSxTNsRGp8zuZCCiAITFniGZ80cUCXXogEf+JUJw8nBVVP/
-	 mG0OiWetcZ7V02qJEwpvltB2YUXZf0kibCcZgN5rarf/gjniOa4INwfefB5PqcejczGKh
-	 DTGmisPlFPKYuNcLw0RrIGP3ckD1NUGLpuIWdM1G+uIhhritzZfYBecTDEkv2Pt8aYVHE
-	 gtHwmzJVfwO7AHfUJmFOdNXy+yotkR/yPbRUjQUYgKdZucC1JjmnWVvxCHjVJuqJFKQSj
-	 bIdQEG5D/jbkzeOTdDJgYqAxYNzlKwZs/3U9OFbQb1jje8bh9MYAYxXLI/XMasDYYQA==
+	t=1796322709;
+	b=KIrhoFWRk22ny7TzMj26zyMGAjjyyLDxnudno8xhG/LYuLsGnbruMQkkUM1LWCXXHvaA
+	 h0/38O+KSUNPniI6Jf1KuZNFQTQK6a6mCZtNQuC3qT4pprF1wUjY0DBZ52/gUE7Z25CXl
+	 tzTgodn5AtR7Ge6lV5nn0Ss1DRZfuYgU2T6reOGM6MinAnM+EIMRSeZ3SlgOU1/1xruhN
+	 u74RhfoeWSrLaQcgFRNVqEXcBc2uXlXSQ76BptOsGr4IdewvR98ymRyEGZfpuvofJIG7r
+	 chiMs6VTQ+fz4PpqDkFjLAwaoc2k0y2HOjE36SqmtnmyYwQpj44I0+Xe9USlxydkNzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322709;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=CnLdA0NBEqQ7292AFSnkCscacwv6ocUsX4l2xeRnoCE=;
-	b=FgiSKUN84e1cKmgzGpJE7SHIm0g03S9VgCo0alDAb38mi5Hp1ocKL6usN0xezELyvOJe
-	 S9wKXyuBQpLccHvzpYdMToqY/6zSSK3XVQRcsvQ3gR8kHr+00ddeVlOh5hCLhE9ApNF3N
-	 Sxs4z6IXn4FaG/ZmgYzBvH4F+2HsP+d3D8Dajy3MlQdJk4MbzzRPdo/RhxMEoZNm1g8ik
-	 RXN+sFpvRlh4s7V9mgPe4UldezqBFPdH8Qf7akXXqNBk5AYc3SGZFiB0kJdWJn4T2ynNm
-	 gYPyG77AskDU2DxjjneQxCWjy8JgTY9WWzg+B/iNb3MnEs5TF/hEltYOl3gNKdjL01Q==
+	bh=QDIEbWBUEJzarVM2sQeYyUxNhEsQ+z6Eo1f7VRv/44o=;
+	b=xjvSMoNpS77X3rYVJ4D4Z3KTuvasAjnn/CaF9wX/5qE+Bo8QDqX3e/CjyZxRyT0saf3l
+	 BybFdyGH/XKowSUEhT3XCNf3qpSdVhhtEoY7w/v44M8FqUoMwIh1OpuQt45n8S+AFhvx6
+	 HruzmG0uf3Nmbv0SADBxgHvb026dNPCPpFFIzWepnucuuXMszdaildfHImhhj7xanBdhC
+	 PuDigdj+A6xHyMF4SA7MU5BcdDYAYLnUpp3c2liYTiy6/Hh8Ys56DE+GDbjL+qvKu/grS
+	 YycmMOPxp1lKo0mRveIdixb9FryLYZ9WE2fHhCha6LDwy+Zj68kY2P4bRLJXjXNVh6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YaVh4OMO;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iXmYUwH7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87EF3606A32C
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B96606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YaVh4OMO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2770F1F000C1;
-	Thu,  3 Dec 2026 18:31:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iXmYUwH7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 579E61F000C1;
+	Thu,  3 Dec 2026 18:31:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796322707;
-	bh=CnLdA0NBEqQ7292AFSnkCscacwv6ocUsX4l2xeRnoCE=;
+	d=linux-foundation.org; s=korg; t=1796322709;
+	bh=QDIEbWBUEJzarVM2sQeYyUxNhEsQ+z6Eo1f7VRv/44o=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=YaVh4OMOFWL8GXGaDOd/LT4mfmZxRv0cul7ofwtH8hJKt1bRtU7IMQkyxjiMZ1xcf
-	 +88EGlOwv7x2qEfP9sJbWct22DnoLr/XAPzU2iF45vIhzNJDHlViytRErGOGt4PBlf
-	 LszPMsAuQN0spUk0Lqhugy3eivEJ5oNb97ppg0rU=
-Date: Thu, 03 Dec 2026 10:31:46 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,shuah@kernel.org,
-	arijit.desai@crusoe.ai,lienze@kylinos.cn,akpm@linux-foundation.org
+	b=iXmYUwH7VSzNgDZEAAoiP3uaBtR8RvhuPoL2IkObxEj15Tzi8UbiCWyqTCdHcIMoa
+	 lZllSrY1APW/nhYrrkmaTVJleBNaUuCElT3Nhfdu9O9KIPLkK9fcmkdiLDwY6kyVjq
+	 VtgO8H3IgqiAS0rhUsgX7oYgRjYzrlEAZoSTpMoY=
+Date: Thu, 03 Dec 2026 10:31:48 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,lienze@kylinos.cn,
+	arijit.desai@crusoe.ai,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203153215.733163-2-sj@kernel.org>
-References: <20261203153215.733163-2-sj@kernel.org>
-Subject: + selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch added to mm-new branch
-Message-Id: <20261203183147.2770F1F000C1@smtp.kernel.org>
+In-Reply-To: <20261203153215.733163-3-sj@kernel.org>
+References: <20261203153215.733163-3-sj@kernel.org>
+Subject: + mm-damon-reclaim-use-age_ms-filter-for-min_age.patch added to mm-new branch
+Message-Id: <20261203183149.579E61F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
+     Subject: mm/damon/reclaim: use age_ms filter for min_age
 has been added to the -mm mm-new branch.  Its filename is
-     selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
+     mm-damon-reclaim-use-age_ms-filter-for-min_age.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-reclaim-use-age_ms-filter-for-min_age.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -89,70 +89,115 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Enze Li <lienze@kylinos.cn>
-Subject: selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
-Date: Thu, 03 Dec 2026 07:32:13 -0800
+From: Arijit Desai <arijit.desai@crusoe.ai>
+Subject: mm/damon/reclaim: use age_ms filter for min_age
+Date: Thu, 03 Dec 2026 07:32:14 -0800
 
-Patch series "mm/damon: cleanup memcg_path_leak selftest and fix
-DAMON_RECLAIM age_ms".
+DAMON_RECLAIM converts its min_age parameter (in microseconds) into
+DAMOS min_age_region, which is in aggregation intervals, once when the
+parameters are applied.  When autotune_monitoring_intervals is enabled,
+the conversion uses the initial 100 ms aggregation interval, but the
+auto-tuning soon grows the interval.  The region age threshold therefore
+stays at the same number of aggregation intervals while each interval
+becomes much longer.  For the default min_age of 120 seconds, the
+threshold becomes 1,200 aggregation intervals, which is about 2.5 hours
+once the aggregation interval grows to about 7.5 seconds.  As a result,
+DAMON_RECLAIM reclaims almost nothing [1] in that setup.
 
-Cleanup sysfs_memcg_path_leak to consistently use check_dependencies()
-helper, via patch 1.  Fixup DAMON_RECLAIM age_ms parameter to use age_ms
-DAMOS filter to properly work in the intervals auto-tuning mode.
+Use a DAMOS_FILTER_TYPE_AGE_MS filter that rejects regions younger than
+min_age instead, and set min_age_region to zero.  The filter compares
+the region age converted with the current aggregation interval, so it
+stays correct while the intervals change.  For fixed intervals, the
+behavior is unchanged.  Regions rejected by the filter are not charged
+to the quota and do not count as tried regions.
 
-This is a batched reposting of separately posted and reviewed patches
-for being merged into the mm.git.  Refer to changelog on each patch for
-changes that were made before this reposting.
+Keep accepting any min_age, as before.  If min_age is smaller than a
+millisecond, add no filter, so every region is old enough.
 
+Tested on a 16 vCPU / 62 GiB VM with a cold anonymous buffer plus 1 GiB
+of hot anonymous memory, autotune_monitoring_intervals=Y, min_age=120 s
+and watermarks forced active:
 
-This patch (of 2):
+  kernel     cold buffer  10 min result
+  unpatched  8 GiB        no region tried, nothing paged out
+  unpatched  48 GiB       no region tried, nothing paged out
+  patched    48 GiB       nothing paged out before 181 s, then
+                          steady pageout (~1 GiB swapped out by
+                          600 s, limited by the time quota)
 
-The sysfs_memcg_path_leak test is the only DAMON selftest shell script
-that does not source _common.sh.  Instead it open-codes the root
-permission check that check_dependencies() already provides.
+The same age_ms filter based min_age was also tested with a DAMOS
+pageout scheme set up via the DAMON sysfs interface, on a vLLM CPU
+inference workload (3B model, 32 concurrent users, intervals
+auto-tuning, min_age 120 s, 4 runs per setup).  Compared to no DAMON,
+it reduced the vLLM worker's resident memory by about 1.8 GiB (of
+18.4 GiB), at a cost of 0.2% output throughput and 0.3% inter-token
+latency.  With the classic LRU instead of MGLRU, it reduced 1.55 GiB at
+0.1% throughput and 0.1% latency cost.  The same scheme with min_age
+converted to aggregation intervals once, as DAMON_RECLAIM does now,
+reduced only 0.06 GiB.
 
-Source _common.sh and call check_dependencies() to drop the duplicate.
-
-Link: https://lore.kernel.org/20261203153215.733163-1-sj@kernel.org
-Link: https://patch.msgid.link/20261203153215.733163-2-sj@kernel.org
-Signed-off-by: Enze Li <lienze@kylinos.cn>
+Link: https://patch.msgid.link/20261203153215.733163-3-sj@kernel.org
+Link: https://lore.kernel.org/20261121015324.83753-1-sj@kernel.org [1]
+Signed-off-by: Arijit Desai <arijit.desai@crusoe.ai>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Arijit Desai <arijit.desai@crusoe.ai>
+Cc: Enze Li <lienze@kylinos.cn>
 
- tools/testing/selftests/damon/sysfs_memcg_path_leak.sh |    8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ mm/damon/reclaim.c |   18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
---- a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh~selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies
-+++ a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
-@@ -1,14 +1,12 @@
- #!/bin/bash
- # SPDX-License-Identifier: GPL-2.0
+--- a/mm/damon/reclaim.c~mm-damon-reclaim-use-age_ms-filter-for-min_age
++++ a/mm/damon/reclaim.c
+@@ -164,7 +164,7 @@ DEFINE_DAMON_MODULES_DAMOS_STATS_PARAMS(
+ static struct damon_ctx *ctx;
+ static struct damon_target *target;
  
-+source _common.sh
+-static struct damos *damon_reclaim_new_scheme(unsigned long aggr_interval)
++static struct damos *damon_reclaim_new_scheme(void)
+ {
+ 	struct damos_access_pattern pattern = {
+ 		/* Find regions having PAGE_SIZE or larger size */
+@@ -173,8 +173,8 @@ static struct damos *damon_reclaim_new_s
+ 		/* and not accessed at all */
+ 		.min_nr_accesses = 0,
+ 		.max_nr_accesses = 0,
+-		/* for min_age or more micro-seconds */
+-		.min_age_region = min_age / aggr_interval,
++		/* min_age is applied via a DAMOS_FILTER_TYPE_AGE_MS filter */
++		.min_age_region = 0,
+ 		.max_age_region = UINT_MAX,
+ 	};
+ 
+@@ -227,7 +227,7 @@ static int damon_reclaim_apply_parameter
+ 		goto out;
+ 
+ 	err = -ENOMEM;
+-	scheme = damon_reclaim_new_scheme(attrs.aggr_interval);
++	scheme = damon_reclaim_new_scheme();
+ 	if (!scheme)
+ 		goto out;
+ 	damon_set_schemes(param_ctx, &scheme, 1);
+@@ -249,6 +249,16 @@ static int damon_reclaim_apply_parameter
+ 		damos_add_quota_goal(&scheme->quota, goal);
+ 	}
+ 
++	if (min_age >= USEC_PER_MSEC) {
++		filter = damos_new_filter(DAMOS_FILTER_TYPE_AGE_MS, true,
++				false);
++		if (!filter)
++			goto out;
++		filter->range_min = 0;
++		filter->range_max = min_age / USEC_PER_MSEC - 1;
++		damos_add_filter(scheme, filter);
++	}
 +
- # Kselftest framework requirement - SKIP code is 4.
- ksft_skip=4
- 
--if [ $EUID -ne 0 ]
--then
--	echo "Run as root"
--	exit $ksft_skip
--fi
-+check_dependencies
- 
- damon_sysfs="/sys/kernel/mm/damon/admin"
- if [ ! -d "$damon_sysfs" ]
+ 	if (skip_anon) {
+ 		filter = damos_new_filter(DAMOS_FILTER_TYPE_ANON, true, false);
+ 		if (!filter)
 _
 
-Patches currently in -mm which might be from lienze@kylinos.cn are
+Patches currently in -mm which might be from arijit.desai@crusoe.ai are
 
-docs-hugetlbpagerst-clarify-hugepages_total-in-hugetlbpagerst.patch
-mm-hugetlb-drop-unused-mm-parameter-from-unmap_ref_private.patch
-mm-hugetlb_cma-remove-two-unused-include-files.patch
-mm-damon-core-use-list_nextprev_entry-in-damon_nextprev_region.patch
-docs-mm-damon-design-replace-same-to-with-same-as.patch
-selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
+mm-damon-reclaim-use-age_ms-filter-for-min_age.patch
 
