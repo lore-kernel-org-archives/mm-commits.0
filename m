@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322223;
-	b=ylNOvZ14WnwL54/0KAM302QL1N6oboN7XflnLx5CuyHAy5xUClZwH5IS+MQ3FcUAw1XH
-	 ENYmaJ4J8VGkk9S2ICUd0jt5YFMruTlxWVPVanBa5p6u1Z5fFF5xVV8RZerkcXKc3wiOb
-	 p/wyX4pDF5juQzqxfbPtnOs6og6TDEB/PGSZDPjdOLFNGyb0O1w/0fYgmLE8AIbFQOJdq
-	 h6wchHfKdCaKwY1ZIaFbSzGXQie17Q1yI8syb1qHZwHzjimTdOPE4kd4gTThXYXDcV7PE
-	 6LqUwZAHxB8ZZmP0VJyyuyDAVEyrcnLjAIAjpv1uZ9Dfe3b7q0jECcGuNF1dqAPW8+w==
+	t=1796322707;
+	b=B+Ua3gmWYsUlzUBBJV7CwCSxTNsRGp8zuZCCiAITFniGZ80cUCXXogEf+JUJw8nBVVP/
+	 mG0OiWetcZ7V02qJEwpvltB2YUXZf0kibCcZgN5rarf/gjniOa4INwfefB5PqcejczGKh
+	 DTGmisPlFPKYuNcLw0RrIGP3ckD1NUGLpuIWdM1G+uIhhritzZfYBecTDEkv2Pt8aYVHE
+	 gtHwmzJVfwO7AHfUJmFOdNXy+yotkR/yPbRUjQUYgKdZucC1JjmnWVvxCHjVJuqJFKQSj
+	 bIdQEG5D/jbkzeOTdDJgYqAxYNzlKwZs/3U9OFbQb1jje8bh9MYAYxXLI/XMasDYYQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322707;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=pAjHIeYlUTvWK6TBrAowIFEZigu34gv/RadECgjM+TY=;
-	b=de1IIOpmlXGBavM5bLDHWe4M6ObxvXlzRoyLJjKdneuFJrOtnHQUFrFtlyuvuZpk3YWA
-	 g7lbBWLxsZV59qVq5qVE445S00ZNRnAsltcz4dWieHERMq+CBJSChq4vjcfh3aILfm/2N
-	 I1J5xxx3zKjsptsCRgeIvfljNsQAC5GQINtsX+m0X8UUhsNhzKtC0rHO+pDCqb81Dg40O
-	 V/gsJC4U9QhO3dekA4TkZ9z74C2PDdrauFNrCLgkGLAYGTVZiFObNYFoLEhtGDh3nfKqv
-	 vgZZ8EUHe+e5BEQKyzJXTgTZBeSr+HKIXFnfOhvoDGcsXKf9Wgr4uSItwZJ+4zdHQrw==
+	bh=CnLdA0NBEqQ7292AFSnkCscacwv6ocUsX4l2xeRnoCE=;
+	b=FgiSKUN84e1cKmgzGpJE7SHIm0g03S9VgCo0alDAb38mi5Hp1ocKL6usN0xezELyvOJe
+	 S9wKXyuBQpLccHvzpYdMToqY/6zSSK3XVQRcsvQ3gR8kHr+00ddeVlOh5hCLhE9ApNF3N
+	 Sxs4z6IXn4FaG/ZmgYzBvH4F+2HsP+d3D8Dajy3MlQdJk4MbzzRPdo/RhxMEoZNm1g8ik
+	 RXN+sFpvRlh4s7V9mgPe4UldezqBFPdH8Qf7akXXqNBk5AYc3SGZFiB0kJdWJn4T2ynNm
+	 gYPyG77AskDU2DxjjneQxCWjy8JgTY9WWzg+B/iNb3MnEs5TF/hEltYOl3gNKdjL01Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y0XOktW3;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YaVh4OMO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88266606A32C
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:23:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87EF3606A32C
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y0XOktW3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519131F000C1;
-	Thu,  3 Dec 2026 18:23:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YaVh4OMO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2770F1F000C1;
+	Thu,  3 Dec 2026 18:31:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796322223;
-	bh=pAjHIeYlUTvWK6TBrAowIFEZigu34gv/RadECgjM+TY=;
+	d=linux-foundation.org; s=korg; t=1796322707;
+	bh=CnLdA0NBEqQ7292AFSnkCscacwv6ocUsX4l2xeRnoCE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=y0XOktW33iE89bsiCt74KUeP9cr2qh6tJFc0lCBAes7etoboScaXntwFbB5qzBeI9
-	 WunDJKynnzExJr3qUvt2ohh6LiB6Ju6/Lj9W6QUSKljUNNgqc/PtTr8wDl/v1/zeSM
-	 2NM5ZYws+79nDhLBXqUOv2KX8u6fkzim5TnOdI3Q=
-Date: Thu, 03 Dec 2026 10:23:42 -0800
-To: mm-commits@vger.kernel.org,viro@zeniv.linux.org.uk,rppt@kernel.org,
-	richard.henderson@linaro.org,qi.zheng@linux.dev,linmag7@gmail.com,
-	julian.braha@gmail.com,joao@joaoff.com,geert@linux-m68k.org,
-	catalin.marinas@arm.com,julianbraha@gmail.com,akpm@linux-foundation.org
+	b=YaVh4OMOFWL8GXGaDOd/LT4mfmZxRv0cul7ofwtH8hJKt1bRtU7IMQkyxjiMZ1xcf
+	 +88EGlOwv7x2qEfP9sJbWct22DnoLr/XAPzU2iF45vIhzNJDHlViytRErGOGt4PBlf
+	 LszPMsAuQN0spUk0Lqhugy3eivEJ5oNb97ppg0rU=
+Date: Thu, 03 Dec 2026 10:31:46 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,shuah@kernel.org,
+	arijit.desai@crusoe.ai,lienze@kylinos.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203165851.2505535-1-julianbraha@gmail.com>
-References: <20261203165851.2505535-1-julianbraha@gmail.com>
-Subject: + alpha-cleanup-dead-alpha_large_vmalloc.patch added to mm-nonmm-unstable branch
-Message-Id: <20261203182343.519131F000C1@smtp.kernel.org>
+In-Reply-To: <20261203153215.733163-2-sj@kernel.org>
+References: <20261203153215.733163-2-sj@kernel.org>
+Subject: + selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch added to mm-new branch
+Message-Id: <20261203183147.2770F1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,15 +55,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: alpha: cleanup dead ALPHA_LARGE_VMALLOC
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     alpha-cleanup-dead-alpha_large_vmalloc.patch
+     Subject: selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
+has been added to the -mm mm-new branch.  Its filename is
+     selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/alpha-cleanup-dead-alpha_large_vmalloc.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
 
-This patch will later appear in the mm-nonmm-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -80,153 +89,70 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Julian Braha <julianbraha@gmail.com>
-Subject: alpha: cleanup dead ALPHA_LARGE_VMALLOC
-Date: Thu,  3 Dec 2026 16:58:51 +0000
+From: Enze Li <lienze@kylinos.cn>
+Subject: selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
+Date: Thu, 03 Dec 2026 07:32:13 -0800
 
-Currently, the ALPHA_LARGE_VMALLOC config option can never be enabled,
-meaning that all references to it are dead code.
+Patch series "mm/damon: cleanup memcg_path_leak selftest and fix
+DAMON_RECLAIM age_ms".
 
-As Al explained [1], the code for a larger vmalloc area set up only the
-first PGD slot at boot.  It added PGD entries on demand and relied on the
-page fault handler to copy a missing entry into the faulting address
-space.  That synchronization was racy.
+Cleanup sysfs_memcg_path_leak to consistently use check_dependencies()
+helper, via patch 1.  Fixup DAMON_RECLAIM age_ms parameter to use age_ms
+DAMOS filter to properly work in the intervals auto-tuning mode.
 
-The 8 GiB vmalloc area fits in one PGD slot.  callback_init() sets up that
-entry at boot, and pgd_alloc() copies it into each new address space. 
-Later vmalloc updates use the lower-level page tables that all address
-spaces share.
+This is a batched reposting of separately posted and reviewed patches
+for being merged into the mm.git.  Refer to changelog on each patch for
+changes that were made before this reposting.
 
-Let's remove this dead option and its associated code.
 
-This dead code was found by kconfirm, a static analysis tool for Kconfig.
+This patch (of 2):
 
-Link: https://patch.msgid.link/20261203165851.2505535-1-julianbraha@gmail.com
-Link: https://lore.kernel.org/all/20251130030146.GN3538@ZenIV/ [1]
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
+The sysfs_memcg_path_leak test is the only DAMON selftest shell script
+that does not source _common.sh.  Instead it open-codes the root
+permission check that check_dependencies() already provides.
+
+Source _common.sh and call check_dependencies() to drop the duplicate.
+
+Link: https://lore.kernel.org/20261203153215.733163-1-sj@kernel.org
+Link: https://patch.msgid.link/20261203153215.733163-2-sj@kernel.org
+Signed-off-by: Enze Li <lienze@kylinos.cn>
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Julian Braha <julian.braha@gmail.com>
-Cc: Richard Henderson <richard.henderson@linaro.org>
-Cc: Magnus Lindholm <linmag7@gmail.com>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Al Viro <viro@zeniv.linux.org.uk>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: <joao@joaoff.com>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Arijit Desai <arijit.desai@crusoe.ai>
 
- arch/alpha/Kconfig               |   15 ---------------
- arch/alpha/include/asm/pgtable.h |    4 ----
- arch/alpha/mm/fault.c            |   24 ------------------------
- arch/alpha/mm/init.c             |   10 ++--------
- 4 files changed, 2 insertions(+), 51 deletions(-)
+ tools/testing/selftests/damon/sysfs_memcg_path_leak.sh |    8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
---- a/arch/alpha/include/asm/pgtable.h~alpha-cleanup-dead-alpha_large_vmalloc
-+++ a/arch/alpha/include/asm/pgtable.h
-@@ -50,11 +50,7 @@ struct vm_area_struct;
- /* Number of pointers that fit on a page:  this will go away. */
- #define PTRS_PER_PAGE	(1UL << (PAGE_SHIFT-3))
+--- a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh~selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies
++++ a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
+@@ -1,14 +1,12 @@
+ #!/bin/bash
+ # SPDX-License-Identifier: GPL-2.0
  
--#ifdef CONFIG_ALPHA_LARGE_VMALLOC
--#define VMALLOC_START		0xfffffe0000000000
--#else
- #define VMALLOC_START		(-2*PGDIR_SIZE)
--#endif
- #define VMALLOC_END		(-PGDIR_SIZE)
++source _common.sh
++
+ # Kselftest framework requirement - SKIP code is 4.
+ ksft_skip=4
  
- /*
---- a/arch/alpha/Kconfig~alpha-cleanup-dead-alpha_large_vmalloc
-+++ a/arch/alpha/Kconfig
-@@ -521,21 +521,6 @@ config ALPHA_WTINT
+-if [ $EUID -ne 0 ]
+-then
+-	echo "Run as root"
+-	exit $ksft_skip
+-fi
++check_dependencies
  
- 	  If unsure, say N.
- 
--# LARGE_VMALLOC is racy, if you *really* need it then fix it first
--config ALPHA_LARGE_VMALLOC
--	bool
--	help
--	  Process creation and other aspects of virtual memory management can
--	  be streamlined if we restrict the kernel to one PGD for all vmalloc
--	  allocations.  This equates to about 8GB.
--
--	  Under normal circumstances, this is so far and above what is needed
--	  as to be laughable.  However, there are certain applications (such
--	  as benchmark-grade in-kernel web serving) that can make use of as
--	  much vmalloc space as is available.
--
--	  Say N unless you know you need gobs and gobs of vmalloc space.
--
- config VERBOSE_MCHECK
- 	bool "Verbose Machine Checks"
- 
---- a/arch/alpha/mm/fault.c~alpha-cleanup-dead-alpha_large_vmalloc
-+++ a/arch/alpha/mm/fault.c
-@@ -152,10 +152,6 @@ do_page_fault(unsigned long address, uns
- 	if (!mm || faulthandler_disabled())
- 		goto no_context;
- 
--#ifdef CONFIG_ALPHA_LARGE_VMALLOC
--	if (address >= TASK_SIZE)
--		goto vmalloc_fault;
--#endif
- 	if (user_mode(regs))
- 		flags |= FAULT_FLAG_USER;
- 	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, address);
-@@ -288,24 +284,4 @@ retry:
- 					       : "access violation");
- 	force_sig_fault(SIGSEGV, si_code, (void __user *) address);
- 	return;
--
--#ifdef CONFIG_ALPHA_LARGE_VMALLOC
-- vmalloc_fault:
--	if (user_mode(regs))
--		goto do_sigsegv;
--	else {
--		/* Synchronize this task's top level page-table
--		   with the "reference" page table from init.  */
--		long index = pgd_index(address);
--		pgd_t *pgd, *pgd_k;
--
--		pgd = current->active_mm->pgd + index;
--		pgd_k = swapper_pg_dir + index;
--		if (!pgd_present(*pgd) && pgd_present(*pgd_k)) {
--			pgd_val(*pgd) = pgd_val(*pgd_k);
--			return;
--		}
--		goto no_context;
--	}
--#endif
- }
---- a/arch/alpha/mm/init.c~alpha-cleanup-dead-alpha_large_vmalloc
-+++ a/arch/alpha/mm/init.c
-@@ -45,12 +45,7 @@ pgd_alloc(struct mm_struct *mm)
- 	ret = __pgd_alloc(mm, 0);
- 	init = pgd_offset(&init_mm, 0UL);
- 	if (ret) {
--#ifdef CONFIG_ALPHA_LARGE_VMALLOC
--		memcpy (ret + USER_PTRS_PER_PGD, init + USER_PTRS_PER_PGD,
--			(PTRS_PER_PGD - USER_PTRS_PER_PGD - 1)*sizeof(pgd_t));
--#else
- 		pgd_val(ret[PTRS_PER_PGD-2]) = pgd_val(init[PTRS_PER_PGD-2]);
--#endif
- 
- 		/* The last PGD entry is the VPTB self-map.  */
- 		pgd_val(ret[PTRS_PER_PGD-1])
-@@ -147,9 +142,8 @@ callback_init(void * kernel_end)
- 	   On systems with larger consoles, additional pages will be
- 	   allocated as needed during the mapping process.
- 
--	   In the case of not SRM, but not CONFIG_ALPHA_LARGE_VMALLOC,
--	   we need to allocate the PGD we use for vmalloc before we start
--	   forking other tasks.  */
-+	   With or without SRM, the vmalloc PGD entry must be set up early
-+	   so pgd_alloc() can copy it into each new address space.  */
- 
- 	two_pages = (void *)
- 	  (((unsigned long)kernel_end + ~PAGE_MASK) & PAGE_MASK);
+ damon_sysfs="/sys/kernel/mm/damon/admin"
+ if [ ! -d "$damon_sysfs" ]
 _
 
-Patches currently in -mm which might be from julianbraha@gmail.com are
+Patches currently in -mm which might be from lienze@kylinos.cn are
 
-alpha-cleanup-dead-alpha_large_vmalloc.patch
+docs-hugetlbpagerst-clarify-hugepages_total-in-hugetlbpagerst.patch
+mm-hugetlb-drop-unused-mm-parameter-from-unmap_ref_private.patch
+mm-hugetlb_cma-remove-two-unused-include-files.patch
+mm-damon-core-use-list_nextprev_entry-in-damon_nextprev_region.patch
+docs-mm-damon-design-replace-same-to-with-same-as.patch
+selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
 
