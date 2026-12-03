@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321950;
-	b=ge4SnMvPOXa3fYMCrBLhrWU517ZotlC/cgRusCjO4ckbpmnyz/xpVfgLVdNGsJb4EbSB
-	 MR9hHJxJ69kWCWNAlkFheES9vbiYA5Z8/gHR1V+6HMTWkZTxrujt7Q0u8FYSWnAiZITxz
-	 hMfI2mQrs46+euT58AyV4fIMwrpY6vteTeJ8zCZFNED7M141pExYRcBRYHQYcBaF9uOG+
-	 nLPPoOwoDEYXR5DESTC8PJDh1JlDalnk2BuQAr5Cz5N635hqieyJTTBmmwDVUPTdf4iMP
-	 MVY1v1flfTPZurkR/Kc1udeQSSCgivjUNmiigphcTneVZ315Qvb12vQyZW8IlDZSEzA==
+	t=1796321952;
+	b=vRKjZ4HMkkwurGHK5vtMOJCetRIIyqXMfzb0m+FwBOhftNwo+60L4W+kXJC3qgkm2JRf
+	 TG/VMViZ0GUnVHYhwhKazcDyAdV/I5XV391h6hTdpLUKs6OyAlruSJpIc9m2of0nGtBZv
+	 IHH6Hzdi8D6Fe1YC1tQd6l04Z9S2Bb7H7bX6Er/eVjQPy3lX6OJpk7xduVELm54UNQbNV
+	 a+k0nIKglejB/idkNJ3twWuxHioLR3jXwxRmHD6DB3aTOzQd5eD3b7o+u/cfrnctg1DD2
+	 gKix1X6LqohGECLZLTGyk48MPwxJPVfuv3aBJXB4C7gsBDXCfYtW9EtXjx8ZrlpoCVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321952;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=T1VFhJcszLqnyAPwIRxBRlwzlupS6SHsaFU4faB0oAw=;
-	b=TOTdOtnvEDcI/LuUvGv/q4/RyxFFzobODKSSu6AGTijkei0SQv9TLJNT2lZuMoOBK2ce
-	 /Puvlit4nkhfEHOV3oomhB6iFVRqvn0+d1pYIhUi+F5eUEFV0nywRYiOearGUvhGb0iNE
-	 Qoh5FPzd+Ca4j1GR9d6IhAGM7uILNiBFt9kvrS0bfVGZcRwWErQTf5nHnb6TUBt/gCJaj
-	 /t6RaymlnBGeHeH2DvFJGa89gG6daVZY8MvdEWKSyLsJCQjoeU5OC44rt1ATafLryiEpG
-	 xHPCyv1s+09BLMkL8uUsLV2gzj9r+oAlNz4arCSTdIX1hLPmmPslu+FwhkKYEWHOLKQ==
+	bh=kS/YYJnOKtUatLTUuUkGps4NwCol2Up9tEoFPva+sKw=;
+	b=HULUmguSr1lqOpvG3fsrA/TvOYOrZj7Wf/y9fyV2lJZRqIzw3b/8HHnDmiq3o9AIM1sU
+	 q2MLzwsfa5b0otDRmiMRolNhaLWfZ9TENjj/AJ7m+T9XMQ5SVN8XW2cF/sT5nDTWqPpqW
+	 ZYyp24qd4EPh9MZpB3d720DKBScyjInKywDUJSeKUhAKecriBeRnLv+5y2C1NgZMwn6IF
+	 g0t1uI5ymd/YRKfslpjCH5hgYhf8bHMuFcsBXf7lVDrOeKsWSey9D01i1irlEbadTzLWu
+	 a+QFcn8repayVQFv0a/mdU1mR2m+j+7/g9fb+sPBi0jYJemkcOK7hTIqYS3c5xO96Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nMkAazjo;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jctiNciF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCE8606A32D
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F828606A32D
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nMkAazjo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4AD1F000C1;
-	Thu,  3 Dec 2026 18:19:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jctiNciF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48F671F00893;
+	Thu,  3 Dec 2026 18:19:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796321950;
-	bh=T1VFhJcszLqnyAPwIRxBRlwzlupS6SHsaFU4faB0oAw=;
+	d=linux-foundation.org; s=korg; t=1796321952;
+	bh=kS/YYJnOKtUatLTUuUkGps4NwCol2Up9tEoFPva+sKw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=nMkAazjooeudifzduTiRNk/69F6YdSduhoHFoizwXFmuNpLT1KF5/Fl8f6drbrP4m
-	 /kVG2Nmx5fxkR8TBnPcWL2YJm6csLuBNGn1xbak8U9ynFFE73x/sASYJeMqejyRBko
-	 Sx+i6t1DWh+zHk9P4phIAPz71etAggmZoAEiuzaU=
-Date: Thu, 03 Dec 2026 10:19:09 -0800
-To: mm-commits@vger.kernel.org,kasong@tencent.com,akpm@linux-foundation.org
+	b=jctiNciFOIe7tpzctXHEAjSA1wA3IvQJjd+1grv1ru9K9mPDgGGPqXXHTY1LhcBHS
+	 ED8AokBFJmCEv002UhchdH2rNh3DpHaGPOt/i1/gmw722vQcSljNFtzjhn9e5m4Whv
+	 X1/ESmLtj5SH27jnqD7ATYo9VoIF6ErnPaggoeGI=
+Date: Thu, 03 Dec 2026 10:19:11 -0800
+To: mm-commits@vger.kernel.org,chenridong@xiaomi.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261204-mglru-fg-v8-3-64f81c876c15@tencent.com>
-References: <20261204-mglru-fg-v8-3-64f81c876c15@tencent.com>
-Subject: + mm-memcg-add-folio-based-lruvec-live-helper.patch added to mm-unstable branch
-Message-Id: <20261203181909.DC4AD1F000C1@smtp.kernel.org>
+In-Reply-To: <20261204-mglru-fg-v8-4-64f81c876c15@tencent.com>
+References: <20261204-mglru-fg-v8-4-64f81c876c15@tencent.com>
+Subject: + mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq.patch added to mm-unstable branch
+Message-Id: <20261203181912.48F671F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/memcg: add folio-based lruvec live helper
+     Subject: mm/mglru: rename the generation offset in lru_gen_folio_seq()
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-memcg-add-folio-based-lruvec-live-helper.patch
+     mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-memcg-add-folio-based-lruvec-live-helper.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -77,38 +77,35 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Kairui Song <kasong@tencent.com>
-Subject: mm/memcg: add folio-based lruvec live helper
-Date: Fri, 04 Dec 2026 01:02:34 +0800
+From: Ridong Chen <chenridong@xiaomi.com>
+Subject: mm/mglru: rename the generation offset in lru_gen_folio_seq()
+Date: Fri, 04 Dec 2026 01:02:35 +0800
 
-Add a helper that resolves a live lruvec for a folio under RCU
-without taking the lruvec lock.  It takes a folio directly so the
-lruvec lookup happens inside the RCU read-side critical section,
-which a lruvec-based interface cannot guarantee.  The first user is
-the lockless folio_inc_lru_refs() path later in the series.
+lru_gen_folio_seq() computes how many generations below max_seq a folio
+should be added to, but stores it in a variable named "gen". Elsewhere in
+MGLRU "gen" means an index into lrugen->folios[], i.e. seq % MAX_NR_GENS,
+so reusing the name for a relative offset is confusing.
 
-Factor the ancestor walk out of lruvec_live_lock_irq() into
-__lruvec_get_live(), so that both entry points share it, and spell
-out why the walk is enough while only the RCU read lock is held:
-reparenting of a memcg that starts dying waits for a grace period,
-so it cannot race with the caller until the lock is released.
+Rename it to "age", which matches what the value means: the newest
+generation is age 1, and a larger age is an older generation.
 
-Move memcg_is_dying() up in memcontrol.h, next to the other memcg state
-predicates, and use it for the walk rather than repeating the open coded
-css_is_dying() test a few definitions away from where it is explained.
+No functional change.
 
-No functional change for existing callers.
-
-Link: https://patch.msgid.link/20261204-mglru-fg-v8-3-64f81c876c15@tencent.com
+[kasong@tencent.com: dropped the comment table part, the series rewrites it]
+Link: https://patch.msgid.link/20261204-mglru-fg-v8-4-64f81c876c15@tencent.com
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Reviewed-by: SJ Park <sj@kernel.org>
+Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+Tested-by: Tianyi Chen <hi@tychen.cc>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: Ying Huang <ying.huang@linux.alibaba.com>
 Cc: Christopher Li <chrisl@kernel.org>
 Cc: Baoquan He <baoquan.he@linux.dev>
@@ -120,7 +117,6 @@ Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Barry Song <baohua@kernel.org>
 Cc: Axel Rasmussen <axelrasmussen@google.com>
 Cc: Yuanchu Xie <yuanchu@google.com>
 Cc: Wei Xu <weixugc@google.com>
@@ -136,7 +132,6 @@ Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Dev Jain <dev.jain@arm.com>
 Cc: Lance Yang <lance.yang@linux.dev>
 Cc: Hugh Dickins <hughd@google.com>
-Cc: SJ Park <sj@kernel.org>
 Cc: David Rientjes <rientjes@google.com>
 Cc: Yu Zhao <yuzhao@google.com>
 Cc: Vernon Yang <vernon2gm@gmail.com>
@@ -145,175 +140,59 @@ Cc: Tal Zussman <tz2294@columbia.edu>
 Cc: Kairui Song <ryncsn@gmail.com>
 Cc: Xiang Liu <liuxiang.277@bytedance.com>
 Cc: Ehab Ababneh <ehab.ababneh@intel.com>
-Cc: wang lian <lianux.mm@gmail.com>
+Cc: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
 Cc: Joanne Koong <joannelkoong@gmail.com>
 Cc: Hui Zhu <hui.zhu@linux.dev>
 Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
-Cc: Tianyi Chen <hi@tychen.cc>
 Cc: Aveline Noir <jm5905938@gmail.com>
 
- include/linux/memcontrol.h |   71 +++++++++++++++++++++++++++--------
- 1 file changed, 56 insertions(+), 15 deletions(-)
+ include/linux/mm_inline.h |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
---- a/include/linux/memcontrol.h~mm-memcg-add-folio-based-lruvec-live-helper
-+++ a/include/linux/memcontrol.h
-@@ -573,6 +573,11 @@ static inline bool mem_cgroup_disabled(v
- 	return !cgroup_subsys_enabled(memory_cgrp_subsys);
- }
- 
-+static inline bool memcg_is_dying(struct mem_cgroup *memcg)
-+{
-+	return memcg ? css_is_dying(&memcg->css) : false;
-+}
-+
- static inline void mem_cgroup_protection(const struct mem_cgroup *root,
- 					 const struct mem_cgroup *memcg,
- 					 unsigned long *min,
-@@ -1352,6 +1357,11 @@ static inline bool mem_cgroup_online(str
- 	return true;
- }
- 
-+static inline bool memcg_is_dying(struct mem_cgroup *memcg)
-+{
-+	return false;
-+}
-+
- static inline
- unsigned long mem_cgroup_get_zone_lru_size(const struct lruvec *lruvec,
- 		enum lru_list lru, int zone_idx)
-@@ -1517,28 +1527,41 @@ static inline void lruvec_lock_irq(struc
- 	spin_lock_irq(&lruvec->lru_lock);
- }
- 
--static inline struct lruvec *lruvec_live_lock_irq(struct lruvec *lruvec)
-+/*
-+ * Reparenting moves a dying memcg's LRU state to its parent at any time,
-+ * so anything added to that LRU afterwards would be lost.  This helper
-+ * walks up to the nearest live ancestor while the caller must hold the
-+ * RCU read lock: reparenting of a memcg that starts dying waits for a
-+ * grace period, so it cannot race with the caller until the lock is
-+ * released.
-+ */
-+static inline struct lruvec *__lruvec_get_live(struct lruvec *lruvec)
+--- a/include/linux/mm_inline.h~mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq
++++ a/include/linux/mm_inline.h
+@@ -322,7 +322,7 @@ static inline void lru_gen_update_size(s
+ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
+ 					      const struct folio *folio)
  {
- #ifdef CONFIG_MEMCG
- 	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
- 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
+-	int gen;
++	int age;
+ 	int type = folio_is_file_lru(folio);
+ 	const struct lru_gen_folio *lrugen = &lruvec->lrugen;
  
--	rcu_read_lock();
--
- 	/*
- 	 * The memcg can be NULL when the memory controller is disabled.
- 	 * Otherwise, the caller keeps the memcg owning @lruvec alive.
+@@ -339,15 +339,15 @@ static inline unsigned long lru_gen_foli
+ 	 * |<---------------------------- MAX_NR_GENS ---------------------------->|
  	 */
--	while (unlikely(memcg && css_is_dying(&memcg->css))) {
-+	while (unlikely(memcg_is_dying(memcg))) {
- 		memcg = parent_mem_cgroup(memcg);
- 		lruvec = mem_cgroup_lruvec(memcg, pgdat);
- 	}
-+#endif
-+	return lruvec;
-+}
+ 	if (folio_test_active(folio))
+-		gen = MIN_NR_GENS - folio_test_workingset(folio);
++		age = MIN_NR_GENS - folio_test_workingset(folio);
+ 	else if ((!folio_is_file_lru(folio) && !folio_test_swapcache(folio)) ||
+ 		 (folio_test_reclaim(folio) &&
+ 		  (folio_test_dirty(folio) || folio_test_writeback(folio))))
+-		gen = MIN_NR_GENS;
++		age = MIN_NR_GENS;
+ 	else
+-		gen = MAX_NR_GENS - (folio_test_workingset(folio) || folio_test_referenced(folio));
++		age = MAX_NR_GENS - (folio_test_workingset(folio) || folio_test_referenced(folio));
  
-+static inline struct lruvec *lruvec_live_lock_irq(struct lruvec *lruvec)
-+{
-+#ifdef CONFIG_MEMCG
-+	rcu_read_lock();
-+	lruvec = __lruvec_get_live(lruvec);
- 	spin_lock_irq(&lruvec->lru_lock);
- #else
- 	lruvec_lock_irq(lruvec);
- #endif
--
- 	return lruvec;
+-	return max(READ_ONCE(lrugen->max_seq) - gen + 1, READ_ONCE(lrugen->min_seq[type]));
++	return max(READ_ONCE(lrugen->max_seq) - age + 1, READ_ONCE(lrugen->min_seq[type]));
  }
  
-@@ -1568,6 +1591,34 @@ static inline bool folio_matches_lruvec(
- 	       lruvec_memcg(lruvec) == folio_memcg(folio);
- }
- 
-+/**
-+ * folio_lruvec_live_get - get a live lruvec for a folio under RCU
-+ * @folio: the folio
-+ *
-+ * Same as folio_lruvec(), except that a folio whose memcg is dying is
-+ * accounted to the nearest live ancestor, which is where reparenting
-+ * would put it anyway.
-+ *
-+ * Return: the live lruvec, with rcu_read_lock() held.  Pair it with
-+ * folio_lruvec_live_put().
-+ */
-+static inline struct lruvec *folio_lruvec_live_get(const struct folio *folio)
-+{
-+#ifdef CONFIG_MEMCG
-+	rcu_read_lock();
-+	return __lruvec_get_live(folio_lruvec(folio));
-+#else
-+	return folio_lruvec(folio);
-+#endif
-+}
-+
-+static inline void folio_lruvec_live_put(const struct lruvec *lruvec)
-+{
-+#ifdef CONFIG_MEMCG
-+	rcu_read_unlock();
-+#endif
-+}
-+
- /* Don't lock again iff page's lruvec locked */
- static inline struct lruvec *folio_lruvec_relock_irq(const struct folio *folio,
- 		struct lruvec *locked_lruvec)
-@@ -1833,11 +1884,6 @@ void mem_cgroup_node_filter_allowed(stru
- 
- void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg);
- 
--static inline bool memcg_is_dying(struct mem_cgroup *memcg)
--{
--	return memcg ? css_is_dying(&memcg->css) : false;
--}
--
- #else
- static inline bool mem_cgroup_kmem_disabled(void)
- {
-@@ -1908,11 +1954,6 @@ static inline void mem_cgroup_node_filte
- static inline void mem_cgroup_show_protected_memory(struct mem_cgroup *memcg)
- {
- }
--
--static inline bool memcg_is_dying(struct mem_cgroup *memcg)
--{
--	return false;
--}
- #endif /* CONFIG_MEMCG */
- 
- #if defined(CONFIG_MEMCG) && defined(CONFIG_LRU_GEN)
+ /*
 _
 
-Patches currently in -mm which might be from kasong@tencent.com are
+Patches currently in -mm which might be from chenridong@xiaomi.com are
 
-mm-mglru-report-evictable-sizes-per-type.patch
-mm-mglru-extract-lruvec_populated_min_seq-helper.patch
-mm-mglru-reclaim-from-the-oldest-populated-gen.patch
-mm-mglru-lift-the-forced-protection-of-reclaimer.patch
-mm-mglru-skip-zones-above-reclaim_idx-instead-of-rotating-them.patch
-mm-mglru-return-for-unavailable-anon-reclaim-earlier.patch
-mm-mglru-balance-anon-and-file-scan-budget-by-refault-rate.patch
-mm-mglru-lift-youngest-gen-protection-for-higher-priority.patch
-mm-memcontrol-allow-update-of-lru-statistic-without-holding-lru-lock.patch
-mm-memcontrol-avoid-potential-counter-leak-when-reparenting-local-stats.patch
-mm-memcg-add-folio-based-lruvec-live-helper.patch
-mm-mglru-make-generation-page-counters-atomic.patch
-mm-mglru-frequency-guided-workingset-promotion-mglru-fg.patch
-mm-mglru-make-folio-lru-referenced-times-count-a-generic-api.patch
-mm-mglru-move-add-del-lru-size-accounting-out-of-lru_gen_update_size.patch
-mm-mglru-gup-mark-folios-referenced-via-a-fast-helper.patch
-mm-mglru-smaps-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch
-mm-factor-out-folio_mark_accessed_vma.patch
-mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split.patch
-mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs.patch
-mm-mglru-folio-lru-refs-based-active-inactive-number-accounting.patch
-mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+mm-memcontrol-drop-unused-vmscan-tracepoint-include.patch
+mm-vmscan-move-vmscan-tracepoints-to-a-local-header.patch
+mm-vmscan-move-struct-scan_control-to-a-dedicated-header.patch
+mm-vmscan-pass-scan_control-to-the-vmscan-tracepoints.patch
+mm-mglru-add-tracepoint-for-scan_folios.patch
+mm-mglru-add-lruvec_gen_size-helper.patch
+mm-mglru-add-tracepoint-for-aging.patch
+mm-mglru-pass-a-seq-range-to-lru_gen_add_folio.patch
+mm-mglru-deactivate-anon-folios-into-the-oldest-generation.patch
+mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq.patch
+mm-mglru-skip-the-flags-cmpxchg-when-nothing-changes.patch
 
