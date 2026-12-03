@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325216;
-	b=ft47krQm+iLw8iX8OYPXuXIz3x/yZQAPxo5WJbxrRa+yi9IPCELl2JopYHEjzzC3V276
-	 pzq8AEdZ82cIMvQ5zcRJfV0XekK8W9041s/ONQf0H/DhtEyawdSe5q3lpKvwT4Pgd8p9e
-	 ba+0e+H/8pdj7hai548zkanB6pDTHx055b7ekaWtsYLCorQVlAQzUrtRNT+JPAHncgCSP
-	 2p2DGPl2br0u2DyjX1du0Zw51Y4Hk7O/LGRFnJ7ZH1rMmTB6XjQhOismFz3yqb1lPrJKG
-	 XbQvUyrdbChqzQde0RHeAlPo3Cu9KXAxt+mbhdCked4MTsS5sY2V2ZQ0c1u275+OMRg==
+	t=1796325218;
+	b=TKUMxu27jBlygdx0Gwq4/Dr22ZQ7JRH4WkTG5jiRtGV64IN/K0hDr/VE5heS+X3sUeEh
+	 tUJP2GGnD5vI+858fCs5EU8l4MCXlAd0BMFLynN3K8XeC9xEC+D6h8rvqVbwpTjIw6JcA
+	 sjg9p8XvQdv4jmMsAzjiyaWIEzDmyxkOEfnnpkWDO0Kumw3oDfHfNtByVWlYoTes0kyDI
+	 5dW1+TzDfB+Tvy0IDnzGbUpmmdgHzGunL3Bl7s+IiIWqVa43TUmzjtQ7VCZrR0vvrTxW2
+	 oKoC8F21vOHVAmG/e6bYQPINa7MJSHDMu7SfATCtQhxNUex0neSXmQkvD9x0HdWPUBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325218;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=OT5E+E3Njr9tfKGXLSbPWrHNEoZsaj9tU8PuFClGN1o=;
-	b=AR8tLlCXhnCejw7PK/mBGMueuE7GGT2BvL7uQxvpEG+RbPNo17kW+3EiSQqno7XvB7mB
-	 WDChyB0z9zUmey5ujAItbNwhc/S7EwUTfVHUdX8kTJvvejHn1Tv0OKrtbBtky1VLPL1th
-	 14KcG6HR/47orh5Ew5zQ4cmv3qGgSWtNQC5gQSXsf0OxI26BO8DHMIa/KXV89lgSFq/jA
-	 XYEjD97MO4gPQgeK4aDAOQEqJlO2Zoq4MoA8K1LhVLdjZd9Pn9bIRh/58CpAOAPNlpr4V
-	 Xd7hxpasCZN+UpfUkK2s/NZollkrKM/IKldsrwR3gs/C8TlwD/wCIjtRZEOTOcvZHIg==
+	bh=3SyviUJbNbCFYwdZOsHsLEXYd4q774toUn/Rh6CNygY=;
+	b=ibcwGXsPFU4b27kBiVV8mutkS/4K9WazKqRcb6LYpkDJv7Xve7d9NwYCzsZeb5t17/mM
+	 dPZGnyofYIawRvnl2922lWTB3QkLKwhq9zyYu+1EmUWf2z9OwZnWagfQ1SibmxhKlxUGX
+	 xIKCNmyBENCbcZNMOA+mv9i4DHGSIwi6owFNMSbRuvz2IaTqirfIvoeITcsS+PXN8xaF8
+	 TKWgVKZqDjhijXEP85Estl+VBbkJPsVMZHWUh8CL3ANcGbdQKpDws3xsjKPx0x4EirTwB
+	 GGL7ffish1lxDP9G9RcsPKg/rrt6w+W4UuWuzvCYbYJBDbsqJ/BQKEM/85OW/azJXhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MWyO4RDG;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yHtLD9is;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167B5606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797A4606A32D
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MWyO4RDG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2BAB1F000C2;
-	Thu,  3 Dec 2026 19:13:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yHtLD9is
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3127F1F000C2;
+	Thu,  3 Dec 2026 19:13:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796325215;
-	bh=OT5E+E3Njr9tfKGXLSbPWrHNEoZsaj9tU8PuFClGN1o=;
+	d=linux-foundation.org; s=korg; t=1796325218;
+	bh=3SyviUJbNbCFYwdZOsHsLEXYd4q774toUn/Rh6CNygY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=MWyO4RDGdfNTaeVQE9H1sRhP2Bz7YlQ64k04nFPI5mHUcbVvSeknIOpc7Dv3GXg0V
-	 Et7a3ZDCZ5H7ZgsXg6vy3EFlDntIAWOZHB8nPUWGEZumgUr7/AAxm0HAk80Ku8e3ok
-	 YluArWXJjey5qH67t5EiDWwDsmcSI+aFNmHMbb/Y=
-Date: Thu, 03 Dec 2026 11:13:35 -0800
+	b=yHtLD9isCld7tt/KLWCwvG5v3AxlRFKRJZMgVexKW8lVo/bWZ+OTcUjKI9gD7Wfxx
+	 da4vtoAXBU87DSsO3POLbRHLaJuYrhBfhVds/GHJ1tC3W3Df9R1avqc01dgFjJPh2i
+	 wqOLdOq0JqifAA1CocImXk1xSL+KUP9YXmdymLK0=
+Date: Thu, 03 Dec 2026 11:13:37 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-13-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-13-9bbeabb555d2@kernel.org>
-Subject: + fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch added to mm-unstable branch
-Message-Id: <20261203191335.D2BAB1F000C2@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
+Subject: + hugetlbfs-fix-integer-overflow-when-punching-holes.patch added to mm-unstable branch
+Message-Id: <20261203191338.3127F1F000C2@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
+     Subject: hugetlbfs: fix integer overflow when punching holes
 has been added to the -mm mm-unstable branch.  Its filename is
-     fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+     hugetlbfs-fix-integer-overflow-when-punching-holes.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-fix-integer-overflow-when-punching-holes.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,44 +78,37 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
-Date: Thu, 03 Dec 2026 12:37:36 +0100
+Subject: hugetlbfs: fix integer overflow when punching holes
+Date: Thu, 03 Dec 2026 12:37:37 +0100
 
-hugetlb does not support soft-dirty tracking: since commit f96f7a40874d
-("mm/hugetlb: fix hugetlb not supporting softdirty tracking"),
-vma_wants_writenotify() ignores VM_SOFTDIRTY for hugetlb VMAs, and
-clear_refs never clears the soft-dirty bits of hugetlb entries.
+hugetlbfs_punch_hole() rounds up the offset to find the first full huge
+page in the hole, and zeroes the partial huge page before it, starting at
+the offset.
 
-However, clear_refs still clears VM_SOFTDIRTY on hugetlb VMAs. With
-CONFIG_MEM_SOFT_DIRTY, a FOLL_FORCE write to a private hugetlb mapping
-without VM_WRITE can then loop in __get_user_pages() until the task is
-killed, with the mmap_lock held for reading:
+However, if the offset falls into the last possible huge page below
+LLONG_MAX, but not at its start, rounding up overflows and hole_start
+becomes LLONG_MIN.
 
-    __get_user_pages()
-    retry:
-      follow_page_mask()
-        follow_huge_pmd()
-          can_follow_write_pmd()
-            pmd_needs_soft_dirty_wp() is true
-          returns NULL
-      faultin_page()
-        hugetlb_wp()
-          set_huge_ptep_maybe_writable()
-            no VM_WRITE: the entry stays as it is
-        returns 0
-      goto retry
+Consequently, we will zero from the start of that huge page, not from the
+offset.
 
-Let's fix it by not clearing VM_SOFTDIRTY on hugetlb VMAs, so we always
-treat hugetlb pages as soft-dirty.
+Reproduced by allocating that huge page with fallocate(), placing data in
+it through udmabuf, and punching a hole starting inside it: the data
+before the hole gets zeroed.
 
-This has low urgency, as the loop can be killed.
+Let's fix it by clamping hole_start to offset + len on overflow, as
+there are no full huge pages in the hole in that case.
 
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-13-9bbeabb555d2@kernel.org
-Fixes: 052ccfbcc6cd ("mm/hugetlb: support FOLL_FORCE|FOLL_WRITE")
+This has low urgency: hugetlbfs supports neither write() nor mmap() of
+that last huge page, so only something like udmabuf could place data
+there, which no reasonable use case does. No need to CC stable.
+
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org
+Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -171,24 +164,28 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
-Cc: <stable@vger.kernel.org>
 
- fs/proc/task_mmu.c |    3 +++
- 1 file changed, 3 insertions(+)
+ fs/hugetlbfs/inode.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/fs/proc/task_mmu.c~fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas
-+++ a/fs/proc/task_mmu.c
-@@ -1807,6 +1807,9 @@ static ssize_t clear_refs_write(struct f
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-fix-integer-overflow-when-punching-holes
++++ a/fs/hugetlbfs/inode.c
+@@ -672,8 +672,12 @@ static long hugetlbfs_punch_hole(struct
  
- 		if (type == CLEAR_REFS_SOFT_DIRTY) {
- 			for_each_vma(vmi, vma) {
-+				/* hugetlb does not support soft-dirty tracking. */
-+				if (vma_is_hugetlb(vma))
-+					continue;
- 				if (!vma_test(vma, VMA_SOFTDIRTY_BIT))
- 					continue;
- 				vma_start_write(vma);
+ 	/*
+ 	 * hole_start and hole_end indicate the full pages within the hole.
++	 * If rounding up overflows, there are no full pages in the hole.
+ 	 */
+-	hole_start = round_up(offset, hpage_size);
++	if (check_add_overflow(offset, hpage_size - 1, &hole_start))
++		hole_start = offset + len;
++	else
++		hole_start = round_down(hole_start, hpage_size);
+ 	hole_end = round_down(offset + len, hpage_size);
+ 
+ 	inode_lock(inode);
 _
 
 Patches currently in -mm which might be from david@kernel.org are
