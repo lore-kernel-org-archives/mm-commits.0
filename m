@@ -1,52 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796315574;
-	b=Zz4ybSiDSEujZpWmOwRMaXP0e7OYUrgWVDzKo2J6Dw1SadyAyix/xDuPAQkJXeicv92K
-	 CLGcqHhFVJbXmhptV/5GvSEZ6oADWmPu5MKyoPw0Xuavupb2khrf9TaSr4T7PbrHnXK8A
-	 VNmo8eKf4vbAaIgTll9roC4+zFy+xy5dcdJO/OGwofZRf3YjVao28JkUv7rmH3JcBeXhL
-	 I0wGeK2fGqxQsN4YRD2CmQ+fCQlq+w3joDz4ZdWHwDF5I/nP3PKXv7Kv/TVhu1ZKbg+VN
-	 mgDEL/Q7yBJGFN1dorKX4OARdlHhTntVq86pSD2ZS0mjQHjsVvZPJKVsf7B7pGkqLQg==
+	t=1796321488;
+	b=svV5hzZeq9ZUpO9J7eUtg9ApQaoQkqYgRTI/7G1QBoWLjB2DHMTFhBE+zjECEslgYsmk
+	 F24WyBHD7SQAX6zptoyK+x8Ibu9TDCOK54gvq8eNLKPkHxECcxZu+ffSAVK6xOHBOFpt3
+	 8ehpxLxOG9eL766D1/f4ZTixmB3fffVa3qxAhfqVKUNP+gov/n+UGQ/7ZCxiYfnZD5aSt
+	 o/4Ek104MuMIcuxVFCG3egdI10XFJpOeZgiD7zmzKwE+v4utIts84E8Zi2mncMfhijjwc
+	 G6ubGJ2MR1mQba8eYDW2CO5+ni3zJSqwEVVJA4wmCXwfyHaZ9ceRE1d+P50jvUKaV4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796315574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321488;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=xnxMR79MPorrhDDvJJ7V40AMkg8IsxkqK2AF8yfTLwg=;
-	b=rQft/zn0fVSo+SGq6I+4VwsFajqJHr1lTQsE27l8sY0Bzelyt5xgVmNlvzUFJ096jvXw
-	 7yaw+pQx+9iSVeyj46/J34m7YuCSFl6agQUDSdluEwErudi+HvcDuLoGqsGqkOhhs59Tj
-	 PkV5b4etq0Cnv3LJt9n0UQahY4hkuKrZLUCIKKW1OMNLYGvTYnT36FkwK+mHHd71VTIan
-	 t+oK0eDY2Kh1HgnIzGp7OwzVDw8Dq4PPa/tvXG2T5+v24ojHfKtXTmdaFmta2dby8Vk+t
-	 m2vNP7L0QUZUZmAOj7pEOKjbA/4QT+c6QSggo6ELe7SNaJJbeOF/n27N+QpL/NHaFwQ==
+	bh=Xez+2E/ALEn6pIz2opBwOfA40PIqYHIswO+P7et4uog=;
+	b=4VJYmBdgknthT+R91hAfud7bw47NmngwXrbu6fFvpt1JMvEpjB1jbd7BDcRmRWglHkG1
+	 FMJrNzv+aQ9gkE85ZejL2J7PgO/hFTmYZ2xNUGEnfFIhp20D7IPb9+zI4Nlahc/PuNy0H
+	 lTm91jHRQZHO84JJvR+SR/kWZ2+KBFj8BdVjCYykr9sjsuV1Mi/nY8hzXJMXdMLrBILcn
+	 uVOkaqTHrRqhsNqvUAJsNpIGKBY4UhnggtlSYhdYAbHvPhjqo8wlHbfVT7YwdFU0Bd9et
+	 f2Kt9LOY44691T1SOcsDOqYdELKKc3d/J/4rIJt56bfKtaZ+uFj2O2VxD289to6H+Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CTN9dWNb;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IWEPhNSg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B73B0606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 16:32:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB2F2606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:11:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CTN9dWNb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 294491F00896;
-	Thu,  3 Dec 2026 16:32:54 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IWEPhNSg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DC5D1F00893;
+	Thu,  3 Dec 2026 18:11:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796315574;
-	bh=xnxMR79MPorrhDDvJJ7V40AMkg8IsxkqK2AF8yfTLwg=;
+	d=linux-foundation.org; s=korg; t=1796321487;
+	bh=Xez+2E/ALEn6pIz2opBwOfA40PIqYHIswO+P7et4uog=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=CTN9dWNbGjtFP4WKkRhQEe2luE4DB+5ercgI2oE+kP9/yKofSM2twlDnBEKWN8g0m
-	 5WxuWHbErEtc8asF06Ika67fpqVjXxRX9S+mS2+7GpfFpmdSVZI7KGEedGvHAN4FRQ
-	 Pi80CTyUKv23FhOVj7JkWHID7eR1OKf9w7AyH7as=
-Date: Thu, 03 Dec 2026 08:32:53 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,usama.arif@linux.dev,
-	ryan.roberts@arm.com,nico.pache@linux.dev,liam@infradead.org,
-	lance.yang@linux.dev,kas@kernel.org,irogers@google.com,dev.jain@arm.com,
-	david@kernel.org,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	elkin@google.com,akpm@linux-foundation.org
+	b=IWEPhNSg0vCPFU5+AApkc7sKJeTk5Ng7odkAcEJubus44oixNXS0mYN0YoiSoduao
+	 JemfdR3UoHtU2cVpPkCwplDzm/7dH9MjGIGck107IxZcJzg8g8lzGy7YwUR9PYChl+
+	 2LMlsLu+rOoYXTrhujUlPmgS+0K3CWZPR5ED8jTY=
+Date: Thu, 03 Dec 2026 10:11:26 -0800
+To: mm-commits@vger.kernel.org,chenridong@xiaomi.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
-References: <20261202200056.3555477-1-elkin@google.com>
-Subject: [-] mm-huge_memory-check-vma-end-bounds-in-insert_pmd-and-insert_pud.patch removed from -mm tree
-Message-Id: <20261203163254.294491F00896@smtp.kernel.org>
+In-Reply-To: <20261202-mglru-fg-v7-1-5965a96d86d0@tencent.com>
+References: <20261202-mglru-fg-v7-1-5965a96d86d0@tencent.com>
+Subject: [to-be-updated] mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq.patch removed from -mm tree
+Message-Id: <20261203181127.6DC5D1F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,67 +54,581 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/huge_memory: check VMA end bounds in insert_pmd() and insert_pud()
+     Subject: mm/mglru: rename the generation offset in lru_gen_folio_seq()
 has been removed from the -mm tree.  Its filename was
-     mm-huge_memory-check-vma-end-bounds-in-insert_pmd-and-insert_pud.patch
+     mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq.patch
 
-This patch was dropped because David is taking it
+This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Elkin Cruz <elkin@google.com>
-Subject: mm/huge_memory: check VMA end bounds in insert_pmd() and insert_pud()
-Date: Wed, 02 Dec 2026 20:00:56 +0000
+From: Ridong Chen <chenridong@xiaomi.com>
+Subject: mm/mglru: rename the generation offset in lru_gen_folio_seq()
+Date: Wed, 02 Dec 2026 04:18:41 +0800
 
-insert_pmd() and insert_pud() currently check only that addr lies within
-[vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
-mapping fits below vma->vm_end.
+Patch series "mm/mglru: frequency guided promotion (MGLRU-FG) and flag
+cleanup", v7.
 
-All current in-tree callers already validate VMA end alignment/bounds, so
-no existing user triggers this.  Harden both helpers defensively by
-requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and addr +
-HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
+This series implements MGLRU-FG following the idea proposed at LSF/MM/BPF
+this year [1], based on current mm-new. Depending on the workload, it
+improves the performance or reduces IO by roughly 10% to over 50%,
+fixes multiple long-standing issues with MGLRU metrics, and drops one
+page flag.
 
-Link: https://patch.msgid.link/20261202200056.3555477-1-elkin@google.com
-Signed-off-by: Elkin Cruz <elkin@google.com>
+The series has been tested on multiple platforms (desktop, large server,
+Android phone, x86_64 and arm64 VM boxes) covering many typical benchmarks,
+databases and real applications, so far everything looks nice, with good
+test reports from other individual testers too.
+
+Different workloads may get a flat, minor or dramatic improvement, the
+gain here is mostly from real improvement of LRU's ability to distinguish
+the hotter workingset.
+
+It also redefines the Active workingset metric for MGLRU, which fixes
+under-accounted PSI and poor active workingset readings. Cloud
+platforms like Kubernetes derive pods' working set from it and use
+it to make eviction decisions, MGLRU gave an unstable one there, and
+users ended up disabling MGLRU to work around it [20]. That is also
+a major blocker for us to deploy MGLRU widely.
+
+The new MGLRU-FG's design is kind of a mixture with LFU, it uses unified
+access frequency to distinguish hotter folios, but it still reclaims by
+generation. The generation and bounded refs together form a
+"logical refs count".
+
+Accesses increase refs. When a folio's refs reach a threshold, the folio
+is promoted to the next newer gen, and promotion caps the refs at a lower
+threshold. A folio with lower physical refs in a newer gen is
+logically hotter than a folio in an older gen with higher physical refs.
+Hence gen aging lowers all logical refs without updating every folio,
+avoiding hot cache pollution at no added overhead, while greatly
+extending the ref counting and hotness distinguishing ability. It also
+balances page table access counting against file descriptor (FD)
+access with a defined rule.
+
+The work here is mostly just a re-explanation of MGLRU's existing
+mechanisms, everything is already there, we just connect them together
+in a different way.
+
+This version is rebased and retested on top of mm-new, which includes
+Barry's swappiness rework [16], and this series combines very well and
+became more important after that. High swappiness now drives aging and
+reclaim more aggressively, making the existing PID protection very
+inefficient. Meanwhile FG can promote reused file folios much more
+proactively, and the build kernel test shows a significant improvement
+for that case. I also observed FG performing better in generic cases
+after that series, as the more proactive aging populates more gens,
+which lets FG distribute folios among them more evenly [19].
+
+Test results (CLRU means classical LRU):
+
+Build kernel test:
+==================
+This test is reworked: with the recent swappiness changes, behavior
+differs dramatically between setups, so it is now split into two groups,
+mild swappiness under mild pressure, and extreme swappiness.
+
+For the mild swappiness range (60/100/150), with ZRAM as swap (256G,
+lzo-rle) and a clean make -j48 defconfig build from an existing source
+tree on an NVMe drive in a 3G/2G memcg, the average of 2 rounds across the
+three swappiness levels:
+
+Reading with 3G memcg (lower is better):
+         real       sys    pgpgin   pgpgout pgmajfault refault_file refault_anon
+CLRU     1m33s   10m08s     9.76M    38.05M      1.85M         466k        1.85M
+Before   1m32s    9m27s    12.56M    40.49M      2.35M         345k        2.31M
+After    1m32s    9m15s    10.44M    35.74M      1.80M         347k        1.76M
+delta    -0.2%    -2.1%    -16.9%    -11.7%     -23.4%        +0.4%       -23.8%
+
+Reading with 2G memcg (lower is better):
+         real       sys    pgpgin   pgpgout pgmajfault refault_file refault_anon
+CLRU     1m54s   25m47s    66.35M   158.02M     15.51M        1.57M       15.52M
+Before   1m54s   25m15s    75.47M   183.48M     17.33M         973k       17.17M
+After    1m52s   24m00s    69.67M   171.01M     15.51M        1.19M       15.36M
+delta    -2.0%    -4.9%     -7.7%     -6.8%     -10.5%       +21.8%       -10.5%
+
+We can see the performance is better with lower sys time and total pgpgin
+with the mild setup. The slight drift of the file/anon counters is mostly
+swappiness balance policy differences, which looks OK to me as the total
+refault and IO dropped together with the build time.
+
+Swappiness is still respected. The extreme points below show a major
+improvement with disk as swap:
+
+Using the same setup, first with ZRAM as swap, then with an NVMe device
+as disk swap:
+ZRAM as swap:
+        sw   real  pgpgin  pg{steal/scan}_anon  pg{steal/scan}_file {anon/file}_refault
+CLRU     1  2m06s  68.70M       9.86M / 50.91M     15.14M / 25.67M  2.08M / 14.97M
+       100  1m32s   8.88M       9.15M / 49.65M     562.0k / 667.9k  1.69M / 409.9k
+       200  1m36s  22.35M      19.53M / 79.35M     151.1k / 227.7k  5.52M /  84.2k
+Before   1  1m42s  36.95M       8.45M / 15.43M      7.02M / 15.49M  2.19M /  3.58M
+       100  1m32s  11.80M       9.83M / 20.29M     780.5k / 830.1k  2.16M / 321.8k
+       200  1m41s  46.04M      29.87M / 68.96M          0 /      0 11.68M /      0
+After    1  1m46s  42.75M       8.84M / 15.80M      8.72M / 20.35M  1.96M /  4.54M
+       100  1m32s  11.08M       9.69M / 19.64M     804.0k / 856.6k  1.95M / 364.1k
+       200  1m41s  32.89M      27.00M / 57.04M       1148 /   1152  8.13M /    480
+
+Disk as swap:
+        sw   real  pgpgin  pg{steal/scan}_anon  pg{steal/scan}_file {anon/file}_refault
+CLRU     1  4m23s 153.56M      10.90M / 61.31M     36.00M / 55.81M   2.43M / 35.83M
+       100  3m16s   9.95M       8.22M / 52.72M     588.5k / 652.4k   1.93M / 435.3k
+       200  6m19s  25.36M      20.21M / 98.19M      94.6k /  94.7k   6.30M /   9365
+Before   1  3m07s  27.18M       6.41M / 11.55M      4.83M /  8.80M   1.38M /  2.53M
+       100  2m56s   9.52M       6.31M / 13.75M     609.1k / 628.3k   1.26M / 251.7k
+       200 10m30s  71.66M      38.59M / 92.30M          0 /      0  13.87M /      0
+After    1  3m18s  33.86M       7.60M / 14.89M      7.74M / 16.41M   1.37M /  4.14M
+       100  2m46s   8.94M       5.69M / 13.86M     704.1k / 741.3k   1.09M / 268.8k
+       200  6m03s  30.04M      19.72M / 49.85M        194 /    194   5.00M /    142
+
+For sw=1, pgpgin looks higher, but that is because files are reclaimed
+even harder, as swappiness asks for, while the performance is still OK and
+better than CLRU.
+
+For sw=100, the reading suggests the performance is better with a better
+reclaim balance: pgpgin and total refault are down with both swap
+devices, and building is ~10s faster on disk swap.
+
+At sw=200 the disk swap build goes from 10m30s to 6m03s, almost halved.
+The existing protection almost stalls the build there, while FG promotes
+folios much more proactively. This is consistent with the pgrefill
+counter below (Before -> After):
+
+pgrefill         sw=1              sw=100            sw=200
+DISK       3.78M -> 10.23M   16.02M -> 24.17M    8.17k -> 34.28M
+ZRAM       6.28M -> 11.09M   22.21M -> 30.94M    5.20M -> 42.85M
+
+In summary: MGLRU with FG respects swappiness well and improves the
+performance by a lot, with lower pgpgin and almost half the build time at
+the high swappiness values. The cases where MGLRU used to fall behind CLRU
+now lead as well.
+
+FIO cached read with zipf
+=========================
+(This is a simplified version, fuller coverage can be seen in [17])
+
+Using an NVMe device, in a 16G cgroup, total file size 40G, this
+measures the LRU's theoretical ability to distinguish the hotter
+portion, 2 interleaved runs per config (only n=2, but it reproduces
+the picture of the matrix in [17] just fine), THP off, swap off:
+
+Using read()
+------------
+numactl --membind=0 --cpunodebind=0 \
+fio --name=fg --numjobs=16 --nrfiles=1 \
+    --filename_format="/var/lib/kmultibench/realdk.\$jobnum.img" \
+    --size=2560M \
+    --buffered=1 --ioengine=sync --rw=randread \
+    --random_distribution=zipf:$ZIPF --bs=4k --time_based \
+    --ramp_time=120s --runtime=600s --group_reporting
+
+Avg IOPS (higher is better)
+ zipf:θ       CLRU | MGLRU before (vs CLRU) |        FG (vs CLRU) |  Imprv.
+  0.8       396,247|      403,014 ( +1.7%)  |    468,872 (+18.3%) |  +16.3%
+  0.9       601,304|      616,291 ( +2.5%)  |    713,928 (+18.7%) |  +15.8%
+  1.1     2,077,516|    2,158,626 ( +3.9%)  |  2,462,189 (+18.5%) |  +14.1%
+  1.2     4,439,193|    4,546,680 ( +2.4%)  |  5,204,998 (+17.3%) |  +14.5%
+  1.4    14,318,444|   14,122,531 ( -1.4%)  | 14,620,584 ( +2.1%) |   +3.5%
+
+refault/read (lower is better, defined as workingset_refault_file / reads)
+ zipf:θ      CLRU | MGLRU before (vs CLRU) |     FG (vs CLRU) |  Imprv.
+  0.8     0.21707 |       0.21288 ( -1.9%) | 0.18887 (-13.0%) |  +11.3%
+  0.9     0.14359 |       0.13994 ( -2.5%) | 0.12292 (-14.4%) |  +12.2%
+  1.1     0.03919 |       0.03785 ( -3.4%) | 0.03267 (-16.6%) |  +13.7%
+  1.2     0.01609 |       0.01551 ( -3.6%) | 0.01323 (-17.8%) |  +14.7%
+  1.4     0.00167 |       0.00182 ( +9.0%) | 0.00133 (-20.4%) |  +26.9%
+
+For typical read() following zipf distributions, FG improves every case,
+mean +12.9% IOPS and -15.7% refault rate.  FG protects the hotter part
+of the workingset better when under pressure, the only case where MGLRU
+is behind CLRU is also ahead now.
+
+Using mmap
+----------
+command: numactl --membind=0 --cpunodebind=0 \
+fio --name=fg --numjobs=16 --nrfiles=1 \
+    --filename_format="/var/lib/kmultibench/realdk.\$jobnum.img" \
+    --size=2560M \
+    --ioengine=mmap --rw=randread --fadvise_hint=0 \
+    --random_distribution=zipf:$ZIPF --bs=4k --time_based \
+    --ramp_time=120s --runtime=600s --group_reporting
+
+Avg IOPS (higher is better)
+ zipf:θ       CLRU | MGLRU before (vs CLRU) |        FG (vs CLRU) | Imprv.
+  0.8     1,062,221|    3,591,468 (+238.1%) | 4,066,055 (+282.8%) | +13.2%
+  0.9       658,512|    3,785,168 (+474.8%) | 4,475,720 (+579.7%) | +18.2%
+  1.1     2,183,796|     2,166,070 ( -0.8%) |  2,451,181 (+12.2%) | +13.2%
+  1.2     4,785,117|     4,710,772 ( -1.6%) |  5,199,245 ( +8.7%) | +10.4%
+  1.4    20,654,851|    20,685,287 ( +0.1%) | 21,598,890 ( +4.6%) |  +4.4%
+
+refault/read (lower is better, defined as workingset_refault_file / reads)
+ zipf:θ     CLRU | MGLRU before (vs CLRU) |     FG (vs CLRU) |  Imprv.
+  0.8     0.12460|      0.02124 (-83.0%)  | 0.01898 (-84.8%) |  +10.6%
+  0.9     0.13972|      0.02010 (-85.6%)  | 0.01717 (-87.7%) |  +14.6%
+  1.1     0.04036|      0.03955 ( -2.0%)  | 0.03446 (-14.6%) |  +12.9%
+  1.2     0.01689|      0.01673 ( -0.9%)  | 0.01507 (-10.8%) |   +9.9%
+  1.4     0.00209|      0.00206 ( -1.4%)  | 0.00184 (-12.0%) |  +10.7%
+
+For typical mmap read of file following zipf distributions, FG also
+improves every case here: mean +11.9% IOPS and -11.7% refault rate.
+MGLRU remains far ahead of CLRU at theta < 1.
+
+Worth noting, without fadvise_hint=0, we will see a regression like this:
+ zipf:θ      CLRU | MGLRU before (vs CLRU) |       FG (vs CLRU) | Imprv.
+  1.1    1,949,856|     1,667,041 (-14.5%) | 1,708,521 (-12.4%) |  +2.5%
+
+That's because MGLRU deliberately disables hotness tracking for
+MADV_RANDOM areas while CLRU still has refault distance. I don't think
+this is a blocker: that is exactly what userspace asked for, and we do
+plan to unify refault distance and improve shadow usage [8], [9], which
+should also help with workingset shift [18]. FG is the baseline and we
+will revisit that later.
+
+Worth mentioning: a previous version test showed FG slightly lower on IOPS
+for one config while its refault rate was actually lower. It is mostly
+due to locking contention:
+
+The earlier perf lock contention analysis shows the lazy promotion could
+make MGLRU's isolation a bit slower than before:
+
+command:
+<same test command above, with 4G memcg, zipf:1.2 and a 300s runtime, and below tracing>
+perf lock contention -ab -- sleep 355
+
+Result (runtime=300s, 4G memcg, zipf:1.2):
+  config:θ       IOPS | mean clat | sys% | lruvec lock total wait |
+  CLRU          1,868k|    8195 ns| 6.01%|          ~10 s         |
+  MGLRU before  1,677k|    9173 ns| 7.25%|          ~75 s         |
+  MGLRU after   1,837k|    8488 ns| 7.33%|          ~78 s         |
+
+MGLRU now promotes more folios due to FG lazy promotion while holding
+the LRU lock, which is a good thing for most cases since it protects the
+workingset better. The lazy promotion cost can be reduced later by
+batching and prefetching during scanning as demonstrated before [12].
+
+MongoDB YCSB [2]
+================
+With recordcount:18000000 operationcount:27000000, threads:16,
+100% zipfian reads, workloads a/b/c, in a 12G memcg, n=2, with a
+5000 IOPS cap on the block device, and a 0.25G WiredTiger cache to
+simulate a slower device and stress the LRU more:
+
+Throughput (ops/sec, higher is better):
+CLRU:         13,474.85 ops/s
+MGLRU Before: 14,101.40 ops/s (+4.6% vs CLRU)
+MGLRU After:  16,577.92 ops/s (+23.0% vs CLRU) +17.6% vs Before
+
+READ p99 latency (us, lower is better):
+CLRU:         69,028.33 us
+MGLRU Before: 65,065.67 us (-5.7% vs CLRU)
+MGLRU After:  6,977.67 us (-89.9% vs CLRU) -89.3% vs Before
+
+READ p50 latency is essentially unchanged. The setup differs from
+previous posted ones as I'm trying to enlarge the test matrix, but
+still we are seeing very nice results.
+
+Chromium & Node.js test [3]
+===========================
+Using ZRAM as swap, 64 workers (32 memcgs x 2 NUMA nodes), 256G
+zram, 1h testing:
+
+                 Total requests:
+MGLRU Before:            146,229
+MGLRU After:             242,644 (+65.9%)
+
+Worth noting there seems to be some reclaim balance jitter for this
+test, while the balancing in upstream is not doing very well at this
+point too, so this is worth more investigation later.
+
+LevelDB Scan/Get
+================
+I also retested the LevelDB benchmark from the cache_ext paper [4].
+Interestingly, mainline MGLRU already beats CLRU on this one after a
+recent change in lru_gen_folio_seq that bumps new folios with refs == 1
+to the second-oldest generation as discussed. That change accidentally
+gave random reads a higher hotness level while making sequential reads
+much colder as described before [13]. However it's unreliable and
+incorrect because it depends on LRU drain timing, and hurts some workloads
+as reported, or where the sequential part is actually hotter (any workload
+involving hotter large file and many small cold files will be affected)
+which is reproduced below.
+
+This series improves it while covering ordinary workloads too and fixing
+more regressions:
+
+LevelDB Scan / Get, Throughput Total:
+CLRU:         4708.3 ops/s
+MGLRU:        5026.9 ops/s (faster than CLRU, but hurts other workloads)
+MGLRU After:  5179.2 ops/s (even better in all cases, and no regression)
+
+The hot-sequential and cold-random workload can be easily reproduced with
+SQLite and grep. SQLite continuously scans and looks up a small hot
+portion of a DB file, while grep iterates over a set of small files much
+larger than RAM [5]:
+
+         SQLite scan & lookup time:       Grep iterate time:
+CLRU:                       14.51ms               13281.37ms
+MGLRU mainline:            567.05ms               13694.47ms
+MGLRU After this series:    10.58ms               12930.43ms
+
+The grep cold portion is larger than RAM and accessed only once per
+iteration, so there's no promotion of any of it. CLRU handles
+this reasonably. Mainline MGLRU has a clear regression; MGLRU-FG not
+only recovers but is able to catch some hot parts from the cold grep
+workload. This test is somewhat subjective, but the signal is clear.
+
+An alternative fix was discussed previously too and I tested it as well
+[17]. FG is still better, and its gain holds on top of it.
+
+Android (For reference)
+=======================
+Testing on Android is quite difficult: lack of mainline support, and it
+is very noisy, but I did an informal backport on top of the 6.1 GKI tree,
+testing with a Pixel 9 Pro (16 GB RAM, 8 GB ZRAM, Android 17), preserving
+the frozen kABI layouts so the implementation is limited [14].
+
+The "before" and "after" kernels share the same base and differ only by
+the FG series: the "before" tree has MGLRU aligned to the current upstream
+code. (And BTW that alignment also improved the performance by a lot,
+which matches the report from previous MGLRU reclaim optimization
+series [11]).
+
+The workload is a churn loop driven over adb: 34 common apps and 20 Chrome
+tabs are launched and cycled, with a brief scroll per app during the cold
+build of each iteration, 16 iterations per run, about one hour per run. The
+loop exhausts memory in every iteration (zram peaks at 6.9-7.8 GB of 8 GB,
+MemFree down to 130-335 MB in every run). The two kernels are run in an
+interleaved rotation and compared both on matched per-iteration samples
+(same period, same iteration index) and on paired run totals, which
+cancels most of the run-to-run drift. I've repeated the test for several
+days and times getting similar results.
+
+The memory-management stack in Android is built around the non-FG MGLRU
+behavior, and the 6.1 base lacks some of the upstream infrastructure. Even
+so, FG holds its own, it lowers reclaim traffic on both the file and the anon
+side:
+
+                          Before     After   Delta 95% CI   Avg Improv.
+-----------------------------------------------------------------------
+workingset_refault_anon    1.43M     1.25M   [-23%, -3%]          +12%
+workingset_refault_file    1.54M     1.39M   [-17%, +2%]          +10%
+pgscan_anon                4.04M     3.56M   [-20%, -5%]          +12%
+pgsteal_anon               1.64M     1.45M   [-23%, -1%]          +12%
+pgscan_file                7.49M     6.52M   [-17%, -5%]          +13%
+pgsteal_file               6.55M     5.63M   [-18%, -7%]          +14%
+pswpout                    1.82M     1.62M   [-22%, -1%]          +11%
+pgpgin                    23.56M    20.33M   [-18%, -7%]          +14%
+pgmajfault                 1.61M     1.42M   [-21%, -4%]          +12%
+pgpgout                    3.39M     3.48M   [ +0%, +5%]           -3%
+
+Numbers are trimmed means over the 12 interleaved runs per kernel: the
+highest and lowest run are dropped and the middle ten averaged. It's
+the vmstat delta of one full run. The 95% CI is a bootstrap over the
+12 rounds of the paired run-total ratio (After vs Before).
+
+Despite being noisy, every counter except pgpgout and
+workingset_refault_file is improved by ~10% on average, with a 95% CI
+that stays clear of zero. We have been seeing
+positive readings since v2 of this series, and still holds the same
+pattern with a few days of testing. I think we can safely say that this
+series is beneficial for generic Android workloads.
+
+I also ran the Android Jank test from Zicheng [6] for previous versions,
+and did a test on another Android phone with a 5.15 kernel on Xperia 1 V,
+[15], the results are all looking good or basically flat.
+
+Redis / Valkey
+==============
+Valkey in a 2G ARM64 VM, 2.4G dataset, using 8G ZRAM as swap and THP never.
+Note, PT walk is missing there due to lack of hardware capability:
+
+$ cat /sys/kernel/mm/lru_gen/enabled
+0x0001
+
+valkey-server --maxmemory 2560M
+valkey-benchmark -r 3000000 -n 3000000 -d 1024 -c 12 -P 32 -t get
+
+For every sample, 20 rounds each:
+
+                            Before         After
+plain GET              679,151 rps   707,938 rps  +4.2%
+plain GET + BGSAVE     481,886 rps   494,153 rps  +2.5%
+
+Small wins: the dataset does not fit in the guest, so this case runs
+mostly under swap pressure. Nothing regresses, and GET throughput still
+improves by ~4%.
+
+Metrics
+=======
+The new defined LRU refs based MGLRU metrics reading also provide a more
+stable and useful active / inactive / referenced metrics:
+
+Pool over 3 test run with make -j48, defconfig, ZRAM as swap, 3G memory.
+reading during a build test:
+
+      │ smaps Referenced/Rss % min/med/max │ span │ stdev
+CLRU  │  99.4 / 100.0 / 100.0              │  0.6 │  0.0
+MGLRU │  38.0 /  99.6 / 100.0              │ 62.0 │ 12.3 - erratic and unstable
+FG    │  99.9 / 100.0 / 100.0              │  0.1 │  0.0 - matches CLRU
+
+      │ active_anon % min/med/max │ span │ stdev
+CLRU  │   0.0 /   1.1 /  24.9     │ 24.8 │  4.5
+MGLRU │   3.7 /  96.4 / 100.0     │ 96.3 │ 23.7 * chaotic, almost random
+FG    │   0.0 /   0.9 /  12.3     │ 12.2 │  1.9 - matches CLRU
+
+      │ active_file % min/med/max │ span │ stdev
+CLRU  │  34.1 / 43.8 / 52.2      │ 18.1 │  4.7
+MGLRU │   0.0 /  0.1 /  0.1      │  0.1 │  0.0 * useless, always ~0
+FG    │  24.3 / 33.5 / 42.2      │ 18.0 │  5.7 - matches CLRU
+
+Note, the goal here is not to match CLRU, but CLRU was clearly doing
+much better on this, so using that as a reference shows the
+reworked readings are indeed normal and reliable, which should hopefully
+help solve the metrics problems, for example, the one in link [20].
+
+Others
+======
+
+Additionally, PSI, smaps, and readahead should all benefit from better
+accuracy since this series unifies the flag usage between classical
+LRU and MGLRU.
+
+Other tests such as MySQL are looking fine, with no regressions. There is
+also community test report [7].
+
+Refault distance is not included yet, so MGLRU may respond more slowly to
+workingset shifts. That can be added later, as previously demonstrated
+[8], [9].
+
+Extra note about future development: this series is actually highly
+compatible with ideas like workingset reporting [10]. The "gen climbing
+folio" design may appear to conflict with workingset reporting's idea,
+but it doesn't. The solution is simple and straightforward: once we can
+extend the generation number to a larger value (e.g. 64 or 128), the
+refs-driven promotion can stop at a lower gen (e.g. oldest_gen + 16),
+leaving the remaining newer generations as perfectly time-gap-separated
+bins. These older gens can be considered as expiring gen.
+
+The tier count is not fixed either, we'll need to find a way to tune it
+if tiers go beyond 4 though, but that shouldn't be hard, not a blocker
+either.
+
+More details are in the individual commit messages. LLM is used to help
+improve the comments and tests, all results are double checked.
+
+
+This patch (of 19):
+
+lru_gen_folio_seq() computes how many generations below max_seq a folio
+should be added to, but stores it in a variable named "gen". Elsewhere in
+MGLRU "gen" means an index into lrugen->folios[], i.e. seq % MAX_NR_GENS,
+so reusing the name for a relative offset is confusing.
+
+Rename it to "age", which matches what the value means: the newest
+generation is age 1, and a larger age is an older generation.
+
+No functional change.
+
+[kasong@tencent.com: dropped the comment table part, the series rewrites it]
+Link: https://lore.kernel.org/20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com
+Link: https://patch.msgid.link/20261202-mglru-fg-v7-1-5965a96d86d0@tencent.com
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Liam R. Howlett <liam@infradead.org>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+Tested-by: Tianyi Chen <hi@tychen.cc>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Baoquan He <baoquan.he@linux.dev>
 Cc: Nico Pache <nico.pache@linux.dev>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Dev Jain <dev.jain@arm.com>
-Cc: Barry Song <baohua@kernel.org>
 Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Ian Rogers <irogers@google.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: David Rientjes <rientjes@google.com>
+Cc: Yu Zhao <yuzhao@google.com>
+Cc: Vernon Yang <vernon2gm@gmail.com>
+Cc: wangzicheng <wangzicheng@honor.com>
+Cc: Tal Zussman <tz2294@columbia.edu>
+Cc: Kairui Song <ryncsn@gmail.com>
+Cc: Xiang Liu <liuxiang.277@bytedance.com>
+Cc: Ehab Ababneh <ehab.ababneh@intel.com>
+Cc: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+Cc: Joanne Koong <joannelkoong@gmail.com>
+Cc: Hui Zhu <hui.zhu@linux.dev>
+Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
 
- mm/huge_memory.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/linux/mm_inline.h |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
---- a/mm/huge_memory.c~mm-huge_memory-check-vma-end-bounds-in-insert_pmd-and-insert_pud
-+++ a/mm/huge_memory.c
-@@ -1630,7 +1630,7 @@ static vm_fault_t insert_pmd(struct vm_a
- 	spinlock_t *ptl;
- 	pmd_t entry;
+--- a/include/linux/mm_inline.h~mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq
++++ a/include/linux/mm_inline.h
+@@ -305,7 +305,7 @@ static inline void lru_gen_update_size(s
+ static inline unsigned long lru_gen_folio_seq(const struct lruvec *lruvec,
+ 					      const struct folio *folio)
+ {
+-	int gen;
++	int age;
+ 	int type = folio_is_file_lru(folio);
+ 	const struct lru_gen_folio *lrugen = &lruvec->lrugen;
  
--	if (addr < vma->vm_start || addr >= vma->vm_end)
-+	if (addr < vma->vm_start || addr + HPAGE_PMD_SIZE > vma->vm_end)
- 		return VM_FAULT_SIGBUS;
+@@ -322,15 +322,15 @@ static inline unsigned long lru_gen_foli
+ 	 * |<---------------------------- MAX_NR_GENS ---------------------------->|
+ 	 */
+ 	if (folio_test_active(folio))
+-		gen = MIN_NR_GENS - folio_test_workingset(folio);
++		age = MIN_NR_GENS - folio_test_workingset(folio);
+ 	else if ((!folio_is_file_lru(folio) && !folio_test_swapcache(folio)) ||
+ 		 (folio_test_reclaim(folio) &&
+ 		  (folio_test_dirty(folio) || folio_test_writeback(folio))))
+-		gen = MIN_NR_GENS;
++		age = MIN_NR_GENS;
+ 	else
+-		gen = MAX_NR_GENS - (folio_test_workingset(folio) || folio_test_referenced(folio));
++		age = MAX_NR_GENS - (folio_test_workingset(folio) || folio_test_referenced(folio));
  
- 	if (arch_needs_pgtable_deposit()) {
-@@ -1768,7 +1768,7 @@ static vm_fault_t insert_pud(struct vm_a
- 	spinlock_t *ptl;
- 	pud_t entry;
+-	return max(READ_ONCE(lrugen->max_seq) - gen + 1, READ_ONCE(lrugen->min_seq[type]));
++	return max(READ_ONCE(lrugen->max_seq) - age + 1, READ_ONCE(lrugen->min_seq[type]));
+ }
  
--	if (addr < vma->vm_start || addr >= vma->vm_end)
-+	if (addr < vma->vm_start || addr + HPAGE_PUD_SIZE > vma->vm_end)
- 		return VM_FAULT_SIGBUS;
- 
- 	ptl = pud_lock(mm, pud);
+ /*
 _
 
-Patches currently in -mm which might be from elkin@google.com are
+Patches currently in -mm which might be from chenridong@xiaomi.com are
 
+mm-memcontrol-drop-unused-vmscan-tracepoint-include.patch
+mm-vmscan-move-vmscan-tracepoints-to-a-local-header.patch
+mm-vmscan-move-struct-scan_control-to-a-dedicated-header.patch
+mm-vmscan-pass-scan_control-to-the-vmscan-tracepoints.patch
+mm-mglru-add-tracepoint-for-scan_folios.patch
+mm-mglru-add-lruvec_gen_size-helper.patch
+mm-mglru-add-tracepoint-for-aging.patch
+mm-mglru-pass-a-seq-range-to-lru_gen_add_folio.patch
+mm-mglru-deactivate-anon-folios-into-the-oldest-generation.patch
+mm-mglru-skip-the-flags-cmpxchg-when-nothing-changes.patch
 
