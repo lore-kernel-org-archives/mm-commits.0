@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321489;
-	b=IC5PES4kLnrkcUZz+LzLLWy9LAkUnT/TJo3zy6+19tqoCDgUUjB21WOUTQEiJ41vnbPi
-	 Ndnxm4Ju6ejehrOnMx6z20nu8wi4+v31yFLsYT18iGjHaWLiHI7XgfBjEXi/SNkAoKbkM
-	 V1jyd11LlKxaSvQcBdKnVwTjfaWveAkRWNK6HdLrv6VIkILFX/hCt/TVG9mzUFihQGjZW
-	 GLtRhztQSY5aLFb/PoMZxQeRiouZAhUllMC6+pWz+6WAELxr7E2pn/PHBc7pH3oyMRIKD
-	 bK9G9yyZlICDykQmhsDlvccaCuyLHDS7KkHTNHBLo44tBkRzJZ1gT8JH7rFWZeWmB/A==
+	t=1796321491;
+	b=Nr2qcGD39R8ZFHL/0e/cusJUUde7qNpXUQIcFM6C5DKzDtAz5tS1aJPSbSkpOvSfNGNP
+	 PzBVILwUS/4yqR+IQa/kRjbPZMTwc3BhYnxKt8kN9rqxtlRMzPeWZXzSRRF/QwK9q4SCK
+	 O6pYT+Ex0kwBZxtVGw7isPjDYjG8SYTYlZVsM9ngQm15+gIYv8o+EEC5Dl4m6z81Uno3a
+	 rcXo2u37l2zcHTjIX6TeY/oMLs4vtFyxf2yZ60UwV5520EeOPUSoyi8O10vCw+RjxU0g5
+	 srnfNN45Kq1He65x0lsWSZy1Zjl/m0f8m96+xHFP6vt3nhMPe35cURJe6FI39FqPB1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321491;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=372yv9K7jKDbLYCyZ9ix3vRhocpWUmOVvu6hDaoJ9q8=;
-	b=aPRgppLt4N7E6v2qbya0f9PlMtR6YIlSm9eaW6ZfZo0zal2TyZDWW2C8DTw3LflgDE/O
-	 UHXjMBUq3ROwuaUtmRzn7Ar+YYRLgAgP01MIC3phKd3z8BRLiD46Xx6kRyHjsxB4HgRV0
-	 Xv6BqrAskbH7SbEPv7OJIVKt5dO8+UB/T1+YbV7Rt5ypZNEc+nQ1lJN/pLYq7QSFcGkA0
-	 bleuUQwnF4Ou+z5C2xYTDvRqvGzjDqETjouwMUiQs9z+kvuiouSmsE5i3fGW3zHCvl9AD
-	 8Miy3HNLALs8uf9J50I1eJMzs8HuLyW38K9KVzh03S0pFEPgILDkxbJn0RrrqVuye/w==
+	bh=KUG3mr5w/XJ7vpijGTaaHcteTrEZ380W/jqj8cZlWtI=;
+	b=3vFuGTA0Mr+W+vqvuKY+jkRcL1x53w/a1hSun3Vbj3li3QBcviBR9v2yZWLuFWEcoOpe
+	 zUdHU84jhUhLqaMxR/hDe01N/FpCSXfsHW17V6BQwzcUvYOK2BQeB0CDP3ae/st5gbJ5T
+	 AObBOqXpHEODyd/NfCb7IX9RSiLeN3B8LP35747bDm/jgLwayjBxBZ1KifrI7TON0FHi3
+	 I6HENwTg8fLwR9lxkApe8dydXpOV5H9TUjOcsJkKM+w+Aut2uaJcJqOCLb/CCmFzGR0F6
+	 u682L3Fo0uSMzk18dSdWYSgSCdP923fEJ3ACdNfQWbyspz4t6j1/D9koWgLdCoUC/4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Qu4Kteeb;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=v7Et0oID;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3FE606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:11:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA1D606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Qu4Kteeb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 350BE1F00893;
-	Thu,  3 Dec 2026 18:11:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=v7Et0oID
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E289E1F000C1;
+	Thu,  3 Dec 2026 18:11:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796321489;
-	bh=372yv9K7jKDbLYCyZ9ix3vRhocpWUmOVvu6hDaoJ9q8=;
+	d=linux-foundation.org; s=korg; t=1796321491;
+	bh=KUG3mr5w/XJ7vpijGTaaHcteTrEZ380W/jqj8cZlWtI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Qu4KteebOc/0TF7CAUjzsSsaqk3FcLwcM4i+hNhQjnLRb+OXi6iPITkWvafQKDm39
-	 ZUS73d5KTMPuxarRVrWT20kG+pJ/SodBp73ILa5ZqT0PqtdwTy3CurK3CARqrYjJae
-	 TI+82ONuj5vvRqIrMzywbJxJgNx8RLmVyY8zEPB8=
-Date: Thu, 03 Dec 2026 10:11:28 -0800
+	b=v7Et0oIDiyMoXVCdKukD87T2hdKVtyKkyxAaekBKKQ4PwHWcIAI11DYLoIFcb9Lqr
+	 QddYTTFddE59Vv0BPu1xEFUUJTcDV3BmJaUI293Qytli4cA1W7ptFZrQde+YPgAYzS
+	 i/hq5styhqTbwmvmqV72NCJpp5i/UGu4fYzHi3u4=
+Date: Thu, 03 Dec 2026 10:11:30 -0800
 To: mm-commits@vger.kernel.org,kasong@tencent.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202-mglru-fg-v7-2-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-2-5965a96d86d0@tencent.com>
-Subject: [to-be-updated] mm-memcontrol-allow-update-of-lru-statistic-without-holding-lru-lock.patch removed from -mm tree
-Message-Id: <20261203181129.350BE1F00893@smtp.kernel.org>
+In-Reply-To: <20261202-mglru-fg-v7-3-5965a96d86d0@tencent.com>
+References: <20261202-mglru-fg-v7-3-5965a96d86d0@tencent.com>
+Subject: [to-be-updated] mm-memcontrol-avoid-potential-counter-leak-when-reparenting-local-stats.patch removed from -mm tree
+Message-Id: <20261203181130.E289E1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,34 +54,55 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/memcontrol: allow update of LRU statistic without holding LRU lock
+     Subject: mm/memcontrol: avoid potential counter leak when reparenting local stats
 has been removed from the -mm tree.  Its filename was
-     mm-memcontrol-allow-update-of-lru-statistic-without-holding-lru-lock.patch
+     mm-memcontrol-avoid-potential-counter-leak-when-reparenting-local-stats.patch
 
 This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
 From: Kairui Song <kasong@tencent.com>
-Subject: mm/memcontrol: allow update of LRU statistic without holding LRU lock
-Date: Wed, 02 Dec 2026 04:18:42 +0800
+Subject: mm/memcontrol: avoid potential counter leak when reparenting local stats
+Date: Wed, 02 Dec 2026 04:18:43 +0800
 
-To enable moving file pages in folio_mark_accessed directly and lazily
-for MGLRU, allow updating the LRU statistic atomically without holding a
-lock. It may cause temporary counter underflow, which should be fine as
-the counter is eventually consistent and only serves as an estimate.
+lruvec_page_state_local() clamps negative values to zero on SMP.  That
+is right for readers reporting page counts, but can be wrong for
+reparenting once MGLRU updates the counters without the lruvec lock.
 
-Use a standalone helper and leaves __update_lru_size() with its lockdep
-assertion to the lock holders, which may batch the updates [1].
+Reparenting runs after the forced stats flush, so a negative is a real
+balance that has to move to the parent, not be discarded. We will
+introduce lockless MGLRU promotion which may cause following problem:
 
-Link: https://patch.msgid.link/20261202-mglru-fg-v7-2-5965a96d86d0@tencent.com
-Link: https://lore.kernel.org/20261029204157.117879-1-joannelkoong@gmail.com [1]
-Link: https://lore.kernel.org/linux-mm/387237c3-c2f8-4782-9ba6-481f459cf7f2@linux.dev/
+ 1. A refs CAS on a folio on the child's lruvec moves it from
+    inactive to active, and its active/inactive counter update follows
+    as a separate step.
+
+ 2. A concurrent isolation of the folio reads the folio as active,
+    debits the child's NR_ACTIVE_* by delta before CSS_DYING is visible
+    to it.
+
+ 3. The child is killed, and the two __update_lru_size() calls from
+    step 1 land on the parent: NR_INACTIVE_* -delta, then NR_ACTIVE_*
+    +delta.
+
+The child is left with NR_ACTIVE_* -delta while the parent holds the
+matching +delta, and reparenting the child's raw value is what cancels
+the parent's credit.  However, if the child happens to hold few enough
+folios for that counter to be negative, lruvec_page_state_local() clamps
+the child's negative to zero, which drops the debit instead, so the
+parent keeps NR_ACTIVE_* overcounted by delta, and its active + inactive
+total overcounted as well, permanently: the child's local counters are
+gone once reparenting is done.
+
+So use a raw signed helper and reparent with that.  Ordinary readers
+still keep the clamp.
+
+Link: https://patch.msgid.link/20261202-mglru-fg-v7-3-5965a96d86d0@tencent.com
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
+Reported-by: Kunwu Chan <kunwu.chan@gmail.com>
+Closes: https://lore.kernel.org/linux-mm/CAN_Opa-+nb0vxQ+HsENCG2fEEMZoxG9Sy_DBC4CLkWjNLzDWKw@mail.gmail.com/
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Reviewed-by: SJ Park <sj@kernel.org>
 Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
@@ -98,6 +119,7 @@ Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Barry Song <baohua@kernel.org>
 Cc: Axel Rasmussen <axelrasmussen@google.com>
 Cc: Yuanchu Xie <yuanchu@google.com>
 Cc: Wei Xu <weixugc@google.com>
@@ -122,40 +144,56 @@ Cc: Kairui Song <ryncsn@gmail.com>
 Cc: Xiang Liu <liuxiang.277@bytedance.com>
 Cc: Ehab Ababneh <ehab.ababneh@intel.com>
 Cc: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+Cc: wang lian <lianux.mm@gmail.com>
 Cc: Joanne Koong <joannelkoong@gmail.com>
 Cc: Hui Zhu <hui.zhu@linux.dev>
 Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
 Cc: Tianyi Chen <hi@tychen.cc>
 
- include/linux/mm_inline.h |   17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ mm/memcontrol.c |   15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
---- a/include/linux/mm_inline.h~mm-memcontrol-allow-update-of-lru-statistic-without-holding-lru-lock
-+++ a/include/linux/mm_inline.h
-@@ -55,6 +55,23 @@ static __always_inline void __update_lru
- 				NR_ZONE_LRU_BASE + lru, nr_pages);
+--- a/mm/memcontrol.c~mm-memcontrol-avoid-potential-counter-leak-when-reparenting-local-stats
++++ a/mm/memcontrol.c
+@@ -569,11 +569,10 @@ unsigned long lruvec_page_state_monotoni
+ 	return (unsigned long)READ_ONCE(pn->lruvec_stats->state[i]);
  }
  
-+/*
-+ * __update_lru_size() for callers that don't hold lru_lock, so can't rely
-+ * on it disabling IRQs.
-+ */
-+static __always_inline void __update_lru_size_lockless(struct lruvec *lruvec,
-+				enum lru_list lru, enum zone_type zid,
-+				long nr_pages)
-+{
-+	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
-+
-+	WARN_ON_ONCE(nr_pages != (int)nr_pages);
-+
-+	mod_lruvec_state(lruvec, NR_LRU_BASE + lru, nr_pages);
-+	mod_zone_page_state(&pgdat->node_zones[zid],
-+			    NR_ZONE_LRU_BASE + lru, nr_pages);
+-unsigned long lruvec_page_state_local(const struct lruvec *lruvec,
++static long __lruvec_page_state_local(const struct lruvec *lruvec,
+ 				      enum node_stat_item idx)
+ {
+ 	const struct mem_cgroup_per_node *pn;
+-	long x;
+ 	int i;
+ 
+ 	if (mem_cgroup_disabled())
+@@ -584,7 +583,14 @@ unsigned long lruvec_page_state_local(co
+ 		return 0;
+ 
+ 	pn = container_of_const(lruvec, struct mem_cgroup_per_node, lruvec);
+-	x = READ_ONCE(pn->lruvec_stats->state_local[i]);
++	return READ_ONCE(pn->lruvec_stats->state_local[i]);
 +}
 +
- static __always_inline void update_lru_size(struct lruvec *lruvec,
- 				enum lru_list lru, enum zone_type zid,
- 				long nr_pages)
++unsigned long lruvec_page_state_local(const struct lruvec *lruvec,
++				      enum node_stat_item idx)
++{
++	long x = __lruvec_page_state_local(lruvec, idx);
++
+ #ifdef CONFIG_SMP
+ 	if (x < 0)
+ 		x = 0;
+@@ -602,7 +608,8 @@ void reparent_memcg_lruvec_state_local(s
+ 
+ 	for_each_node(nid) {
+ 		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+-		unsigned long value = lruvec_page_state_local(lruvec, idx);
++		/* Reparent the raw value: the clamp drops the child's debit. */
++		long value = __lruvec_page_state_local(lruvec, idx);
+ 
+ 		__mod_memcg_lruvec_state(memcg, nid, idx, -value);
+ 		__mod_memcg_lruvec_state(parent, nid, idx, value);
 _
 
 Patches currently in -mm which might be from kasong@tencent.com are
@@ -168,7 +206,6 @@ mm-mglru-skip-zones-above-reclaim_idx-instead-of-rotating-them.patch
 mm-mglru-return-for-unavailable-anon-reclaim-earlier.patch
 mm-mglru-balance-anon-and-file-scan-budget-by-refault-rate.patch
 mm-mglru-lift-youngest-gen-protection-for-higher-priority.patch
-mm-memcontrol-avoid-potential-counter-leak-when-reparenting-local-stats.patch
 mm-mglru-make-generation-page-counters-atomic.patch
 mm-memcg-add-folio-based-lruvec-live-helper.patch
 mm-mglru-frequency-guided-workingset-promotion-mglru-fg.patch
