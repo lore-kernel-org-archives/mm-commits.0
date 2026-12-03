@@ -1,53 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323455;
-	b=wmfcSvYfrFklpQNpg2VL7IfZh/UPLURCvzgV3FROHsdQty1FbhpQnTmHyHztMrXBuEL8
-	 9SXLneMzFexEgEARHRVej9J6aZHNEcGrFAVR45ghZjnoL2KBzaEE6+9aaVDbeOxn/5hUV
-	 UKOz+fxaicyvVshwQpAs+H7EPGDvUMjk1NvT5uBbACOo8VArcQUWrPUv/Y2nuqBTbGZQC
-	 nG9hfLj5k7/4BNjwHxCRYZualpy0/w/mGchyR0h/G8UUcxY/O7M8IgEl61/KdVcrAoK82
-	 dceKWiVBoBugwTh8J/ngdm6Q4TleybCZZdngYtzJYbBp7q0QOA/mgB0YNR1pHlY6aVg==
+	t=1796323484;
+	b=hTbGQ70iU26kPAdRZVDnwW5ST2mb6eVF7IEqLRbIEQA6hwaYFh+wFvi9Frv0EhnROKPR
+	 pmlJMPQjaa75wQXuzvJRHlh4xI1MCC1ouy7CRlt+LPmVpVjnG5mW0OAZ/Zgl+SoHkszkp
+	 kXPKlw67WjA+8qRfKBXjWuHhFWgxDI1+oW/Y/a12DWDSHtU2+ncawWDf/zRHobnzVNfT6
+	 jSUIVmMpa+wSeUzpgfH1NDUrSZLFfCoyCv4gGfJM68erm53cy3+j+yaLQEYbNmOOeY35c
+	 UJIkoU9+Rtr0L3BhWBUpk4ZdOwhzlx54t7fZaz7TZbaIDGr3xb9ofFpMblP2V3D4nrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323484;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=916D5wzzYwAv6I+JqXdZ0bb9u1hNEBdwIRblsr1jvSs=;
-	b=B0dkdmWGNLcSuLg9OXeiLSYEQTWYS/C73MnH7Elxr4q/WrsHXhOqkv5/aVM2iWTsMLEW
-	 FNHRZujopYtJTS5r+s29nYPUD1bV1qVwH11uuc+ADEkd1xGE+FBiYpsUxl89LW+EABKpd
-	 tw3LDMreL/aw42n4NqOoJPaTDHHXp6DsE6k5C1jW+YpOFMwo+LEZ2Zb5pd8A8+nbSlffc
-	 DkITr3A/x8wYhdVxac6TsNgJM9Wdr/A8oZwRbosdmr6/4N7jNLo7VaNUUjQhz41HFsw7Z
-	 ejx/WM2L2KCWw/BT5Is5K/apl7NNgvL4IiuRSX1Y9gL+i9/0680/t+fPYFrrGCFDB4g==
+	bh=EWH1XiI+O3ToIjg5k0+a5Ucs7G1HmCjFsFWtg668zTA=;
+	b=Tei/C5DRIhEQJLW+QpPRPMKwEfnIPF7AZBfHoC4/Gmq7rJe/z8EUMWYtoeXWcNXbrb6p
+	 i5AVVjb/LDIi4gQHhET9O6ZXfGj2AEM3RZCLDSGQPVDtXHhe8WAstetBhd9zPe5Thu/gD
+	 f1evfHivF/aG+LEJS+JvfNH4HQdNWbicYFPdDQkDlnnZqOWquN3nJFBYi7nMa+tHjW4u3
+	 Pn0Qroqf3BHzG+cUTuyyI8m/y8eL38MpiHCgcKnuGfRSm34pKYbj+WRNYw6d3Vpl6jP6b
+	 NwEnWlxn2F+geSPOI51B++t2esBWDTBCxlpES83rivVfzxg/hhkledVhbu2Imila10g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE1aScOy;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ON1tOeLU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B2A606A32D
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:44:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AA7606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sE1aScOy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0D301F00893;
-	Thu,  3 Dec 2026 18:44:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ON1tOeLU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5EF1F00896;
+	Thu,  3 Dec 2026 18:44:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796323454;
-	bh=916D5wzzYwAv6I+JqXdZ0bb9u1hNEBdwIRblsr1jvSs=;
+	d=linux-foundation.org; s=korg; t=1796323484;
+	bh=EWH1XiI+O3ToIjg5k0+a5Ucs7G1HmCjFsFWtg668zTA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=sE1aScOyvm60nQcvP96MkdWSUK26CZdLWJVgQI1hCso8dyS8rlWUf1z2w5lQVdcGF
-	 7YNALUVFZaRdqywVAmz1XDyzjWA7WYFywjDDn5bObWF8PyUaKvRg6Enn3JaTtxrPMb
-	 ctAImGs7LTOUOPP+xuOBgj7bky0q76+p2+VCZGsk=
-Date: Thu, 03 Dec 2026 10:44:14 -0800
-To: mm-commits@vger.kernel.org,yonghong.song@linux.dev,tj@kernel.org,
-	ndesaulniers@google.com,nathan@kernel.org,morbo@google.com,
-	martin.lau@linux.dev,justinstitt@google.com,eddyz87@gmail.com,
-	dennis@kernel.org,daniel@iogearbox.net,cl@gentwo.org,chris@chrisdown.name,
-	ast@kernel.org,andrii@kernel.org,acme@kernel.org,vineet.gupta@linux.dev,
+	b=ON1tOeLUBnSHznD8eoaWQ2VW6m5C9rEI/s7jQuhhdiGqpX3T9irMVS6IJzlZvSbzy
+	 mgCKyNspB573gO6TsmKou8q570QTH9ebAv9KFBVSEFrSmRKul7KHnkY+Nb9nq0HaYI
+	 G24oqELoGmGXXXTLiVQgMmRgtPKXW0Zcwuvqouwc=
+Date: Thu, 03 Dec 2026 10:44:43 -0800
+To: mm-commits@vger.kernel.org,jm5905938@gmail.com,sj@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117220824.609017-1-vineet.gupta@linux.dev>
-References: <20261117220824.609017-1-vineet.gupta@linux.dev>
-Subject: [-] percpu-do-not-put-btf_type_tag-on-per-cpu-variable-declarations.patch removed from -mm tree
-Message-Id: <20261203184414.C0D301F00893@smtp.kernel.org>
+In-Reply-To: <20261203151352.731319-2-sj@kernel.org>
+References: <20261203151352.731319-2-sj@kernel.org>
+Subject: + mm-damon-core-expose-damon_has_probe_weights.patch added to mm-new branch
+Message-Id: <20261203184444.4F5EF1F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,143 +54,162 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The quilt patch titled
-     Subject: percpu: do not put btf_type_tag on per-cpu variable declarations
-has been removed from the -mm tree.  Its filename was
-     percpu-do-not-put-btf_type_tag-on-per-cpu-variable-declarations.patch
+The patch titled
+     Subject: mm/damon/core: expose damon_has_probe_weights()
+has been added to the -mm mm-new branch.  Its filename is
+     mm-damon-core-expose-damon_has_probe_weights.patch
 
-This patch was dropped because others will handle this
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-core-expose-damon_has_probe_weights.patch
+
+This patch will later appear in the mm-new branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
 ------------------------------------------------------
-From: Vineet Gupta <vineet.gupta@linux.dev>
-Subject: percpu: do not put btf_type_tag on per-cpu variable declarations
-Date: Tue, 17 Nov 2026 14:08:24 -0800
+From: SJ Park <sj@kernel.org>
+Subject: mm/damon/core: expose damon_has_probe_weights()
+Date: Thu, 03 Dec 2026 07:13:50 -0800
 
-__percpu carries BTF_TYPE_TAG(percpu), which records that a pointer points
-to per-cpu memory.  __PCPU_ATTRS() applies __percpu to the per-cpu
-variable itself, so DECLARE_PER_CPU() and DEFINE_PER_CPU() put the tag in
-declaration specifier position on the variable's own type.
+Patch series "mm/damon: aware attr-only mode in DAMOS quota region
+selection".
 
-arch/x86/include/asm/processor.h has
+DAMOS quota's region prioritization/selection is not aware of the data
+attributes only monitoring mode.  It uses wrong information for the
+decision and therefore becomes useless in this mode.  Make it be aware of
+and properly work in the mode.
 
-	DECLARE_PER_CPU_READ_MOSTLY(struct cpuinfo_x86, cpu_info);
+Introduce a core API function for determining if it is in the mode, via
+patch 1.  Update the prioritization score calculation to use the
+attributes monitoring results in the mode, via patch 2.
 
-which an x86 defconfig preprocesses to
 
-	extern __seg_gs __attribute__((btf_type_tag("percpu")))
-	__attribute__((section(".data..percpu" "..read_mostly")))
-	__typeof__(struct cpuinfo_x86) cpu_info;
+This patch (of 2):
 
-and GCC warns:
+When a DAMON context is configured with data attribute probe weights, it
+runs in attributes only monitoring mode.  In the mode, the traditional
+page idleness based access monitoring is turned off.
 
-	processor.h:232:36: warning: ignoring attributes applied to
-	'struct cpuinfo_x86' after definition [-Wattributes]
+Users could manually do effectively the same thing in more flexible
+ways.  They can use a set_pgidle probe prep and a pgidle_unset probe
+filter, with flexible setup of additional probes.  In this case, hence,
+the API callers should use the probe_hits instead of the traditional
+access frequency counter (nr_acceses).  Some callers such as DAMOS quota
+region prioritization score logic would need to be aware of the mode.
+There is, however, no core API for determining the mode status.  Expose
+damon_has_probe_weights(), which is effectively working for the purpose,
+to DAMON core API callers.
 
-which -Werror turns into a build failure.
-
-The compiler is right to object to a type tag on the aggregate, and the
-issue is fundamental: every variant of an aggregate shares one DIE, so
-there is nowhere to put it. clang drops it silently and GCC warns.
-
-The tag is meant to record that a pointer points to per-cpu memory, and
-cpu_info is not a pointer.
-
-And this gets worse: for a pointer-typed per-cpu variable GCC attaches
-the tag to the pointee, so
-
-	static DEFINE_PER_CPU(struct bpf_hrtimer *, hrtimer_running);
-
-comes out as PTR -> TYPE_TAG 'percpu' -> struct bpf_hrtimer. The truth
-is the other way round: hrtimer_running lives in per-cpu memory and
-points at ordinary memory, while that record says it is an ordinary
-pointer to per-cpu memory. clang emits no tag there at all.
-
-Add __percpu_var, which skips the btf tag (__percpu under sparse) and
-use it in __PCPU_ATTRS(). The cpu_info declaration above becomes
-
-	extern __seg_gs
-	__attribute__((section(".data..percpu" "..read_mostly")))
-	__typeof__(struct cpuinfo_x86) cpu_info;
-
-The pointer spelling, T __percpu *p, is unchanged and keeps its tag.
-
-Before this patch the tag also qualified the variable's type, so &var
-had type "T __percpu *", and a pointer does have a DIE of its own:
-pahole emitted PTR -> TYPE_TAG 'percpu' -> T for each one.
-this_cpu_ptr(&var) is that shape, and that is where the records came
-from.
-
-Those are the records an x86 defconfig built with clang loses: 280 BTF
-types, 140 TYPE_TAG and the 140 pointers carrying them, with .BTF
-shrinking by 3360 bytes. They are the derived pointers -- clang never
-recorded the declarations themselves. None of them were reachable: a
-record points at a type only if something is declared with it, and
-nothing is declared with these. The 803 places that do declare a
-"T __percpu *" keep theirs -- the 110 tagged pointers that something
-references are the same before and after. .text is byte-identical.
-
-Link: https://patch.msgid.link/20261117220824.609017-1-vineet.gupta@linux.dev
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+Link: https://lore.kernel.org/20261203151352.731319-1-sj@kernel.org
+Link: https://patch.msgid.link/20261203151352.731319-2-sj@kernel.org
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
-Cc: Dennis Zhou <dennis@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Yonghong Song <yonghong.song@linux.dev>
-Cc: Eduard Zingerman <eddyz87@gmail.com>
-Cc: <martin.lau@linux.dev>
-Cc: Nathan Chancellor <nathan@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Bill Wendling <morbo@google.com>
-Cc: Justin Stitt <justinstitt@google.com>
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
- include/linux/compiler_types.h |    8 ++++++++
- include/linux/percpu-defs.h    |    2 +-
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ include/linux/damon.h |    1 +
+ mm/damon/core.c       |    2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
---- a/include/linux/compiler_types.h~percpu-do-not-put-btf_type_tag-on-per-cpu-variable-declarations
-+++ a/include/linux/compiler_types.h
-@@ -50,6 +50,7 @@
- # define __user		__attribute__((noderef, address_space(__user)))
- # define __iomem	__attribute__((noderef, address_space(__iomem)))
- # define __percpu	__attribute__((noderef, address_space(__percpu)))
-+# define __percpu_var	__percpu
- # define __rcu		__attribute__((noderef, address_space(__rcu)))
- static inline void __chk_user_ptr(const volatile void __user *ptr) { }
- static inline void __chk_io_ptr(const volatile void __iomem *ptr) { }
-@@ -68,7 +69,14 @@ static inline void __chk_io_ptr(const vo
- #  define __user	BTF_TYPE_TAG(user)
- # endif
- # define __iomem
-+/*
-+ * btf_type_tag records "points to per-cpu memory", so it belongs on the
-+ * pointer spelling only. Declaring the per-cpu variable itself puts the tag
-+ * in declaration specifier position, where clang drops it and GCC attaches it
-+ * to the wrong type, so __percpu_var leaves it out.
-+ */
- # define __percpu	__percpu_qual BTF_TYPE_TAG(percpu)
-+# define __percpu_var	__percpu_qual
- # define __rcu		BTF_TYPE_TAG(rcu)
+--- a/include/linux/damon.h~mm-damon-core-expose-damon_has_probe_weights
++++ a/include/linux/damon.h
+@@ -1195,6 +1195,7 @@ bool damon_initialized(void);
+ int damon_start(struct damon_ctx **ctxs, int nr_ctxs, bool exclusive);
+ void damon_stop(struct damon_ctx **ctxs, int nr_ctxs);
+ bool damon_is_running(struct damon_ctx *ctx);
++bool damon_has_probe_weights(struct damon_ctx *ctx);
+ int damon_kdamond_pid(struct damon_ctx *ctx);
  
- # define __chk_user_ptr(x)	(void)0
---- a/include/linux/percpu-defs.h~percpu-do-not-put-btf_type_tag-on-per-cpu-variable-declarations
-+++ a/include/linux/percpu-defs.h
-@@ -45,7 +45,7 @@
-  * that section.
-  */
- #define __PCPU_ATTRS(sec)						\
--	__percpu __attribute__((section(PER_CPU_BASE_SECTION sec)))	\
-+	__percpu_var __attribute__((section(PER_CPU_BASE_SECTION sec)))	\
- 	PER_CPU_ATTRIBUTES
+ int damon_call(struct damon_ctx *ctx, struct damon_call_control *control);
+--- a/mm/damon/core.c~mm-damon-core-expose-damon_has_probe_weights
++++ a/mm/damon/core.c
+@@ -271,7 +271,7 @@ static struct damon_probe *damon_nth_pro
+ 	return NULL;
+ }
  
- #define __PCPU_DUMMY_ATTRS						\
+-static bool damon_has_probe_weights(struct damon_ctx *c)
++bool damon_has_probe_weights(struct damon_ctx *c)
+ {
+ 	struct damon_probe *p;
+ 
 _
 
-Patches currently in -mm which might be from vineet.gupta@linux.dev are
+Patches currently in -mm which might be from sj@kernel.org are
 
+mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
+mm-damon-core-add-damos_filter_type_age_ms.patch
+mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
+docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
+docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
+mm-damon-api-define-damon_filter_type_active.patch
+mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
+mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
+docs-mm-damon-design-update-for-damon_filter_type_active.patch
+maintainers-change-damon-scm-tree-to-mm-damongit.patch
+docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
+docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
+docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
+mm-damon-api-introduce-struct-damon_report.patch
+mm-damon-core-implement-data-attribute-report-queue.patch
+mm-damon-core-introduce-damon_submit_report.patch
+mm-damon-sysfs-add-admin-reports-directory.patch
+mm-damon-sysfs-add-reports-producers-directory.patch
+mm-damon-sysfs-add-producers-nr_producers-file.patch
+mm-damon-sysfs-implement-report-producer-directory.patch
+mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
+docs-mm-damon-design-update-for-report-system.patch
+docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
+docs-abi-damon-update-for-report-producer-sysfs-files.patch
+mm-damon-core-introduce-damon_filter_type_report_made.patch
+mm-damon-core-introduce-damon_report_exist.patch
+mm-damon-paddr-support-report_made-type-probe-filter.patch
+mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
+mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
+docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
+docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
+docs-abi-damon-update-for-report_made-probe-filter.patch
+mm-damon-api-introduce-user_report-report-type.patch
+mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
+mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
+mm-damon-sysfs-implement-submit-command-for-report-producer.patch
+selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
+docs-mm-damon-design-update-for-user-report-support.patch
+docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
+docs-abi-damon-update-for-user_report-report-support.patch
+mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
+mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
+mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
+mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
+mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
+mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
+mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
+mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
+mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
+mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
+selftests-damon-damos_apply_interval-remove-unused-variables.patch
+selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
+mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
+mm-damon-core-expose-damon_has_probe_weights.patch
+mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch
 
