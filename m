@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323256;
-	b=m1vvN3kzUNeanG+OQwDxp6relW2WOFLil7I10MSUgNwMyjjGsK0NYwjaACZrKxGrMsGw
-	 6MY3748k1Vk3GJGWjAhqCDmYrJBEP43EE4ZPgALgI0GY2aso+DCbaZTEqlKwkFnWlRA+c
-	 qp2mpbW243SmWa/uqCVkcRKUEIPeUFlNrQxGrkrin74lHZEPJthkXeSalP0PqhAupZv44
-	 H0AJwBN/kOemU/fMdWWnBXQ8Zq+IgpWQCVnPdV++hTouWDX2LkCzoW2AMZbGiHEy+LcG5
-	 5UwgKZLrQMYSPgwet836dxE3pd+7H8WsvLMQf/BrWUMAOnIXeJDi5aghoCnQ57/Fbzg==
+	t=1796323258;
+	b=IzkUGljIkzGcZxgspJCk9U3EathaHXdtujNI5ryEKkOKXal4hYCb+jbooDLDNKED5zE+
+	 jxih7vRFxg10OlQZiaHFtC8elDTDnpfGyBTqO1hT2XeZ9wtxTkcwncH54U4BQnGk6Ddxk
+	 EuK8Yhsx5svZ7OzYPplZqrV5XA4G4mt9yHMnEis6Swo9uZnQQ0zXfCqIOkvyr8pATf6M0
+	 pA+eoNKD5OvdFj6vHwUYjvlXvM0NtJyMnUKBPcCLNqRxIm9yGKxSpT3+2AGoBxEmqTBZU
+	 MUCDnOWG/UWwrZy/lGUTjrF3nhwSPYT+7gRVq0VVpA+W4ELfROUT0bwbI+uSKWIilog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323258;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=YK1lbOGsZCYJ/6ukuE98iFqyg4q4uTgjzZKXPNFZVXU=;
-	b=f5dR6+DNvKCUrWUxoX0wG7ygTU7sOmSDcb8CSLqHP4lOqEiUmLZ07hGf4p4l40tTwlfN
-	 flWkB0HkO40ytfl0lo4rAkqnLIUDLEA9kZUBUvESLwiwTx5W/4gSQz3jh/OFVnLANTlim
-	 VqR0cWASMmsi/zTDdYQ7dHsy4jGahVzu45WtkPlMMaZ1jE/39UwqfaGUXpx7HJiaX8T6O
-	 E3iIurIjholgk2YJo0h0kfLEUftnLDLjzozyAHBChBGJHwuJZtqw2vAf4ixDejgL7YGtj
-	 noZmHipbNYSRN3jkUAcE8jaj5PFXYdIAA5Mf9iB8wsR+b67Tzw5jfkGdOgSVV/fuDLg==
+	bh=h+wQWfUIOTUQMvYxsPL/ftqt3eUWfL68AEv+XEjTmYw=;
+	b=dZkAfkGNxGZTL2UShoLehicLIzKDqKS4y0DSGgrHNp1ico2ndvF0e5Fw7H7KNq9XoyMm
+	 FqMlkLUQJy4H+PrkW+0CIkNYm6CpJ9xKBVnuB3JcA9F92zbuRwj69WMijivl+4/xRFKrA
+	 VrndK5a6JoiaiSy9tlEEtICvhJgAtAWA+4ck7ODvHWCirmZek7fsa/I4K8nu/LkPdXfek
+	 1mV9gkcstX6nR1/jJtaCTOE+HxEM+8klJssex1bCKXc9R00mYKx1aFjb5nkYDKPDkO6GC
+	 NGo2ebc0suECWCZqZWU0NrxDux5Ki/klt7j+WYMUmbxA0FqqCUWY9/qpFHZzXUMx6Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YdHGom4E;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HPcW0TA2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D64606A322;
-	Thu,  3 Dec 2026 18:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65651606A32D;
+	Thu,  3 Dec 2026 18:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YdHGom4E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D5581F000C1;
-	Thu,  3 Dec 2026 18:40:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HPcW0TA2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9D51F00893;
+	Thu,  3 Dec 2026 18:40:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796323255;
-	bh=YK1lbOGsZCYJ/6ukuE98iFqyg4q4uTgjzZKXPNFZVXU=;
+	d=linux-foundation.org; s=korg; t=1796323257;
+	bh=h+wQWfUIOTUQMvYxsPL/ftqt3eUWfL68AEv+XEjTmYw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=YdHGom4EWl6nPNEq5fPxvezqYrrhMoEWNe55I5XGKhBV0clzJ24hUxE0lauYsjWFm
-	 YuXNUE14GzYH5UX5X5sZQrU7DaZOU/TvPcr3UDcme+faSQDsqIkmt+vOmq169dJNgF
-	 Bu8dmGwVZIr3DlhJeTwamL/PUC390p7IyQz+KKQ0=
-Date: Thu, 03 Dec 2026 10:40:55 -0800
+	b=HPcW0TA23DtsgvgvyJZNq19xvNRoa6vA4dBI3nqbyxre7hKhZOwbXKUmSkEmZx5qS
+	 KUWHMyt2F8r2NO302d58F/n7uFxzV8qe4hniFlqQHki1M+4OHMSdNcc9Vv8BSn7hvh
+	 8wFr/Zv9jvylmp8Gd+jLlInEZv8J87Rrk1y5fuOY=
+Date: Thu, 03 Dec 2026 10:40:57 -0800
 To: mm-commits@vger.kernel.org,tongweilin@linux.alibaba.com,
 	stable@vger.kernel.org,leitao@debian.org,david@kernel.org,
 	catalin.marinas@arm.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203152515.2270778-2-catalin.marinas@arm.com>
-References: <20261203152515.2270778-2-catalin.marinas@arm.com>
-Subject: + mm-kmemleak-take-kmemleak_lock-in-the-disable-time-object-cleanup.patch added to mm-new branch
-Message-Id: <20261203184055.7D5581F000C1@smtp.kernel.org>
+In-Reply-To: <20261203152515.2270778-3-catalin.marinas@arm.com>
+References: <20261203152515.2270778-3-catalin.marinas@arm.com>
+Subject: + mm-kmemleak-do-not-hex-dump-objects-once-free-tracking-has-stopped.patch added to mm-new branch
+Message-Id: <20261203184057.CD9D51F00893@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm: kmemleak: take kmemleak_lock in the disable-time object cleanup
+     Subject: mm: kmemleak: do not hex dump objects once free tracking has stopped
 has been added to the -mm mm-new branch.  Its filename is
-     mm-kmemleak-take-kmemleak_lock-in-the-disable-time-object-cleanup.patch
+     mm-kmemleak-do-not-hex-dump-objects-once-free-tracking-has-stopped.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-kmemleak-take-kmemleak_lock-in-the-disable-time-object-cleanup.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-kmemleak-do-not-hex-dump-objects-once-free-tracking-has-stopped.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -91,114 +91,47 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Catalin Marinas <catalin.marinas@arm.com>
-Subject: mm: kmemleak: take kmemleak_lock in the disable-time object cleanup
-Date: Thu, 03 Dec 2026 15:25:12 +0000
+Subject: mm: kmemleak: do not hex dump objects once free tracking has stopped
+Date: Thu, 03 Dec 2026 15:25:13 +0000
 
-Patch series "mm: kmemleak: fix the disable-time cleanup races".
+If kmemleak is disabled after reporting leaks, the metadata is kept so
+that the report can still be read, but kmemleak_free_enabled is cleared.
+kmemleak_free() then no longer clears OBJECT_ALLOCATED, which the report
+checks under object->lock before hex dumping an object. Reading the
+report can therefore hex dump memory that has been freed, or unmapped in
+the case of vmalloc and percpu areas.
 
-When kmemleak is disabled at runtime, __kmemleak_do_cleanup() removes
-the objects without kmemleak_lock. A "clear" written to debugfs can run
-a second cleanup concurrently with cleanup_work's (reported by Weilin
-[1]) and callbacks such as kmemleak_free() that passed their enabled
-checks before the disable can still update the object tree and list
-(reported by Sashiko [2]). Both corrupt the tree and list.
+Skip the hex dump once kmemleak_free_enabled is cleared. The callers
+hold scan_mutex, under which kmemleak_do_cleanup() clears the flag.
 
-Patch 1 takes kmemleak_lock when removing each object in the cleanup,
-covering both cases. Patch 2 skips the hex dump in the report once frees
-are no longer tracked since the reported objects may have been freed.
-Patch 3 annotates the lockless accesses to the enable flags for
-completeness. I couldn't get KCSAN to trigger a warning.
-
-Tested on arm64 under Qemu with KASAN. On v7.4-rc1, writing "off" and
-then "clear" crashes reliably and patch 1 fixes it. The concurrent
-callback race needed some delays inserted to trigger a KASAN
-use-after-free in rb_erase() (also fixed by patch 1).
-
-LLM help (Claude): race analysis, testing, code and commit log
-checks/suggestions, identifying the hex dump problem fixed by patch 2.
-
-
-This patch (of 3):
-
-__kmemleak_do_cleanup() removes objects from object_list and the object
-tree without kmemleak_lock, assuming nothing else changes them once
-kmemleak is disabled. This is not the case:
-
-- a "clear" written to the debugfs file before cleanup_work has cleared
-  kmemleak_free_enabled runs the cleanup while frees are still tracked;
-
-- a "clear" written while cleanup_work's own cleanup is still running
-  starts a second, concurrent cleanup;
-
-- when kmemleak disables itself, e.g. on an __alloc_object() failure, a
-  kmemleak_free() or kmemleak_alloc() that passed its enabled check
-  before the flag was cleared can still update the tree and list.
-
-The concurrent updates corrupt the tree and list and lead to a
-use-after-free in rb_erase().
-
-Take kmemleak_lock when removing each object in the cleanup.
-
-Link: https://lore.kernel.org/20261203152515.2270778-1-catalin.marinas@arm.com
-Link: https://patch.msgid.link/20261203152515.2270778-2-catalin.marinas@arm.com
-Link: https://lore.kernel.org/r/149d93f2cfe20d355f4d9882ce2bf99030217772.1793871596.git.tongweilin@linux.alibaba.com [1]
-Link: https://sashiko.dev/#/bug/linux-d5496447-37ff-43f3-81ed-e1a5616df463 [2]
-Fixes: 2abd839aa7e6 ("kmemleak: Do not corrupt the object_list during clean-up")
+Link: https://patch.msgid.link/20261203152515.2270778-3-catalin.marinas@arm.com
+Fixes: 74341703edca ("kmemleak: Report previously found leaks even after an error")
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Weilin Tong <tongweilin@linux.alibaba.com>
-Closes: https://lore.kernel.org/r/149d93f2cfe20d355f4d9882ce2bf99030217772.1793871596.git.tongweilin@linux.alibaba.com
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-d5496447-37ff-43f3-81ed-e1a5616df463
+Cc: Weilin Tong <tongweilin@linux.alibaba.com>
 Cc: Breno Leitao <leitao@debian.org>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: <stable@vger.kernel.org>
 
- mm/kmemleak.c |   22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ mm/kmemleak.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/mm/kmemleak.c~mm-kmemleak-take-kmemleak_lock-in-the-disable-time-object-cleanup
+--- a/mm/kmemleak.c~mm-kmemleak-do-not-hex-dump-objects-once-free-tracking-has-stopped
 +++ a/mm/kmemleak.c
-@@ -620,7 +620,7 @@ static struct kmemleak_object *find_and_
+@@ -312,6 +312,13 @@ static void hex_dump_object(struct seq_f
+ 	if (WARN_ON_ONCE(object->flags & OBJECT_PHYS))
+ 		return;
  
- /*
-  * Remove an object from its object tree and object_list. Must be called with
-- * the kmemleak_lock held _if_ kmemleak is still enabled.
-+ * the kmemleak_lock held.
-  */
- static void __remove_object(struct kmemleak_object *object)
- {
-@@ -2519,15 +2519,25 @@ static const struct file_operations kmem
- 
- static void __kmemleak_do_cleanup(void)
- {
--	struct kmemleak_object *object, *tmp;
-+	struct kmemleak_object *object;
-+	unsigned long flags;
- 	unsigned int cnt = 0;
- 
- 	/*
--	 * Kmemleak has already been disabled, no need for RCU list traversal
--	 * or kmemleak_lock held.
-+	 * Callbacks that passed their enabled checks before kmemleak was
-+	 * disabled may still be adding or removing objects.
- 	 */
--	list_for_each_entry_safe(object, tmp, &object_list, object_list) {
--		__remove_object(object);
-+	while (true) {
-+		raw_spin_lock_irqsave(&kmemleak_lock, flags);
-+		object = list_first_entry_or_null(&object_list,
-+						  struct kmemleak_object,
-+						  object_list);
-+		if (object)
-+			__remove_object(object);
-+		raw_spin_unlock_irqrestore(&kmemleak_lock, flags);
++	/*
++	 * Frees are no longer tracked, so the object may have been freed or
++	 * unmapped. The callers hold scan_mutex, under which the flag is cleared.
++	 */
++	if (!kmemleak_free_enabled)
++		return;
 +
-+		if (!object)
-+			break;
- 		__delete_object(object);
+ 	if (object->flags & OBJECT_PERCPU)
+ 		ptr = (const u8 *)this_cpu_ptr((void __percpu *)object->pointer);
  
- 		/* Call cond_resched() once per 64 iterations to avoid soft lockup */
 _
 
 Patches currently in -mm which might be from catalin.marinas@arm.com are
