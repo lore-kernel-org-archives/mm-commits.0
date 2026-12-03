@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324399;
-	b=33dBq5gujwBM4mFx/IUdJZ2ketoyvn4KbGjMigG3M9xBRMLHdjmZaqFRUnWxfgzwJ8Fo
-	 k+zjZf1u1yQOrLtrFhKeVDV/cBNOm8oQuZyRsGdyOyMhwgzKttmGQ5ofUdHZzAitoyyMR
-	 +Zr2OpTyuYhFZldE/CgOS2JzEB0G7t219mJcq/qjMyYJMCnFOpWfsBA2xjm8/T4jBGcZm
-	 L+/8pcnNxEQzVjHeJ8we9B4+4VEqFcLMmHD8cZMNcPpLmBLllkY/6VFWkBK2LFvcX69Jd
-	 cVPp7X+UwL8VuHXN1M1XliLAJGr7AMMC963ytAa4xwZLUp93EK0orms4RZIp8D1+AfQ==
+	t=1796324401;
+	b=11ZLtgtq6wq9/ONWjO96dpFojw2NZR9UH8PlKa8MwnJmMI0FGJVFejJZiTRQs8tny6F1
+	 LtWC8QUetaPwcpse6yD8/9W4X96Rx9RkDERbBiTV6UdHiIyX4V4W9YKhso4Nuu2YuiOYr
+	 vOoZ7g3b6egZMEsj/qJ/VXs9IlXxUgkvM03ynmm1ZKLPMhYMM1J8E4lP/nuVbxmsKDRmA
+	 3aXGk3gWFl6TV+Ya00x2/gjw14QPDxz8ug0D0M7Lwnlf4zygWuw3k1uDblqj1iNu74x0X
+	 s/0NPRKiXyaK2Fb8FohNhHEzS1Hx5Vdd1z0WvpPiDgtFvgze3zOqUd3RQTPTU5mfyDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324401;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=cQz1zz0llCNxKtDHGDJA4i3B0T3uMhFhFnq9FoiwRIQ=;
-	b=Nqh3H14QQjwuS6g7dTqqW16hKvRW6dBILn8cIVNJV6gmcbhEEy6/ZcSDrAt6K77oaFSv
-	 6l1vyyRWt1AmDWyq1Yrp5m2amQHQ/ORVkX5CLLz7nSMgNHqp1Kf6wYO46sojTkCTZ0ZX3
-	 x93uvl6uSuQOIXKRoQkOwHTLEo8KwiSNbmoINmMj7mNk5S74IWDIWOyvU3RpH74OnrrAD
-	 mvRhBm/ZVYxrrH2Xc76MQxWCukgap9+D1f7U6XNpJSdAn24pg78IZtJ/3OsUOUsSAPebL
-	 KKy4WupdS6z0HaFykx2cFH5boxUJEViDewXFMDbq4N1I8YVh57mr+uI9SbeNIzLsnDg==
+	bh=4acNFtsSzzH7+odRIbXet+j4IBSLx8egX+k6Eehq2zs=;
+	b=vSdV9Y5GrPle1iQGEEG+HUMqMODCvc7w4WsJj6R57dwIO1eiA+vTWS8DW0V/2wv5bL1Q
+	 ae2Lt5XLaCZf4U+iuPBB/y2utmNxqjNaLtWHv5wPcTwO0/VQxahgKO/mZmlfapGsH0cR3
+	 zs2r5riYpqX7Z0lL3VBcs70sT5Pc7SmFPae7GzDkGWDFIbgpo3bQ7jfEV9MH9iNiaYI48
+	 Ay2ysfMkC0NgYB1qriqQgsPu+SV9KFrsK5AMALrIZW1MTNjxSy4WbUTzs+JG9kbncj4gv
+	 E9APkkDAUj+ZLfmQOy/tRY07b3KhIE+oFGuuFvPPB/8ADVO8Mby39gb6YMXm2NZg75A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Et4LvoO6;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ForR5+g9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B52A606A330
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:59:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EE1606A336
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:00:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Et4LvoO6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 361BA1F00893;
-	Thu,  3 Dec 2026 18:59:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ForR5+g9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13AD11F00896;
+	Thu,  3 Dec 2026 19:00:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796324399;
-	bh=cQz1zz0llCNxKtDHGDJA4i3B0T3uMhFhFnq9FoiwRIQ=;
+	d=linux-foundation.org; s=korg; t=1796324401;
+	bh=4acNFtsSzzH7+odRIbXet+j4IBSLx8egX+k6Eehq2zs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Et4LvoO6B8qHXxpuVybtYSAqwfzZsC8i9ijHHapIIAIUJiSSiCxPNXbBZZf+Nf6XO
-	 NNtbQtCEVCw1uy4OlvpvBjr5raNQ2EKLN/AI6SbSyFjYiJQAJihuGwb9BLgu8eQZeP
-	 tqc3yaoEg+wJpwL2Qj0p3/Av5FgGdROLfHAz/Ypk=
-Date: Thu, 03 Dec 2026 10:59:58 -0800
-To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
+	b=ForR5+g9f4vnCAzxtakNiSj7QZ9SQhgryO3IBMBE4Jd5dz+g5G8zXl1UcIULXpqCE
+	 lf6ZFfLoHQ8qks4WHGVk5NApPAQL6L9J1lBDuiemknTurL5g5xjUhjDWavxv0Fobyl
+	 KpKSvel3/60ao65DUtK35LotqQfiIvfK/0eQifJs=
+Date: Thu, 03 Dec 2026 11:00:00 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-9-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-9-db27fd2f71a8@kernel.org>
-Subject: [to-be-updated] mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch removed from -mm tree
-Message-Id: <20261203185959.361BA1F00893@smtp.kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-10-db27fd2f71a8@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-10-db27fd2f71a8@kernel.org>
+Subject: [to-be-updated] mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch removed from -mm tree
+Message-Id: <20261203190001.13AD11F00896@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,42 +54,40 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: don't zap non-present entries when unmapping a folio
+     Subject: mm/hugetlb: only check PMD table sharing for PMD-sized folios
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+     mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
 
 This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/hugetlb: don't zap non-present entries when unmapping a folio
-Date: Wed, 25 Nov 2026 23:33:07 +0100
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: mm/hugetlb: only check PMD table sharing for PMD-sized folios
+Date: Wed, 25 Nov 2026 23:33:08 +0100
 
-When the owner of a private hugetlb mapping fails to allocate a folio
-for COW, unmap_ref_private() unmaps the old folio from the forked
-children, and marks them with HPAGE_RESV_UNMAPPED, so they get a SIGBUS
-on their next access.
+hugetlb_pmd_shared() reads "pt_share_count" from the ptdesc of the page
+table that maps a hugetlb folio, independent of the folio size, to tell
+whether that page table is shared. Only PMD tables have a valid
+"pt_share_count"; for other folio sizes, such as 1 GiB folios on x86
+that are mapped by a PUD table, we read whatever another user of the
+union left behind.
 
-hugetlb_unmap_range() is supposed to only unmap that folio, but it
-clears non-present page table entries unconditionally.
+As a result, such folios might be reported as shared in smaps and as not
+exclusively mapped in pagemap, and mbind(MPOL_MF_MOVE) and
+migrate_pages() might skip them.
 
-A child can silently lose its COWed folio while it is getting migrated,
-or a hwpoison entry or uffd poison marker, without HPAGE_RESV_UNMAPPED
-getting set. Consequently, it would not SIGBUS on the next access.
+Let's fix it by adding hugetlb_folio_maybe_mapped_shared(), which
+combines folio_maybe_mapped_shared(), documented to not care about page
+table sharing, with a check for PMD table sharing only for PMD-sized
+folios, and using it in the affected callers.
 
-Let's fix it by ignoring non-present entries when unmapping a folio. As
-the folio is locked, migration entries of that folio do not apply.
+This has low urgency.
 
-This has low urgency, as it requires a failing COW allocation in the
-owner racing with migration or memory failure in the child. Let's not CC
-stable.
-
-[david@kernel.org: adjust comment and description]
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-9-db27fd2f71a8@kernel.org
-Fixes: 8c4894c6bc79 ("hwpoison, hugetlbfs: fix "bad pmd" warning in unmapping hwpoisoned hugepage")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-10-db27fd2f71a8@kernel.org
+Fixes: ca1a47cd3f5f ("mm/hugetlb: fix hugetlb_pmd_shared()")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -146,55 +144,94 @@ Cc: Josef Bacik <josef@toxicpanda.com>
 Cc: Daehyeon Ko <4ncienth@gmail.com>
 Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ fs/proc/task_mmu.c      |    6 ++----
+ include/linux/hugetlb.h |   16 ++++++++++++++++
+ mm/mempolicy.c          |    2 +-
+ 3 files changed, 19 insertions(+), 5 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio
-+++ a/mm/hugetlb.c
-@@ -5435,6 +5435,14 @@ static void hugetlb_unmap_range(struct m
- 		 */
- 		if (unlikely(!pte_present(pte))) {
- 			/*
-+			 * If we have a folio provided, we only care about
-+			 * present page table entries (folio is locked).
-+			 */
-+			if (folio_provided) {
-+				spin_unlock(ptl);
-+				continue;
-+			}
-+			/*
- 			 * If the pte was wr-protected by uffd-wp in any of the
- 			 * swap forms, meanwhile the caller does not want to
- 			 * drop the uffd-wp bit in this zap, then replace the
+--- a/fs/proc/task_mmu.c~mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios
++++ a/fs/proc/task_mmu.c
+@@ -1211,8 +1211,7 @@ static int smaps_hugetlb_range(pte_t *pt
+ 
+ 	if (folio) {
+ 		/* We treat non-present entries as "maybe shared". */
+-		if (!present || folio_maybe_mapped_shared(folio) ||
+-		    hugetlb_pmd_shared(pte))
++		if (!present || hugetlb_folio_maybe_mapped_shared(folio, pte))
+ 			mss->shared_hugetlb += huge_page_size(hstate_vma(vma));
+ 		else
+ 			mss->private_hugetlb += huge_page_size(hstate_vma(vma));
+@@ -2132,8 +2131,7 @@ static int pagemap_hugetlb_range(pte_t *
+ 		if (!folio_test_anon(folio))
+ 			flags |= PM_FILE;
+ 
+-		if (!folio_maybe_mapped_shared(folio) &&
+-		    !hugetlb_pmd_shared(ptep))
++		if (!hugetlb_folio_maybe_mapped_shared(folio, ptep))
+ 			flags |= PM_MMAP_EXCLUSIVE;
+ 
+ 		if (huge_pte_uffd(pte))
+--- a/include/linux/hugetlb.h~mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios
++++ a/include/linux/hugetlb.h
+@@ -1386,6 +1386,22 @@ static inline bool hugetlb_pmd_shared(pt
+ }
+ #endif
+ 
++#ifdef CONFIG_HUGETLB_PAGE
++static inline bool hugetlb_folio_maybe_mapped_shared(struct folio *folio,
++		pte_t *ptep)
++{
++	if (folio_maybe_mapped_shared(folio))
++		return true;
++	return folio_size(folio) == PMD_SIZE && hugetlb_pmd_shared(ptep);
++}
++#else /* !CONFIG_HUGETLB_PAGE */
++static inline bool hugetlb_folio_maybe_mapped_shared(struct folio *folio,
++		pte_t *ptep)
++{
++	return true;
++}
++#endif /* CONFIG_HUGETLB_PAGE */
++
+ bool want_pmd_share(struct vm_area_struct *vma, unsigned long addr);
+ 
+ #ifndef __HAVE_ARCH_FLUSH_HUGETLB_TLB_RANGE
+--- a/mm/mempolicy.c~mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios
++++ a/mm/mempolicy.c
+@@ -833,7 +833,7 @@ static int queue_folios_hugetlb(pte_t *p
+ 	 * cannot easily detect if a folio is shared.
+ 	 */
+ 	if ((flags & MPOL_MF_MOVE_ALL) ||
+-	    (!folio_maybe_mapped_shared(folio) && !hugetlb_pmd_shared(pte)))
++	    !hugetlb_folio_maybe_mapped_shared(folio, pte))
+ 		if (!folio_isolate_hugetlb(folio, qp->pagelist))
+ 			qp->nr_failed++;
+ unlock:
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from david@kernel.org are
 
-mm-swap-fix-large-swap-in-across-swap-file-extents.patch
-hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
-mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
-mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-vma-fix-uncharge-after-failed-stack-relocation.patch
-mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
-mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
-mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-mm-filemap-update-the-folio-order-range-atomically.patch
-mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
-mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
-mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
-mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
+mm-userfaultfd-prevent-poison-marker-loss.patch
+mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
+mm-hugetlb-account-temporary-folios-separately.patch
+mm-hugetlb-account-temporary-folios-separately-fix.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
+mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
+mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+mm-userfaultfd-reject-dax-mappings.patch
+mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 a.patch
 
