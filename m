@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325241;
-	b=5YkBwQX5gY1C0Qmz/6nRRrG7kYLe5wxK/zjMG2QCqGmwIh6GDXOBfj5zpRs4lMF+knDP
-	 MszxB3yOwi1NmyZcsJBLeZlc+AG+18ZttaE6ECOVpAIQYf6DUhUnqiGHzSe9B42IXUEPo
-	 77yBwD1UxaXu5fTa8imXar/ONeKti/eGmRu9SBpkXvs8SxPvL4S7t7CjzqR8dy3OBs4/y
-	 xCGYq2/sz+JbJdKD0AuvmsZarU99HgtPRngSUPmVkpufcNx7g3azUj0oRAo9zew9rsmy7
-	 Qe5Zvc2Zf/jbjnR7xRoFiw4sAjmjA3Lbqa5WKDI2zIi6kDha0oavc235z3HswlrDX9g==
+	t=1796325243;
+	b=5cGenV24e31OL0rqVACu0AqKRALlSNPiWVnoP8iA2bOoy8FJ3Z0PSCb/wc7xtm5cDjQJ
+	 AUzbQMEiXt4nDY9+lBKTBl/o6Q/+Raiwr7oRWbcbHAw6LMAGAwQI6fLpgMlu221Ecq6Kp
+	 Aygf2OQxEtC1NuN+tADQlDYev5a8sVEczppy3PoSL1VLRFG9mxPy+fkzYtXRhGlRTywNi
+	 rwhAjx9mrWxYdp+rPwMPVqaZO8NgrQAq8X4c7EJo28ChmphuD/e4oKOvnhDP6bJL84Mma
+	 qjV805f9gusZeTXVeuPldmleJjBTLMGZC5lbkJ/Av+ReaPjxMYmSOAa+J53dxpWQ4BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325243;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=KzwS4yOYZQ7u3To7kcRaYp3pcKlvVkPLl6MvrNr5HpA=;
-	b=WYHVTKNtBPLTP2upRDym2+BwhlKlIPYkS8XUIze5oAkL55vaiTgjxB6MJTlrmOL6IbwD
-	 aUUoTPBJMklqIUzoTWgX+US1Q+8X7sSDjsX3ku1wPQULt2ASg+LMIdHAuKpWbycseW/sm
-	 O7GNY5trFHDNnInSST9ThC6eBDgpWve6VCB+aMbYhgtCz5CdPWXosjrbPI2WAwJik8FBs
-	 pqxSwXVaABXtoGvZvrCqWTGlpvrdvDq5uvoZhhCn++YGsHK6zXPD7PKeqyb9ZI0BD7vwz
-	 aKSrxPA6HNAAgG+RFDLxKc6ld3AXGRW4F2XkgLi73y7UdbJAPoaXDCLbDmf9a/qdwWw==
+	bh=czodwzlSdDuKMIP/bSy4dTssLmp8SzplCJuGUGbK1Yo=;
+	b=SuF2d4c/qKYrksp79pur3QnnMZ21ergM/VuCpd5lNh5cuwN1ldXiMnQHJSMTFttUKG2D
+	 jWpQP0qoX7trFWVxFNpRJRGy/hFsYTY9UI98WttiFoO8JvACFuhXa3ibZ93wUhk/ZYbcn
+	 KeJaveO6CptyYBJs7yBhfFOWz4Zi/4dBBmLGw0vRD/BV9XLskVvL8EDKYSrgbz2Ww/IXh
+	 xCnCp4XizyeyN0oBF/hfYVCz3O7KGGQogDaGAAj3srgcywZE1Gk9f04r9rA2PeA2/7Rtc
+	 E2lvrntMOAk0LyNa4VlT2cWugZb5d7xrtAkFSyIiI1E9CvNXHy7MUQ1PHB7JAUb+z6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hESg0VF9;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MUc3fr5o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 004B7606A335
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:14:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C548606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hESg0VF9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC6E71F000C2;
-	Thu,  3 Dec 2026 19:14:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MUc3fr5o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D501F000C2;
+	Thu,  3 Dec 2026 19:14:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796325240;
-	bh=KzwS4yOYZQ7u3To7kcRaYp3pcKlvVkPLl6MvrNr5HpA=;
+	d=linux-foundation.org; s=korg; t=1796325243;
+	bh=czodwzlSdDuKMIP/bSy4dTssLmp8SzplCJuGUGbK1Yo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=hESg0VF9Qf3waFtrZkI6RFMH3Ya4pfsLKOR4hsWevcG+i4y4VmsJtLIE4HRqQtj3j
-	 USRXr3Lb2DEkVLtNMs00A3dpAkOmtYKzUmPm3NuwNG/tXd58twlxp27tif5Ue11jM3
-	 z9MVufZmCnxwFtSuXv23nwQMTzSMYX9vQZOIa1sU=
-Date: Thu, 03 Dec 2026 11:14:00 -0800
-To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
+	b=MUc3fr5oqKrjvr09LcUnT8LyK54KJzV5psIEUcE8waYUyq+epAZDadI6mhoFKaUVU
+	 v8+em0HvuSGcQoxtfwQ+kKXkoNHYE63+oifXvoQOLK1eEsgBKyXiuJ+Qo6LTicrGLU
+	 JZZ+DTMg3JDRWTolhTWHqtZjsTkRFdpnCUWIs0Ac=
+Date: Thu, 03 Dec 2026 11:14:02 -0800
+To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org>
-Subject: + mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch added to mm-unstable branch
-Message-Id: <20261203191400.BC6E71F000C2@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-24-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-24-9bbeabb555d2@kernel.org>
+Subject: + hugetlbfs-seal-shm_hugetlb-files-against-growth.patch added to mm-unstable branch
+Message-Id: <20261203191403.25D501F000C2@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb: check EOF for UFFDIO_COPY and UFFDIO_POISON
+     Subject: hugetlbfs: seal SHM_HUGETLB files against growth
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
+     hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -77,45 +77,43 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: check EOF for UFFDIO_COPY and UFFDIO_POISON
-Date: Thu, 03 Dec 2026 12:37:46 +0100
+From: Chris Mason <mason@kernel.org>
+Subject: hugetlbfs: seal SHM_HUGETLB files against growth
+Date: Thu, 03 Dec 2026 12:37:47 +0100
 
-When UFFDIO_COPY places a new folio into a MAP_SHARED hugetlb mapping,
-hugetlb_mfill_atomic_pte() checks EOF under
-filemap_invalidate_lock_shared() and holds it until the folio is mapped,
-such that a concurrent truncation either unmaps the new folio, or we see
-the new i_size. For other file-backed mappings, mfill_file_over_size()
-checks EOF for all userfaultfd operations.
+The size of a SysV shared memory segment is fixed at shmget(), and
+do_shmat() relies on that by mapping i_size bytes of the backing file.
 
-However, we don't check EOF for UFFDIO_COPY into MAP_PRIVATE mappings,
-where the new folio does not go into the page cache, and we don't check
-it for UFFDIO_POISON at all.
+However, with SHM_HUGETLB, the hugetlbfs file can be grown through an
+fd obtained from /proc/<pid>/map_files with ftruncate() or fallocate().
+Also, remap_file_pages() with a pgoff beyond the segment can grow it,
+because hugetlbfs_file_mmap() grows the file to the end of a writable
+mapping:
 
-Consequently, both can install an anonymous folio or a poison marker
-beyond EOF, even without racing with truncation. Accessing that range
-then maps the stale folio or reports memory poison instead of raising
-SIGBUS, and once the file is extended again, the stale folio or poison
-marker remains instead of a fresh folio getting faulted in.
+    shmget(key, 4M, SHM_HUGETLB)            i_size = 4M
+    addr = shmat(id, NULL, 0)
+    remap_file_pages(addr, 2M, 0, 6M >> PAGE_SHIFT, 0)
+                                            i_size = 8M
+    shmat(id, NULL, 0)                      maps 8M
 
-Reproduced by truncating a file and using UFFDIO_COPY in a private
-mapping or UFFDIO_POISON on the truncated range: both succeed, and after
-extending the file again, accessing the page returns the copied data or
-raises SIGBUS. Further, artificially delaying hugetlb_mfill_atomic_pte()
-before allocating the folio, while another thread truncates the file,
-leaves the page beyond EOF mapped.
+Later calls to shmat() will map the bigger size.
 
-Let's fix it by checking EOF under the invalidate lock for all
-UFFDIO_COPY and UFFDIO_POISON, and holding it until we installed the PTE.
-UFFDIO_CONTINUE maps an existing page cache folio under the fault
-mutex, which serializes against its removal on truncation.
+Using /proc/<pid>/map_files requires CAP_CHECKPOINT_RESTORE, but
+remap_file_pages() does not require any privileges, so we focus on the
+latter.
 
-This has low urgency, as it requires UFFDIO_COPY into a private mapping
-or UFFDIO_POISON beyond EOF. No need to CC stable.
+Let's fix it by setting F_SEAL_GROW on the inode when creating it for a
+segment. remap_file_pages() beyond the segment still succeeds, like for
+shmem segments, but accessing pages there now correctly results in
+SIGBUS.
 
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-23-9bbeabb555d2@kernel.org
-Fixes: fa27759af4a6 ("hugetlb: clean up code checking for fault/truncation races")
-Fixes: 8a13897fb0da ("mm: userfaultfd: support UFFDIO_POISON for hugetlbfs")
+This has low urgency, and likely nobody ever ran into this in practice.
+Let's not CC stable.
+
+[david@kernel.org: adjust description]
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-24-9bbeabb555d2@kernel.org
+Fixes: c8d78c1823f4 ("mm: replace remap_file_pages() syscall with emulation")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Muchun Song <muchun.song@linux.dev>
@@ -174,120 +172,57 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 
- mm/hugetlb.c |   37 ++++++++++++++++++++++---------------
- 1 file changed, 22 insertions(+), 15 deletions(-)
+ fs/hugetlbfs/inode.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison
-+++ a/mm/hugetlb.c
-@@ -6534,13 +6534,31 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
- 	bool folio_in_pagecache = false;
- 	pte_t dst_ptep;
- 
-+	/*
-+	 * Check EOF and keep truncation out until we mapped the new folio or
-+	 * installed the poison marker: truncation unmaps or removes it
-+	 * afterwards.
-+	 */
-+	if (!is_continue) {
-+		filemap_invalidate_lock_shared(mapping);
-+		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
-+			if (*foliop) {
-+				folio_put(*foliop);
-+				*foliop = NULL;
-+			}
-+			ret = -EFAULT;
-+			goto out;
-+		}
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-seal-shm_hugetlb-files-against-growth
++++ a/fs/hugetlbfs/inode.c
+@@ -1561,8 +1561,11 @@ struct file *hugetlb_file_setup(const ch
+ 				    S_IFREG | S_IRWXUGO, 0);
+ 	if (!inode)
+ 		goto out;
+-	if (creat_flags == HUGETLB_SHMFS_INODE)
++	if (creat_flags == HUGETLB_SHMFS_INODE) {
+ 		inode->i_flags |= S_PRIVATE;
++		/* The size of a segment is fixed at shmget(). */
++		HUGETLBFS_I(inode)->seals |= F_SEAL_GROW;
 +	}
-+
- 	if (uffd_flags_mode_is(flags, MFILL_ATOMIC_POISON)) {
- 		ptl = huge_pte_lock(h, dst_mm, dst_pte);
  
- 		/* Don't overwrite any existing PTEs (even markers) */
- 		if (!huge_pte_none(huge_ptep_get(dst_mm, dst_addr, dst_pte))) {
- 			spin_unlock(ptl);
--			return -EEXIST;
-+			ret = -EEXIST;
-+			goto out;
- 		}
- 
- 		VM_WARN_ON_ONCE(size == PMD_SIZE && hugetlb_pmd_shared(dst_pte));
-@@ -6551,19 +6569,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
- 		update_mmu_cache(dst_vma, dst_addr, dst_pte);
- 
- 		spin_unlock(ptl);
--		return 0;
--	}
--
--	if (alloc_pagecache_folio) {
--		filemap_invalidate_lock_shared(mapping);
--		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
--			if (*foliop) {
--				folio_put(*foliop);
--				*foliop = NULL;
--			}
--			ret = -EFAULT;
--			goto out;
--		}
-+		ret = 0;
-+		goto out;
- 	}
- 
- 	if (is_continue) {
-@@ -6732,7 +6739,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
- 	spin_unlock(ptl);
- 	ret = 0;
- out:
--	if (alloc_pagecache_folio)
-+	if (!is_continue)
- 		filemap_invalidate_unlock_shared(mapping);
- 	return ret;
- out_release_unlock:
+ 	inode->i_size = size;
+ 	clear_nlink(inode);
 _
 
-Patches currently in -mm which might be from david@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
-mm-userfaultfd-prevent-poison-marker-loss.patch
-mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
-mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
-mm-hugetlb-account-temporary-folios-separately.patch
-mm-hugetlb-account-temporary-folios-separately-fix.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
-mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
-mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
-mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
-mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
-mm-userfaultfd-reject-dax-mappings.patch
-mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
-mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
-mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
-mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
-mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
-mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
-mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
-mm-memfd-mark-new-hugetlb-folios-migratable.patch
-mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
-mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch
-mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
-fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
-hugetlbfs-fix-integer-overflow-when-punching-holes.patch
-hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
-hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
-hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
-hugetlbfs-dont-skip-private-vmas-when-unmapping-on-truncation.patch
-mm-hugetlb-serialize-private-faults-with-truncation.patch
-mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
-hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
-mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
-mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
-mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
-mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
-mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+mm-swap-fix-large-swap-in-across-swap-file-extents.patch
+hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
+mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
+mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-filemap-update-the-folio-order-range-atomically.patch
+mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
+mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
+mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
+mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
 
