@@ -1,48 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322002;
-	b=atTDlWK94f42pwAxfEE3SVViH4Kzz35T0TvzfzJ5BCRrpBCsSdSDtC8rWfnZjaBIpKqh
-	 a3tWguyTEAHM7ex+uwDSUnNiHEIzXhFpMNe4JH5MB6Mb2dHdP9ZhBX35nh8aocrMNMqqD
-	 acFYd2ouTzQYady/JQBHDGC+dsOVmJpbnpYqRlLA0IqOeOQGRNPXxSVv2/asGeWNBxyZV
-	 EvcCSJHywJN+h7SZUSoP4FS1JgoP+fbMoBMJRjZCLARwtGTirFliF7cf7YHijA0mm7Umi
-	 BANrdBNGFZr/XEp8mJL1DG1zcMZDNnMeDoYvDWbWmF3XhRG8t0y4ljRapMFSmQxCR/Q==
+	t=1796322223;
+	b=ylNOvZ14WnwL54/0KAM302QL1N6oboN7XflnLx5CuyHAy5xUClZwH5IS+MQ3FcUAw1XH
+	 ENYmaJ4J8VGkk9S2ICUd0jt5YFMruTlxWVPVanBa5p6u1Z5fFF5xVV8RZerkcXKc3wiOb
+	 p/wyX4pDF5juQzqxfbPtnOs6og6TDEB/PGSZDPjdOLFNGyb0O1w/0fYgmLE8AIbFQOJdq
+	 h6wchHfKdCaKwY1ZIaFbSzGXQie17Q1yI8syb1qHZwHzjimTdOPE4kd4gTThXYXDcV7PE
+	 6LqUwZAHxB8ZZmP0VJyyuyDAVEyrcnLjAIAjpv1uZ9Dfe3b7q0jECcGuNF1dqAPW8+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322223;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=mItCQrswd7Kya2saTCTlp/GbjxuwP64+BfIB/Lr7+iI=;
-	b=TZ/aFuFNtAVb8Uqa4+M6ocDaWo7k93LEAp2mJwp2rEs3btQgEpzc+R9/YR70C5QrwTD/
-	 yxEAQ4Z468AT7rd2Thuylnyhl5T6LRtICOFJy9+3rfxuO6WNBU5ASv1vaeinyyWN2XzPW
-	 Xp13DCeqWDPklPZbbsKHmu014Dttcy8gJmqMBbQtMFy+agZaEhQKkdyYIL8r9MhtJAeXg
-	 K148JF/yhdvOBnz4R+nKYzwrUPwoTyXKjPJvIqHwzwBeGU5diJTpFB1Utqn3OFGuALKIK
-	 +/psMcdmvNNZbeSyXjSFH8DgIAVwrxnSxdDhAdnYeWAcGKtRDUeMKl+7mm/ZIl4ThmA==
+	bh=pAjHIeYlUTvWK6TBrAowIFEZigu34gv/RadECgjM+TY=;
+	b=de1IIOpmlXGBavM5bLDHWe4M6ObxvXlzRoyLJjKdneuFJrOtnHQUFrFtlyuvuZpk3YWA
+	 g7lbBWLxsZV59qVq5qVE445S00ZNRnAsltcz4dWieHERMq+CBJSChq4vjcfh3aILfm/2N
+	 I1J5xxx3zKjsptsCRgeIvfljNsQAC5GQINtsX+m0X8UUhsNhzKtC0rHO+pDCqb81Dg40O
+	 V/gsJC4U9QhO3dekA4TkZ9z74C2PDdrauFNrCLgkGLAYGTVZiFObNYFoLEhtGDh3nfKqv
+	 vgZZ8EUHe+e5BEQKyzJXTgTZBeSr+HKIXFnfOhvoDGcsXKf9Wgr4uSItwZJ+4zdHQrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="gkn/D6ZD";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y0XOktW3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EAF606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88266606A32C
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:23:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gkn/D6ZD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9061F00898;
-	Thu,  3 Dec 2026 18:20:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y0XOktW3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519131F000C1;
+	Thu,  3 Dec 2026 18:23:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796322002;
-	bh=mItCQrswd7Kya2saTCTlp/GbjxuwP64+BfIB/Lr7+iI=;
+	d=linux-foundation.org; s=korg; t=1796322223;
+	bh=pAjHIeYlUTvWK6TBrAowIFEZigu34gv/RadECgjM+TY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=gkn/D6ZD8KfOZgUAzzjeDD5rKVhSxGoBVDWMywp1ZfS+SWKhj6N5lUoHu9F/rPEHX
-	 RFoPuJg+TBOW2X5bIA63zxMXp6992KGe5hItgneheR3jVNIJIeuoZMmSTtsMgqXx/C
-	 3bUvIhb3lipuodCHjoiT0qf5gDU1N6vD/NfnxaBU=
-Date: Thu, 03 Dec 2026 10:20:01 -0800
-To: mm-commits@vger.kernel.org,kasong@tencent.com,akpm@linux-foundation.org
+	b=y0XOktW33iE89bsiCt74KUeP9cr2qh6tJFc0lCBAes7etoboScaXntwFbB5qzBeI9
+	 WunDJKynnzExJr3qUvt2ohh6LiB6Ju6/Lj9W6QUSKljUNNgqc/PtTr8wDl/v1/zeSM
+	 2NM5ZYws+79nDhLBXqUOv2KX8u6fkzim5TnOdI3Q=
+Date: Thu, 03 Dec 2026 10:23:42 -0800
+To: mm-commits@vger.kernel.org,viro@zeniv.linux.org.uk,rppt@kernel.org,
+	richard.henderson@linaro.org,qi.zheng@linux.dev,linmag7@gmail.com,
+	julian.braha@gmail.com,joao@joaoff.com,geert@linux-m68k.org,
+	catalin.marinas@arm.com,julianbraha@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261204-mglru-fg-v8-19-64f81c876c15@tencent.com>
-References: <20261204-mglru-fg-v8-19-64f81c876c15@tencent.com>
-Subject: + mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch added to mm-unstable branch
-Message-Id: <20261203182002.5A9061F00898@smtp.kernel.org>
+In-Reply-To: <20261203165851.2505535-1-julianbraha@gmail.com>
+References: <20261203165851.2505535-1-julianbraha@gmail.com>
+Subject: + alpha-cleanup-dead-alpha_large_vmalloc.patch added to mm-nonmm-unstable branch
+Message-Id: <20261203182343.519131F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,14 +57,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: make folio_inc_lru_refs lruvec lockless
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+     Subject: alpha: cleanup dead ALPHA_LARGE_VMALLOC
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     alpha-cleanup-dead-alpha_large_vmalloc.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/alpha-cleanup-dead-alpha_large_vmalloc.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -77,297 +80,153 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Kairui Song <kasong@tencent.com>
-Subject: mm/mglru: make folio_inc_lru_refs lruvec lockless
-Date: Fri, 04 Dec 2026 01:02:50 +0800
+From: Julian Braha <julianbraha@gmail.com>
+Subject: alpha: cleanup dead ALPHA_LARGE_VMALLOC
+Date: Thu,  3 Dec 2026 16:58:51 +0000
 
-The lruvec spinlock in folio_inc_lru_refs was only taken to keep
-concurrent aging from corrupting the size counters.  This is no
-longer needed: the per-generation counters are atomic, and the
-active/inactive ABI counters are updated per folio and linearized by
-the CAS on the folio flags, so concurrent aging can no longer corrupt
-them.  The same argument is what lets folio_reset_lru_refs() update
-the counters without the lruvec lock.
+Currently, the ALPHA_LARGE_VMALLOC config option can never be enabled,
+meaning that all references to it are dead code.
 
-Use folio_lruvec_live_get()/folio_lruvec_live_put() to hold the RCU
-read lock around the lruvec lookup, drop the spinlock entirely, and
-update the active/inactive counters with __update_lru_size_lockless(),
-like folio_reset_lru_refs().
+As Al explained [1], the code for a larger vmalloc area set up only the
+first PGD slot at boot.  It added PGD entries on demand and relied on the
+page fault handler to copy a missing entry into the faulting address
+space.  That synchronization was racy.
 
-Without the lock, aging can advance max_seq while a promotion is in
-flight.  Generations are indexed by seq % MAX_NR_GENS, so the folio
-flags can return to the value read earlier and the cmpxchg succeeds
-with a target gen computed from a stale max_seq.  Recheck max_seq after
-a gen-changing cmpxchg: if it moved, account the committed update and
-retry with LRU_REF_FORCE, which promotes the folio to the newest gen.
-The retry may count the access twice, which is acceptable and avoids
-folio_activate(), whose LRU lock causes latency jitter.  smp_rmb()
-orders the flags read, including the one returned by a failed
-cmpxchg(), before the max_seq read.
+The 8 GiB vmalloc area fits in one PGD slot.  callback_init() sets up that
+entry at boot, and pgd_alloc() copies it into each new address space. 
+Later vmalloc updates use the lower-level page tables that all address
+spaces share.
 
-Also simplify the post-CAS accounting guards: gen is only assigned
-non-negative values after the old_gen < 0 early exit, so gen != old_gen
-implies gen >= 0, and lru_gen_update_size() needs no explicit guard.
-The active/inactive ABI update keeps its gen >= 0 check because an
-off-LRU folio has no lruvec to update.
+Let's remove this dead option and its associated code.
 
-Link: https://patch.msgid.link/20261204-mglru-fg-v8-19-64f81c876c15@tencent.com
-Signed-off-by: Kairui Song <kasong@tencent.com>
+This dead code was found by kconfirm, a static analysis tool for Kconfig.
+
+Link: https://patch.msgid.link/20261203165851.2505535-1-julianbraha@gmail.com
+Link: https://lore.kernel.org/all/20251130030146.GN3538@ZenIV/ [1]
+Signed-off-by: Julian Braha <julianbraha@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-Tested-by: Tianyi Chen <hi@tychen.cc>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Julian Braha <julian.braha@gmail.com>
+Cc: Richard Henderson <richard.henderson@linaro.org>
+Cc: Magnus Lindholm <linmag7@gmail.com>
 Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: SJ Park <sj@kernel.org>
-Cc: David Rientjes <rientjes@google.com>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: Vernon Yang <vernon2gm@gmail.com>
-Cc: wangzicheng <wangzicheng@honor.com>
-Cc: Tal Zussman <tz2294@columbia.edu>
-Cc: Kairui Song <ryncsn@gmail.com>
-Cc: Xiang Liu <liuxiang.277@bytedance.com>
-Cc: Ehab Ababneh <ehab.ababneh@intel.com>
-Cc: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
-Cc: Joanne Koong <joannelkoong@gmail.com>
-Cc: Hui Zhu <hui.zhu@linux.dev>
-Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
-Cc: Aveline Noir <jm5905938@gmail.com>
-Cc: Ridong Chen <ridong.chen@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: <joao@joaoff.com>
 
- include/linux/mm_inline.h |   12 +++---
- include/linux/mmzone.h    |    3 +
- mm/vmscan.c               |   63 +++++++++++++++++++++---------------
- 3 files changed, 46 insertions(+), 32 deletions(-)
+ arch/alpha/Kconfig               |   15 ---------------
+ arch/alpha/include/asm/pgtable.h |    4 ----
+ arch/alpha/mm/fault.c            |   24 ------------------------
+ arch/alpha/mm/init.c             |   10 ++--------
+ 4 files changed, 2 insertions(+), 51 deletions(-)
 
---- a/include/linux/mm_inline.h~mm-mglru-make-folio_inc_lru_refs-lruvec-lockless
-+++ a/include/linux/mm_inline.h
-@@ -358,10 +358,9 @@ static inline bool lru_gen_is_old(struct
- 	       gen == lru_gen_from_seq(min_seq + 1);
- }
+--- a/arch/alpha/include/asm/pgtable.h~alpha-cleanup-dead-alpha_large_vmalloc
++++ a/arch/alpha/include/asm/pgtable.h
+@@ -50,11 +50,7 @@ struct vm_area_struct;
+ /* Number of pointers that fit on a page:  this will go away. */
+ #define PTRS_PER_PAGE	(1UL << (PAGE_SHIFT-3))
  
--static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *folio,
--				       int old_gen, int new_gen)
-+static inline void lru_gen_update_size(struct lruvec *lruvec, int type,
-+				       struct folio *folio, int old_gen, int new_gen)
- {
--	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
-@@ -443,7 +442,7 @@ static inline bool lru_gen_add_folio(str
- 	/* use the refs from the atomic snapshot to avoid raced update */
- 	refs = lru_get_refs_flags(flags);
+-#ifdef CONFIG_ALPHA_LARGE_VMALLOC
+-#define VMALLOC_START		0xfffffe0000000000
+-#else
+ #define VMALLOC_START		(-2*PGDIR_SIZE)
+-#endif
+ #define VMALLOC_END		(-PGDIR_SIZE)
  
--	lru_gen_update_size(lruvec, folio, -1, gen);
-+	lru_gen_update_size(lruvec, type, folio, -1, gen);
- 	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, delta);
-@@ -462,9 +461,10 @@ static inline bool lru_gen_del_folio(str
- 	unsigned long flags = READ_ONCE(*folio_flags(folio, 0)), new_flags;
- 	unsigned int refs;
- 	int gen;
-+	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
--	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
-+	enum lru_list lru = type * LRU_INACTIVE_FILE;
+ /*
+--- a/arch/alpha/Kconfig~alpha-cleanup-dead-alpha_large_vmalloc
++++ a/arch/alpha/Kconfig
+@@ -521,21 +521,6 @@ config ALPHA_WTINT
  
- 	if (lru_get_gen_flags(flags) < 0)
- 		return false;
-@@ -485,7 +485,7 @@ static inline bool lru_gen_del_folio(str
- 			new_flags |= BIT(PG_active);
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &flags, new_flags));
+ 	  If unsure, say N.
  
--	lru_gen_update_size(lruvec, folio, gen, -1);
-+	lru_gen_update_size(lruvec, type, folio, gen, -1);
- 	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, -delta);
---- a/include/linux/mmzone.h~mm-mglru-make-folio_inc_lru_refs-lruvec-lockless
-+++ a/include/linux/mmzone.h
-@@ -540,9 +540,10 @@ enum lruvec_flags {
- #define LRU_TIER_MIN		0U
- #define LRU_TIER_MAX		(MAX_NR_TIERS - 1)
- 
--/* Access source flags for folio_inc_lru_refs() */
-+/* Flags for folio_inc_lru_refs() */
- #define LRU_REF_MAPPED		0x1U
- #define LRU_REF_EXEC		0x2U
-+#define LRU_REF_FORCE		0x4U
- 
- #define LRU_REFS_REFERENCED	0x1
- #define LRU_REFS_WORKINGSET	0x2
---- a/mm/vmscan.c~mm-mglru-make-folio_inc_lru_refs-lruvec-lockless
-+++ a/mm/vmscan.c
-@@ -876,38 +876,35 @@ void folio_inc_lru_refs(struct folio *fo
- 	long nr_pages = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen;
- 	struct lruvec *lruvec = NULL;
-+	bool aged = false;
- 
-+retry:
- 	old_flags = READ_ONCE(*folio_flags(folio, 0));
- 	do {
- 		new_flags = old_flags;
- 		old_gen = lru_get_gen_flags(old_flags);
- 		old_refs = lru_get_refs_flags(old_flags);
--		file = folio_flags_is_file_lru(&old_flags);
- 		refs = old_refs + 1;
- 		gen = old_gen;
-+		file = folio_flags_is_file_lru(&old_flags);
- 		if (old_gen < 0)
- 			goto out;
--		/*
--		 * Lock the lruvec if the folio is on-list. We are already
--		 * doing lazy promotion so in theory we don't need this,
--		 * but for now, concurrent aging would still corrupt the
--		 * size counters.  This is a temporary limitation and
--		 * will be lifted very soon, so the lock here is not a
--		 * performance concern.
--		 */
- 		if (!lruvec) {
- 			lruvec = folio_lruvec_live_get(folio);
--			spin_lock_irq(&lruvec->lru_lock);
- 			lrugen = &lruvec->lrugen;
- 		}
-+		/*
-+		 * Read the flags before max_seq, paired with the store of a
-+		 * gen, which samples max_seq first.
-+		 */
-+		smp_rmb();
- 		max_seq = READ_ONCE(lrugen->max_seq);
- 		max_gen = lru_gen_from_seq(max_seq);
- 		if (old_gen == max_gen)
- 			goto out;
+-# LARGE_VMALLOC is racy, if you *really* need it then fix it first
+-config ALPHA_LARGE_VMALLOC
+-	bool
+-	help
+-	  Process creation and other aspects of virtual memory management can
+-	  be streamlined if we restrict the kernel to one PGD for all vmalloc
+-	  allocations.  This equates to about 8GB.
 -
--		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
--			/* Promote second page table access or executable */
--			if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
-+		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC | LRU_REF_FORCE)) {
-+			if (lru_refs_is_workingset(refs) ||
-+			    flags & (LRU_REF_EXEC | LRU_REF_FORCE))
- 				gen = max_gen;
- 			/* First access only defers eviction of an old generation */
- 			else if (lru_gen_is_old(lruvec, file, old_gen))
-@@ -932,20 +929,35 @@ out:
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+-	  Under normal circumstances, this is so far and above what is needed
+-	  as to be laughable.  However, there are certain applications (such
+-	  as benchmark-grade in-kernel web serving) that can make use of as
+-	  much vmalloc space as is available.
+-
+-	  Say N unless you know you need gobs and gobs of vmalloc space.
+-
+ config VERBOSE_MCHECK
+ 	bool "Verbose Machine Checks"
  
--	if (gen != old_gen)
--		lru_gen_update_size(lruvec, folio, old_gen, gen);
--	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && old_gen >= 0) {
-+	if (gen != old_gen) {
-+		/*
-+		 * Gen-index reuse can fool cmpxchg(). Retry locklessly, accepting
-+		 * an extra reference to avoid folio_activate() latency.
-+		 */
-+		if (unlikely(READ_ONCE(lrugen->max_seq) != max_seq)) {
-+			flags = LRU_REF_FORCE;
-+			aged = true;
-+		}
-+		lru_gen_update_size(lruvec, file, folio, old_gen, gen);
-+	}
-+
-+	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && gen >= 0) {
- 		enum lru_list lru = file * LRU_INACTIVE_FILE;
-+		enum zone_type zone = folio_zonenum(folio);
+--- a/arch/alpha/mm/fault.c~alpha-cleanup-dead-alpha_large_vmalloc
++++ a/arch/alpha/mm/fault.c
+@@ -152,10 +152,6 @@ do_page_fault(unsigned long address, uns
+ 	if (!mm || faulthandler_disabled())
+ 		goto no_context;
  
--		__update_lru_size(lruvec, lru + lru_refs_is_active(old_refs),
--				  folio_zonenum(folio), -nr_pages);
--		__update_lru_size(lruvec, lru + lru_refs_is_active(refs),
--				  folio_zonenum(folio), nr_pages);
-+		__update_lru_size_lockless(lruvec,
-+					   lru + lru_refs_is_active(old_refs),
-+					   zone, -nr_pages);
-+		__update_lru_size_lockless(lruvec,
-+					   lru + lru_refs_is_active(refs),
-+					   zone, nr_pages);
-+	}
-+	if (aged) {
-+		aged = false;
-+		goto retry;
- 	}
--	if (lruvec) {
--		spin_unlock_irq(&lruvec->lru_lock);
-+	if (lruvec)
- 		folio_lruvec_live_put(lruvec);
+-#ifdef CONFIG_ALPHA_LARGE_VMALLOC
+-	if (address >= TASK_SIZE)
+-		goto vmalloc_fault;
+-#endif
+ 	if (user_mode(regs))
+ 		flags |= FAULT_FLAG_USER;
+ 	perf_sw_event(PERF_COUNT_SW_PAGE_FAULTS, 1, regs, address);
+@@ -288,24 +284,4 @@ retry:
+ 					       : "access violation");
+ 	force_sig_fault(SIGSEGV, si_code, (void __user *) address);
+ 	return;
+-
+-#ifdef CONFIG_ALPHA_LARGE_VMALLOC
+- vmalloc_fault:
+-	if (user_mode(regs))
+-		goto do_sigsegv;
+-	else {
+-		/* Synchronize this task's top level page-table
+-		   with the "reference" page table from init.  */
+-		long index = pgd_index(address);
+-		pgd_t *pgd, *pgd_k;
+-
+-		pgd = current->active_mm->pgd + index;
+-		pgd_k = swapper_pg_dir + index;
+-		if (!pgd_present(*pgd) && pgd_present(*pgd_k)) {
+-			pgd_val(*pgd) = pgd_val(*pgd_k);
+-			return;
+-		}
+-		goto no_context;
 -	}
+-#endif
  }
+--- a/arch/alpha/mm/init.c~alpha-cleanup-dead-alpha_large_vmalloc
++++ a/arch/alpha/mm/init.c
+@@ -45,12 +45,7 @@ pgd_alloc(struct mm_struct *mm)
+ 	ret = __pgd_alloc(mm, 0);
+ 	init = pgd_offset(&init_mm, 0UL);
+ 	if (ret) {
+-#ifdef CONFIG_ALPHA_LARGE_VMALLOC
+-		memcpy (ret + USER_PTRS_PER_PGD, init + USER_PTRS_PER_PGD,
+-			(PTRS_PER_PGD - USER_PTRS_PER_PGD - 1)*sizeof(pgd_t));
+-#else
+ 		pgd_val(ret[PTRS_PER_PGD-2]) = pgd_val(init[PTRS_PER_PGD-2]);
+-#endif
  
- /**
-@@ -3595,12 +3607,13 @@ static int __folio_inc_gen(struct lruvec
- /* protect pages selected by the tier PID controller */
- static int folio_inc_gen(struct lruvec *lruvec, struct folio *folio, int old_gen)
- {
-+	int type = folio_is_file_lru(folio);
- 	int new_gen;
- 	bool gen_increased;
+ 		/* The last PGD entry is the VPTB self-map.  */
+ 		pgd_val(ret[PTRS_PER_PGD-1])
+@@ -147,9 +142,8 @@ callback_init(void * kernel_end)
+ 	   On systems with larger consoles, additional pages will be
+ 	   allocated as needed during the mapping process.
  
- 	new_gen = __folio_inc_gen(lruvec, folio, old_gen, &gen_increased);
- 	if (gen_increased)
--		lru_gen_update_size(lruvec, folio, old_gen, new_gen);
-+		lru_gen_update_size(lruvec, type, folio, old_gen, new_gen);
+-	   In the case of not SRM, but not CONFIG_ALPHA_LARGE_VMALLOC,
+-	   we need to allocate the PGD we use for vmalloc before we start
+-	   forking other tasks.  */
++	   With or without SRM, the vmalloc PGD entry must be set up early
++	   so pgd_alloc() can copy it into each new address space.  */
  
- 	return new_gen;
- }
+ 	two_pages = (void *)
+ 	  (((unsigned long)kernel_end + ~PAGE_MASK) & PAGE_MASK);
 _
 
-Patches currently in -mm which might be from kasong@tencent.com are
+Patches currently in -mm which might be from julianbraha@gmail.com are
 
-mm-mglru-report-evictable-sizes-per-type.patch
-mm-mglru-extract-lruvec_populated_min_seq-helper.patch
-mm-mglru-reclaim-from-the-oldest-populated-gen.patch
-mm-mglru-lift-the-forced-protection-of-reclaimer.patch
-mm-mglru-skip-zones-above-reclaim_idx-instead-of-rotating-them.patch
-mm-mglru-return-for-unavailable-anon-reclaim-earlier.patch
-mm-mglru-balance-anon-and-file-scan-budget-by-refault-rate.patch
-mm-mglru-lift-youngest-gen-protection-for-higher-priority.patch
-mm-memcontrol-allow-update-of-lru-statistic-without-holding-lru-lock.patch
-mm-memcontrol-avoid-potential-counter-leak-when-reparenting-local-stats.patch
-mm-memcg-add-folio-based-lruvec-live-helper.patch
-mm-mglru-make-generation-page-counters-atomic.patch
-mm-mglru-frequency-guided-workingset-promotion-mglru-fg.patch
-mm-mglru-make-folio-lru-referenced-times-count-a-generic-api.patch
-mm-mglru-move-add-del-lru-size-accounting-out-of-lru_gen_update_size.patch
-mm-mglru-gup-mark-folios-referenced-via-a-fast-helper.patch
-mm-mglru-smaps-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch
-mm-factor-out-folio_mark_accessed_vma.patch
-mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split.patch
-mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs.patch
-mm-mglru-folio-lru-refs-based-active-inactive-number-accounting.patch
-mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+alpha-cleanup-dead-alpha_large_vmalloc.patch
 
