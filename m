@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325197;
-	b=rTj/j9U8AjIFS7mPf/oCgPXCC4IlnAO0xGPpJG8f9pOmYTAgQB952iGhObCn8E4BcsJO
-	 l001GteTmHTc/C5SreHVLar0t46d4+74+9FAK+huRN1jglg+X911XRpHc7/KoWaxRSkVa
-	 huTZ44Ir3wxtbwtTQhwYnnjPIZQAhL8GPXzGhhBBeBgveW7kuqzBS/eG7iTmhnq/NaOi9
-	 DDO33mCDiYHxvXk3Qu7cvtaQsq5RcNpuFl+i+lSXN8oCEZbfmhVLESqAOgnFq430Gg6vc
-	 VqHFHcl1hIWL0l7D2y9XW7okf0g9ofQ006QPtwXBkhzz+LHcuWxZADZmqklktJIIp3A==
+	t=1796325199;
+	b=TD4Y2WlFEWLkMLtCmNIE29Xw/sXZGTXlsTyZl2ikcqow9fvGHJOWWSQGiASs1QNpqujf
+	 3oof1I2rAh+K6bbqy8mpGKHEqVxteWfVuhrIHLOGc/aadocPZ5Yg7ZpInAZIqLRQzbDy/
+	 0+iYKxwkf9DwZhFqrh05kMqR6/ZMZBlANU9W5ddMFFYb7Ur0VaQFNUfT2clRFl1La3qH+
+	 h0FrUHsEwHGOpiFO72MkeemJCkAYP8yowbugBH5ITdNk+ViYeLzs3VaucoksV5nMWR/N/
+	 GNrWKEoEGgmkMWe+jrsthKe+cqR1OKemo8KxdDMUZpOA8Qfaz+tIc8Y7WDLGpBVc8kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325199;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=lgl933lhcmeVHMQW43dG76ZdfnD1LOEtRsSlZ5xUN7g=;
-	b=h0G/i68ue+BXvnAmJfipGLItncujzlRKDmInYUkuzccsM/7jnMc9TpOAZclEmcgoaA+Y
-	 jN+3ipchtHGUIvqdXNDQiKtoih9l4o00XkGi47rCGbqu0thexs7RnEJUa3Exf0m332Q9N
-	 nk7oIz3ab6x9hvKQxy6hkCgSQHqmqm0tZjNeBX39g1SM20P4lx4zHWrzhgZyjdPdQku0E
-	 A3oqJiDeGsowZfMbokn3ev0Ms2odv6bmZbIiqLsGDOwltJcAtoqabl2a5QNzZFtKH0O9c
-	 Gfdr/mQwhpylt407z51dJ4O5FoIMnmRRAvcb4+FKsKxNhZV+8R1mT+2Z5oxjbAodLUA==
+	bh=vvKcmy8p0CKLP9AuE8UkDvFzRRP66Z1YikKbAWDP/4M=;
+	b=gc4RPKg4BFgbll2CPgOOr4HO4wY5+hUFIqn9uJ7o7rRGaHfzH4Ew/VqNhLm10/nctGPq
+	 EjYDbbcMTSQ0e3Ghf+RFPwWjc/jA6IDa/WEK+zFjFCFzFiGQkWIUP8dVwLYYRhxJTiasY
+	 cMmRN5WYro8VCuXugLS83QMvyfJThR/ut1WC2ix9MNvm4dCH+1crQTIRNXBnIrKoYhNy2
+	 32QFhLqjXXJmdP5R7poa5XhYSUAiaCfwuQXl+/I0ieHQ2useNAX7z1H1lcodTkuMgQbKq
+	 RpMTx5zaKJnfl5fk5/M+om/aRB6qq1CCIO7mJLPbGihQKfabTANe9QcPt+LpJ6b1jRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IEw8pSSV;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="W/VNpdqm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F1CC606A32F
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE50E606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IEw8pSSV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC19F1F00A0F;
-	Thu,  3 Dec 2026 19:13:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W/VNpdqm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 507A91F00934;
+	Thu,  3 Dec 2026 19:13:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796325197;
-	bh=lgl933lhcmeVHMQW43dG76ZdfnD1LOEtRsSlZ5xUN7g=;
+	d=linux-foundation.org; s=korg; t=1796325199;
+	bh=vvKcmy8p0CKLP9AuE8UkDvFzRRP66Z1YikKbAWDP/4M=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=IEw8pSSVwM0hXsrz/23R90GuJ5MK4b6vHyxnthfZ56SEQCoUsicqxS/nU/qS8jxOg
-	 EYzPn3DZvlr1VJ9tcO0yaAQD18Rz7P0TpjknNbkvJkdnx/3+c0qIph3YbjZ6iHxkvd
-	 2SnOy4K+WYmSpE5zMCJbDdHSW5a2HoP/pr8v/zuI=
-Date: Thu, 03 Dec 2026 11:13:16 -0800
+	b=W/VNpdqmm6+qPLWpL0z90oJFBzSXN3irXi4vQ9jHJ2QIhGpH4AKRy+t4qnJD8cT+n
+	 Yp67ewBFdVqR6D9crcAn2vElH3r44Cwe/+/N7B+LCGhSh7v9AYzzQVKyS3iT4gAFxL
+	 X2veh0cYvxiRXsH2Jkm5UTtM+H6bRfRQy1FfjNgo=
+Date: Thu, 03 Dec 2026 11:13:18 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
-Subject: + mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch added to mm-unstable branch
-Message-Id: <20261203191316.EC19F1F00A0F@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-6-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-6-9bbeabb555d2@kernel.org>
+Subject: + mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch added to mm-unstable branch
+Message-Id: <20261203191319.507A91F00934@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb: report reservations that we actually added from hugetlb_reserve_pages()
+     Subject: mm/hugetlb: keep HPAGE_RESV_UNMAPPED when forking
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
+     mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,46 +78,41 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: report reservations that we actually added from hugetlb_reserve_pages()
-Date: Thu, 03 Dec 2026 12:37:28 +0100
+Subject: mm/hugetlb: keep HPAGE_RESV_UNMAPPED when forking
+Date: Thu, 03 Dec 2026 12:37:29 +0100
 
-memfd_alloc_folio() uses hugetlb_reserve_pages() to reserve the index
-of the folio it is about to allocate. If allocating the folio or adding
-it to the page cache fails, it undoes that reservation, but only if
-hugetlb_reserve_pages() reported that it actually performed the
-reservation.
+If a COW fault of the owner of a MAP_PRIVATE hugetlb reservation fails to
+allocate a folio, the owner keeps the folio, and unmap_ref_private()
+unmaps it from all other private VMAs that map it.
 
-If the index was already reserved, for example through an mmap() of the
-same file, memfd_alloc_folio() must not undo that reservation.
+We mark these VMAs with HPAGE_RESV_UNMAPPED, such that future faults in
+them fail instead of looking like the data was lost.
 
-However, if hugetlb_reserve_pages() races with another reservation for
-the same index, region_add_limited() can reserve fewer pages than
-region_chg() counted. hugetlb_reserve_pages() will then hand back the
-surplus charges, but still report the number of pages that region_chg()
-counted.
+However, when a process whose VMA has HPAGE_RESV_UNMAPPED set forks,
+hugetlb_dup_vma_private() clears vm_private_data of the child's VMA,
+including HPAGE_RESV_UNMAPPED.
 
-Consequently, after racing with hugetlbfs_file_mmap() reserving the same
-index, memfd_alloc_folio() will undo the reservation of the mmap() caller
-on error, and a later fault at that index can fail with SIGBUS.
+Consequently, faults in the grandchild of the original process can map a
+page cache folio or a new zeroed folio without any signal, silently
+losing the data.
 
-Reproduced by artificially delaying hugetlb_reserve_pages() after
-region_chg() during IOMMU_IOAS_MAP_FILE of a hugetlb memfd, while another
-process mmap()s the memfd, and failing the page cache insertion with
-fault injection. Once all unreserved huge pages are in use, the mmap()
-caller gets SIGBUS on fault.
+Reproduced by forking a child after writing to a folio in a private
+mapping, exhausting the pool such that the COW fault of the owner fails,
+and letting the child fork a grandchild after freeing up the pool again:
+the child gets SIGBUS when accessing the folio, but the grandchild reads
+zeroes.
 
-Let's fix it by only reporting the reservations that we actually added.
-Other callers are not affected, as they only care about error vs.
-success, not the actual number of reserved pages.
+Let's fix it by keeping HPAGE_RESV_UNMAPPED when clearing the private
+data of the child's VMA.
 
-This has low urgency, as it requires an allocation failure after racing
-with an mmap() of the same file.
+This has low urgency, as it requires a failed COW fault due to an
+exhausted pool, followed by a fork(). No need to CC stable.
 
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org
-Fixes: 717cf9357325 ("mm/memfd: reserve hugetlb folios before allocation")
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-6-9bbeabb555d2@kernel.org
+Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
+Reported-by: Chris Mason <mason@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
@@ -174,40 +169,46 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
-Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ mm/hugetlb.c |   11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages
+--- a/mm/hugetlb.c~mm-hugetlb-keep-hpage_resv_unmapped-when-forking
 +++ a/mm/hugetlb.c
-@@ -6882,9 +6882,9 @@ next:
- /*
-  * Update the reservation map for the range [from, to].
-  *
-- * Returns the number of entries that would be added to the reservation map
-- * associated with the range [from, to].  This number is greater or equal to
-- * zero. -EINVAL or -ENOMEM is returned in case of any errors.
-+ * Returns the number of huge pages that we reserved in the range [from, to],
-+ * or a negative error code.  On a later error, callers must only undo
-+ * these reservations, not reservations that already existed in the range.
-  */
+@@ -1218,7 +1218,7 @@ void hugetlb_dup_vma_private(struct vm_a
+ {
+ 	VM_WARN_ON_ONCE_VMA(!vma_is_hugetlb(vma), vma);
+ 	/*
+-	 * Clear vm_private_data
++	 * Clear vm_private_data, except for HPAGE_RESV_UNMAPPED
+ 	 * - For shared mappings this is a per-vma semaphore that may be
+ 	 *   allocated in a subsequent call to hugetlb_vm_op_open.
+ 	 *   Before clearing, make sure pointer is not associated with vma
+@@ -1227,7 +1227,10 @@ void hugetlb_dup_vma_private(struct vm_a
+ 	 *   been called to allocate a new structure.
+ 	 * - For MAP_PRIVATE mappings, this is the reserve map which does
+ 	 *   not apply to children.  Faults generated by the children are
+-	 *   not guaranteed to succeed, even if read-only.
++	 *   not guaranteed to succeed, even if read-only.  But keep
++	 *   HPAGE_RESV_UNMAPPED: if the reservation owner unmapped folios
++	 *   from this VMA when its COW fault failed, faults in children must
++	 *   fail as well.
+ 	 */
+ 	if (vma->vm_flags & VM_MAYSHARE) {
+ 		struct hugetlb_vma_lock *vma_lock = vma->vm_private_data;
+@@ -1235,7 +1238,11 @@ void hugetlb_dup_vma_private(struct vm_a
+ 		if (vma_lock && vma_lock->vma != vma)
+ 			vma->vm_private_data = NULL;
+ 	} else {
++		const bool unmapped = is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED);
++
+ 		vma->vm_private_data = NULL;
++		if (unmapped)
++			set_vma_resv_flags(vma, HPAGE_RESV_UNMAPPED);
+ 	}
+ }
  
- long hugetlb_reserve_pages(struct inode *inode,
-@@ -7027,6 +7027,11 @@ retry:
- 			rsv_adjust = hugepage_subpool_put_pages(spool,
- 								chg - add);
- 			hugetlb_acct_memory(h, -rsv_adjust);
-+			/*
-+			 * Only report the reservations that we added, such that
-+			 * callers will not undo the racing reservations.
-+			 */
-+			chg = add;
- 		} else if (h_cg) {
- 			/*
- 			 * The file_regions will hold their own reference to
 _
 
 Patches currently in -mm which might be from david@kernel.org are
