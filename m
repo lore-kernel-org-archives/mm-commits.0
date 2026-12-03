@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321978;
-	b=Bzc7TGdbVZ+HOEBEiBGIKQndWUmxvMblCN43YOKld3zyqLW3+Yh2PWjKYCzSH6YjrMuB
-	 HG7iP+irRi29pBCNTtt4JtRc44XW25kKjaEiDzi5pXT3AbYDyXv/2fNl3nsrOcw8W6liC
-	 WiQfj1XJrwrbn8tyLPbktN4Rcv0fDujzT8390fMydZreiXodOBi92QupxnRq5gYZBRvgO
-	 5HjB5yQJmXqEZrot7ZYM3iov/iAQopbxne6S5drWMtnSyzuP6V2MFQHmXZcxhk+V2wfcM
-	 bo13j+W6CFQF4/9IgB20I4eXIKGLSvMfu4yltshsJ2K8pVeR5HIgiP6mq/LqVymLd0w==
+	t=1796321980;
+	b=o5R8APK0d543W5hEwinIZZUAyyTLo5H9crGayGPYu8aTPlg9MG9e3iERwKhNKBi5APKA
+	 20Q39npOGmx+xEXQNtq4c5M2Qq+v+vWvE+jaJRCYjmWIv93fFfvBC6nfJkm55P9Pn3p54
+	 uOaSWr4GsealnK2zbPDTgHj1H0EnNpgyhHGe65IybNA13Lcpue/vGpxNy4fAUxLrRTYP7
+	 wXesvDMZR0RWlNeAD/gJQrGA1qN51+P4eiFk2KRGDJWZ9oNu1i1+ASMUsMPxemad3ar5o
+	 U+mA8Dpgzrxr8E2fTwAAOR1ZFgKUcQUNCjjRxZm8PTL5YlKxvvpEQN04D9y504UB0tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321980;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=hADyh+q+q0x/tPdQ59XJGxVGYoIZG3XQlqymq1pmLG8=;
-	b=g/wWIdDJ+OY0zMtGk6tuNI4HKJlCrsfUDWEiiAeQQEtfPrEwvyUOKjXRolxCVWWMlAAL
-	 KiIZqd/GnFZFEsNN35t1DFg5tEFIPDZNp4b9NxI0dxKxGZ24R6u/IaTemXlKiWgO8gEZL
-	 z7uJEYng5nkhQ24EFuqR7jELYa2zSes6CSrd9Yj8U4H9GLhtbWZPx5zXJZ3vg632zDkqh
-	 tniyPNhaCaWOtQkBiCjISS7z4OHX8cSJaqnRcTv01I2ahIect5xb00LJKD1sM59V4tYJg
-	 SGW6nyTp11KcdiJ6N1NtTw+RIG/6By6kg1hAYaG3Og3aE97GVyd33/wHZ3Y+aPLxmwQ==
+	bh=E168I4RhBf8jCLQZagOH4Bp1dB/H2gUeZK0wWPEb2wU=;
+	b=sXdemcHOxQXvHISMdBKUOh5wp6GkDte5OCon/uLrxGseVi2Hr8PNkJUm9A/SGz9dHuVJ
+	 2j/qwxsMfz0cMRy2cYJQcGVWamvSie4qxgGawNMK8F0Zr+T4Bc6WWNFw3V8P2qtIZj7Av
+	 IoB9M65w54q7p1afvJbvmrCmDnpWRj/OZerwqgyrKS5RWwqKC/ENURTTuZZBmC0UFfv44
+	 rjy8NQSNDM/8ZYDN0DBOwUXY+nOs+MLJDmLFBL5Am4kxTtuqDa4Kl1Pb9TVvGZUEcdaOF
+	 FnQI8iZLJNDd9z2gPBGavfkp7mqFt4Yg/xV0ig5z2ZY93mObRwzFF7VXVA3DMwLtQgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pG6O9Btv;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="jJA/uV82";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82694606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:19:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD02B606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pG6O9Btv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CDF81F000C1;
-	Thu,  3 Dec 2026 18:19:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jJA/uV82
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9636B1F000C1;
+	Thu,  3 Dec 2026 18:19:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796321978;
-	bh=hADyh+q+q0x/tPdQ59XJGxVGYoIZG3XQlqymq1pmLG8=;
+	d=linux-foundation.org; s=korg; t=1796321980;
+	bh=E168I4RhBf8jCLQZagOH4Bp1dB/H2gUeZK0wWPEb2wU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=pG6O9BtvM9ElMb8XsAJnr7mfxjm6U6qDETGAMUspfbUPYAQ4LIo154fLLVkA/twNZ
-	 CeqAsokOsvBezRfLA9uOsBP8d7SSbklYef6g6Ht8s3u6Iy4VKFdhEpUDDHSE3gE2rv
-	 1EuALJouuBx2P85JRCNi4j4p67ozPdPXuyhuFGI4=
-Date: Thu, 03 Dec 2026 10:19:37 -0800
+	b=jJA/uV822aggklj7EPZuoagoXqZq8wXinnGHfbny907dW2mApAm5+6T4BMeiaWI2R
+	 c6bqRiX36pOvPstHudMA3wfdlBkYynnbzcG+4Q0NAHifMTCvPzR/9fD65ZXNm7PkSX
+	 G/sQVq3cQDZOEukVBc791GWPWD2Aa2Ryv1kDBNy4=
+Date: Thu, 03 Dec 2026 10:19:40 -0800
 To: mm-commits@vger.kernel.org,kasong@tencent.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261204-mglru-fg-v8-12-64f81c876c15@tencent.com>
-References: <20261204-mglru-fg-v8-12-64f81c876c15@tencent.com>
-Subject: + mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch added to mm-unstable branch
-Message-Id: <20261203181938.4CDF81F000C1@smtp.kernel.org>
+In-Reply-To: <20261204-mglru-fg-v8-13-64f81c876c15@tencent.com>
+References: <20261204-mglru-fg-v8-13-64f81c876c15@tencent.com>
+Subject: + mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch added to mm-unstable branch
+Message-Id: <20261203181940.9636B1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon: convert to LRU refs based operations for MGLRU
+     Subject: mm/khugepaged: convert to LRU refs based operations for MGLRU
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch
+     mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,25 +78,25 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Kairui Song <kasong@tencent.com>
-Subject: mm/damon: convert to LRU refs based operations for MGLRU
-Date: Fri, 04 Dec 2026 01:02:43 +0800
+Subject: mm/khugepaged: convert to LRU refs based operations for MGLRU
+Date: Fri, 04 Dec 2026 01:02:44 +0800
 
-damon_pa_pageout() cleared PG_referenced directly, which under MGLRU
-corrupts the folio's refs count. That flag is now
-bit 0 of the count (LRU_REFS_FLAGS).
+For MGLRU, PG_referenced is only the lowest bit of the folio LRU refs
+count, so folios with nonzero even refs no longer have the bit set.
+folio_pte_referenced() testing the raw bit misses hot folios at
+refs 2, 4 or 6, under-counting the referenced folios of a candidate range
+and aborting otherwise good collapses with SCAN_LACK_REFERENCED_PAGE.
 
-Reset the count instead under MGLRU, with folio_clear_lru_refs(), which
-also clears PG_young.
+Test the refs count directly when MGLRU is enabled, mirroring the
+smaps conversion with folio_test_lru_refs(), which also covers PG_young.
+The classical LRU keeps the plain bit test.
 
-Link: https://patch.msgid.link/20261204-mglru-fg-v8-12-64f81c876c15@tencent.com
+Link: https://patch.msgid.link/20261204-mglru-fg-v8-13-64f81c876c15@tencent.com
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Qi Zheng <qi.zheng@linux.dev>
@@ -127,6 +127,7 @@ Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Dev Jain <dev.jain@arm.com>
 Cc: Lance Yang <lance.yang@linux.dev>
 Cc: Hugh Dickins <hughd@google.com>
+Cc: SJ Park <sj@kernel.org>
 Cc: David Rientjes <rientjes@google.com>
 Cc: Yu Zhao <yuzhao@google.com>
 Cc: Vernon Yang <vernon2gm@gmail.com>
@@ -135,28 +136,28 @@ Cc: Tal Zussman <tz2294@columbia.edu>
 Cc: Kairui Song <ryncsn@gmail.com>
 Cc: Xiang Liu <liuxiang.277@bytedance.com>
 Cc: Ehab Ababneh <ehab.ababneh@intel.com>
+Cc: wang lian <lianux.mm@gmail.com>
 Cc: Joanne Koong <joannelkoong@gmail.com>
 Cc: Hui Zhu <hui.zhu@linux.dev>
 Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
 Cc: Tianyi Chen <hi@tychen.cc>
+Cc: Aveline Noir <jm5905938@gmail.com>
 Cc: Ridong Chen <ridong.chen@linux.dev>
 
- mm/damon/paddr.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/khugepaged.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/damon/paddr.c~mm-damon-convert-to-lru-refs-based-operations-for-mglru
-+++ a/mm/damon/paddr.c
-@@ -290,8 +290,8 @@ static unsigned long damon_pa_pageout(st
- 		else
- 			*sz_filter_passed += folio_size(folio) / addr_unit;
- 
--		folio_clear_referenced(folio);
--		folio_test_clear_young(folio);
-+		/* The region is cold, better drop the hotness info. */
-+		folio_clear_lru_refs(folio);
- 		if (!folio_isolate_lru(folio))
- 			goto put_folio;
- 		if (folio_test_unevictable(folio))
+--- a/mm/khugepaged.c~mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru
++++ a/mm/khugepaged.c
+@@ -579,7 +579,7 @@ static bool folio_pte_referenced(struct
+ 		struct vm_area_struct *vma, unsigned long addr, pte_t pteval)
+ {
+ 	/* The folio was referenced previously ... */
+-	if (folio_test_young(folio) || folio_test_referenced(folio))
++	if (folio_test_lru_refs(folio))
+ 		return true;
+ 	/* ... or the PTE mapping was recently used */
+ 	return pte_young(pteval) || mmu_notifier_test_young(vma->vm_mm, addr);
 _
 
 Patches currently in -mm which might be from kasong@tencent.com are
