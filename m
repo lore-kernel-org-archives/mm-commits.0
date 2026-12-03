@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321983;
-	b=4O3i7heEIuQCZDqZX2turWBbRcEq7WSWWPHlmxoQavfTFVji/mP17FeXtQ96OYeFlxux
-	 f6f6ewBszwAtnXQRXP+lS7p6NfWdZ3h2SHClFoeZPcbINnx6HP6ezdh0ovBIS6SEkKlvh
-	 S+YPCuRabBndlCuq7kS2GYV0Vq0rv+quVogzMTZNMQB4TCdu2YfgNRCzPl9PF1UVP3hPU
-	 Y6HGu0tpEXwVqBiqkgTHhO7yEYqrCrKwihmsnfrVUXX0ck/BQAnNBt2Z70YtAGsI6mHYe
-	 d+l3eWvxLNBTrrChtX8awavUrsfiV0A4VX0xa5Syls0is+UVzLom30rPMpR+pvn+uDA==
+	t=1796321985;
+	b=Fi12eiPLLpLQjL2fzsmxv4bhTCXdoFydwqI4iu7n9MQf2Gq66Un9/gVbHJovy03LGbH+
+	 34h323micScQutgYcO/PPb51+QrQV9izKAahKsPPFOHWBfd/YOUUFjlnOiU20P9VSTvTE
+	 ow92EL6fUQERSAAJtrDHt/S+OcS+v2xPO/EEu8gBkTFdb9Z7Iug0MVZ4RsrZl8cK/3nqE
+	 YEx+N2y73vk6nZxEmTODAqqkh4cQKIhXSN7VHIme0HbMHfXBqdbKjI5DrhRzTEajZ297s
+	 q3EZ3QSqPmblrANQNMM0YPlj1npsHr+Uv7iNU/WRokmG/R/NfUD7BMqka2ZyonGpl3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321985;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=FQvEyBc1RfJY2Y5HT06mzMXqgV5wpM7YX25jvZd1jc8=;
-	b=Q6tdKAeJdx0BRugSNj2UHQNSRye3BF1FK07dfiMI+vnKs6pIrbCzF6NZe0/bVmAd4OAm
-	 02QTUTYGMhb4Shw+d5q+Ut4GHt+SUb9N1B8jE/zhGHtgjMrZhaMfdXvtZ9No+h3VCL0wp
-	 zFD2Ox6gB5sZ6JAZSLs5/kHgDihsu4K1XZ7X5KsbH5yhkGTN0+JZlx5F2JQn2HMv63u0u
-	 WMPPc6qkOzygLcO1+tYQvf0+1TIIYpXB9pwm1kwlqtV5XGN6ID+bQJKkMpu6T+of6O1Wo
-	 R8UZzQ+JyBSYvHj16dVsHWmHZYByDW5L7woWj0AO+ITfEP68YlEranYbwSKbf3p7LFw==
+	bh=UhgjyhF6kynpo4i141NVdNWpGg2PEz0RcdJP6dfDNYU=;
+	b=1R+KZ73QZpLgo0lvJdd36Jwd6aqrrWAnScqFHIsOZAMKpCP9IfdiuprF5Sxcs0pfQjsf
+	 KF/fiZXsLh7PRvVkSNYhgJKC5FDt323VOOQDhk4mfjFzlUGr47kkgddnJP0dkr40djK7m
+	 xdxH0jeDF4EbDQ+q83et/DP6F8xS1efYGNW9uo/y+nPUW3in2uWJAFfYPS/H4dEmruqDH
+	 WQinDIj1E1BLUQORvHU6LXs66ChSVbH4Qxqx6CQFBkKxRE+vgVpvyOl3LQC6EExXcUhPM
+	 hwmFMXkJ5kgHPF8hTkxdOf1GK5wsVLD9TjbnBx5UHmSz/11K+QdILLVL6k7wgOrMO6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BUuOF3Ez;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DNWUSN4r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27997606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F6B606A333
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:19:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BUuOF3Ez
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E58A01F00896;
-	Thu,  3 Dec 2026 18:19:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DNWUSN4r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544B71F000C1;
+	Thu,  3 Dec 2026 18:19:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796321983;
-	bh=FQvEyBc1RfJY2Y5HT06mzMXqgV5wpM7YX25jvZd1jc8=;
+	d=linux-foundation.org; s=korg; t=1796321985;
+	bh=UhgjyhF6kynpo4i141NVdNWpGg2PEz0RcdJP6dfDNYU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=BUuOF3EziyzyFBWmJw/W7w+o4dgvjqtm2jxPjKzC2FzLLLTo4vwYhTf3cqGng8LZd
-	 qQnp1AK71ehNUSq7vU8fGzBJaxX/hgPr7WPxqZx+jy3kmv9NUcSOGMwr39DfuUUYDt
-	 SNn9QIzgz+isgZIpOwmknHbYPfS4WFMYvJmIrJJI=
-Date: Thu, 03 Dec 2026 10:19:42 -0800
+	b=DNWUSN4rQJGSaFYmaecfcTkwqWb8cR9sD08hmC+AEaiu5SJjmiUUg2UuFTQhpqkMk
+	 NXhEvdwclaUB3/eCr2Kif4/Sn1rE2lOXvNfySZ2VOxXbQl3dKP+7XT8Fooy57UjgFH
+	 izP2mGF40QLsPJsL9Dwk53+3fLPTzSGyoUPWjdHA=
+Date: Thu, 03 Dec 2026 10:19:44 -0800
 To: mm-commits@vger.kernel.org,kasong@tencent.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
-References: <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
-Subject: + mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch added to mm-unstable branch
-Message-Id: <20261203181942.E58A01F00896@smtp.kernel.org>
+In-Reply-To: <20261204-mglru-fg-v8-15-64f81c876c15@tencent.com>
+References: <20261204-mglru-fg-v8-15-64f81c876c15@tencent.com>
+Subject: + mm-factor-out-folio_mark_accessed_vma.patch added to mm-unstable branch
+Message-Id: <20261203181945.544B71F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/madvise: adapt for LRU refs based operations for MGLRU
+     Subject: mm: factor out folio_mark_accessed_vma()
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch
+     mm-factor-out-folio_mark_accessed_vma.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-factor-out-folio_mark_accessed_vma.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,37 +78,24 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Kairui Song <kasong@tencent.com>
-Subject: mm/madvise: adapt for LRU refs based operations for MGLRU
-Date: Fri, 04 Dec 2026 01:02:45 +0800
+Subject: mm: factor out folio_mark_accessed_vma()
+Date: Fri, 04 Dec 2026 01:02:46 +0800
 
-For the active/inactive LRU, madvise clears PG_referenced so that one more
-access is not enough to reactivate a folio, and keeps PG_workingset on a
-folio demoted out of the active list so its refault is still accounted as
-a workingset refault (PSI).
+The zap paths translate a young page table entry into folio hotness with
+folio_mark_accessed(), but only for a VMA with recency: vma_has_recency()
+is false for VM_SEQ_READ, VM_RAND_READ and FMODE_NOREUSE areas, where an
+access carries no recency info by definition. [1]
 
-MGLRU keeps that history in the folio's refs count instead, which now
-lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
-those bits directly corrupts the count. The two hints want different
-things:
+Factor that rule out into folio_mark_accessed_vma(), so it lives in one
+place instead of in every page table walk that feeds the LRU, and convert
+the two zap paths. The huge mapping split paths will follow.
 
-- MADV_COLD resets the count in folio_deactivate(), which also requests
-  deactivation.
-- MADV_PAGEOUT clears non-workingset refs and caps the rest at
-  LRU_REFS_WORKINGSET after isolation, before handing the folio to
-  reclaim_pages(). The hint marks the folio as cold, so the
-  eviction shadow records the capped count and does not inflate the
-  eviction/refault counters of the hot tiers that drive aging, while
-  folios at or above the workingset threshold keep their PSI
-  classification.
+No functional change.
 
-PG_young is cleared for both LRUs as before, so the referenced walk does
-not count stale history as a recent access.
-
-Link: https://patch.msgid.link/20261204-mglru-fg-v8-14-64f81c876c15@tencent.com
+Link: https://patch.msgid.link/20261204-mglru-fg-v8-15-64f81c876c15@tencent.com
+Link: https://lore.kernel.org/linux-mm/awXABa3dYhEN0YEt@KASONG-MC4/ [1]
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Qi Zheng <qi.zheng@linux.dev>
@@ -151,92 +138,66 @@ Cc: Ehab Ababneh <ehab.ababneh@intel.com>
 Cc: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
 Cc: wang lian <lianux.mm@gmail.com>
 Cc: Joanne Koong <joannelkoong@gmail.com>
+Cc: Kunwu Chan <kunwu.chan@gmail.com>
 Cc: Hui Zhu <hui.zhu@linux.dev>
 Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
 Cc: Tianyi Chen <hi@tychen.cc>
 Cc: Aveline Noir <jm5905938@gmail.com>
 Cc: Ridong Chen <ridong.chen@linux.dev>
 
- mm/madvise.c |   50 +++++++++++++++++++++++++++++++++++--------------
- 1 file changed, 36 insertions(+), 14 deletions(-)
+ include/linux/mm_inline.h |   12 ++++++++++++
+ mm/huge_memory.c          |    5 ++---
+ mm/memory.c               |    4 ++--
+ 3 files changed, 16 insertions(+), 5 deletions(-)
 
---- a/mm/madvise.c~mm-madvise-adapt-for-lru-refs-based-operations-for-mglru
-+++ a/mm/madvise.c
-@@ -368,6 +368,38 @@ static inline int madvise_folio_pte_batc
- 				     FPB_MERGE_YOUNG_DIRTY);
+--- a/include/linux/mm_inline.h~mm-factor-out-folio_mark_accessed_vma
++++ a/include/linux/mm_inline.h
+@@ -792,6 +792,18 @@ static inline bool vma_has_recency(const
+ 
+ 	return true;
  }
- 
-+static void madvise_cold_prep_folio(struct folio *folio)
++
++/*
++ * Mark a folio accessed if the VMA has recency: accesses to a VM_SEQ_READ,
++ * VM_RAND_READ or FMODE_NOREUSE mapping do not predict reuse, so bumping
++ * the folio's LRU refs for them may even hurt the performance.
++ */
++static inline void folio_mark_accessed_vma(struct folio *folio,
++					   const struct vm_area_struct *vma)
 +{
-+	/*
-+	 * For the active/inactive LRU, a folio demoted out of the active
-+	 * list should have PG_workingset so its refault is still accounted
-+	 * as a workingset refault, and the referenced bit always needs to
-+	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
-+	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
-+	 */
-+	if (!lru_gen_enabled()) {
-+		folio_clear_lru_refs(folio);
-+		if (folio_test_active(folio))
-+			folio_set_workingset(folio);
-+	} else {
-+		folio_test_clear_young(folio);
-+	}
++	if (likely(vma_has_recency(vma)))
++		folio_mark_accessed(folio);
 +}
-+
-+static void madvise_pageout_prep_folio(struct folio *folio)
-+{
-+	unsigned int refs = folio_lru_refs(folio);
-+
-+	/*
-+	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
-+	 * the rest at it: MADV suggests the folio is cold, so the eviction shadow
-+	 * should not record its hotness in the high tier counters, but
-+	 * the workingset classification is preserved for PSI.
-+	 */
-+	if (lru_gen_enabled())
-+		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
-+}
-+
- static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
- 				unsigned long addr, unsigned long end,
- 				struct mm_walk *walk)
-@@ -442,12 +474,10 @@ static int madvise_cold_or_pageout_pte_r
- 			tlb_remove_pmd_tlb_entry(tlb, pmd, addr);
- 		}
+ #endif
  
--		folio_clear_referenced(folio);
--		folio_test_clear_young(folio);
--		if (folio_test_active(folio))
--			folio_set_workingset(folio);
-+		madvise_cold_prep_folio(folio);
- 		if (pageout) {
- 			if (folio_isolate_lru(folio)) {
-+				madvise_pageout_prep_folio(folio);
- 				if (folio_test_unevictable(folio))
- 					folio_putback_lru(folio);
- 				else
-@@ -552,18 +582,10 @@ restart:
- 			tlb_remove_tlb_entries(tlb, pte, nr, addr);
+ /**
+--- a/mm/huge_memory.c~mm-factor-out-folio_mark_accessed_vma
++++ a/mm/huge_memory.c
+@@ -2525,9 +2525,8 @@ static void zap_huge_pmd_folio(struct mm
+ 			    mapping_can_writeback(vma->vm_file->f_mapping))
+ 				delay_rmap = tlb_can_delay_rmap();
  		}
+-		if (is_present && pmd_young(pmdval) &&
+-		    likely(vma_has_recency(vma)))
+-			folio_mark_accessed(folio);
++		if (is_present && pmd_young(pmdval))
++			folio_mark_accessed_vma(folio, vma);
+ 	}
  
--		/*
--		 * We are deactivating a folio for accelerating reclaiming.
--		 * VM couldn't reclaim the folio unless we clear PG_young.
--		 * As a side effect, it makes confuse idle-page tracking
--		 * because they will miss recent referenced history.
--		 */
--		folio_clear_referenced(folio);
--		folio_test_clear_young(folio);
--		if (folio_test_active(folio))
--			folio_set_workingset(folio);
-+		madvise_cold_prep_folio(folio);
- 		if (pageout) {
- 			if (folio_isolate_lru(folio)) {
-+				madvise_pageout_prep_folio(folio);
- 				if (folio_test_unevictable(folio))
- 					folio_putback_lru(folio);
- 				else
+ 	if (!is_present && !is_device_private)
+--- a/mm/memory.c~mm-factor-out-folio_mark_accessed_vma
++++ a/mm/memory.c
+@@ -1762,8 +1762,8 @@ static __always_inline void zap_present_
+ 				*force_flush = true;
+ 			}
+ 		}
+-		if (pte_young(ptent) && likely(vma_has_recency(vma)))
+-			folio_mark_accessed(folio);
++		if (pte_young(ptent))
++			folio_mark_accessed_vma(folio, vma);
+ 		rss[mm_counter(folio)] -= nr;
+ 	} else {
+ 		/* We don't need up-to-date accessed/dirty bits. */
 _
 
 Patches currently in -mm which might be from kasong@tencent.com are
