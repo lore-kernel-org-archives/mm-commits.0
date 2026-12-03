@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324417;
-	b=l+y2SJKbe8ONIQE+vLRmIxLONhcxdU5YZ3jZFQkTmD+O7EljAedM7ubGD/3MZadaIPy8
-	 Xz697Bovoag2k8L/UPe6BSmefcwJ9EiVByNXumE641IYadwEc10XWU5Wv2Pw222+ZKdfm
-	 A6dcd1XcjbT7UYQtsjqK2n6i5DX6myP7OpMA2j724ycm0syj+SLI33LbrAMiVEvJCpr6/
-	 nM0Yil3ZgUt+85Z/sI2JMC2lE8C2d3LNRtpX4BO4IlBCPSmcLpJ8ZhS3tkLcYxvt1s6M9
-	 9wTi4p7rX+tSXv6Trnx+R6OV5jYXyIM3b0dGdhclbuj49d5t9Wv1VAoRTuhYRo2FdFQ==
+	t=1796324419;
+	b=2qHGKaz/peA/IuR+k8p87oVdLPngWGcIs+jt/scbgld2mkWX1Sd32xoaKEGilU2Nk3lq
+	 yncUZK4y4J/9KDLeTfw/7ePjUl6wkUeBUZcjhDjLS0ScWKSb8NMDDryhXF5nvl89xZ/Ci
+	 Ncet+3Ewt+4OQTx58QW3BiN+vuhpJFsrrgSc8o57d0Ipyt7QPnQxfEiiBdc2wDolSX9NL
+	 ktApbZ66iBqEhI77Z+xYbOygeB0G9xi5JkeMEYs/FE5AebJO6xdKX95pjVknjMYeCeWj3
+	 A5VssIKA8vzq/5lAuJyTZwHuHqFnRjSg7+Mei5xC04p6W1f50FJ1C1LmAL86dg1qQvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324419;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=xUmI6IGxWywuAHGzmDxivTiYxIEko3li6E9KFMG5OZU=;
-	b=4fYZoPoWH2ixAhUF3fhr/89LMpurJYqCQ3yiFywevvHHuUGJCC74nDlEvSPJCNXAbAew
-	 bM/NRxDarLroupnoYEWtcTHRdFN46CeUF6HfWM5VQAuAf6VqaMbidWlaheYU35Wb8Art5
-	 l4rdL07ZAp/seg6KcBxb9yOPb+5MR9suHtAowzMo9tM8NCacE9lYmxHZBecNkvlLKrBlT
-	 u4oqpK+s5izzxkxtkPdvLRSNAeoZIEH0DUGO8TrtpxuBTd2NjDd3QZ8dODtd79oF5bL90
-	 HF80FPe6aN/9wMntLDXAS3ADf4/GqZxu//qdWjhsHx9eZWiybWzWK6W3oZqLtb9vhpg==
+	bh=dP1kO3y5Q8ES7pHp9FqNQ+SFhoxJaK3vPVR75nvwF0o=;
+	b=lHcvyNvVecRAv7Tta7orA9/EzTaPsvsuXzdpPLdtZ3NoqN3L6ywGgZyXULpkes+iU2Wj
+	 LLdFsxZ+UKRqJz9uXvUG6joMyCH4e1trEck+pRSGL47wibFf8WEx/BRZUo8KoErOBLfch
+	 NimiGOhfrbgzgekGy/e7MDFhWJpjTCwt0zXyBMm1A18SiogMZErGQf62svkqS15maQSoy
+	 N9goC5jCn+a+dx61faek0VATiYq53s1zdVwByMCoP6vNhhIBgBHjddcRQnDkGLrN2Gw22
+	 EwnhhuS2jKlndcd27R3hPMqe0/u801G2ykQaroFYLzgx8orGu9yLZ0UVZNWc/mCFDnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pg4Qedeu;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UJc1f1rC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643DC606A681
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:00:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A21606A686
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:00:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pg4Qedeu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64251F031F1;
-	Thu,  3 Dec 2026 19:00:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UJc1f1rC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723FE1F031F4;
+	Thu,  3 Dec 2026 19:00:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796324416;
-	bh=xUmI6IGxWywuAHGzmDxivTiYxIEko3li6E9KFMG5OZU=;
+	d=linux-foundation.org; s=korg; t=1796324418;
+	bh=dP1kO3y5Q8ES7pHp9FqNQ+SFhoxJaK3vPVR75nvwF0o=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=pg4QedeuwlQJf11QjKwXeTQuxJ5xnzuQAsUx3km82DH/UTzkmjUbGbW7CfOEBcf1w
-	 Vbyhg4MCk5hJ+OqL3TXgzg+EoMcoH/0rvaioZB8GeWx3V520/kCDzMaQIIeCWEXjAV
-	 pQysmphONbv4E8mMLa0HsL0claHkzIAcTaMjkVM8=
-Date: Thu, 03 Dec 2026 11:00:16 -0800
-To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
+	b=UJc1f1rCmkTE5ZIA3g1joZZnY44iCpCAxmxtJgkegzJb8LCr2QfDLwgO+ZDfrV7RY
+	 S4F/PyWzyR+aph9vp3WuG0anNkEy6Rv4zbdE4KvZdPWARiXddf8d7qNLzyL7d1OO7R
+	 /KkwC8xnqoCBTBN2RgkD8GlHPAyz9WR5mh4ddFmM=
+Date: Thu, 03 Dec 2026 11:00:18 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-20-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-20-db27fd2f71a8@kernel.org>
-Subject: [to-be-updated] mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch removed from -mm tree
-Message-Id: <20261203190016.B64251F031F1@smtp.kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-21-db27fd2f71a8@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-21-db27fd2f71a8@kernel.org>
+Subject: [to-be-updated] rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch removed from -mm tree
+Message-Id: <20261203190018.723FE1F031F4@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,36 +54,70 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: resolve protnone faults without a uffd bit
+     Subject: RFC: mm/hugetlb_cgroup: charge faults to mm->owner
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+     rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 
 This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/hugetlb: resolve protnone faults without a uffd bit
-Date: Wed, 25 Nov 2026 23:33:18 +0100
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: RFC: mm/hugetlb_cgroup: charge faults to mm->owner
+Date: Wed, 25 Nov 2026 23:33:19 +0100
 
-hugetlb_fault() only restores the protection of protnone entries that
-have the uffd bit set, assuming that accessible VMAs cannot have other
-protnone entries. If such an entry existed nevertheless, any access to
-it would result in an endless fault loop.
+We can bypass hugetlb cgroup limits when a kernel thread faults in
+hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
+charges the hugetlb cgroup of current, and kernel threads usually live
+in the root cgroup, which has no limit.
 
-We are not aware of a way to trigger this: paths that drop the uffd bit
-(fork(), mremap(), unregistering) restore the protection, and
-remove_migration_pte() only drops the uffd bit for writable migration
-entries, which cannot be created from protnone entries.
+For example, a KVM's async page fault repeats a fault of a vCPU that
+just failed at the limit in a kworker, which then charges the root
+cgroup:
 
-Let's be defensive and make any protnone entry in an accessible VMA
-accessible again, unless it is an RWP fault that has to be reported to
-user space, like do_numa_page() does for small folios.
+    vCPU thread                     kworker
+    ===========                     =======
+    __kvm_mmu_faultin_pfn()
+      hva_to_pfn(), FOLL_NOWAIT
+        hugetlb_alloc_folio()
+          charge fails
+        KVM_PFN_ERR_NEEDS_IO
+      kvm_setup_async_pf()
+                                    async_pf_execute()
+                                      get_user_pages_remote()
+                                        hugetlb_alloc_folio()
+                                          charges the root
 
-[david@kernel.org: adjust comments and description]
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-20-db27fd2f71a8@kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
+Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
+allocate for an mm, like memcg does. Unlike memcg, which falls back to
+the root cgroup, we fail the charge if the mm has no owner (anymore), as
+we would otherwise bypass the limits again. As mm->owner depends on
+CONFIG_MEMCG, nothing changes without it.
+
+This changes the charged hugetlb cgroup in these scenarios:
+
+ (1) Kernel threads that fault on a user mm, such as KVM async page
+     faults, kvm_xen_set_evtchn() in the irqfd work item and
+     iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
+     of the root cgroup.
+ (2) vhost kthread workers, which join the cgroups of the task that
+     created them, now charge the cgroup of mm->owner.
+ (3) With cgroup v1, threads of a process that are in different hugetlb
+     cgroups now all charge the cgroup of mm->owner.
+ (4) Processes that fault on the mm of another process, such as a
+     userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
+     /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
+     target's mm->owner instead of their own cgroup.
+
+... which should just be the right thing to do.
+
+This has low urgency, as it only affects hugetlb cgroup limits. Let's
+not CC stable, as this might not be particularly easy to backport.
+
+Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-21-db27fd2f71a8@kernel.org
+Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -141,82 +175,162 @@ Cc: Daehyeon Ko <4ncienth@gmail.com>
 Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 
- mm/hugetlb.c |   27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+ include/linux/hugetlb_cgroup.h |   10 +++++-----
+ mm/hugetlb.c                   |   11 ++++++-----
+ mm/hugetlb_cgroup.c            |   30 +++++++++++++++++++++++-------
+ 3 files changed, 34 insertions(+), 17 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit
+--- a/include/linux/hugetlb_cgroup.h~rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner
++++ a/include/linux/hugetlb_cgroup.h
+@@ -139,9 +139,9 @@ static inline void resv_map_put_hugetlb_
+ }
+ 
+ extern int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+-					struct hugetlb_cgroup **ptr);
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
+ extern int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
+-					     struct hugetlb_cgroup **ptr);
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
+ extern void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
+ 					 struct hugetlb_cgroup *h_cg,
+ 					 struct folio *folio);
+@@ -225,14 +225,14 @@ static inline void resv_map_put_hugetlb_
+ }
+ 
+ static inline int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+-					       struct hugetlb_cgroup **ptr)
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
+ {
+ 	return 0;
+ }
+ 
+ static inline int hugetlb_cgroup_charge_cgroup_rsvd(int idx,
+-						    unsigned long nr_pages,
+-						    struct hugetlb_cgroup **ptr)
++		unsigned long nr_pages, struct mm_struct *mm,
++		struct hugetlb_cgroup **ptr)
+ {
+ 	return 0;
+ }
+--- a/mm/hugetlb.c~rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner
 +++ a/mm/hugetlb.c
-@@ -6332,32 +6332,33 @@ vm_fault_t hugetlb_fault(struct mm_struc
+@@ -2305,7 +2305,7 @@ struct folio *alloc_hugetlb_folio_reserv
+ 	int idx = hstate_index(h);
+ 	int ret;
+ 
+-	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg))
++	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, NULL, &h_cg))
+ 		return NULL;
+ 
+ 	spin_lock_irq(&hugetlb_lock);
+@@ -3002,7 +3002,8 @@ void wait_for_freed_hugetlb_folios(void)
+  * hugetlb_alloc_folio - Allocate a hugetlb folio.
+  * @h: Hugetlb state control block.
+  * @mpoli: Interpreted memory policy to use for allocation.
+- * @mm: Memory descriptor of the allocation target.
++ * @mm: Memory descriptor of the allocation target. With CONFIG_MEMCG, the
++ *      hugetlb cgroup of the owner of @mm is charged.
+  * @alloc_flags: Flags controlling the allocation behavior.
+  *
+  * Allocates a hugetlb folio and handles cgroup charging and global hstate
+@@ -3028,10 +3029,10 @@ struct folio *hugetlb_alloc_folio(struct
+ 	int ret;
+ 
+ 	if (charge_hugetlb_cgroup_rsvd &&
+-	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, &h_cg_rsvd))
++	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, mm, &h_cg_rsvd))
+ 		return ERR_PTR(-ENOSPC);
+ 
+-	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg)) {
++	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, &h_cg)) {
+ 		ret = -ENOSPC;
+ 		goto err_uncharge_hugetlb_cgroup_rsvd;
+ 	}
+@@ -6988,7 +6989,7 @@ retry:
  	}
  
- 	/*
--	 * Protnone hugetlb PTEs with the uffd bit are used by
--	 * userfaultfd RWP for access tracking. Plain PROT_NONE (without the
--	 * marker) is not an RWP fault and is not expected on hugetlb (no
--	 * NUMA hinting), so let normal hugetlb fault handling proceed.
-+	 * Protnone hugetlb PTEs with the uffd bit are used by userfaultfd RWP
-+	 * for access tracking. Without the bit there is nothing to report, so
-+	 * just make the PTE accessible.
- 	 */
--	if (pte_protnone(vmf.orig_pte) && vma_is_accessible(vma) &&
--	    huge_pte_uffd(vmf.orig_pte)) {
-+	if (pte_protnone(vmf.orig_pte) && vma_is_accessible(vma)) {
- 		spinlock_t *ptl;
- 		pte_t pte;
+ 	err = hugetlb_cgroup_charge_cgroup_rsvd(hstate_index(h),
+-				chg * pages_per_huge_page(h), &h_cg);
++						chg * pages_per_huge_page(h), NULL, &h_cg);
+ 	if (err < 0)
+ 		goto out_err;
  
- 		/* Sync: drop hugetlb locks before blocking in handle_userfault() */
--		if (userfaultfd_rwp(vma) && !userfaultfd_rwp_async(vma))
-+		if (huge_pte_uffd(vmf.orig_pte) && userfaultfd_rwp(vma) &&
-+		    !userfaultfd_rwp_async(vma))
- 			return hugetlb_handle_userfault(&vmf, mapping, VM_UFFD_RWP);
+--- a/mm/hugetlb_cgroup.c~rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner
++++ a/mm/hugetlb_cgroup.c
+@@ -281,9 +281,20 @@ static inline void hugetlb_event(struct
+ 		 !hugetlb_cgroup_is_root(hugetlb));
+ }
  
- 		ptl = huge_pte_lock(h, mm, vmf.pte);
- 		pte = huge_ptep_get(mm, vmf.address, vmf.pte);
--		/*
--		 * TODO: fix all cases where uffd PTE bits remain in VMAs that
--		 * are no longer registered with uffd.
--		 */
--		if (pte_protnone(pte) && huge_pte_uffd(pte)) {
-+		if (pte_same(pte, vmf.orig_pte)) {
- 			unsigned int shift = huge_page_shift(h);
++static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
++{
++	struct task_struct *task = current;
++
++#ifdef CONFIG_MEMCG
++	/* Like memcg, charge the owner of the mm we allocate for. */
++	if (mm)
++		task = rcu_dereference(mm->owner);
++#endif
++	return task ? hugetlb_cgroup_from_task(task) : NULL;
++}
++
+ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+-					  struct hugetlb_cgroup **ptr,
+-					  bool rsvd)
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr, bool rsvd)
+ {
+ 	int ret = 0;
+ 	struct page_counter *counter;
+@@ -293,7 +304,12 @@ static int __hugetlb_cgroup_charge_cgrou
+ 		goto done;
+ again:
+ 	rcu_read_lock();
+-	h_cg = hugetlb_cgroup_from_task(current);
++	h_cg = hugetlb_cgroup_from_mm(mm);
++	if (!h_cg) {
++		rcu_read_unlock();
++		ret = -ENOMEM;
++		goto done;
++	}
+ 	if (!css_tryget(&h_cg->css)) {
+ 		rcu_read_unlock();
+ 		goto again;
+@@ -318,15 +334,15 @@ done:
+ }
  
- 			pte = huge_pte_modify(pte, vma->vm_page_prot);
- 			pte = arch_make_huge_pte(pte, shift, vma->vm_flags);
--			/* huge_pte_modify() preserves _PAGE_UFFD; drop it on resolution */
-+			/*
-+			 * huge_pte_modify() preserves _PAGE_UFFD; drop it on
-+			 * resolution.
-+			 *
-+			 * TODO: fix all cases where uffd PTE bits remain in VMAs
-+			 * that are no longer registered with uffd.
-+			 */
- 			pte = huge_pte_clear_uffd(pte);
- 			pte = pte_mkyoung(pte);
- 			/*
+ int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+-				 struct hugetlb_cgroup **ptr)
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
+ {
+-	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, false);
++	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, false);
+ }
+ 
+ int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
+-				      struct hugetlb_cgroup **ptr)
++		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
+ {
+-	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, true);
++	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, true);
+ }
+ 
+ /* Should be called with hugetlb_lock held */
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from david@kernel.org are
 
-mm-swap-fix-large-swap-in-across-swap-file-extents.patch
-hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
-mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
-mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-vma-fix-uncharge-after-failed-stack-relocation.patch
-mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
-mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
-mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-mm-filemap-update-the-folio-order-range-atomically.patch
-mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
-mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
-mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
-mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
+mm-userfaultfd-prevent-poison-marker-loss.patch
+mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
+mm-hugetlb-account-temporary-folios-separately.patch
+mm-hugetlb-account-temporary-folios-separately-fix.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
+mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
+mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+mm-userfaultfd-reject-dax-mappings.patch
+mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
 a.patch
 
