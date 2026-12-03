@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325218;
-	b=TKUMxu27jBlygdx0Gwq4/Dr22ZQ7JRH4WkTG5jiRtGV64IN/K0hDr/VE5heS+X3sUeEh
-	 tUJP2GGnD5vI+858fCs5EU8l4MCXlAd0BMFLynN3K8XeC9xEC+D6h8rvqVbwpTjIw6JcA
-	 sjg9p8XvQdv4jmMsAzjiyaWIEzDmyxkOEfnnpkWDO0Kumw3oDfHfNtByVWlYoTes0kyDI
-	 5dW1+TzDfB+Tvy0IDnzGbUpmmdgHzGunL3Bl7s+IiIWqVa43TUmzjtQ7VCZrR0vvrTxW2
-	 oKoC8F21vOHVAmG/e6bYQPINa7MJSHDMu7SfATCtQhxNUex0neSXmQkvD9x0HdWPUBQ==
+	t=1796325221;
+	b=yLPHmFXMTWNfxpSHd3AfNuFZ3HLzEZNLi0KsbVrsCSu60tda3Hx/0UNGss16Rkll4pGT
+	 n9XBVlNrtZCWCkjPmCaY1Z4Ed7h6CIoFhqBWwZol6+iV21dZJzobDpYi1rB09pzC5dGwX
+	 +6HtQsMCLBoe8nRQKoXmqlafBjdEPTl4og5I67jdFviyALju2yUzD5ZL4FPbDQ3m7OqBk
+	 kHRjfbferlUjIKJOAY8EoAYCsN/0VL/D7LmMP4+WaxJaKiEfPtSqTiqwFp8JiC526HZP1
+	 yIiHtyd1eMgbZOJMj3+KHITxkrol61usBPcqt/nfin7ptFyYpqopMWtyFHipi28GerA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325221;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=3SyviUJbNbCFYwdZOsHsLEXYd4q774toUn/Rh6CNygY=;
-	b=ibcwGXsPFU4b27kBiVV8mutkS/4K9WazKqRcb6LYpkDJv7Xve7d9NwYCzsZeb5t17/mM
-	 dPZGnyofYIawRvnl2922lWTB3QkLKwhq9zyYu+1EmUWf2z9OwZnWagfQ1SibmxhKlxUGX
-	 xIKCNmyBENCbcZNMOA+mv9i4DHGSIwi6owFNMSbRuvz2IaTqirfIvoeITcsS+PXN8xaF8
-	 TKWgVKZqDjhijXEP85Estl+VBbkJPsVMZHWUh8CL3ANcGbdQKpDws3xsjKPx0x4EirTwB
-	 GGL7ffish1lxDP9G9RcsPKg/rrt6w+W4UuWuzvCYbYJBDbsqJ/BQKEM/85OW/azJXhA==
+	bh=TvUZPVquspHzlA/sOiDXgJSmnwRo5valF1UsIBJ2LWk=;
+	b=B7yaW0idEQooCVYSYbUCrbDH3deNz/T4ezS8qnOIJm1Yb/RSwFN4KLcAgD6C+P5idPuf
+	 u9o0rK9BGUXRiNTBfkrY4UV/QABes896MBQsLpIpRc+q9hYD3kFbiCcoDJ+86Wgj+4Juy
+	 J+064i1ac7zyCXS7Xlqs3Hs6gxSvS/UCRZGqxm+2PTxdK0JX0Zy8YXV5f5VSAR2MCFSMg
+	 rD0BthqziyyezodigJAimHJrNoVyGgaauQ6nxEVmm/a5NfGNylc7JDBIFpnQL5VJpxVeh
+	 +YG0KkPxzR8VJWor/OqqF5zyPpagRyAREjpgPBz80rpb9vnCMasS6kiie5KrsxCEdlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yHtLD9is;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=z9lpwInE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797A4606A32D
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB9C5606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yHtLD9is
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3127F1F000C2;
-	Thu,  3 Dec 2026 19:13:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=z9lpwInE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E6361F000C2;
+	Thu,  3 Dec 2026 19:13:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796325218;
-	bh=3SyviUJbNbCFYwdZOsHsLEXYd4q774toUn/Rh6CNygY=;
+	d=linux-foundation.org; s=korg; t=1796325220;
+	bh=TvUZPVquspHzlA/sOiDXgJSmnwRo5valF1UsIBJ2LWk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=yHtLD9isCld7tt/KLWCwvG5v3AxlRFKRJZMgVexKW8lVo/bWZ+OTcUjKI9gD7Wfxx
-	 da4vtoAXBU87DSsO3POLbRHLaJuYrhBfhVds/GHJ1tC3W3Df9R1avqc01dgFjJPh2i
-	 wqOLdOq0JqifAA1CocImXk1xSL+KUP9YXmdymLK0=
-Date: Thu, 03 Dec 2026 11:13:37 -0800
+	b=z9lpwInEqNU9JC6Ss3j9vNwLPSpbmKSHDZyqY3etZcNl+yAKeJ8KFaEsnJKpOZl6f
+	 Ti/o0uFtwqzIbMrExBZMZb/irpV+yleF5yrQlqLMP79kj9HtWbeAbP6ykRGGAXpoVw
+	 XYPgW7G7aweTovUGCuABPSLxsfaC5UGuvdc+Z24s=
+Date: Thu, 03 Dec 2026 11:13:40 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org>
-Subject: + hugetlbfs-fix-integer-overflow-when-punching-holes.patch added to mm-unstable branch
-Message-Id: <20261203191338.3127F1F000C2@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-15-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-15-9bbeabb555d2@kernel.org>
+Subject: + hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch added to mm-unstable branch
+Message-Id: <20261203191340.7E6361F000C2@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: hugetlbfs: fix integer overflow when punching holes
+     Subject: hugetlbfs: don't zero poisoned pages in a hole punch
 has been added to the -mm mm-unstable branch.  Its filename is
-     hugetlbfs-fix-integer-overflow-when-punching-holes.patch
+     hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-fix-integer-overflow-when-punching-holes.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,37 +78,37 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: hugetlbfs: fix integer overflow when punching holes
-Date: Thu, 03 Dec 2026 12:37:37 +0100
+Subject: hugetlbfs: don't zero poisoned pages in a hole punch
+Date: Thu, 03 Dec 2026 12:37:38 +0100
 
-hugetlbfs_punch_hole() rounds up the offset to find the first full huge
-page in the hole, and zeroes the partial huge page before it, starting at
-the offset.
+Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
+pagecache"), a poisoned hugetlb folio stays in the page cache, and we
+must not access its poisoned pages.
 
-However, if the offset falls into the last possible huge page below
-LLONG_MAX, but not at its start, rounding up overflows and hole_start
-becomes LLONG_MIN.
+However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
+unaligned hole punch without checking for poison, which can cause
+issues like machine-checks.
 
-Consequently, we will zero from the start of that huge page, not from the
-offset.
+Let's fix it by simply not zeroing poisoned folios. We don't really care
+about their content: the folio can no longer be mapped, and read() only
+returns data up to the first poisoned page.
 
-Reproduced by allocating that huge page with fallocate(), placing data in
-it through udmabuf, and punching a hole starting inside it: the data
-before the hole gets zeroed.
+Only zeroing the pages that are not poisoned would need more thought, as
+we cannot reliably identify the poisoned pages; that is future work.
 
-Let's fix it by clamping hole_start to offset + len on overflow, as
-there are no full huge pages in the hole in that case.
+Note that a folio that gets poisoned concurrently, after we checked it,
+can still be zeroed, and sync'ing with memory failure handling is also
+left as future work.
 
-This has low urgency: hugetlbfs supports neither write() nor mmap() of
-that last huge page, so only something like udmabuf could place data
-there, which no reasonable use case does. No need to CC stable.
+This has low urgency, as it requires a hole punch on a poisoned folio.
 
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-14-9bbeabb555d2@kernel.org
-Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-15-9bbeabb555d2@kernel.org
+Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from pagecache")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Jiaqi Yan <jiaqiyan@google.com>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -164,28 +164,23 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Chris Mason <mason@kernel.org>
-Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: <stable@vger.kernel.org>
 
- fs/hugetlbfs/inode.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ fs/hugetlbfs/inode.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-fix-integer-overflow-when-punching-holes
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch
 +++ a/fs/hugetlbfs/inode.c
-@@ -672,8 +672,12 @@ static long hugetlbfs_punch_hole(struct
+@@ -656,7 +656,8 @@ static void hugetlbfs_zero_partial_page(
+ 	if (!end)
+ 		end = huge_page_size(h);
  
- 	/*
- 	 * hole_start and hole_end indicate the full pages within the hole.
-+	 * If rounding up overflows, there are no full pages in the hole.
- 	 */
--	hole_start = round_up(offset, hpage_size);
-+	if (check_add_overflow(offset, hpage_size - 1, &hole_start))
-+		hole_start = offset + len;
-+	else
-+		hole_start = round_down(hole_start, hpage_size);
- 	hole_end = round_down(offset + len, hpage_size);
+-	folio_zero_segment(folio, (size_t)start, (size_t)end);
++	if (!folio_test_hwpoison(folio))
++		folio_zero_segment(folio, (size_t)start, (size_t)end);
  
- 	inode_lock(inode);
+ 	folio_unlock(folio);
+ 	folio_put(folio);
 _
 
 Patches currently in -mm which might be from david@kernel.org are
