@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325223;
-	b=EQxuHKd5liuR5ihQwJBK4NlhTpsQsqSkzygoXIWmIUFMnHdKMqbfYajGbNEBl7ABattW
-	 i9OenDo577AAaeTePcjlZ5jUoVc8QXQ6FFl4WeuhW8zGsFOKtduA4h9iqIk5DAlQ06+kV
-	 6ha7AVnvhalY1eKQsKitJ0klrDKiTXZff590p1ouImZXUMpwqoz6B2h97JlcR2u4vOx/A
-	 2dZT/4EUuN+wV1NmoyyyerMiEQZNu9tkIM21KllmD0EEhWQqRdWmszbKvvZrnBOYNYPGP
-	 zmmEUUTaqtNomC4gdPc1Vh3iv+IKwpV+TRh2+T90XZet3iEp+EEZL/ogBdYAPbPpJ3w==
+	t=1796325226;
+	b=p92d/NUC3FWANYka9aywsZBhihxCB1kXc1cDgZ7n8ERK5uwMwubgJpfE+4Upq/G6Deg5
+	 sN7ABe7NqkQV2vQ7SBr4lBYk+2zAdU3YxlWqq2th17wfJE2sSvbNYYEw47xdNGPer0u55
+	 Uaiu5AWV1rbQ+fxLToNFueXvFjAvgACnEV++KZP4dZ7lG8E+ZVMrpPH7nIv7coXDkKntY
+	 M6dXA97xT8+6dcgTj9eNW1PvSDZU1xFGtfGv1h7dLJgpQfW32zO+JVzh1sowFesT34Hxr
+	 Mot09jPBxCs2WV6typ4KG8tXcXENjUQ0A4sCED2qi8xkw9heJsRImYngaNPuoBefquw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325226;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=wFLGTirHBKL/lGa655ZM6AAq6CPMhgQsTWbDUZkV5lE=;
-	b=a71+fUvXZBq2tHyKh8UT9byUvvRYeFxL664kzS9Mm4LsD22D5ztxsn3iTCUpBbd2LJhE
-	 7ISYAbxq0ojRe6S7Tvje5sjw7KQcCO7xpYiLc2NcYo5kn48LJzAbyajQQ1BpINjI5EfVl
-	 kV6wqnf05GBE+oDbuBlDrgkXIpTUeMnpS/oMi1Z/bSLCMX3QGTfI7G4wZgcuSSyN1Th/m
-	 9PJk13g3ymrmKhg/rQlwok83QxmJeSrqLDKjdLpvI2cky3z+UPBxEToeA1byD2clCE2eY
-	 9WrRcF5CRuOIccJ/ihi/xeW1RnEXDTMUmVS4f+BvfGAhc4NiQhBBY6eXW1OEDTgKSPg==
+	bh=1RmoBf8bRh4VD4X0UCmC3wQYi4kZhrRzmhp0ZH6YdQw=;
+	b=iG5alNsYwyaBEhoWySwxhkYU5mxgcIjeMcnPf/9xMp+qXKqZ/pHF2M28FR8S9e8w968V
+	 aK7gCAWMNr9W22eSonhRH+zuIEpmbhWgf2T24p4Q4ElXNXwDMU+6LzrVo7vYvhSM7oGvN
+	 OKq4vl8TMTTfguzko4e9Xnz5sO2n6nuKyVZ6UutT5Lq/9+OpcfpMH1DjpxtmFR19nMFvQ
+	 /fEtcKlaswgcDNJBLWiH+qmdZAxyrurgMPyuGSsAVUtYR2bsX61TPBoQKZQl0+stTdwtt
+	 076A1knohMYNTvMHtlaX3losauZXHAZg6Pw8KC/9oWjVqW3XiD46UD+j30S4YWwzi3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tmdOUThS;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="uDZz7Eo/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E895606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0727606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tmdOUThS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B6A1F000C2;
-	Thu,  3 Dec 2026 19:13:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uDZz7Eo/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DC8B1F000C2;
+	Thu,  3 Dec 2026 19:13:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796325223;
-	bh=wFLGTirHBKL/lGa655ZM6AAq6CPMhgQsTWbDUZkV5lE=;
+	d=linux-foundation.org; s=korg; t=1796325226;
+	bh=1RmoBf8bRh4VD4X0UCmC3wQYi4kZhrRzmhp0ZH6YdQw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=tmdOUThSFIDte47drHvxQkuIDjVzxG+wZ8W+3fvFMt2uFua8TAWDe7X82rNu2R4tp
-	 jQpJI+1eJ3dWiZd19JgyffD554Vi+/XgOQhQp2gNKaDsq4jHWrqPjIt8SFuIAzwENu
-	 +MzE2MQb4k601aKvZRR6O3DtC2/AZiF9tGsNGJ7A=
-Date: Thu, 03 Dec 2026 11:13:42 -0800
-To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
+	b=uDZz7Eo/5lwjT4oycSNhyPlNa3l+Rm+GrJmQWmMfBtyLvZJjTWuL7kBLBufU7zVuX
+	 AqvMY0HH6+MWOaKjWDWF0hFqD1OHXLlG8LTGn+FAyvsHLM2d7d/KrNPQQqtrjl9epC
+	 o1d7ooflcUYjbxjX+imDOoFMzS/fNBj7REecXNkA=
+Date: Thu, 03 Dec 2026 11:13:45 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
-Subject: + hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch added to mm-unstable branch
-Message-Id: <20261203191342.D7B6A1F000C2@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-17-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-17-9bbeabb555d2@kernel.org>
+Subject: + hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch added to mm-unstable branch
+Message-Id: <20261203191346.2DC8B1F000C2@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: hugetlbfs: fix deadlock between hole punching and memory failure
+     Subject: hugetlbfs: don't overflow the pseudo VMA address in fallocate()
 has been added to the -mm mm-unstable branch.  Its filename is
-     hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+     hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -77,65 +77,33 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: hugetlbfs: fix deadlock between hole punching and memory failure
-Date: Thu, 03 Dec 2026 12:37:39 +0100
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: hugetlbfs: don't overflow the pseudo VMA address in fallocate()
+Date: Thu, 03 Dec 2026 12:37:40 +0100
 
-Punching a hole that isn't aligned to the huge page size can deadlock
-against memory_failure() on a mapped folio at the edge of the hole.
+hugetlbfs_fallocate() allocates folios through a pseudo VMA that starts
+at address 0 and file offset 0. It passes the file offset of the folio
+as the address. The reservation code then derives the reserve map index
+of the folio from that address. Confusing.
 
-hugetlbfs_punch_hole() locks and zeroes the partial folios with
-i_mmap_rwsem held for write, following the hugetlbfs locking order
-documented in mm/rmap.c: i_mmap_rwsem before the folio lock.
+However, on 32-bit, that address overflows for file offsets at or above
+4 GiB, while we still add the folio to the page cache at the real index.
 
-However, try_memory_failure_hugetlb() locks the folio first, and then
-collects the processes to kill under i_mmap_rwsem:
+Consequently, fallocate() of a single hugetlb folio at offset 4 GiB
+consumes or restores the reservation at index 0, messing up the reservation
+accounting on truncation and eviction.
 
-    hugetlbfs_punch_hole()              try_memory_failure_hugetlb()
-    ======================              ============================
-    i_mmap_lock_write()
-                                        folio_lock()
-    hugetlbfs_zero_partial_page()       hwpoison_user_mappings()
-      filemap_lock_hugetlb_folio()        collect_procs_file()
-        waits for the folio lock            i_mmap_lock_read()
-                                              waits for the writer
+Let's fix it by setting the file offset of the folio in the pseudo VMA
+instead, and passing address 0.
 
-In fact, the documentation is outdated: hugetlbfs_punch_hole() is the
-*only* one that still takes i_mmap_rwsem before the folio lock. All
-other scenarios always take the folio lock before the i_mmap_rwsem.
+This has low urgency, as it only affects 32-bit kernels with hugetlb.
+No need to CC stable.
 
-Only memory failure can deadlock with the hole punch:
-
-* truncation and hole punching of full folios are serialized against it
-  through the inode lock
-* unmap_ref_private() holds the lock of an anon folio, not of a page
-  cache folio that the hole punch zeroes
-* migration only tries to take the i_mmap_rwsem.
-
-There is no need to zero the partial folios under i_mmap_rwsem. The lock
-only protects the VMA tree and PMD table sharing, nothing about zeroing;
-the inode lock and the folio lock are sufficient.
-
-Let's fix it by only holding i_mmap_rwsem while unmapping the full
-folios of the hole.
-
-Update the documented locking order in mm/rmap.c and the function
-comment above hugetlb_folio_mapping_lock_write().
-hugetlb_folio_mapping_lock_write() could now take the lock
-unconditionally, but we leave that for a separate change.
-
-The order of the folio lock and i_mmap_rwsem now matches the one for
-other folios, which is nice.
-
-This has low urgency, as the race shouldn't really happen all that often
-in practice (never seen).
-
-[david@kernel.org: adjust comment and description]
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org
-Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-17-9bbeabb555d2@kernel.org
+Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
@@ -192,103 +160,88 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
-Cc: <stable@vger.kernel.org>
 
- fs/hugetlbfs/inode.c |    6 ++----
- mm/hugetlb.c         |    3 +--
- mm/rmap.c            |    4 ++--
- 3 files changed, 5 insertions(+), 8 deletions(-)
+ fs/hugetlbfs/inode.c |    9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate
 +++ a/fs/hugetlbfs/inode.c
-@@ -689,8 +689,6 @@ static long hugetlbfs_punch_hole(struct
- 		return -EPERM;
- 	}
+@@ -727,7 +727,6 @@ static long hugetlbfs_fallocate(struct f
+ 	struct hstate *h = hstate_inode(inode);
+ 	struct vm_area_struct pseudo_vma;
+ 	struct mm_struct *mm = current->mm;
+-	loff_t hpage_size = huge_page_size(h);
+ 	unsigned long hpage_shift = huge_page_shift(h);
+ 	pgoff_t start, index, end;
+ 	int error;
+@@ -774,10 +773,11 @@ static long hugetlbfs_fallocate(struct f
+ 	for (index = start; index < end; index++) {
+ 		/*
+ 		 * This is supposed to be the vaddr where the page is being
+-		 * faulted in, but we have no vaddr here.
++		 * faulted in, but we have no vaddr here. Let the pseudo VMA
++		 * map the folio at address 0 to avoid overflows.
+ 		 */
++		const unsigned long addr = 0;
+ 		struct folio *folio;
+-		unsigned long addr;
  
--	i_mmap_lock_write(mapping);
--
- 	/* If range starts before first full page, zero partial page. */
- 	if (offset < hole_start)
- 		hugetlbfs_zero_partial_page(h, mapping,
-@@ -698,10 +696,12 @@ static long hugetlbfs_punch_hole(struct
+ 		cond_resched();
  
- 	/* Unmap users of full pages in the hole. */
- 	if (hole_end > hole_start) {
-+		i_mmap_lock_write(mapping);
- 		if (mapping_mapped(mapping))
- 			hugetlb_vmdelete_list(mapping,
- 					      hole_start >> PAGE_SHIFT,
- 					      hole_end >> PAGE_SHIFT, 0);
-+		i_mmap_unlock_write(mapping);
- 	}
+@@ -790,8 +790,7 @@ static long hugetlbfs_fallocate(struct f
+ 			break;
+ 		}
  
- 	/* If range extends beyond last full page, zero partial page. */
-@@ -709,8 +709,6 @@ static long hugetlbfs_punch_hole(struct
- 		hugetlbfs_zero_partial_page(h, mapping,
- 				hole_end, offset + len);
+-		/* addr is the offset within the file (zero based) */
+-		addr = index * hpage_size;
++		pseudo_vma.vm_pgoff = index << huge_page_order(h);
  
--	i_mmap_unlock_write(mapping);
--
- 	/* Remove full pages from the file. */
- 	if (hole_end > hole_start)
- 		remove_inode_hugepages(inode, hole_start, hole_end);
---- a/mm/hugetlb.c~hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure
-+++ a/mm/hugetlb.c
-@@ -1878,8 +1878,7 @@ void init_new_hugetlb_folio(struct folio
-  * Find and lock address space (mapping) in write mode.
-  *
-  * Upon entry, the folio is locked which means that folio_mapping() is
-- * stable.  Due to locking order, we can only trylock_write.  If we can
-- * not get the lock, simply return NULL to caller.
-+ * stable. If we cannot get the lock immediately, we simply return NULL.
-  */
- struct address_space *hugetlb_folio_mapping_lock_write(struct folio *folio)
- {
---- a/mm/rmap.c~hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure
-+++ a/mm/rmap.c
-@@ -49,8 +49,8 @@
-  *   hugetlb_fault_mutex (hugetlbfs specific page fault mutex)
-  *     vma_lock (hugetlb specific lock for pmd_sharing)
-  *       mapping->invalidate_lock (when allocating page cache folios)
-- *         mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-- *           folio_lock
-+ *         folio_lock
-+ *           mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-  */
- 
- #include <linux/mm.h>
+ 		/* mutex taken here, fault path and hole punch */
+ 		hash = hugetlb_fault_mutex_hash(mapping, index);
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from david@kernel.org are
 
-mm-swap-fix-large-swap-in-across-swap-file-extents.patch
-hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
-mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
-mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-vma-fix-uncharge-after-failed-stack-relocation.patch
-mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
-mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
-mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-mm-filemap-update-the-folio-order-range-atomically.patch
-mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
-mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
-mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
-mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
+mm-userfaultfd-prevent-poison-marker-loss.patch
+mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
+mm-hugetlb-account-temporary-folios-separately.patch
+mm-hugetlb-account-temporary-folios-separately-fix.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
+mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
+mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+mm-userfaultfd-reject-dax-mappings.patch
+mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
+mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
+mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
+mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
+mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
+mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
+mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
+mm-memfd-mark-new-hugetlb-folios-migratable.patch
+mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
+mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch
+mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
+fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+hugetlbfs-fix-integer-overflow-when-punching-holes.patch
+hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
+hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
+hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
+hugetlbfs-dont-skip-private-vmas-when-unmapping-on-truncation.patch
+mm-hugetlb-serialize-private-faults-with-truncation.patch
+mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
+hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
+mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
+mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 
