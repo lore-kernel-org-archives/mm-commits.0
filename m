@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324419;
-	b=2qHGKaz/peA/IuR+k8p87oVdLPngWGcIs+jt/scbgld2mkWX1Sd32xoaKEGilU2Nk3lq
-	 yncUZK4y4J/9KDLeTfw/7ePjUl6wkUeBUZcjhDjLS0ScWKSb8NMDDryhXF5nvl89xZ/Ci
-	 Ncet+3Ewt+4OQTx58QW3BiN+vuhpJFsrrgSc8o57d0Ipyt7QPnQxfEiiBdc2wDolSX9NL
-	 ktApbZ66iBqEhI77Z+xYbOygeB0G9xi5JkeMEYs/FE5AebJO6xdKX95pjVknjMYeCeWj3
-	 A5VssIKA8vzq/5lAuJyTZwHuHqFnRjSg7+Mei5xC04p6W1f50FJ1C1LmAL86dg1qQvw==
+	t=1796325189;
+	b=qK4n9GW1JJ9KUzzzFb7pk7h+0+YOGAdYE/b+LaXIzr2qCctgWTThkxENyRW+F1FP6jZ0
+	 Ql/H7fd7E8w7SegaxYoLrNZoKggVtzYvJe/slqUtWI0lQbKLUMUWWvrZUtvTGfERQyG5T
+	 zMogf4Zs2OSjrcgmVpzRFz0nOhxZwDsKPYxv2+ShAWDuwZ+RBmNnwMk11cgeWZbRKYoKf
+	 BUFV3Dh9adj3tIsGfNlDA+vZqzRHqdOMulZ0oPk2qz5Q5/FxE9xM5MAsYbQJE8+LFBKRZ
+	 99Ir6/lEFlQ87yp98srb/5t6CbeC/WNBwbKqDVqquNmqUCVsXIuqgwwWdAd8e6ZTL6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325189;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=dP1kO3y5Q8ES7pHp9FqNQ+SFhoxJaK3vPVR75nvwF0o=;
-	b=lHcvyNvVecRAv7Tta7orA9/EzTaPsvsuXzdpPLdtZ3NoqN3L6ywGgZyXULpkes+iU2Wj
-	 LLdFsxZ+UKRqJz9uXvUG6joMyCH4e1trEck+pRSGL47wibFf8WEx/BRZUo8KoErOBLfch
-	 NimiGOhfrbgzgekGy/e7MDFhWJpjTCwt0zXyBMm1A18SiogMZErGQf62svkqS15maQSoy
-	 N9goC5jCn+a+dx61faek0VATiYq53s1zdVwByMCoP6vNhhIBgBHjddcRQnDkGLrN2Gw22
-	 EwnhhuS2jKlndcd27R3hPMqe0/u801G2ykQaroFYLzgx8orGu9yLZ0UVZNWc/mCFDnQ==
+	bh=U0jtguS+c3854nBuYffF5tp9fBNqrC4g66z9claSuwg=;
+	b=bVxtKbDaIH9MEf3ViBn13c6ynhU7G2VeqJoURNdzx25Il6M6rrfTO+xo7cO5usD0pmKS
+	 jY3v92agStdKHq1Rrzohc9u5wwtq8lDC4jyWMXdNgvaND7cHrrZuHnZffbLJyXDQCzKG/
+	 QpOzkFO5mX38osoiV9mK7D0Yzv37O/nPrQ+Ax42rcR5LWhPQeo0duh/VOHhZcgHV5a33l
+	 Eq7WopGamOUXUk1OqsPt8VI/0F6geA/DjY7SK3WeL27NTcQRlWIWwRVevlEXhPTmeAA+U
+	 iCRwng0EtdV3oqWS0tsKHgsnHqLVSbiZ/7RBGryUSBUa1VD0f3WbFVih6B3cooaKxGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UJc1f1rC;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vEbnpfcH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A21606A686
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:00:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDA6606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UJc1f1rC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 723FE1F031F4;
-	Thu,  3 Dec 2026 19:00:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vEbnpfcH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4557C1F00A1D;
+	Thu,  3 Dec 2026 19:13:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796324418;
-	bh=dP1kO3y5Q8ES7pHp9FqNQ+SFhoxJaK3vPVR75nvwF0o=;
+	d=linux-foundation.org; s=korg; t=1796325189;
+	bh=U0jtguS+c3854nBuYffF5tp9fBNqrC4g66z9claSuwg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=UJc1f1rCmkTE5ZIA3g1joZZnY44iCpCAxmxtJgkegzJb8LCr2QfDLwgO+ZDfrV7RY
-	 S4F/PyWzyR+aph9vp3WuG0anNkEy6Rv4zbdE4KvZdPWARiXddf8d7qNLzyL7d1OO7R
-	 /KkwC8xnqoCBTBN2RgkD8GlHPAyz9WR5mh4ddFmM=
-Date: Thu, 03 Dec 2026 11:00:18 -0800
+	b=vEbnpfcHzps95hc/nzMQXvSbLk4aad/A+wJ/YemtZFQ7ciqdpCm8FPDoMJ9S2VL1z
+	 0lUQv1ksygb4L6Qx0JOV6RC48eMcTli1+Ce6f5nvREO+XVAIgTT4uElG844w7ZMGkM
+	 1QKSdA+YdJlN1MKaqJtYGtLTzlFAQ/JBdfFeaHHM=
+Date: Thu, 03 Dec 2026 11:13:08 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-21-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-21-db27fd2f71a8@kernel.org>
-Subject: [to-be-updated] rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch removed from -mm tree
-Message-Id: <20261203190018.723FE1F031F4@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-2-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-2-9bbeabb555d2@kernel.org>
+Subject: + mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch added to mm-unstable branch
+Message-Id: <20261203191309.4557C1F00A1D@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,99 +53,144 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The quilt patch titled
-     Subject: RFC: mm/hugetlb_cgroup: charge faults to mm->owner
-has been removed from the -mm tree.  Its filename was
-     rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+The patch titled
+     Subject: mm/hugetlb: restore the reservation if vma_needs_reservation() fails
+has been added to the -mm mm-unstable branch.  Its filename is
+     mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
 
-This patch was dropped because an updated version will be issued
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
+
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: RFC: mm/hugetlb_cgroup: charge faults to mm->owner
-Date: Wed, 25 Nov 2026 23:33:19 +0100
+Subject: mm/hugetlb: restore the reservation if vma_needs_reservation() fails
+Date: Thu, 03 Dec 2026 12:37:25 +0100
 
-We can bypass hugetlb cgroup limits when a kernel thread faults in
-hugetlb pages for a user process: __hugetlb_cgroup_charge_cgroup()
-charges the hugetlb cgroup of current, and kernel threads usually live
-in the root cgroup, which has no limit.
+Patch series "mm/hugetlb: various fixes (2)", v2.
 
-For example, a KVM's async page fault repeats a fault of a vCPU that
-just failed at the limit in a kworker, which then charges the root
-cgroup:
+Most of the new ones are from Sashiko reports, and some found while
+working on them.  Chris reported two more.
 
-    vCPU thread                     kworker
-    ===========                     =======
-    __kvm_mmu_faultin_pfn()
-      hva_to_pfn(), FOLL_NOWAIT
-        hugetlb_alloc_folio()
-          charge fails
-        KVM_PFN_ERR_NEEDS_IO
-      kvm_setup_async_pf()
-                                    async_pf_execute()
-                                      get_user_pages_remote()
-                                        hugetlb_alloc_folio()
-                                          charges the root
+I was able to reproduce and test most of them.
 
-Let's fix it by charging the hugetlb cgroup of mm->owner whenever we
-allocate for an mm, like memcg does. Unlike memcg, which falls back to
-the root cgroup, we fail the charge if the mm has no owner (anymore), as
-we would otherwise bypass the limits again. As mm->owner depends on
-CONFIG_MEMCG, nothing changes without it.
+ - Patch #1: hotfix for v7.4 (already in mm-hotfixes-stable)
+ - Patch #2 - #6: reservation handling fixes
+ - Patch #7 - #11: folio allocation and freeing fixes
+ - Patch #12 - #13: userfaultfd and soft-dirty fixes
+ - Patch #14 - #25: truncation, hole punching, fallocate() and inode fixes
+ - Patch #26 - #30: PMD table sharing and VMA lock fixes
+ - Patch #31 - #33: accounting fixes
+ - Patch #34: a hugetlb cgroup fix
+ - Patch #35: a cleanup / hardening patch
 
-This changes the charged hugetlb cgroup in these scenarios:
 
- (1) Kernel threads that fault on a user mm, such as KVM async page
-     faults, kvm_xen_set_evtchn() in the irqfd work item and
-     iommu_sva_handle_mm(), now charge the cgroup of mm->owner instead
-     of the root cgroup.
- (2) vhost kthread workers, which join the cgroups of the task that
-     created them, now charge the cgroup of mm->owner.
- (3) With cgroup v1, threads of a process that are in different hugetlb
-     cgroups now all charge the cgroup of mm->owner.
- (4) Processes that fault on the mm of another process, such as a
-     userfaultfd monitor (UFFDIO_COPY) or remote GUP through ptrace,
-     /proc/pid/mem or process_vm_writev(), now charge the cgroup of the
-     target's mm->owner instead of their own cgroup.
+This patch (of 34):
 
-... which should just be the right thing to do.
+When we fault in a folio in a shared hugetlb mapping at an index that is
+not reserved yet, for example because the mapping was created with
+MAP_NORESERVE, alloc_hugetlb_folio() is responsible for performing the
+hugetlb reservation for the folio's index in the reserve map.
 
-This has low urgency, as it only affects hugetlb cgroup limits. Let's
-not CC stable, as this might not be particularly easy to backport.
+If something goes wrong before adding the folio to the page cache,
+restore_reserve_on_error() will call vma_needs_reservation(), which can
+fail to allocate a file_region in corner cases.
 
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-21-db27fd2f71a8@kernel.org
-Fixes: 6d76dcf40405 ("hugetlb/cgroup: add charge/uncharge routines for hugetlb cgroup")
+In that case, we will leave the reserve map unchanged and free the folio
+without HPG_restore_reserve. Consequently, nothing backs the reservation.
+The same happens on a min_size= mount if alloc_hugetlb_folio() took the
+reservation from the subpool minimum: the folio then has
+HPG_restore_reserve, but we clear it when vma_needs_reservation() fails.
+
+When we later try again to allocate+populate the page cache, we will
+consume the reservation for that index in the reserve map, although we
+never accounted for a reservation. This will underflow resv_huge_pages
+and the subpool usage.
+
+Reproduced both cases with fault-injection, failing the file_region
+allocation in restore_reserve_on_error() when the first UFFDIO_COPY
+attempt into a MAP_SHARED|MAP_NORESERVE mapping fails:
+
+(1) memfd, after the retry:
+
+	HugePages_Rsvd: 0 -> 18446744073709551615
+
+(2) hugetlbfs mount with min_size=, after unmounting:
+
+	HugePages_Rsvd: 0 -> 18446744073709551615
+
+Let's fix it by setting or keeping HPG_restore_reserve for folios in
+shared mappings in this unlikely error case, such that free_huge_folio()
+will restore the reservation.
+
+Restructure the code to make it at least a little bit easier to
+understand.
+
+This has low urgency, as the file_region allocation is very unlikely to
+fail.
+
+Link: https://lore.kernel.org/20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-2-9bbeabb555d2@kernel.org
+Fixes: 846be08578ed ("mm/hugetlb: expand restore_reserve_on_error functionality")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
+Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
-Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
+Cc: Mina Almasry <almasrymina@google.com>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Mel Gorman <mgorman@suse.de>
 Cc: Hugh Dickins <hughd@google.com>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Dave Airlie <airlied@redhat.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Mel Gorman <mel@csn.ul.ie>
-Cc: Dave McCracken <dave.mccracken@oracle.com>
-Cc: Andy Whitcroft <apw@shadowen.org>
-Cc: Adam Litke <agl@us.ibm.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: James Houghton <jthoughton@google.com>
-Cc: Yang Shi <shy828301@gmail.com>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Jann Horn <jannh@google.com>
+Cc: Guillaume Morin <guillaume@morinfr.org>
+Cc: Yang Shi <shy828301@gmail.com>
+Cc: James Houghton <jthoughton@google.com>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Sasha Levin <sashal@kernel.org>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Hongbo Li <lihongbo22@huawei.com>
 Cc: Gregory Price <gourry@gourry.net>
 Cc: Zi Yan <ziy@nvidia.com>
 Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
@@ -154,166 +199,75 @@ Cc: Ying Huang <ying.huang@linux.alibaba.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Byungchul Park <byungchul@sk.com>
 Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Wanpeng Li <liwanp@linux.vnet.ibm.com>
 Cc: Andi Kleen <ak@linux.intel.com>
-Cc: Kenneth W Chen <kenneth.w.chen@intel.com>
-Cc: Michal Hocko <mhocko@suse.com>
 Cc: David Rientjes <rientjes@google.com>
-Cc: Joern Engel <joern@logfs.org>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Aneesh Kumar K.V <aneesh.kumar@linux.vnet.ibm.com>
-Cc: KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Sasha Levin <sasha.levin@oracle.com>
-Cc: Guillaume Morin <guillaume@morinfr.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: luojiajun <luojiajun3@huawei.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
+Cc: Joern Engel <joern@lazybastard.org>
+Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: <stable@vger.kernel.org>
 
- include/linux/hugetlb_cgroup.h |   10 +++++-----
- mm/hugetlb.c                   |   11 ++++++-----
- mm/hugetlb_cgroup.c            |   30 +++++++++++++++++++++++-------
- 3 files changed, 34 insertions(+), 17 deletions(-)
+ mm/hugetlb.c |   39 ++++++++++++++++++++-------------------
+ 1 file changed, 20 insertions(+), 19 deletions(-)
 
---- a/include/linux/hugetlb_cgroup.h~rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner
-+++ a/include/linux/hugetlb_cgroup.h
-@@ -139,9 +139,9 @@ static inline void resv_map_put_hugetlb_
- }
- 
- extern int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
--					struct hugetlb_cgroup **ptr);
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
- extern int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
--					     struct hugetlb_cgroup **ptr);
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr);
- extern void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
- 					 struct hugetlb_cgroup *h_cg,
- 					 struct folio *folio);
-@@ -225,14 +225,14 @@ static inline void resv_map_put_hugetlb_
- }
- 
- static inline int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
--					       struct hugetlb_cgroup **ptr)
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
- {
- 	return 0;
- }
- 
- static inline int hugetlb_cgroup_charge_cgroup_rsvd(int idx,
--						    unsigned long nr_pages,
--						    struct hugetlb_cgroup **ptr)
-+		unsigned long nr_pages, struct mm_struct *mm,
-+		struct hugetlb_cgroup **ptr)
- {
- 	return 0;
- }
---- a/mm/hugetlb.c~rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner
+--- a/mm/hugetlb.c~mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails
 +++ a/mm/hugetlb.c
-@@ -2305,7 +2305,7 @@ struct folio *alloc_hugetlb_folio_reserv
- 	int idx = hstate_index(h);
- 	int ret;
- 
--	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg))
-+	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, NULL, &h_cg))
- 		return NULL;
- 
- 	spin_lock_irq(&hugetlb_lock);
-@@ -3002,7 +3002,8 @@ void wait_for_freed_hugetlb_folios(void)
-  * hugetlb_alloc_folio - Allocate a hugetlb folio.
-  * @h: Hugetlb state control block.
-  * @mpoli: Interpreted memory policy to use for allocation.
-- * @mm: Memory descriptor of the allocation target.
-+ * @mm: Memory descriptor of the allocation target. With CONFIG_MEMCG, the
-+ *      hugetlb cgroup of the owner of @mm is charged.
-  * @alloc_flags: Flags controlling the allocation behavior.
-  *
-  * Allocates a hugetlb folio and handles cgroup charging and global hstate
-@@ -3028,10 +3029,10 @@ struct folio *hugetlb_alloc_folio(struct
- 	int ret;
- 
- 	if (charge_hugetlb_cgroup_rsvd &&
--	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, &h_cg_rsvd))
-+	    hugetlb_cgroup_charge_cgroup_rsvd(idx, nr_pages, mm, &h_cg_rsvd))
- 		return ERR_PTR(-ENOSPC);
- 
--	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg)) {
-+	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, &h_cg)) {
- 		ret = -ENOSPC;
- 		goto err_uncharge_hugetlb_cgroup_rsvd;
- 	}
-@@ -6988,7 +6989,7 @@ retry:
- 	}
- 
- 	err = hugetlb_cgroup_charge_cgroup_rsvd(hstate_index(h),
--				chg * pages_per_huge_page(h), &h_cg);
-+						chg * pages_per_huge_page(h), NULL, &h_cg);
- 	if (err < 0)
- 		goto out_err;
- 
---- a/mm/hugetlb_cgroup.c~rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner
-+++ a/mm/hugetlb_cgroup.c
-@@ -281,9 +281,20 @@ static inline void hugetlb_event(struct
- 		 !hugetlb_cgroup_is_root(hugetlb));
- }
- 
-+static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
-+{
-+	struct task_struct *task = current;
-+
-+#ifdef CONFIG_MEMCG
-+	/* Like memcg, charge the owner of the mm we allocate for. */
-+	if (mm)
-+		task = rcu_dereference(mm->owner);
-+#endif
-+	return task ? hugetlb_cgroup_from_task(task) : NULL;
-+}
-+
- static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
--					  struct hugetlb_cgroup **ptr,
--					  bool rsvd)
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr, bool rsvd)
+@@ -2732,21 +2732,27 @@ void restore_reserve_on_error(struct hst
  {
- 	int ret = 0;
- 	struct page_counter *counter;
-@@ -293,7 +304,12 @@ static int __hugetlb_cgroup_charge_cgrou
- 		goto done;
- again:
- 	rcu_read_lock();
--	h_cg = hugetlb_cgroup_from_task(current);
-+	h_cg = hugetlb_cgroup_from_mm(mm);
-+	if (!h_cg) {
-+		rcu_read_unlock();
-+		ret = -ENOMEM;
-+		goto done;
+ 	long rc = vma_needs_reservation(h, vma, address);
+ 
+-	if (folio_test_hugetlb_restore_reserve(folio)) {
+-		if (unlikely(rc < 0))
+-			/*
+-			 * Rare out of memory condition in reserve map
+-			 * manipulation.  Clear hugetlb_restore_reserve so
+-			 * that global reserve count will not be incremented
+-			 * by free_huge_folio.  This will make it appear
+-			 * as though the reservation for this folio was
+-			 * consumed.  This may prevent the task from
+-			 * faulting in the folio at a later time.  This
+-			 * is better than inconsistent global huge page
+-			 * accounting of reserve counts.
+-			 */
++	if (unlikely(rc < 0)) {
++		/*
++		 * Rare out of memory condition in reserve map manipulation.
++		 *
++		 * In shared mappings, the reserve map has the reservation for
++		 * this index, so let folio freeing code restore it.
++		 *
++		 * Otherwise, don't restore the reservation, making it appear
++		 * as though it was consumed. This may prevent the task from
++		 * faulting in the folio at a later time, but is better than
++		 * inconsistent global huge page accounting of reserve counts.
++		 */
++		if (vma->vm_flags & VM_MAYSHARE)
++			folio_set_hugetlb_restore_reserve(folio);
++		else
+ 			folio_clear_hugetlb_restore_reserve(folio);
+-		else if (rc)
++		return;
 +	}
- 	if (!css_tryget(&h_cg->css)) {
- 		rcu_read_unlock();
- 		goto again;
-@@ -318,15 +334,15 @@ done:
- }
- 
- int hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
--				 struct hugetlb_cgroup **ptr)
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
- {
--	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, false);
-+	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, false);
- }
- 
- int hugetlb_cgroup_charge_cgroup_rsvd(int idx, unsigned long nr_pages,
--				      struct hugetlb_cgroup **ptr)
-+		struct mm_struct *mm, struct hugetlb_cgroup **ptr)
- {
--	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, ptr, true);
-+	return __hugetlb_cgroup_charge_cgroup(idx, nr_pages, mm, ptr, true);
- }
- 
- /* Should be called with hugetlb_lock held */
++
++	if (folio_test_hugetlb_restore_reserve(folio)) {
++		if (rc)
+ 			(void)vma_add_reservation(h, vma, address);
+ 		else
+ 			vma_end_reservation(h, vma, address);
+@@ -2771,11 +2777,6 @@ void restore_reserve_on_error(struct hst
+ 				 * on a subsequent allocation.
+ 				 */
+ 				folio_set_hugetlb_restore_reserve(folio);
+-		} else if (rc < 0) {
+-			/*
+-			 * Region cache allocation can fail even if an entry exists.
+-			 * Leave the flag and reserve map unchanged.
+-			 */
+ 		} else {
+ 			/*
+ 			 * No reservation present, do nothing
 _
 
 Patches currently in -mm which might be from david@kernel.org are
@@ -332,5 +286,30 @@ mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
 mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
 mm-userfaultfd-reject-dax-mappings.patch
 mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
-a.patch
+mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
+mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
+mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
+mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
+mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
+mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
+mm-memfd-mark-new-hugetlb-folios-migratable.patch
+mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
+mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch
+mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
+fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+hugetlbfs-fix-integer-overflow-when-punching-holes.patch
+hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
+hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
+hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
+hugetlbfs-dont-skip-private-vmas-when-unmapping-on-truncation.patch
+mm-hugetlb-serialize-private-faults-with-truncation.patch
+mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
+hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
+mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
+mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 
