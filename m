@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328879;
-	b=xTChF7KgwmYF4qYKZbOL+ix6JMs2Ddo6vvVXl2iBuG7e7Q1yvqvV02ioIRGau7eN4zxs
-	 vKKMy6BQv549GMU/FnogL2LK/+ej3VbtnDf+JSDOvdSfMZyFpGIyq4ESfa5n4veGEir7+
-	 WPlxFRzzjyIMnx+FuHZpj/XmXmqdBG9IwUyV31UCTYrEO6QV5Nw+mRe67yMaLhgU2iOcj
-	 LBx9nrCc+zQojq97nmYLqj1z5xlG9CIiaUedkpinCATwCV8LygWLLBPmhY2ibf31l2sxz
-	 ESL+BQ8B3wFkWYJmA4H+utZdQoGaGIyG1prX/ayEMHmkW7OljwpfV8I/EKYa5l3achg==
+	t=1796333408;
+	b=hGDEbNQfXQeazN0ZXJ7ymrrRnvgcWvumbi1KzJKfqMaGJKeffpQL+LRQTIMW9grCKWCX
+	 tD6lkO/SC905DINDeGT1kuRppYIf+m8iQXqWGH2D8ocJah2/nzXr1LvAiLfhcbXrABEun
+	 btijbo0R96S25xgmL53HAprnmLexvzQAtSRVl5ceRqCYB+FRaHRxpeF0bjK1K+NS6n7qt
+	 xlmPtpDwoh7lbU8b02xsFkt5NBNqurWWp4tzhJLiACKH8fOLFqhBnPzDz/3LoIb2aGOQT
+	 hrKMbapdEHdEOM5RsxoccuvTRzxzswgkLIQID5X0gH1nGROPvacml7uwGVhb7/PyOpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333408;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=vRNnsiZy9TQ3ZKaKWAHkW3mHVe1ij3LQBVqWWeWm3ZY=;
-	b=ZpSrYvuVqfZEz/0G5LUgaVAalp8Fzb2ORrR1qMBvv6dQ3PgDgi+gdFv0qLM+CK4PbUoE
-	 +2xZZu9jr4HNquU8ORR+ouAdHtW1aK8vSQlXFgTAkm3CLx76frA9/92zb/3t4/7T/jSGg
-	 +fBQGrgBO3mH2Zy+GV7UD0Er51dYvYEJM4wM6fqVQGtOhAkXf4Sz8PcdjSM4C+tM4Vs8K
-	 iTHI6YBQ5d7ujpS+/lrimUHiFyYScB7kkIJ4Ek1OMmuOu4xACjJZnWEeB+pLAti14mU3q
-	 WYXRUlUgPv4JXWeAKj8MDuTkpmVaDGdNYbxWgifsvUIthDodzgtw1YE2VXe0CqrH4cg==
+	bh=ZkKMDeamFmoShGi8mcZmWwACgMPppS6U04HVb+fpWm0=;
+	b=2HZHtBJYo6CrGe61DVTl1zXqzM2lDpHu5TNgZZZKh9t/4IbCCdE4bGM2DknvqvXY9Nu8
+	 kiuFishkcC5AVNJMzJW/SmQ3cI7daCWwlVLXOSAJzO1OFcAfchxvl02VlkghycvlYbMI0
+	 ST2aB2phsx06ZJZ3+IML3MJrOHl9mS3jz5SKRqPMkJGv+2JsOiBqR4f5pR+woyik0+Nix
+	 Ab1PjwnlOPUhGreweClWUSQwU6QSAw63IdFH5v/xmtLKNsdqlXrHTo49MLZ8LGeTUAXiR
+	 Hue3bdWyp5Ig2KO+U1ThjDHBgZ1qBCgJIVL/GKwf+i0ZtpzxRYrRZ3SNnxE0l1HStbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BNaXlkqN;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aZyfqYYP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72B04606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 20:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E2F606A334
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 21:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BNaXlkqN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CCFC1F000CE;
-	Thu,  3 Dec 2026 20:14:39 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aZyfqYYP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 314321F000C2;
+	Thu,  3 Dec 2026 21:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796328879;
-	bh=vRNnsiZy9TQ3ZKaKWAHkW3mHVe1ij3LQBVqWWeWm3ZY=;
+	d=linux-foundation.org; s=korg; t=1796333408;
+	bh=ZkKMDeamFmoShGi8mcZmWwACgMPppS6U04HVb+fpWm0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=BNaXlkqN5YSZ6wrP5Nd41cTOVYff/AwHQQRir3N55RpfdZzUpH/xaAv3hJX+k9HhF
-	 1fXvRUWF47miHSO+p2Wdw/TDRMnj+Ntqn92pgdGxG0/M/grdJiLYbb9RUg20y/2fIH
-	 Hn1q/FFGBu2yRgMFHfqJKaUBYPoAT7KGpNV99+jo=
-Date: Thu, 03 Dec 2026 12:14:38 -0800
-To: mm-commits@vger.kernel.org,youngjun.park@lge.com,yosry@kernel.org,
-	shikemeng@huaweicloud.com,shakeel.butt@linux.dev,rkeilty@meta.com,
-	riel@surriel.com,nphamcs@gmail.com,kasong@tencent.com,hughd@google.com,
-	hannes@cmpxchg.org,dgreid@meta.com,david@kernel.org,chrisl@kernel.org,
-	chengming.zhou@linux.dev,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,atish.patra@linux.dev,alex@ghiti.fr,usama.arif@linux.dev,
+	b=aZyfqYYPT/6s5BahlpCojIALM0V7wWgHa9a/AUMynUieLIFy1VMNtfNAJ3s8GEXEs
+	 7qqC9ZTyaePqoEJNdnUXHVyz5a1jLIuEJpSyq7nocKVuMhWsIVZhTAft21VM9BnXr6
+	 4crGHs0hvSST28TJlh6Is7V1YG+gUJpCvuIJIs5A=
+Date: Thu, 03 Dec 2026 13:30:07 -0800
+To: mm-commits@vger.kernel.org,rafael@kernel.org,pmladek@suse.com,
+	oleg@redhat.com,jcmvbkbc@gmail.com,dmitry.osipenko@collabora.com,
+	chris@zankel.net,afd@ti.com,bradley.morgan@linux.dev,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203180253.2129141-1-usama.arif@linux.dev>
-References: <20261203180253.2129141-1-usama.arif@linux.dev>
-Subject: + mm-shmem-bypass-swap-readahead-for-zswap.patch added to mm-unstable branch
-Message-Id: <20261203201439.2CCFC1F000CE@smtp.kernel.org>
+In-Reply-To: <20261126214754.3630965-2-bradley.morgan@linux.dev>
+References: <20261126214754.3630965-2-bradley.morgan@linux.dev>
+Subject: + reboot-fix-platform-sys_off-handler-reuse-with-null-cb_data.patch added to mm-nonmm-unstable branch
+Message-Id: <20261203213008.314321F000C2@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,14 +57,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/shmem: bypass swap readahead for zswap
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-shmem-bypass-swap-readahead-for-zswap.patch
+     Subject: reboot: fix platform sys_off handler reuse with NULL cb_data
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     reboot-fix-platform-sys_off-handler-reuse-with-null-cb_data.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-shmem-bypass-swap-readahead-for-zswap.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/reboot-fix-platform-sys_off-handler-reuse-with-null-cb_data.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -83,78 +80,152 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Usama Arif <usama.arif@linux.dev>
-Subject: mm/shmem: bypass swap readahead for zswap
-Date: Thu,  3 Dec 2026 10:02:53 -0800
+From: Bradley Morgan <bradley.morgan@linux.dev>
+Subject: reboot: fix platform sys_off handler reuse with NULL cb_data
+Date: Thu, 26 Nov 2026 21:47:53 +0000
 
-Commit 7ed825f0f766 ("mm: bypass swap readahead for zswap") made
-do_swap_page() skip readahead for zswap entries, but shmem_swapin_folio()
-still only skips it for SWP_SYNCHRONOUS_IO devices.
+Patch series "Fix a few snafus in the reboot code".
 
-zswap decompresses in the faulting task, so readahead has no I/O to
-overlap and only slows the fault down.  And since zswap loads are
-exclusive, pages read ahead but never used stay uncompressed in memory
-until reclaim compresses them again.
+In reboot, i have found a few small snafus which i have fixed,
 
-Use swap_entry_synchronous() in shmem_swapin_folio(), like do_swap_page().
-zswap entries then take the SWP_SYNCHRONOUS_IO path, which already uses
-order-0 folios once zswap has been enabled.  Entries on the backing device
-keep cluster readahead.
+Patch 1 fixes a small snafu in platform_sys_off_handler, where **IF** a
+caller passes NULL for cb_data, a second SYS_OFF_PRIO_PLATFORM
+registration thinks that platform_sys_off_handler is still free, hence, it
+reuses the **SAME** struct, then links the same notifier_block into two
+lists at once...
 
-On productions hosts that run VM workloads backed by shmem guest memory
-with memfds and swaps only to zswap, about a third of shmem readahead
-pages were never used.  In a QEMU guest with a 2 GB memfd in zswap and
-page-cluster=3, faulting in 10% of it left 36 MiB in the swap cache before
-this change and none after.  The memcg grew 24 MiB less and the faults
-took 12% less time.
+Patch 2 also fixes a snafu, where do_kernel_power_off() registers a
+pm_power_off quickly, and then ends up allocating with GFP_KERNEL or
+calling synchronize_rcu() with interrupts off and other CPUs stopped.
 
-Link: https://patch.msgid.link/20261203180253.2129141-1-usama.arif@linux.dev
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
+
+This patch (of 2):
+
+In alloc_sys_off_handler(), the check for whether the static
+platform_sys_off_handler is already in use checks handler->cb_data,
+which is a weird assumption since cb_data is optional and callers can
+just pass NULL. If a caller registers at SYS_OFF_PRIO_PLATFORM with
+NULL cb_data, a second SYS_OFF_PRIO_PLATFORM registration gets the same
+struct back, overwrites its fields, and links the same notifier_block
+into another chain while it is still on the first one. For example, on
+xtensa ISS platform_setup() registers iss_restart and iss_power_off
+this way, so restarting calls iss_power_off() instead and splices the
+two lists together if any lower priority poweroff handler is around.
+
+To fix this, resolve the mode and list first, keep one static handler
+per mode in platform_sys_off_handlers[], and check handler->list instead
+of handler->cb_data so a NULL cb_data cannot slip past -EBUSY.
+
+Link: https://lore.kernel.org/20261126214754.3630965-1-bradley.morgan@linux.dev
+Link: https://patch.msgid.link/20261126214754.3630965-2-bradley.morgan@linux.dev
+Fixes: 587b9bfe0668 ("kernel/reboot: Use static handler for register_platform_power_off()")
+Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Yosry Ahmed <yosry@kernel.org>
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Chengming Zhou <chengming.zhou@linux.dev>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: <rkeilty@meta.com>
-Cc: <atish.patra@linux.dev>
-Cc: <dgreid@meta.com>
+Cc: Rafael J . Wysocki <rafael@kernel.org>
+Cc: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+Cc: Max Filippov <jcmvbkbc@gmail.com>
+Cc: Chris Zankel <chris@zankel.net>
+Cc: Andrew Davis <afd@ti.com>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Petr Mladek <pmladek@suse.com>
 
- mm/shmem.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/reboot.c |   40 ++++++++++++++++++++++++----------------
+ 1 file changed, 24 insertions(+), 16 deletions(-)
 
---- a/mm/shmem.c~mm-shmem-bypass-swap-readahead-for-zswap
-+++ a/mm/shmem.c
-@@ -2570,8 +2570,8 @@ static int shmem_swapin_folio(struct ino
- 	/* Look it up and read it in.. */
- 	folio = swap_cache_get_folio(swap);
- 	if (!folio) {
--		if (data_race(si->flags & SWP_SYNCHRONOUS_IO)) {
--			/* Direct swapin skipping swap cache & readahead */
-+		if (swap_entry_synchronous(si, swap)) {
-+			/* Skip readahead: synchronous device or zswap */
- 			folio = shmem_swap_alloc_folio(inode, vmf, index,
- 						       swap, order, gfp);
- 		} else {
+--- a/kernel/reboot.c~reboot-fix-platform-sys_off-handler-reuse-with-null-cb_data
++++ a/kernel/reboot.c
+@@ -363,9 +363,11 @@ static int sys_off_notify(struct notifie
+ 	return handler->sys_off_cb(&data);
+ }
+ 
+-static struct sys_off_handler platform_sys_off_handler;
++static struct sys_off_handler
++	platform_sys_off_handlers[SYS_OFF_MODE_RESTART + 1];
+ 
+-static struct sys_off_handler *alloc_sys_off_handler(int priority)
++static struct sys_off_handler *alloc_sys_off_handler(enum sys_off_mode mode,
++						     int priority)
+ {
+ 	struct sys_off_handler *handler;
+ 	gfp_t flags;
+@@ -375,8 +377,8 @@ static struct sys_off_handler *alloc_sys
+ 	 * at the early boot time because memory allocator isn't available yet.
+ 	 */
+ 	if (priority == SYS_OFF_PRIO_PLATFORM) {
+-		handler = &platform_sys_off_handler;
+-		if (handler->cb_data)
++		handler = &platform_sys_off_handlers[mode];
++		if (handler->list)
+ 			return ERR_PTR(-EBUSY);
+ 	} else {
+ 		if (system_state > SYSTEM_RUNNING)
+@@ -394,7 +396,9 @@ static struct sys_off_handler *alloc_sys
+ 
+ static void free_sys_off_handler(struct sys_off_handler *handler)
+ {
+-	if (handler == &platform_sys_off_handler)
++	if (handler >= platform_sys_off_handlers &&
++	    handler < platform_sys_off_handlers +
++		      ARRAY_SIZE(platform_sys_off_handlers))
+ 		memset(handler, 0, sizeof(*handler));
+ 	else
+ 		kfree(handler);
+@@ -428,36 +432,40 @@ register_sys_off_handler(enum sys_off_mo
+ 			 void *cb_data)
+ {
+ 	struct sys_off_handler *handler;
++	bool blocking = false;
++	void *list;
+ 	int err;
+ 
+-	handler = alloc_sys_off_handler(priority);
+-	if (IS_ERR(handler))
+-		return handler;
+-
+ 	switch (mode) {
+ 	case SYS_OFF_MODE_POWER_OFF_PREPARE:
+-		handler->list = &power_off_prep_handler_list;
+-		handler->blocking = true;
++		list = &power_off_prep_handler_list;
++		blocking = true;
+ 		break;
+ 
+ 	case SYS_OFF_MODE_POWER_OFF:
+-		handler->list = &power_off_handler_list;
++		list = &power_off_handler_list;
+ 		break;
+ 
+ 	case SYS_OFF_MODE_RESTART_PREPARE:
+-		handler->list = &restart_prep_handler_list;
+-		handler->blocking = true;
++		list = &restart_prep_handler_list;
++		blocking = true;
+ 		break;
+ 
+ 	case SYS_OFF_MODE_RESTART:
+-		handler->list = &restart_handler_list;
++		list = &restart_handler_list;
+ 		break;
+ 
+ 	default:
+-		free_sys_off_handler(handler);
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
++	handler = alloc_sys_off_handler(mode, priority);
++	if (IS_ERR(handler))
++		return handler;
++
++	handler->list = list;
++	handler->blocking = blocking;
++
+ 	handler->nb.notifier_call = sys_off_notify;
+ 	handler->nb.priority = priority;
+ 	handler->sys_off_cb = callback;
 _
 
-Patches currently in -mm which might be from usama.arif@linux.dev are
+Patches currently in -mm which might be from bradley.morgan@linux.dev are
 
-mm-zswap-use-separate-compression-and-decompression-requests.patch
-mm-zswap-use-stack-requests-for-synchronous-decompression.patch
-mm-shmem-bypass-swap-readahead-for-zswap.patch
-fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch
-fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps.patch
-fs-proc-task_mmu-account-device-private-pmds-as-present-in-smaps.patch
+reboot-fix-platform-sys_off-handler-reuse-with-null-cb_data.patch
+reboot-register-legacy-pm_power_off-once-at-boot.patch
 
