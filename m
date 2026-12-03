@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323487;
-	b=SrfBY2t/y8h+bypkaF02ywdQjd6lCaBxidIcgfWLUuDiuJO6y1l9if3AWObXpkc96Ms0
-	 bygGUrLpB/Zq7iE81/7JSJA3Mu3K/itTRztDsyMYdPTCUBrk8Nnn45Dshdda9B5aouiUC
-	 6QJz2f7hUPEr3cFSVd/IMGO1OKW4qYSQUfzGpzb6lwIihzUgAocD60trFmirw4dsZIfa+
-	 FCHPeG9PGiRnsGAnyGQa66SCm3UKDtCmQfecXJ+UcwX/fa8/nmNUX71k1R24dDxDQVWHa
-	 H2upoSlc193lL35xFI9ykw7tK7C6bwdRvJ//Z2USoQ7mYGSZ9GkyskAxOC9b8+keNQg==
+	t=1796324387;
+	b=LSu3FSXofKY53P9OX/4jLrA25swcd2z4i1G5XC2gJhgE9dI6Djx50Wbjy7gigSpfyXdy
+	 mWJLkB3NjVf1PGRxC/zJ7xI0BXEb32hMOb8GxY0oYMVlYMS+Qssp8Z7P0xGvC4EZwBx8Z
+	 YAeO00K7GpkXuakOuudh9j3jo0/Quzdkf5aXY5QlHjPLgVVStAN/MBBXVlXhklgG7zoYA
+	 DAMUBvmaG6efhrRAD1jMN0JnKYy2G0Q4fWTrCixHlYqo2qoIWlLKeUJ+vPqfTFAhyIj2V
+	 nixZ67jOe2sRCxnPhaHl8lArF8PE6CK/NGHfq0eZVGGJO14itO1oYMicEG4RL6GFVPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324387;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=XZnjhR1OCgvzWvLlyROJschfY/zXWRuOIIslemH7rOo=;
-	b=gZCPY94kfSMcOwdU3LAnn1V1NW6IrcjzgGdWZPa2dxgk1vL2qrDjt8yC91h8HtmkEHqu
-	 jv1Sg6yfGtg59oQTD3yswrsj3SDq0bJ4HHClBUcqMNlDKrrPtOC7VH+ge+/Hz3ta+nHSn
-	 PFB5ddNrytnNkBoFDu8q9DPsizG1jxq+WkWvLhoNhkLqKx9XcZ7Z3cvljFnJrLUzFSqtJ
-	 lfoTsF4wYRB1H8wjkEGgO7inMl/9hRwUdbcFJeG41o8eI/XM6UHWn8sCgtHoclkSH5GW1
-	 qCYJXxXr49YJXPjX4JEdP1QAAIzHxQ5BLmaLGNxr7J4S3YGRe/xpxeBmPzpQ9eYchsw==
+	bh=v289YDJMzmclA+HbiWlQ4OiBBthRkx+Bjn9PhrGtwFE=;
+	b=SUSd2/3vaJ42JRyXo6e5rMkHdu/muIqKW4mocuDrTzUURefcMhhaKPvRybAxOjJvOo0P
+	 356LkTDzLlz75xPCTw2LDAGvAAmNzvSq9qydmgfnVZ0EUSj3s+/NCg2UCEmx0tXzWEr5V
+	 j2ZTMDY9r/A+McucswjT+/K2iC681gY36ci60CDPeqvlQFi+oQydkuEmABPKacQJa9lw+
+	 ofIbTH/2W9YGKILwJVoM9Fcb4EeCMkhT12yyYqHE1AUcsD+sI+fLYVLDq7FYdT3bYZbNn
+	 8eSQxl2apUNnZ9y85xpFxNjv1NWLGrfdFqRSbbxFp94Ndh5bzwl7BAybJf3iJ3wPsvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vKGErf8j;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DvTZHyqB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51588606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD3A3606A322
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 18:59:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vKGErf8j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126F81F000C1;
-	Thu,  3 Dec 2026 18:44:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DvTZHyqB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AC5B1F000C1;
+	Thu,  3 Dec 2026 18:59:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796323487;
-	bh=XZnjhR1OCgvzWvLlyROJschfY/zXWRuOIIslemH7rOo=;
+	d=linux-foundation.org; s=korg; t=1796324387;
+	bh=v289YDJMzmclA+HbiWlQ4OiBBthRkx+Bjn9PhrGtwFE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=vKGErf8jF0ZtgfgfyxdSMu5Gq+je/kmLJgrTqJ+GA+FqijzBkYBjiVBnpATNji38+
-	 8ftW2ASKZQmdB+auYV+g3vyEQvhs+cFTcUGapi+eN6Fs9gFmgdqw+a41RVNGxVSyiZ
-	 likWz2jzUggPeL4S9DvFbDy6IG9bxBtW26FfRJVY=
-Date: Thu, 03 Dec 2026 10:44:46 -0800
-To: mm-commits@vger.kernel.org,jm5905938@gmail.com,sj@kernel.org,
-	akpm@linux-foundation.org
+	b=DvTZHyqBF82He+yanvl3flDAVSIsJb3rdFPSbpD8e8qwPACUP9YJ8UjGUq3BPe48N
+	 xWK6QKM5QAPGPlM/O7/Trm6xJxLt8une886pgiEMaGcYaYHuZqlJ9U7dFOkT1ZDrME
+	 +0rS/idGxfc+wMfw75hk2HDZDoug/znLAn5qavaE=
+Date: Thu, 03 Dec 2026 10:59:46 -0800
+To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203151352.731319-3-sj@kernel.org>
-References: <20261203151352.731319-3-sj@kernel.org>
-Subject: + mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch added to mm-new branch
-Message-Id: <20261203184447.126F81F000C1@smtp.kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-2-db27fd2f71a8@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-2-db27fd2f71a8@kernel.org>
+Subject: [to-be-updated] mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch removed from -mm tree
+Message-Id: <20261203185947.2AC5B1F000C1@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,182 +53,160 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
-has been added to the -mm mm-new branch.  Its filename is
-     mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch
+The quilt patch titled
+     Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
+has been removed from the -mm tree.  Its filename was
+     mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch
-
-This patch will later appear in the mm-new branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
-Date: Thu, 03 Dec 2026 07:13:51 -0800
+From: Chris Mason <mason@kernel.org>
+Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
+Date: Wed, 25 Nov 2026 23:33:00 +0100
 
-DAMOS finds memory that is eligible to apply the action, using DAMOS
-core filters and target access pattern.  If the total amount of the
-eligible memory is larger than DAMOS quota, DAMOS selects memory to
-apply the action based on their relative hotness and the action type.
-For migrate_hot action, hotter regions are selected.  For migrate_cold
-action, colder regions are selected.
+Patch series "mm/hugetlb: various fixes (2)".
 
-The hotness is calculated using the age and the access frequency.  The
-frequency is counted by the traditional access monitoring and saved in
-damon_region->nr_accesses.  When DAMON is configured with data attribute
-probes and probe weights, it runs in attributes-only monitoring mode. In
-the mode, the traditional access monitoring is skipped and therefore the
-access frequency counter is not updated.  If the mode is enabled at
-runtime, the counter would have a stale value for the remaining
-aggregation interval.  Though the counter will eventually be reset after
-the aggregation interval.
+Some more hugetlb fixes, this time not as horrible and confusing stuff as
+last time:
 
-Assuming the counter values are zero for the above mentioned reason, the
-prioritization logic will show all regions as having zero access
-frequency.  For actions that prefer hot regions such as migrate_hot,
-regions of shorter age will be prioritized.  For actions that prefer
-cold regions such as migrate_cold and pageout, regions of longer age
-will be prioritized.  No real access frequency or the attributes
-monitoring results are considered.  It is only chaotic and useless.  It
-could be even more chaotic if the counters have stale values.
+ - Patch #1 - #17: a bunch of non-urgent fixes
+ - Patch #18 - #19: two related improvements
+ - Patch #21: an RFC for a hugetlb cgroup fix
 
-In the attribute-only mode, probe hits weighted sum plays the role that
-is similar to that of the traditional access frequency.  The adaptive
-region adjustment logic uses it in the attributes only mode.  Do the
-same for the DAMOS quota region prioritization purpose hotness
-calculation.  Replace the access frequency with the probe hits weighted
-sum for the hotness calculation in the mode.
 
-Link: https://patch.msgid.link/20261203151352.731319-3-sj@kernel.org
-Signed-off-by: SJ Park <sj@kernel.org>
+This patch (of 19):
+
+Folios that span more bytes than can fit into an unsigned integer (e.g.,
+16 GiB folios on arm64) are problematic with UFFDIO_COPY: the result
+from copy_folio_from_user() can be truncated, possibly indicating
+success instead of an error.
+
+We will then continue with the folio that has stale data, and make it
+accessible to user space.
+
+For example, if copy_folio_from_user() fails such that the number of
+bytes not copied is a multiple of 4 GiB, we'll get an effective ret ==
+0.
+
+Let's fix it by simply testing the return value directly.
+
+This has medium urgency, as it's an information leak.
+
+[david@kernel.org: cleanup code and description]
+Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-2-db27fd2f71a8@kernel.org
+Fixes: 8fb5debc5fcd ("userfaultfd: hugetlbfs: add hugetlb_mcopy_atomic_pte for userfaultfd support")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Aveline Noir <jm5905938@gmail.com>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Mel Gorman <mel@csn.ul.ie>
+Cc: Dave McCracken <dave.mccracken@oracle.com>
+Cc: Andy Whitcroft <apw@shadowen.org>
+Cc: Adam Litke <agl@us.ibm.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: James Houghton <jthoughton@google.com>
+Cc: Yang Shi <shy828301@gmail.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Rakie Kim <rakie.kim@sk.com>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Wanpeng Li <liwanp@linux.vnet.ibm.com>
+Cc: Andi Kleen <ak@linux.intel.com>
+Cc: Kenneth W Chen <kenneth.w.chen@intel.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: David Rientjes <rientjes@google.com>
+Cc: Joern Engel <joern@logfs.org>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Aneesh Kumar K.V <aneesh.kumar@linux.vnet.ibm.com>
+Cc: KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Sasha Levin <sasha.levin@oracle.com>
+Cc: Guillaume Morin <guillaume@morinfr.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: luojiajun <luojiajun3@huawei.com>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Daehyeon Ko <4ncienth@gmail.com>
+Cc: Ackerley Tng <ackerleytng@google.com>
+Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: <stable@vger.kernel.org>
 
- mm/damon/ops-common.c |   23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ mm/hugetlb.c |    5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
---- a/mm/damon/ops-common.c~mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score
-+++ a/mm/damon/ops-common.c
-@@ -165,6 +165,25 @@ void damon_hugetlb_mkold(pte_t *pte, str
- #define DAMON_MAX_SUBSCORE	(100)
- #define DAMON_MAX_AGE_IN_LOG	(32)
+--- a/mm/hugetlb.c~mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy
++++ a/mm/hugetlb.c
+@@ -6545,11 +6545,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+ 			goto out;
+ 		}
  
-+static int damon_freq_subscore(struct damon_ctx *c,
-+		struct damon_region *r)
-+{
-+	unsigned int num, denom, samples_per_aggr;
-+	struct damon_probe *p;
-+
-+	samples_per_aggr = damon_nr_samples_per_aggr(&c->attrs);
-+	if (damon_has_probe_weights(c)) {
-+		num = damon_probe_hits_wsum(r, false, true, c);
-+		denom = 0;
-+		damon_for_each_probe(p, c)
-+			denom += samples_per_aggr * p->weight;
-+	} else {
-+		num = damon_nr_accesses_mvsum(r, c);
-+		denom = samples_per_aggr;
-+	}
-+	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
-+}
-+
- int damon_hot_score(struct damon_ctx *c, struct damon_region *r,
- 			struct damos *s)
- {
-@@ -175,9 +194,7 @@ int damon_hot_score(struct damon_ctx *c,
- 	unsigned int age_weight = s->quota.weight_age;
- 	int hotness;
- 
--	freq_subscore = mult_frac(damon_nr_accesses_mvsum(r, c),
--			DAMON_MAX_SUBSCORE,
--			damon_nr_samples_per_aggr(&c->attrs));
-+	freq_subscore = damon_freq_subscore(c, r);
- 
- 	age_in_sec = div_u64((u64)r->age * c->attrs.aggr_interval,
- 			     USEC_PER_SEC);
+-		ret = copy_folio_from_user(folio, (const void __user *) src_addr,
+-					   false);
+-
+ 		/* fallback to copy_from_user outside mmap_lock */
+-		if (unlikely(ret)) {
++		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
+ 			ret = -ENOENT;
+ 			/* Free the allocated folio which may have
+ 			 * consumed a reservation.
 _
 
-Patches currently in -mm which might be from sj@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
-mm-damon-core-add-damos_filter_type_age_ms.patch
-mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
-docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
-mm-damon-api-define-damon_filter_type_active.patch
-mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
-mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
-docs-mm-damon-design-update-for-damon_filter_type_active.patch
-maintainers-change-damon-scm-tree-to-mm-damongit.patch
-docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
-docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
-docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
-mm-damon-api-introduce-struct-damon_report.patch
-mm-damon-core-implement-data-attribute-report-queue.patch
-mm-damon-core-introduce-damon_submit_report.patch
-mm-damon-sysfs-add-admin-reports-directory.patch
-mm-damon-sysfs-add-reports-producers-directory.patch
-mm-damon-sysfs-add-producers-nr_producers-file.patch
-mm-damon-sysfs-implement-report-producer-directory.patch
-mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
-docs-mm-damon-design-update-for-report-system.patch
-docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
-docs-abi-damon-update-for-report-producer-sysfs-files.patch
-mm-damon-core-introduce-damon_filter_type_report_made.patch
-mm-damon-core-introduce-damon_report_exist.patch
-mm-damon-paddr-support-report_made-type-probe-filter.patch
-mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
-mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
-docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
-docs-abi-damon-update-for-report_made-probe-filter.patch
-mm-damon-api-introduce-user_report-report-type.patch
-mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
-mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
-mm-damon-sysfs-implement-submit-command-for-report-producer.patch
-selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
-docs-mm-damon-design-update-for-user-report-support.patch
-docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
-docs-abi-damon-update-for-user_report-report-support.patch
-mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
-mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
-mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
-mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
-mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
-mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
-mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
-mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
-selftests-damon-damos_apply_interval-remove-unused-variables.patch
-selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
-mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
-mm-damon-core-expose-damon_has_probe_weights.patch
-mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch
+mm-swap-fix-large-swap-in-across-swap-file-extents.patch
+hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
+mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
+mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-filemap-update-the-folio-order-range-atomically.patch
+mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
+mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
+mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
+mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+a.patch
 
