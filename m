@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325209;
-	b=M2fj4oVcu4U6yakhqsnvkE++e7on15ziizpLPdf7D4q5XpxfgFVPl0O7jewuPs5Qk4jM
-	 8gJULcYb5CVO/0vZHiQiXeElx9Cism26Tk2DWMpCmpsl6U/3uN3UmgPVtkp5pknwDb8x5
-	 I5NLLcJ9dP9qUrDzYILh08mWnhJmievDtaGf7FqZ7Gw0/snbRqRQehsPlXBAcRoO2v3Ut
-	 EQwGlVk0VIRbipSKg1P5QDjvcHHKjiHlJbZopvbTHJ+Fc55jRkzkYOe48XwhfUGR4332J
-	 bqWwvC01trKo9105vZPT95/b/V6ZN+d3idCz3H8pQ2VaGm1y0I0Kk0778lcDJdiqnWA==
+	t=1796325211;
+	b=4U14Zzg+8sr8tHbJYr9DgrHFAodmjb4bxksGTDeLFFDAEtS5mq5BS6EfWODns+Szvo23
+	 2gCL6OEqw99+NAkBaa/FpUliVjN5Aap+cYS74zk2/seMdoQ4sB0sm8HRvKGogr3guEhrK
+	 nDyaT5q2P/U2cfRCQfhHHmNRItVT1R0ZxhNpp0MDc5J/qW2Z0/w/JgPJUWjxFxohWpPI0
+	 2WCko4jfK/x4do/D8600GgdMoRWyKe8VE425zcM13U7XjLfKp5+qdi/UtbkIzE4fWANOv
+	 gKXQpbbCMe+kAYLwKD1VxLFbtwQyBS04l3+nM1w4MdUajG6xYTo+sQ/qDK3/YWRqEtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325211;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=tyrglulRHDPpb92Ni3LKxtSVf9p/RnT+utNnWqIm+ZU=;
-	b=F1cO6COGN0RYWcX2V/fOGJDE1BVYEv2iiMxWZcHU7EA952ki0DgudOXWeVCQjig9zbnz
-	 dG2HPVSjd0HaIkW56qv5A2h6wdZ4ImkNfLfJRA/GJw96IsoV9v1eZxYvnqhJdk7qUusl2
-	 /9C+qmTPcU6TbrcE32KKwuNOTr7cSpGMR7MbonLoJvsWicxsUlOeQhPE9yDuWEEEowDjl
-	 qxnxS3mojphchmnhN+FK++Dvv2A+6mHDN1S1q6i8hqaYDbNmPMZLn0GzX9crlURLqkNG5
-	 9qt8VcObyENhGFjHBhf6eg9zbs8qFkuSKC1Sf0z1acrz5LHhI0g/rwL/9I95SylfsiA==
+	bh=7bTbsDlRZL9HGd5pDXClXQADydVgzuOt35qkuUCLRlQ=;
+	b=axHl1WJ+jn885RiLhXKF6oGyNf0vMw+JmzsVfQElnsKr6jDjSPcHr+WBrjBFOmJQUHIt
+	 iONjLJ+zdvD4pnXu1Eoy4i/kBper1gbly9Rzpoqax58Mw22iLlEtMD6motKc2QkHew9Lc
+	 DG09k4PwN/XTP8EiZ8tUKScrBbKfgKlV+Uqa7mHwuUYjrtlM4OGCKE6B9YhJ++bTqoj5d
+	 t6u02lKJRUWLzlAqBE3ylsGF/VB3yGLk7wSqVTTXBbj9u8lbf2GZ/hAbQi2AEWW7l9ksA
+	 xZTrjUS8a+/yrmi/sZYZLiC7Et+jk3Mtveqx+3q4xRLHlhzi0IwZ83/NdlxONdxIRfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IxK2OiZF;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sr0jaMjG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C214606A322
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0587606A333
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IxK2OiZF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39391F000C2;
-	Thu,  3 Dec 2026 19:13:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sr0jaMjG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F131F000C2;
+	Thu,  3 Dec 2026 19:13:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796325208;
-	bh=tyrglulRHDPpb92Ni3LKxtSVf9p/RnT+utNnWqIm+ZU=;
+	d=linux-foundation.org; s=korg; t=1796325211;
+	bh=7bTbsDlRZL9HGd5pDXClXQADydVgzuOt35qkuUCLRlQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=IxK2OiZFSbDdvkhb/z0bCcRdIafXbDbwRNFh5eXV+/yqFeumrY905OK7nvwv9E49D
-	 /5DZ80FxUG3vfWhnUSSYXl80pYzQ6N4JdkjPQG+SYtO68GcchKcof+RciULUf66z++
-	 6u6P9D4D310kjRhTThCStEZSIkfuUOV1Cy8hwDXE=
-Date: Thu, 03 Dec 2026 11:13:28 -0800
+	b=sr0jaMjG92aWhzEiX2glYGR1Z76+pfSua8uA9cdUXWyElmlWHf2KEAC/0WG3pI/iI
+	 17cBcp8jY+vYEnRLDSW/aw7wB9380jkN5flr9Vcr0rOyshiikbWnPa7X24A7g2L32u
+	 iQBcTzY3K4yaHEcvSUs59D+2dkXOeNHAotD8ULgE=
+Date: Thu, 03 Dec 2026 11:13:30 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-10-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-10-9bbeabb555d2@kernel.org>
-Subject: + mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch added to mm-unstable branch
-Message-Id: <20261203191328.D39391F000C2@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+Subject: + mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch added to mm-unstable branch
+Message-Id: <20261203191331.31F131F000C2@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb: wait for deferred frees before failing an allocation
+     Subject: mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch
+     mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,34 +78,40 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: wait for deferred frees before failing an allocation
-Date: Thu, 03 Dec 2026 12:37:33 +0100
+Subject: mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
+Date: Thu, 03 Dec 2026 12:37:34 +0100
 
-With optimized vmemmap, we defer freeing surplus folios to a workqueue,
-which restores the vmemmap and frees the folio, or adds it back to the
-pool if restoring the vmemmap fails.
+With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
+huge pages. If it ends up not reserving anything, it sets
+hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
+the hugetlb CMA area exists.
 
-However, until the worker has run, the memory is neither in the buddy nor
-in the pool.
+However, if the architecture does not support hugetlb CMA,
+hugetlb_cma_reserve() only warns and returns, but leaves
+hugetlb_cma_size as set by the command line.
 
-Consequently, a task that unmaps surplus folios and immediately faults
-in new ones can get SIGBUS.
+Consequently, we skip the boot-time allocation of gigantic huge pages,
+which matters on architectures where gigantic huge pages are allocated at
+boot, like powerpc with the hash MMU in an LPAR, where the firmware
+provides 16G pages. Further, we disable demotion of small huge pages and
+don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
+at all.
 
-Reproduced by artificially delaying the worker, filling memory with
-surplus folios, unmapping one and touching a new one: the task gets
-SIGBUS.
+This only affects architectures with gigantic huge pages but without
+hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
+an LPAR.
 
-Let's fix it by waiting for deferred frees and retrying once if an
-allocation fails while frees are pending.
+The fix is trivial, so let's just reset hugetlb_cma_size like we do on
+the other paths that don't reserve anything.
 
-This has low urgency, as it requires overcommitting surplus folios under
-memory pressure. No need to CC stable.
+This has low urgency, as it requires passing hugetlb_cma= on one of these
+architectures. No need to CC stable.
 
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-10-9bbeabb555d2@kernel.org
-Fixes: b65d4adbc0f0 ("mm: hugetlb: defer freeing of HugeTLB pages")
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org
+Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
@@ -162,22 +168,21 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 
- mm/hugetlb.c |    3 +++
- 1 file changed, 3 insertions(+)
+ mm/hugetlb_cma.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation
-+++ a/mm/hugetlb.c
-@@ -3220,6 +3220,9 @@ static struct folio *__alloc_hugetlb_fol
- 	};
- 
- 	folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
-+	/* Wait for deferred freeing and retry once before giving up. */
-+	if (IS_ERR(folio) && flush_work(&free_hpage_work))
-+		folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
- 
- 	mpol_cond_put(mpol);
+--- a/mm/hugetlb_cma.c~mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it
++++ a/mm/hugetlb_cma.c
+@@ -249,6 +249,7 @@ void __init hugetlb_cma_reserve(void)
+ 	order = arch_hugetlb_cma_order();
+ 	if (!order) {
+ 		pr_warn("hugetlb_cma: the option isn't supported by current arch\n");
++		hugetlb_cma_size = 0;
+ 		return;
+ 	}
  
 _
 
