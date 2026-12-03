@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324408;
-	b=x815Dl3zX0Qk00eXsEne0oFDHcSG55LZLh6VY0a2s2FNU2plnoaIvxsKCkoaJKPatCKp
-	 o26+6wVD9cywoPb0yTRcWTQ3Wpr5XvujPwiGGtoFvHtrKZTRBuiRBIq/UbfR0X8K3B2V3
-	 YzqWcmMo9YVc280HP+j/o5lRQEMD89bzwstyyc6yRiHjv3P70OVeE8TqQEC5duVy90f6z
-	 hV5CJtaLNc+o918yX/3bR4NHVqp0IFNhcUExOzFwcqUAoTcqQqbYeZSGimPmaS5ydIrb5
-	 d8zlawOenxWYvzUurE2cNhj1UW3/Er+m0vMU5WfI8NWiSfYNMYEv7lMkn+F63VEd7+w==
+	t=1796324410;
+	b=4gY4eROfLgjwzHCuwqpULOZKbKSB6Dik0hmX+FeHJJ6v5vMENpN2NUSdFoRsDfqir1iL
+	 57t0nSiYrCGE0BgWJ/1J9Hv0e37Z79k3dcERcb5Efm1vjEf6hMrU/jvaZQlOdduWptFQv
+	 cQB9V1RZwYXIhLMTrcRrJ/PbkNiBPrH0zptQ70kX+U4J5wb7IZEDE9z0G0D20mP7dGYk+
+	 XNYvMUSF7Jh4KMDddd0pLgvx0BNR4E+BbohhUKI7gogti6bAVQjSCZCAqUM817yim8eCa
+	 wpKfwIIWLgUKSzqOdnsa/vtxtQiCerhynYoqGvyfDZgD/M3zCiSAmd7ZuI8YEZPwevw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324410;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=4OgrmHTKj1sdO3p4c6Tr4MuzrzUJw3r03nxJQ8zoUuk=;
-	b=S04fsgUNtWXyoKoKSQgVaPITa++HOPKlR9JzzbcqtYOKZNa4+zupmRISNvvgLTpYeHGT
-	 RtU5leTIN8g14qONLRM0jvq3nSW7Qaq06ASrVi3LtuGYu+n0X4IKijSqGQeRY5m4V+VYE
-	 a5SRyNF1+68xud3d9aWSwegL5efYqqLgiusVZEMlOhlsWGuRcrYwfZT8wXm3OixaG1HvJ
-	 RoYNIwWtWKZ1WPQB36gRrZQE/XAKfE5suumBTsbt5vRK7fDKaCVyKH9yVTbj9skvx+W2l
-	 GOSO+Qhw2E2/Ocb3Rs9kotOA3Vtx6x09vCqNzUDP9r5uNrQqEix5ou9NdT62phImU8g==
+	bh=7TJwY7Vyuzu9pmwfrfxt2OU2nc7+tdVfYAbCekWeqSQ=;
+	b=ykdAzOhmZP7LdKn98gzlflZPPzMgtBgxoTMTLaJq+UG4XL0tmNBtSCX1KBh48V4XWzEu
+	 i1lY7TkJU01c1q4jsQ7IcJNSMM1/hkB0FHYStsReNjmvC9sC0uXXHvxzmemrjyHIugWuZ
+	 JLr6UawvyWyUuPorpFJ3iGBUNuHtgzJ3qYsDsBKcXYfQQVDyb3qGFqu4wMe7+BsPnFBbW
+	 ea1Wkcisp4mRnZLpbdT1UnltyFKRzc9FHLjtS9FTyz+/7CLXwW0RthO5DatSjsZcVlFT1
+	 xNSOBlAkdqyIkyUYRORjBGd+lLK13sFeWCirdZRUh/OF9T8NBnTI35/xm3yA4YIcTmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ixbAEGoG;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VCnFdznf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E23606A330
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D54A606A32D
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 19:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ixbAEGoG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23C751F031EE;
-	Thu,  3 Dec 2026 19:00:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VCnFdznf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D250D1F031ED;
+	Thu,  3 Dec 2026 19:00:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796324408;
-	bh=4OgrmHTKj1sdO3p4c6Tr4MuzrzUJw3r03nxJQ8zoUuk=;
+	d=linux-foundation.org; s=korg; t=1796324409;
+	bh=7TJwY7Vyuzu9pmwfrfxt2OU2nc7+tdVfYAbCekWeqSQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ixbAEGoGdSpsirt0GE0Eo7dD27yiy3krfo1t+4ihF7maljRd7A2754BmPYlGMdVBk
-	 ZuzYIbmdPZygGBgrXD+u6K0ADcZa/ljyr+4gRaeznRIL7z1FneRF/Che17X7lN4GBj
-	 hkCBMXhNOjSHHRcsp15qsj0zsyBs3gcGKHPn1uds=
-Date: Thu, 03 Dec 2026 11:00:07 -0800
+	b=VCnFdznfiLyCNERG1hffpcuZNutMxOO3jGcqIEjnmMpmB9gLzInpX4oaE4mwRadvn
+	 4EmRXVlPvbU1IamBT2U67zYkPn0c9g/7PHL9vPg0nn5/2qVO+zd81HBHdjRIhzt/13
+	 ucSUPr5KXteP8z8FNALV6st0r14xLhOCs5OtQ0lg=
+Date: Thu, 03 Dec 2026 11:00:09 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125-hugetlb_fixes_2-v1-14-db27fd2f71a8@kernel.org>
-References: <20261125-hugetlb_fixes_2-v1-14-db27fd2f71a8@kernel.org>
-Subject: [to-be-updated] mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch removed from -mm tree
-Message-Id: <20261203190008.23C751F031EE@smtp.kernel.org>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-15-db27fd2f71a8@kernel.org>
+References: <20261125-hugetlb_fixes_2-v1-15-db27fd2f71a8@kernel.org>
+Subject: [to-be-updated] mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch removed from -mm tree
+Message-Id: <20261203190009.D250D1F031ED@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,34 +54,35 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: count migration entries at fork and unmap
+     Subject: mm/hugetlb: stop accounting HugetlbPages once PMD tables were shared
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+     mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
 
 This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: count migration entries at fork and unmap
-Date: Wed, 25 Nov 2026 23:33:12 +0100
+Subject: mm/hugetlb: stop accounting HugetlbPages once PMD tables were shared
+Date: Wed, 25 Nov 2026 23:33:13 +0100
 
-HugetlbPages in /proc/<pid>/status can be wrong, and even drop below
-zero, if we fork() or unmap while mapped hugetlb folios are being
-migrated.
+Sharing hugetlb PMD tables can leave HugetlbPages in /proc/<pid>/status
+too low or too high, or make it underflow: when (un)mapping a folio in a
+shared PMD table, we only adjust mm->hugetlb_usage of the MM we process,
+not of the other sharers.
 
-There is an inconsistency: when installing migration entries we don't
-adjust the counter, treating them as if they were present. However, when
-copying or unmapping a migration entry, we don't adjust the counter like
-we would for a present entry.
+Accounting this precisely is not worth it for a statistic, so let's just
+give up: once an MM shares a PMD table, set mm->hugetlb_usage of both
+MMs to LONG_MIN / 2, and report negative values as 0. Later updates
+cannot realistically make it positive again, as PMD table sharing is
+64-bit only.
 
-Let's fix it by adjusting the counter also for migration entries in
-these cases. Add pte_is_migration_entry() like we did for other softleaf
-types already.
+Document that HugetlbPages is 0 once a process shared hugetlb PMD page
+tables.
 
-This has low urgency and given that this has been around forever and
-likely nobody cares, let's not CC stable.
+This has low urgency, as it only affects a statistic. Let's not CC
+stable.
 
-Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-14-db27fd2f71a8@kernel.org
+Link: https://patch.msgid.link/20261125-hugetlb_fixes_2-v1-15-db27fd2f71a8@kernel.org
 Fixes: 5d317b2b6536 ("mm: hugetlb: proc: add HugetlbPages field to /proc/PID/status")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
@@ -143,49 +144,48 @@ Cc: Daehyeon Ko <4ncienth@gmail.com>
 Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 
- include/linux/leafops.h |   11 +++++++++++
- mm/hugetlb.c            |    3 +++
- 2 files changed, 14 insertions(+)
+ Documentation/filesystems/proc.rst |    3 ++-
+ mm/hugetlb.c                       |    9 ++++++++-
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
---- a/include/linux/leafops.h~mm-hugetlb-count-migration-entries-at-fork-and-unmap
-+++ a/include/linux/leafops.h
-@@ -638,6 +638,17 @@ static inline bool pte_is_uffd_marker(pt
- 	return false;
+--- a/Documentation/filesystems/proc.rst~mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared
++++ a/Documentation/filesystems/proc.rst
+@@ -268,7 +268,8 @@ It's slow but very precise.
+  VmPTE                       size of page table entries
+  VmSwap                      amount of swap used by anonymous private data
+                              (shmem swap usage is not included)
+- HugetlbPages                size of hugetlb memory portions
++ HugetlbPages                size of hugetlb memory portions (0 once the
++                             process shared hugetlb PMD page tables)
+  CoreDumping                 process's memory is currently being dumped
+                              (killing the process may lead to a corrupted core)
+  THP_enabled                 process is allowed to use THP (returns 0 when
+--- a/mm/hugetlb.c~mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared
++++ a/mm/hugetlb.c
+@@ -4746,8 +4746,9 @@ void hugetlb_show_meminfo_node(int nid)
+ 
+ void hugetlb_report_usage(struct seq_file *m, struct mm_struct *mm)
+ {
++	/* Negative once the MM shared PMD tables, see huge_pmd_share(). */
+ 	seq_printf(m, "HugetlbPages:\t%8lu kB\n",
+-		   K(atomic_long_read(&mm->hugetlb_usage)));
++		   K(max(atomic_long_read(&mm->hugetlb_usage), 0L)));
  }
  
-+/**
-+ * pte_is_migration_entry() - Does this PTE entry encode a migration entry?
-+ * @pte: PTE entry.
-+ *
-+ * Returns: true if the PTE encodes a migration entry, otherwise false.
-+ */
-+static inline bool pte_is_migration_entry(pte_t pte)
-+{
-+	return softleaf_is_migration(softleaf_from_pte(pte));
-+}
-+
- #if defined(CONFIG_ZONE_DEVICE) && defined(CONFIG_ARCH_HAS_PMD_SOFTLEAVES)
- 
- /**
---- a/mm/hugetlb.c~mm-hugetlb-count-migration-entries-at-fork-and-unmap
-+++ a/mm/hugetlb.c
-@@ -5133,6 +5133,7 @@ again:
- 			if (!userfaultfd_protected(dst_vma))
- 				entry = pte_swp_clear_uffd(entry);
- 			set_huge_pte_at(dst, addr, dst_pte, entry, sz);
-+			hugetlb_count_add(npages, dst);
- 		} else if (unlikely(pte_is_marker(entry))) {
- 			const pte_marker marker = copy_pte_marker(softleaf, dst_vma);
- 
-@@ -5457,6 +5458,8 @@ static void hugetlb_unmap_range(struct m
- 				spin_unlock(ptl);
- 				continue;
- 			}
-+			if (pte_is_migration_entry(pte))
-+				hugetlb_count_sub(pages_per_huge_page(h), mm);
- 			/*
- 			 * If the pte was wr-protected by uffd-wp in any of the
- 			 * swap forms, meanwhile the caller does not want to
+ /* Return the number pages of memory we physically have, in PAGE_SIZE units. */
+@@ -7287,6 +7288,12 @@ pte_t *huge_pmd_share(struct mm_struct *
+ 				(pmd_t *)((unsigned long)spte & PAGE_MASK));
+ 		hugetlbfs_pmd_sharing_inc(file_inode(vma->vm_file));
+ 		mm_inc_nr_pmds(mm);
++		/*
++		 * (Un)mapping folios with shared PMD tables would require
++		 * updating statistics of all MMs. Instead, give up accounting.
++		 */
++		atomic_long_set(&mm->hugetlb_usage, LONG_MIN / 2);
++		atomic_long_set(&svma->vm_mm->hugetlb_usage, LONG_MIN / 2);
+ 	} else {
+ 		ptdesc_pmd_pts_dec(virt_to_ptdesc(spte));
+ 	}
 _
 
 Patches currently in -mm which might be from david@kernel.org are
@@ -204,7 +204,6 @@ mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
 mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
 mm-userfaultfd-reject-dax-mappings.patch
 mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
 fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
 rfc-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 a.patch
