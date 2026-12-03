@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333408;
-	b=hGDEbNQfXQeazN0ZXJ7ymrrRnvgcWvumbi1KzJKfqMaGJKeffpQL+LRQTIMW9grCKWCX
-	 tD6lkO/SC905DINDeGT1kuRppYIf+m8iQXqWGH2D8ocJah2/nzXr1LvAiLfhcbXrABEun
-	 btijbo0R96S25xgmL53HAprnmLexvzQAtSRVl5ceRqCYB+FRaHRxpeF0bjK1K+NS6n7qt
-	 xlmPtpDwoh7lbU8b02xsFkt5NBNqurWWp4tzhJLiACKH8fOLFqhBnPzDz/3LoIb2aGOQT
-	 hrKMbapdEHdEOM5RsxoccuvTRzxzswgkLIQID5X0gH1nGROPvacml7uwGVhb7/PyOpg==
+	t=1796333410;
+	b=QGuBMOtgL+6BC7kZohebJi6EWGHwIQ8w1IfmeWhpwqgmW7DjUtH27/MtgZ++ecG1F0pw
+	 cvppiC92ISA6uhH1bFa+mt+mu5aMjmSUt8//j8LHCvak0DGOzJzctGsfsGrw0i8hSN0Lr
+	 HA1CGReiPx+VH8xrsZyA4oH3ybwqA7nQuh2PJo8IcvdIMuYkFiJ/ljLi4eWCTUC0QhP5P
+	 zZ/fWC7Kvjapx9OoR9KuujHu/9vveShQ2iIyHPW+u4npdIi2B0uXDDaWJB7F8rDTrew3M
+	 GbAMC5Z1gcpt2Zew+GKE8osqiF+FP7k6V5CyzBOIfCIRna4ApgQ1MiH63AmwVMcKgow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333410;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ZkKMDeamFmoShGi8mcZmWwACgMPppS6U04HVb+fpWm0=;
-	b=2HZHtBJYo6CrGe61DVTl1zXqzM2lDpHu5TNgZZZKh9t/4IbCCdE4bGM2DknvqvXY9Nu8
-	 kiuFishkcC5AVNJMzJW/SmQ3cI7daCWwlVLXOSAJzO1OFcAfchxvl02VlkghycvlYbMI0
-	 ST2aB2phsx06ZJZ3+IML3MJrOHl9mS3jz5SKRqPMkJGv+2JsOiBqR4f5pR+woyik0+Nix
-	 Ab1PjwnlOPUhGreweClWUSQwU6QSAw63IdFH5v/xmtLKNsdqlXrHTo49MLZ8LGeTUAXiR
-	 Hue3bdWyp5Ig2KO+U1ThjDHBgZ1qBCgJIVL/GKwf+i0ZtpzxRYrRZ3SNnxE0l1HStbA==
+	bh=C60x04PwYFdmOeEwmJClSMWLpAof9GNXP7YqgN58rtI=;
+	b=P1EG0AN6RCoLFEoHkn4HxSzzwb8QSXvM0cqaS49HBWrfTALHDY9eYwJEFu2qM72LzX4m
+	 sIuJxnkNNZkalppl7mqfXEdfU780mbbLe0g1uXKDoNWqndg5wQ5F+1Nm4bJgOfG6PSLC5
+	 UNv149Z903qRCgK1Wq5pGBcib9UhrhUrdoK89MY4Uxu7iHv0u9VkWUBJZ9SWxP4lHn/fw
+	 JjZio4KhcC1mHPtUmGJmT+1Uo+Ola8HQ4XP2iZo+Ube0MtMXuMdaJTAo82iRZ0JXrSa1g
+	 /Grd3wBbj2bbuzRlvykz3otpPqaMhxb+jURfBrq0oR0ScMxiEnFIgXCANmuuGyS3yqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aZyfqYYP;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rmU9isDu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E2F606A334
-	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 21:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DE6606A32D
+	for <mm-commits@vger.kernel.org>; Thu,  3 Dec 2026 21:30:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aZyfqYYP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 314321F000C2;
-	Thu,  3 Dec 2026 21:30:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rmU9isDu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06B811F000C2;
+	Thu,  3 Dec 2026 21:30:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796333408;
-	bh=ZkKMDeamFmoShGi8mcZmWwACgMPppS6U04HVb+fpWm0=;
+	d=linux-foundation.org; s=korg; t=1796333410;
+	bh=C60x04PwYFdmOeEwmJClSMWLpAof9GNXP7YqgN58rtI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=aZyfqYYPT/6s5BahlpCojIALM0V7wWgHa9a/AUMynUieLIFy1VMNtfNAJ3s8GEXEs
-	 7qqC9ZTyaePqoEJNdnUXHVyz5a1jLIuEJpSyq7nocKVuMhWsIVZhTAft21VM9BnXr6
-	 4crGHs0hvSST28TJlh6Is7V1YG+gUJpCvuIJIs5A=
-Date: Thu, 03 Dec 2026 13:30:07 -0800
+	b=rmU9isDuVt5NTnBq9D9wEV7Qn9NXQTACJg+LNgIkpqJI1a6byCZ6bGtux73bC/6ZI
+	 RpToPZYexVearqi48++ew82z6BJRT0n1yoiOXRCILqut7It8zsopfbQ/EjpozWuZku
+	 BQ7F8/Jy/SI/NmwgJyLLW88sKnp9KGdnIX+Wb6RI=
+Date: Thu, 03 Dec 2026 13:30:09 -0800
 To: mm-commits@vger.kernel.org,rafael@kernel.org,pmladek@suse.com,
 	oleg@redhat.com,jcmvbkbc@gmail.com,dmitry.osipenko@collabora.com,
 	chris@zankel.net,afd@ti.com,bradley.morgan@linux.dev,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261126214754.3630965-2-bradley.morgan@linux.dev>
-References: <20261126214754.3630965-2-bradley.morgan@linux.dev>
-Subject: + reboot-fix-platform-sys_off-handler-reuse-with-null-cb_data.patch added to mm-nonmm-unstable branch
-Message-Id: <20261203213008.314321F000C2@smtp.kernel.org>
+In-Reply-To: <20261126214754.3630965-3-bradley.morgan@linux.dev>
+References: <20261126214754.3630965-3-bradley.morgan@linux.dev>
+Subject: + reboot-register-legacy-pm_power_off-once-at-boot.patch added to mm-nonmm-unstable branch
+Message-Id: <20261203213010.06B811F000C2@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,12 +57,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: reboot: fix platform sys_off handler reuse with NULL cb_data
+     Subject: reboot: register legacy pm_power_off once at boot
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     reboot-fix-platform-sys_off-handler-reuse-with-null-cb_data.patch
+     reboot-register-legacy-pm_power_off-once-at-boot.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/reboot-fix-platform-sys_off-handler-reuse-with-null-cb_data.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/reboot-register-legacy-pm_power_off-once-at-boot.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -81,44 +81,26 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Bradley Morgan <bradley.morgan@linux.dev>
-Subject: reboot: fix platform sys_off handler reuse with NULL cb_data
-Date: Thu, 26 Nov 2026 21:47:53 +0000
+Subject: reboot: register legacy pm_power_off once at boot
+Date: Thu, 26 Nov 2026 21:47:54 +0000
 
-Patch series "Fix a few snafus in the reboot code".
+In do_kernel_power_off(), the legacy pm_power_off wrapper gets registered
+on the fly and unregistered right after walking the poweroff chain.  If
+pm_power_off is set, calling do_kernel_power_off() from xmon while
+system_state is still SYSTEM_RUNNING ends up calling kzalloc_obj() with
+GFP_KERNEL in atomic context, and on arches like arm64 or x86 that disable
+IRQs and stop the other CPUs before calling it, returning from
+pm_power_off() hits synchronize_rcu() in unregister_sys_off_handler() with
+interrupts disabled and secondary CPUs halted.
 
-In reboot, i have found a few small snafus which i have fixed,
+To fix this, register legacy_pm_power_off once at core_initcall using a
+static notifier_block at priority SYS_OFF_PRIO_DEFAULT - 1 so default
+priority handlers still run ahead of it, and count registered
+SYS_OFF_MODE_POWER_OFF handlers in power_off_handlers so
+kernel_can_power_off() does not treat the static wrapper as a real one.
 
-Patch 1 fixes a small snafu in platform_sys_off_handler, where **IF** a
-caller passes NULL for cb_data, a second SYS_OFF_PRIO_PLATFORM
-registration thinks that platform_sys_off_handler is still free, hence, it
-reuses the **SAME** struct, then links the same notifier_block into two
-lists at once...
-
-Patch 2 also fixes a snafu, where do_kernel_power_off() registers a
-pm_power_off quickly, and then ends up allocating with GFP_KERNEL or
-calling synchronize_rcu() with interrupts off and other CPUs stopped.
-
-
-This patch (of 2):
-
-In alloc_sys_off_handler(), the check for whether the static
-platform_sys_off_handler is already in use checks handler->cb_data,
-which is a weird assumption since cb_data is optional and callers can
-just pass NULL. If a caller registers at SYS_OFF_PRIO_PLATFORM with
-NULL cb_data, a second SYS_OFF_PRIO_PLATFORM registration gets the same
-struct back, overwrites its fields, and links the same notifier_block
-into another chain while it is still on the first one. For example, on
-xtensa ISS platform_setup() registers iss_restart and iss_power_off
-this way, so restarting calls iss_power_off() instead and splices the
-two lists together if any lower priority poweroff handler is around.
-
-To fix this, resolve the mode and list first, keep one static handler
-per mode in platform_sys_off_handlers[], and check handler->list instead
-of handler->cb_data so a NULL cb_data cannot slip past -EBUSY.
-
-Link: https://lore.kernel.org/20261126214754.3630965-1-bradley.morgan@linux.dev
-Link: https://patch.msgid.link/20261126214754.3630965-2-bradley.morgan@linux.dev
-Fixes: 587b9bfe0668 ("kernel/reboot: Use static handler for register_platform_power_off()")
+Link: https://patch.msgid.link/20261126214754.3630965-3-bradley.morgan@linux.dev
+Fixes: 2b8c612c6102 ("kernel/reboot: Fix powering off using a non-syscall code paths")
 Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Rafael J . Wysocki <rafael@kernel.org>
@@ -129,99 +111,104 @@ Cc: Andrew Davis <afd@ti.com>
 Cc: Oleg Nesterov <oleg@redhat.com>
 Cc: Petr Mladek <pmladek@suse.com>
 
- kernel/reboot.c |   40 ++++++++++++++++++++++++----------------
- 1 file changed, 24 insertions(+), 16 deletions(-)
+ kernel/reboot.c |   43 ++++++++++++++++++++++++-------------------
+ 1 file changed, 24 insertions(+), 19 deletions(-)
 
---- a/kernel/reboot.c~reboot-fix-platform-sys_off-handler-reuse-with-null-cb_data
+--- a/kernel/reboot.c~reboot-register-legacy-pm_power_off-once-at-boot
 +++ a/kernel/reboot.c
-@@ -363,9 +363,11 @@ static int sys_off_notify(struct notifie
- 	return handler->sys_off_cb(&data);
- }
+@@ -347,6 +347,7 @@ static BLOCKING_NOTIFIER_HEAD(power_off_
+  *	to power off system.
+  */
+ static ATOMIC_NOTIFIER_HEAD(power_off_handler_list);
++static atomic_t power_off_handlers;
  
--static struct sys_off_handler platform_sys_off_handler;
-+static struct sys_off_handler
-+	platform_sys_off_handlers[SYS_OFF_MODE_RESTART + 1];
- 
--static struct sys_off_handler *alloc_sys_off_handler(int priority)
-+static struct sys_off_handler *alloc_sys_off_handler(enum sys_off_mode mode,
-+						     int priority)
- {
- 	struct sys_off_handler *handler;
- 	gfp_t flags;
-@@ -375,8 +377,8 @@ static struct sys_off_handler *alloc_sys
- 	 * at the early boot time because memory allocator isn't available yet.
- 	 */
- 	if (priority == SYS_OFF_PRIO_PLATFORM) {
--		handler = &platform_sys_off_handler;
--		if (handler->cb_data)
-+		handler = &platform_sys_off_handlers[mode];
-+		if (handler->list)
- 			return ERR_PTR(-EBUSY);
- 	} else {
- 		if (system_state > SYSTEM_RUNNING)
-@@ -394,7 +396,9 @@ static struct sys_off_handler *alloc_sys
- 
- static void free_sys_off_handler(struct sys_off_handler *handler)
- {
--	if (handler == &platform_sys_off_handler)
-+	if (handler >= platform_sys_off_handlers &&
-+	    handler < platform_sys_off_handlers +
-+		      ARRAY_SIZE(platform_sys_off_handlers))
- 		memset(handler, 0, sizeof(*handler));
- 	else
- 		kfree(handler);
-@@ -428,36 +432,40 @@ register_sys_off_handler(enum sys_off_mo
- 			 void *cb_data)
- {
- 	struct sys_off_handler *handler;
-+	bool blocking = false;
-+	void *list;
- 	int err;
- 
--	handler = alloc_sys_off_handler(priority);
--	if (IS_ERR(handler))
--		return handler;
--
- 	switch (mode) {
- 	case SYS_OFF_MODE_POWER_OFF_PREPARE:
--		handler->list = &power_off_prep_handler_list;
--		handler->blocking = true;
-+		list = &power_off_prep_handler_list;
-+		blocking = true;
- 		break;
- 
- 	case SYS_OFF_MODE_POWER_OFF:
--		handler->list = &power_off_handler_list;
-+		list = &power_off_handler_list;
- 		break;
- 
- 	case SYS_OFF_MODE_RESTART_PREPARE:
--		handler->list = &restart_prep_handler_list;
--		handler->blocking = true;
-+		list = &restart_prep_handler_list;
-+		blocking = true;
- 		break;
- 
- 	case SYS_OFF_MODE_RESTART:
--		handler->list = &restart_handler_list;
-+		list = &restart_handler_list;
- 		break;
- 
- 	default:
--		free_sys_off_handler(handler);
- 		return ERR_PTR(-EINVAL);
+ static int sys_off_notify(struct notifier_block *nb,
+ 			  unsigned long mode, void *cmd)
+@@ -493,6 +494,9 @@ register_sys_off_handler(enum sys_off_mo
+ 		return ERR_PTR(err);
  	}
  
-+	handler = alloc_sys_off_handler(mode, priority);
-+	if (IS_ERR(handler))
-+		return handler;
++	if (mode == SYS_OFF_MODE_POWER_OFF)
++		atomic_inc(&power_off_handlers);
 +
-+	handler->list = list;
-+	handler->blocking = blocking;
+ 	return handler;
+ }
+ EXPORT_SYMBOL_GPL(register_sys_off_handler);
+@@ -520,6 +524,9 @@ void unregister_sys_off_handler(struct s
+ 	/* sanity check, shall never happen */
+ 	WARN_ON(err);
+ 
++	if (!err && handler->mode == SYS_OFF_MODE_POWER_OFF)
++		atomic_dec(&power_off_handlers);
 +
- 	handler->nb.notifier_call = sys_off_notify;
- 	handler->nb.priority = priority;
- 	handler->sys_off_cb = callback;
+ 	free_sys_off_handler(handler);
+ }
+ EXPORT_SYMBOL_GPL(unregister_sys_off_handler);
+@@ -660,7 +667,8 @@ void unregister_platform_power_off(void
+ }
+ EXPORT_SYMBOL_GPL(unregister_platform_power_off);
+ 
+-static int legacy_pm_power_off(struct sys_off_data *data)
++static int legacy_pm_power_off(struct notifier_block *nb,
++			       unsigned long mode, void *cmd)
+ {
+ 	if (pm_power_off)
+ 		pm_power_off();
+@@ -668,6 +676,20 @@ static int legacy_pm_power_off(struct sy
+ 	return NOTIFY_DONE;
+ }
+ 
++static struct notifier_block legacy_pm_power_off_nb = {
++	.notifier_call = legacy_pm_power_off,
++	.priority = SYS_OFF_PRIO_DEFAULT - 1,
++};
++
++/* Keep pm_power_off static so do_kernel_power_off() cannot sleep */
++static int __init legacy_pm_init(void)
++{
++	atomic_notifier_chain_register(&power_off_handler_list,
++				       &legacy_pm_power_off_nb);
++	return 0;
++}
++core_initcall(legacy_pm_init);
++
+ static void do_kernel_power_off_prepare(void)
+ {
+ 	blocking_notifier_call_chain(&power_off_prep_handler_list, 0, NULL);
+@@ -683,23 +705,7 @@ static void do_kernel_power_off_prepare(
+  */
+ void do_kernel_power_off(void)
+ {
+-	struct sys_off_handler *sys_off = NULL;
+-
+-	/*
+-	 * Register sys-off handlers for legacy PM callback. This allows
+-	 * legacy PM callbacks temporary co-exist with the new sys-off API.
+-	 *
+-	 * TODO: Remove legacy handlers once all legacy PM users will be
+-	 *       switched to the sys-off based APIs.
+-	 */
+-	if (pm_power_off)
+-		sys_off = register_sys_off_handler(SYS_OFF_MODE_POWER_OFF,
+-						   SYS_OFF_PRIO_DEFAULT,
+-						   legacy_pm_power_off, NULL);
+-
+ 	atomic_notifier_call_chain(&power_off_handler_list, 0, NULL);
+-
+-	unregister_sys_off_handler(sys_off);
+ }
+ 
+ /**
+@@ -710,8 +716,7 @@ void do_kernel_power_off(void)
+  */
+ bool kernel_can_power_off(void)
+ {
+-	return !atomic_notifier_call_chain_is_empty(&power_off_handler_list) ||
+-		pm_power_off;
++	return atomic_read(&power_off_handlers) > 0 || pm_power_off;
+ }
+ EXPORT_SYMBOL_GPL(kernel_can_power_off);
+ 
 _
 
 Patches currently in -mm which might be from bradley.morgan@linux.dev are
