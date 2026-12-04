@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367847;
-	b=W0gS01cMAg0nPymXwjGh/KDcPqDWPHQhlPaBysDt4RvqepCCPdiNkrU2GsxgdVOJaOMK
-	 txudY9vuJJW+Sl7N8e54HE4caqJr0a1zKnR42Mga8DEAE+LwaPiAea3YSXHDl6eWUDrBL
-	 B1Y9P51hMwzLWuYH9PFJH9XdHnL7BaKvuNqxBV4AlnY1Ohq4V68ePY+GdkP/ltrWwC5pC
-	 aprANTxn2E9MGEK3l3KO5wYVMMGYZsVAhkICh8NQUQIxKcVgi5/5nhTmAddG7VglcBPwi
-	 2Ki0O87K7dsElnldZPMYl1Y3onO31E+1FvZSREe58DBw6VRCySn0KKgmyfqrT+d1FpQ==
+	t=1796367849;
+	b=W/eAuy9wVPlupFodD8GgMUI2TFROnSmpqbmDWgiWSVbZ7oWcic26jgahQjCEOO+hhk4j
+	 l9FJTHG4+ImOC8xmOpeObvj/8JBSILaK4ZQcf6QTnmSo9REq76CuJu0AHsjg0QnRoSG6P
+	 X9MOFJ5WSsOosbODymFtwwLLgFcWkedkchRdjTiuIS9BA1pRoL1Y3zO9fUm6l7aU2snVU
+	 XroILgRWp3SMSKqtOfkSBEY5BAvAQjJ5KCS8AqfcHgI1Wj4+ioKp3ff+hWvY0/hlchJr7
+	 jiWp+0kSUyFm5TpRnAfpmHhr0ko2+mkQHtc3n33Nw2ILMIdyyUIqg2uTxOufYg8oAyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367849;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=TVU8T4WZjFOtu809x97ZuoCnRL8qt4QendOanV7u4W8=;
-	b=y4109dFKPoO6QzSKET+doaFZ56bBV9eXA0Q38MBAZ5Rc7TcrhJLnRipGkHsGkdazMqvU
-	 8WC0WNDZ8muI+T+orX4xXsrf9hqb0KRTzqTU6Oh5TyOOIt6oa7cvxKqQuSy1yOvLjS7aB
-	 zJO9N93SVxTg46ZBGWGLV2X0POPgfv0JRwNpDmW1ZlKFIOipvLS1o9TEzGZNgiMTz3/Cs
-	 EU9w7heHn/LIQsCsRElHlEQeIShAAo6ZX4bFv4M0xLD6qDE2dt0jy67r/65zUFxphz77/
-	 WHYmXqfu1PV8Oogs+R7lboXBX+5yUPht2c4ADulg1WnHovJ1BHAYdPs2P8lvSowVkDA==
+	bh=Ixjpgy9m33FkemPLlNdMkwwRNP2PcOfUIVW12Sns4WA=;
+	b=m2eLIDkDUoi8n2Uq4FrNSJxmimd6aEIqn1wvk5o+e3b0/WyhWd2Li/RpF6Gi5r1FagzL
+	 bUaUAvfDbDRZhUt3I6lMg9Lav8Dj8EQLSABbO4pRVMspBRAiStlTn+AfUkpRvxeuBY3k7
+	 v8gKJfkrSdRzaezyvV9er4BpSE7uXt9v1DsFbtjOmND6nQ2MYN3c7r5l6phPuqPeVyNGi
+	 FB6/9ca66/P80vNrHPVBaqa2K58yd40nML28hCKlZZJ4mv8K2EE3GTp6glTrE1Ps0YM4N
+	 IwspOW1fbfI82TOtMQ8QBSY6W/JU7g2hmR9sbE3sQEfAec2acf5Oi8IEoJda0gLWEEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RBFO3+9z;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FaWBAsfZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E491C606A32C
-	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 07:04:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1C5606A337
+	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 07:04:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RBFO3+9z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 683991F000CE;
-	Fri,  4 Dec 2026 07:04:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FaWBAsfZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4E361F000CE;
+	Fri,  4 Dec 2026 07:04:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796367846;
-	bh=TVU8T4WZjFOtu809x97ZuoCnRL8qt4QendOanV7u4W8=;
+	d=linux-foundation.org; s=korg; t=1796367848;
+	bh=Ixjpgy9m33FkemPLlNdMkwwRNP2PcOfUIVW12Sns4WA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=RBFO3+9z12JDZ1ROX3ZdyTQtRAwLUofoQbgPigPxFLPe5YNu1sJJqM7TEhqjDkiko
-	 Pj1sMEa+bueb/qZ5FoXF6NvrIB9ZFbtoffTfadLlwLaxF0N8n6F+wbkStUR13KuN7N
-	 9uhBk+/ua/RMdLUc9A89wzngB3iJU03BqPn4ui8c=
-Date: Thu, 03 Dec 2026 23:04:06 -0800
+	b=FaWBAsfZy6I9j6rEbACeZeJPbcE7LuZA3UGzmMLuCLkYjx5r1W1y1kJ9zWqlL4DhH
+	 oGV6YEhgcTBUhY8LvUbpGmdiFbq/NEOS1jNMFi22LwMPG9Y0keJgjcmOuUy8UGe3Q8
+	 6ryZ3zAr3Do3FvhNTtlTq5tRUX4jf/nusVUohYGo=
+Date: Thu, 03 Dec 2026 23:04:08 -0800
 To: mm-commits@vger.kernel.org,surenb@google.com,peterx@redhat.com,
 	david@kernel.org,rppt@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-fixes-uffd-sashiko-v2-3-308ce557a7b6@kernel.org>
-References: <20261203-fixes-uffd-sashiko-v2-3-308ce557a7b6@kernel.org>
-Subject: + userfaultfd-mark-thps-moved-by-uffdio_move-soft-dirty.patch added to mm-new branch
-Message-Id: <20261204070406.683991F000CE@smtp.kernel.org>
+In-Reply-To: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+References: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+Subject: + selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch added to mm-new branch
+Message-Id: <20261204070408.A4E361F000CE@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: userfaultfd: mark THPs moved by UFFDIO_MOVE soft-dirty
+     Subject: selftests/mm: free the test context when uffd_test_ctx_init() fails
 has been added to the -mm mm-new branch.  Its filename is
-     userfaultfd-mark-thps-moved-by-uffdio_move-soft-dirty.patch
+     selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/userfaultfd-mark-thps-moved-by-uffdio_move-soft-dirty.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -90,40 +90,105 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: userfaultfd: mark THPs moved by UFFDIO_MOVE soft-dirty
-Date: Thu, 03 Dec 2026 19:15:23 +0200
+Subject: selftests/mm: free the test context when uffd_test_ctx_init() fails
+Date: Thu, 03 Dec 2026 19:15:24 +0200
 
-UFFDIO_MOVE marks moved PTEs and a moved huge zero page soft-dirty, like
-mremap() does.
+uffd_test_ctx_init() returns on errors without unmapping the test areas
+it has already allocated, and userfaultfd_open() leaves the userfaultfd
+open when UFFDIO_API fails. uffd-unit-tests then skips the test and goes
+on to the next one in the same process, so everything allocated for the
+failed test stays around until the end of the run.
 
-A THP is the exception. move_pages_huge_pmd() creates the destination PMD
-from scratch and does not mark it soft-dirty, so soft-dirty trackers such
-as CRIU miss the move.
+For hugetlb, the leaked areas keep their huge pages reserved, and the
+following hugetlb tests can fail to allocate their areas and get skipped
+with a misleading "memory allocation failed".
 
-Mark the moved THP PMD soft-dirty with move_soft_dirty_pmd(), like
-mremap() does for PMDs.
+Unmap the areas allocated so far when uffd_test_ctx_init() fails and
+close the userfaultfd when userfaultfd_open() fails.
 
-Link: https://patch.msgid.link/20261203-fixes-uffd-sashiko-v2-3-308ce557a7b6@kernel.org
-Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+Link: https://patch.msgid.link/20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org
+Fixes: 1c8d39fa7b63 ("selftests/mm: call uffd_test_ctx_clear at the end of the test")
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-3a91f55a-ede8-4950-bbda-cd0b03f9076a
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Peter Xu <peterx@redhat.com>
 Cc: Suren Baghdasaryan <surenb@google.com>
 
- mm/huge_memory.c |    1 +
- 1 file changed, 1 insertion(+)
+ tools/testing/selftests/mm/uffd-common.c |   27 +++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
---- a/mm/huge_memory.c~userfaultfd-mark-thps-moved-by-uffdio_move-soft-dirty
-+++ a/mm/huge_memory.c
-@@ -2983,6 +2983,7 @@ int move_pages_huge_pmd(struct mm_struct
- 		_dst_pmd = folio_mk_pmd(src_folio, dst_vma->vm_page_prot);
- 		/* Follow mremap() behavior and treat the entry dirty after the move */
- 		_dst_pmd = pmd_mkwrite(pmd_mkdirty(_dst_pmd), dst_vma);
-+		_dst_pmd = move_soft_dirty_pmd(_dst_pmd);
- 	} else {
- 		pmdp_huge_clear_flush(src_vma, src_addr, src_pmd);
- 		_dst_pmd = folio_mk_pmd(huge_zero_folio, dst_vma->vm_page_prot);
+--- a/tools/testing/selftests/mm/uffd-common.c~selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails
++++ a/tools/testing/selftests/mm/uffd-common.c
+@@ -269,12 +269,17 @@ int userfaultfd_open(uffd_global_test_op
+ 	uffdio_api.features = *features;
+ 	if (ioctl(gopts->uffd, UFFDIO_API, &uffdio_api))
+ 		/* Probably lack of CAP_PTRACE? */
+-		return -1;
++		goto err_close;
+ 	if (uffdio_api.api != UFFD_API)
+ 		err("UFFDIO_API error: %" PRIu64, (uint64_t)uffdio_api.api);
+ 
+ 	*features = uffdio_api.features;
+ 	return 0;
++
++err_close:
++	close(gopts->uffd);
++	gopts->uffd = -1;
++	return -1;
+ }
+ 
+ static inline void munmap_area(uffd_global_test_opts_t *gopts, void **area)
+@@ -333,24 +338,30 @@ int uffd_test_ctx_init(uffd_global_test_
+ 	}
+ 
+ 	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_src, true);
+-	ret |= uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
+ 	if (ret) {
+ 		if (errmsg)
+ 			*errmsg = "memory allocation failed";
+ 		return ret;
+ 	}
+ 
++	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
++	if (ret) {
++		if (errmsg)
++			*errmsg = "memory allocation failed";
++		goto err_unmap_src;
++	}
++
+ 	if (uffd_test_case_ops && uffd_test_case_ops->post_alloc) {
+ 		ret = uffd_test_case_ops->post_alloc(gopts, errmsg);
+ 		if (ret)
+-			return ret;
++			goto err_unmap_dst;
+ 	}
+ 
+ 	ret = userfaultfd_open(gopts, &features);
+ 	if (ret) {
+ 		if (errmsg)
+ 			*errmsg = "possible lack of privilege";
+-		return ret;
++		goto err_unmap_dst;
+ 	}
+ 
+ 	gopts->count_verify = malloc(gopts->nr_pages * sizeof(unsigned long long));
+@@ -399,6 +410,14 @@ int uffd_test_ctx_init(uffd_global_test_
+ 			err("pipe");
+ 
+ 	return 0;
++
++err_unmap_dst:
++	munmap_area(gopts, (void **)&gopts->area_dst);
++	munmap_area(gopts, (void **)&gopts->area_dst_alias);
++err_unmap_src:
++	munmap_area(gopts, (void **)&gopts->area_src);
++	munmap_area(gopts, (void **)&gopts->area_src_alias);
++	return ret;
+ }
+ 
+ void wp_range(int ufd, __u64 start, __u64 len, bool wp)
 _
 
 Patches currently in -mm which might be from rppt@kernel.org are
