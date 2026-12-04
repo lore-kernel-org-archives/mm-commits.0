@@ -1,48 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342523;
-	b=KD+fH0IYc2opEBGVwUyVD/OJVlOF+6sWx8UTZuKXZ+gTTmNIgBVkJa5tVsfrN2EZ/+/c
-	 flg1tE+hvDvivW7Lkf8VM0pyaoSO42ZisZjhajbo+YeB9rFiV9Tv7aDUeH5W2jPYX8siV
-	 f+M4kINbHB5R9l1GgkkfN04rY+pFca772bbyK/cQlmc0mycUpH1QHHoaGjyuEW6n0jbEs
-	 7gkg7N8QyAZq43ae3+D2vYXZBjh21sWKVgFwgqkVcufEal6gDZ4HiYclg4vFbMlgZuIYE
-	 B2rjXWH8p1qzH3URyhBpodJBOE5ELbwt4ZVeVmTVUw98ItxfIJG0xoiImldiwn5VE7A==
+	t=1796342576;
+	b=QLnuF9MBgYpTiN8Uro40lcVkc/3dnqpv9y80E5rXW2KDzplDsCVx8KwxpBNYPLg12u5D
+	 NpcUanNuXa8IviEBybloMwazh4xbc20BrvM/Ampnoie46d/5rxV6XUfo3IMr0Kuc2JxMw
+	 8gObx0MXNI21oZtI3odlY4DJu2vCHVuXqm/ToszxL+BohqpDqRC7jZ5Pkyr/gkS6huM6Z
+	 tuuS7EAw8dZH4AhrWeRFflRBqVk/lSnpvoiJTUcoXkhXX46RKcF89fQFyce2uQVwkaLEa
+	 3LlDhf9N2OfDqwuvNWmelOAyaxlzWWdyzOpLRp59LGZR4Z1gBYrj3JR5uaClB3MFiYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342576;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=L22opm+YOlBs0/T0TxVeH5MTJhYyLjsNe+cnDzRddZc=;
-	b=uiGu5uzFX9NUM3w0hpyPVU418GE2YyA3Tj1rxo1WPbZ214CznhPXHt9/dfe0nu2X2cJl
-	 3kJfKu7uwndaBN67ei0/eTCLnFPoZwvxPe6TTwIHusWVolA9LrbGirjlUgkQuWyXE0ebQ
-	 jFNxgDwQ9L5uF5W0GGT/rojnHL3eGOZHHXeB0OeUv35fL5GTXKBnPJ5/84enxwY9QUyD0
-	 HY7piczm7wulFa6dqCDq+ABuJN1eRaNT0guu6cD2TPkHKZ8ey7otI4/d4/mUve/IguoYK
-	 vRQkq715Vhy78i2WgcYaVhGihiwLj8nklPnc44SQD/03zKzOfSMPH6Sad1vkh71z/1w==
+	bh=TrRUasZOXhEOIGkJbTPS08czHkK+C2w76ECafGG6VwE=;
+	b=19pq+ad9gL+Z8cr15cMwdk3BS4btQ4Wrs0r+RmLFPSd3EbbZJ1HqXuEBTUZC1GgHAkWi
+	 nywL4N3keQFlKgiUNhpqijH3yNOUy5Ly1vMBAaHyGfZst92BG6oHzuXbbTByOv2nGrhld
+	 WSwHBNLQKKR1R/hVqfXYeX5KcV9NjrkmhMn3vsOfOmMJRp/1coS2InKs0ZMHgqKpF1gaJ
+	 rqF3FsTmrMEiFaUA09afDT/KoJHIFeDnQH0DSSRQZ/Ke1ACZ0a6gZ28L+9mINcD11oCYA
+	 tXbEiybNQRaQoZBQF8uYHhD5Ug52d42ML19Mf+M4YSw0y1gRk/lZk+q2qthcDKA4WlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=u5Y2y0nZ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=A5Dyei40;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2276606A69A
-	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 00:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1C4606A322
+	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 00:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=u5Y2y0nZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 947501F000CE;
-	Fri,  4 Dec 2026 00:02:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=A5Dyei40
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F91D1F000CE;
+	Fri,  4 Dec 2026 00:02:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796342522;
-	bh=L22opm+YOlBs0/T0TxVeH5MTJhYyLjsNe+cnDzRddZc=;
+	d=linux-foundation.org; s=korg; t=1796342575;
+	bh=TrRUasZOXhEOIGkJbTPS08czHkK+C2w76ECafGG6VwE=;
 	h=Date:To:From:Subject;
-	b=u5Y2y0nZPMiLHZ7iDd0nGDJKFTBW+/oa7dcBK2TZLYHcR1Ei8CkS6GGPKbgya5hg+
-	 A9P1bFe0CzLSJMjJWQMZLsmZ5bx29kVc6zJbTlY4Cst7rt6YHUfsK0A88dWSb6VAtJ
-	 VpriB2Fsa4ofNhHlUbfIXJT2yAZkU4xAHGvRQdz8=
-Date: Thu, 03 Dec 2026 16:02:02 -0800
-To: mm-commits@vger.kernel.org,willy@infradead.org,vbabka@kernel.org,
-	surenb@google.com,shuah@kernel.org,rppt@kernel.org,peterx@redhat.com,
-	mhocko@suse.com,ljs@kernel.org,liam@infradead.org,david@kernel.org,
-	chris@chrisdown.name,akpm@linux-foundation.org
+	b=A5Dyei40XfaXtEbAR0gsvCSDiqaQdHS5Kksr9Ryi5ufvOZ3SoFkjOTj+Gx4Sr5EXa
+	 L6iGKK3azWWrpw9yehOq9iCCE48XBVi57HJTkWZ1CckAqB5Q2Yakk6qXk7aX1Kdn8Z
+	 ZHVCQn3omHjKXa3sxgQ7oALwGfy/wtKHr3y7zjPQ=
+Date: Thu, 03 Dec 2026 16:02:54 -0800
+To: mm-commits@vger.kernel.org,jocolema@redhat.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test-fix.patch removed from -mm tree
-Message-Id: <20261204000202.947501F000CE@smtp.kernel.org>
+Subject: [folded-merged] selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix.patch removed from -mm tree
+Message-Id: <20261204000255.9F91D1F000CE@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,54 +51,43 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test-fix
+     Subject: selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test-fix.patch
+     selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix.patch
 
-This patch was dropped because it was folded into selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test.patch
+This patch was dropped because it was folded into selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests.patch
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test-fix
-Date: Wed Nov 11 09:28:37 PM PST 2026
+Subject: selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix
+Date: Fri Nov 13 08:39:39 PM PST 2026
 
-read_pmd_pagesize() was renamed to pmd_psize()
+s/read_pmd_pagesize/pmd_size/
 
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Chris Down <chris@chrisdown.name>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: "John J. Coleman" <jocolema@redhat.com>
 
  tools/testing/selftests/mm/uffd-unit-tests.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/tools/testing/selftests/mm/uffd-unit-tests.c~selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test-fix
+--- a/tools/testing/selftests/mm/uffd-unit-tests.c~selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix
 +++ a/tools/testing/selftests/mm/uffd-unit-tests.c
-@@ -2135,7 +2135,7 @@ static void uffd_move_pmd_test(uffd_glob
- static void uffd_move_pmd_huge_zeropage_test(uffd_global_test_opts_t *gopts,
- 					     uffd_test_args_t *targs)
+@@ -2486,7 +2486,7 @@ static void uffd_mmap_changing_test(uffd
+ 
+ static int set_pmd_pagesize_nr_pages(uffd_global_test_opts_t *gopts, const char **errmsg)
  {
--	unsigned long pmd_size = read_pmd_pagesize();
-+	unsigned long pmd_size = pmd_psize();
- 	unsigned long nr_pages_per_pmd;
- 	unsigned long bytes = gopts->nr_pages * gopts->page_size;
- 	char *orig_area_src = gopts->area_src, *orig_area_dst = gopts->area_dst;
+-	uint64_t pmd_pagesize = read_pmd_pagesize();
++	uint64_t pmd_pagesize = pmd_psize();
+ 	if (!pmd_pagesize) {
+ 		if(errmsg)
+ 			*errmsg = "failed to retrieve pmd page size";
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
 
 kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
 selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
-selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test.patch
-selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix.patch
+selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests.patch
 selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
 lib-test_xarray-check-unused-spare-node-after-range-creation.patch
 mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio-fix.patch
