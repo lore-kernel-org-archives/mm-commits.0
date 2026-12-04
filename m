@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796367842;
-	b=0DDp/TG4Ot/6lj/XYSH+qK9eI2AlaqK2VBsvwaK5gmj6q/1VlNlWzw4VSqw6Cg4f4xKG
-	 OZJceGO51Jh9/Z7yoX/1q7dpDTtUK3gPgIYe5FxnImZVppzggNasZB8RtU6YlULI2ZNDi
-	 f7XdvwBJilOVknlTaXF0i6PF6JVQNZrQ7AaDsp8NYs1aVVtlP9iwlBomT94Q1WolEloEp
-	 U8yX60tr22gqSajHoCCBVELB7pWGGVd0Onnjm7Kf+Ylyryek7ovxqltKBE1lXdYKPL7z7
-	 oM3TdHMuqgAop0MH3rC9LYckdOr84qPBCmkRDJ9ZbZUMvmgOiQ9ZyVPnLE0YUY9XtVA==
+	t=1796367844;
+	b=Sjc6IXd24OiM5pfQFU7jzWdKIU7LCVgkIp5JrgtpD/mUmmyvlGV18MtaG/QrwdhWEGGK
+	 tMHZCpbV7484Avo+tZ8V/EFrMcWNB4ReUUkgj8e/yWNOE7siQeYf12R3VCgcxqQoMOzgJ
+	 5QXmFMnXe4C/dRtjmhzOScevLZwfZsF7cwu1/lrr19jVz/gWM58M9otYdoMnCxj0yWhMk
+	 vzlas/TuE5Mm0mz+yYeq7Cn7Y1NnqXOPlKA6hBw0CnYbi+KYoJNzAkKGJVKx3/eR0T6z5
+	 mqMsXNC8mtJmaZdsQ8Fb9+1skxO4bXkW1QFJzcg8bdV8WYDjoPCX4ZTXxpU67si/ZDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796367842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796367844;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=KRASBazN5LbPglFgPDaMJAMZ7bF6w68DBZXmUC/Bcnk=;
-	b=J8qdHSrbYmD9tbDmTEI93AP/j78NWuOq29grQAaGR8cBnT73tEzHnRnnWWA89AVIkQaI
-	 oTNGvo5P0PYHIoqfwf5pFxajRN3nj92x7aXA58NYotOfVgUjYR6aZc9cZnLgQ/wAG65CI
-	 v542nlhtNi0+KSmJdT5aUoEgElk092vAQJNlqX84JzIixMsqLuv2Lb0g+0TZFwy7/6Bo2
-	 zyojXKIDI4p0+le3MB758X7zB1rZU2jL9aHuO4HN/OSL6fEqxAMCGHkoeHoGiBYdgSPe/
-	 892tOs5h70fjLy8Xo2WruyYJAn24hcD1I4jDyUqaOIEebJCUnHZVSPYrb3AALnld4Cw==
+	bh=RXllboqBW155A5tJnR1TX7BECeKUFF3o/iGzD7eAfvA=;
+	b=Ncm1wDcROfWevQMu8WnXjKGhDopzG5YDhKuZ471b8LbNYuJyBMH3rwivvR6r/XXegSoJ
+	 kgmPUobOjmY1IkTSm+98fmkk1aONNGitqyXrWFYGweENl8cH39Mbpqq63DXGQGz4H7V+/
+	 PyQqMj4dT8ywdTkSCGeJX6bYqsz/8jORf2Kx9f1SqyeE4b9wVgYHUDWJ2QS/aKB5dpJ7U
+	 8asFoUiGZbZtR59hA24sus8BZzUna0Pb64PFONmed1Cd6FzUAVKCm8pGwHSP1TeH9u9xm
+	 ckfeFSCqFl5eOBLlwFE2k+bzguZo/x8TJqzCP2aOvv5f1/teLwyZFx1imISghBNriKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zeD823bN;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="UCxlVQd/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F22B606A322
-	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 07:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEABD606A322
+	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 07:04:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zeD823bN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5D6C1F000C2;
-	Fri,  4 Dec 2026 07:04:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UCxlVQd/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240F41F000CE;
+	Fri,  4 Dec 2026 07:04:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796367841;
-	bh=KRASBazN5LbPglFgPDaMJAMZ7bF6w68DBZXmUC/Bcnk=;
+	d=linux-foundation.org; s=korg; t=1796367844;
+	bh=RXllboqBW155A5tJnR1TX7BECeKUFF3o/iGzD7eAfvA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=zeD823bNTyqIzV7TcoRQp4IpDWjbt0PJQR+mIxMb6nnF670TSC+eFuXolm4B7okUk
-	 zMYL57Gp8oLsm0qginG2FqRx50rekI0lpn0bWuYX3vBnKOngzUprdONX2vSH8o86lw
-	 TrxKH1gN8LiWvjXe12naFDRjzdqGYAAHWw64rhBE=
-Date: Thu, 03 Dec 2026 23:04:01 -0800
+	b=UCxlVQd/M4c+O+yQK1T7G8EsI8n/feORi4CBYwq1fYFsbqYHxMss+DG0234fuZXBp
+	 zy+yqrBzd62lqe6YIXAznFPHJjBfnu6Gtbtkh89xU+FSY6o/MmZbpuJFRyIUJZ/Ie+
+	 e6QfzlwBmLfC6VHnje3c6ciFvS4Jc6F9uttvgGEw=
+Date: Thu, 03 Dec 2026 23:04:03 -0800
 To: mm-commits@vger.kernel.org,surenb@google.com,peterx@redhat.com,
 	david@kernel.org,rppt@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-fixes-uffd-sashiko-v2-1-308ce557a7b6@kernel.org>
-References: <20261203-fixes-uffd-sashiko-v2-1-308ce557a7b6@kernel.org>
-Subject: + userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch added to mm-new branch
-Message-Id: <20261204070401.D5D6C1F000C2@smtp.kernel.org>
+In-Reply-To: <20261203-fixes-uffd-sashiko-v2-2-308ce557a7b6@kernel.org>
+References: <20261203-fixes-uffd-sashiko-v2-2-308ce557a7b6@kernel.org>
+Subject: + userfaultfd-mark-zero-pages-moved-by-uffdio_move-soft-dirty.patch added to mm-new branch
+Message-Id: <20261204070404.240F41F000CE@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: userfaultfd: write-lock the VMA before clearing its uffd state
+     Subject: userfaultfd: mark zero pages moved by UFFDIO_MOVE soft-dirty
 has been added to the -mm mm-new branch.  Its filename is
-     userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch
+     userfaultfd-mark-zero-pages-moved-by-uffdio_move-soft-dirty.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/userfaultfd-mark-zero-pages-moved-by-uffdio_move-soft-dirty.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -90,91 +90,43 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: userfaultfd: write-lock the VMA before clearing its uffd state
-Date: Thu, 03 Dec 2026 19:15:21 +0200
+Subject: userfaultfd: mark zero pages moved by UFFDIO_MOVE soft-dirty
+Date: Thu, 03 Dec 2026 19:15:22 +0200
 
-Patch series "userfaultfd: fixes for sashiko reports", v2.
+Commit 75cb1cca2c88 ("mm: userfaultfd: correct dirty flags set for both
+present and swap pte") made UFFDIO_MOVE set the soft-dirty bit on moved
+PTEs, like mremap() does, so that soft-dirty trackers such as CRIU notice
+the move.
 
-These are fixes for userfaultfd bugs reported by sashiko, plus a THP
-variant of one of them found while looking at the reports.
+It missed move_zeropage_pte(), so a zero page moved by UFFDIO_MOVE is not
+marked soft-dirty.
 
-The first patch closes a race between closing a userfaultfd and uffd
-operations of another userfaultfd of the same mm that can leave a
-writable PTE with the uffd marker bit set.
+Mark the moved zero page PTE soft-dirty as well.
 
-The next two make UFFDIO_MOVE mark moved zero pages and THPs soft-dirty,
-like it does for other PTEs and for the huge zero page.
-
-The last one makes uffd-unit-tests free the test context when its setup
-fails.
-
-
-This patch (of 4):
-
-UFFDIO_COPY and other uffd operations run under the per-VMA lock. They
-check that the VMA is registered with a userfaultfd, but not that it is
-registered with the userfaultfd that issued the operation.
-
-When a userfaultfd is closed, userfaultfd_release_all() clears the uffd
-state of its VMAs without write-locking them. Another userfaultfd of the
-same mm can then install a write-protected PTE in a part of the VMA that
-userfaultfd_clear_ptes() has already walked. The PTE keeps its uffd bit
-after the VMA is unregistered, and a later write fault makes it writable
-with the uffd bit still set.
-
-  close(uffd1)                        UFFDIO_COPY(uffd2, MODE_WP)
-
-  userfaultfd_release_all()
-    mmap_write_lock()
-    userfaultfd_clear_vma()
-      userfaultfd_clear_ptes()
-        change_protection()
-          // walks past addr
-                                      lock_vma_under_rcu()
-                                      validate_dst_vma()
-                                      // installs PTE with the uffd bit
-                                      // at addr
-                                      vma_end_read()
-      userfaultfd_reset_ctx()
-        vma_start_write()
-    mmap_write_unlock()
-
-  write fault at addr
-    do_wp_page()
-      // the PTE becomes writable with the uffd bit set
-
-UFFDIO_UNREGISTER is not affected since commit 35f7ecd55ce7
-("mm/userfaultfd: write-lock the VMA before waking waiters when
-unregistering").
-
-Write-lock the VMA in userfaultfd_clear_ptes() before walking it.
-
-Link: https://lore.kernel.org/20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org
-Link: https://patch.msgid.link/20261203-fixes-uffd-sashiko-v2-1-308ce557a7b6@kernel.org
-Fixes: c88033efe9a3 ("mm/userfaultfd: reset ptes when close() for wr-protected ones")
+Link: https://patch.msgid.link/20261203-fixes-uffd-sashiko-v2-2-308ce557a7b6@kernel.org
+Fixes: eb1521dad8f3 ("userfaultfd: handle zeropage moves by UFFDIO_MOVE")
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-5cddfd13-146a-47fc-97f8-feca4b2339b4
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
-Cc: David Hildenbrand <david@kernel.org>
+Closes: https://sashiko.dev/bug/linux-0c1c66e4-231d-4567-a40c-42243a875a5d
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Cc: Peter Xu <peterx@redhat.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
 
- mm/userfaultfd.c |    3 +++
- 1 file changed, 3 insertions(+)
+ mm/userfaultfd.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/mm/userfaultfd.c~userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state
+--- a/mm/userfaultfd.c~userfaultfd-mark-zero-pages-moved-by-uffdio_move-soft-dirty
 +++ a/mm/userfaultfd.c
-@@ -2221,6 +2221,9 @@ static void userfaultfd_clear_ptes(struc
- 	if (!userfaultfd_protected(vma))
- 		return;
+@@ -1426,6 +1426,8 @@ static int move_zeropage_pte(struct mm_s
  
-+	/* keep uffd operations under the per-VMA lock away from the walk */
-+	vma_start_write(vma);
-+
- 	if (userfaultfd_wp(vma))
- 		mm_cp_flags |= MM_CP_UFFD_WP_RESOLVE;
- 	if (userfaultfd_rwp(vma))
+ 	zero_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
+ 					 dst_vma->vm_page_prot));
++	if (pgtable_supports_soft_dirty())
++		zero_pte = pte_mksoft_dirty(zero_pte);
+ 
+ 	/* Re-arm RWP on the moved PTE if dst_vma is RWP-registered. */
+ 	if (userfaultfd_rwp(dst_vma)) {
 _
 
 Patches currently in -mm which might be from rppt@kernel.org are
