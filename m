@@ -1,48 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342831;
-	b=Nm1CQsSJoZ+3t3Gb47o0u2miVUcWZx8gbmqJTRLwCvAwbrieUOnY31ZEpmcZnepa2v6Y
-	 vRNMGlmndkVH1gnIT5kqA4U9X1FcL6s/66Jr5kNL/s0MPOVYfMDedakLERcktKj+YXDe1
-	 kjK97H+pD/abcOylEbwKGIx5SIIEf2vboQ3i4VGwop59waeqmIKymaVDDQQddM+f/y2j/
-	 iTvznQgrp1rEetl5yR3V9MAQ2NZ5zwPeUQ5tIVWoCC8VNyySDI6Y0XQVz/rS2reqC271t
-	 kPXUyjWVuG/mbnOhQrrVtuEHH8/Cfiyiwh3WjLfXsgsELVhZ7ENJcKGdeIeUwmQPwlA==
+	t=1796342916;
+	b=pNA01rOFkIz/8xt2PiZ4pAuu1cVzxsAWlhhE6Pt6IfuWRZHG2tuLHMOkxeBcjSmh9j58
+	 T7I424j5dKtzZ70nUX8J9XvVz3iStifZYAa9sJ+bdwrRcU7byWuMjSM5R5Fhgu6uBGiZ4
+	 0WyuLqaSiKCE5QiNked6lAAfT+/E4A9XpeaOWHW0zU7ofNipTeJQn2xyOlbaFrW+QBvXW
+	 s7Cv8/CqrKM4BcMtAg6/+Y+ieugxMmzEgR/6Zx6GoHb04uyW+/nNgItngx6oMtiqPD8hV
+	 I0BV+XmSNmoSbUeobWTyEKbxvpC/DO2c3ZqYDgxbMhfQXjtkOK8l3iyMQrijXVxmr3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342916;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=0TQORN+XN3jbCQsa2REzY77yJ+0pTDNu6BfQmUX5uWM=;
-	b=em9lA/hf1R9EGDMkveRN1iuwdrZfWcmiSBELiL1h+mV4uJiKL1D3d1ZWyU7OzKZVmlXv
-	 lDN6UPUWz4rWvHbxhIKIdasmdeRiUm0X7rXfN4/q9++af9yfdhCc6moBTH2000of7l6lj
-	 eefMeER/r9MSREQ/CTlxrZOHDYjNN6ddykAMlwcCE4m4kBKK5z5Ua8byyx+knqghDKcxT
-	 Y/8MTW6vCSq47EzxMdGvLJujp12IyEu8yxmmi7LCNzoVBMBP0u22lXAfYoGEcP7vTMVc1
-	 3HLGnJCIXDk2J9KVTIVbUgGyuqmNuAfrik9Uv2/eOujiUGhr+Bvnl3GA6GcAQSFlJdw==
+	bh=0uPTaKkfIamsMC323eFCAR1PXXSekvPB2umTli2vD4o=;
+	b=1baeoWdlgYbgOrLuIthgpVLzBmyFeKxlzfcAxmHZ/wo9+2OH6enoLcWIL92gyNrNPcCA
+	 ZOSBxoxnqbiM7qu+kTyW6p6I0LIMMyPVw4s9mtd0iCfwPBl9z/1He6KxUjrgfA54Vj3IO
+	 /RHAmSKGmgIcCtumfGZkTDbXHlb0lp27zVI13UtQ7NFopysbrBwVi+pN3BX49ImzOSC0f
+	 VZhBRzKqfpE3NIxMX6Nz+CJdgJjVJq/w3gR/ZmJJxEXwPuM1gNBPc46WV6Jur4aRE168H
+	 H70HeGPVx6FzpZaZAGmG/d7ReQYGpToHJHzee8SF3pUKAk2i1+EE93nVSKS6OHTcIsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ayf3MrSV;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2YAZxDru;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078A3606A69E
-	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 00:07:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41180606A322
+	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 00:08:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ayf3MrSV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44D71F000CE;
-	Fri,  4 Dec 2026 00:07:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2YAZxDru
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE51C1F000C2;
+	Fri,  4 Dec 2026 00:08:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796342830;
-	bh=0TQORN+XN3jbCQsa2REzY77yJ+0pTDNu6BfQmUX5uWM=;
+	d=linux-foundation.org; s=korg; t=1796342916;
+	bh=0uPTaKkfIamsMC323eFCAR1PXXSekvPB2umTli2vD4o=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ayf3MrSV9t6tNIR4wUJpM4J/BJ0lZMNDPubQYWXHZZGOC9doErRYJjTD1GIiow0BW
-	 UpOys1/kjz0PtQBjEWaGsM9BPhpmhuMiFfK6l1TS/urZfv8QTVM4wX7eNl4dRfw1x1
-	 xUmyPDwC/FF6nBTWti8kR/ZOLeQkflbJKom3XjSE=
-Date: Thu, 03 Dec 2026 16:07:10 -0800
-To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
+	b=2YAZxDruIjK7mEJBsKq1JmEbiH1ck2d0kRLRGqHQAQNuspa90ejq78htoi02gVKQ6
+	 DV9baE0qx5GGOtNr9n20xJ49DDea2jAedc/etefMv/LPHnH5utAfAkeu6L/pW41APW
+	 /jvxBAwuUHPVErpaKFPlcIlf7jY0sKgvN3tjrua0=
+Date: Thu, 03 Dec 2026 16:08:35 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,sarthak.sharma@arm.com,
+	rppt@kernel.org,rientjes@google.com,mhocko@suse.com,
+	mathieu.desnoyers@efficios.com,lkp@intel.com,liam@infradead.org,
+	david@kernel.org,cl@gentwo.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org>
-References: <20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org>
-Subject: [folded-merged] mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch removed from -mm tree
-Message-Id: <20261204000710.C44D71F000CE@smtp.kernel.org>
+In-Reply-To: <21183f5b-2697-cbe6-6370-dbd27c5e2b60@google.com>
+References: <21183f5b-2697-cbe6-6370-dbd27c5e2b60@google.com>
+Subject: [folded-merged] mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats-fix.patch removed from -mm tree
+Message-Id: <20261204000835.EE51C1F000C2@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,44 +57,59 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/huge_memory: pass false to __tlb_remove_page_size()
+     Subject: mm/vmstat_kunit: avoid sparse warning in vm event cleanup
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
+     mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats-fix.patch
 
-This patch was dropped because it was folded into mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+This patch was dropped because it was folded into mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats.patch
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm/huge_memory: pass false to __tlb_remove_page_size()
-Date: Fri, 27 Nov 2026 14:38:54 -0800
+Subject: mm/vmstat_kunit: avoid sparse warning in vm event cleanup
+Date: Sun, 22 Nov 2026 18:51:40 -0800
 
-"mm/hugetlb: delay anon folio rmap removal until after the TLB flush" adds
-a delay_rmap argument to __tlb_remove_page_size(), but misses the call in
-zap_huge_pmd_folio().  This breaks the build.
+Sparse warns about -TEST_COUNT in an unreachable 1-byte arm64 per-CPU
+case; the actual counter is 8 bytes.  Pass the completed loop count
+instead to silence the warning, with no behavior change.
 
-Pass false.  zap_huge_pmd_folio() removes the PMD rmap itself, either
-before queueing the page or after its explicit TLB flush when handling a
-dirty file-backed PMD.  Passing true would also queue the rmap for removal
-by tlb_flush_rmaps(), removing it twice.
-
-Link: https://lore.kernel.org/r/20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org
+Link: https://lore.kernel.org/r/21183f5b-2697-cbe6-6370-dbd27c5e2b60@google.com
+Fixes: 7d1a16abe4cc ("mm: vmstat_kunit: add synthetic benchmark for mm stats")
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand (Arm) <david@kernel.org>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261121133112.48w1QOqw-lkp@intel.com/
+Cc: Christoph Lameter <cl@gentwo.org>
+Cc: David Rientjes <rientjes@google.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: Sarthak Sharma <sarthak.sharma@arm.com>
 
- mm/huge_memory.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/tests/vmstat_kunit.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/mm/huge_memory.c~mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2
-+++ a/mm/huge_memory.c
-@@ -2543,7 +2543,7 @@ static void zap_huge_pmd_folio(struct mm
- 	/* Device private folios are pinned and don't need a TLB flush. */
- 	if (is_device_private)
- 		folio_put(folio);
--	else if (__tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE))
-+	else if (__tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE, false))
- 		*force_flush = true;
+--- a/mm/tests/vmstat_kunit.c~mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats-fix
++++ a/mm/tests/vmstat_kunit.c
+@@ -107,7 +107,7 @@ static void vmstat_test_interleaved_zone
  
- 	if (delay_rmap) {
+ /*
+  * Test 3: count_vm_event() benchmark.
+- * Restores counter balance with count_vm_events(item, -TEST_COUNT).
++ * Restores counter balance after measurement.
+  */
+ static void vmstat_test_count_vm_event(struct kunit *test)
+ {
+@@ -124,7 +124,7 @@ static void vmstat_test_count_vm_event(s
+ 	time2 = get_cycles();
+ 
+ 	/* Restore balance */
+-	count_vm_events(SLABS_SCANNED, -TEST_COUNT);
++	count_vm_events(SLABS_SCANNED, -(long)i);
+ 
+ 	time = time2 - time1;
+ 	avg_cycles = div_u64(time, TEST_COUNT);
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
@@ -100,8 +118,7 @@ kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
 selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
 selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
 lib-test_xarray-check-unused-spare-node-after-range-creation.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
-mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats-fix.patch
+mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats.patch
 selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
 selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
 selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
