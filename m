@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342693;
-	b=O+/XRS+QxgoBAy5W3dKulAvuZYq+0Jqi57/ns8UX6kX4x66nfhspXp2+ByUaXaf+08Xb
-	 eQRi6HGJ9q9Odm4ez7vOcCfizvvX9xVDxzoIeCE2LsJEbX93Qf7mYI59FvIo4sMZTwfmO
-	 N+KvoHbppPROsPfUlth97DTZQWAQMwBMfAGUgpQb4LXzQpPduUqdX0/QSFQCAk2zGzXKR
-	 ri2rz9l4Q4VC1dyEpLDN5ezPEKZdtTrRqhW/XQw4HrF1/LDuMgRNBI3pRmIAF94/h1jxW
-	 T1y7QUAt6RtBFAj8TLR51FPDL+AW/9Xaf9vMzxW+wcRa2LBg79lRH6YV8VkC1JHsStg==
+	t=1796342727;
+	b=wEVpmsuZKyMhpqvLhcPN2Ha0h97uyiPc2XmY3BaG7I0IwIFrHz6ca6sAeplnQts31nMV
+	 fw0Rbvjqcm2Ryu0fyT8nbeQLndx/s0bjFMVufaa5bKzod9CF78GCwCGMmcbvB9oMkoLa4
+	 WZH4J2wkaIHLyrE8cgTfioHlHWoVHut655FsstJbPgn0R7iYf5C1CRf7dfTU4juT3XJt8
+	 OPi+9vD9xM3gYeEUWlKt1RBledEtqBxfzMuzsOWGS/myMHHG4bNm7ZAUVRxSRr8tpphWy
+	 WQIw8xlEtbKHjX6lfPwiYJPCQRiGC/k9qszsOF53i7ce6vMjDNgC5JQ1oMADq5TxkYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342693;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=o+i6HazMOCHzv0XjksK7CMu4qnF1+LZFCP86l+DY4Lg=;
-	b=uXfaUStV5+gLaA5DvPs5FRsQWc4JzhYKaiSwq1CQRPdq6t2hxwTstCkVcbj5vhe4OMNg
-	 7hE79yOdnezzy8cQ94j1eCbUOh3w0sGjiVRCVazj3j7yjVtoilqKOPKEWn4YO1MsiDevJ
-	 s198+4oYaeFaQVHyJHCXbkuISQaA5Cl3nWaPdOc2Ky8rkcWp2IzQB53p+6oHZE+w5+hWB
-	 ybEFHKADjDYBojzdug7SFZ3qPO2sKARG/VyebUnkWGdbMqshOQC1CuxTA5lo1Eeskt8wz
-	 rWLch91uHEqMLCK14jwc2gpr03XASlV+WtKybWxGg2qGVjD3aC3UZHLqNmmcDkkZevQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342727;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=Pp+n58sLytH9e1iNCD6+lxwEfIbv94Yj9+/X9dZLEIE=;
+	b=Y0TJfg7lbx8ayAaJvbAezhp8KgoB7C+33MdeU5rl8KDIjzI0dfJzOpal5GjnORErRVJV
+	 x2iedN2Bo18eLildW64pxAWYWomFfyoJLM4LgazdiynXKyetTbXPVkgbzYIKkntHcH+/0
+	 sgPaRvGXcGmVImUGw6DdNwmhXAQ8QKTyeWkqV/cePnhfzHhBwwKOwWI8Oe1qXYnAQ6LYO
+	 jS/jhFu0fGh2GDg7G54koMPXuj0hiHY2/lG1ikj4lCmyOYARQrNCGPjQlHG1b2qPAPOio
+	 k7oJZDs9pVZj4N/ZSVjjkGio0JR0ex31307f9RwJJTph5yatNGbHf3oQcxPtkJrDEXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bVwowrTh;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KwCTEX42;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB10B606A322
-	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 00:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE86606A32C
+	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 00:05:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bVwowrTh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 687EE1F000C2;
-	Fri,  4 Dec 2026 00:04:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KwCTEX42
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08B31F000C2;
+	Fri,  4 Dec 2026 00:05:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796342693;
-	bh=o+i6HazMOCHzv0XjksK7CMu4qnF1+LZFCP86l+DY4Lg=;
-	h=Date:To:From:Subject;
-	b=bVwowrThpaIMwDEcoDEq6YAG8VniNc1Ohgh/QqpymE44e3FAhYR354ivJ1AI5qg7+
-	 GEq/lv1TswDL4WmJUKTf7PPKnlR6rzbetKyIIzUY9iCjgN+o+ZctpI/u0jVxFcniAh
-	 atTg4siHd+BjI8JhJnx4kFXmGTLZYn/qGv50UxaA=
-Date: Thu, 03 Dec 2026 16:04:52 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuzhao@google.com,
-	willy@infradead.org,tz2294@columbia.edu,rppt@kernel.org,osalvador@suse.de,
-	nao.horiguchi@gmail.com,muchun.song@linux.dev,mt4022@columbia.edu,
-	linmiaohe@huawei.com,kaitao.cheng@linux.dev,jane.chu@oracle.com,
-	david@kernel.org,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796342726;
+	bh=Pp+n58sLytH9e1iNCD6+lxwEfIbv94Yj9+/X9dZLEIE=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=KwCTEX42X8Sdodl3b88SN+OnMp6N95Z2Cs0dndKgDDNsFqG46exB+bMAbt/C84kr1
+	 CXmXbGw5tEhGlsrDXQMRkfYvMi7C/kKcs7HgXYKhOzDHWr/1xEvFTMN+MugX5Npo06
+	 ks0HKkTirzUYA5CTcpz7AoFQrV0hpuCQyqEK5lxg=
+Date: Thu, 03 Dec 2026 16:05:26 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio-fix.patch removed from -mm tree
-Message-Id: <20261204000453.687EE1F000C2@smtp.kernel.org>
+In-Reply-To: <45997a78-95bd-4e50-b433-f64237f9ec1a@kernel.org>
+References: <45997a78-95bd-4e50-b433-f64237f9ec1a@kernel.org>
+Subject: [folded-merged] mm-hugetlb-account-temporary-folios-separately-fix.patch removed from -mm tree
+Message-Id: <20261204000526.A08B31F000C2@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,89 +54,85 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio-fix
+     Subject: mm-hugetlb-account-temporary-folios-separately-fix
 has been removed from the -mm tree.  Its filename was
-     mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio-fix.patch
+     mm-hugetlb-account-temporary-folios-separately-fix.patch
 
-This patch was dropped because it was folded into mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio.patch
+This patch was dropped because it was folded into mm-hugetlb-account-temporary-folios-separately.patch
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio-fix
-Date: Wed Nov 18 11:07:50 PM PST 2026
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: mm-hugetlb-account-temporary-folios-separately-fix
+Date: Sun, 22 Nov 2026 19:21:43 +0100
 
-add a unpoison_pr_info message. per Miaohe
+In combination with
 
+	mm/hugetlb: preserve persistent flags when returning folios to the pool
+
+This results in an issue during boot.
+
+This fix is required.
+
+Link: https://patch.msgid.link/45997a78-95bd-4e50-b433-f64237f9ec1a@kernel.org
+Signed-off-by: "David Hildenbrand (Arm)" <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jane Chu <jane.chu@oracle.com>
-Cc: Kaitao Cheng <kaitao.cheng@linux.dev>
-Cc: Mani Tofigh <mt4022@columbia.edu>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Tal Zussman <tz2294@columbia.edu>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: Zi Yan <ziy@nvidia.com>
 
- mm/memory-failure.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ mm/hugetlb.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/memory-failure.c~mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio-fix
-+++ a/mm/memory-failure.c
-@@ -2818,8 +2818,12 @@ int unpoison_memory(unsigned long pfn)
- 	 * flag in folio->private, which stays set on the leaked folio.
- 	 */
- 	if (folio_test_large(folio) &&
--	    folio_test_hugetlb_raw_hwp_unreliable(folio))
-+	    folio_test_hugetlb_raw_hwp_unreliable(folio)) {
-+		unpoison_pr_info("%#lx: cannot unpoison, poisoned subpages are unknown\n",
-+				 pfn, &unpoison_rs);
-+
- 		goto unlock_mutex;
-+	}
+--- a/mm/hugetlb.c~mm-hugetlb-account-temporary-folios-separately-fix
++++ a/mm/hugetlb.c
+@@ -1792,8 +1792,8 @@ void free_huge_folio(struct folio *folio
+ 		h->resv_huge_pages++;
  
- 	ghp = get_hwpoison_page(p, MF_UNPOISON);
- 	if (!ghp) {
+ 	if (folio_test_hugetlb_temporary(folio)) {
+-		folio_clear_hugetlb_temporary(folio);
+ 		remove_hugetlb_folio(h, folio, false);
++		folio_clear_hugetlb_temporary(folio);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
+ 	} else if (h->surplus_huge_pages_node[nid]) {
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from david@kernel.org are
 
-kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
-selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
-selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
-lib-test_xarray-check-unused-spare-node-after-range-creation.patch
-mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
-mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats-fix.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
-selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
-selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix.patch
-selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
-selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
-selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
-selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
-selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
-mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio-fix.patch
-xarray-fix-index-jumping-backwards-in-xas_find_marked-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
-ipc-msg-clamp-negative-msg_info-usage-counts.patch
-squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
-ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
-selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
-lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
-nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
-percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
+mm-userfaultfd-prevent-poison-marker-loss.patch
+mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
+mm-hugetlb-account-temporary-folios-separately.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation-fix.patch
+mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
+mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+mm-userfaultfd-reject-dax-mappings.patch
+mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
+mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
+mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
+mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
+mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
+mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
+mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
+mm-memfd-mark-new-hugetlb-folios-migratable.patch
+mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
+mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch
+mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
+fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+hugetlbfs-fix-integer-overflow-when-punching-holes.patch
+hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
+hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
+hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
+hugetlbfs-dont-skip-private-vmas-when-unmapping-on-truncation.patch
+mm-hugetlb-serialize-private-faults-with-truncation.patch
+mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
+hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
+mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
+mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 
