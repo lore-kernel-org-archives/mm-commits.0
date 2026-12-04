@@ -1,45 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796342576;
-	b=QLnuF9MBgYpTiN8Uro40lcVkc/3dnqpv9y80E5rXW2KDzplDsCVx8KwxpBNYPLg12u5D
-	 NpcUanNuXa8IviEBybloMwazh4xbc20BrvM/Ampnoie46d/5rxV6XUfo3IMr0Kuc2JxMw
-	 8gObx0MXNI21oZtI3odlY4DJu2vCHVuXqm/ToszxL+BohqpDqRC7jZ5Pkyr/gkS6huM6Z
-	 tuuS7EAw8dZH4AhrWeRFflRBqVk/lSnpvoiJTUcoXkhXX46RKcF89fQFyce2uQVwkaLEa
-	 3LlDhf9N2OfDqwuvNWmelOAyaxlzWWdyzOpLRp59LGZR4Z1gBYrj3JR5uaClB3MFiYg==
+	t=1796342607;
+	b=nkFiOcE5hAEfpkwN86JCufSKP7/1V+9G+VFV06BpiWUwmXfS+otUl7JP1+m8kQyYpCgc
+	 T2JhDPG24gOs4gOSqpEyyi4R2rOi6qbCfD0LQD8k/MNOmuNQW/tUBbMIn/1uPCZn64mhs
+	 4qSec4md0xNgCZZ/V6vQnao/cuZn2b1dbKU2yCAOiuGy5YZpwg00VGSzVAcFqbkammLDF
+	 JkHf87pl8ckE3oVBdX8rKSxZbb54iOpWCznvAAbkBgsnO6st1WNi/aBfz8GLEwLsj2+jx
+	 rSozR1a4iEbzYFSyAp+6ft4o7NG/AOZq578/cXWaWCAq2sM1Cqq4POV7vt2g3SzTNfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796342576;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=TrRUasZOXhEOIGkJbTPS08czHkK+C2w76ECafGG6VwE=;
-	b=19pq+ad9gL+Z8cr15cMwdk3BS4btQ4Wrs0r+RmLFPSd3EbbZJ1HqXuEBTUZC1GgHAkWi
-	 nywL4N3keQFlKgiUNhpqijH3yNOUy5Ly1vMBAaHyGfZst92BG6oHzuXbbTByOv2nGrhld
-	 WSwHBNLQKKR1R/hVqfXYeX5KcV9NjrkmhMn3vsOfOmMJRp/1coS2InKs0ZMHgqKpF1gaJ
-	 rqF3FsTmrMEiFaUA09afDT/KoJHIFeDnQH0DSSRQZ/Ke1ACZ0a6gZ28L+9mINcD11oCYA
-	 tXbEiybNQRaQoZBQF8uYHhD5Ug52d42ML19Mf+M4YSw0y1gRk/lZk+q2qthcDKA4WlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796342607;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=nI32yzsylB/pVg5ZIPsm1TV0pXytblf7gDs+DM0d5UE=;
+	b=5JTzMSQSdQXcfjrOmaYPhKrOwcaennbKorGlHqluyAS9vAQfFkBWoewiAEApyTjkY3ZO
+	 TdLTDSmh1sF2lz7CLKpvqXrs4s8JSPRgzy7b5UgBOxYGA0w4nsV0Yw3YbYP8Oldm33iNP
+	 gWzmWgJ1SbcYxv1O6V+MENghGRM9KQP4qsvUlCT9lD9yQ9c5mgYuR1IZtV36uRs+8ENgG
+	 1sSk/N5anB2Sam3DpYa/dAqukw+muboDcYaT4yrsFIu+UPykrfICfqJkxQ4qnhL8Ir8uw
+	 3ABxYnLAXWUxcGImbp186mBErMyrHkIxmiF3wQDYhxW4vMicozMKbZ8ZcSE/5L9oEPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=A5Dyei40;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wGYXlbrJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1C4606A322
-	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 00:02:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01461606A322
+	for <mm-commits@vger.kernel.org>; Fri,  4 Dec 2026 00:03:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=A5Dyei40
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F91D1F000CE;
-	Fri,  4 Dec 2026 00:02:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wGYXlbrJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A49B01F000CE;
+	Fri,  4 Dec 2026 00:03:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796342575;
-	bh=TrRUasZOXhEOIGkJbTPS08czHkK+C2w76ECafGG6VwE=;
-	h=Date:To:From:Subject;
-	b=A5Dyei40XfaXtEbAR0gsvCSDiqaQdHS5Kksr9Ryi5ufvOZ3SoFkjOTj+Gx4Sr5EXa
-	 L6iGKK3azWWrpw9yehOq9iCCE48XBVi57HJTkWZ1CckAqB5Q2Yakk6qXk7aX1Kdn8Z
-	 ZHVCQn3omHjKXa3sxgQ7oALwGfy/wtKHr3y7zjPQ=
-Date: Thu, 03 Dec 2026 16:02:54 -0800
-To: mm-commits@vger.kernel.org,jocolema@redhat.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796342606;
+	bh=nI32yzsylB/pVg5ZIPsm1TV0pXytblf7gDs+DM0d5UE=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=wGYXlbrJU6B7YpviY8aJXzN/cdFasU4Kb/oJx+TZquMGuWtbstlYJls+oxwM6k48v
+	 ZPzUaxntMA4Wrikairy0wfngG+ETo4m1O0qWPMfgmeOcMm1Q9RcmJTwgtPJaEs45Vp
+	 hO3QtNOZTSnP1ZYLZTfvuAU4kjtvfagyECYMKALg=
+Date: Thu, 03 Dec 2026 16:03:26 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,rdunlap@infradead.org,
+	ndesaulniers@google.com,nathan@kernel.org,morbo@google.com,lkp@intel.com,
+	lienze@kylinos.cn,justinstitt@google.com,david@kernel.org,
+	jm5905938@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix.patch removed from -mm tree
-Message-Id: <20261204000255.9F91D1F000CE@smtp.kernel.org>
+In-Reply-To: <20261118-fix-damon-paddr-sparse-20261118-v1-1-3a0e943406d5@gmail.com>
+References: <20261118-fix-damon-paddr-sparse-20261118-v1-1-3a0e943406d5@gmail.com>
+Subject: [folded-merged] mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion-fix.patch removed from -mm tree
+Message-Id: <20261204000326.A49B01F000CE@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -51,73 +57,84 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix
+     Subject: mm/damon/paddr: avoid truncation warning in high-address KUnit test
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix.patch
+     mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion-fix.patch
 
-This patch was dropped because it was folded into selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests.patch
+This patch was dropped because it was folded into mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion.patch
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix
-Date: Fri Nov 13 08:39:39 PM PST 2026
+From: Aveline Noir <jm5905938@gmail.com>
+Subject: mm/damon/paddr: avoid truncation warning in high-address KUnit test
+Date: Wed, 18 Nov 2026 04:04:33 +1100
 
-s/read_pmd_pagesize/pmd_size/
+When phys_addr_t is 32-bit, Sparse warns about truncating the u64 address
+passed to damon_pa_core_addr() in damon_test_pa_addr_over_4g().  The
+runtime kunit_skip() does not prevent Sparse from checking that
+conversion.
 
+Compile the high-address assertions only with CONFIG_PHYS_ADDR_T_64BIT,
+and keep the test skipped otherwise.
+
+Link: https://patch.msgid.link/20261118-fix-damon-paddr-sparse-20261118-v1-1-3a0e943406d5@gmail.com
+Fixes: 7a983cc1b573 ("mm/damon/paddr: add KUnit tests for addr_unit conversion")
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: "John J. Coleman" <jocolema@redhat.com>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261117170155.fEdeuuhm-lkp@intel.com/
+Reviewed-by: Enze Li <lienze@kylinos.cn>
+Cc: SJ Park <sj@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Justin Stitt <justinstitt@google.com>
+Cc: Bill Wendling <morbo@google.com>
+Cc: Nathan Chancellor <nathan@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Randy Dunlap <rdunlap@infradead.org>
 
- tools/testing/selftests/mm/uffd-unit-tests.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/damon/tests/paddr-kunit.h |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/tools/testing/selftests/mm/uffd-unit-tests.c~selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests-fix
-+++ a/tools/testing/selftests/mm/uffd-unit-tests.c
-@@ -2486,7 +2486,7 @@ static void uffd_mmap_changing_test(uffd
+--- a/mm/damon/tests/paddr-kunit.h~mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion-fix
++++ a/mm/damon/tests/paddr-kunit.h
+@@ -26,15 +26,16 @@ static void damon_test_pa_core_addr(stru
  
- static int set_pmd_pagesize_nr_pages(uffd_global_test_opts_t *gopts, const char **errmsg)
+ static void damon_test_pa_addr_over_4g(struct kunit *test)
  {
--	uint64_t pmd_pagesize = read_pmd_pagesize();
-+	uint64_t pmd_pagesize = pmd_psize();
- 	if (!pmd_pagesize) {
- 		if(errmsg)
- 			*errmsg = "failed to retrieve pmd page size";
++#ifdef CONFIG_PHYS_ADDR_T_64BIT
+ 	unsigned long addr = 0xffffffffUL;
+ 	unsigned long addr_unit = 0x1000;
+ 	u64 pa = 0xffffffff000ULL;
+ 
+-	if (!IS_ENABLED(CONFIG_PHYS_ADDR_T_64BIT))
+-		kunit_skip(test, "phys_addr_t is 32-bit");
+-
+ 	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(addr, addr_unit), pa);
+ 	KUNIT_EXPECT_EQ(test, damon_pa_core_addr(pa, addr_unit), addr);
++#else
++	kunit_skip(test, "phys_addr_t is 32-bit");
++#endif
+ }
+ 
+ static struct kunit_case damon_paddr_test_cases[] = {
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from jm5905938@gmail.com are
 
-kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
-selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
-selftests-mm-allocate-nr_pages-based-on-pmd-size-for-uffd-pmd_move-tests.patch
-selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
-lib-test_xarray-check-unused-spare-node-after-range-creation.patch
-mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio-fix.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix.patch
-mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush-fix-2.patch
-mm-vmstat_kunit-add-synthetic-benchmark-for-mm-stats-fix.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
-selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
-selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix.patch
-selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
-selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
-selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
-selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
-selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
-mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio-fix.patch
-xarray-fix-index-jumping-backwards-in-xas_find_marked-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
-ipc-msg-clamp-negative-msg_info-usage-counts.patch
-squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
-ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
-selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
-lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
-nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
-percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+mm-damon-sysfs-skip-registration-if-damon-core-init-fails.patch
+mm-damon-ops-common-align-mmu-notifier-range-when-clearing-pmd-young-bit.patch
+mm-damon-stat-avoid-32-bit-overflow-in-idle-percentiles.patch
+mm-damon-pvaddr-skip-folios-already-on-the-migration-target-node.patch
+docs-admin-guide-mm-damon-start-fix-grammar.patch
+docs-admin-guide-mm-damon-stat-fix-pronoun-agreement.patch
+docs-admin-guide-mm-damon-usage-fix-grammar.patch
+docs-admin-guide-mm-damon-lru_sort-fix-remaining-grammar.patch
+docs-mm-damon-design-fix-grammar-and-typos.patch
+docs-mm-damon-api-fix-verb-form.patch
+docs-mm-damon-maintainer-profile-fix-subject-verb-agreement.patch
+docs-mm-damon-monitoring_intervals_tuning_example-fix-grammar-and-typos.patch
+mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion.patch
+mm-damon-paddr-skip-non-lru-folios-as-a-whole-in-pageout.patch
+mm-damon-core-skip-apply_probes-when-no-probes-are-installed.patch
+selftests-damon-damos_quota-skip-the-last-sample-when-counting-exceeds.patch
+mm-hugetlb-serialize-subpool-release-with-folio-reserve-restoration.patch
 
