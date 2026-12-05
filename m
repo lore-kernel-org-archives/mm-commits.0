@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491210;
-	b=koNYjhLfN9xDXvkQwwJRo0XqWsePgqfLRQp0spsoImvNzKGvwMTjGdVqlraL5sT//8Th
-	 o/lMQSmVmhIFJyf//YNz3u8R4iUcHHjoDLtsXgHnUx8XJ8EnicfIc3iPCQ+9RjLusj9fe
-	 ZVwbsy1BCT1UkVCpkYBU9G/tzfc3C4GTT81qfP6LnPY05ux1uwnWXakWzFWpdh8g2DMgt
-	 pGGqG3uiarqZsU8TzbdaWIQkfQg4J1ybT9f+ABa/ElqU+6dmARUJ8N5SG5QJcqOkT/zQf
-	 Dblk+BS8BBb7ciBgny4xdw0j5lctJsoVOY9Yev9+mRvMl2Xzpkd+/Kc7bEDbRk9BtOw==
+	t=1796491216;
+	b=JWjieTqn1U94XidN0baWDLCPfhzlXQMvZvIDuEa/Bri7yrZzEr0HwKHtYMAXQsxxcKon
+	 XRzVwNgcnV0yLknYj2hqnlxNGX3y1cz+3iOi2aHUG+70wdKvymncZWk0ZfA2AHXy40FVM
+	 KnHO86tQKCV10gBuva9EXicUKhai2dKODXCXi9SlqgvjbhpO6ApIMvPTPQm7/yc20311n
+	 9f4Sz64aUBbYXLtfju8UKjHAxsicxhqU23kOMLce+Svz82Hwh3grQ+j+OI2omQSaz+2CA
+	 khw+k5Vxsu+CIKahY3QGASP9cc2TzqshhVKJm+Tm6x+6YFyVvkHtH2xxGqM0qsFfLjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491216;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=r7XPv9eStwyfxLTQZUKf5Wb4IHFg2CeMR36u6bYR6Yw=;
-	b=eoyJbS2BZr59g6HOmI6Hw2/9rIQ2DwXtngS2aHvHbL3ukwI7v2J5suhCx97Bb5Tm79St
-	 VgSSSkrYG5L26W6ib/AmUVmdjVhhYjUf5Yq4CyEJCNPy+CwFKpMblhETvKcYFArUHobFA
-	 F5oY1Y/k8+gUvYnKTN+h/TTGknURSK9ARJFrA0z6dXIdxMdfkKG2arppROUwYlpH5PZ21
-	 nqWkI1OhXoKWWI8iwmYJVw7TWYAlDSxO0h/G6N53XF0VVuARGUShcz/GjnS7urq0JJKo1
-	 IERxPusZmU0L/4KreSqEj9zUXSZHT4w+V9stEbQVJGCixMyVTzTZVKAP/W9g+KZVD6g==
+	bh=0fuRGPp3MdmwsItd1WrKQyszLVjjRYJqbdQGV5Yjv3g=;
+	b=vEq1IaXpji4nhCwgRuqnB2fcBhSYoQjP5Vvx65AYkCR33QaelzgG7Ck7/F4rPXdPhvYi
+	 pjYlscl2gUIJq7Wxt2ve2PrPDx3Z63DPwqcONFo2YXoiQCVDC/FCGVHkM1BuCEyeV6fVR
+	 AcS7aB6nPgeOk2VMFAeTfkCa57uw/kODrgHbLVuGl1gaqZuioUZppzGOCimCymjoSN8Fa
+	 62vx4sZEnQGUWSjCKAvqxaKH17C1Hk072sOJqoFJ8DPwPGxFEuDRnTdQd5rJwWtwTxxpS
+	 Ur8ZxzF95FpEQOC5HR6UsmkgoyMiF/1jrS6h602UNAfbhmTsKtj84jzVUt4k0JRx4Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QxeE5GCM;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y2vNfvRX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C10606A330
-	for <mm-commits@vger.kernel.org>; Sat,  5 Dec 2026 17:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E692F606A31F
+	for <mm-commits@vger.kernel.org>; Sat,  5 Dec 2026 17:20:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QxeE5GCM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EA381F00936;
-	Sat,  5 Dec 2026 17:20:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y2vNfvRX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A37D31F00936;
+	Sat,  5 Dec 2026 17:20:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796491209;
-	bh=r7XPv9eStwyfxLTQZUKf5Wb4IHFg2CeMR36u6bYR6Yw=;
+	d=linux-foundation.org; s=korg; t=1796491215;
+	bh=0fuRGPp3MdmwsItd1WrKQyszLVjjRYJqbdQGV5Yjv3g=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=QxeE5GCMtDy0xrf4f+EzDGnA373KSfR8uxLIXJdBSLGkOhpa+d16NLcaB9t6J2GSP
-	 vW+ahEC8NmoZNoYj6dhSQAA4m24SC2+uLkizqjk7H5dpBDyBTRle1ARJxuNHw3a0EC
-	 BH9HqORGZEScCyM2ZOUUU36g56SHCgd3vQVF4FmE=
-Date: Sat, 05 Dec 2026 09:20:09 -0800
+	b=y2vNfvRXZttQaG8i8wMi50mvRatRYvTu5oldNnKLvEFJCz1JuF3QF/4ptVNkQIGST
+	 VKtKTJMnNvJE89elJXXt54oqKfHBh/Dq/AGiizP4cPhgKgCmySHNiAylqm6j6sLRdc
+	 VQmLChV/KAzeZ7eUVsU06R7MnhpefQ/obstujkjQ=
+Date: Sat, 05 Dec 2026 09:20:15 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
 	jlbec@evilplan.org,hch@lst.de,heming.zhao@suse.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205143959.704982-7-joseph.qi@linux.alibaba.com>
-References: <20261205143959.704982-7-joseph.qi@linux.alibaba.com>
-Subject: + ocfs2-rework-the-direct-write-context-for-multi-cluster-mappings.patch added to mm-nonmm-unstable branch
-Message-Id: <20261205172009.9EA381F00936@smtp.kernel.org>
+In-Reply-To: <20261205143959.704982-8-joseph.qi@linux.alibaba.com>
+References: <20261205143959.704982-8-joseph.qi@linux.alibaba.com>
+Subject: + ocfs2-switch-dio-write-path-from-buffer_head-to-iomap.patch added to mm-nonmm-unstable branch
+Message-Id: <20261205172015.A37D31F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2: rework the direct write context for multi-cluster mappings
+     Subject: ocfs2: switch dio write path from buffer_head to iomap
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-rework-the-direct-write-context-for-multi-cluster-mappings.patch
+     ocfs2-switch-dio-write-path-from-buffer_head-to-iomap.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-rework-the-direct-write-context-for-multi-cluster-mappings.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-switch-dio-write-path-from-buffer_head-to-iomap.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,74 +79,117 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Heming Zhao <heming.zhao@suse.com>
-Subject: ocfs2: rework the direct write context for multi-cluster mappings
-Date: Sat, 05 Dec 2026 22:39:55 +0800
+Subject: ocfs2: switch dio write path from buffer_head to iomap
+Date: Sat, 05 Dec 2026 22:39:56 +0800
 
-The direct write path maps one cluster per ->get_block() call, so the
-write context, the folio preparation and the unwritten extent tracking are
-all built around a single cluster.  A mapping that spans many clusters
-needs none of that re-done per cluster.
+Replace ocfs2_dio_wr_get_block() with ocfs2_dio_wr_map_blocks(), which
+hands iomap a mapping of as many clusters as can be described by a single
+struct iomap: up to 16MB, stopped at the first cluster that is not of the
+same kind as the first one.  ocfs2_iomap_begin() serves writes through it,
+and ocfs2_dio_end_io() converts the unwritten extents the write recorded
+and updates the inode size.
 
-Rework the write context to describe a range:
+In the buffer_head path, ocfs2_dio_wr_get_block() stores dwc in
+bh->b_private, which lets it detect the first call for an I/O chunk and
+invoke ocfs2_add_inode_to_orphan() to protect the extent allocation.
+iomap provides no similar private field, so ocfs2_add_inode_to_orphan()
+moves to ocfs2_file_write_iter().
 
-  - ocfs2_alloc_write_ctxt() allocates one descriptor per cluster of the
-    requested range, and ocfs2_dio_trim_write_ctxt() cuts it at the first
-    cluster that is not of the same kind as the first, so a mapping is
-    all hole, all unwritten or all written, and contiguous on disk.
-  - ocfs2_dio_alloc_clusters() allocates the whole contiguous range with
-    one ocfs2_add_inode_data() call and shortens the write if the allocator
-    returns less, using ocfs2_lock_allocators_dio() to reserve for it.
-  - ocfs2_grab_folios_direct() and ocfs2_prepare_cluster_folios() prepare
-    the folios of the first and the last cluster only; the clusters in
-    between are covered by the user range and need no page cache page.
-    ocfs2_dio_need_zero_folios() decides whether any folio is needed at
-    all.
-  - ocfs2_write_clusters_direct() zeroing is limited to the head and tail
-    windows, so it does not touch blocks an earlier mapping of the same
-    write has already written.
+It is also impossible to pass the dwc to iomap_dio_ops.end_io: the
+callback cannot distinguish between I/Os initiated by different threads
+concurrently, and without that context it could delete an orphan entry
+created by another thread.  The orphan removal therefore moves to
+ocfs2_file_write_iter() as well, where inode_lock() serializes the writers
+and IOMAP_DIO_FORCE_WAIT makes an extending write complete before the
+function returns, so i_size is already updated when the entry is removed.
 
-Unwritten extents are recorded as a range with an owner instead of one
-entry per cluster carrying a physical address:
+iomap calls ->iomap_begin() once per mapping but ->end_io() once per I/O,
+and the latter only gets the kiocb, so the kiocb is the identity of the
+I/O: ocfs2_file_write_iter() passes it in iomap_iter.private,
+ocfs2_iomap_next() forwards it to ocfs2_dio_wr_map_blocks(), and each
+unwritten record stores it in ue_owner.  ocfs2_dio_collect_unwritten()
+finds the records of one I/O by that owner.
 
-  - struct ocfs2_unwritten_extent gains ue_owner and ue_clusters and loses
-    ue_phys; the physical cluster is looked up at conversion time with
-    ocfs2_get_clusters_uncached(), because the extent map cache merges
-    adjacent records and the conversion works one record at a time.
-  - ocfs2_dio_add_unwritten() records the runs of clusters a write zeroed,
-    and ocfs2_unwritten_check_locked() only consults the list.  The list is
-    walked once per write context under a single ip_lock hold rather than
-    once per cluster.
-  - ocfs2_dio_end_io_write() converts the recorded ranges, clipping them to
-    the bytes actually written, and updates i_size.
-  - ip_unwritten_wq is added and ocfs2_free_unwritten_list() wakes it, so a
-    later patch can wait for the entries of another write.
+A direct write waits for unwritten records belonging to another dio before
+it takes the re-write fast path, not after.  A completion which fails part
+way through its conversion has already made some clusters written and
+dropped ip_alloc_sem and the inode lock, but it still owns the records and
+is about to write the zeroed head/tail buffers over those clusters.  The
+fast path would see them as MAPPED and hand them out, and the new data
+would be overwritten by those zeroes.  The records are only removed after
+that cleanup, so waiting first excludes the whole window.  Under
+IOMAP_NOWAIT the wait becomes -EAGAIN.
 
-ocfs2_write_begin_nolock() takes the owner and returns the end of the
-range it touched, so a caller can clean up the head and tail folios after
-it has dropped the locks and freed the write context.  The buffered and
-mmap callers pass NULL.
+Unlike ocfs2_dio_wr_get_block(), the zeroing of the gap between i_size and
+the write is done once per dio by ocfs2_dio_zero_eof() before the io is
+issued.  Zeroing it per mapping would zero blocks that earlier mappings of
+this same dio have already written, because i_size is only updated at
+completion; that made xfstests generic/538 fail.
 
-The buffer_head direct write path is ported onto this: get_block() passes
-the dio write context as the owner and splices the recorded range into it,
-and completion converts the ranges through ocfs2_dio_end_io_write().  It
-still maps one cluster per call, so behaviour is unchanged.
+On failure only the first and the last cluster of the touched range are
+cleaned up, through ocfs2_dio_cleanup_clusters(): those are the only
+clusters ocfs2_grab_folios_direct() fills folio windows for, and the
+clusters in between can hold dirty folios of other writes sharing the
+cluster.  ocfs2_write_range_buffers() writes the buffers directly when some
+clusters may already have been converted, because generic writeback
+refuses to submit folios beyond i_size.
 
-The buffer_head path keeps its own concurrency behaviour here.  The
-unwritten check still just defers to whichever write recorded the cluster,
-without distinguishing an owner, because the wait for foreign records is
-added with the iomap mapping in the next patch.  And the orphan entry
-get_block() adds is removed in ocfs2_dio_bh_end_io(), as the old
-ocfs2_dio_end_io_write() did: leaving it set makes the next extending write
-recover it by truncating to i_size, freeing clusters another write has just
-allocated.
+ocfs2_dio_clear_orphan_locked() only removes the orphan entry.  Clusters
+beyond i_size are left alone: there is no on-disk way to tell what this
+write allocated from unwritten extents preallocated with
+fallocate(FALLOC_FL_KEEP_SIZE), so truncating to i_size would free the
+preallocated space as well.  They stay until a later truncate or recovery.
+The on-disk orphan entry is left for the next extending write to recover,
+which ocfs2_add_inode_to_orphan() does (truncating to i_size) before
+adding its own.
 
-ocfs2_iomap_begin() now passes IOMAP_NOWAIT to ocfs2_lock_map_blocks(),
-which trylocks ip_alloc_sem and returns -EAGAIN instead of blocking.  The
-direct read path already goes through ocfs2_iomap_begin(), so this makes
-non-blocking direct reads honour IOCB_NOWAIT too, not just the direct
-write path reworked here.
+The pid marker is a strict ownership token: every path that leaves the
+entry behind zeroes ip_dio_orphan_pid, so a later write by the same task
+cannot match it and remove the entry without the truncate recovery.
+ocfs2_dio_clear_orphan() only removes the entry once i_size covers the
+range the write meant to write; otherwise it leaves the entry for recovery
+and gives up ownership.
 
-Link: https://patch.msgid.link/20261205143959.704982-7-joseph.qi@linux.alibaba.com
+Writes that span EOF may trigger an i_size update at completion, and
+within i_size there can still be uncommitted metadata such as the CoW done
+by ocfs2_prepare_inode_for_write().  Both set IOMAP_F_DIRTY so iomap cannot
+take the FUA-only fast path, which would clear IOMAP_DIO_NEED_SYNC and skip
+generic_write_sync(), leaving that metadata uncommitted for O_DSYNC.
+
+With the write path on iomap, ocfs2 no longer needs LEGACY_DIRECT_IO.
+
+A buffered write needs the rw lock EX, so every path that falls back to
+generic_perform_write() upgrades first: the -ENOTBLK / zero-length bounce
+inside the direct branch as well as the demoted direct branch.  Under
+coherency=buffered a PR lock would let another node write the same range
+directly while this node does a read-modify-write in the page cache.
+ocfs2_dio_upgrade_rw_lock() drops PR and takes EX rather than asking for
+one upgrade, which can deadlock in the cluster lock manager when two nodes
+upgrade at once.
+
+ip_dio_orphan_pid is reset in ocfs2_alloc_inode(), not only in the slab
+constructor.  The slab object is reused for a new inode, and a stale pid
+that happens to be reused by another task would let an unrelated write
+match the marker and delete a crash-left orphan entry without the truncate
+recovery, leaking the clusters beyond i_size.
+
+Clearing the orphan entry takes the inode cluster lock, which blocks, so
+IOCB_NOWAIT does not go there.  The entry stays for a later write or for
+the recovery.
+
+ocfs2_free_write_ctxt() runs the cached deallocs after unlocking the
+folios, like ocfs2_write_end_nolock() does.  Without it the error paths
+that free a write context lose the extents it had cached for deletion.
+
+A write that hits an error does not convert its unwritten extents.
+iomap keeps dio->size counting bios that failed at completion, and a
+short write can leave the tail of the last cluster unzeroed, so
+converting [offset, offset + size) would mark uninitialized disk blocks
+written and expose stale data.  Leave the extents unwritten, drop the
+zeroed folios and return the error, as ext4 and xfs do; the extents read
+back as zeroes until a later write converts them.
+
+Link: https://patch.msgid.link/20261205143959.704982-8-joseph.qi@linux.alibaba.com
 Signed-off-by: Heming Zhao <heming.zhao@suse.com>
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
@@ -155,17 +198,697 @@ Cc: Christoph Hellwig <hch@lst.de>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 
- fs/ocfs2/aops.c  | 1304 +++++++++++++++++++++++++++++++++++----------
- fs/ocfs2/aops.h  |    3 
- fs/ocfs2/inode.h |    2 
- fs/ocfs2/mmap.c  |    3 
- fs/ocfs2/super.c |    1 
- 5 files changed, 1028 insertions(+), 285 deletions(-)
+ fs/ocfs2/Kconfig |    1 
+ fs/ocfs2/aops.c  | 1097 +++++++++++++++++++++++++++++++++------------
+ fs/ocfs2/aops.h  |   33 -
+ fs/ocfs2/file.c  |  285 ++++++++++-
+ fs/ocfs2/inode.h |    8 
+ fs/ocfs2/super.c |    2 
+ 6 files changed, 1077 insertions(+), 349 deletions(-)
 
---- a/fs/ocfs2/aops.c~ocfs2-rework-the-direct-write-context-for-multi-cluster-mappings
+--- a/fs/ocfs2/aops.c~ocfs2-switch-dio-write-path-from-buffer_head-to-iomap
 +++ a/fs/ocfs2/aops.c
-@@ -114,26 +114,19 @@ bail:
- 	return err;
+@@ -952,6 +952,8 @@ static void ocfs2_free_write_ctxt(struct
+ {
+ 	ocfs2_free_unwritten_list(inode, &wc->w_unwritten_list);
+ 	ocfs2_unlock_folios(wc);
++	/* After the folios are unlocked, like ocfs2_write_end_nolock(). */
++	ocfs2_run_deallocs(OCFS2_SB(inode->i_sb), &wc->w_dealloc);
+ 	brelse(wc->w_di_bh);
+ 	ocfs2_release_write_ctxt(wc);
+ }
+@@ -1772,6 +1774,30 @@ ocfs2_find_unwritten(struct ocfs2_inode_
+ }
+ 
+ /*
++ * Is there an entry, which does not belong to @owner, on the clusters
++ * [cpos, cend)?  That is, is another dio which is still in flight in charge of
++ * some of them?
++ */
++static bool ocfs2_dio_foreign_unwritten(struct ocfs2_inode_info *oi,
++					u32 cpos, u32 cend, void *owner)
++{
++	struct ocfs2_unwritten_extent *ue;
++	bool found = false;
++
++	spin_lock(&oi->ip_lock);
++	list_for_each_entry(ue, &oi->ip_unwritten_list, ue_ip_node) {
++		if (ue->ue_owner != owner && ue->ue_cpos < cend &&
++		    cpos < ue->ue_cpos + ue->ue_clusters) {
++			found = true;
++			break;
++		}
++	}
++	spin_unlock(&oi->ip_lock);
++
++	return found;
++}
++
++/*
+  * Check if this extent is marked UNWRITTEN by direct io. If so, we need not to
+  * do the zero work. And should not to clear UNWRITTEN since it will be cleared
+  * by the direct io procedure.
+@@ -1809,6 +1835,17 @@ static void ocfs2_unwritten_check_locked
+ 		 */
+ 		desc->c_needs_zero = 0;
+ 		desc->c_clear_unwritten = 0;
++		/* match its own entry */
++		if (wc->w_type == OCFS2_WRITE_DIRECT && wc->w_owner &&
++		    ue->ue_owner == wc->w_owner)
++			desc->c_dio_unwritten = 1;
++		else
++			/*
++			 * Not ours. A direct write never gets here, it waits
++			 * for the entries of the other dios before it maps,
++			 * see ocfs2_dio_wr_map_blocks().
++			 */
++			WARN_ON_ONCE(wc->w_type == OCFS2_WRITE_DIRECT);
+ 	} else if (wc->w_type == OCFS2_WRITE_DIRECT) {
+ 		/* This direct write will doing zero. */
+ 		desc->c_clear_unwritten = 0;
+@@ -2557,8 +2594,11 @@ out:
+ 	if (wc->w_target_locked)
+ 		folio_unlock(mmap_folio);
+ 
+-	ocfs2_free_write_ctxt(inode, wc);
+-
++	/*
++	 * Release the suballocator inodes before ocfs2_free_write_ctxt() runs
++	 * the cached deallocs: those take inode_lock() on the same
++	 * EXTENT_ALLOC_SYSTEM_INODE that meta_ac still holds here.
++	 */
+ 	if (data_ac) {
+ 		ocfs2_free_alloc_context(data_ac);
+ 		data_ac = NULL;
+@@ -2568,6 +2608,8 @@ out:
+ 		meta_ac = NULL;
+ 	}
+ 
++	ocfs2_free_write_ctxt(inode, wc);
++
+ 	if (ret == -ENOSPC && try_free) {
+ 		/*
+ 		 * Try to free some truncate log so that we can have enough
+@@ -2671,6 +2713,22 @@ int ocfs2_write_end_nolock(struct addres
+ 		if (ret) {
+ 			copied = ret;
+ 			mlog_errno(ret);
++			/*
++			 * The direct head/tail folios were mapped and zeroed but
++			 * not committed.  Commit them before they are unlocked,
++			 * so a concurrent reader cannot fetch the uninitialized
++			 * disk blocks through the mapped !uptodate buffers, as on
++			 * the ocfs2_dio_add_unwritten() error path.
++			 */
++			if (wc->w_type == OCFS2_WRITE_DIRECT) {
++				for (i = 0; i < wc->w_num_folios; i++) {
++					struct folio *folio = wc->w_folios[i];
++
++					if (folio && folio_buffers(folio))
++						block_commit_write(folio, 0,
++								   folio_size(folio));
++				}
++			}
+ 			goto out;
+ 		}
+ 	}
+@@ -2802,6 +2860,564 @@ static int ocfs2_write_end(const struct
+ }
+ 
+ /*
++ * Prepare the area between i_size and a direct write that starts or ends
++ * beyond it. Must be called once per dio, before any io is issued, with
++ * i_rwsem and the rw lock held.
++ */
++int ocfs2_dio_zero_eof(struct inode *inode, loff_t pos, size_t count)
++{
++	struct ocfs2_inode_info *oi = OCFS2_I(inode);
++	struct buffer_head *di_bh = NULL;
++	int ret;
++	loff_t isize = i_size_read(inode);
++
++	if (pos + count <= isize)
++		return 0;
++
++	/*
++	 * ocfs2_zero_tail() only zeroes a gap past i_size, so on a sparse
++	 * volume there is nothing to do here and no need to take the cluster
++	 * lock. The non-sparse path below always has allocation work left.
++	 */
++	if (ocfs2_sparse_alloc(OCFS2_SB(inode->i_sb)) && pos <= isize)
++		return 0;
++
++	ret = ocfs2_inode_lock(inode, &di_bh, 1);
++	if (ret) {
++		mlog_errno(ret);
++		return ret;
++	}
++
++	down_write(&oi->ip_alloc_sem);
++	if (ocfs2_sparse_alloc(OCFS2_SB(inode->i_sb)))
++		ret = ocfs2_zero_tail(inode, di_bh, pos);
++	else
++		ret = ocfs2_expand_nonsparse_inode(inode, di_bh, pos, count,
++						   NULL);
++	if (ret < 0)
++		mlog_errno(ret);
++	up_write(&oi->ip_alloc_sem);
++
++	ocfs2_inode_unlock(inode, 1);
++	brelse(di_bh);
++	return ret;
++}
++
++/*
++ * The most a single mapping handed out for a direct write spans.
++ * It bounds the memory of the write context, one descriptor per
++ * cluster.
++ */
++#define OCFS2_DIO_MAX_MAP_BYTES	(16U << 20)
++/* A mapping always leaves room for at least one whole cluster. */
++static_assert(OCFS2_DIO_MAX_MAP_BYTES > OCFS2_MAX_CLUSTERSIZE);
++
++/*
++ * Preparing a direct write of an unwritten or newly allocated cluster
++ * leaves the head and the tail folios of the cluster zeroed, mapped to the
++ * cluster's physical blocks and dirty in the page cache, outside the range
++ * iomap invalidates when the write is done.  On failure the conversion does
++ * not happen; if the buffers are written back after the clusters have been
++ * freed and reused, they corrupt whatever owns them then.
++ *
++ * If no cluster was converted to written, the zeroes are not needed and the
++ * pages can simply be dropped.  If some clusters were converted, their
++ * zeroes must reach the disk while the clusters are still ours.  The
++ * head/tail can be fully beyond i_size until the io completes, and generic
++ * writeback refuses to write such folios, so write the buffer_heads
++ * directly, bypassing the i_size check.
++ *
++ * The folios are grabbed per cluster, and one of them can be before the
++ * range the caller passes (the head of the first cluster when the write
++ * starts inside of it), so the range is rounded out to whole clusters.
++ *
++ * Must be called with the folios unlocked and without the inode lock or
++ * ip_alloc_sem.
++ */
++static int ocfs2_write_range_buffers(struct inode *inode, loff_t start,
++				     loff_t end)
++{
++	struct address_space *mapping = inode->i_mapping;
++	pgoff_t first = start >> PAGE_SHIFT;
++	pgoff_t last = (end - 1) >> PAGE_SHIFT;
++	pgoff_t index;
++	int ret = 0;
++
++	for (index = first; index <= last; index++) {
++		struct folio *folio = filemap_lock_folio(mapping, index);
++		struct buffer_head *bh, *head;
++		int err;
++
++		if (IS_ERR(folio)) {
++			if (PTR_ERR(folio) != -ENOENT && !ret)
++				ret = PTR_ERR(folio);
++			continue;
++		}
++
++		folio_wait_writeback(folio);
++		head = folio_buffers(folio);
++		if (head) {
++			bh = head;
++			do {
++				if (!buffer_dirty(bh))
++					goto next;
++				if (!buffer_mapped(bh) || !buffer_uptodate(bh) ||
++				    buffer_delay(bh) || buffer_unwritten(bh)) {
++					if (!ret)
++						ret = -EIO;
++					goto next;
++				}
++
++				get_bh(bh);
++				err = sync_dirty_buffer(bh);
++				brelse(bh);
++				if (err && !ret)
++					ret = err;
++next:
++				bh = bh->b_this_page;
++			} while (bh != head);
++		}
++		folio_unlock(folio);
++		folio_put(folio);
++	}
++
++	return ret;
++}
++
++/*
++ * Drop, or write out and then drop, the page cache of one whole cluster.
++ * @start and @end are cluster aligned.
++ *
++ * Must be called with the folios unlocked and without the inode lock or
++ * ip_alloc_sem.
++ */
++static void ocfs2_dio_cleanup_range(struct inode *inode, loff_t start,
++				    loff_t end, bool write_zeroes)
++{
++	struct address_space *mapping = inode->i_mapping;
++	int ret, werr = 0;
++
++	if (start >= end)
++		return;
++
++	if (!write_zeroes) {
++		/*
++		 * No cluster was converted to written, so the zeroes are not
++		 * needed.  Discard the pages together with their dirty buffers
++		 * instead of writing them out.
++		 */
++		truncate_inode_pages_range(mapping, start, end - 1);
++		return;
++	}
++
++	werr = ocfs2_write_range_buffers(inode, start, end);
++	if (werr < 0)
++		mlog_errno(werr);
++
++	ret = invalidate_inode_pages2_range(mapping, start >> PAGE_SHIFT,
++					    (end - 1) >> PAGE_SHIFT);
++	if (ret < 0) {
++		if (ret == -EBUSY && werr == 0) {
++			/*
++			 * A faulting mmap redirtied a page after we wrote it;
++			 * it is not ours to drop anymore.
++			 */
++		} else {
++			mlog_errno(ret);
++		}
++	}
++}
++
++/*
++ * Clean up a run of clusters a direct write recorded.  Only its first and its
++ * last cluster can hold folios the write zeroed: ocfs2_grab_folios_direct()
++ * fills a window for w_desc[0] and one for w_desc[w_clen - 1] and nothing else.
++ * The clusters in between are covered by the user range and have no page cache
++ * page from this write, but they can hold dirty folios of other writes sharing
++ * the cluster, which must not be dropped.
++ */
++static void ocfs2_dio_cleanup_clusters(struct inode *inode, u32 cpos,
++				       u32 clusters, loff_t upos, loff_t uend,
++				       bool write_zeroes)
++{
++	unsigned int cshift = OCFS2_SB(inode->i_sb)->s_clustersize_bits;
++	loff_t hstart = (loff_t)cpos << cshift;
++	loff_t hend = (loff_t)(cpos + 1) << cshift;
++	loff_t tstart = (loff_t)(cpos + clusters - 1) << cshift;
++	loff_t tend = (loff_t)(cpos + clusters) << cshift;
++
++	if (!write_zeroes) {
++		/*
++		 * Only the gaps around the user range were zeroed through the
++		 * page cache.  The user range itself is written by the dio
++		 * directly and holds no folio of this write, but it can hold
++		 * dirty folios of other writers sharing the cluster, which must
++		 * not be dropped.  Clean the head and tail gaps only.
++		 */
++		ocfs2_dio_cleanup_range(inode, hstart,
++					min_t(loff_t, hend, upos), false);
++		ocfs2_dio_cleanup_range(inode, max_t(loff_t, tstart, uend),
++					tend, false);
++		return;
++	}
++
++	ocfs2_dio_cleanup_range(inode, hstart, hend, true);
++	if (clusters > 1)
++		ocfs2_dio_cleanup_range(inode, tstart, tend, true);
++}
++
++/*
++ * The entries of ip_unwritten_list which belong to a direct write
++ * have been created while the write context was alive, they have to
++ * survive it: they stay until ocfs2_dio_end_io() has converted the
++ * clusters. Take them off the write context, so that it can be
++ * released.
++ */
++static void ocfs2_dio_detach_unwritten(struct ocfs2_write_ctxt *wc)
++{
++	struct ocfs2_unwritten_extent *ue, *tmp;
++
++	list_for_each_entry_safe(ue, tmp, &wc->w_unwritten_list, ue_node)
++		list_del_init(&ue->ue_node);
++}
++
++/*
++ * Map a range of a direct write, allocate the clusters if needed.
++ *
++ * Contrary to the single cluster it was before, a mapping spans as many
++ * clusters as iomap asks for, up to the first thing that makes it unfit to
++ * be handed out as one: the kind of the extent (hole, unwritten, written),
++ * a discontiguous extent, or the end of the file. The latter is the one
++ * place where the mapping is split on purpose:
++ *
++ *		   eof_blk
++ * |--------|---------|---------|---------
++ * |<-in file range-->|<-past eof range-->
++ *
++ * the part which is in the file is not NEW, it may have data which must
++ * not be zeroed. The part which is beyond it is NEW. As the file size is
++ * only changed when the io is done, both are told apart here.
++ *
++ * Whatever is unwritten and zeroed here is recorded in ip_unwritten_list
++ * for ocfs2_dio_end_io() to convert, find them there by @owner.
++ *
++ * @map->lblk and @map->len go in, the mapping goes out.
++ */
++static int ocfs2_dio_wr_map_blocks(struct inode *inode,
++				   struct ocfs2_map_block *map,
++				   unsigned int flags, void *owner)
++{
++	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
++	struct ocfs2_inode_info *oi = OCFS2_I(inode);
++	struct ocfs2_write_ctxt *wc;
++	struct ocfs2_write_cluster_desc *desc;
++	struct ocfs2_map_block probe;
++	struct buffer_head *di_bh = NULL;
++	unsigned int blkbits = inode->i_sb->s_blocksize_bits;
++	u64 bpc = ocfs2_clusters_to_blocks(inode->i_sb, 1);
++	u64 lblk = map->lblk;
++	u64 req_len = map->len;
++	u64 eof_blk, cap_end;
++	loff_t pos = lblk << blkbits;
++	loff_t len, end, touched_end = 0;
++	u32 cstart, cend;
++	int ret = 0, unwritten;
++
++retry:
++	map->len = req_len;
++	map->flags = 0;
++	eof_blk = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
++
++	/* Do not hand out a mapping which is over the end of the file. */
++	if (lblk < eof_blk && lblk + map->len > eof_blk)
++		map->len = eof_blk - lblk;
++
++	map->len = min_t(u64, map->len, OCFS2_DIO_MAX_MAP_BYTES >> blkbits);
++
++	/*
++	 * Compute the end of the cap in blocks directly. Near s_maxbytes the
++	 * cluster number of pos + OCFS2_DIO_MAX_MAP_BYTES does not fit in the
++	 * u32 argument of ocfs2_clusters_to_blocks(), and the truncated value
++	 * would make the subtraction below wrap around.
++	 */
++	cap_end = ((u64)pos + OCFS2_DIO_MAX_MAP_BYTES) >>
++			osb->s_clustersize_bits;
++	cap_end *= bpc;
++	map->len = min_t(u64, map->len, cap_end - lblk);
++
++	/*
++	 * Unwritten clusters which another dio, still in flight, has recorded
++	 * are not ours to map.  That dio converts them when it is done, and it
++	 * may not get there: it can fail or end short.  If we reported them
++	 * as MAPPED, our data would sit in an unwritten extent that nobody
++	 * is going to make written, and would read back as zeroes, even though
++	 * our write has succeeded.  Reporting them as UNWRITTEN would have us
++	 * convert them while that dio has not written its own data yet.  So
++	 * wait until it is finished.  Afterwards the clusters are either
++	 * written, or unwritten and nobody is in charge of them, then it is
++	 * our job.
++	 *
++	 * This has to come before the re-write fast path below.  A dio which
++	 * fails part way through its conversion has already made some clusters
++	 * written and dropped the locks, but it still owns the records and is
++	 * about to write the zeroed head/tail buffers over them.  The fast path
++	 * would see those clusters as MAPPED and hand them out, and our data
++	 * would be overwritten by those zeroes.  The records are only removed
++	 * after that cleanup, so waiting here excludes it.
++	 *
++	 * i_rwsem is held, no other dio can start and record clusters while
++	 * we wait, only the completions of those in flight run, and they
++	 * only remove entries.  The inode lock and ip_alloc_sem, which
++	 * ->end_io() takes to convert, must not be held here.
++	 */
++	cstart = pos >> osb->s_clustersize_bits;
++	cend = ocfs2_clusters_for_bytes(inode->i_sb,
++					pos + ((loff_t)map->len << blkbits));
++	if (ocfs2_dio_foreign_unwritten(oi, cstart, cend, owner)) {
++		if (flags & IOMAP_NOWAIT)
++			return -EAGAIN;
++		ret = wait_event_killable(oi->ip_unwritten_wq,
++				!ocfs2_dio_foreign_unwritten(oi, cstart, cend,
++							     owner));
++		if (ret)
++			return ret;
++		/* The file may have been extended and mapped in the meantime. */
++		goto retry;
++	}
++
++	/*
++	 * This is the fast path for re-write.  The range which is in the file
++	 * has nothing to allocate nor to convert if it is mapped already. What
++	 * changes the file size is done at the end of io, no matter what the
++	 * mappings were.
++	 */
++	if (lblk < eof_blk) {
++		probe = *map;
++		probe.flags = 0;
++		ret = ocfs2_lock_map_blocks(inode, &probe,
++					    OCFS2_GET_BLOCKS_CREATE,
++					    flags & IOMAP_NOWAIT);
++		if (ret == 0 && (probe.flags & OCFS2_MAP_MAPPED) &&
++		    !(probe.flags & OCFS2_MAP_NEW)) {
++			*map = probe;
++			return 0;
++		}
++		ret = 0;
++	}
++
++	/* The allocation below sleeps on locks. */
++	if (flags & IOMAP_NOWAIT)
++		return -EAGAIN;
++
++	ret = ocfs2_inode_lock(inode, &di_bh, 1);
++	if (ret) {
++		mlog_errno(ret);
++		goto out;
++	}
++
++	down_write(&oi->ip_alloc_sem);
++
++	/*
++	 * Only take what is of the same kind as what is at the start:
++	 * all of it is a hole, or all of it is unwritten, or all of
++	 * it is written, in one extent.
++	 */
++	probe = *map;
++	probe.flags = 0;
++	ret = ocfs2_map_blocks(inode, &probe, 0);
++	if (ret) {
++		mlog_errno(ret);
++		goto unlock;
++	}
++	map->len = min_t(u64, map->len, probe.len);
++	len = map->len << blkbits;
++
++	/*
++	 * Note, Zeroing the gap between i_size and the write is done
++	 * once per dio by ocfs2_dio_zero_eof() before the io is issued.
++	 */
++
++	/*
++	 * Remember what this attempt covers: if it fails after it has
++	 * zeroed the head/tail folios, the folios have to be cleaned up
++	 * behind the locks, see out below.  touched_end stays at pos when
++	 * nothing was zeroed, and is 0 when the write context was never
++	 * reached.
++	 */
++	ret = ocfs2_write_begin_nolock(inode->i_mapping, pos, len,
++				       OCFS2_WRITE_DIRECT, NULL,
++				       (void **)&wc, di_bh, NULL, owner,
++				       &touched_end);
++	if (ret) {
++		if (ret != -ENOSPC && ret != -EDQUOT)
++			mlog_errno(ret);
++		goto unlock;
++	}
++
++	/*
++	 * The write context says how many of the clusters are really there.
++	 * It is within what we asked for, what is mapped is up to the end of
++	 * the last of them.
++	 */
++	desc = &wc->w_desc[0];
++	end = min_t(loff_t, pos + len,
++		    ocfs2_clusters_to_bytes(inode->i_sb,
++					    wc->w_cpos + wc->w_clen));
++
++	if (desc->c_phys == 0) {
++		ret = -EIO;
++		mlog_errno(ret);
++		if (wc->w_handle)
++			ocfs2_commit_trans(osb, wc->w_handle);
++		ocfs2_free_write_ctxt(inode, wc);
++		goto unlock;
++	}
++
++	map->pblk = ocfs2_clusters_to_blocks(inode->i_sb, desc->c_phys) +
++		    (lblk & (bpc - 1));
++	map->len = (end >> blkbits) - lblk;
++
++	/*
++	 * Only report the mapping as UNWRITTEN when the cluster is newly
++	 * allocated or was already unwritten and this write is the one who
++	 * is going to convert it.
++	 */
++	unwritten = ocfs2_desc_dio_unwritten(desc);
++	map->flags = unwritten ? OCFS2_MAP_UNWRITTEN : OCFS2_MAP_MAPPED;
++	if (unwritten || lblk >= eof_blk)
++		map->flags |= OCFS2_MAP_NEW;
++
++	ocfs2_dio_detach_unwritten(wc);
++	/* Here returns only two types: len (success), errno (failure). */
++	ret = ocfs2_write_end_nolock(inode->i_mapping, pos, end - pos,
++				     end - pos, wc);
++	if (ret < 0) {
++		mlog_errno(ret);
++		goto unlock;
++	}
++	WARN_ON_ONCE(ret != end - pos);
++	ret = 0;
++
++unlock:
++	up_write(&oi->ip_alloc_sem);
++	ocfs2_inode_unlock(inode, 1);
++	brelse(di_bh);
++
++out:
++	/*
++	 * ocfs2_write_begin_nolock() can already have zeroed and committed
++	 * the head/tail folios before failing, in which case this mapping
++	 * has no unwritten record for end_io() to find.  Clean them up
++	 * here.  The folios have been unlocked by the failing path, and
++	 * the successful paths must not clean anything.
++	 */
++	if (ret < 0 && touched_end > pos) {
++		u32 cpos = pos >> osb->s_clustersize_bits;
++		u32 last = (touched_end - 1) >> osb->s_clustersize_bits;
++
++		ocfs2_dio_cleanup_clusters(inode, cpos, last - cpos + 1,
++					   pos, min_t(loff_t, pos + len, touched_end),
++					   false);
++	}
++
++	return ret;
++}
++
++/*
++ * Take the unwritten clusters recorded by the direct write @owner,
++ * off the inode's list, to a private list.
++ */
++static void ocfs2_dio_collect_unwritten(struct inode *inode, void *owner,
++					struct list_head *head)
++{
++	struct ocfs2_inode_info *oi = OCFS2_I(inode);
++	struct ocfs2_unwritten_extent *ue;
++
++	spin_lock(&oi->ip_lock);
++	list_for_each_entry(ue, &oi->ip_unwritten_list, ue_ip_node) {
++		if (ue->ue_owner == owner)
++			list_add_tail(&ue->ue_node, head);
++	}
++	spin_unlock(&oi->ip_lock);
++}
++
++/*
++ * Undo the orphan dir entry an extending direct write has added.
++ *
++ * Clusters beyond i_size are left alone.  There is no on-disk way to tell
++ * what this write allocated from unwritten extents preallocated with
++ * fallocate(FALLOC_FL_KEEP_SIZE), so truncating to i_size would free the
++ * preallocated space as well.  They stay until a later truncate or recovery.
++ *
++ * TODO: ocfs2_recover_orphans() still truncates to i_size, so dead-slot
++ * recovery can still free FALLOC_FL_KEEP_SIZE extents.  That predates the
++ * iomap conversion.
++ */
++static void ocfs2_dio_clear_orphan_locked(struct inode *inode,
++				   struct buffer_head *di_bh)
++{
++	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
++	struct ocfs2_inode_info *oi = OCFS2_I(inode);
++	struct ocfs2_dinode *di = (struct ocfs2_dinode *)di_bh->b_data;
++
++	if (di->i_flags & cpu_to_le32(OCFS2_DIO_ORPHANED_FL)) {
++		int ret = ocfs2_del_inode_from_orphan(osb, inode, di_bh, 0, 0);
++
++		if (ret < 0)
++			mlog_errno(ret); /* leave the entry to the recovery */
++	}
++
++	/*
++	 * Always give up ownership: if the entry survived it is left for the
++	 * next extending write's truncate recovery, see
++	 * ocfs2_add_inode_to_orphan().
++	 */
++	WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
++}
++
++/*
++ * Does nothing when this task is not the one which added the entry.
++ * The rw_lock has to be held.  @end is the end of the range this write
++ * meant to write, 0 when it added no orphan entry.
++ */
++void ocfs2_dio_clear_orphan(struct inode *inode, loff_t end)
++{
++	struct ocfs2_inode_info *oi = OCFS2_I(inode);
++	struct buffer_head *di_bh = NULL;
++
++	if (READ_ONCE(oi->ip_dio_orphan_pid) != task_pid_nr(current))
++		return;
++
++	/*
++	 * @end is 0 when this write added no orphan entry; leave any entry a
++	 * previous write of this task left for the recovery.
++	 */
++	if (!end)
++		return;
++
++	if (ocfs2_inode_lock(inode, &di_bh, 1) < 0) {
++		WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
++		return;
++	}
++
++	/*
++	 * Reaching @end means i_size covers every cluster this write
++	 * allocated, so the entry can go.  Otherwise keep it for the truncate
++	 * recovery in ocfs2_add_inode_to_orphan() and give up ownership so a
++	 * later write by this task cannot remove it without truncating.  A
++	 * physical cluster count cannot show this on a sparse file, so only
++	 * i_size reaching @end is trusted.
++	 */
++	if (i_size_read(inode) >= end)
++		ocfs2_dio_clear_orphan_locked(inode, di_bh);
++	else
++		WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
++
++	ocfs2_inode_unlock(inode, 1);
++	brelse(di_bh);
++}
++
++/*
+  * Convert the unwritten extents of a direct write, which is finished,
+  * and change the file size if it has been extended.
+  *
+@@ -2994,6 +3610,9 @@ unlock:
+ 		meta_ac = NULL;
+ 	}
+ 
++	if (!ret && READ_ONCE(oi->ip_dio_orphan_pid) == task_pid_nr(current))
++		ocfs2_dio_clear_orphan_locked(inode, di_bh);
++
+ 	ocfs2_inode_unlock(inode, 1);
+ 	brelse(di_bh);
+ 
+@@ -3002,292 +3621,14 @@ out:
+ 	return ret;
  }
  
 -static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
@@ -181,1716 +904,978 @@ Cc: Joel Becker <jlbec@evilplan.org>
 -	return ret;
 -}
 -
- static int ocfs2_lock_map_blocks(struct inode *inode,
--				 struct ocfs2_map_block *map, int flags)
-+				 struct ocfs2_map_block *map, int flags,
-+				 bool nowait)
- {
- 	int ret = 0;
- 	struct ocfs2_inode_info *oi = OCFS2_I(inode);
- 
--	down_read(&oi->ip_alloc_sem);
-+	if (nowait) {
-+		if (!down_read_trylock(&oi->ip_alloc_sem))
-+			return -EAGAIN;
-+	} else {
-+		down_read(&oi->ip_alloc_sem);
-+	}
- 	ret = ocfs2_map_blocks(inode, map, flags);
- 	up_read(&oi->ip_alloc_sem);
- 
-@@ -757,11 +750,26 @@ next_bh:
- 
- #define OCFS2_MAX_CLUSTERS_PER_PAGE	(PAGE_SIZE / OCFS2_MIN_CLUSTERSIZE)
- 
-+/*
-+ * Describe a range of clusters whose extents are (or were just allocated as)
-+ * unwritten, and which a direct write is going to convert once its io has
-+ * finished (see ocfs2_dio_end_io_write()).
-+ *
-+ * The entry is linked on oi->ip_unwritten_list for as long as the dio is in
-+ * flight, so that buffered writers see the clusters are already taken care of
-+ * and do not zero them under the dio.  iomap gives ->end_io() nothing but the
-+ * kiocb, so ue_owner is how the entries created by ->iomap_begin() are found
-+ * again at end_io time: it is the kiocb which __iomap_dio_rw() was called with.
-+ *
-+ * ue_node is used to chain the entries on a private list: the wc during
-+ * write_begin, a local list in end_io.
-+ */
- struct ocfs2_unwritten_extent {
- 	struct list_head	ue_node;
- 	struct list_head	ue_ip_node;
- 	u32			ue_cpos;
--	u32			ue_phys;
-+	u32			ue_clusters;
-+	void			*ue_owner;
- };
- 
+-struct ocfs2_dio_write_ctxt {
+-	struct list_head	dw_zero_list;
+-	int			dw_orphaned;
+-	pid_t			dw_writer_pid;
+-};
+-
+-static struct ocfs2_dio_write_ctxt *
+-ocfs2_dio_alloc_write_ctx(struct buffer_head *bh, int *alloc)
+-{
+-	struct ocfs2_dio_write_ctxt *dwc = NULL;
+-
+-	if (bh->b_private)
+-		return bh->b_private;
+-
+-	dwc = kmalloc_obj(struct ocfs2_dio_write_ctxt, GFP_NOFS);
+-	if (dwc == NULL)
+-		return NULL;
+-	INIT_LIST_HEAD(&dwc->dw_zero_list);
+-	dwc->dw_orphaned = 0;
+-	dwc->dw_writer_pid = task_pid_nr(current);
+-	bh->b_private = dwc;
+-	*alloc = 1;
+-
+-	return dwc;
+-}
+-
+-static void ocfs2_dio_free_write_ctx(struct inode *inode,
+-				     struct ocfs2_dio_write_ctxt *dwc)
+-{
+-	ocfs2_free_unwritten_list(inode, &dwc->dw_zero_list);
+-	kfree(dwc);
+-}
+-
+-
  /*
-@@ -774,9 +782,16 @@ struct ocfs2_write_cluster_desc {
- 	 * Give this a unique field because c_phys eventually gets
- 	 * filled.
- 	 */
--	unsigned	c_new;
--	unsigned	c_clear_unwritten;
--	unsigned	c_needs_zero;
-+	unsigned int	c_new;
-+	unsigned int	c_clear_unwritten;
-+	unsigned int	c_needs_zero;
-+	/*
-+	 * Direct write only: this cluster is unwritten and this very dio
-+	 * (ue_owner) is going to convert it, either because it zeroed it in
-+	 * this write_begin or because an earlier ->iomap_begin() of the same
-+	 * dio did.  The mapping has to be reported as unwritten.
-+	 */
-+	unsigned int	c_dio_unwritten;
- };
- 
- struct ocfs2_write_ctxt {
-@@ -790,7 +805,13 @@ struct ocfs2_write_ctxt {
- 	/* Type of caller. Must be one of buffer, mmap, direct.  */
- 	ocfs2_write_type_t		w_type;
- 
--	struct ocfs2_write_cluster_desc	w_desc[OCFS2_MAX_CLUSTERS_PER_PAGE];
-+	/*
-+	 * One descriptor per cluster of the write.  Buffered and mmap writes
-+	 * never span more than a page, so the inline array is enough for them.
-+	 * A direct write may span many clusters, w_desc is then allocated.
-+	 */
-+	struct ocfs2_write_cluster_desc	*w_desc;
-+	struct ocfs2_write_cluster_desc	w_desc_inline[OCFS2_MAX_CLUSTERS_PER_PAGE];
- 
- 	/*
- 	 * This is true if page_size > cluster_size.
-@@ -813,7 +834,8 @@ struct ocfs2_write_ctxt {
- 	 * zero's.
- 	 */
- 	unsigned int			w_num_folios;
--	struct folio			*w_folios[OCFS2_MAX_CTXT_PAGES];
-+	struct folio			**w_folios;
-+	struct folio			*w_folios_inline[OCFS2_MAX_CTXT_PAGES];
- 	struct folio			*w_target_folio;
- 
- 	/*
-@@ -840,7 +862,17 @@ struct ocfs2_write_ctxt {
- 	struct ocfs2_cached_dealloc_ctxt w_dealloc;
- 
- 	struct list_head		w_unwritten_list;
--	unsigned int			w_unwritten_count;
-+
-+	/* Direct write only: the dio which owns the unwritten entries. */
-+	void				*w_owner;
-+
-+	/*
-+	 * Direct write only: clusters we reserved quota and allocator bits
-+	 * for, but which could not be allocated in one go (the allocator
-+	 * returned a shorter contiguous chunk).  The write was shortened, the
-+	 * caller maps the remainder with its next ->iomap_begin().
-+	 */
-+	unsigned int			w_clusters_unused;
- };
- 
- void ocfs2_unlock_and_free_folios(struct folio **folios, int num_folios)
-@@ -884,6 +916,7 @@ static void ocfs2_free_unwritten_list(st
- {
- 	struct ocfs2_inode_info *oi = OCFS2_I(inode);
- 	struct ocfs2_unwritten_extent *ue = NULL, *tmp = NULL;
-+	bool freed = false;
- 
- 	list_for_each_entry_safe(ue, tmp, head, ue_node) {
- 		list_del(&ue->ue_node);
-@@ -891,7 +924,27 @@ static void ocfs2_free_unwritten_list(st
- 		list_del(&ue->ue_ip_node);
- 		spin_unlock(&oi->ip_lock);
- 		kfree(ue);
-+		freed = true;
- 	}
-+
-+	/* A direct write may be waiting for these, see ocfs2_dio_wr_map_blocks(). */
-+	if (freed)
-+		wake_up_all(&oi->ip_unwritten_wq);
-+}
-+
-+static void ocfs2_release_write_ctxt(struct ocfs2_write_ctxt *wc)
-+{
-+	if (wc->w_desc != wc->w_desc_inline)
-+		kvfree(wc->w_desc);
-+
-+	/*
-+	 * The folios in w_folios array already unlocked and
-+	 * put by ocfs2_unlock_folios()
-+	 */
-+	if (wc->w_folios != wc->w_folios_inline)
-+		kfree(wc->w_folios);
-+
-+	kfree(wc);
- }
- 
- static void ocfs2_free_write_ctxt(struct inode *inode,
-@@ -900,13 +953,22 @@ static void ocfs2_free_write_ctxt(struct
- 	ocfs2_free_unwritten_list(inode, &wc->w_unwritten_list);
- 	ocfs2_unlock_folios(wc);
- 	brelse(wc->w_di_bh);
--	kfree(wc);
-+	ocfs2_release_write_ctxt(wc);
- }
- 
-+/*
-+ * TODO, performance improvements:
-+ * With 4KB clusters and a 16MB mapping (OCFS2_DIO_MAX_MAP_BYTES),
-+ * wc->w_clen is 4096, so every mapping call allocates and frees a 96KB
-+ * array under ocfs2_inode_lock() and ip_alloc_sem, and
-+ * ocfs2_write_clusters_direct() redundantly loops over wc->w_clen
-+ * calling ocfs2_get_clusters() again even when c_new is 0 and
-+ * ocfs2_populate_write_desc() already populated c_phys.
-+ */
- static int ocfs2_alloc_write_ctxt(struct ocfs2_write_ctxt **wcp,
- 				  struct ocfs2_super *osb, loff_t pos,
- 				  unsigned len, ocfs2_write_type_t type,
--				  struct buffer_head *di_bh)
-+				  struct buffer_head *di_bh, void *owner)
- {
- 	u32 cend;
- 	struct ocfs2_write_ctxt *wc;
-@@ -915,10 +977,46 @@ static int ocfs2_alloc_write_ctxt(struct
- 	if (!wc)
- 		return -ENOMEM;
- 
-+	wc->w_desc = wc->w_desc_inline;
-+	wc->w_folios = wc->w_folios_inline;
-+	wc->w_owner = owner;
- 	wc->w_cpos = pos >> osb->s_clustersize_bits;
- 	wc->w_first_new_cpos = UINT_MAX;
- 	cend = (pos + len - 1) >> osb->s_clustersize_bits;
- 	wc->w_clen = cend - wc->w_cpos + 1;
-+
-+	/*
-+	 * Only a direct write can span more clusters than fit in a page.
-+	 * It needs the folios of the first and of the last cluster at most,
-+	 * see ocfs2_grab_folios_for_write().
-+	 */
-+	if (wc->w_clen > ARRAY_SIZE(wc->w_desc_inline)) {
-+		if (WARN_ON_ONCE(type != OCFS2_WRITE_DIRECT)) {
-+			ocfs2_release_write_ctxt(wc);
-+			return -EINVAL;
-+		}
-+		wc->w_desc = kvcalloc(wc->w_clen, sizeof(*wc->w_desc),
-+				      GFP_NOFS);
-+		if (!wc->w_desc) {
-+			wc->w_desc = wc->w_desc_inline;
-+			ocfs2_release_write_ctxt(wc);
-+			return -ENOMEM;
-+		}
-+	}
-+
-+	/* ref ocfs2_grab_folios_direct() comments for the logic "2 *" */
-+	if (type == OCFS2_WRITE_DIRECT &&
-+	    2 * ocfs2_pages_per_cluster(osb->sb) >
-+			ARRAY_SIZE(wc->w_folios_inline)) {
-+		wc->w_folios = kcalloc(2 * ocfs2_pages_per_cluster(osb->sb),
-+				       sizeof(*wc->w_folios), GFP_NOFS);
-+		if (!wc->w_folios) {
-+			wc->w_folios = wc->w_folios_inline;
-+			ocfs2_release_write_ctxt(wc);
-+			return -ENOMEM;
-+		}
-+	}
-+
- 	get_bh(di_bh);
- 	wc->w_di_bh = di_bh;
- 	wc->w_type = type;
-@@ -1085,7 +1183,85 @@ out:
- }
- 
- /*
-- * This function will only grab one clusters worth of pages.
-+ * Grab the folios a direct write has to take care of, w_folios is laid out as
-+ * two windows of one cluster's worth of pages each:
-+ *
-+ *   [0, ppc)    the pages of the first cluster of the write
-+ *   [ppc, 2ppc) the pages of the last cluster of the write
-+ *
-+ * A direct write goes to the disk directly, so the pages inside of the user
-+ * range are not touched and stay NULL. The clusters in the middle of the
-+ * write are covered by the user range entirely and need nothing at all. Only
-+ * the head cluster before the user range and the tail cluster after it can have
-+ * pages which are not going to be overwritten, those must be zeroed through the
-+ * page cache if the cluster is new or unwritten (c_needs_zero).
-+ *
-+ * If the write is made of just one cluster, there is only the first window.
-+ *
-+ * Like for the buffered write, nothing past the end of the file is needed, the
-+ * tail is then cut at max(user range end, i_size).
-+ */
-+static int ocfs2_grab_folios_direct(struct address_space *mapping,
-+		struct ocfs2_write_ctxt *wc, loff_t user_pos, unsigned user_len)
-+{
-+	struct inode *inode = mapping->host;
-+	unsigned int ppc = ocfs2_pages_per_cluster(inode->i_sb);
-+	unsigned long target_index = user_pos >> PAGE_SHIFT;
-+	unsigned long end_index = (user_pos + user_len - 1) >> PAGE_SHIFT;
-+	loff_t last_byte = max_t(loff_t, user_pos + user_len,
-+				 i_size_read(inode));
-+	unsigned long last_index = ((last_byte - 1) >> PAGE_SHIFT) + 1;
-+	unsigned int nr_win = wc->w_clen > 1 ? 2 : 1;
-+	int ret = 0, win, i;
-+
-+	wc->w_num_folios = 0;
-+
-+	for (win = 0; win < nr_win; win++) {
-+		struct ocfs2_write_cluster_desc *desc =
-+			win ? &wc->w_desc[wc->w_clen - 1] : &wc->w_desc[0];
-+		unsigned long start;
-+
-+		if (!desc->c_needs_zero)
-+			continue;
-+
-+		start = ocfs2_align_clusters_to_page_index(inode->i_sb,
-+							    desc->c_cpos);
-+
-+		for (i = 0; i < ppc; i++) {
-+			unsigned long index = start + i;
-+			struct folio *folio;
-+
-+			if (index >= last_index)
-+				break;
-+
-+			/* Track the slots in use, for the unlock/commit loops. */
-+			wc->w_num_folios = max_t(unsigned int, wc->w_num_folios,
-+						 win * ppc + i + 1);
-+
-+			/* The direct io target has no page cache page here. */
-+			if (index >= target_index && index <= end_index)
-+				continue;
-+
-+			folio = __filemap_get_folio(mapping, index,
-+					FGP_LOCK | FGP_ACCESSED | FGP_CREAT,
-+					GFP_NOFS);
-+			if (IS_ERR(folio)) {
-+				ret = PTR_ERR(folio);
-+				mlog_errno(ret);
-+				goto out;
-+			}
-+			wc->w_folios[win * ppc + i] = folio;
-+			folio_wait_stable(folio);
-+		}
-+	}
-+out:
-+	return ret;
-+}
-+
-+/*
-+ * This function will only grab one clusters worth of pages, except for a
-+ * direct write which gets the pages around the user range of up to two
-+ * clusters, see ocfs2_grab_folios_direct().
+- * TODO: Make this into a generic get_blocks function.
+- *
+- * From do_direct_io in direct-io.c:
+- *  "So what we do is to permit the ->get_blocks function to populate
+- *   bh.b_size with the size of IO which is permitted at this offset and
+- *   this i_blkbits."
+- *
+- * This function is called directly from get_more_blocks in direct-io.c.
+- *
+- * called like this: dio->get_blocks(dio->inode, fs_startblk,
+- * 					fs_count, map_bh, dio->rw == WRITE);
++ * The mapping for a direct write needs the owner, ocfs2_iomap_next() fetches
++ * it from iomap_iter.private, which is the kiocb ocfs2_file_write_iter() has
++ * called __iomap_dio_rw() with.  ocfs2_dio_end_io() gets the same kiocb.
   */
- static int ocfs2_grab_folios_for_write(struct address_space *mapping,
- 		struct ocfs2_write_ctxt *wc, u32 cpos, loff_t user_pos,
-@@ -1096,6 +1272,10 @@ static int ocfs2_grab_folios_for_write(s
- 	struct inode *inode = mapping->host;
- 	loff_t last_byte;
- 
-+	if (wc->w_type == OCFS2_WRITE_DIRECT)
-+		return ocfs2_grab_folios_direct(mapping, wc, user_pos,
-+						user_len);
-+
- 	target_index = user_pos >> PAGE_SHIFT;
- 
- 	/*
-@@ -1147,11 +1327,6 @@ static int ocfs2_grab_folios_for_write(s
- 			folio_get(mmap_folio);
- 			wc->w_folios[i] = mmap_folio;
- 			wc->w_target_locked = true;
--		} else if (index >= target_index && index <= end_index &&
--			   wc->w_type == OCFS2_WRITE_DIRECT) {
--			/* Direct write has no mapping page. */
--			wc->w_folios[i] = NULL;
--			continue;
- 		} else {
- 			wc->w_folios[i] = __filemap_get_folio(mapping, index,
- 					FGP_LOCK | FGP_ACCESSED | FGP_CREAT,
-@@ -1175,6 +1350,55 @@ out:
- }
- 
- /*
-+ * Get the physical location of a cluster and prepare the folios [fstart, fend)
-+ * of w_folios, which belong to it, for the write.
-+ */
-+static int ocfs2_prepare_cluster_folios(struct address_space *mapping,
-+					u32 *phys, unsigned int should_zero,
-+					struct ocfs2_write_ctxt *wc, u32 cpos,
-+					loff_t user_pos, unsigned user_len,
-+					unsigned int fstart, unsigned int fend)
-+{
-+	int ret = 0, i;
-+	u64 p_blkno;
-+	struct inode *inode = mapping->host;
-+	int bpc = ocfs2_clusters_to_blocks(inode->i_sb, 1);
-+
-+	/*
-+	 * @phys is looked up by the caller.  Doing it here would let a lookup
-+	 * failure run ocfs2_write_failure() on folios this cluster never
-+	 * prepared, marking unzeroed buffers uptodate and dirty, so the caller
-+	 * looks it up and exits without cleanup on failure.
-+	 */
-+	BUG_ON(*phys == 0);
-+
-+	p_blkno = ocfs2_clusters_to_blocks(inode->i_sb, *phys);
-+	if (!should_zero)
-+		p_blkno += (user_pos >> inode->i_sb->s_blocksize_bits) & (u64)(bpc - 1);
-+
-+	for (i = fstart; i < fend; i++) {
-+		int tmpret;
-+
-+		/* This is the direct io target page. */
-+		if (wc->w_folios[i] == NULL) {
-+			p_blkno += (1 << (PAGE_SHIFT - inode->i_sb->s_blocksize_bits));
-+			continue;
-+		}
-+
-+		tmpret = ocfs2_prepare_folio_for_write(inode, &p_blkno, wc,
-+				wc->w_folios[i], cpos, user_pos, user_len,
-+				should_zero);
-+		if (tmpret) {
-+			mlog_errno(tmpret);
-+			if (ret == 0)
-+				ret = tmpret;
-+		}
-+	}
-+
-+	return ret;
-+}
-+
-+/*
-  * Prepare a single cluster for write one cluster into the file.
-  */
- static int ocfs2_write_cluster(struct address_space *mapping,
-@@ -1186,11 +1410,9 @@ static int ocfs2_write_cluster(struct ad
- 			       struct ocfs2_write_ctxt *wc, u32 cpos,
- 			       loff_t user_pos, unsigned user_len)
- {
--	int ret, i;
+-static int ocfs2_dio_wr_get_block(struct inode *inode, sector_t iblock,
+-			       struct buffer_head *bh_result, int create)
+-{
+-	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+-	struct ocfs2_inode_info *oi = OCFS2_I(inode);
+-	struct ocfs2_write_ctxt *wc;
+-	struct ocfs2_write_cluster_desc *desc = NULL;
+-	struct ocfs2_dio_write_ctxt *dwc = NULL;
+-	struct buffer_head *di_bh = NULL;
 -	u64 p_blkno;
-+	int ret;
- 	struct inode *inode = mapping->host;
- 	struct ocfs2_extent_tree et;
--	int bpc = ocfs2_clusters_to_blocks(inode->i_sb, 1);
- 
- 	if (new) {
- 		u32 tmp_pos;
-@@ -1233,8 +1455,10 @@ static int ocfs2_write_cluster(struct ad
- 	}
- 
- 	/*
--	 * The only reason this should fail is due to an inability to
--	 * find the extent added.
-+	 * The only reason this should fail is due to an inability to find the
-+	 * extent added.  Look it up here rather than in
-+	 * ocfs2_prepare_cluster_folios() so a lookup failure exits without
-+	 * running ocfs2_write_failure() on folios that were never prepared.
- 	 */
- 	ret = ocfs2_get_clusters(inode, cpos, phys, NULL, NULL);
- 	if (ret < 0) {
-@@ -1244,40 +1468,192 @@ static int ocfs2_write_cluster(struct ad
- 		goto out;
- 	}
- 
--	BUG_ON(*phys == 0);
-+	ret = ocfs2_prepare_cluster_folios(mapping, phys, should_zero, wc, cpos,
-+					   user_pos, user_len, 0,
-+					   wc->w_num_folios);
- 
--	p_blkno = ocfs2_clusters_to_blocks(inode->i_sb, *phys);
--	if (!should_zero)
--		p_blkno += (user_pos >> inode->i_sb->s_blocksize_bits) & (u64)(bpc - 1);
-+	/*
-+	 * We only have cleanup to do in case of allocating write.
-+	 */
-+	if (ret && new)
-+		ocfs2_write_failure(inode, wc, user_pos, user_len);
- 
--	for (i = 0; i < wc->w_num_folios; i++) {
--		int tmpret;
-+out:
- 
--		/* This is the direct io target page. */
--		if (wc->w_folios[i] == NULL) {
--			p_blkno += (1 << (PAGE_SHIFT - inode->i_sb->s_blocksize_bits));
--			continue;
-+	return ret;
-+}
-+
-+/*
-+ * A direct write allocates all the clusters it needs in one go, the same way
-+ * ocfs2_extend_allocation() does.  The new extent is unwritten, it is converted
-+ * when the io is done, see ocfs2_dio_end_io_write().
-+ *
-+ * Only one call is made, which means one chunk of contiguous clusters.  The
-+ * allocator may return less than we asked for.  We don't try again, that would
-+ * need more credits and the chunks would not be contiguous on the disk, which
-+ * the caller needs as it hands out a single mapping.  The write is just made
-+ * shorter, the caller maps the rest with its next ->iomap_begin().
-+ */
-+static int ocfs2_dio_alloc_clusters(struct inode *inode,
-+				    struct ocfs2_write_ctxt *wc,
-+				    struct ocfs2_alloc_context *data_ac,
-+				    struct ocfs2_alloc_context *meta_ac)
-+{
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-+	unsigned int ppc = ocfs2_pages_per_cluster(inode->i_sb);
-+	enum ocfs2_alloc_restarted why = RESTART_NONE;
-+	u32 cpos = wc->w_cpos, got;
-+	int ret, i;
-+
-+	ret = ocfs2_add_inode_data(osb, inode, &cpos, wc->w_clen, 1,
-+				   wc->w_di_bh, wc->w_handle, data_ac, meta_ac,
-+				   &why);
-+	got = cpos - wc->w_cpos;
-+	if (ret == -EAGAIN && why == RESTART_TRANS && got)
-+		ret = 0;
-+	if (ret == -EAGAIN) {
-+		/*
-+		 * We reserved the metadata for it up front, we do not
-+		 * expect to be here.
-+		 */
-+		mlog(ML_ERROR, "Inode %llu: EAGAIN (%d) during dio allocation\n",
-+		     (unsigned long long)OCFS2_I(inode)->ip_blkno, why);
-+		ret = -ENOSPC;
-+	}
-+	if (ret < 0) {
-+		if (ret != -ENOSPC)
-+			mlog_errno(ret);
-+		return ret;
-+	}
-+
-+	if (got < wc->w_clen) {
-+		/*
-+		 * Cut the write short.  What is left of it is not for us to
-+		 * zero anymore, the last cluster we have now is covered by the
-+		 * user range entirely.  Drop the folios of the old last
-+		 * cluster.
-+		 */
-+		wc->w_clusters_unused = wc->w_clen - got;
-+		wc->w_clen = got;
-+
-+		for (i = ppc; i < 2 * ppc; i++) {
-+			struct folio *folio = wc->w_folios[i];
-+
-+			if (!folio)
-+				continue;
-+			folio_unlock(folio);
-+			folio_mark_accessed(folio);
-+			folio_put(folio);
-+			wc->w_folios[i] = NULL;
- 		}
-+		if (wc->w_num_folios > ppc)
-+			wc->w_num_folios = ppc;
-+	}
- 
--		tmpret = ocfs2_prepare_folio_for_write(inode, &p_blkno, wc,
--				wc->w_folios[i], cpos, user_pos, user_len,
--				should_zero);
--		if (tmpret) {
--			mlog_errno(tmpret);
--			if (ret == 0)
--				ret = tmpret;
-+	return 0;
-+}
-+
-+/*
-+ * A direct write goes to the disk, it only needs the clusters allocated, the
-+ * folios around the user range zeroed and the physical location of each
-+ * cluster.  The latter is what the iomap mapping is made of.
-+ */
-+static int ocfs2_write_clusters_direct(struct address_space *mapping,
-+				       struct ocfs2_alloc_context *data_ac,
-+				       struct ocfs2_alloc_context *meta_ac,
-+				       struct ocfs2_write_ctxt *wc,
-+				       loff_t pos, unsigned len)
-+{
-+	struct inode *inode = mapping->host;
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-+	unsigned int ppc = ocfs2_pages_per_cluster(inode->i_sb);
-+	struct ocfs2_write_cluster_desc *desc;
-+	loff_t end = pos + len;
-+	int ret, i, win;
-+	u32 phys, num;
-+
-+	if (wc->w_desc[0].c_new) {
-+		ret = ocfs2_dio_alloc_clusters(inode, wc, data_ac, meta_ac);
-+		if (ret)
-+			return ret;
-+		end = min_t(loff_t, end,
-+			    ocfs2_clusters_to_bytes(inode->i_sb,
-+						    wc->w_cpos + wc->w_clen));
-+	}
-+
-+	/*
-+	 * Fill in the physical location of the clusters, an extent covers as
-+	 * many of them as it can.
-+	 */
-+	for (i = 0; i < wc->w_clen; ) {
-+		desc = &wc->w_desc[i];
-+
-+		ret = ocfs2_get_clusters(inode, desc->c_cpos, &phys, &num,
-+					 NULL);
-+		if (ret) {
-+			mlog_errno(ret);
-+			return ret;
-+		}
-+		if (!phys) {
-+			mlog(ML_ERROR, "Inode %llu: no cluster at %u after dio allocation\n",
-+			     (unsigned long long)OCFS2_I(inode)->ip_blkno,
-+			     desc->c_cpos);
-+			return -EIO;
- 		}
-+		for (; num && i < wc->w_clen; i++, num--, phys++)
-+			wc->w_desc[i].c_phys = phys;
- 	}
- 
- 	/*
--	 * We only have cleanup to do in case of allocating write.
-+	 * The folios are only there for the first and the last cluster,
-+	 * the ones in the middle are written by the dio as a whole.
- 	 */
--	if (ret && new)
--		ocfs2_write_failure(inode, wc, user_pos, user_len);
-+	for (win = 0; win < (wc->w_clen > 1 ? 2 : 1); win++) {
-+		unsigned int fstart = win * ppc;
-+		unsigned int fend = min(wc->w_num_folios, fstart + ppc);
-+		loff_t cpos_byte;
-+		unsigned int local_len;
-+		loff_t user_pos;
- 
--out:
-+		desc = win ? &wc->w_desc[wc->w_clen - 1] : &wc->w_desc[0];
-+		if (!desc->c_needs_zero || fend <= fstart)
-+			continue;
- 
--	return ret;
-+		/* The part of the user range which is in this cluster. */
-+		cpos_byte = ocfs2_clusters_to_bytes(inode->i_sb, desc->c_cpos);
-+		user_pos = max_t(loff_t, pos, cpos_byte);
-+		local_len = min_t(loff_t, end,
-+				  cpos_byte + osb->s_clustersize) - user_pos;
-+
-+		ret = ocfs2_prepare_cluster_folios(mapping, &desc->c_phys,
-+						   desc->c_needs_zero, wc,
-+						   desc->c_cpos, user_pos,
-+						   local_len, fstart, fend);
-+		if (ret) {
-+			mlog_errno(ret);
-+			/*
-+			 * Commit every folio prepared so far over its whole
-+			 * range, whether or not the cluster was new.  The dio
-+			 * head/tail folios lie outside the user range, so the
-+			 * target-page offsets ocfs2_write_failure() uses are
-+			 * wrong for them, and a pre-existing unwritten extent
-+			 * (c_new == 0) must not skip the commit either.  Leaving
-+			 * them mapped and !uptodate would let a concurrent
-+			 * block_read_full_folio() fetch the uninitialized disk
-+			 * blocks through them once they are unlocked.
-+			 */
-+			for (i = 0; i < wc->w_num_folios; i++) {
-+				struct folio *folio = wc->w_folios[i];
-+
-+				if (folio && folio_buffers(folio))
-+					block_commit_write(folio, 0,
-+							   folio_size(folio));
-+			}
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
- }
- 
- static int ocfs2_write_cluster_by_desc(struct address_space *mapping,
-@@ -1292,6 +1668,10 @@ static int ocfs2_write_cluster_by_desc(s
- 	struct ocfs2_write_cluster_desc *desc;
- 	struct ocfs2_super *osb = OCFS2_SB(mapping->host->i_sb);
- 
-+	if (wc->w_type == OCFS2_WRITE_DIRECT)
-+		return ocfs2_write_clusters_direct(mapping, data_ac, meta_ac,
-+						   wc, pos, len);
-+
- 	for (i = 0; i < wc->w_clen; i++) {
- 		desc = &wc->w_desc[i];
- 
-@@ -1377,62 +1757,169 @@ static void ocfs2_set_target_boundaries(
- }
- 
- /*
-+ * Find the entry which covers a cluster.  Must be called with ip_lock held.
-+ */
-+static struct ocfs2_unwritten_extent *
-+ocfs2_find_unwritten(struct ocfs2_inode_info *oi, u32 cpos)
-+{
-+	struct ocfs2_unwritten_extent *ue;
-+
-+	list_for_each_entry(ue, &oi->ip_unwritten_list, ue_ip_node) {
-+		if (cpos >= ue->ue_cpos && cpos - ue->ue_cpos < ue->ue_clusters)
-+			return ue;
-+	}
-+	return NULL;
-+}
-+
-+/*
-  * Check if this extent is marked UNWRITTEN by direct io. If so, we need not to
-  * do the zero work. And should not to clear UNWRITTEN since it will be cleared
-  * by the direct io procedure.
-- * If this is a new extent that allocated by direct io, we should mark it in
-- * the ip_unwritten_list.
-+ *
-+ * A direct write never clears UNWRITTEN here, that is done when its io is
-+ * finished. The clusters it is going to zero are not put to the
-+ * ip_unwritten_list by this function, see ocfs2_dio_add_unwritten(), as the
-+ * write might get shortened afterwards.
-+ *
-+ * TODO:
-+ * Buffered writes or mmap page_mkwrite faults clear c_needs_zero and
-+ * c_clear_unwritten, relying on the in-flight direct write to zero the cluster
-+ * and convert the extent. If the direct write fails after
-+ * ocfs2_dio_wr_map_blocks() drops ip_alloc_sem and ocfs2_inode_lock() before
-+ * user pages are pinned or bios are submitted or rw_lock, they will lose data
-+ * or expose uninitialized disk blocks.
-  */
--static int ocfs2_unwritten_check(struct inode *inode,
--				 struct ocfs2_write_ctxt *wc,
--				 struct ocfs2_write_cluster_desc *desc)
-+static void ocfs2_unwritten_check_locked(struct inode *inode,
-+					 struct ocfs2_write_ctxt *wc,
-+					 struct ocfs2_write_cluster_desc *desc)
- {
- 	struct ocfs2_inode_info *oi = OCFS2_I(inode);
--	struct ocfs2_unwritten_extent *ue = NULL, *new = NULL;
--	int ret = 0;
-+	struct ocfs2_unwritten_extent *ue;
- 
- 	if (!desc->c_needs_zero)
--		return 0;
-+		return;
- 
--retry:
--	spin_lock(&oi->ip_lock);
--	/* Needs not to zero no metter buffer or direct. The one who is zero
--	 * the cluster is doing zero. And he will clear unwritten after all
--	 * cluster io finished. */
--	list_for_each_entry(ue, &oi->ip_unwritten_list, ue_ip_node) {
--		if (desc->c_cpos == ue->ue_cpos) {
--			BUG_ON(desc->c_new);
--			desc->c_needs_zero = 0;
--			desc->c_clear_unwritten = 0;
--			goto unlock;
--		}
-+	ue = ocfs2_find_unwritten(oi, desc->c_cpos);
-+	/* A hole (c_new is 1) can not be on the list, don't trust it if it is. */
-+	if (ue && !WARN_ON_ONCE(desc->c_new)) {
-+		/*
-+		 * Needs not to zero no matter buffer or direct. The one who is
-+		 * zero the cluster is doing zero. And he will clear unwritten
-+		 * after all cluster io finished.
-+		 */
-+		desc->c_needs_zero = 0;
-+		desc->c_clear_unwritten = 0;
-+	} else if (wc->w_type == OCFS2_WRITE_DIRECT) {
-+		/* This direct write will doing zero. */
-+		desc->c_clear_unwritten = 0;
- 	}
-+}
- 
--	if (wc->w_type != OCFS2_WRITE_DIRECT)
--		goto unlock;
-+/*
-+ * Is the cluster reported as unwritten to iomap?
-+ * Returns true for unwritten, false for mapped.
-+ */
-+static inline bool ocfs2_desc_dio_unwritten(struct ocfs2_write_cluster_desc *d)
-+{
-+	/*
-+	 * c_needs_zero: whether this mapping needs to be zeroed
-+	 * c_dio_unwritten: whether the conversion is my job
-+	 *
-+	 * c_needs_zero | c_dio_unwritten | source place             | reports
-+	 * ----------------------------------------------------------------
-+	 *     0        |      0          | written extent           | MAPPED
-+	 *              |                 | (a direct write never    |
-+	 *              |                 | sees an unwritten one    |
-+	 *              |                 | owned by another dio, it |
-+	 *              |                 | waits for it first)      |
-+	 * ------------------------------------------------------------------
-+	 *     1        |      0          | buffered/mmap write;     | UNWRITTEN
-+	 *              |                 | transitional state before|
-+	 *              |                 | ocfs2_dio_add_unwritten  |
-+	 * ------------------------------------------------------------------
-+	 *     0        |      1          | unwritten check          | UNWRITTEN
-+	 *              |                 | found its own entry      |
-+	 * ------------------------------------------------------------------
-+	 *     1        |      1          | ocfs2_dio_add_unwritten  | UNWRITTEN
-+	 */
-+	return d->c_needs_zero || d->c_dio_unwritten;
-+}
- 
--	if (new == NULL) {
--		spin_unlock(&oi->ip_lock);
--		new = kmalloc_obj(struct ocfs2_unwritten_extent, GFP_NOFS);
--		if (new == NULL) {
--			ret = -ENOMEM;
+-	unsigned int i_blkbits = inode->i_sb->s_blocksize_bits;
+-	loff_t pos = iblock << i_blkbits;
+-	sector_t endblk = (i_size_read(inode) - 1) >> i_blkbits;
+-	unsigned len, total_len = bh_result->b_size;
+-	int ret = 0, first_get_block = 0;
+-
+-	len = osb->s_clustersize - (pos & (osb->s_clustersize - 1));
+-	len = min(total_len, len);
+-
+-	/*
+-	 * bh_result->b_size is count in get_more_blocks according to write
+-	 * "pos" and "end", we need map twice to return different buffer state:
+-	 * 1. area in file size, not set NEW;
+-	 * 2. area out file size, set  NEW.
+-	 *
+-	 *		   iblock    endblk
+-	 * |--------|---------|---------|---------
+-	 * |<-------area in file------->|
+-	 */
+-
+-	if ((iblock <= endblk) &&
+-	    ((iblock + ((len - 1) >> i_blkbits)) > endblk))
+-		len = (endblk - iblock + 1) << i_blkbits;
+-
+-	mlog(0, "get block of %llu at %llu:%u req %u\n",
+-			inode->i_ino, pos, len, total_len);
+-
+-	/*
+-	 * Because we need to change file size in ocfs2_dio_end_io_write(), or
+-	 * we may need to add it to orphan dir. So can not fall to fast path
+-	 * while file size will be changed.
+-	 */
+-	if (pos + total_len <= i_size_read(inode)) {
+-
+-		/* This is the fast path for re-write. */
+-		ret = ocfs2_lock_get_block(inode, iblock, bh_result, create);
+-		if (buffer_mapped(bh_result) &&
+-		    !buffer_new(bh_result) &&
+-		    ret == 0)
 -			goto out;
--		}
--		goto retry;
-+/*
-+ * iomap takes one mapping which is of one type and contiguous on the disk.
-+ * Cut the clusters of a direct write at the first one which is not like the
-+ * first, they are mapped by the next ->iomap_begin().  Also, the clusters to
-+ * be allocated are all new or none of them is.
-+ *
-+ * Returns the number of clusters to be allocated.
-+ */
-+static unsigned int ocfs2_dio_trim_write_ctxt(struct ocfs2_write_ctxt *wc)
-+{
-+	struct ocfs2_write_cluster_desc *first = &wc->w_desc[0];
-+	u32 i;
-+
-+	for (i = 1; i < wc->w_clen; i++) {
-+		struct ocfs2_write_cluster_desc *d = &wc->w_desc[i];
-+
-+		if (d->c_new != first->c_new ||
-+		    ocfs2_desc_dio_unwritten(d) !=
-+				ocfs2_desc_dio_unwritten(first))
-+			break;
-+		/* mapped clusters */
-+		if (!d->c_new && d->c_phys != d[-1].c_phys + 1)
-+			break;
- 	}
--	/* This direct write will doing zero. */
--	new->ue_cpos = desc->c_cpos;
--	new->ue_phys = desc->c_phys;
--	desc->c_clear_unwritten = 0;
--	list_add_tail(&new->ue_ip_node, &oi->ip_unwritten_list);
--	list_add_tail(&new->ue_node, &wc->w_unwritten_list);
--	wc->w_unwritten_count++;
--	new = NULL;
--unlock:
-+	wc->w_clen = i;
-+
-+	/*
-+	 * c_new is 0 for mapped clusters, which means they are not
-+	 * allocated by this write.
-+	 */
-+	return first->c_new ? wc->w_clen : 0;
-+}
-+
-+/*
-+ * Record the clusters a direct write zeroed (or is going to convert) in
-+ * ip_unwritten_list, until ocfs2_dio_end_io_write() converts them.  The
-+ * entries are also on wc->w_unwritten_list, so that they are freed with the
-+ * write context if the write fails. Once the write has succeeded, the caller
-+ * detaches them from it, see ocfs2_dio_detach_unwritten().
-+ */
-+static int ocfs2_dio_add_unwritten(struct inode *inode,
-+				   struct ocfs2_write_ctxt *wc)
-+{
-+	struct ocfs2_inode_info *oi = OCFS2_I(inode);
-+	struct ocfs2_unwritten_extent *ue;
-+	u32 i, j;
-+
-+	for (i = 0; i < wc->w_clen; i = j) {
-+		j = i + 1;
-+		if (!wc->w_desc[i].c_needs_zero)
-+			continue;
-+		while (j < wc->w_clen && wc->w_desc[j].c_needs_zero)
-+			j++;
-+
-+		ue = kmalloc_obj(struct ocfs2_unwritten_extent, GFP_NOFS);
-+		if (!ue)
-+			return -ENOMEM;
-+		ue->ue_cpos = wc->w_desc[i].c_cpos;
-+		ue->ue_clusters = j - i;
-+		ue->ue_owner = wc->w_owner;
-+		INIT_LIST_HEAD(&ue->ue_ip_node);
-+		list_add_tail(&ue->ue_node, &wc->w_unwritten_list);
-+	}
-+
-+	spin_lock(&oi->ip_lock);
-+	list_for_each_entry(ue, &wc->w_unwritten_list, ue_node)
-+		list_add_tail(&ue->ue_ip_node, &oi->ip_unwritten_list);
- 	spin_unlock(&oi->ip_lock);
--out:
--	kfree(new);
--	return ret;
-+
-+	for (i = 0; i < wc->w_clen; i++) {
-+		if (wc->w_desc[i].c_needs_zero)
-+			wc->w_desc[i].c_dio_unwritten = 1;
-+	}
-+
-+	return 0;
- }
- 
- /*
-@@ -1519,15 +2006,19 @@ static int ocfs2_populate_write_desc(str
- 			desc->c_needs_zero = 1;
- 		}
- 
--		ret = ocfs2_unwritten_check(inode, wc, desc);
--		if (ret) {
+-
+-		/* Clear state set by ocfs2_get_block. */
+-		bh_result->b_state = 0;
+-	}
+-
+-	dwc = ocfs2_dio_alloc_write_ctx(bh_result, &first_get_block);
+-	if (unlikely(dwc == NULL)) {
+-		ret = -ENOMEM;
+-		mlog_errno(ret);
+-		goto out;
+-	}
+-
+-	if (ocfs2_clusters_for_bytes(inode->i_sb, pos + total_len) >
+-	    ocfs2_clusters_for_bytes(inode->i_sb, i_size_read(inode)) &&
+-	    !dwc->dw_orphaned) {
+-		/*
+-		 * when we are going to alloc extents beyond file size, add the
+-		 * inode to orphan dir, so we can recall those spaces when
+-		 * system crashed during write.
+-		 */
+-		ret = ocfs2_add_inode_to_orphan(osb, inode);
+-		if (ret < 0) {
 -			mlog_errno(ret);
 -			goto out;
 -		}
--
- 		num_clusters--;
- 	}
- 
-+	/*
-+	 * One ip_lock hold for the whole range.  A direct write can span
-+	 * thousands of clusters and taking the lock per cluster costs a
-+	 * round trip each.
-+	 */
-+	spin_lock(&OCFS2_I(inode)->ip_lock);
-+	for (i = 0; i < wc->w_clen; i++)
-+		ocfs2_unwritten_check_locked(inode, wc, &wc->w_desc[i]);
-+	spin_unlock(&OCFS2_I(inode)->ip_lock);
-+
- 	ret = 0;
- out:
- 	return ret;
-@@ -1708,10 +2199,57 @@ static int ocfs2_zero_tail(struct inode
- 	return ret;
- }
- 
-+/*
-+ * Does a direct write have folios to zero around its user range?
-+ * See ocfs2_grab_folios_direct(), this has to agree with it.
-+ */
-+static bool ocfs2_dio_need_zero_folios(struct inode *inode,
-+				       struct ocfs2_write_ctxt *wc,
-+				       loff_t pos, unsigned len)
-+{
-+	unsigned int ppc = ocfs2_pages_per_cluster(inode->i_sb);
-+	unsigned long target_index = pos >> PAGE_SHIFT;
-+	unsigned long end_index = (pos + len - 1) >> PAGE_SHIFT;
-+	loff_t last_byte = max_t(loff_t, pos + len, i_size_read(inode));
-+	unsigned long last_index = ((last_byte - 1) >> PAGE_SHIFT) + 1;
-+	unsigned int nr_win = wc->w_clen > 1 ? 2 : 1;
-+	int win, i;
-+
-+	for (win = 0; win < nr_win; win++) {
-+		struct ocfs2_write_cluster_desc *desc =
-+			win ? &wc->w_desc[wc->w_clen - 1] : &wc->w_desc[0];
-+		unsigned long start;
-+
-+		if (!desc->c_needs_zero)
-+			continue;
-+
-+		start = ocfs2_align_clusters_to_page_index(inode->i_sb,
-+							    desc->c_cpos);
-+		for (i = 0; i < ppc && start + i < last_index; i++) {
-+			if (start + i < target_index || start + i > end_index)
-+				return true;
-+		}
-+	}
-+	return false;
-+}
-+
-+/*
-+ * A buffered write is cut by the caller into pieces of up to a page, and the
-+ * clusters it touches have to fit in a page.
-+ *
-+ * A direct write is not, it may span many clusters, which are all of the same
-+ * kind: all of them are to be allocated or none is, and either all of them are
-+ * unwritten or none is.  How many of the clusters asked for are used is up to
-+ * this function, see w_clen of the returned context.
-+ *
-+ * @owner is only used by a direct write, it is what ocfs2_dio_end_io_write()
-+ * finds the unwritten clusters recorded for this write by.
-+ */
- int ocfs2_write_begin_nolock(struct address_space *mapping,
- 		loff_t pos, unsigned len, ocfs2_write_type_t type,
- 		struct folio **foliop, void **fsdata,
--		struct buffer_head *di_bh, struct folio *mmap_folio)
-+		struct buffer_head *di_bh, struct folio *mmap_folio,
-+		void *owner, loff_t *touched_end)
- {
- 	int ret, cluster_of_pages, credits = OCFS2_INODE_UPDATE_CREDITS;
- 	unsigned int clusters_to_alloc, extents_to_split, clusters_need = 0;
-@@ -1724,15 +2262,21 @@ int ocfs2_write_begin_nolock(struct addr
- 	handle_t *handle;
- 	struct ocfs2_extent_tree et;
- 	int try_free = 1, ret1;
-+	u32 prev_clusters, added = 0;
- 
- try_again:
--	ret = ocfs2_alloc_write_ctxt(&wc, osb, pos, len, type, di_bh);
-+	added = 0;
-+	/* Nothing of ours is in the page cache until the clusters are written. */
-+	if (touched_end)
-+		*touched_end = pos;
-+	ret = ocfs2_alloc_write_ctxt(&wc, osb, pos, len, type, di_bh, owner);
- 	if (ret) {
- 		mlog_errno(ret);
- 		return ret;
- 	}
- 
--	if (ocfs2_supports_inline_data(osb)) {
-+	/* A direct write is never inline, it is not even allowed to start. */
-+	if (type != OCFS2_WRITE_DIRECT && ocfs2_supports_inline_data(osb)) {
- 		ret = ocfs2_try_to_write_inline_data(mapping, inode, pos, len,
- 						     mmap_folio, wc);
- 		if (ret == 1) {
-@@ -1745,7 +2289,7 @@ try_again:
- 		}
- 	}
- 
--	/* Direct io change i_size late, should not zero tail here. */
-+	/* Direct io change i_size itself, should not zero tail here. */
- 	if (type != OCFS2_WRITE_DIRECT) {
- 		if (ocfs2_sparse_alloc(osb))
- 			ret = ocfs2_zero_tail(inode, di_bh, pos);
-@@ -1778,6 +2322,18 @@ try_again:
- 		mlog_errno(ret);
- 		goto out;
- 	}
-+
-+	if (type == OCFS2_WRITE_DIRECT) {
-+		/*
-+		 * Direct write never splits an extent here, they are converted
-+		 * when the io is done. What it can do is to allocate.
-+		 */
-+		extents_to_split = 0;
-+		clusters_to_alloc = ocfs2_dio_trim_write_ctxt(wc);
-+		len = min_t(loff_t, len,
-+			    ocfs2_clusters_to_bytes(inode->i_sb,
-+						    wc->w_cpos + wc->w_clen) - pos);
-+	}
- 	clusters_need += clusters_to_alloc;
- 
- 	di = (struct ocfs2_dinode *)wc->w_di_bh->b_data;
-@@ -1797,15 +2353,22 @@ try_again:
- 	 */
- 	if (clusters_to_alloc || extents_to_split) {
- 		/*
--		 * XXX: We are stretching the limits of
--		 * ocfs2_lock_allocators(). It greatly over-estimates
--		 * the work to be done.
-+		 * A direct write gets all its clusters from one
-+		 * ocfs2_add_inode_data() call, which adds at most one
-+		 * extent record.  A buffered write adds one record per
-+		 * cluster and may have to split unwritten extents.
- 		 */
- 		ocfs2_init_dinode_extent_tree(&et, INODE_CACHE(inode),
- 					      wc->w_di_bh);
--		ret = ocfs2_lock_allocators(inode, &et,
--					    clusters_to_alloc, extents_to_split,
--					    &data_ac, &meta_ac);
-+		if (type == OCFS2_WRITE_DIRECT)
-+			ret = ocfs2_lock_allocators_dio(inode, &et,
-+							clusters_to_alloc,
-+							&data_ac, &meta_ac);
-+		else
-+			ret = ocfs2_lock_allocators(inode, &et,
-+						    clusters_to_alloc,
-+						    extents_to_split,
-+						    &data_ac, &meta_ac);
- 		if (ret) {
- 			mlog_errno(ret);
- 			goto out;
-@@ -1816,13 +2379,24 @@ try_again:
- 
- 		credits = ocfs2_calc_extend_credits(inode->i_sb,
- 						    &di->id2.i_list);
--	} else if (type == OCFS2_WRITE_DIRECT)
--		/* direct write needs not to start trans if no extents alloc. */
--		goto success;
-+	} else if (type == OCFS2_WRITE_DIRECT) {
-+		/*
-+		 * Direct write needs not to start trans if no extents alloc,
-+		 * unless there are folios to zero.
-+		 */
-+		if (!ocfs2_dio_need_zero_folios(inode, wc, pos, len)) {
-+			ret = ocfs2_dio_add_unwritten(inode, wc);
-+			if (ret) {
-+				mlog_errno(ret);
-+				goto out;
-+			}
-+			goto success;
-+		}
-+	}
- 
- 	/*
- 	 * We have to zero sparse allocated clusters, unwritten extent clusters,
--	 * and non-sparse clusters we just extended.  For non-sparse writes,
-+	 * and non-sparse clusters we just extended. For non-sparse writes,
- 	 * we know zeros will only be needed in the first and/or last cluster.
- 	 */
- 	if (wc->w_clen && (wc->w_desc[0].c_needs_zero ||
-@@ -1842,6 +2416,14 @@ try_again:
- 
- 	wc->w_handle = handle;
- 
-+	/*
-+	 * Nobody else changes the clusters of the inode while we hold
-+	 * ip_alloc_sem, what has been added since is ours.
-+	 */
-+	spin_lock(&OCFS2_I(inode)->ip_lock);
-+	prev_clusters = OCFS2_I(inode)->ip_clusters;
-+	spin_unlock(&OCFS2_I(inode)->ip_lock);
-+
- 	if (clusters_to_alloc) {
- 		ret = dquot_alloc_space_nodirty(inode,
- 			ocfs2_clusters_to_bytes(osb->sb, clusters_to_alloc));
-@@ -1882,11 +2464,54 @@ try_again:
- 
- 	ret = ocfs2_write_cluster_by_desc(mapping, data_ac, meta_ac, wc, pos,
- 					  len);
-+	if (wc->w_clusters_unused) {
-+		/* A direct write got a shorter chunk than reserved. */
-+		dquot_free_space(inode,
-+			ocfs2_clusters_to_bytes(osb->sb, wc->w_clusters_unused));
-+		clusters_to_alloc -= wc->w_clusters_unused;
-+		wc->w_clusters_unused = 0;
-+	}
-+	/*
-+	 * w_clen is final now, so this is the range whose head and tail
-+	 * folios may have been zeroed, whether or not the write succeeded.
-+	 * The caller needs it to clean up behind the locks.
-+	 */
-+	if (touched_end)
-+		*touched_end = ocfs2_clusters_to_bytes(inode->i_sb,
-+						       wc->w_cpos + wc->w_clen);
- 	if (ret) {
- 		mlog_errno(ret);
- 		goto out_quota;
- 	}
- 
-+	if (type == OCFS2_WRITE_DIRECT) {
-+		ret = ocfs2_dio_add_unwritten(inode, wc);
-+		if (ret) {
-+			int i;
-+
-+			mlog_errno(ret);
-+			/*
-+			 * The head/tail folios were prepared but not committed:
-+			 * ocfs2_map_folio_blocks() mapped their buffers to the
-+			 * unwritten extent and left them !uptodate.  A read
-+			 * treats an unwritten extent as a hole only through
-+			 * ocfs2_get_block(); these already-mapped buffers bypass
-+			 * it, so block_read_full_folio() would fetch the
-+			 * uninitialized disk blocks through them.  Commit the
-+			 * zeroed content to make the buffers uptodate before the
-+			 * folios are unlocked.
-+			 */
-+			for (i = 0; i < wc->w_num_folios; i++) {
-+				struct folio *folio = wc->w_folios[i];
-+
-+				if (folio && folio_buffers(folio))
-+					block_commit_write(folio, 0,
-+							   folio_size(folio));
-+			}
-+			goto out_quota;
-+		}
-+	}
-+
- 	if (data_ac)
- 		ocfs2_free_alloc_context(data_ac);
- 	if (meta_ac)
-@@ -1898,10 +2523,27 @@ success:
- 	*fsdata = wc;
- 	return 0;
- out_quota:
--	if (clusters_to_alloc)
-+	/*
-+	 * Give back the quota of the clusters which were not allocated. Those
-+	 * which already are in the extent tree stay, and so does their quota.
-+	 */
-+	spin_lock(&OCFS2_I(inode)->ip_lock);
-+	added = OCFS2_I(inode)->ip_clusters - prev_clusters;
-+	spin_unlock(&OCFS2_I(inode)->ip_lock);
-+	if (clusters_to_alloc > added)
- 		dquot_free_space(inode,
--			  ocfs2_clusters_to_bytes(osb->sb, clusters_to_alloc));
-+			ocfs2_clusters_to_bytes(osb->sb,
-+				clusters_to_alloc - added));
- out_commit:
-+	/*
-+	 * The transaction commits the clusters added to the extent tree even
-+	 * on error, so record them for i_blocks and fsync just like the
-+	 * success path does.
-+	 */
-+	if (added) {
-+		inode->i_blocks = ocfs2_inode_sector_count(inode);
-+		ocfs2_update_inode_fsync_trans(handle, inode, 1);
-+	}
- 	ocfs2_commit_trans(osb, handle);
- 
- out:
-@@ -1969,7 +2611,7 @@ static int ocfs2_write_begin(const struc
- 	down_write(&OCFS2_I(inode)->ip_alloc_sem);
- 
- 	ret = ocfs2_write_begin_nolock(mapping, pos, len, OCFS2_WRITE_BUFFER,
--				       foliop, fsdata, di_bh, NULL);
-+				       foliop, fsdata, di_bh, NULL, NULL, NULL);
- 	if (ret) {
- 		mlog_errno(ret);
- 		goto out_fail;
-@@ -2111,11 +2753,18 @@ out_write_size:
- 		inode_set_mtime_to_ts(inode, inode_set_ctime_current(inode));
- 		di->i_mtime = di->i_ctime = cpu_to_le64(inode_get_mtime_sec(inode));
- 		di->i_mtime_nsec = di->i_ctime_nsec = cpu_to_le32(inode_get_mtime_nsec(inode));
--		if (handle)
--			ocfs2_update_inode_fsync_trans(handle, inode, 1);
-+	} else if (wc->w_type == OCFS2_WRITE_DIRECT) {
-+		/*
-+		 * Direct io does not update i_size here, but a hole allocation
-+		 * changed ip_clusters.  Record the transaction which allocated
-+		 * and zeroed the clusters so O_DSYNC / fsync waits for it.
-+		 */
-+		inode->i_blocks = ocfs2_inode_sector_count(inode);
- 	}
--	if (handle)
-+	if (handle) {
-+		ocfs2_update_inode_fsync_trans(handle, inode, 1);
- 		ocfs2_journal_dirty(handle, wc->w_di_bh);
-+	}
- 
- out:
- 	/* unlock pages before dealloc since it needs acquiring j_trans_barrier
-@@ -2131,7 +2780,7 @@ out:
- 	ocfs2_run_deallocs(osb, &wc->w_dealloc);
- 
- 	brelse(wc->w_di_bh);
--	kfree(wc);
-+	ocfs2_release_write_ctxt(wc);
- 
- 	return copied;
- }
-@@ -2152,9 +2801,222 @@ static int ocfs2_write_end(const struct
- 	return ret;
- }
- 
-+/*
-+ * Convert the unwritten extents of a direct write, which is finished,
-+ * and change the file size if it has been extended.
-+ *
-+ * @head are the clusters the write has zeroed or allocated, recorded by
-+ * ocfs2_dio_wr_map_blocks(). Those which are not covered by the data
-+ * written, [offset, offset + bytes), are left unwritten.
-+ */
-+static int ocfs2_dio_end_io_write(struct inode *inode,
-+				  loff_t offset,
-+				  ssize_t bytes,
-+				  struct list_head *head)
-+{
-+	struct ocfs2_cached_dealloc_ctxt dealloc;
-+	struct ocfs2_extent_tree et;
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-+	struct ocfs2_inode_info *oi = OCFS2_I(inode);
-+	struct ocfs2_unwritten_extent *ue;
-+	struct buffer_head *di_bh = NULL;
-+	struct ocfs2_dinode *di;
-+	struct ocfs2_alloc_context *data_ac = NULL;
-+	struct ocfs2_alloc_context *meta_ac = NULL;
-+	handle_t *handle = NULL;
-+	loff_t end = offset + bytes;
-+	int ret = 0, credits = 0, batch = 0, pass;
-+	u32 first_cpos, last_cpos;
-+	u32 extents_to_split = 0;
-+
-+	first_cpos = offset >> osb->s_clustersize_bits;
-+	last_cpos = ocfs2_clusters_for_bytes(inode->i_sb, end);
-+
-+	ocfs2_init_dealloc_ctxt(&dealloc);
-+
-+	ret = ocfs2_inode_lock(inode, &di_bh, 1);
-+	if (ret < 0) {
-+		mlog_errno(ret);
-+		goto out;
-+	}
-+
-+	down_write(&oi->ip_alloc_sem);
-+	di = (struct ocfs2_dinode *)di_bh->b_data;
-+
-+	ocfs2_init_dinode_extent_tree(&et, INODE_CACHE(inode), di_bh);
-+
-+	/*
-+	 * Attach dealloc with extent tree in case that we may reuse extents
-+	 * which are already unlinked from current extent tree due to extent
-+	 * rotation and merging.
-+	 */
-+	et.et_dealloc = &dealloc;
-+
-+	/*
-+	 * Two passes over the clusters which are recorded: the first one
-+	 * counts the unwritten extents, the allocators we need depend on
-+	 * it. The second one converts them.
-+	 */
-+	for (pass = 0; pass < 2; pass++) {
-+		list_for_each_entry(ue, head, ue_node) {
-+			u32 cpos = max(ue->ue_cpos, first_cpos);
-+			u32 cend = min(ue->ue_cpos + ue->ue_clusters, last_cpos);
-+
-+			while (cpos < cend) {
-+				unsigned int ext_flags;
-+				u32 phys, num;
-+
-+				/*
-+				 * Bypass the extent map cache: it merges
-+				 * adjacent on-disk records, and
-+				 * ocfs2_mark_extent_written() below works on
-+				 * one record at a time.
-+				 */
-+				ret = ocfs2_get_clusters_uncached(inode, cpos,
-+								  &phys, &num,
-+								  &ext_flags);
-+				if (ret < 0) {
-+					mlog_errno(ret);
-+					goto commit;
-+				}
-+				num = min(num, cend - cpos);
-+				if (WARN_ON_ONCE(!num)) {
-+					ret = -EIO;
-+					goto commit;
-+				}
-+
-+				if (!phys || !(ext_flags & OCFS2_EXT_UNWRITTEN)) {
-+					cpos += num;
-+					continue;
-+				}
-+
-+				if (pass == 0) {
-+					extents_to_split++;
-+					cpos += num;
-+					continue;
-+				}
-+
-+				/* pass == 1 */
-+				if (!handle) {
-+					handle = ocfs2_start_trans(osb, credits);
-+					if (IS_ERR(handle)) {
-+						ret = PTR_ERR(handle);
-+						handle = NULL;
-+						mlog_errno(ret);
-+						goto unlock;
-+					}
-+					ret = ocfs2_journal_access_di(handle,
-+						INODE_CACHE(inode), di_bh,
-+						OCFS2_JOURNAL_ACCESS_WRITE);
-+					if (ret) {
-+						mlog_errno(ret);
-+						goto commit;
-+					}
-+				}
-+				ret = ocfs2_assure_trans_credits(handle, credits);
-+				if (ret < 0) {
-+					mlog_errno(ret);
-+					goto commit;
-+				}
-+
-+				ret = ocfs2_mark_extent_written(inode, &et,
-+						handle, cpos, num, phys,
-+						meta_ac, &dealloc);
-+				if (ret < 0) {
-+					mlog_errno(ret);
-+					goto commit;
-+				}
-+				cpos += num;
-+
-+				if (++batch == OCFS2_DIO_MARK_EXTENT_BATCH) {
-+					ocfs2_update_inode_fsync_trans(handle,
-+								       inode, 1);
-+					ocfs2_commit_trans(osb, handle);
-+					handle = NULL;
-+					batch = 0;
-+				}
-+			}
-+		}
-+
-+		if (pass == 0) {
-+			if (extents_to_split) {
-+				ret = ocfs2_lock_allocators(inode, &et, 0,
-+						extents_to_split,
-+						&data_ac, &meta_ac);
-+				if (ret) {
-+					mlog_errno(ret);
-+					goto unlock;
-+				}
-+			}
-+			credits = ocfs2_calc_extend_credits(inode->i_sb,
-+							    &di->id2.i_list);
-+		}
-+	}
-+
-+	/*
-+	 * The conversion itself does not change the cluster count, but an
-+	 * allocation done in write_begin/write_end may not have refreshed
-+	 * i_blocks.  ocfs2_set_inode_size() does it for an extending write;
-+	 * do it here for the within-i_size case too.
-+	 */
-+	inode->i_blocks = ocfs2_inode_sector_count(inode);
-+
-+	if (end > i_size_read(inode)) {
-+		if (!handle) {
-+			handle = ocfs2_start_trans(osb, credits);
-+			if (IS_ERR(handle)) {
-+				ret = PTR_ERR(handle);
-+				handle = NULL;
-+				mlog_errno(ret);
-+				goto unlock;
-+			}
-+		}
-+		ret = ocfs2_set_inode_size(handle, inode, di_bh, end);
-+		if (ret < 0)
-+			mlog_errno(ret);
-+	}
-+
-+commit:
-+	if (handle) {
-+		ocfs2_update_inode_fsync_trans(handle, inode, 1);
-+		ocfs2_commit_trans(osb, handle);
-+	}
-+
-+unlock:
-+	up_write(&oi->ip_alloc_sem);
-+
-+	if (data_ac) {
-+		ocfs2_free_alloc_context(data_ac);
-+		data_ac = NULL;
-+	}
-+	if (meta_ac) {
-+		ocfs2_free_alloc_context(meta_ac);
-+		meta_ac = NULL;
-+	}
-+
-+	ocfs2_inode_unlock(inode, 1);
-+	brelse(di_bh);
-+
-+out:
-+	ocfs2_run_deallocs(osb, &dealloc);
-+	return ret;
-+}
-+
-+static int ocfs2_lock_get_block(struct inode *inode, sector_t iblock,
-+		    struct buffer_head *bh_result, int create)
-+{
-+	int ret = 0;
-+	struct ocfs2_inode_info *oi = OCFS2_I(inode);
-+
-+	down_read(&oi->ip_alloc_sem);
-+	ret = ocfs2_get_block(inode, iblock, bh_result, create);
-+	up_read(&oi->ip_alloc_sem);
-+
-+	return ret;
-+}
-+
- struct ocfs2_dio_write_ctxt {
- 	struct list_head	dw_zero_list;
--	unsigned		dw_zero_count;
- 	int			dw_orphaned;
- 	pid_t			dw_writer_pid;
- };
-@@ -2171,7 +3033,6 @@ ocfs2_dio_alloc_write_ctx(struct buffer_
- 	if (dwc == NULL)
- 		return NULL;
- 	INIT_LIST_HEAD(&dwc->dw_zero_list);
--	dwc->dw_zero_count = 0;
- 	dwc->dw_orphaned = 0;
- 	dwc->dw_writer_pid = task_pid_nr(current);
- 	bh->b_private = dwc;
-@@ -2187,6 +3048,7 @@ static void ocfs2_dio_free_write_ctx(str
- 	kfree(dwc);
- }
- 
-+
- /*
-  * TODO: Make this into a generic get_blocks function.
-  *
-@@ -2300,7 +3162,7 @@ static int ocfs2_dio_wr_get_block(struct
- 
- 	ret = ocfs2_write_begin_nolock(inode->i_mapping, pos, len,
- 				       OCFS2_WRITE_DIRECT, NULL,
--				       (void **)&wc, di_bh, NULL);
-+				       (void **)&wc, di_bh, NULL, dwc, NULL);
- 	if (ret) {
- 		mlog_errno(ret);
- 		goto unlock;
-@@ -2331,11 +3193,7 @@ static int ocfs2_dio_wr_get_block(struct
- 				      struct ocfs2_unwritten_extent,
- 				      ue_node);
- 		BUG_ON(ue->ue_cpos != desc->c_cpos);
--		/* The physical address may be 0, fill it. */
--		ue->ue_phys = desc->c_phys;
--
- 		list_splice_tail_init(&wc->w_unwritten_list, &dwc->dw_zero_list);
--		dwc->dw_zero_count += wc->w_unwritten_count;
- 	}
- 
- 	ret = ocfs2_write_end_nolock(inode->i_mapping, pos, len, len, wc);
-@@ -2349,152 +3207,18 @@ out:
- 	return ret;
- }
- 
--static int ocfs2_dio_end_io_write(struct inode *inode,
--				  struct ocfs2_dio_write_ctxt *dwc,
--				  loff_t offset,
--				  ssize_t bytes)
--{
--	struct ocfs2_cached_dealloc_ctxt dealloc;
--	struct ocfs2_extent_tree et;
--	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
--	struct ocfs2_inode_info *oi = OCFS2_I(inode);
--	struct ocfs2_unwritten_extent *ue = NULL;
--	struct buffer_head *di_bh = NULL;
--	struct ocfs2_dinode *di;
--	struct ocfs2_alloc_context *data_ac = NULL;
--	struct ocfs2_alloc_context *meta_ac = NULL;
--	handle_t *handle = NULL;
--	loff_t end = offset + bytes;
--	int ret = 0, credits = 0, batch = 0;
--
--	ocfs2_init_dealloc_ctxt(&dealloc);
--
--	/* We do clear unwritten, delete orphan, change i_size here. If neither
--	 * of these happen, we can skip all this. */
--	if (list_empty(&dwc->dw_zero_list) &&
--	    end <= i_size_read(inode) &&
--	    !dwc->dw_orphaned)
--		goto out;
+-		dwc->dw_orphaned = 1;
+-	}
 -
 -	ret = ocfs2_inode_lock(inode, &di_bh, 1);
--	if (ret < 0) {
+-	if (ret) {
 -		mlog_errno(ret);
 -		goto out;
 -	}
 -
 -	down_write(&oi->ip_alloc_sem);
--	di = (struct ocfs2_dinode *)di_bh->b_data;
 -
--	ocfs2_init_dinode_extent_tree(&et, INODE_CACHE(inode), di_bh);
+-	if (first_get_block) {
+-		if (ocfs2_sparse_alloc(osb))
+-			ret = ocfs2_zero_tail(inode, di_bh, pos);
+-		else
+-			ret = ocfs2_expand_nonsparse_inode(inode, di_bh, pos,
+-							   total_len, NULL);
+-		if (ret < 0) {
+-			mlog_errno(ret);
+-			goto unlock;
+-		}
+-	}
 -
--	/* Attach dealloc with extent tree in case that we may reuse extents
--	 * which are already unlinked from current extent tree due to extent
--	 * rotation and merging.
--	 */
--	et.et_dealloc = &dealloc;
--
--	ret = ocfs2_lock_allocators(inode, &et, 0, dwc->dw_zero_count*2,
--				    &data_ac, &meta_ac);
+-	ret = ocfs2_write_begin_nolock(inode->i_mapping, pos, len,
+-				       OCFS2_WRITE_DIRECT, NULL,
+-				       (void **)&wc, di_bh, NULL, dwc, NULL);
 -	if (ret) {
 -		mlog_errno(ret);
 -		goto unlock;
 -	}
 -
--	credits = ocfs2_calc_extend_credits(inode->i_sb, &di->id2.i_list);
+-	desc = &wc->w_desc[0];
 -
--	list_for_each_entry(ue, &dwc->dw_zero_list, ue_node) {
--		if (!handle) {
--			handle = ocfs2_start_trans(osb, credits);
--			if (IS_ERR(handle)) {
--				ret = PTR_ERR(handle);
--				mlog_errno(ret);
--				goto unlock;
--			}
--			ret = ocfs2_journal_access_di(handle, INODE_CACHE(inode), di_bh,
--					OCFS2_JOURNAL_ACCESS_WRITE);
--			if (ret) {
--				mlog_errno(ret);
--				goto commit;
--			}
--		}
--		ret = ocfs2_assure_trans_credits(handle, credits);
--		if (ret < 0) {
--			mlog_errno(ret);
--			goto commit;
--		}
--		ret = ocfs2_mark_extent_written(inode, &et, handle,
--						ue->ue_cpos, 1,
--						ue->ue_phys,
--						meta_ac, &dealloc);
--		if (ret < 0) {
--			mlog_errno(ret);
--			goto commit;
--		}
+-	p_blkno = ocfs2_clusters_to_blocks(inode->i_sb, desc->c_phys);
+-	BUG_ON(p_blkno == 0);
+-	p_blkno += iblock & (u64)(ocfs2_clusters_to_blocks(inode->i_sb, 1) - 1);
 -
--		if (++batch == OCFS2_DIO_MARK_EXTENT_BATCH) {
--			ocfs2_commit_trans(osb, handle);
--			handle = NULL;
--			batch = 0;
--		}
+-	map_bh(bh_result, inode->i_sb, p_blkno);
+-	bh_result->b_size = len;
+-	if (desc->c_needs_zero)
+-		set_buffer_new(bh_result);
+-
+-	if (iblock > endblk)
+-		set_buffer_new(bh_result);
+-
+-	/* May sleep in end_io. It should not happen in a irq context. So defer
+-	 * it to dio work queue. */
+-	set_buffer_defer_completion(bh_result);
+-
+-	if (!list_empty(&wc->w_unwritten_list)) {
+-		struct ocfs2_unwritten_extent *ue = NULL;
+-
+-		ue = list_first_entry(&wc->w_unwritten_list,
+-				      struct ocfs2_unwritten_extent,
+-				      ue_node);
+-		BUG_ON(ue->ue_cpos != desc->c_cpos);
+-		list_splice_tail_init(&wc->w_unwritten_list, &dwc->dw_zero_list);
 -	}
 -
--	if (end > i_size_read(inode)) {
--		if (!handle) {
--			handle = ocfs2_start_trans(osb, credits);
--			if (IS_ERR(handle)) {
--				ret = PTR_ERR(handle);
--				mlog_errno(ret);
--				goto unlock;
--			}
--		}
--		ret = ocfs2_set_inode_size(handle, inode, di_bh, end);
--		if (ret < 0)
--			mlog_errno(ret);
--	}
--
--commit:
--	if (handle)
--		ocfs2_commit_trans(osb, handle);
+-	ret = ocfs2_write_end_nolock(inode->i_mapping, pos, len, len, wc);
+-	BUG_ON(ret != len);
+-	ret = 0;
 -unlock:
 -	up_write(&oi->ip_alloc_sem);
--
--	if (data_ac) {
--		ocfs2_free_alloc_context(data_ac);
--		data_ac = NULL;
--	}
--	if (meta_ac) {
--		ocfs2_free_alloc_context(meta_ac);
--		meta_ac = NULL;
--	}
--
--	/* everything looks good, let's start the cleanup */
--	if (!ret && dwc->dw_orphaned) {
--		BUG_ON(dwc->dw_writer_pid != task_pid_nr(current));
--
--		ret = ocfs2_del_inode_from_orphan(osb, inode, di_bh, 0, 0);
--		if (ret < 0)
--			mlog_errno(ret);
--	}
 -	ocfs2_inode_unlock(inode, 1);
 -	brelse(di_bh);
 -out:
--	ocfs2_run_deallocs(osb, &dealloc);
--	ocfs2_dio_free_write_ctx(inode, dwc);
--
 -	return ret;
 -}
 -
- /*
-- * ocfs2_dio_end_io is called by the dio core when a dio is finished.  We're
-- * particularly interested in the aio/dio case.  We use the rw_lock DLM lock
-- * to protect io on one node from truncation on another.
-+ * ocfs2_dio_bh_end_io() is called by the buffer_head dio core when a dio is
-+ * finished.  The rw_lock DLM lock protects io on one node from truncation on
-+ * another.
-  */
--static int ocfs2_dio_end_io(struct kiocb *iocb,
--			    loff_t offset,
--			    ssize_t bytes,
--			    void *private)
-+static int ocfs2_dio_bh_end_io(struct kiocb *iocb, loff_t offset,
-+			       ssize_t bytes, void *private)
- {
- 	struct inode *inode = file_inode(iocb->ki_filp);
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-+	struct ocfs2_dio_write_ctxt *dwc = private;
-+	struct buffer_head *di_bh = NULL;
- 	int level;
- 	int ret = 0;
- 
-@@ -2504,12 +3228,26 @@ static int ocfs2_dio_end_io(struct kiocb
- 	if (bytes <= 0)
- 		mlog_ratelimited(ML_ERROR, "Direct IO failed, bytes = %lld",
- 				 (long long)bytes);
--	if (private) {
-+	if (dwc) {
- 		if (bytes > 0)
--			ret = ocfs2_dio_end_io_write(inode, private, offset,
--						     bytes);
--		else
--			ocfs2_dio_free_write_ctx(inode, private);
-+			ret = ocfs2_dio_end_io_write(inode, offset, bytes,
-+						     &dwc->dw_zero_list);
-+		/*
-+		 * The entry get_block() added has to go here, while the write
-+		 * is the one that added it.  Leaving it set makes the next
-+		 * extending write recover it by truncating to i_size, which
-+		 * frees clusters another write has just allocated.
-+		 */
-+		if (!ret && dwc->dw_orphaned &&
-+		    ocfs2_inode_lock(inode, &di_bh, 1) == 0) {
-+			ret = ocfs2_del_inode_from_orphan(osb, inode, di_bh,
-+							  0, 0);
-+			if (ret < 0)
-+				mlog_errno(ret);
-+			ocfs2_inode_unlock(inode, 1);
-+			brelse(di_bh);
-+		}
-+		ocfs2_dio_free_write_ctx(inode, dwc);
- 	}
- 
- 	ocfs2_iocb_clear_rw_locked(iocb);
-@@ -2545,7 +3283,7 @@ static ssize_t ocfs2_direct_IO(struct ki
- 
- 	return __blockdev_direct_IO(iocb, inode, inode->i_sb->s_bdev,
- 				    iter, get_block,
--				    ocfs2_dio_end_io, 0);
-+				    ocfs2_dio_bh_end_io, 0);
- }
- 
+-/*
+- * ocfs2_dio_bh_end_io() is called by the buffer_head dio core when a dio is
+- * finished.  The rw_lock DLM lock protects io on one node from truncation on
+- * another.
+- */
+-static int ocfs2_dio_bh_end_io(struct kiocb *iocb, loff_t offset,
+-			       ssize_t bytes, void *private)
+-{
+-	struct inode *inode = file_inode(iocb->ki_filp);
+-	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+-	struct ocfs2_dio_write_ctxt *dwc = private;
+-	struct buffer_head *di_bh = NULL;
+-	int level;
+-	int ret = 0;
+-
+-	/* this io's submitter should not have unlocked this before we could */
+-	BUG_ON(!ocfs2_iocb_is_rw_locked(iocb));
+-
+-	if (bytes <= 0)
+-		mlog_ratelimited(ML_ERROR, "Direct IO failed, bytes = %lld",
+-				 (long long)bytes);
+-	if (dwc) {
+-		if (bytes > 0)
+-			ret = ocfs2_dio_end_io_write(inode, offset, bytes,
+-						     &dwc->dw_zero_list);
+-		/*
+-		 * The entry get_block() added has to go here, while the write
+-		 * is the one that added it.  Leaving it set makes the next
+-		 * extending write recover it by truncating to i_size, which
+-		 * frees clusters another write has just allocated.
+-		 */
+-		if (!ret && dwc->dw_orphaned &&
+-		    ocfs2_inode_lock(inode, &di_bh, 1) == 0) {
+-			ret = ocfs2_del_inode_from_orphan(osb, inode, di_bh,
+-							  0, 0);
+-			if (ret < 0)
+-				mlog_errno(ret);
+-			ocfs2_inode_unlock(inode, 1);
+-			brelse(di_bh);
+-		}
+-		ocfs2_dio_free_write_ctx(inode, dwc);
+-	}
+-
+-	ocfs2_iocb_clear_rw_locked(iocb);
+-
+-	level = ocfs2_iocb_rw_locked_level(iocb);
+-	ocfs2_rw_unlock(inode, level);
+-	return ret;
+-}
+-
+-static ssize_t ocfs2_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
+-{
+-	struct file *file = iocb->ki_filp;
+-	struct inode *inode = file->f_mapping->host;
+-	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
+-	get_block_t *get_block;
+-
+-	/*
+-	 * Fallback to buffered I/O if we see an inode without
+-	 * extents.
+-	 */
+-	if (OCFS2_I(inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL)
+-		return 0;
+-
+-	/* Fallback to buffered I/O if we do not support append dio. */
+-	if (iocb->ki_pos + iter->count > i_size_read(inode) &&
+-	    !ocfs2_supports_append_dio(osb))
+-		return 0;
+-
+-	if (iov_iter_rw(iter) == READ)
+-		get_block = ocfs2_lock_get_block;
+-	else
+-		get_block = ocfs2_dio_wr_get_block;
+-
+-	return __blockdev_direct_IO(iocb, inode, inode->i_sb->s_bdev,
+-				    iter, get_block,
+-				    ocfs2_dio_bh_end_io, 0);
+-}
+-
  static int ocfs2_iomap_begin(struct inode *inode, loff_t offset, loff_t length,
-@@ -2585,7 +3323,7 @@ static int ocfs2_iomap_begin(struct inod
- 		return -EOPNOTSUPP;
+-		unsigned int flags, struct iomap *iomap, struct iomap *srcmap)
++		unsigned int flags, struct iomap *iomap, struct iomap *srcmap,
++		void *owner)
+ {
+ 	int ret;
+ 	struct ocfs2_map_block map;
+@@ -3320,10 +3661,32 @@ static int ocfs2_iomap_begin(struct inod
+ 	map.flags = 0;
+ 
+ 	if (flags & IOMAP_WRITE) {
+-		return -EOPNOTSUPP;
++		struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
++		struct ocfs2_inode_info *oi = OCFS2_I(inode);
++
++		/*
++		 * Writes that span EOF might trigger an IO size update on
++		 * completion, so consider them to be dirty for the purposes
++		 * of O_DSYNC even if there is no other metadata changes
++		 * pending or have been made here.
++		 *
++		 * Within i_size there can still be metadata which is not
++		 * committed, for example the CoW done by
++		 * ocfs2_prepare_inode_for_write().  If iomap is allowed to use
++		 * the FUA-only fast path for that, it clears
++		 * IOMAP_DIO_NEED_SYNC and skips generic_write_sync(), leaving
++		 * the CoW extent tree changes uncommitted.
++		 */
++		if (offset + length > i_size_read(inode) ||
++		    !jbd2_transaction_committed(osb->journal->j_journal,
++						oi->i_datasync_tid))
++			iomap->flags |= IOMAP_F_DIRTY;
++
++		ret = ocfs2_dio_wr_map_blocks(inode, &map, flags, owner);
++	} else {
++		ret = ocfs2_lock_map_blocks(inode, &map, 0, flags & IOMAP_NOWAIT);
  	}
  
--	ret = ocfs2_lock_map_blocks(inode, &map, 0);
-+	ret = ocfs2_lock_map_blocks(inode, &map, 0, flags & IOMAP_NOWAIT);
+-	ret = ocfs2_lock_map_blocks(inode, &map, 0, flags & IOMAP_NOWAIT);
  	if (ret < 0)
  		return ret;
  
-@@ -2652,8 +3390,8 @@ const struct address_space_operations oc
+@@ -3364,10 +3727,159 @@ int ocfs2_iomap_next(const struct iomap_
+ 	}
+ 
+ 	ret = ocfs2_iomap_begin(iter->inode, iter->pos, iter->len, iter->flags,
+-				iomap, srcmap);
++				iomap, srcmap, iter->private);
+ 	return ret < 0 ? ret : 1;
+ }
+ 
++/*
++ * Clean up the head/tail folios which the recording mappings of a direct
++ * write have zeroed.  Each record covers a run of clusters whose folios
++ * were prepared; the zeroed folios are the ones in its first and its last
++ * cluster, and only those two are cleaned, see
++ * ocfs2_dio_cleanup_clusters().  The records are still on
++ * ip_unwritten_list, so no other direct write can take these clusters over
++ * while they are cleaned up.
++ *
++ * @write_zeroes is true when some of the clusters may have been converted
++ * to written and the zeroes have to reach the disk; otherwise the pages
++ * are dropped.
++ *
++ * Must be called before ocfs2_free_unwritten_list(), which wakes up the
++ * writes waiting for the clusters, and without the inode lock or
++ * ip_alloc_sem.
++ */
++static void ocfs2_dio_cleanup_pages(struct inode *inode,
++				    struct list_head *head, loff_t upos,
++				    loff_t uend, bool write_zeroes)
++{
++	struct ocfs2_unwritten_extent *ue;
++
++	list_for_each_entry(ue, head, ue_node)
++		ocfs2_dio_cleanup_clusters(inode, ue->ue_cpos, ue->ue_clusters,
++					   upos, uend, write_zeroes);
++}
++
++/*
++ * Direct I/O completion. Like the old buffer_head path
++ * ocfs2_dio_end_io(), we use the rw_lock (DLM lock) to protect
++ * io on one node from truncation on another, and drop it here
++ * once the io has completed.
++ *
++ * The rw_lock taken in ocfs2_file_{read,write}_iter() is released exactly
++ * once, but not always here.  When kiocb_invalidate_pages() fails before any
++ * io is issued, __iomap_dio_rw() frees the dio and returns -ENOTBLK without
++ * calling ->end_io() at all, and ocfs2_file_write_iter() releases the lock
++ * itself.  -ENOTBLK is only returned that way, before the iteration starts;
++ * it never reaches ->end_io().
++ *
++ * It also is where the unwritten clusters of the write are made
++ * written, the ones ocfs2_iomap_begin() has recorded for this kiocb.
++ * The records go whatever the outcome of the io is.
++ *
++ * Mind the context. A write which needs nothing here, a plain
++ * overwrite, is completed by iomap from the bio completion, that is
++ * in interrupt context. ip_lock, which protects ip_unwritten_list,
++ * is not safe to be taken from there. That is no problem, as there is
++ * nothing recorded for such a write, and iomap defers the completion
++ * to a process context when there is: for the unwritten extents we
++ * have mapped (IOMAP_DIO_UNWRITTEN), for a write that extends i_size,
++ * or for any error.
++ *
++ * ocfs2_rw_unlock() itself is safe from interrupt context: it only drops
++ * the holder count under a spinlock and wakes the downconvert thread,
++ * which is what does the DLM work.
++ */
++static int ocfs2_dio_end_io(struct kiocb *iocb, ssize_t size,
++			int error, unsigned int flags, int level)
++{
++	struct inode *inode = file_inode(iocb->ki_filp);
++	loff_t offset = iocb->ki_pos;
++	bool recorded = error || (flags & IOMAP_DIO_UNWRITTEN);
++	LIST_HEAD(unwritten);
++	int ret = 0;
++
++	if (recorded)
++		ocfs2_dio_collect_unwritten(inode, iocb, &unwritten);
++
++	if (error)
++		mlog_ratelimited(ML_ERROR, "Direct IO failed, bytes = %lld errno:%d",
++				 (long long)size, error);
++
++	/* bounced back to buffered I/O, leave the rw_lock held */
++	if (size == 0 && error == 0) {
++		ocfs2_free_unwritten_list(inode, &unwritten);
++		return 0;
++	}
++
++	if (error) {
++		/*
++		 * Do not convert on error: dio->size still counts bios that
++		 * failed, and a short write may leave the cluster tail
++		 * unzeroed, so converting would expose stale disk blocks.
++		 * Leave the extents unwritten (reads return zeroes) and the
++		 * orphan entry for recovery, drop the zeroed folios, and
++		 * report the error, as ext4 and xfs do.  Give up orphan
++		 * ownership only if this write owns it: an async completion
++		 * runs in a worker and must not clobber the pid of a
++		 * concurrent extending write that added the entry.
++		 */
++		if (READ_ONCE(OCFS2_I(inode)->ip_dio_orphan_pid) ==
++		    task_pid_nr(current))
++			WRITE_ONCE(OCFS2_I(inode)->ip_dio_orphan_pid, 0);
++		ocfs2_dio_cleanup_pages(inode, &unwritten, offset, offset + size,
++					false);
++		ocfs2_free_unwritten_list(inode, &unwritten);
++		ocfs2_rw_unlock(inode, level);
++		return error;
++	}
++
++	if (size &&
++	    (!list_empty(&unwritten) ||
++	     (offset + size > i_size_read(inode)))) {
++		ret = ocfs2_dio_end_io_write(inode, offset, size, &unwritten);
++		if (ret < 0) {
++			mlog_errno(ret);
++			/*
++			 * The conversion failed part way, some of the
++			 * clusters may already be written.  Give up orphan
++			 * ownership only if this write owns it.
++			 */
++			ocfs2_dio_cleanup_pages(inode, &unwritten, offset,
++						offset + size, true);
++			if (READ_ONCE(OCFS2_I(inode)->ip_dio_orphan_pid) ==
++			    task_pid_nr(current))
++				WRITE_ONCE(OCFS2_I(inode)->ip_dio_orphan_pid, 0);
++		}
++	}
++
++	ocfs2_free_unwritten_list(inode, &unwritten);
++
++	/*
++	 * Do not call ocfs2_dio_clear_orphan() here: a plain successful
++	 * overwrite can be completed in interrupt context, where the inode
++	 * lock must not be taken.  The extending write clears its entry in
++	 * ocfs2_dio_end_io_write(); a failed one keeps it for the recovery in
++	 * ocfs2_add_inode_to_orphan() (or the one at mount time), see
++	 * ocfs2_file_write_iter().
++	 */
++	ocfs2_rw_unlock(inode, level);
++
++	/* Returning 0 makes iomap report dio->size. */
++	return ret;
++}
++
++static int ocfs2_dio_end_io_w_pr(struct kiocb *iocb, ssize_t size,
++				     int error, unsigned int flags)
++{
++	return ocfs2_dio_end_io(iocb, size, error, flags, 0);
++}
++
++static int ocfs2_dio_end_io_w_ex(struct kiocb *iocb, ssize_t size,
++				     int error, unsigned int flags)
++{
++	return ocfs2_dio_end_io(iocb, size, error, flags, 1);
++}
++
+ static int ocfs2_dio_end_io_r_pr(struct kiocb *iocb, ssize_t size,
+ 				int error, unsigned int flags)
+ {
+@@ -3379,6 +3891,14 @@ static int ocfs2_dio_end_io_r_pr(struct
+ 	return error;
+ }
+ 
++const struct iomap_dio_ops ocfs2_iomap_dio_ops_w_pr = {
++	.end_io = ocfs2_dio_end_io_w_pr,
++};
++
++const struct iomap_dio_ops ocfs2_iomap_dio_ops_w_ex = {
++	.end_io = ocfs2_dio_end_io_w_ex,
++};
++
+ const struct iomap_dio_ops ocfs2_iomap_dio_ops_r_pr = {
+ 	.end_io = ocfs2_dio_end_io_r_pr,
+ };
+@@ -3390,7 +3910,6 @@ const struct address_space_operations oc
  	.writepages		= ocfs2_writepages,
  	.write_begin		= ocfs2_write_begin,
  	.write_end		= ocfs2_write_end,
--	.bmap			= ocfs2_bmap,
- 	.direct_IO		= ocfs2_direct_IO,
-+	.bmap			= ocfs2_bmap,
+-	.direct_IO		= ocfs2_direct_IO,
+ 	.bmap			= ocfs2_bmap,
  	.invalidate_folio	= block_invalidate_folio,
  	.release_folio		= ocfs2_release_folio,
- 	.migrate_folio		= buffer_migrate_folio,
---- a/fs/ocfs2/aops.h~ocfs2-rework-the-direct-write-context-for-multi-cluster-mappings
+--- a/fs/ocfs2/aops.h~ocfs2-switch-dio-write-path-from-buffer_head-to-iomap
 +++ a/fs/ocfs2/aops.h
-@@ -39,7 +39,8 @@ typedef enum {
- int ocfs2_write_begin_nolock(struct address_space *mapping,
- 		loff_t pos, unsigned len, ocfs2_write_type_t type,
- 		struct folio **foliop, void **fsdata,
--		struct buffer_head *di_bh, struct folio *mmap_folio);
-+		struct buffer_head *di_bh, struct folio *mmap_folio,
-+		void *owner, loff_t *touched_end);
+@@ -10,6 +10,8 @@
+ #include <linux/iomap.h>
  
- int ocfs2_read_inline_data(struct inode *inode, struct folio *folio,
- 			   struct buffer_head *di_bh);
---- a/fs/ocfs2/inode.h~ocfs2-rework-the-direct-write-context-for-multi-cluster-mappings
+ extern const struct iomap_dio_ops ocfs2_iomap_dio_ops_r_pr;
++extern const struct iomap_dio_ops ocfs2_iomap_dio_ops_w_pr;
++extern const struct iomap_dio_ops ocfs2_iomap_dio_ops_w_ex;
+ int ocfs2_iomap_next(const struct iomap_iter *iter, struct iomap *iomap,
+ 			    struct iomap *srcmap);
+ 
+@@ -48,36 +50,9 @@ int ocfs2_size_fits_inline_data(struct b
+ 
+ int ocfs2_get_block(struct inode *inode, sector_t iblock,
+ 		    struct buffer_head *bh_result, int create);
++int ocfs2_dio_zero_eof(struct inode *inode, loff_t pos, size_t count);
++void ocfs2_dio_clear_orphan(struct inode *inode, loff_t end);
+ int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
+ 		    int flags);
+-/* all ocfs2_dio_end_io()'s fault */
+-#define ocfs2_iocb_is_rw_locked(iocb) \
+-	test_bit(0, (unsigned long *)&iocb->private)
+-static inline void ocfs2_iocb_set_rw_locked(struct kiocb *iocb, int level)
+-{
+-	set_bit(0, (unsigned long *)&iocb->private);
+-	if (level)
+-		set_bit(1, (unsigned long *)&iocb->private);
+-	else
+-		clear_bit(1, (unsigned long *)&iocb->private);
+-}
+-
+-/*
+- * Using a named enum representing lock types in terms of #N bit stored in
+- * iocb->private, which is going to be used for communication between
+- * ocfs2_dio_end_io() and ocfs2_file_write/read_iter().
+- */
+-enum ocfs2_iocb_lock_bits {
+-	OCFS2_IOCB_RW_LOCK = 0,
+-	OCFS2_IOCB_RW_LOCK_LEVEL,
+-	OCFS2_IOCB_NUM_LOCKS
+-};
+-
+-#define ocfs2_iocb_init_rw_locked(iocb) \
+-	(iocb->private = NULL)
+-#define ocfs2_iocb_clear_rw_locked(iocb) \
+-	clear_bit(OCFS2_IOCB_RW_LOCK, (unsigned long *)&iocb->private)
+-#define ocfs2_iocb_rw_locked_level(iocb) \
+-	test_bit(OCFS2_IOCB_RW_LOCK_LEVEL, (unsigned long *)&iocb->private)
+ 
+ #endif /* OCFS2_FILE_H */
+--- a/fs/ocfs2/file.c~ocfs2-switch-dio-write-path-from-buffer_head-to-iomap
++++ a/fs/ocfs2/file.c
+@@ -48,6 +48,7 @@
+ #include "quota.h"
+ #include "refcounttree.h"
+ #include "ocfs2_trace.h"
++#include "namei.h"
+ 
+ #include "buffer_head_io.h"
+ 
+@@ -135,6 +136,13 @@ static int ocfs2_file_open(struct inode
+ 
+ 	file->f_mode |= FMODE_NOWAIT;
+ 
++	/*
++	 * Direct I/O is served through iomap_dio_rw() from
++	 * ocfs2_file_{read,write}_iter() rather than an a_ops->direct_IO
++	 * method, so advertise O_DIRECT capability explicitly here.
++	 */
++	file->f_mode |= FMODE_CAN_ODIRECT;
++
+ leave:
+ 	return status;
+ }
+@@ -1195,9 +1203,9 @@ int ocfs2_setattr(const struct mnt_idmap
+ 	size_change = S_ISREG(inode->i_mode) && attr->ia_valid & ATTR_SIZE;
+ 	if (size_change) {
+ 		/*
+-		 * Here we should wait dio to finish before inode lock
+-		 * to avoid a deadlock between ocfs2_setattr() and
+-		 * ocfs2_dio_end_io_write()
++		 * Here we should wait for in-flight direct I/O to finish
++		 * before taking the inode lock, to avoid a deadlock between
++		 * ocfs2_setattr() and direct I/O completion.
+ 		 */
+ 		inode_dio_wait(inode);
+ 
+@@ -2417,9 +2425,52 @@ static bool ocfs2_should_use_dio(struct
+ 	    !ocfs2_supports_append_dio(osb))
+ 		return false;
+ 
++	/*
++	 * A direct write which does not cover whole pages leaves the rest of
++	 * the page untouched. iomap only zeroes the padding up to the file
++	 * system block size, so on a file system with a block size smaller
++	 * than the page size the untouched blocks would expose stale data
++	 * once the cluster is marked written. Let buffered I/O handle it.
++	 *
++	 * TODO: Avoid unnecessarily demoting in-place sub-page overwrites
++	 * to buffered I/O when i_blocksize(inode) < PAGE_SIZE.
++	 */
++	if (iov_iter_rw(iter) == WRITE && i_blocksize(inode) < PAGE_SIZE &&
++	    (!IS_ALIGNED(iocb->ki_pos, PAGE_SIZE) ||
++	     !IS_ALIGNED(iocb->ki_pos + iter->count, PAGE_SIZE)))
++		return false;
++
+ 	return true;
+ }
+ 
++/*
++ * A direct write holds the rw lock PR under coherency=buffered, but when it
++ * ends up doing a buffered write, that write has to hold EX like any other
++ * buffered write: with only PR another node's direct write can run at the
++ * same time, and the read-modify-write this one does in the page cache races
++ * with it.  The direct io is finished by now, nothing is in flight, so drop
++ * the PR and take EX instead of upgrading in one request, which can deadlock
++ * in the cluster lock manager when two nodes upgrade at once.
++ */
++static int ocfs2_dio_upgrade_rw_lock(struct inode *inode, int *rw_level)
++{
++	int ret;
++
++	if (*rw_level != 0)
++		return 0;
++
++	ocfs2_rw_unlock(inode, 0);
++	*rw_level = -1;
++
++	ret = ocfs2_rw_lock(inode, 1);
++	if (ret < 0) {
++		mlog_errno(ret);
++		return ret;
++	}
++	*rw_level = 1;
++	return 0;
++}
++
+ static ssize_t ocfs2_file_write_iter(struct kiocb *iocb,
+ 				    struct iov_iter *from)
+ {
+@@ -2434,9 +2485,14 @@ static ssize_t ocfs2_file_write_iter(str
+ 			       OCFS2_MOUNT_COHERENCY_BUFFERED);
+ 	void *saved_ki_complete = NULL;
+ 	int append_write = ((iocb->ki_pos + count) >=
+-			i_size_read(inode) ? 1 : 0);
++			i_size_read(inode) ? 1 : 0) ||
++			iocb->ki_flags & IOCB_APPEND;
+ 	int direct_io = iocb->ki_flags & IOCB_DIRECT ? 1 : 0;
+ 	int nowait = iocb->ki_flags & IOCB_NOWAIT ? 1 : 0;
++	int dio_flags = 0;
++	unsigned int dio_align = bdev_logical_block_size(inode->i_sb->s_bdev);
++	bool use_dio = false;
++	loff_t dio_end = 0;
+ 
+ 	if (trace_ocfs2_file_write_iter_enabled()) {
+ 		struct dentry *dentry = file->f_path.dentry;
+@@ -2462,14 +2518,13 @@ static ssize_t ocfs2_file_write_iter(str
+ 	} else
+ 		inode_lock(inode);
+ 
+-	ocfs2_iocb_init_rw_locked(iocb);
+-
+ 	/*
+-	 * Concurrent O_DIRECT writes are allowed with
+-	 * mount_option "coherency=buffered".
+-	 * For append write, we must take rw EX.
++	 * Concurrent O_DIRECT writes are allowed with mount_option
++	 * "coherency=buffered". O_APPEND and a write which is extending at
++	 * this point have to take rw EX.
+ 	 */
+-	rw_level = (!direct_io || full_coherency || append_write);
++	use_dio = direct_io && ocfs2_should_use_dio(iocb, from, inode);
++	rw_level = (!use_dio || full_coherency || append_write);
+ 
+ 	if (nowait)
+ 		ret = ocfs2_try_rw_lock(inode, rw_level);
+@@ -2512,6 +2567,28 @@ static ssize_t ocfs2_file_write_iter(str
+ 	}
+ 	count = ret;
+ 
++	/*
++	 * O_DIRECT requires device-aligned I/O even when it falls back to
++	 * buffered.  Check it once here, before any -EAGAIN rejection and
++	 * before kiocb_modified(), so a misaligned write fails with -EINVAL
++	 * without dirtying the inode and is not mistaken for a transient
++	 * -EAGAIN under IOCB_NOWAIT.
++	 */
++	if (direct_io &&
++	    !IS_ALIGNED(iocb->ki_pos | iov_iter_alignment(from), dio_align)) {
++		ret = -EINVAL;
++		goto out;
++	}
++
++	/*
++	 * A buffered write can block on cluster locks, allocation or
++	 * writeback, none of which IOCB_NOWAIT allows.
++	 */
++	if (nowait && !use_dio) {
++		ret = -EAGAIN;
++		goto out;
++	}
++
+ 	ret = ocfs2_prepare_inode_for_write(file, iocb->ki_pos, count, !nowait);
+ 	if (ret < 0) {
+ 		if (ret != -EAGAIN)
+@@ -2519,6 +2596,37 @@ static ssize_t ocfs2_file_write_iter(str
+ 		goto out;
+ 	}
+ 
++	/*
++	 * Validate the direct write before kiocb_modified() so a rejected
++	 * write does not dirty the inode or strip capabilities.  Extending
++	 * the file needs cluster locks and transactions, which IOCB_NOWAIT
++	 * forbids.
++	 */
++	if (use_dio) {
++		if (nowait && (iocb->ki_pos + count) > i_size_read(inode)) {
++			ret = -EAGAIN;
++			goto out;
++		}
++		if (iocb->ki_pos > i_size_read(inode) &&
++		    fault_in_iov_iter_readable(from, count)) {
++			ret = -EFAULT;
++			goto out;
++		}
++	}
++
++	/*
++	 * The buffered path (__generic_file_write_iter()) removes privileges
++	 * and updates timestamps itself; only the direct and direct-fallback
++	 * paths, which use generic_perform_write(), need kiocb_modified()
++	 * here.  Calling it for buffered writes too would update mtime/ctime
++	 * and strip capabilities a second time.
++	 */
++	if (direct_io) {
++		ret = kiocb_modified(iocb);
++		if (ret < 0)
++			goto out;
++	}
++
+ 	if (direct_io && !is_sync_kiocb(iocb) &&
+ 	    ocfs2_is_io_unaligned(inode, count, iocb->ki_pos)) {
+ 		/*
+@@ -2527,31 +2635,119 @@ static ssize_t ocfs2_file_write_iter(str
+ 		saved_ki_complete = xchg(&iocb->ki_complete, NULL);
+ 	}
+ 
+-	/* communicate with ocfs2_dio_end_io */
+-	ocfs2_iocb_set_rw_locked(iocb, rw_level);
++	if (use_dio) {
++		if ((iocb->ki_pos + count) > i_size_read(inode)) {
++			/*
++			 * Complete before i_rwsem is dropped: i_size is only
++			 * updated by ->end_io(), and the next writer would
++			 * zero the gap between the size it still sees and its
++			 * own write, over the data this one has just written.
++			 */
++			dio_flags |= IOMAP_DIO_FORCE_WAIT;
+ 
+-	written = __generic_file_write_iter(iocb, from);
+-	/* buffered aio wouldn't have proper lock coverage today */
+-	BUG_ON(written == -EIOCBQUEUED && !direct_io);
++			if (ocfs2_clusters_for_bytes(inode->i_sb,
++						     iocb->ki_pos + count) >
++			    ocfs2_clusters_for_bytes(inode->i_sb,
++						     i_size_read(inode))) {
++				/*
++				 * when we are going to alloc extents beyond file
++				 * size, add the inode to orphan dir, so we can
++				 * recall those spaces when system crashed during
++				 * write.
++				 */
++				ret = ocfs2_add_inode_to_orphan(osb, inode);
++				if (ret < 0) {
++					mlog_errno(ret);
++					goto out;
++				}
++				WRITE_ONCE(OCFS2_I(inode)->ip_dio_orphan_pid,
++					   task_pid_nr(current));
++				dio_end = iocb->ki_pos + count;
++			}
++		}
+ 
+-	/*
+-	 * deep in g_f_a_w_n()->ocfs2_direct_IO we pass in a ocfs2_dio_end_io
+-	 * function pointer which is called when o_direct io completes so that
+-	 * it can unlock our rw lock.
+-	 * Unfortunately there are error cases which call end_io and others
+-	 * that don't.  so we don't have to unlock the rw_lock if either an
+-	 * async dio is going to do it in the future or an end_io after an
+-	 * error has already done it.
+-	 */
+-	if ((written == -EIOCBQUEUED) || (!ocfs2_iocb_is_rw_locked(iocb))) {
+-		rw_level = -1;
++		ret = ocfs2_dio_zero_eof(inode, iocb->ki_pos, count);
++		if (ret < 0)
++			goto out;
++
++		const struct iomap_dio_ops *dops = rw_level ?
++			&ocfs2_iomap_dio_ops_w_ex : &ocfs2_iomap_dio_ops_w_pr;
++		struct iomap_dio *dio;
++
++		/*
++		 * The kiocb is the owner of the unwritten clusters which
++		 * ->iomap_begin() records for ->end_io() to convert, see
++		 * ocfs2_iomap_next().
++		 */
++		dio = __iomap_dio_rw(iocb, from, ocfs2_iomap_next,
++				     dops, dio_flags, iocb, 0);
++		if (dio == NULL) {
++			/* No I/O issued; rw_lock still held. */
++			written = 0;
++		} else if (IS_ERR(dio)) {
++			written = PTR_ERR(dio);
++			/*
++			 * -EIOCBQUEUED: async I/O; end_io will drop the lock on
++			 * completion. Any other error means no I/O started and
++			 * end_io was not called, so the cleanup path below drops
++			 * the lock.
++			 */
++			if (written == -EIOCBQUEUED)
++				rw_level = -1;
++		} else {
++			/*
++			 * Synchronous completion. iomap_dio_complete() runs
++			 * end_io, which drops the lock unless the mapping
++			 * bounced us back to buffered I/O (returns 0, lock
++			 * retained).
++			 */
++			written = iomap_dio_complete(dio);
++			if (written != 0)
++				rw_level = -1;
++		}
++
++		/*
++		 * __iomap_dio_rw() returns -ENOTBLK when it could not
++		 * invalidate the page cache for the DIO range (e.g. racing
++		 * buffered/mmap I/O on the same file). Fall back to a
++		 * buffered write for the remaining data, instead of
++		 * leaking -ENOTBLK to userspace.
++		 */
++		if (written == -ENOTBLK)
++			written = 0;
++		if (written == 0 && iov_iter_count(from)) {
++			if (nowait) {
++				ret = -EAGAIN;
++				goto out;
++			}
++			ret = ocfs2_dio_upgrade_rw_lock(inode, &rw_level);
++			if (ret)
++				goto out;
++			written = direct_write_fallback(iocb, from, 0,
++					generic_perform_write(iocb, from));
++			use_dio = false;
++		}
++	} else if (direct_io) {
++		if (nowait) {
++			ret = -EAGAIN;
++			goto out;
++		}
++		ret = ocfs2_dio_upgrade_rw_lock(inode, &rw_level);
++		if (ret)
++			goto out;
++		written = direct_write_fallback(iocb, from, 0,
++				generic_perform_write(iocb, from));
++	} else {
++		written = __generic_file_write_iter(iocb, from);
+ 	}
+ 
++	/* buffered aio wouldn't have proper lock coverage today */
++	BUG_ON(written == -EIOCBQUEUED && !direct_io);
++
+ 	if (unlikely(written <= 0))
+ 		goto out;
+ 
+-	if (((file->f_flags & O_DSYNC) && !direct_io) ||
+-	    IS_SYNC(inode)) {
++	if (((file->f_flags & O_DSYNC) && !use_dio) || IS_SYNC(inode)) {
+ 		ret = filemap_fdatawrite_range(file->f_mapping,
+ 					       iocb->ki_pos - written,
+ 					       iocb->ki_pos - 1);
+@@ -2571,11 +2767,42 @@ static ssize_t ocfs2_file_write_iter(str
+ 	}
+ 
+ out:
++	/*
++	 * IOMAP_DIO_FORCE_WAIT made an extending dio complete synchronously,
++	 * so its end_io has already updated i_size.
++	 */
+ 	if (saved_ki_complete)
+ 		xchg(&iocb->ki_complete, saved_ki_complete);
+ 
+-	if (rw_level != -1)
++	if (rw_level != -1) {
++		/*
++		 * The orphan entry this write added is still there when no io
++		 * was issued at all, or when the write bailed out before
++		 * submitting it. The conversion in ocfs2_dio_end_io_write()
++		 * has removed it on the success path; a failed io is left to
++		 * the recovery. Remove it here only once i_size covers what
++		 * this write allocated (dio_end), or nothing hangs past
++		 * i_size, while the rw_lock is still held.
++		 *
++		 * Clearing it takes the inode cluster lock, which blocks, so
++		 * IOCB_NOWAIT must not go there.  The marker stays for a later
++		 * write or for the recovery.
++		 */
++		if (!nowait)
++			ocfs2_dio_clear_orphan(inode, dio_end);
+ 		ocfs2_rw_unlock(inode, rw_level);
++	}
++
++	/*
++	 * A failed io leaves the on-disk orphan entry for the recovery: the
++	 * background orphan scan skips dio entries and ocfs2_delete_inode()
++	 * will not wipe an inode that still has OCFS2_DIO_ORPHANED_FL set.
++	 * The in-memory ownership marker is given up instead - end_io zeroes
++	 * it on error and ocfs2_dio_clear_orphan_locked() always zeroes it -
++	 * so a later write by this task cannot remove the entry without the
++	 * truncate recovery in ocfs2_add_inode_to_orphan().  Recovery keys off
++	 * the on-disk flag, not the marker.
++	 */
+ 
+ out_mutex:
+ 	inode_unlock(inode);
+--- a/fs/ocfs2/inode.h~ocfs2-switch-dio-write-path-from-buffer_head-to-iomap
 +++ a/fs/ocfs2/inode.h
-@@ -40,6 +40,8 @@ struct ocfs2_inode_info
+@@ -40,9 +40,15 @@ struct ocfs2_inode_info
  
  	/* Record unwritten extents during direct io. */
  	struct list_head		ip_unwritten_list;
-+	/* Woken when entries leave ip_unwritten_list. */
-+	wait_queue_head_t		ip_unwritten_wq;
+-	/* Woken when entries leave ip_unwritten_list. */
++	/*
++	 * Woken when entries leave ip_unwritten_list. A direct write waits
++	 * on it for the entries of the other dios, see
++	 * ocfs2_dio_wr_map_blocks().
++	 */
+ 	wait_queue_head_t		ip_unwritten_wq;
  
++	pid_t				ip_dio_orphan_pid;
++
  	/* protected by recovery_lock. */
  	struct inode			*ip_next_orphan;
---- a/fs/ocfs2/mmap.c~ocfs2-rework-the-direct-write-context-for-multi-cluster-mappings
-+++ a/fs/ocfs2/mmap.c
-@@ -90,7 +90,8 @@ static vm_fault_t __ocfs2_page_mkwrite(s
- 		len = ((size - 1) & ~PAGE_MASK) + 1;
  
- 	err = ocfs2_write_begin_nolock(mapping, pos, len, OCFS2_WRITE_MMAP,
--				       &locked_folio, &fsdata, di_bh, folio);
-+				       &locked_folio, &fsdata, di_bh, folio,
-+				       NULL, NULL);
- 	if (err) {
- 		if (err != -ENOSPC)
- 			mlog_errno(err);
---- a/fs/ocfs2/super.c~ocfs2-rework-the-direct-write-context-for-multi-cluster-mappings
+--- a/fs/ocfs2/Kconfig~ocfs2-switch-dio-write-path-from-buffer_head-to-iomap
++++ a/fs/ocfs2/Kconfig
+@@ -9,7 +9,6 @@ config OCFS2_FS
+ 	select QUOTA_TREE
+ 	select FS_IOMAP
+ 	select FS_POSIX_ACL
+-	select LEGACY_DIRECT_IO
+ 	help
+ 	  OCFS2 is a general purpose extent based shared disk cluster file
+ 	  system with many similarities to ext3. It supports 64 bit inode
+--- a/fs/ocfs2/super.c~ocfs2-switch-dio-write-path-from-buffer_head-to-iomap
 +++ a/fs/ocfs2/super.c
-@@ -1638,6 +1638,7 @@ static void ocfs2_inode_init_once(void *
- 	ocfs2_extent_map_init(&oi->vfs_inode);
- 	INIT_LIST_HEAD(&oi->ip_io_markers);
- 	INIT_LIST_HEAD(&oi->ip_unwritten_list);
-+	init_waitqueue_head(&oi->ip_unwritten_wq);
- 	oi->ip_dir_start_lookup = 0;
- 	init_rwsem(&oi->ip_alloc_sem);
- 	init_rwsem(&oi->ip_xattr_sem);
+@@ -557,6 +557,7 @@ static struct inode *ocfs2_alloc_inode(s
+ 
+ 	oi->i_sync_tid = 0;
+ 	oi->i_datasync_tid = 0;
++	oi->ip_dio_orphan_pid = 0;
+ 	memset(&oi->i_dquot, 0, sizeof(oi->i_dquot));
+ 
+ 	jbd2_journal_init_jbd_inode(&oi->ip_jinode, &oi->vfs_inode);
+@@ -1647,6 +1648,7 @@ static void ocfs2_inode_init_once(void *
+ 	oi->ip_blkno = 0ULL;
+ 	oi->ip_clusters = 0;
+ 	oi->ip_next_orphan = NULL;
++	oi->ip_dio_orphan_pid = 0;
+ 
+ 	ocfs2_resv_init_once(&oi->ip_la_data_resv);
+ 
 _
 
 Patches currently in -mm which might be from heming.zhao@suse.com are
