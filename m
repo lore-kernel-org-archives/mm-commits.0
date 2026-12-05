@@ -1,45 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796510859;
-	b=v9ycLmn4171imKqm31NCHKmu7OBbsxIExoY5NTBPY+t2l8FcYUm96JNhshdJI2PX7ghg
-	 Vc+L458jwnD1K6Vc10D7AQQbmJ5s6yykB9jl8Xkx1JHbIWhfOkj5BXJvvKA+RG/nw7rWA
-	 QraVxnvsrO5xP7HpaZ2SCr1Q1iTWS+0FWb3Sbfe4OHYng+qSjFMzTpRgg3VOm9O5ikG5J
-	 l4CQoeXqayhYLTD4cQTU+N9c6SY85jDB9Nqv/bfBEZAlCA+7LcPGmOkuP/Ep1/oD5Sa80
-	 7QLXGf/exndNgD5HEGcef+nXk/9fzgTDSPrqfJ+g4i/65Vp5np/h8tYZ8a+3+uJyL9Q==
+	t=1796514683;
+	b=yOfXR3CGFqEGPlKMi638Oz+cIEM58ITb81MWYH9MPgtDxqDZ8IloDjfLN0PmU/Omq6Es
+	 Op2DV5DlqW0iSPCTS34MHCBbQCsrB5VGKrEddtiUe4E1cbvYR5G7VKWQpoGtBe0bGYKOl
+	 s6IpdUsvR9DNsC6+/DtLBvPsQYAHEKI0FxCUC3L6CGaoi6ogYyd1B3yQ1/Tpe/PlCuMlq
+	 nwmZlDlVWZWgqLwdSh01WPmkKH5j1KeN4hkDun22GDB6JYBrWopUZrFz4GLhRYOXV/nq1
+	 J4O8WgtoYX3nao4w+JipbW4h/Q3okPHGpCsFWA01VHArL4msPXjtU2eFrS3GnpEYxdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796510859;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=bqq4WDB8B2jwKNQUlsL+QQeoMhdBtngUA1NtwM0kG9U=;
-	b=yMgwS1F8G3d54lJO+CaQeBexYfEsI+WjWpB2uSxv+kQONwqdFSNry1Tj9xJI8OoOAVQV
-	 6oxXNo+m6MvrxtILXG9JokNOE+VQXEIS81ErAuEuziRlJdyHjLYrhqE7pykrO4O1eWK9n
-	 AUxmDFbF+/+ak1wc6j2jlyzRJ8SrZ77T0WH8tBAIe9z2h5n5oDU8I4LK/LNMUKydeEWjp
-	 MS0Ep6zL3Te9lPqpOB6xkIYeACjoF3Q09UEsu3f5VdrQL7T5TyCqxUP8ekqbfP+L9tWK2
-	 eWd9O7c4P2WXqh870jCQcyRZkz8EM3KQ0NW1Q2Wda3pwnDaVMknKcfpULz2TsCrma0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796514683;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=TJRNRY6KxaFLJpcls1cOT4CVT7FvulP/0YRIwUpDFO8=;
+	b=BbD4Q+0xRXr3fkGvhXYmt9nZHx+DDo28Q6QG6mntcnN0tPp6D3Ezj11GGBM2Ds8d4cMx
+	 9SE6azOiGKn6qxEC1LRs7O+dVUOh0vXxE3bIxn7ygVhjtKiWPQ63GqE33L8bawW5OjxzG
+	 jieJ8u1KVaDurCYS1eX9bsRSnvE5sNuxRzgOL3QEPCZlUKFaSkL1Ixqjhczl5MaaB398E
+	 tZWGsdRVPpFABPPPNrN628YqjWng5ujCOqHB7pxmJX18eFfWGrWt/Keos5mHlWuilhLsL
+	 rkFuKY7asHSfef52+J7klq0kS4//u73RpMIBUSTDdhfVg1d66g/Lt1WTkE08OW/08QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r6tOhBjU;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cZWYuUDQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85EF606A336
-	for <mm-commits@vger.kernel.org>; Sat,  5 Dec 2026 22:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F7C606A322
+	for <mm-commits@vger.kernel.org>; Sat,  5 Dec 2026 23:51:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r6tOhBjU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B4311F00936;
-	Sat,  5 Dec 2026 22:47:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cZWYuUDQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5DC31F0092B;
+	Sat,  5 Dec 2026 23:51:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796510859;
-	bh=bqq4WDB8B2jwKNQUlsL+QQeoMhdBtngUA1NtwM0kG9U=;
-	h=Date:To:From:Subject;
-	b=r6tOhBjUWZBE/EBbfDKrO27uKtCSprGzFKKUGMNaq+mKlmVndgMNMHvzJaMxqZZgH
-	 TSrysS9erMZLBKIQIub/n3t7zi7MO/so7jzaMwJW9lr/2XAsq2vLCQEUGql6cxKGvd
-	 2BoDFwKf8Lb6ndV/ncnbvkXtjJyBe9y6TpzxdVIA=
-Date: Sat, 05 Dec 2026 14:47:38 -0800
-To: mm-commits@vger.kernel.org,azpijr@gmail.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796514683;
+	bh=TJRNRY6KxaFLJpcls1cOT4CVT7FvulP/0YRIwUpDFO8=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=cZWYuUDQE+E4j0ML3HaPOqkYf4k83huVoth2yToLzx67z5jmOKrwZ/iUA6/sjKe9P
+	 i+YOKdiA+S1wn0ivmTvyhpTc0M5gDzrYbQ6Ib7+AmR7Xepr2QP/fM9Qlkijco88mpX
+	 Wkzxj8NcuS5m0UXMG3GlCLpQgTiErx2i3fys+Mc0=
+Date: Sat, 05 Dec 2026 15:51:22 -0800
+To: mm-commits@vger.kernel.org,zihengw03@163.com,leon@kernel.org,jgg@ziepe.ca,
+	apopple@nvidia.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: + selftests-mm-test-mlock-and-munlock-range-normalisation-fix.patch added to mm-unstable branch
-Message-Id: <20261205224739.7B4311F00936@smtp.kernel.org>
+In-Reply-To: <20261205074354.83986-1-zihengw03@163.com>
+References: <20261205074354.83986-1-zihengw03@163.com>
+Subject: + lib-test_hmm-serialize-chunk-removal-with-migration.patch added to mm-unstable branch
+Message-Id: <20261205235122.E5DC31F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -51,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: selftests-mm-test-mlock-and-munlock-range-normalisation-fix
+     Subject: lib/test_hmm: serialize chunk removal with migration
 has been added to the -mm mm-unstable branch.  Its filename is
-     selftests-mm-test-mlock-and-munlock-range-normalisation-fix.patch
+     lib-test_hmm-serialize-chunk-removal-with-migration.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-mm-test-mlock-and-munlock-range-normalisation-fix.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-test_hmm-serialize-chunk-removal-with-migration.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -75,89 +79,87 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests-mm-test-mlock-and-munlock-range-normalisation-fix
-Date: Wed, 25 Nov 2026 13:05:16 -0800
+Subject: lib/test_hmm: serialize chunk removal with migration
+Date: Sat, 05 Dec 2026 14:37:30 -0800
 
-ULONG_MAX has the test binary's width. A 32-bit
-binary on a 64-bit kernel passes 0xffffffff, which does not overflow
-the kernel's arithmetic. Requiring EINVAL can therefore fail on a
-correct kernel.
+Concurrent HMM_DMIRROR_MIGRATE_TO_DEV and HMM_DMIRROR_RELEASE ioctls on
+the same HMM test device can crash the kernel.  Chunk allocation publishes
+the new chunk under devmem_lock, then drops that lock before adding its
+pages to the free list and using one for migration.  The release ioctl can
+unmap and free the chunk in that interval.  The migration ioctl then uses
+pages which no longer belong to the device.
 
-Require the calls to fail on a 32-bit binary, while retaining the EINVAL
-check on a 64-bit binary.  The mlock tests continue to check that the
-failed calls did not change VmLck.
+Serialize device migration with chunk removal through a separate mutex. 
+Take it before migration acquires mmap_read_lock(), and hold it through
+the migration and its result handling.  Chunk allocation still takes
+devmem_lock internally; removal takes the new mutex before devmem_lock. 
+This keeps removal from overtaking a migration without holding devmem_lock
+across the migration path.
 
+This affects only kernels which load CONFIG_TEST_HMM and processes with
+access to the HMM test device.  The race was found by source inspection;
+no runtime reproducer has been run.
+
+A/B testig: on A, RELEASE freed a newly published chunk before migration
+prepared its page.  The test detected this and stopped before the unsafe
+access; the migration ioctl returned an error.  On B, migration completed
+successfully before RELEASE removed the chunk.
+
+Link: https://lore.kernel.org/r/20261205074354.83986-1-zihengw03@163.com
+Fixes: ad4c365221b0 ("hmm-tests: add test for migrate_device_range()")
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Ziheng Wei <zihengw03@163.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
 
- tools/testing/selftests/mm/mlock2-tests.c |   19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ lib/test_hmm.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-test-mlock-and-munlock-range-normalisation-fix
-+++ a/tools/testing/selftests/mm/mlock2-tests.c
-@@ -286,6 +286,13 @@ static void test_munlock_zero_length(voi
- 	munmap(map, 2 * page_size);
+--- a/lib/test_hmm.c~lib-test_hmm-serialize-chunk-removal-with-migration
++++ a/lib/test_hmm.c
+@@ -116,6 +116,7 @@ struct dmirror_device {
+ 	unsigned int		devmem_count;
+ 	struct dmirror_chunk	**devmem_chunks;
+ 	struct mutex		devmem_lock;	/* protects the above */
++	struct mutex		migration_lock;	/* excludes chunk removal */
+ 
+ 	unsigned long		calloc;
+ 	unsigned long		cfree;
+@@ -1586,6 +1587,7 @@ static void dmirror_device_remove_chunks
+ {
+ 	unsigned int i;
+ 
++	mutex_lock(&mdevice->migration_lock);
+ 	mutex_lock(&mdevice->devmem_lock);
+ 	if (mdevice->devmem_chunks) {
+ 		for (i = 0; i < mdevice->devmem_count; i++) {
+@@ -1612,6 +1614,7 @@ static void dmirror_device_remove_chunks
+ 		mdevice->devmem_chunks = NULL;
+ 	}
+ 	mutex_unlock(&mdevice->devmem_lock);
++	mutex_unlock(&mdevice->migration_lock);
  }
  
-+/* A 32-bit request may not wrap in a 64-bit kernel. */
-+static bool overflow_rejected(int ret)
-+{
-+	return ret == -1 &&
-+		(sizeof(unsigned long) == 4 || errno == EINVAL);
-+}
-+
- static void test_mlock_length_wrap(void)
- {
- 	unsigned long page_size = getpagesize();
-@@ -301,7 +308,7 @@ static void test_mlock_length_wrap(void)
- 	vmlck_before = get_vmlck();
- 	errno = 0;
- 	ret = mlock(map, ULONG_MAX);
--	ksft_test_result(ret == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(ret),
- 			 "%s: mlock() with a wrapping length is rejected\n",
- 			 __func__);
+ static long dmirror_fops_unlocked_ioctl(struct file *filp,
+@@ -1650,7 +1653,9 @@ static long dmirror_fops_unlocked_ioctl(
+ 		break;
  
-@@ -313,7 +320,7 @@ static void test_mlock_length_wrap(void)
- 	vmlck_before = get_vmlck();
- 	errno = 0;
- 	ret = mlock(map + 5, ULONG_MAX);
--	ksft_test_result(ret == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(ret),
- 			 "%s: unaligned mlock() with a wrapping length is rejected\n",
- 			 __func__);
+ 	case HMM_DMIRROR_MIGRATE_TO_DEV:
++		mutex_lock(&dmirror->mdevice->migration_lock);
+ 		ret = dmirror_migrate_to_device(dmirror, &cmd);
++		mutex_unlock(&dmirror->mdevice->migration_lock);
+ 		break;
  
-@@ -345,7 +352,7 @@ static void test_mlock_addr_overflow(voi
- 	vmlck_before = get_vmlck();
- 	errno = 0;
- 	ret = mlock(map, len);
--	ksft_test_result(ret == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(ret),
- 			 "%s: mlock() with an overflowing addr + len is rejected\n",
- 			 __func__);
+ 	case HMM_DMIRROR_MIGRATE_TO_SYS:
+@@ -1879,6 +1884,7 @@ static int dmirror_device_init(struct dm
  
-@@ -369,18 +376,18 @@ static void test_munlock_range_overflow(
- 		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
+ 	dev = MKDEV(MAJOR(dmirror_dev), id);
+ 	mutex_init(&mdevice->devmem_lock);
++	mutex_init(&mdevice->migration_lock);
+ 	spin_lock_init(&mdevice->lock);
  
- 	errno = 0;
--	ksft_test_result(munlock(map, ULONG_MAX) == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(munlock(map, ULONG_MAX)),
- 			 "%s: munlock() with a wrapping length is rejected\n",
- 			 __func__);
- 
- 	errno = 0;
--	ksft_test_result(munlock(map + 5, ULONG_MAX) == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(munlock(map + 5, ULONG_MAX)),
- 			 "%s: unaligned munlock() with a wrapping length is rejected\n",
- 			 __func__);
- 
- 	len = (size_t)(0UL - (unsigned long)map);
- 	errno = 0;
--	ksft_test_result(munlock(map, len) == -1 && errno == EINVAL,
-+	ksft_test_result(overflow_rejected(munlock(map, len)),
- 			 "%s: munlock() with an overflowing addr + len is rejected\n",
- 			 __func__);
- 
+ 	cdev_init(&mdevice->cdevice, &dmirror_fops);
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
@@ -178,12 +180,14 @@ selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
 selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
 selftests-mm-test-mlock-and-munlock-range-normalisation-fix.patch
 selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix.patch
+lib-test_hmm-serialize-chunk-removal-with-migration.patch
 alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
 alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
 mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
 mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
 mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
 hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit-fix.patch
+mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
 ipc-msg-clamp-negative-msg_info-usage-counts.patch
 squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
 ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
@@ -191,6 +195,23 @@ selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values
 lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
 nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
 percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
+block-dont-defer-the-fput-in-disk_scan_partitions.patch
+block-preserve-rebound-queue-disk.patch
+block-clear-the-queues-disk-pointer-in-del_gendisk.patch
+blk-throttle-dont-leave-a-stale-throtl_data-pointer-in-the-queue.patch
+block-free-the-gendisk-when-its-queue-kobject-is-released.patch
+x86-mm-remove-the-cpa_debug-set_memory_rw-test-from-mark_rodata_ro.patch
+hrtimer-suppress-kcov-coverage-during-deferred-rearm.patch
+sched-kcov-suppress-sched-switch-tracing.patch
+x86-kgdb-mark-hardware-breakpoints-active-for-perf.patch
+of-avoid-formatting-zero-refcount-nodes-in-release.patch
+of-keep-detached-overlay-nodes-alive-until-last-user.patch
+of-unittest-skip-fatal-refcount-underflow.patch
+of-unittest-count-debug-driver-reprobes.patch
+of-unittest-count-debug-pci-reprobes-and-ignore-nonof-children.patch
+mm-hugetlb-run-deferred-free-on-unbound-workqueue.patch
+drm-fbdev-helper-run-damage-work-on-unbound-workqueue.patch
+lib-once-run-deferred-disable-on-unbound-workqueue.patch
 afs-do-not-put-error-pointer-after-address-lookup-failure.patch
 drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
