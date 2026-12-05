@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796514683;
-	b=yOfXR3CGFqEGPlKMi638Oz+cIEM58ITb81MWYH9MPgtDxqDZ8IloDjfLN0PmU/Omq6Es
-	 Op2DV5DlqW0iSPCTS34MHCBbQCsrB5VGKrEddtiUe4E1cbvYR5G7VKWQpoGtBe0bGYKOl
-	 s6IpdUsvR9DNsC6+/DtLBvPsQYAHEKI0FxCUC3L6CGaoi6ogYyd1B3yQ1/Tpe/PlCuMlq
-	 nwmZlDlVWZWgqLwdSh01WPmkKH5j1KeN4hkDun22GDB6JYBrWopUZrFz4GLhRYOXV/nq1
-	 J4O8WgtoYX3nao4w+JipbW4h/Q3okPHGpCsFWA01VHArL4msPXjtU2eFrS3GnpEYxdg==
+	t=1796514884;
+	b=nlYQAmutYPVcLjYd4YzR0trPmZdZSY3scSJkjHwsC2YuS5FbS/reTM/Xsxs7vlcM58vg
+	 X2li9VnmmaBRl5S4o+ALuqgSUn2fmG5h03vmcyLL88Bg8y9BqD0uvSmYQe5YvCd9S0r6c
+	 B0+y6vgPo7Cjn+lwfmlKoEPZ4MnYzYCo7Nlodw06TWdmW6cucdrdVsPvTeirOm6XmESWC
+	 ZqgnS2IQDjcPnioHCOjt5Yvm0wD0DslQszJrbbmz5kBiOTUtHyiDTLPbNwtyxfigIiH2I
+	 UqaX9qOq8YW/XIsr+1hxCp3IQWwVhn038tBRwh9cC/5Czs/VGAFvy4y2rkXZPLu1sLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796514683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796514884;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=TJRNRY6KxaFLJpcls1cOT4CVT7FvulP/0YRIwUpDFO8=;
-	b=BbD4Q+0xRXr3fkGvhXYmt9nZHx+DDo28Q6QG6mntcnN0tPp6D3Ezj11GGBM2Ds8d4cMx
-	 9SE6azOiGKn6qxEC1LRs7O+dVUOh0vXxE3bIxn7ygVhjtKiWPQ63GqE33L8bawW5OjxzG
-	 jieJ8u1KVaDurCYS1eX9bsRSnvE5sNuxRzgOL3QEPCZlUKFaSkL1Ixqjhczl5MaaB398E
-	 tZWGsdRVPpFABPPPNrN628YqjWng5ujCOqHB7pxmJX18eFfWGrWt/Keos5mHlWuilhLsL
-	 rkFuKY7asHSfef52+J7klq0kS4//u73RpMIBUSTDdhfVg1d66g/Lt1WTkE08OW/08QA==
+	bh=IzwjtqSt3D0dyUgDif3RHT9ACsghNyiBISQiHdJV7qk=;
+	b=jo7lXm9xP4KTquvFUyyOo49+yRh3fTiU+TcG3kn+MNq9WZT/J+E9Jw6YGsVtKo6g0U4h
+	 sOnKZp8rspMgLtuO6yTNv/qtLXfX8xuYAT1VYXO5Oxvyf/FBMbZduCbr+DjbY8HY8AcEe
+	 GLO3frtfFsu+FbR71+F8imBn7rbLJlIeFVxwU7aT1w/xcLF0TEqDIiL2G6/g2XZONFkHE
+	 dKcRZDzG8g+32Y3fqjAOoP2IgQkMZqsELqz34p9vrnHvTO8KC6AEjn7GtrDRi3x9YGS60
+	 WUTrwCp56VRpeeaO6gMl/H6bEgahtuBfr2WavM4K3H0saI8YzCJbVpHNvDs1AT8BZlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cZWYuUDQ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PLKdtgZt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F7C606A322
-	for <mm-commits@vger.kernel.org>; Sat,  5 Dec 2026 23:51:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24840606A31F;
+	Sat,  5 Dec 2026 23:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cZWYuUDQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5DC31F0092B;
-	Sat,  5 Dec 2026 23:51:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PLKdtgZt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF69D1F00936;
+	Sat,  5 Dec 2026 23:54:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796514683;
-	bh=TJRNRY6KxaFLJpcls1cOT4CVT7FvulP/0YRIwUpDFO8=;
+	d=linux-foundation.org; s=korg; t=1796514883;
+	bh=IzwjtqSt3D0dyUgDif3RHT9ACsghNyiBISQiHdJV7qk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=cZWYuUDQE+E4j0ML3HaPOqkYf4k83huVoth2yToLzx67z5jmOKrwZ/iUA6/sjKe9P
-	 i+YOKdiA+S1wn0ivmTvyhpTc0M5gDzrYbQ6Ib7+AmR7Xepr2QP/fM9Qlkijco88mpX
-	 Wkzxj8NcuS5m0UXMG3GlCLpQgTiErx2i3fys+Mc0=
-Date: Sat, 05 Dec 2026 15:51:22 -0800
-To: mm-commits@vger.kernel.org,zihengw03@163.com,leon@kernel.org,jgg@ziepe.ca,
-	apopple@nvidia.com,akpm@linux-foundation.org
+	b=PLKdtgZtBrA2LJ9xyWX/V9GEXpswZ12izkbo6P/pf+OF6EvhGFFzIibBskXGkfDvz
+	 VEM0xxbPlFH7HguS9pjPdKj8ZipZOWkoB8F3cYAxklCEEaUUQ/eNGa2JU5vAFnvkNu
+	 x1WEAruq8Kux0vieXyv57uD4puQ3D103ufFFDbYk=
+Date: Sat, 05 Dec 2026 15:54:43 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
+	osalvador@suse.de,nao.horiguchi@gmail.com,linmiaohe@huawei.com,
+	joao.m.martins@oracle.com,david@kernel.org,songmuchun@bytedance.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205074354.83986-1-zihengw03@163.com>
-References: <20261205074354.83986-1-zihengw03@163.com>
-Subject: + lib-test_hmm-serialize-chunk-removal-with-migration.patch added to mm-unstable branch
-Message-Id: <20261205235122.E5DC31F0092B@smtp.kernel.org>
+In-Reply-To: <20261205121205.83068-1-songmuchun@bytedance.com>
+References: <20261205121205.83068-1-songmuchun@bytedance.com>
+Subject: + mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch added to mm-new branch
+Message-Id: <20261205235443.CF69D1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,15 +57,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: lib/test_hmm: serialize chunk removal with migration
-has been added to the -mm mm-unstable branch.  Its filename is
-     lib-test_hmm-serialize-chunk-removal-with-migration.patch
+     Subject: mm/memory-failure: fix races when handling free HugeTLB folios
+has been added to the -mm mm-new branch.  Its filename is
+     mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-test_hmm-serialize-chunk-removal-with-migration.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -78,140 +91,227 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: lib/test_hmm: serialize chunk removal with migration
-Date: Sat, 05 Dec 2026 14:37:30 -0800
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: mm/memory-failure: fix races when handling free HugeTLB folios
+Date: Sat,  5 Dec 2026 20:12:05 +0800
 
-Concurrent HMM_DMIRROR_MIGRATE_TO_DEV and HMM_DMIRROR_RELEASE ioctls on
-the same HMM test device can crash the kernel.  Chunk allocation publishes
-the new chunk under devmem_lock, then drops that lock before adding its
-pages to the free list and using one for migration.  The release ioctl can
-unmap and free the chunk in that interval.  The migration ioctl then uses
-pages which no longer belong to the device.
+try_memory_failure_hugetlb() does not hold a folio reference when
+get_huge_page_for_hwpoison() returns MF_HUGETLB_FREED, but it still
+locks the folio and may clear its HugeTLB HWPoison state after dropping
+hugetlb_lock.
 
-Serialize device migration with chunk removal through a separate mutex. 
-Take it before migration acquires mmap_read_lock(), and hold it through
-the migration and its result handling.  Chunk allocation still takes
-devmem_lock internally; removal takes the new mutex before devmem_lock. 
-This keeps removal from overtaking a migration without holding devmem_lock
-across the migration path.
+A concurrent pool shrink can dissolve and free the folio during this
+window. Locking it can race with the page allocator's free checks and
+cause a bad-page report and a leak, or modify a page that has already
+been freed or reused.
 
-This affects only kernels which load CONFIG_TEST_HMM and processes with
-access to the HMM test device.  The race was found by source inspection;
-no runtime reproducer has been run.
+CPU 0                           CPU 1
+try_memory_failure_hugetlb()
+  get_huge_page_for_hwpoison()
+    spin_unlock_irq(&hugetlb_lock)
+    return MF_HUGETLB_FREED
+  folio = page_folio(p)
+                                remove_hugetlb_folio()
+                                __update_and_free_hugetlb_folio()
+                                  folio_clear_hugetlb_hwpoison()
+  folio_lock(folio)
+                                  free_frozen_pages()
+                                    __free_pages_prepare()
+                                      free_page_is_bad()
+                                        /* PG_locked is set. */
+                                        bad_page()
 
-A/B testig: on A, RELEASE freed a newly published chunk before migration
-prepared its page.  The test detected this and stopped before the unsafe
-access; the migration ioctl returned an error.  On B, migration completed
-successfully before RELEASE removed the chunk.
+Cleanup can also interpret reused tail-page metadata as raw_hwp_page
+entries. Resolving page_folio() again does not ensure that it identifies
+the folio originally marked HWPoison.
 
-Link: https://lore.kernel.org/r/20261205074354.83986-1-zihengw03@163.com
-Fixes: ad4c365221b0 ("hmm-tests: add test for migrate_device_range()")
+CPU 0                           CPU 1
+try_memory_failure_hugetlb()
+  get_huge_page_for_hwpoison()
+    spin_unlock_irq(&hugetlb_lock)
+    return MF_HUGETLB_FREED
+  folio = page_folio(p)
+                                remove_hugetlb_folio()
+                                __update_and_free_hugetlb_folio()
+                                  hugetlb_vmemmap_restore_folio()
+                                  __folio_clear_hugetlb()
+                                  folio_clear_hugetlb_hwpoison()
+                                  free_frozen_pages()
+                                /* Tail private is reused. */
+  folio_lock(folio)
+  if (hwpoison_filter(p))
+    folio_clear_hugetlb_hwpoison()
+      folio_free_raw_hwp(..., true)
+        __folio_free_raw_hwp()
+          /* Reads and clears reused private. */
+          llist_del_all(raw_hwp_list_head(folio))
+
+Batched vmemmap restoration exposes another race in the same window:
+HPG_vmemmap_optimized is cleared before the final TLB flush. Cleanup can
+then write HWPoison to a raw tail page through a stale shared mapping,
+corrupting metadata shared by other HugeTLB folios.
+
+CPU 0                           CPU 1
+try_memory_failure_hugetlb()
+  get_huge_page_for_hwpoison()
+    hugetlb_update_hwpoison()
+    spin_unlock_irq(&hugetlb_lock)
+    return MF_HUGETLB_FREED
+  folio = page_folio(p)
+                                remove_hugetlb_folio()
+                                hugetlb_vmemmap_restore_folios()
+                                  __hugetlb_vmemmap_restore_folio()
+                                    /* Restore without a TLB flush. */
+                                    folio_clear_hugetlb_vmemmap_optimized()
+  folio_lock(folio)
+  if (hwpoison_filter(p))
+    folio_clear_hugetlb_hwpoison()
+      folio_test_hugetlb_vmemmap_optimized() -> false
+      folio_free_raw_hwp(..., true)
+        __folio_free_raw_hwp()
+          /* May use a stale shared TLB mapping. */
+          SetPageHWPoison(raw tail)
+                                  flush_tlb_all()
+
+Perform free-folio filtering and HWPoison cleanup in the same
+hugetlb_lock critical section that identifies and marks the folio.
+This prevents concurrent dissolution and vmemmap restoration during
+cleanup.
+
+Only lock in-use folios, whose lifetime is pinned by a reference.
+
+Link: https://patch.msgid.link/20261205121205.83068-1-songmuchun@bytedance.com
+Fixes: 8c6c2ecb4466 ("HWPOSION, hugetlb: recover from free hugepage error when !MF_COUNT_INCREASED")
+Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
+Fixes: c24f188b2289 ("hugetlb: batch TLB flushes when restoring vmemmap")
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Ziheng Wei <zihengw03@163.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Leon Romanovsky <leon@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Joao Martins <joao.m.martins@oracle.com>
+Cc: <stable@vger.kernel.org>
 
- lib/test_hmm.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ mm/memory-failure.c |   46 +++++++++++++++++++++++++-----------------
+ 1 file changed, 28 insertions(+), 18 deletions(-)
 
---- a/lib/test_hmm.c~lib-test_hmm-serialize-chunk-removal-with-migration
-+++ a/lib/test_hmm.c
-@@ -116,6 +116,7 @@ struct dmirror_device {
- 	unsigned int		devmem_count;
- 	struct dmirror_chunk	**devmem_chunks;
- 	struct mutex		devmem_lock;	/* protects the above */
-+	struct mutex		migration_lock;	/* excludes chunk removal */
- 
- 	unsigned long		calloc;
- 	unsigned long		cfree;
-@@ -1586,6 +1587,7 @@ static void dmirror_device_remove_chunks
- {
- 	unsigned int i;
- 
-+	mutex_lock(&mdevice->migration_lock);
- 	mutex_lock(&mdevice->devmem_lock);
- 	if (mdevice->devmem_chunks) {
- 		for (i = 0; i < mdevice->devmem_count; i++) {
-@@ -1612,6 +1614,7 @@ static void dmirror_device_remove_chunks
- 		mdevice->devmem_chunks = NULL;
+--- a/mm/memory-failure.c~mm-memory-failure-fix-races-when-handling-free-hugetlb-folios
++++ a/mm/memory-failure.c
+@@ -1958,6 +1958,7 @@ static unsigned long __folio_free_raw_hw
+ #define	MF_HUGETLB_FOLIO_PRE_POISONED	3	/* folio already poisoned */
+ #define	MF_HUGETLB_PAGE_PRE_POISONED	4	/* exact page already poisoned */
+ #define	MF_HUGETLB_RETRY		5	/* hugepage is busy, retry */
++#define	MF_HUGETLB_FILTERED		6	/* rejected by hwpoison filter */
+ /*
+  * Set hugetlb folio as hwpoisoned, update folio private raw hwpoison list
+  * to keep track of the poisoned pages.
+@@ -2070,6 +2071,17 @@ static int get_huge_page_for_hwpoison(un
  	}
- 	mutex_unlock(&mdevice->devmem_lock);
-+	mutex_unlock(&mdevice->migration_lock);
- }
  
- static long dmirror_fops_unlocked_ioctl(struct file *filp,
-@@ -1650,7 +1653,9 @@ static long dmirror_fops_unlocked_ioctl(
+ 	/*
++	 * Free folios have no reference pinning them. Filter and clear their
++	 * HWPoison state under hugetlb_lock to prevent concurrent dissolution
++	 * and reuse.
++	 */
++	if (ret == MF_HUGETLB_FREED && hwpoison_filter(page)) {
++		folio_clear_hugetlb_hwpoison(folio);
++		ret = MF_HUGETLB_FILTERED;
++		goto out_unlock;
++	}
++
++	/*
+ 	 * Clearing hugetlb_migratable for hwpoisoned hugepages to prevent them
+ 	 * from being migrated by memory hotremove.
+ 	 */
+@@ -2129,8 +2141,22 @@ retry:
+ 		else
+ 			action_result(pfn, MF_MSG_HUGE, MF_FAILED);
+ 		return rv;
++	case MF_HUGETLB_FILTERED:
++		return -EOPNOTSUPP;
++	case MF_HUGETLB_FREED:
++		/*
++		 * PageHWPoison prevents allocation or demotion from the HugeTLB
++		 * pool. The folio cannot be locked without a reference.
++		 */
++		if (__page_handle_poison(p) > 0) {
++			page_ref_inc(p);
++			res = MF_RECOVERED;
++		} else {
++			res = MF_FAILED;
++		}
++		return action_result(pfn, MF_MSG_FREE_HUGE, res);
+ 	default:
+-		WARN_ON((res != MF_HUGETLB_FREED) && (res != MF_HUGETLB_IN_USED));
++		WARN_ON(res != MF_HUGETLB_IN_USED);
  		break;
+ 	}
  
- 	case HMM_DMIRROR_MIGRATE_TO_DEV:
-+		mutex_lock(&dmirror->mdevice->migration_lock);
- 		ret = dmirror_migrate_to_device(dmirror, &cmd);
-+		mutex_unlock(&dmirror->mdevice->migration_lock);
- 		break;
+@@ -2142,26 +2168,10 @@ retry:
+ 		if (migratable_cleared)
+ 			folio_set_hugetlb_migratable(folio);
+ 		folio_unlock(folio);
+-		if (res == MF_HUGETLB_IN_USED)
+-			folio_put(folio);
++		folio_put(folio);
+ 		return -EOPNOTSUPP;
+ 	}
  
- 	case HMM_DMIRROR_MIGRATE_TO_SYS:
-@@ -1879,6 +1884,7 @@ static int dmirror_device_init(struct dm
+-	/*
+-	 * Handling free hugepage.  The possible race with hugepage allocation
+-	 * or demotion can be prevented by PageHWPoison flag.
+-	 */
+-	if (res == MF_HUGETLB_FREED) {
+-		folio_unlock(folio);
+-		if (__page_handle_poison(p) > 0) {
+-			page_ref_inc(p);
+-			res = MF_RECOVERED;
+-		} else {
+-			res = MF_FAILED;
+-		}
+-		return action_result(pfn, MF_MSG_FREE_HUGE, res);
+-	}
+-
+ 	page_flags = folio->flags.f;
  
- 	dev = MKDEV(MAJOR(dmirror_dev), id);
- 	mutex_init(&mdevice->devmem_lock);
-+	mutex_init(&mdevice->migration_lock);
- 	spin_lock_init(&mdevice->lock);
- 
- 	cdev_init(&mdevice->cdevice, &dmirror_fops);
+ 	if (!hwpoison_user_mappings(folio, p, pfn, flags)) {
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
-kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
-selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
-selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
-lib-test_xarray-check-unused-spare-node-after-range-creation.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
-selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
-selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix.patch
-selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
-selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
-selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
-selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
-selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
-selftests-mm-test-mlock-and-munlock-range-normalisation-fix.patch
-selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix.patch
-lib-test_hmm-serialize-chunk-removal-with-migration.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
-hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit-fix.patch
-mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-ipc-msg-clamp-negative-msg_info-usage-counts.patch
-squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
-ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
-selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
-lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
-nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
-percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
-block-dont-defer-the-fput-in-disk_scan_partitions.patch
-block-preserve-rebound-queue-disk.patch
-block-clear-the-queues-disk-pointer-in-del_gendisk.patch
-blk-throttle-dont-leave-a-stale-throtl_data-pointer-in-the-queue.patch
-block-free-the-gendisk-when-its-queue-kobject-is-released.patch
-x86-mm-remove-the-cpa_debug-set_memory_rw-test-from-mark_rodata_ro.patch
-hrtimer-suppress-kcov-coverage-during-deferred-rearm.patch
-sched-kcov-suppress-sched-switch-tracing.patch
-x86-kgdb-mark-hardware-breakpoints-active-for-perf.patch
-of-avoid-formatting-zero-refcount-nodes-in-release.patch
-of-keep-detached-overlay-nodes-alive-until-last-user.patch
-of-unittest-skip-fatal-refcount-underflow.patch
-of-unittest-count-debug-driver-reprobes.patch
-of-unittest-count-debug-pci-reprobes-and-ignore-nonof-children.patch
-mm-hugetlb-run-deferred-free-on-unbound-workqueue.patch
-drm-fbdev-helper-run-damage-work-on-unbound-workqueue.patch
-lib-once-run-deferred-disable-on-unbound-workqueue.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+powerpc-mm-make-vmemmap_populate_compound_pages-static.patch
+powerpc-mm-drop-powerpc-vmemmap_can_optimize.patch
+mm-sparse-vmemmap-drop-vmemmap_can_optimize.patch
+mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis.patch
+mm-hugetlb_vmemmap-fix-hwpoison-state-races-during-optimization.patch
+mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race.patch
+mm-hugetlb_vmemmap-fix-deadlock-during-pmd-split.patch
+mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure.patch
+mm-mm_init-verify-zones-for-template-initialized-pages.patch
+mm-mm_init-factor-out-common-struct-page-initialization.patch
+mm-mm_init-simplify-zone-device-page-initialization.patch
+mm-mm_init-factor-out-compound-page-initialization.patch
+mm-hugetlb-drop-boot-time-hvo-handling-for-gigantic-folios.patch
+mm-hugetlb-initialize-all-struct-pages-for-bootmem-hugepages.patch
+mm-hugetlb-use-common-compound-page-initialization-helper.patch
+mm-mm_init-make-__init_single_page-static.patch
+mm-cma-centralize-cma-pageblock-initialization.patch
+mm-cma-localize-init_cma_pageblock-to-cmac.patch
+mm-mm_init-move-pageblock-migratetype-init-to-memmap-helpers.patch
+kmsan-encapsulate-per-page-metadata-access.patch
+mm-page_ext-fix-client-data-alignment.patch
+mm-page_ext-always-use-vmalloc-for-section-page-extensions.patch
+mm-page_ext-use-common-allocation-and-initialization-entry-points.patch
+mm-page_ext-allocate-page-extensions-early-for-sparsemem.patch
+mm-page_ext-inline-unchecked-page-extension-lookup.patch
+kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization.patch
+mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
+mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
+mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
+mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
+mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
+mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
+mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
 
