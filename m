@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796451830;
-	b=clvC3lJP1pTbd4ZooCUuWbvx38eAZPmFt0KmL5GulNRH+1zdP+vVD8Q+ebtrMg7y6YfS
-	 RB6UpQZEKipoeU4EE1jzBbfW3cG/DFDHwOfEKvulisYkqoiOwv5gxFkF3Al2jger0ftfz
-	 KtLc9REaPnBBjvGUitDrDhPy6qidHsOIFZltJs/7Q7rhP5/1wOPCweFa1M0GmWrPvtxmA
-	 Ob56ojhDdPNsuDOrp6kT9qKG2A+XrYbMblwGQ1LHFjUm8aA9kHNeRU//XDESwsmXj3/+Y
-	 151GiHzMzpVQkmcJfNBJXcdmSg1tc6FKA7Syap6ymwdaYg5LleIsFB7rw+4Ceki7s6A==
+	t=1796451832;
+	b=nyI0bbWM9/INDC30G0p1cHFI9XGx6mca8pfywHqVCxs8KxcMnQOdeOzu7WH/kCAYJN+0
+	 Sxtw4sdcYwvMADW/97czp63tww4FSldebSDM5lSmrKn83/h0eHp3H5Lsvkhh7urQpBRcm
+	 mL7UPhfaI4XDR/dOgRGZkx8p8q3OHyfCmt3xBlAXg5KS/3HcjVXwKm31wOT4h+65G79vt
+	 PhqQWzR+yWhx2J6OX9OMB7sEbr963dzNvFY9pkkm6v0VovEvco5DLsGnihVUJggfVJja1
+	 7Fi8fZufWpwMreRPuOOvUy07rTyn2R+fJ+4WFDiXpdj8riGmmMEkGtGrlkHLkw3uuLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796451830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796451832;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=6eAdK9NyCNYV+9kaP3/VaJueuLgbHcczOWXByJTMC6A=;
-	b=TD/Fkwj8s+QZMieFAT03iELIVkfWoEZ6cuwIIbAh7Hr6RZbvcArO5TaLzSSJOeAgh6as
-	 5ixjRc0F6xHG82+8q2sL8yrzZlOmnfHJFXJuepWyZMlUgmMItX2RbdwA03oJ6ZMRwAyR5
-	 QJ3sQeN8L+9G4OFH+fE9DpNJdvKUA+DuAzACr7KfrIlkKW9w5Nq1eGcUoY4h3aS++VN9x
-	 hrKJF7fwPqe4euNs6WA2xl/JROxrDHauxLExcTLR78Jlv60WVY+q6BQtHJ+n/Y5L5pwRz
-	 SgPcLq1ii7F6UrmqJNIvHY7/3Ye0D3vUqQJn44z2RQEtTqkHcObYR5s81Kb+is9aEPw==
+	bh=np3VC9sB/PZOcMZzBt+xA2t66wWQeq9rAqHWASsy2q4=;
+	b=QC/0QYP/aE+FmoERZzCFsu8sx5Egndj12/H0XEJENvoJBoWYKwh8p6jgpg8vVhc2lDkd
+	 krAvBn8qtxb1cnaB9DXd6pj6Ldp3faELCpkeBl4YgNEUiCVeNSrtxnKD6JQShCMAmn+f1
+	 Bvb2b0B89/Hjrsf5OjMySWJgYKnSQpCpjtSAVcjB0qS3Ihy/hn+WoByW/EwjKi/5jJw+6
+	 X3clx3tYPCtDNVffomtAPOaRsl9xHh2w9WzNQTiZlPP8jSKU7M0gf6kPJv6fuahGH6HIK
+	 oErxc1CuKCd6Z9/hpzjiNK+JESrFxvYTmqcuTBcGAwKvkZKtKnp/kDuuZIlaQX5rg0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="2RzihZj/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="D3Rxq+S/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 628F0606A322
-	for <mm-commits@vger.kernel.org>; Sat,  5 Dec 2026 06:23:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3DD7606A322
+	for <mm-commits@vger.kernel.org>; Sat,  5 Dec 2026 06:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2RzihZj/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D770A1F00936;
-	Sat,  5 Dec 2026 06:23:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D3Rxq+S/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27AA91F0092B;
+	Sat,  5 Dec 2026 06:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796451830;
-	bh=6eAdK9NyCNYV+9kaP3/VaJueuLgbHcczOWXByJTMC6A=;
+	d=linux-foundation.org; s=korg; t=1796451832;
+	bh=np3VC9sB/PZOcMZzBt+xA2t66wWQeq9rAqHWASsy2q4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2RzihZj/tBhRDz+fpCFHL8x07jL1qP2o2K949BUJgWVdcHg6bXaOmZhloZMVcvLef
-	 kaFvF1rcfbU1tqtbE9fdZyp9Ab8YoAeEP+J+0llEcFXh5x/MqlKCvblkYnqG+ELnY8
-	 xp5ydHXdDzV4M/Ycc8XFSIJxizUOXwOeJIW6WU2A=
-Date: Fri, 04 Dec 2026 22:23:49 -0800
+	b=D3Rxq+S/67mg3aUp4teva976HQzxRvBkMqdDp24Vh3ckq2W4sHvVcKchMnJF29KJb
+	 ukoGol8BvIf+k78yqSW/N7ntB2d9aVWBcy9JycutdDSLeICMDy7NWtJSGnDTJHMR7M
+	 4mwpCVdQwh9rfJu6g0AKiXpVxkfwKvuBHp65MhXc=
+Date: Fri, 04 Dec 2026 22:23:51 -0800
 To: mm-commits@vger.kernel.org,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261204234637.93274-3-sj@kernel.org>
-References: <20261204234637.93274-3-sj@kernel.org>
-Subject: + mm-damon-core-apply-damos-core-filter-in-__damos_valid_target.patch added to mm-new branch
-Message-Id: <20261205062349.D770A1F00936@smtp.kernel.org>
+In-Reply-To: <20261204234637.93274-4-sj@kernel.org>
+References: <20261204234637.93274-4-sj@kernel.org>
+Subject: + mm-damon-api-clarify-node_eligible_mem_bp-is-access-pattern-eligible.patch added to mm-new branch
+Message-Id: <20261205062352.27AA91F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/damon/core: apply damos core filter in __damos_valid_target()
+     Subject: mm/damon/api: clarify node_eligible_mem_bp is access pattern-eligible
 has been added to the -mm mm-new branch.  Its filename is
-     mm-damon-core-apply-damos-core-filter-in-__damos_valid_target.patch
+     mm-damon-api-clarify-node_eligible_mem_bp-is-access-pattern-eligible.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-core-apply-damos-core-filter-in-__damos_valid_target.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-api-clarify-node_eligible_mem_bp-is-access-pattern-eligible.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -89,123 +89,35 @@ and is updated there most days
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: apply damos core filter in __damos_valid_target()
-Date: Fri, 04 Dec 2026 15:46:34 -0800
+Subject: mm/damon/api: clarify node_eligible_mem_bp is access pattern-eligible
+Date: Fri, 04 Dec 2026 15:46:35 -0800
 
-DAMOS uses damos_access_pattern as the primary target region selection
-method.  Meanwhile, DAMOS core filters are used as a secondary method.
-The filters are applied when needed, in addition to damos access pattern
-check.
+The node_eligible_mem_bp is for memory that is eligible by the
+damos_access_pattern.  It doesn't count DAMOS core filters.  Its name
+and the kernel-doc comment are not quite clear about that.  Update the
+kernel-doc to make it clearer.
 
-There is no real reason to keep filters as secondary class.  DAMOS core
-filters are effectively applied on every place that damos_acces_pattern
-is applied.  The node_eligible_mem_bp DAMOS quota goal type handling is
-the only one exception.  Having DAMOS core filters handling in multiple
-places only makes it easy to add mistakes.  Also, probe_hits_wsum DAMOS
-core filter type is the only method to specify DAMOS target regions with
-probe_hits.  For this reason, core filters become the primary target
-region selection method in the attributes only monitoring mode.
-
-Treat DAMOS core filter as the primary method.  Handle core filters and
-damos_access_pattern together in the central region selection function,
-__damos_valid_target().  Update __damos_valid_target() to receive
-damon_target, to be able to apply core filters.
-
-The node_eligible_mem_bp DAMOS quota goal type intentionally ignores
-core filters.  Keep the behavior by splitting damos_access_pattern check
-logic out of __damos_valid_target(), and call it from the quota goal
-handling.
-
-Link: https://patch.msgid.link/20261204234637.93274-3-sj@kernel.org
+Link: https://patch.msgid.link/20261204234637.93274-4-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 
- mm/damon/core.c |   31 +++++++++++++++++++------------
- 1 file changed, 19 insertions(+), 12 deletions(-)
+ include/linux/damon.h |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/mm/damon/core.c~mm-damon-core-apply-damos-core-filter-in-__damos_valid_target
-+++ a/mm/damon/core.c
-@@ -2535,8 +2535,12 @@ static noinline_for_stack void kdamond_t
- 	damon_set_attrs(c, &new_attrs);
- }
- 
--static bool __damos_valid_target(struct damon_region *r, struct damos *s,
--		struct damon_ctx *c)
-+static bool damos_core_filter_out(struct damon_ctx *ctx,
-+		struct damon_target *t, struct damon_region *r,
-+		struct damos *s);
-+
-+static bool damos_access_pattern_eligible(struct damon_region *r,
-+		struct damos *s, struct damon_ctx *c)
- {
- 	unsigned long sz;
- 	unsigned int nr_accesses = damon_nr_accesses_mvsum(r, c);
-@@ -2550,6 +2554,14 @@ static bool __damos_valid_target(struct
- 		r->age <= s->pattern.max_age_region;
- }
- 
-+static bool __damos_valid_target(struct damon_region *r, struct damos *s,
-+		struct damon_ctx *c, struct damon_target *t)
-+{
-+	if (!damos_access_pattern_eligible(r, s, c))
-+		return false;
-+	return !damos_core_filter_out(c, t, r, s);
-+}
-+
- /*
-  * damos_quota_is_set() - Return if the given quota is actually set.
-  * @quota:	The quota to check.
-@@ -2563,9 +2575,9 @@ static bool damos_quota_is_set(struct da
- }
- 
- static bool damos_valid_target(struct damon_ctx *c, struct damon_region *r,
--		struct damos *s)
-+		struct damos *s, struct damon_target *t)
- {
--	bool ret = __damos_valid_target(r, s, c);
-+	bool ret = __damos_valid_target(r, s, c, t);
- 
- 	if (!ret || !damos_quota_is_set(&s->quota) || !c->ops.get_scheme_score)
- 		return ret;
-@@ -2896,9 +2908,6 @@ static void damos_apply_scheme(struct da
- 	}
- 
- 	if (c->ops.apply_scheme) {
--		if (damos_core_filter_out(c, t, r, s))
--			return;
--		sz = damon_sz_region(r);
- 		if (damos_quota_is_set(quota) &&
- 				quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
-@@ -2957,7 +2966,7 @@ static void damon_do_apply_schemes(struc
- 				s->max_nr_snapshots <= s->stat.nr_snapshots)
- 			continue;
- 
--		if (damos_valid_target(c, r, s))
-+		if (damos_valid_target(c, r, s, t))
- 			damos_apply_scheme(c, t, r, s);
- 
- 		if (damon_is_last_region(r, t))
-@@ -3218,7 +3227,7 @@ static phys_addr_t damos_calc_eligible_b
- 		damon_for_each_region(r, t) {
- 			phys_addr_t addr, end_addr;
- 
--			if (!__damos_valid_target(r, s, c))
-+			if (!damos_access_pattern_eligible(r, s, c))
- 				continue;
- 
- 			/* Convert from core address units to physical bytes */
-@@ -3565,9 +3574,7 @@ static void damos_adjust_quota(struct da
- 			(DAMOS_MAX_SCORE + 1));
- 	damon_for_each_target(t, c) {
- 		damon_for_each_region(r, t) {
--			if (!__damos_valid_target(r, s, c))
--				continue;
--			if (damos_core_filter_out(c, t, r, s))
-+			if (!__damos_valid_target(r, s, c, t))
- 				continue;
- 			score = c->ops.get_scheme_score(c, r, s);
- 			c->regions_score_histogram[score] +=
+--- a/include/linux/damon.h~mm-damon-api-clarify-node_eligible_mem_bp-is-access-pattern-eligible
++++ a/include/linux/damon.h
+@@ -149,8 +149,9 @@ enum damos_action {
+  * @DAMOS_QUOTA_NODE_MEMCG_FREE_BP:	MemFree ratio of a node for a cgroup.
+  * @DAMOS_QUOTA_ACTIVE_MEM_BP:		Active to total LRU memory ratio.
+  * @DAMOS_QUOTA_INACTIVE_MEM_BP:	Inactive to total LRU memory ratio.
+- * @DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:	Scheme-eligible memory ratio of a
+- *					node in basis points (0-10000).
++ * @DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:	Scheme access pattern-eligible memory
++ *					ratio of a node in basis points
++ *					(0-10000).
+  * @DAMOS_QUOTA_HUGEPAGE_MEM_BP:	Huge page to total used memory ratio.
+  */
+ enum damos_quota_goal_metric {
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
