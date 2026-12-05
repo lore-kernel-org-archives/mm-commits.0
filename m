@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796454575;
-	b=Bo81CWERPAEu8IC28ue/j2I2wkJDWqfhc6vACRiAW9Pl+o26d/RAI1e5TTSHZp79UR4r
-	 BRniDnQn+PFfbKl1W8B9nnBE9Ub1meuLyUVZOAHnLQwJ3RZMf1ydEn5FwuUSQtuJYFg8X
-	 7RvLIIk97hKAkoy01NYx+UVzp2rZ7lmeaenaQo9cNoiCB8PXoXCCRIio0/jz4Md1s2UBt
-	 NwvHK5TD+L9BBeapvNWaMBBW44zAyWoT8aUWHGrVhU7KGuHj2ptsGOsbtqwagsGup/fO5
-	 WJKh+xoyuNI65gBZ41E1svSBeZLEDf8WmqfyEInNJ0vvSHT7QDUnf+Fode+Y2+wee9g==
+	t=1796455938;
+	b=qL94ytWEuV/YQvfNCwSYJ1cSV0RjhzmYI+3KEtcADbXL7P3McE8IbRIagGkknMngYpAz
+	 5I+ZOwZrJwvp5GZHK2tMjypOB0xG4v6AuiJarYu0U5nPx2wsJhxuV6SWlDTTYz+hAmJAA
+	 9joxbGvA+Bhomekrox4nrzVmXXTQVIKnCgjpC8rh8P8Lc8ASZToHJt+x/MGx3JF/J6uSj
+	 LApQFCtvCwCtVfUfA61xZatZOGZVuXFENDDoIwHUaqtfbipQXF0EX2q9XcmP2LY9kVYLa
+	 V8TYIZNIhDAlznzDEn3GlQRTpO5cz1UM39OWHjgVid0Ktwnf8MdMvlU86WldZoycHuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796454575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796455938;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=P8XGtR3SqmHkByHJfZJ6XOOGOlX/uqMXkEnq51Pnejk=;
-	b=rL0bLSVviYZTA73Ptd9qFLUno3CiQoZu1G6BHoFcKWjWHDXgwTmnMURDSwEFNfZ67AHZ
-	 pIhjS8LiVFe53aWteTYSDF3tgk4H41ndosGsvgIG2r4np2zyUp2YI5FdCtaxV2EFFUyhw
-	 CAHoD12QYbJ9W5FTDX1rdUvLTbTledsEvQgwdD65m+qNhArZsKNwpZkBNYNvI7VTjpMyT
-	 Z160lSxhDG9zR1MRKI+xtwtd7ieDBo7nASSNxOG0CAT6gPQB5Xei/BcB2C7HudJ4OWElg
-	 cwwT/qISIuIMFVoEH6Wl79GR6fux9jQ4UIJfXkr4CthvBseJSlMgI5NvchQaJwsVbaA==
+	bh=34qEqAmA+vKo/hnjXe2OZgR2ioqEnmEZkHY34N8NAuc=;
+	b=1gGD1yp0Fzov9oQyKDq0vhv3Q44mhLzzWIwpTkpknP/Pps292GacKFmGEUaeSCaPCSvf
+	 F4i7B7pogNYCPRkPkexZMyJZDcgNH8LbC+8/fkzKhpLxlST99Ti1WCOdbFpp+wQxq6Eu5
+	 lBJxiw51WHKS/6WNYilxR6tk6xDb/e+nmSfbGbme/IO7NkJ3SE1dGfEPSQX38iM2iILzJ
+	 /nWSS9bcM9lf5boylx5IFZ+wQTO8RHaIazBeV2fvYLhls08HXJRqCbVN+nPIaKQX3sdMK
+	 xSnLAk5QaCMRTONhcYPISI5vYvdFGKt3MFAX7NXjZG/bXS4bpmu9r+kebWt823+MHLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SIGZpl6s;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=T2NlJron;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790B1606A322
-	for <mm-commits@vger.kernel.org>; Sat,  5 Dec 2026 07:09:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B931606A322;
+	Sat,  5 Dec 2026 07:32:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SIGZpl6s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDDB21F0092B;
-	Sat,  5 Dec 2026 07:09:34 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=T2NlJron
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C486D1F0092B;
+	Sat,  5 Dec 2026 07:32:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796454575;
-	bh=P8XGtR3SqmHkByHJfZJ6XOOGOlX/uqMXkEnq51Pnejk=;
+	d=linux-foundation.org; s=korg; t=1796455937;
+	bh=34qEqAmA+vKo/hnjXe2OZgR2ioqEnmEZkHY34N8NAuc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=SIGZpl6sX4lHxs6MnF3rCMTDA1Qo8YOdko8Hy2TgHCcrKc0i0AXZyzfHV+8+/6ku2
-	 TcNepxNmiuG/c6YOUFdfPMShDgYa4Tt8ZUri5ZU5zVlsRigbD0zevmi5gB4wmQg9X7
-	 RELkZPf1YzrISdSh64IupzDLeLW5Gh8EJrFVeOMk=
-Date: Fri, 04 Dec 2026 23:09:34 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,tj@kernel.org,
-	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
-	harry@kernel.org,hannes@cmpxchg.org,ast@kernel.org,shakeel.butt@linux.dev,
+	b=T2NlJronpDLKloapUtD3HfDrLgjRLHb9MfH8Ep6d5BhMX0FLoHl5bqMrFxOxV1vVj
+	 /jdSOtG8rXwfG9z5zNyy+0mgsBvL/SzfdhzPJPIR3REGZFXG8KrUMAd47iG7e4z2kt
+	 cn16Gv2oRpJadiv24+H/ozgCquTJTOuDcLeCdPUw=
+Date: Fri, 04 Dec 2026 23:32:17 -0800
+To: mm-commits@vger.kernel.org,zhangjiao2@cmss.chinamobile.com,
+	stable@vger.kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,
+	muchun.song@linux.dev,mhocko@kernel.org,husong@kylinos.cn,hannes@cmpxchg.org,
+	cuitao@kylinos.cn,chris@chrisdown.name,alireza@asgari.net,zhuhui@kylinos.cn,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261204215709.4129739-3-shakeel.butt@linux.dev>
-References: <20261204215709.4129739-3-shakeel.butt@linux.dev>
-Subject: + memcg-make-memcg_uncharge_kmem-nmi-safe.patch added to mm-new branch
-Message-Id: <20261205070934.EDDB21F0092B@smtp.kernel.org>
+In-Reply-To: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
+References: <1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn>
+Subject: + mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch added to mm-new branch
+Message-Id: <20261205073217.C486D1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: memcg: make memcg_uncharge_kmem() NMI safe
+     Subject: mm: memcg: fix zero throttle delay on 32-bit kernels
 has been added to the -mm mm-new branch.  Its filename is
-     memcg-make-memcg_uncharge_kmem-nmi-safe.patch
+     mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/memcg-make-memcg_uncharge_kmem-nmi-safe.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -91,107 +92,124 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Shakeel Butt <shakeel.butt@linux.dev>
-Subject: memcg: make memcg_uncharge_kmem() NMI safe
-Date: Fri, 04 Dec 2026 13:57:09 -0800
+From: Hui Zhu <zhuhui@kylinos.cn>
+Subject: mm: memcg: fix zero throttle delay on 32-bit kernels
+Date: Fri, 04 Dec 2026 15:18:19 +0800
 
-On architectures where this_cpu operations are not NMI safe but atomics
-are (CONFIG_MEMCG_NMI_SAFETY_REQUIRES_ATOMIC), MEMCG_KMEM updates that can
-run in NMI must go through account_kmem_nmi_safe().  The objcg charge and
-uncharge paths do, but memcg_uncharge_kmem() still calls mod_memcg_state()
-directly.
+Patch series "mm: memcg: fix memory.high allocator throttling", v2.
 
-memcg_uncharge_kmem() runs in NMI when kmalloc_nolock() or kfree_nolock()
-has to evict an object stock slot that holds at least a page of charged
-bytes:
+calculate_high_delay() turns how far a cgroup is over memory.high or
+memory.swap.high into a sleep penalty. Two independent defects corrupt
+that penalty, and since the caller treats "penalty_jiffies <= HZ / 100"
+as "nothing to do", a small result silently skips both the throttle and
+the MAX_RECLAIM_RETRIES reclaim loop.
 
-  __refill_obj_stock()
-    drain_obj_stock_slot()
-      memcg_uncharge_kmem()
-        mod_memcg_state()
+1/2: the u64 product is stored into an unsigned long before being shifted
+right 34 bits, so on 32-bit kernels it truncates to zero and throttling is
+completely inert there. Broken since v5.6.
 
-If the NMI interrupted mod_memcg_state() on the same CPU, the nested
-read-modify-write of the per-CPU MEMCG_KMEM counter, or of the rstat
-update counter, loses one of the two updates.
+2/2: the u64 product itself wraps once a cgroup is about 130x over its
+limit (at HZ=1000), leaving an arbitrary result that can be exactly zero.
+memory.high has no lower bound, so a one-page limit with a few MB of usage
+gets there. Affects 64-bit kernels too. Broken since v5.4.
 
-Use account_kmem_nmi_safe() in memcg_uncharge_kmem().  Outside NMI it
-still calls mod_memcg_state(), so nothing changes there.
+v2 reworks both per Johannes Weiner's review [3] of Zhang Jiao's earlier
+patch [1]: the v1 overage cap is replaced by check_mul_overflow(), and
+calculate_high_delay() and the caller's penalty_jiffies are now u64, so
+the value is narrowed only after the caller's clamp. That also drops v1's
+in-function min(), which was undoing commit ff144e69f733 ("mm/memcg: move
+penalty delay clamping out of calculate_high_delay()"). The series is now
+9 insertions and 5 deletions instead of 19 and 2.
 
-Hitting this needs slub_debug, because on these architectures
-kmalloc_nolock() only works on slab debug caches.  It also needs a base
-page size below 64K, because an object stock slot holds at most U16_MAX
-bytes, and a kernel without PREEMPT_RT, where local_trylock() always fails
-in NMI.
+The two problems stay separate patches: different regressions with
+different Fixes tags and stable lifetimes (e26733e0d0ec, v5.6, for the
+32-bit truncation; 0e4b01df8659, v5.4, for the overflow). Both are Cc'd to
+stable.
 
-Kernels without commit afe9ae3fda96 ("mm: memcontrol: factor out memcg
-kmem uncharge sequence") have the same mod_memcg_state() call open-coded
-in drain_obj_stock_slot(), or in drain_obj_stock() in older ones. 
-Backports to them need the change there.
+This series consolidates the earlier duplicate work: Song Hu reported the
+overflow, proposed check_mul_overflow() [2] and co-developed the fix, and
+Zhang Jiao posted the first fix [1]. I offered Zhang Jiao a combined series
+with the overflow fix under his name and followed up a week later, but had
+no reply, so I am carrying it forward under my own name with credit to
+both.
 
-Link: https://patch.msgid.link/20261204215709.4129739-3-shakeel.butt@linux.dev
-Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Verified: built for arm64 and for arm (multi_v7_defconfig plus MEMCG) with
+W=1, no warnings; checkpatch --strict is clean. The arithmetic matches
+exact 128-bit results across the whole tuning table and a 28M-case sweep:
+the reworked version is correct on every case, while the current code is
+wrong on 1439 of them at 64-bit and on all of them at 32-bit. Neither
+patch was run on real 32-bit hardware.
+
+
+This patch (of 2):
+
+calculate_high_delay() stores max_overage * max_overage * HZ, computed as
+u64, into an unsigned long before shifting it right by 34 bits in total.
+On 32-bit kernels the store truncates the value to its low 32 bits, so the
+shift always yields zero: memory.high and memory.swap.high throttling is
+completely inert there. And since the caller reads "penalty_jiffies <=
+HZ / 100" as "nothing to do", the MAX_RECLAIM_RETRIES reclaim loop is
+skipped as well.
+
+Keep the intermediate in u64 so the shifts see the full width. Also make
+the function return u64, and the caller's penalty_jiffies u64, so the
+value is narrowed only after the caller has clamped it to
+MEMCG_MAX_HIGH_DELAY_JIFFIES. Nothing changes on 64-bit kernels, where
+unsigned long is already 64 bits wide.
+
+Link: https://lore.kernel.org/cover.1796367145.git.zhuhui@kylinos.cn
+Link: https://patch.msgid.link/1ef1fa130f9bd4a94bf92335486729f05034c30d.1796367145.git.zhuhui@kylinos.cn
+Fixes: e26733e0d0ec ("mm, memcg: throttle allocators based on ancestral memory.high")
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
 Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
+Cc: Chris Down <chris@chrisdown.name>
+Cc: Alireza Asgari <alireza@asgari.net>
+Cc: zhang jiao <zhangjiao2@cmss.chinamobile.com>
+Cc: Song Hu <husong@kylinos.cn>
+Cc: Tao Cui <cuitao@kylinos.cn>
+Cc: <stable@vger.kernel.org>
 
- mm/memcontrol.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/memcontrol.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/mm/memcontrol.c~memcg-make-memcg_uncharge_kmem-nmi-safe
+--- a/mm/memcontrol.c~mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels
 +++ a/mm/memcontrol.c
-@@ -136,10 +136,11 @@ bool mem_cgroup_kmem_disabled(void)
- }
- 
- static void memcg_uncharge(struct mem_cgroup *memcg, unsigned int nr_pages);
-+static inline void account_kmem_nmi_safe(struct mem_cgroup *memcg, int val);
- 
- static void memcg_uncharge_kmem(struct mem_cgroup *memcg, unsigned int nr_pages)
+@@ -2623,10 +2623,10 @@ static u64 swap_find_max_overage(struct
+  * Get the number of jiffies that we should penalise a mischievous cgroup which
+  * is exceeding its memory.high by checking both it and its ancestors.
+  */
+-static unsigned long calculate_high_delay(unsigned int nr_pages,
+-					  u64 max_overage)
++static u64 calculate_high_delay(unsigned int nr_pages,
++				u64 max_overage)
  {
--	mod_memcg_state(memcg, MEMCG_KMEM, -nr_pages);
-+	account_kmem_nmi_safe(memcg, -nr_pages);
- 	memcg1_account_kmem(memcg, -nr_pages);
- 	if (!mem_cgroup_is_root(memcg))
- 		memcg_uncharge(memcg, nr_pages);
+-	unsigned long penalty_jiffies;
++	u64 penalty_jiffies;
+ 
+ 	if (!max_overage)
+ 		return 0;
+@@ -2660,7 +2660,7 @@ static unsigned long calculate_high_dela
+  */
+ void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+ {
+-	unsigned long penalty_jiffies;
++	u64 penalty_jiffies;
+ 	unsigned long pflags;
+ 	unsigned long nr_reclaimed;
+ 	unsigned int nr_pages = current->memcg_nr_pages_over_high;
 _
 
-Patches currently in -mm which might be from shakeel.butt@linux.dev are
+Patches currently in -mm which might be from zhuhui@kylinos.cn are
 
-memcg-move-memoryhigh-enforcement-out-of-try_charge_memcg.patch
-memcg-force-charges-from-reclaim-before-trying-the-limits.patch
-memcg-use-high_work-for-kernel-threads.patch
-memcg-use-high_work-for-remote-charges.patch
-memcg-simplify-high-limit-handling-after-a-charge.patch
-memcg-warn-when-memory-cgroup-ids-run-out.patch
-memcg-add-nmi-stat-deltas-before-marking-the-css-updated.patch
-memcg-make-memcg_uncharge_kmem-nmi-safe.patch
-kernfs-report-times-and-link-count-from-the-node-in-getattr.patch
-kernfs-dont-copy-times-and-link-count-into-the-inode-on-refresh.patch
-kernfs-dont-take-kernfs_iattr_rwsem-for-the-directory-counters.patch
-kernfs-dont-take-kernfs_iattr_rwsem-to-publish-kernfs_removing.patch
-kernfs-update-a-directorys-times-without-kernfs_iattr_rwsem.patch
-kernfs-dont-take-kernfs_iattr_rwsem-in-__kernfs_remove.patch
-cgroup-dont-lose-a-task-in-css_task_iter-when-a-migration-fails.patch
-cgroup-kill-a-child-forked-while-cgroupkill-runs.patch
-cgroup-refuse-cgroupkill-below-a-threaded-cgroup.patch
-cgroup-freezer-check-own-tasks-and-descendants-for-the-frozen-state.patch
-cgroup-freezer-dont-update-the-frozen-state-of-removed-cgroups.patch
-cgroup-freezer-test-the-freeze-trap-bit-under-siglock.patch
-selftests-cgroup-test-cgroupprocs-reads-across-a-failed-migration.patch
-selftests-cgroup-test-the-frozen-state-of-a-cgroup-with-tasks-and-children.patch
-selftests-cgroup-test-cgroupkill-in-and-below-a-threaded-cgroup.patch
-cgroup-factor-out-cgroup_kn_break_active-and-cgroup_kn_unbreak_active.patch
-cgroup-dont-hold-cgroup_mutex-for-cgroupkill.patch
-cgroup-freezer-dont-hold-cgroup_mutex-for-cgroupfreeze.patch
-kernfs-dont-look-for-open-files-of-directories-when-draining.patch
-kernfs-add-a-sequence-count-to-directories.patch
-kernfs-list-directories-without-kernfs_rwsem.patch
-percpu_ref-make-get-and-put-nmi-safe-where-this_cpu-ops-are-not.patch
-percpu_ref-defer-the-release-function-when-the-last-put-is-in-nmi.patch
+mm-vmstat-annotate-data-race-in-zone_page_state_snapshot.patch
+mm-mglru-use-a-smaller-batch-in-fill-drain_evictable.patch
+mm-mglru-reset-the-mm-iteration-cursor-in-try_to_inc_max_seq_nowalk.patch
+mm-compaction-annotate-data-race-for-zone-free_areanr_free.patch
+mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch
+mm-memcg-fix-memoryhigh-throttle-lost-to-u64-overflow.patch
 
