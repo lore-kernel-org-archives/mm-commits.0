@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491228;
-	b=s+PRuMbOS2O6JP4G6qBulpsVOStpr7sIjGv3gBL37avUNTEykWKfw4I0Ern8Yx5gl2y0
-	 F0EgSIeHBavB2rnGym6d3H+L3DqLQax6IOeRfFJ/k1J7biYe2Zkq952SOGagbabK99Zz1
-	 yfdivplBQWn1+ZCIdheR6Am33D3mhrZ1Pu8z+vEHk+IVogs1Lld7Orw6F3fSAVKJAWrlg
-	 iWm4ihEzbZ/YbGQs1goERgwwf8dY5XOvSxppu3UfA+qsHsin45Yymmh7xO6gJNS0iuuLR
-	 ZGznJfWJe+ScN2BeQFRaOjUImKxXV399niQs0Wlc9TPaz8CG7O7h7a3kCPxQr19eNmg==
+	t=1796499519;
+	b=W7GXF0gldmerJojHr+hfSExLLQxIQy3QYKxgO1jALVJtLbnvqWQgUwTnqV4qX829YHpq
+	 5C92CrTx5IOuaoW8uuHVuYLvO42sKkpzoHs5Dly8hWIb+/1RwPMB4zffCL3OIpooJEVel
+	 J3RAVT2MMuDKBVyvYB3uOnW66Naafo4xgbRAZgnW72X3pU7jmsh57Im9OXqbPdHOoN6gy
+	 +KpQL8CGL3g337Mh8QMsrgJnP8yFOYfIDDGxfYg/YNsCeZYhgdxNzw6KrpNDv/C8Fbfys
+	 rWe/uERmy3UQOe6GRfBpKzKq9z5vhVBImw4GPA56IwOpGfLEufhdWFg6sdH7BRffA9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796499519;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=hhBrB5p26Lxqrjugkyhhmp9PtwN2nLWE/CVC/qMtqgY=;
-	b=azS3nh0kFi4YXmQzDeUhn0WR57FPACfPiEwROUs0RcILp2o6beFhrVYFhrYdkrGMKq5p
-	 tE8xM9igUEfZAnZibHupdgoTthLlgBGrdrnrwZ9aapzUo5RcEYi3TM977o1uv6HTr90hH
-	 NgCg5Y4NlZF/dxfWewSrBFaZeyKJHfMVDXXKHl35UCB/PUSuPfcL3z42jrRpeLXYMllhF
-	 b95EKjVOvd89JtI3GwwAmayiV/ID8PZesaXeWhw9KEUilmNtoRM/NJTB3A5c8R+H6Xe1I
-	 1Sl3LW1Q6cj1zmIfusuaP10oD3mF8BMrajsuuiWx+HeaJQnv2RHDlCzuN4xwe8gx2fg==
+	bh=I4g2Bv55RuepEaqjgnAYnh/Y6V7TnFnsRyr3spDXvgI=;
+	b=o/iII0sdSB9KfyF07G0QuZxTi9hfLutub15B8VI5+43hfrqiG95GaGAMnimQxBSd5wOv
+	 KtaJ565AkTCuXyPqAfYSZkpwFZLVSlFvtaPyaMlsZy+CVPm0Ob2NTNKnMPbX0Fx8B+Xf3
+	 5zX96UTxAK181M1T7tL8hQwoIXyJYGWRoQLHSWWkwt0qFi8idqQvWEmbAtg896FC9TYWP
+	 142FPIa4m/o6vVU3BcAL2iRmY+y4frIHyK5c0QmvXly3xYS2ksuZU8KQpMuB/tX0Q7Z2H
+	 GYt2PCRAfQY1EQ2vdFpp5Q1ACQ0Q+aN89kcEYjgmlfrP2N9bpz93RoUB82CdtLaSD/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ae32cq5u;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="cqtTP/Mt";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1BC606A31F
-	for <mm-commits@vger.kernel.org>; Sat,  5 Dec 2026 17:20:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FDC606A31F
+	for <mm-commits@vger.kernel.org>; Sat,  5 Dec 2026 19:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ae32cq5u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD651F0092B;
-	Sat,  5 Dec 2026 17:20:27 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cqtTP/Mt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3274B1F0092B;
+	Sat,  5 Dec 2026 19:38:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796491228;
-	bh=hhBrB5p26Lxqrjugkyhhmp9PtwN2nLWE/CVC/qMtqgY=;
+	d=linux-foundation.org; s=korg; t=1796499518;
+	bh=I4g2Bv55RuepEaqjgnAYnh/Y6V7TnFnsRyr3spDXvgI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Ae32cq5u3vOklQMUFrS7vdJZ0MW9Qnq+n7BERog4mnx9+pnv0c+P2+HciF+F16vDF
-	 zynpRL2Tu1SNA7sAQ8ES2MFEvGEU/HUQvfiK2bPLvXSJwJgOsEUDK3pdD6fBY7PvJy
-	 DYrYtxDqs7N1Lk0TN58QKkuCDf3WWmUCcTd3Nek0=
-Date: Sat, 05 Dec 2026 09:20:27 -0800
-To: mm-commits@vger.kernel.org,mark@fasheh.com,jlbec@evilplan.org,
-	heming.zhao@suse.com,hch@lst.de,joseph.qi@linux.alibaba.com,
-	akpm@linux-foundation.org
+	b=cqtTP/Mtva6vTpN4+f6/kA0rX4jLGAmB3STvxvkQoppzj94udxD2Zkp+b9tNh+941
+	 uIkz/pDwfqFv5ySIMh4xng6wzOsFuh4zYnSYbuDN/LpsNXspiE1VYPYeq0D+3C4S32
+	 QyXS725H16l7PEj7lTb/5GlWydW2f0pwiMA6AuyU=
+Date: Sat, 05 Dec 2026 11:38:37 -0800
+To: mm-commits@vger.kernel.org,joshua.hahnjy@gmail.com,ekffu200098@gmail.com,
+	david@kernel.org,rppt@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205143959.704982-11-joseph.qi@linux.alibaba.com>
-References: <20261205143959.704982-11-joseph.qi@linux.alibaba.com>
-Subject: + ocfs2-make-buffered-writes-wait-for-in-flight-direct-writes.patch added to mm-nonmm-unstable branch
-Message-Id: <20261205172027.DBD651F0092B@smtp.kernel.org>
+In-Reply-To: <20261202164612.1573222-1-rppt@kernel.org>
+References: <20261202164612.1573222-1-rppt@kernel.org>
+Subject: [merged mm/memblock.git] mm-fake-numa-fix-leak-of-the-distance-table-copy-on-errors.patch removed from -mm tree
+Message-Id: <20261205193838.3274B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,243 +54,65 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: ocfs2: make buffered writes wait for in-flight direct writes
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-make-buffered-writes-wait-for-in-flight-direct-writes.patch
+The quilt patch titled
+     Subject: mm/fake-numa: fix leak of the distance table copy on errors
+has been removed from the -mm tree.  Its filename was
+     mm-fake-numa-fix-leak-of-the-distance-table-copy-on-errors.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-make-buffered-writes-wait-for-in-flight-direct-writes.patch
-
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because it was merged into mm/memblock.git
 
 ------------------------------------------------------
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: make buffered writes wait for in-flight direct writes
-Date: Sat, 05 Dec 2026 22:39:59 +0800
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Subject: mm/fake-numa: fix leak of the distance table copy on errors
+Date: Wed, 02 Dec 2026 18:46:11 +0200
 
-ocfs2_unwritten_check() lets a buffered write skip zeroing and unwritten
-conversion for a cluster that an in-flight direct write has put on
-ip_unwritten_list, on the assumption that the dio will convert it.  The
-dio only converts the range it actually completed, and converts nothing
-at all when it fails, so a dio which ends short or errors leaves the
-cluster unwritten while the buffered data sits in a dirty folio.  Once
-that folio is written back and evicted the data reads back as zeroes.
+numa_emulation() copies the physical distance table before calling
+fix_pxm_node_maps(), but if fix_pxm_node_maps() fails, the copy is never
+freed.
 
-Wait for foreign entries on ip_unwritten_wq before taking any lock in
-ocfs2_write_begin(), the same way ocfs2_dio_wr_map_blocks() already does.
-The wait must be outside ip_alloc_sem and the inode cluster lock because
-ocfs2_dio_end_io_write() takes both to convert.  Every caller holds
-i_rwsem and entries are only added under it, so the set can only shrink
-and no retry loop is needed.  The folio is not locked yet at this point,
-so there is no ordering conflict with ocfs2_grab_folios_direct().
+This only happens with numa=fake= setups that fix_pxm_node_maps() already
+warns about, and leaks a single page on systems with up to 64 nodes.
 
-The same race exists in the gap between i_size and an extending write:
-ocfs2_zero_extend() skips unwritten clusters, so an in-flight dio there
-could later convert a cluster whose tail past i_size was never zeroed,
-exposing stale blocks once this write extends i_size past it.
-ocfs2_dio_zero_eof() therefore waits for foreign entries in [i_size, pos)
-before taking the inode lock, and ocfs2_wait_foreign_unwritten() widens
-cstart down to i_size so an extending buffered write waits on the cluster
-containing i_size too.
+Free the copy at no_emu.  memblock_free() ignores NULL, so this is safe
+for the errors that happen before the table is copied.
 
-page_mkwrite is deliberately left alone.  It holds no i_rwsem, so entries
-can appear between the wait and taking ip_alloc_sem, and it holds the
-inode cluster lock and ip_alloc_sem that ocfs2_dio_end_io_write() needs
-to convert, so a wait there would deadlock against the completion of any
-in-flight dio on the range.  It is also reachable through get_user_pages()
-from bio_iov_iter_get_pages() when a direct read's destination buffer is
-an mmap of the same file.  The mmap window therefore remains open.
-
-Link: https://patch.msgid.link/20261205143959.704982-11-joseph.qi@linux.alibaba.com
-Fixes: 4506cfb6f8ca ("ocfs2: record UNWRITTEN extents when populate write desc")
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Link: https://patch.msgid.link/20261202164612.1573222-1-rppt@kernel.org
+Fixes: 63db8170bf34 ("mm/fake-numa: allow later numa node hotplug")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-96a473a0-2815-4091-910e-970513fa6467
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+Reviewed-by: Sang-Heon Jeon <ekffu200098@gmail.com>
 
- fs/ocfs2/aops.c |   79 +++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 71 insertions(+), 8 deletions(-)
+ mm/numa_emulation.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/fs/ocfs2/aops.c~ocfs2-make-buffered-writes-wait-for-in-flight-direct-writes
-+++ a/fs/ocfs2/aops.c
-@@ -1808,12 +1808,14 @@ static bool ocfs2_dio_foreign_unwritten(
-  * write might get shortened afterwards.
-  *
-  * TODO:
-- * Buffered writes or mmap page_mkwrite faults clear c_needs_zero and
-- * c_clear_unwritten, relying on the in-flight direct write to zero the cluster
-- * and convert the extent. If the direct write fails after
-- * ocfs2_dio_wr_map_blocks() drops ip_alloc_sem and ocfs2_inode_lock() before
-- * user pages are pinned or bios are submitted or rw_lock, they will lose data
-- * or expose uninitialized disk blocks.
-+ * mmap page_mkwrite faults clear c_needs_zero and c_clear_unwritten, relying
-+ * on the in-flight direct write to zero the cluster and convert the extent.
-+ * If the direct write fails after ocfs2_dio_wr_map_blocks() drops ip_alloc_sem
-+ * and ocfs2_inode_lock() before user pages are pinned or bios are submitted or
-+ * rw_lock, they will lose data or expose uninitialized disk blocks.  Buffered
-+ * writes wait for the dio first, see ocfs2_wait_foreign_unwritten(), but
-+ * page_mkwrite holds the inode cluster lock and ip_alloc_sem the conversion
-+ * needs, so it cannot wait there.
-  */
- static void ocfs2_unwritten_check_locked(struct inode *inode,
- 					 struct ocfs2_write_ctxt *wc,
-@@ -2628,6 +2630,39 @@ out:
- 	return ret;
- }
+--- a/mm/numa_emulation.c~mm-fake-numa-fix-leak-of-the-distance-table-copy-on-errors
++++ a/mm/numa_emulation.c
+@@ -546,6 +546,7 @@ void __init numa_emulation(struct numa_m
+ 	return;
  
-+/*
-+ * Wait for direct writes still in flight on [pos, pos + len) to finish.
-+ * A buffered write must not defer its zeroing to a dio which may never
-+ * convert the cluster: if that dio ends short or fails, the cluster stays
-+ * unwritten on disk and the buffered data reads back as zeroes.
-+ *
-+ * Must be called without ip_alloc_sem or the inode cluster lock held,
-+ * because ocfs2_dio_end_io_write() takes both to convert.  i_rwsem is held
-+ * by every caller and all entries are added under it, so the set can only
-+ * shrink while we wait and no retry is needed.
-+ */
-+static int ocfs2_wait_foreign_unwritten(struct inode *inode, loff_t pos,
-+					unsigned int len)
-+{
-+	struct ocfs2_inode_info *oi = OCFS2_I(inode);
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-+	/*
-+	 * An extending write zeroes the gap from i_size, so wait on the
-+	 * cluster containing i_size too: a dio there may still convert it
-+	 * after ocfs2_zero_extend() skipped it as unwritten, exposing the
-+	 * unzeroed tail below the new i_size.
-+	 */
-+	u32 cstart = min_t(loff_t, pos, i_size_read(inode)) >>
-+		     osb->s_clustersize_bits;
-+	u32 cend = ocfs2_clusters_for_bytes(inode->i_sb, pos + len);
-+
-+	if (!ocfs2_dio_foreign_unwritten(oi, cstart, cend, NULL))
-+		return 0;
-+
-+	return wait_event_killable(oi->ip_unwritten_wq,
-+			!ocfs2_dio_foreign_unwritten(oi, cstart, cend, NULL));
-+}
-+
- static int ocfs2_write_begin(const struct kiocb *iocb,
- 			     struct address_space *mapping,
- 			     loff_t pos, unsigned len,
-@@ -2637,6 +2672,10 @@ static int ocfs2_write_begin(const struc
- 	struct buffer_head *di_bh = NULL;
- 	struct inode *inode = mapping->host;
- 
-+	ret = ocfs2_wait_foreign_unwritten(inode, pos, len);
-+	if (ret)
-+		return ret;
-+
- 	ret = ocfs2_inode_lock(inode, &di_bh, 1);
- 	if (ret) {
- 		mlog_errno(ret);
-@@ -2977,6 +3016,7 @@ static int ocfs2_write_end(const struct
- int ocfs2_dio_zero_eof(struct inode *inode, loff_t pos, size_t count)
- {
- 	struct ocfs2_inode_info *oi = OCFS2_I(inode);
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
- 	struct buffer_head *di_bh = NULL;
- 	int ret;
- 	loff_t isize = i_size_read(inode);
-@@ -2989,9 +3029,32 @@ int ocfs2_dio_zero_eof(struct inode *ino
- 	 * volume there is nothing to do here and no need to take the cluster
- 	 * lock. The non-sparse path below always has allocation work left.
- 	 */
--	if (ocfs2_sparse_alloc(OCFS2_SB(inode->i_sb)) && pos <= isize)
-+	if (ocfs2_sparse_alloc(osb) && pos <= isize)
- 		return 0;
- 
-+	/*
-+	 * An in-flight dio may own an unwritten cluster in the gap [i_size,
-+	 * pos).  ocfs2_zero_extend() skips unwritten clusters, so that dio
-+	 * would later convert the cluster to written with its tail past
-+	 * i_size never zeroed, exposing stale blocks once this write extends
-+	 * i_size beyond it.  Wait for those dios to finish first: afterwards
-+	 * the cluster is either written (and gets zeroed here) or unwritten
-+	 * and unowned (and stays unwritten, reading as zeroes).  i_rwsem is
-+	 * held, so no new dio records clusters while we wait and the set only
-+	 * shrinks.  Wait before taking the inode lock and ip_alloc_sem, which
-+	 * ->end_io() needs to convert.
-+	 */
-+	if (pos > isize) {
-+		u32 cstart = isize >> osb->s_clustersize_bits;
-+		u32 cend = ocfs2_clusters_for_bytes(inode->i_sb, pos);
-+
-+		ret = wait_event_killable(oi->ip_unwritten_wq,
-+				!ocfs2_dio_foreign_unwritten(oi, cstart, cend,
-+							     NULL));
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = ocfs2_inode_lock(inode, &di_bh, 1);
- 	if (ret) {
- 		mlog_errno(ret);
-@@ -2999,7 +3062,7 @@ int ocfs2_dio_zero_eof(struct inode *ino
- 	}
- 
- 	down_write(&oi->ip_alloc_sem);
--	if (ocfs2_sparse_alloc(OCFS2_SB(inode->i_sb)))
-+	if (ocfs2_sparse_alloc(osb))
- 		ret = ocfs2_zero_tail(inode, di_bh, pos);
- 	else
- 		ret = ocfs2_expand_nonsparse_inode(inode, di_bh, pos, count,
+ no_emu:
++	memblock_free(phys_dist, phys_size);
+ 	numa_nodes_parsed = physnode_mask;
+ 	/* No emulation.  Build identity emu_nid_to_phys[] for numa_add_cpu() */
+ 	for (i = 0; i < ARRAY_SIZE(emu_nid_to_phys); i++)
 _
 
-Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
+Patches currently in -mm which might be from rppt@kernel.org are
 
-ocfs2-exempt-orphaned-dinodes-from-the-zero-nlink-check.patch
-ocfs2-abstract-the-zero-nlink-or-mode-dinode-check.patch
-ocfs2-abstract-the-dinode-i_blkno-mismatch-check.patch
-ocfs2-abstract-the-dinode-ocfs2_valid_fl-check.patch
-ocfs2-abstract-the-dinode-fs_generation-mismatch-check.patch
-ocfs2-abstract-the-dinode-suballoc-slot-checks.patch
-ocfs2-abstract-the-dinode-suballoc-bit-check.patch
-ocfs2-abstract-the-dinode-orphaned-slot-check.patch
-ocfs2-abstract-the-dinode-dio-orphaned-slot-check.patch
-ocfs2-abstract-the-inline-data-dinode-guard-and-cluster-check.patch
-ocfs2-abstract-the-inline-data-id_count-bound-check.patch
-ocfs2-abstract-the-inline-data-i_size-bound-check.patch
-ocfs2-abstract-the-fast-symlink-dinode-guard-and-size-check.patch
-ocfs2-abstract-the-fast-symlink-nul-termination-check.patch
-ocfs2-abstract-the-chain-list-dinode-guard-and-count-check.patch
-ocfs2-abstract-the-chain-list-next-free-record-check.patch
-ocfs2-abstract-the-chain-list-bits-per-cluster-check.patch
-ocfs2-abstract-the-dinode-refcount-location-check.patch
-ocfs2-abstract-the-zero-extent-list-count-check.patch
-ocfs2-abstract-the-oversized-extent-list-count-check.patch
-ocfs2-abstract-the-extent-list-next-free-record-check.patch
-ocfs2-report-unrepairable-corruption-from-online-filecheck-fix.patch
-ocfs2-check-dinode-nlink-and-mode-in-online-filecheck.patch
-ocfs2-check-dinode-suballoc-slot-in-online-filecheck.patch
-ocfs2-check-dinode-suballoc-bit-in-online-filecheck.patch
-ocfs2-check-dinode-orphaned-slots-in-online-filecheck.patch
-ocfs2-check-inline-data-dinodes-in-online-filecheck.patch
-ocfs2-check-fast-symlink-dinodes-in-online-filecheck.patch
-ocfs2-check-chain-list-dinodes-in-online-filecheck.patch
-ocfs2-check-dinode-refcount-location-in-online-filecheck.patch
-ocfs2-check-extent-list-dinodes-in-online-filecheck.patch
-ocfs2-dont-bug_on-when-a-group-extend-leaves-too-few-free-bits.patch
-ocfs2-validate-chain-allocator-clusters-per-group.patch
-ocfs2-check-chain-allocator-clusters-per-group-in-online-filecheck.patch
-ocfs2-keep-sub-page-overwrites-of-written-blocks-on-direct-i-o.patch
-ocfs2-write-the-dio-zeroed-head-tail-buffers-out-before-completion.patch
-ocfs2-make-buffered-writes-wait-for-in-flight-direct-writes.patch
+mm-cma-simplify-cma_declare_contiguous_multi.patch
+mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch
+mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch
+userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch
+userfaultfd-mark-zero-pages-moved-by-uffdio_move-soft-dirty.patch
+userfaultfd-mark-thps-moved-by-uffdio_move-soft-dirty.patch
+selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
+hibernation-make-swsusp_page-helpers-static.patch
+hibernation-ensure-secretmem-pages-dont-reach-a-snapshot.patch
+hibernate-handle-potential-errors-in-hibernate_mapunmap_page.patch
+hibernation-kfence-explicitly-map-unmap-kfence-pages.patch
+hibernation-make-hibernation-unavailable-when-debug_pagealloc-is-on.patch
 
