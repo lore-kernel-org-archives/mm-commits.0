@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796520878;
-	b=nDH2CEQxtBMQ5lJEEkLXDR/KtAhGqSYlN4aIhKPCKPJvYlmxp3tAemqJWvm7dNRNC2Hp
-	 FzuTHY7Ap6XDq8jh8q/DV5p69/pNhaKJiBgSs84uqrz1sR0+DOovuF4TuD0wact1yd+LV
-	 PtMNEwaNj+kgTd74eCL0bUd88pY3DVFHlbf5hgvZlGs5UC5dCntNCB2fYOdoE6ND+UEEG
-	 ZZHFT+eHvrfud8bShrms09Ocz6yXl+5j9lU5/AggzLIvW6vuowcHBlFSuMKhUtkJt+KSb
-	 KyOeuDEQQAB6FH6wuRXA73ExzOVD/hutbs7Qr2p0Xffb9yOcCOBvRb0X2YpaQzIgfUA==
+	t=1796521234;
+	b=SPkkzjGbiJ9mLfBzP9++u9Y2QosfpFCAdrYJxHXs8T0reY6EZzcwug7TQCc/SrKVUT9M
+	 BGXlR1dNFRi2gsCOiRKFotoNv2Ug/9w4AEboQxqqum+8MsksEonV5WbJxl1YmTvur/ApH
+	 DYg+7eyTQWzvbr1yKo4n8HDOETjDXkwH/dsrcrcgO2ovn3O0h8/LGwt1ydVx+SYFyPt8v
+	 ZWeRss1LexHwxJilNT/rr8bGpXsM5nnWjNhEX0kWuBKcTqkXZkNkIV+GVBG5u4HjGza3y
+	 m/8iDJgzPZ6Q+thptMWvQcII3Y7G+9XJ+ta0N3hl4n5z3N+one+BgxQnDaMg+OymmcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796520878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796521234;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=OOn9V1P/OS0+qzigFYb2N9V3+Xc/AYQpk0BkUdnLamU=;
-	b=dyVzUoEWmt+bT4APkp4jUMeX4phuT8NYQk/4oZF9WB87l2UXmVVRfPgeO4XLrSh7dvRZ
-	 z6XBS30KhAPLNLaGNIzaK0tlQXoRQpHNNTEH1BfFmSjCUhFdT2mNDDtfcezfCOeL/RvFx
-	 hESlygn3I8JEnutMkcXs9iLoHq+OoqVc9mMzNQd3KeJrqasnUU3X5eUP5jZEcJWo2Q1lC
-	 rwsdbGtBOAxZ1U4kCdLYIyty9KMjYoyJBT/Gy3nZTxLQQffd7Zp2fb8DjNqnDb12wFNWI
-	 ajo+HXpkE2wFBPeKFvzy06XlYhJwf0PUxCGvR750iJCg8vOCZ/ptCW+UquqtqbCuC5w==
+	bh=vrgaOKgm7qOPt1ifnwvn+FWS1EbraUjdMLXXVHVgz50=;
+	b=1G9QkAzTIAVfOZjKPpro7ZQk3Tmz9FPT/bLDJ8mJmAArw2odolbRkLTwPn6ZDVzAxTYL
+	 iUsp0qnRs8OfaF7PUgVNuq9WeIJa69LGuMUTiiq8UQ0y5xQZi0YsqFFKcRsxGjgtMCrrY
+	 cZa+V9FBUZdAIk9jHIxcjcefIbo2SQHVJ2iyhSk++3oiFsD2jFGqA8gEOsRh698VjD77b
+	 TfstHxNokhvLMKZfDTSc7cRpHjkkGgL5wenTDOiiGIDJ82AieYz6F/7aRaVTEixWGHiuC
+	 wV0czZNpEdup919/aQxodbwXPJAkNwe9BgrkTqgC3gmAD5ydydwmL++2QQaPXQGymZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wK6cjVnR;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kRai2lGf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A83606A31F
-	for <mm-commits@vger.kernel.org>; Sun,  6 Dec 2026 01:34:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77631606A31F;
+	Sun,  6 Dec 2026 01:40:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wK6cjVnR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097E91F0092B;
-	Sun,  6 Dec 2026 01:34:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kRai2lGf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D19251F0092B;
+	Sun,  6 Dec 2026 01:40:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796520878;
-	bh=OOn9V1P/OS0+qzigFYb2N9V3+Xc/AYQpk0BkUdnLamU=;
+	d=linux-foundation.org; s=korg; t=1796521233;
+	bh=vrgaOKgm7qOPt1ifnwvn+FWS1EbraUjdMLXXVHVgz50=;
 	h=Date:To:From:Subject;
-	b=wK6cjVnRcUp8Cs6ErlPnUCIliKkSH17kQpfpEXTUESphShKYCnXp+ZbyZJkcSIQzs
-	 URNL4pT/yCytr+Cyqv16ZRGRxbulRnqjcQncrrzcZIk1oH9lLDgki+XwHKfqwUKhfD
-	 53EUIXycw25T/ih4QgbRgGwCpol55t/2CpYCpDgQ=
-Date: Sat, 05 Dec 2026 17:34:37 -0800
-To: mm-commits@vger.kernel.org,osalvador@suse.de,nao.horiguchi@gmail.com,
-	muchun.song@linux.dev,linmiaohe@huawei.com,david@kernel.org,
+	b=kRai2lGf8A0J5AWwFrG2s+zPJhwJ2OdAjfQbZOUdoAqUA/yZ+R+zfD5rBWCBfdvEs
+	 yVOLRDMDEoJw1USHOwZZJ+9CNZUsWVxQBY3shSwdK2BvbOoQX4VN57immYk4YD8eiN
+	 3um0wiUGNfGLGdHbAfOK8b7eyX5vfkAWtvgi6tSw=
+Date: Sat, 05 Dec 2026 17:40:33 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,shaggy@kernel.org,
+	sebasjosue84@gmail.com,keyakoto@gmail.com,jkoolstra@xs4all.nl,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: + mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch added to mm-new branch
-Message-Id: <20261206013438.097E91F0092B@smtp.kernel.org>
+Subject: [withdrawn] jfs-validate-xattr-entry-bounds-before-replacing-an-attribute.patch removed from -mm tree
+Message-Id: <20261206014033.D19251F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -52,140 +52,96 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: mm/memory-failure: don't leave a filtered HugeTLB page poisoned
-has been added to the -mm mm-new branch.  Its filename is
-     mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+The quilt patch titled
+     Subject: jfs: validate xattr entry bounds before replacing an attribute
+has been removed from the -mm tree.  Its filename was
+     jfs-validate-xattr-entry-bounds-before-replacing-an-attribute.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-
-This patch will later appear in the mm-new branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because it was withdrawn
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm/memory-failure: don't leave a filtered HugeTLB page poisoned
-Date: Sat, 05 Dec 2026 14:50:00 -0800
+Subject: jfs: validate xattr entry bounds before replacing an attribute
+Date: Sat, 21 Nov 2026 22:09:53 -0800
 
-When hwpoison_filter() rejects an error in a HugeTLB page,
-memory_failure() returns -EOPNOTSUPP but leaves the page marked as
-poisoned.
+ea_get() checks the size of a JFS extended attribute list against the
+inode EA descriptor, but __jfs_setxattr() does not check the boundaries
+of the entries within that list. A malformed entry can claim more bytes
+than remain in the list. When that entry matches the name being replaced,
+__jfs_setxattr() subtracts its untrusted size from xattr_size and writes
+the new entry before the allocated buffer. The later size consistency
+check runs after the damage is done.
 
-The filter rejects a page when a tester has used the hwpoison-inject
-module's corrupt-filter-* debugfs files to limit a memory failure test to
-one filesystem, one memcg or pages with certain flags, and the page is not
-one of those.  Nothing else registers a filter, so only such tests are
-affected.  Found by reading the code.
+Seonggwon Yoon reproduced this with a 5021-byte list whose matching
+entry's value length was changed from 5000 to 5020. Its computed size
+became 5037 bytes, leaving xattr_size at -16. A setxattr() on the
+malformed JFS root inode then wrote 16 bytes before the kmalloc buffer.
+The report observed four KASAN invalid writes on v7.3.4 and v7.4-rc2.
 
-Depending on where the error was, the folio stays poisoned, or a tail page
-still has PG_hwpoison set when the folio is later freed to the page
-allocator.  free_pages_prepare() only refuses a PG_hwpoison page at order
-0, so that page goes onto the free lists.  When it is later allocated, a
-kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
-init_on_free) quietly discards the allocated block and retries, so the
-memory is lost.  Other kernels hand the page out with PG_hwpoison set.
+JFS cannot be mounted directly from an unprivileged user namespace.
+UDisks2 is used by familiar desktop file managers: GNOME Files gets disk
+information through GVfs's UDisks2 monitor [3], while KDE Plasma's device
+UI and Dolphin use Solid's UDisks2 backend [4][5]. On installations whose
+policy permits an active local user to set up a loop device from a file
+and request a mount through UDisks2 [2], its privileged daemon can mount
+a crafted JFS image supplied by that user. If the affected inode permits
+that user to set an attribute, the write is reachable without the user
+having mount privilege. The route depends on policy and JFS availability;
+the reported reproducer ran setxattr() as root.
 
-A/B testing result: the same hwpoison filter rejected injections into four
-distinct HugeTLB folios on adjacent A and B kernels.  On A, injections
-into the head of both a free and a mapped folio left KPF_HWPOISON set.  On
-B, the head flag was clear after those injections.  Tail injections did
-not leave the head flag set on A, so the observed A failure concerns the
-head cases.
+Reject a nonempty list shorter than its header. Before examining each
+entry, check that the fixed fields and the entire encoded name and value
+fit in the remaining list bytes. This also checks entries after the
+matching one before any move or replacement write. Return EUCLEAN for a
+malformed list; valid xattr updates retain their existing behavior.
 
-Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
+An earlier patch by Sebastian Alba Vives [1] identified the missing
+entry bounds check. This version checks the fixed fields before reading
+the encoded entry size and also checks the outer header length.
+
+Link: https://lore.kernel.org/r/20260413140328.173446-1-sebasjosue84@gmail.com [1]
+Link: https://storaged.org/udisks/docs/udisks-polkit-actions.html [2]
+Link: https://github.com/GNOME/gvfs/blob/master/monitor/udisks2/what-is-shown.txt [3]
+Link: https://develop.kde.org/docs/features/solid/ [4]
+Link: https://codebrowser.dev/kde/solid/src/solid/devices/backends/udisks2/udisksmanager.cpp.html [5]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
+Reported-by: Seonggwon Yoon <keyakoto@gmail.com>
+Cc: Dave Kleikamp <shaggy@kernel.org>
+Cc: Sebastian Alba Vives <sebasjosue84@gmail.com>
+Cc: Jori Koolstra <jkoolstra@xs4all.nl>
+Cc: <stable@vger.kernel.org>
 
- mm/memory-failure.c |   36 ++++++++++++++++++++++++++++++++++--
- 1 file changed, 34 insertions(+), 2 deletions(-)
+ fs/jfs/xattr.c |   17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
---- a/mm/memory-failure.c~mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned
-+++ a/mm/memory-failure.c
-@@ -2003,6 +2003,38 @@ static int hugetlb_update_hwpoison(struc
- 	return ret;
- }
+--- a/fs/jfs/xattr.c~jfs-validate-xattr-entry-bounds-before-replacing-an-attribute
++++ a/fs/jfs/xattr.c
+@@ -687,9 +687,24 @@ int __jfs_setxattr(tid_t tid, struct ino
+ 	ealist = (struct jfs_ea_list *) ea_buf.xattr;
+ 	new_size = sizeof (struct jfs_ea_list);
  
-+/**
-+ * hugetlb_undo_hwpoison - undo hugetlb_update_hwpoison() for a filtered error
-+ * @folio: the hugetlb folio which hugetlb_update_hwpoison() marked
-+ *
-+ * hwpoison_filter() rejected the error for which hugetlb_update_hwpoison()
-+ * returned 0.  @folio was not poisoned before that call, so all of the
-+ * HWPoison state which it has now came from that call.  Remove it.
-+ *
-+ * folio_clear_hugetlb_hwpoison() must not be used for this.  It is for a
-+ * folio which is being freed to the page allocator: it moves PG_hwpoison to
-+ * the raw error pages, and it does nothing if the folio's vmemmap is
-+ * optimized.  Here @folio stays a hugetlb folio.  Only its first four struct
-+ * pages are written and those are never in the shared vmemmap tail page.
-+ *
-+ * The rejected error was not added to num_poisoned_pages, so it is not
-+ * subtracted here.
-+ *
-+ * Context: The caller holds mf_mutex, and either a reference on @folio or
-+ * hugetlb_lock.
-+ */
-+static void hugetlb_undo_hwpoison(struct folio *folio)
-+{
-+	struct raw_hwp_page *p, *next;
-+	struct llist_node *head;
++	if (xattr_size && xattr_size < sizeof(*ealist)) {
++		rc = -EUCLEAN;
++		goto release;
++	}
 +
-+	head = llist_del_all(raw_hwp_list_head(folio));
-+	llist_for_each_entry_safe(p, next, head, node)
-+		kfree(p);
-+	folio_clear_hugetlb_raw_hwp_unreliable(folio);
-+	folio_clear_hwpoison(folio);
-+}
+ 	if (xattr_size) {
+-		for (ea = FIRST_EA(ealist); ea < END_EALIST(ealist);
++		char *end = (char *)ealist + xattr_size;
 +
- static unsigned long folio_free_raw_hwp(struct folio *folio, bool move_flag)
- {
- 	/*
-@@ -2076,7 +2108,7 @@ static int get_huge_page_for_hwpoison(un
- 	 * and reuse.
- 	 */
- 	if (ret == MF_HUGETLB_FREED && hwpoison_filter(page)) {
--		folio_clear_hugetlb_hwpoison(folio);
-+		hugetlb_undo_hwpoison(folio);
- 		ret = MF_HUGETLB_FILTERED;
- 		goto out_unlock;
- 	}
-@@ -2164,7 +2196,7 @@ retry:
- 	folio_lock(folio);
- 
- 	if (hwpoison_filter(p)) {
--		folio_clear_hugetlb_hwpoison(folio);
-+		hugetlb_undo_hwpoison(folio);
- 		if (migratable_cleared)
- 			folio_set_hugetlb_migratable(folio);
- 		folio_unlock(folio);
++		for (ea = FIRST_EA(ealist); (char *)ea < end;
+ 		     ea = NEXT_EA(ea)) {
++			size_t remaining = end - (char *)ea;
++
++			if (remaining < sizeof(*ea) ||
++			    EA_SIZE(ea) > remaining) {
++				rc = -EUCLEAN;
++				goto release;
++			}
++
+ 			if ((namelen == ea->namelen) &&
+ 			    (memcmp(name, ea->name, namelen) == 0)) {
+ 				found = 1;
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
