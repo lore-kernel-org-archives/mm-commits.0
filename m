@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796593387;
-	b=LnABR7U7lZCYIpE0ti/mLGGfpwrpjD5jWuYRjT5hh1kjQKuhhCiJ4IQHlCMLfZsCrY6M
-	 hWWZ8zNiakjwhW69cqtpF2ULoAx9wQoo6aZTkqucOTebBSri0c11ogel9rO2VUyad8VY+
-	 MiIoSbxvRofc4yXzAlyKDPQtsp3WyEvqa1Ls8TGm8d4v9HJghBDZtpP/dkRJ1RLNPNX6j
-	 IeqgeV49eUySF7v9hIzAu4Czhl1yYtwyi83hGyknM93Fw++pPWEb9mcjH/tmu4PBWHPw1
-	 ft67WinUuOuOY1CcYN0n5ivhSW/TWjsx8++3el7QM62w2jNmFcrX2f0lDcHVSfOWeTg==
+	t=1796593513;
+	b=SyaY6iQZPUbFbOUWyYDwE8h+pPbN9+4oBOO9rt1+qjUnclcG++r83+c3/g6osjO+/qE8
+	 lUn3+V/yaMMEV94U2sRYTVGGQYNR0N/I5ZIhM9+GKYrzsMo62w6xnxjVEnngP2zJsIOFR
+	 AlEiyKkpp7nP/UhIr/hnrIZp3LmFFiCdBA1/gwgdBzgtXOAyC99xxY3AGJo5Oeoq6D0B1
+	 d8tan0RqT9TI6tQ42qc98FPHkECJhnsHqVz67sj5LFAuYwE4r0EWOADuk0GgbuvUBOef5
+	 aCbmsMX945Ak1DIKrXs2vVXFf7hCJMdKgjZcgsG3lTkTNlwkODlA3FSmH6R+Y0j1dmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796593387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593513;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=eLs2i0yB1hT9iCGGCJPF7Dx4ym1mj2kvfuK2AzktMqM=;
-	b=y7Dw28RKpa/PBOO6FDR8T3cnHgvePBWt9V65JxCTqCd2ie9VCl56PW7PtZ0AswTPskDy
-	 +gAdTrJaOuqyeMD5JcePGvnL30GAgwyGr3s1exhiAU3ilNeSozUg9Y7QtF3rZMLNtWtA2
-	 jSi3sUJlxpaU+31dIfRL5TPjFYDz9+nOMG527H/VhR+1soo7mAPjuZ6IHZqCc9np9PA6N
-	 lZ5eRMLwmd82GjgVp8xShmlMKm0M+X7gZr3z+atCoHM6Jouw0lFxRhJE7/lqOZqOE0LFc
-	 SHgbU53aJUFOtPs3TZGn1aMvAn8U+tTISKFXyOLy3C5oJJMTihO2zsvDJYQop22Jrow==
+	bh=0Ym5tohdYuUx7TRRtmlLkgP93x6hWe1/FpIaljQXFf4=;
+	b=wYWe/B0aciHzh9EV3qQB4TM936dEDjb7lGxVXDka4MpPIscs0ww6QU/Ih+W0PjKF/ahs
+	 y3nMlap02I0YyTBvaLmi7HpOeIF7i5lBnRCrlAJzP0go20wp73aCjIrpvqkYXPjInq/3f
+	 dPeyVxBpm79yjKxa+RyuWDCHiAAJ8x8fPVCsipCzHJj3Yjc8FKOKMyTVsieAlAqbQIfzb
+	 UEmLg4EJkNNvVJiYZZTpy4vspyB7La3597lqPDu/0FJbxWY6r72KBeMc71PJJyuF81cou
+	 u+ErLMFv7A3fEDQMbv9XSOiFFDbrglpe5wRQBP1JFyvnzi5h4jhvQx3B7pw29Pa903A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Tdrz7p3x;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="BHwG/sKV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A5CD606A31F
-	for <mm-commits@vger.kernel.org>; Sun,  6 Dec 2026 21:43:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB21606A31F
+	for <mm-commits@vger.kernel.org>; Sun,  6 Dec 2026 21:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Tdrz7p3x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6EBE1F0093B;
-	Sun,  6 Dec 2026 21:43:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BHwG/sKV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 564841F0092B;
+	Sun,  6 Dec 2026 21:45:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796593386;
-	bh=eLs2i0yB1hT9iCGGCJPF7Dx4ym1mj2kvfuK2AzktMqM=;
+	d=linux-foundation.org; s=korg; t=1796593513;
+	bh=0Ym5tohdYuUx7TRRtmlLkgP93x6hWe1/FpIaljQXFf4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Tdrz7p3xFyWnvwbDLrS4WYXt7KIPS3riLgTMwf03KHv/J5luvWVt8CQVVUtelvByZ
-	 uBYjbNkJ6n6YEw9J7Z0RPJQN80MyRk4Z8krqPuYyGaOo9JmLzF8rgxwFtgVIzgl3K6
-	 KyQLU4iUACE75AxZaD5UrB/CawG6eNz4eb5dQylw=
-Date: Sun, 06 Dec 2026 13:43:06 -0800
-To: mm-commits@vger.kernel.org,senozhatsky@chromium.org,
+	b=BHwG/sKV/NVvNl5Abqq7JJdVA/HmRLmFHECkWDrVJnxTUnqkjMIJb+qVITmYyf0OK
+	 Le4Ct+LMWAjTjZs747QIIh2kNH8hKL9HynMzn/A1tprekPIfaJd8BfhAQi1R+azI1e
+	 wGpEDfPwlx6LBdcLZjIyYBuyztURjDuuyiOMClME=
+Date: Sun, 06 Dec 2026 13:45:12 -0800
+To: mm-commits@vger.kernel.org,yosry@kernel.org,nphamcs@gmail.com,
+	minchan@kernel.org,hongfengchen@xiaomi.com,chenhongfeng0212@gmail.com,
+	bgeffon@google.com,baohua@kernel.org,senozhatsky@chromium.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261123054746.2579253-3-senozhatsky@chromium.org>
-References: <20261123054746.2579253-3-senozhatsky@chromium.org>
-Subject: [to-be-updated] zram-keep-the-hot-statistics-per-cpu.patch removed from -mm tree
-Message-Id: <20261206214306.A6EBE1F0093B@smtp.kernel.org>
+In-Reply-To: <20261206052927.2499698-1-senozhatsky@chromium.org>
+References: <20261206052927.2499698-1-senozhatsky@chromium.org>
+Subject: + zram-keep-the-hot-statistics-per-cpu.patch added to mm-unstable branch
+Message-Id: <20261206214513.564841F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,48 +56,66 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The quilt patch titled
+The patch titled
      Subject: zram: keep the hot statistics per CPU
-has been removed from the -mm tree.  Its filename was
+has been added to the -mm mm-unstable branch.  Its filename is
      zram-keep-the-hot-statistics-per-cpu.patch
 
-This patch was dropped because an updated version will be issued
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/zram-keep-the-hot-statistics-per-cpu.patch
+
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
 Subject: zram: keep the hot statistics per CPU
-Date: Mon, 23 Nov 2026 14:47:37 +0900
+Date: Sun,  6 Dec 2026 14:29:06 +0900
 
 When several processes free swapped out memory at the same time, e.g.  on
 munmap() or exit, all CPUs update pages_stored, compr_data_size,
 same_pages, huge_pages, huge_pages_since and notify_free stats, so the
 cachelines bounce a lot [1].  Keep the six counters per CPU instead, as
-local64_t updated with preemption disabled.
+s64 + u64_stats_sync updated with preemption disabled.
 
 munmap() test:
                   before     after
   4 x 256 MiB     18.69 ms   14.12 ms   (-24%)
   8 x 128 MiB     14.82 ms   10.09 ms   (-32%)
 
-Link: https://patch.msgid.link/20261123054746.2579253-3-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261206052927.2499698-1-senozhatsky@chromium.org
+Link: https://lore.kernel.org/20261123054746.2579253-3-senozhatsky@chromium.org
 Link: https://lore.kernel.org/20261017031542.3504947-1-hongfengchen@xiaomi.com [1]
 Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Co-developed-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Cc: Minchan Kim <minchan@kernel.org>
+Cc: Brian Geffon <bgeffon@google.com>
+Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
 Cc: Nhat Pham <nphamcs@gmail.com>
 Cc: Yosry Ahmed <yosry@kernel.org>
-Cc: Brian Geffon <bgeffon@google.com>
-Cc: Minchan Kim <minchan@kernel.org>
-Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
 
- drivers/block/zram/zram_drv.c |   99 +++++++++++++++++++++++---------
- drivers/block/zram/zram_drv.h |   26 ++++++--
- 2 files changed, 93 insertions(+), 32 deletions(-)
+ drivers/block/zram/zram_drv.c |  116 ++++++++++++++++++++++++--------
+ drivers/block/zram/zram_drv.h |   27 +++++--
+ 2 files changed, 110 insertions(+), 33 deletions(-)
 
 --- a/drivers/block/zram/zram_drv.c~zram-keep-the-hot-statistics-per-cpu
 +++ a/drivers/block/zram/zram_drv.c
-@@ -101,6 +101,38 @@ static void slot_unlock(struct zram *zra
+@@ -101,6 +101,47 @@ static void slot_unlock(struct zram *zra
  	clear_and_wake_up_bit(ZRAM_ENTRY_LOCK_BIT, lock);
  }
  
@@ -104,7 +124,9 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
 +{
 +	struct zram_pcpu_stats *stats = get_cpu_ptr(zram->pcpu_stats);
 +
-+	local64_add(amount, &stats->stat[item]);
++	u64_stats_update_begin(&stats->syncp);
++	WRITE_ONCE(stats->stat[item], stats->stat[item] + amount);
++	u64_stats_update_end(&stats->syncp);
 +	put_cpu_ptr(zram->pcpu_stats);
 +}
 +
@@ -113,19 +135,26 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
 +{
 +	struct zram_pcpu_stats *stats = get_cpu_ptr(zram->pcpu_stats);
 +
-+	local64_sub(amount, &stats->stat[item]);
++	u64_stats_update_begin(&stats->syncp);
++	WRITE_ONCE(stats->stat[item], stats->stat[item] - amount);
++	u64_stats_update_end(&stats->syncp);
 +	put_cpu_ptr(zram->pcpu_stats);
 +}
 +
 +static u64 zram_stat_read(struct zram *zram, enum zram_pcpu_stat item)
 +{
 +	struct zram_pcpu_stats *stats;
-+	s64 sum = 0;
++	unsigned int start;
++	s64 val, sum = 0;
 +	int cpu;
 +
 +	for_each_possible_cpu(cpu) {
 +		stats = per_cpu_ptr(zram->pcpu_stats, cpu);
-+		sum += local64_read(&stats->stat[item]);
++		do {
++			start = u64_stats_fetch_begin(&stats->syncp);
++			val = READ_ONCE(stats->stat[item]);
++		} while (u64_stats_fetch_retry(&stats->syncp, start));
++		sum += val;
 +	}
 +
 +	return sum < 0 ? 0 : sum;
@@ -134,7 +163,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  static inline bool init_done(struct zram *zram)
  {
  	return zram->disksize;
-@@ -950,8 +982,9 @@ static int zram_writeback_complete(struc
+@@ -950,8 +991,9 @@ static int zram_writeback_complete(struc
  
  	clear_slot_flag(zram, index, ZRAM_IDLE);
  	if (test_slot_flag(zram, index, ZRAM_HUGE))
@@ -146,7 +175,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  	zs_free(zram->mem_pool, &zram->table[index].handle);
  	zram->table[index].blk_idx = req->blk_idx;
  	set_slot_flag(zram, index, ZRAM_WB);
-@@ -1933,7 +1966,7 @@ static ssize_t io_stat_show(struct devic
+@@ -1933,7 +1975,7 @@ static ssize_t io_stat_show(struct devic
  			"%8llu %8llu 0 %8llu\n",
  			(u64)atomic64_read(&zram->stats.failed_reads),
  			(u64)atomic64_read(&zram->stats.failed_writes),
@@ -155,7 +184,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  
  	return ret;
  }
-@@ -1955,20 +1988,20 @@ static ssize_t mm_stat_show(struct devic
+@@ -1955,20 +1997,20 @@ static ssize_t mm_stat_show(struct devic
  		zs_pool_stats(zram->mem_pool, &pool_stats);
  	}
  
@@ -181,7 +210,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  
  	return ret;
  }
-@@ -2051,7 +2084,7 @@ static void slot_free(struct zram *zram,
+@@ -2051,7 +2093,7 @@ static void slot_free(struct zram *zram,
  		 * ZRAM_HUGE flag for deferred decompression path.
  		 */
  		if (!test_slot_flag(zram, index, ZRAM_WB))
@@ -190,7 +219,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  		clear_slot_flag(zram, index, ZRAM_HUGE);
  	}
  
-@@ -2067,7 +2100,7 @@ static void slot_free(struct zram *zram,
+@@ -2067,7 +2109,7 @@ static void slot_free(struct zram *zram,
  	 */
  	if (test_slot_flag(zram, index, ZRAM_SAME)) {
  		clear_slot_flag(zram, index, ZRAM_SAME);
@@ -199,7 +228,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  		goto out;
  	}
  
-@@ -2077,10 +2110,10 @@ static void slot_free(struct zram *zram,
+@@ -2077,10 +2119,10 @@ static void slot_free(struct zram *zram,
  
  	zs_free(zram->mem_pool, handle);
  
@@ -213,7 +242,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  	zram->table[index].element = 0;
  	set_slot_size(zram, index, 0);
  }
-@@ -2252,8 +2285,8 @@ static int write_same_filled_page(struct
+@@ -2252,8 +2294,8 @@ static int write_same_filled_page(struct
  	mark_slot_accessed(zram, index);
  	slot_unlock(zram, index);
  
@@ -224,7 +253,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  
  	return 0;
  }
-@@ -2283,10 +2316,10 @@ static int write_incompressible_page(str
+@@ -2283,10 +2325,10 @@ static int write_incompressible_page(str
  	mark_slot_accessed(zram, index);
  	slot_unlock(zram, index);
  
@@ -239,7 +268,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  
  	return 0;
  }
-@@ -2346,8 +2379,8 @@ static int zram_write_page(struct zram *
+@@ -2346,8 +2388,8 @@ static int zram_write_page(struct zram *
  	slot_unlock(zram, index);
  
  	/* Update stats */
@@ -250,7 +279,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  
  	return ret;
  }
-@@ -2538,8 +2571,8 @@ static int recompress_slot(struct zram *
+@@ -2538,8 +2580,8 @@ static int recompress_slot(struct zram *
  	set_slot_size(zram, index, comp_len_new);
  	set_slot_comp_priority(zram, index, prio);
  
@@ -261,7 +290,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  
  	return 0;
  }
-@@ -2717,7 +2750,7 @@ static void zram_bio_discard(struct zram
+@@ -2717,7 +2759,7 @@ static void zram_bio_discard(struct zram
  		slot_lock(zram, index);
  		slot_free(zram, index);
  		slot_unlock(zram, index);
@@ -270,7 +299,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  		index++;
  		n -= PAGE_SIZE;
  	}
-@@ -2810,7 +2843,7 @@ static void zram_slot_free_notify(struct
+@@ -2810,7 +2852,7 @@ static void zram_slot_free_notify(struct
  
  	zram = bdev->bd_disk->private_data;
  
@@ -279,7 +308,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  	if (!slot_trylock(zram, index)) {
  		atomic64_inc(&zram->stats.miss_free);
  		return;
-@@ -2851,6 +2884,8 @@ static void zram_destroy_comps(struct zr
+@@ -2851,6 +2893,8 @@ static void zram_destroy_comps(struct zr
  
  static void zram_reset_device(struct zram *zram)
  {
@@ -288,17 +317,27 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  	guard(rwsem_write)(&zram->dev_lock);
  
  	zram->limit_pages = 0;
-@@ -2863,6 +2898,9 @@ static void zram_reset_device(struct zra
+@@ -2863,6 +2907,12 @@ static void zram_reset_device(struct zra
  	zram->disksize = 0;
  	zram_destroy_comps(zram);
  	memset(&zram->stats, 0, sizeof(zram->stats));
-+	for_each_possible_cpu(cpu)
-+		memset(per_cpu_ptr(zram->pcpu_stats, cpu), 0,
-+		       sizeof(struct zram_pcpu_stats));
++	for_each_possible_cpu(cpu) {
++		struct zram_pcpu_stats *stats;
++
++		stats = per_cpu_ptr(zram->pcpu_stats, cpu);
++		memset(stats->stat, 0, sizeof(stats->stat));
++	}
  	reset_bdev(zram);
  #ifdef CONFIG_ZRAM_WRITEBACK
  	zram->wb_limit_enable = false;
-@@ -3081,9 +3119,15 @@ static int zram_add(void)
+@@ -3075,15 +3125,24 @@ static int zram_add(void)
+ 						  BLK_FEAT_SYNCHRONOUS,
+ 	};
+ 	struct zram *zram;
+-	int ret, device_id;
++	int ret, device_id, cpu;
+ 
+ 	zram = kzalloc_obj(struct zram);
  	if (!zram)
  		return -ENOMEM;
  
@@ -308,6 +347,9 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
 +		goto out_free_dev;
 +	}
 +
++	for_each_possible_cpu(cpu)
++		u64_stats_init(&per_cpu_ptr(zram->pcpu_stats, cpu)->syncp);
++
  	ret = idr_alloc(&zram_index_idr, zram, 0, 0, GFP_KERNEL);
  	if (ret < 0)
 -		goto out_free_dev;
@@ -315,7 +357,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  	device_id = ret;
  
  	init_rwsem(&zram->dev_lock);
-@@ -3125,6 +3169,8 @@ out_cleanup_disk:
+@@ -3125,6 +3184,8 @@ out_cleanup_disk:
  	put_disk(zram->disk);
  out_free_idr:
  	idr_remove(&zram_index_idr, device_id);
@@ -324,7 +366,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  out_free_dev:
  	kfree(zram);
  	return ret;
-@@ -3174,6 +3220,7 @@ static int zram_remove(struct zram *zram
+@@ -3174,6 +3235,7 @@ static int zram_remove(struct zram *zram
  	zram_reset_device(zram);
  
  	put_disk(zram->disk);
@@ -334,15 +376,15 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  }
 --- a/drivers/block/zram/zram_drv.h~zram-keep-the-hot-statistics-per-cpu
 +++ a/drivers/block/zram/zram_drv.h
-@@ -16,6 +16,7 @@
- #define _ZRAM_DRV_H_
+@@ -17,6 +17,7 @@
  
  #include <asm/byteorder.h>
-+#include <asm/local64.h>
  #include <linux/rwsem.h>
++#include <linux/u64_stats_sync.h>
  #include <linux/zsmalloc.h>
  
-@@ -94,15 +95,27 @@ struct zram_table_entry {
+ #include "zcomp.h"
+@@ -94,15 +95,28 @@ struct zram_table_entry {
  	};
  };
  
@@ -361,7 +403,8 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
 +};
 +
 +struct zram_pcpu_stats {
-+	local64_t stat[NR_ZRAM_PCPU_STATS];
++	struct u64_stats_sync syncp;
++	s64 stat[NR_ZRAM_PCPU_STATS];
 +};
 +
  struct zram_stats {
@@ -376,7 +419,7 @@ Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
  	atomic_long_t max_used_pages;	/* no. of maximum pages stored */
  	atomic64_t miss_free;		/* no. of missed free */
  #ifdef	CONFIG_ZRAM_WRITEBACK
-@@ -138,6 +151,7 @@ struct zram {
+@@ -138,6 +152,7 @@ struct zram {
  	unsigned long limit_pages;
  
  	struct zram_stats stats;
@@ -416,6 +459,7 @@ zsmalloc-fold-zs_obj_write-into-zs_store.patch
 zsmalloc-populate-new-zspage-outside-class-lock-in-zs_store.patch
 zram-fix-quadratic-writeback-bitmap-search.patch
 zsmalloc-free-a-zspages-pages-in-one-batch.patch
+zram-keep-the-hot-statistics-per-cpu.patch
 zram-do-not-modify-cont-sysfs-store-buffers.patch
 zram-avoid-rollback-uaf-in-zcomp_cpu_up_prepare.patch
 zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare.patch
