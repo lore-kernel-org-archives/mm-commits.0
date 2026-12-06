@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796530189;
-	b=GrBlACYVUsvFQ4WfReT8f7Aiss8yFFvvj4mVz0bDQ0oQM8QuiyYXCIV/QisWx9lH7L2D
-	 d/v5zy25ksiznN7Arbrbll0BCjBWkyKu55w+AxLPS556v7gcrgfgZ0li1Bh0jgJrjKKj4
-	 TCoXhgydIVA/2QwYo6yZjAFTJVU26H58WsuVeyy1/llioqg2uL2TNGE+H8H5xpUHdGtkA
-	 pfELECMe8CCRzi51IOmGFwsSMw1mRhLKFvlzDq7XFrMYNBI5EjhDxBZTY3OV2CXK7gjbf
-	 rtVFFoUxlPfnU78+vrhYiD2IaTM0uf7LtceX4RwlHMwapvlN/y3qrudFTiRvytOsi9w==
+	t=1796590580;
+	b=H1K6QrIYR6JAefDKewd8VhdW2CX6zFWZ4J2EyPlFUD6mLs3t4FAtZ7XpIk/DIUp7Qj4F
+	 9qNcyGByo6hbzcRALA14bV88JgRW0vVu4TbC9cfYr5OTB/czIryyRphZtPU4C4pDoCY7L
+	 DFuJwtUBGhD5WtUjJpWUn0fX2NWwNgRLZubuOeF1k0beb8hMdJI3diu5GbJOarKQbZvR4
+	 6AlOANSK/BfrYFhaKNVvJWZlLgBkOCyze96JlvmdDw0QkHDfzuXawWhi0UN82PjkWfiy3
+	 N0Td9manL5SJ+YsQcCTzP1c2h5cvHt6D6FwW1/TRgJyhWqCoE8JMrJ25I3ura7TOZXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796530189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590580;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=wAjlm6P0MbVH/NbdioQwPdO2CEg62p+9xn5/GAOZ4kI=;
-	b=0EsvKzNOM6ygjQQmXS6espf6mztpRVj/M5EqJuU1UGKaWfeWoNYA+qqGScEroSnqohNn
-	 MgkQThZVugrBDbyRT00JGydNc05QXDrCO5+EZEo9Dou06FlTJynabaiXrIX4LacZqsbX1
-	 gBFBsBH6jP3vW/69sW6Sk7o1Rhxp/mYMcyzGZM9MHycEkPTpwst8DGPbhxt2Fg3TgvS5u
-	 8U+LHlKBB38ibA5sYfWnhOF+PAo5e5aGPN3EFi9Fq9JBc2/FjOy1yB0u2LD+GUr2c/O00
-	 XBKWfSZ15kfl1CMko66InSBNWZgkgqnoEgdh8H7RJmSBeTGOtOQkjJFJlRuc4OuUVvw==
+	bh=o9d0OufqYUhtMBTsvMycWbFLXeTx2dIGQPP+TrfNGdQ=;
+	b=OJcYI9fr/SuS7tt8BAp7xKLNSddP7fE7Hka5XUm3VQlwG9ZOD7wkxgn8cA8dhg/AGYKb
+	 q47DKooLGKu5MDtY9bu10RI1Me2llEZtPv2oEH8eZr3NN1IOtwOApkb/5w3D9s8KTphB5
+	 LSrQUr402ShVpwRtNqjbpjvj2rgCmj/vbeWxbbhI0Eb8MMCs7/zcME4VpTTnC74qh40Dr
+	 Hvds87GPGxzf91cCjOPq7ANUyAaQJJBYIwT1YZ1kVQIVeCcieViSo6L0uADDaGDR9MgQX
+	 O+ic21VpOYnPHLsELiiNYiB9bjUV3htZ8c4QzD7WZ7dLm0sZ9luY8WkaugprGQ7ImiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zy6KX+74;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=laXfxu7H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5327F606A31F;
-	Sun,  6 Dec 2026 04:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB547606A31F
+	for <mm-commits@vger.kernel.org>; Sun,  6 Dec 2026 20:56:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zy6KX+74
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58831F0092B;
-	Sun,  6 Dec 2026 04:09:48 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=laXfxu7H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82921F0092B;
+	Sun,  6 Dec 2026 20:56:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796530188;
-	bh=wAjlm6P0MbVH/NbdioQwPdO2CEg62p+9xn5/GAOZ4kI=;
+	d=linux-foundation.org; s=korg; t=1796590580;
+	bh=o9d0OufqYUhtMBTsvMycWbFLXeTx2dIGQPP+TrfNGdQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=zy6KX+745XlI5DBJB2mQlwBEm3LkrVmmSkKbY9BUA1LXde6S/3ovUTL8Wj86j+jAv
-	 uxYQXjU5ONr/m3XBLKagODOSHqmsM7jzCVS5yXtPzNoG21zmCa8wrCqcAuZmfs/Xgt
-	 OgYLILXLDgnbv88AEcGd+EYvulWzyPJBtmlF1cYk=
-Date: Sat, 05 Dec 2026 20:09:48 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
-	muchun.song@linux.dev,davidlohr@hp.com,david@kernel.org,zcliangcn@gmail.com,
-	akpm@linux-foundation.org
+	b=laXfxu7HtBjD+uTeqYIFK/b3QcdfogukM2whp5gew3gViucCqaqrdEbnFID3U+QMf
+	 vjQUdak6q40JHGyDHj+3MhiuYvk0THkikqj/kOGLhegq1PaFNEHL0AiOuVvFGdgWJz
+	 ilmZTOjkf4K9CF2tDMoNne+wo+d+4vk4SNF2TSLs=
+Date: Sun, 06 Dec 2026 12:56:19 -0800
+To: mm-commits@vger.kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,qi.zheng@linux.dev,muchun.song@linux.dev,
+	mhocko@kernel.org,kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,
+	david@fromorbit.com,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261206004239.3250411-1-zcliangcn@gmail.com>
-References: <20261206004239.3250411-1-zcliangcn@gmail.com>
-Subject: + mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch added to mm-unstable branch
-Message-Id: <20261206040948.A58831F0092B@smtp.kernel.org>
+In-Reply-To: <20261204173929.2355221-1-hannes@cmpxchg.org>
+References: <20261204173929.2355221-1-hannes@cmpxchg.org>
+Subject: + mm-list_lru-fix-xarray-node-leak-at-destroy.patch added to mm-new branch
+Message-Id: <20261206205619.E82921F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,15 +57,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb: stop hashing address_space pointers for fault mutexes
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch
+     Subject: mm: list_lru: fix XArray node leak at destroy
+has been added to the -mm mm-new branch.  Its filename is
+     mm-list_lru-fix-xarray-node-leak-at-destroy.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-list_lru-fix-xarray-node-leak-at-destroy.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -79,65 +91,94 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Zhengchuan Liang <zcliangcn@gmail.com>
-Subject: mm/hugetlb: stop hashing address_space pointers for fault mutexes
-Date: Sat,  5 Dec 2026 16:42:39 -0800
+From: Chris Mason <mason@kernel.org>
+Subject: mm: list_lru: fix XArray node leak at destroy
+Date: Fri, 04 Dec 2026 12:39:28 -0500
 
-hugetlb_fault_mutex_hash() hashes an address_space pointer and huge page
-index to select a mutex from a global table.  An unprivileged process can
-exercise it by faulting a HugeTLB memfd mapped with MAP_NORESERVE.  The
-mutex is selected before allocation, so the hash remains reachable when no
-huge pages are available and the fault returns SIGBUS.
+memcg_destroy_list_lru() tears down lru->xa by erasing its entries,
+and relies on the XArray to free each node once its last entry is
+gone. That is not how an XArray is torn down. A node can exist
+without entries, and nothing frees that one; it also keeps the count
+of its parent up, so the parent and everything above it stay
+allocated as well. The API has xa_destroy() for this: free the
+entries, then call it to free the nodes.
 
-Fault timing under contention reveals whether chosen indices share a
-bucket.  These collisions allow exact recovery of the mapping pointer over
-the allocator-valid address range.  Since address_space is embedded at a
-fixed offset in struct hugetlbfs_inode_info, the leak also identifies the
-containing hugetlbfs_inode_cache object and replacement objects if its
-slab page is later reused.
+Empty nodes come from a store that gave up partway. xas_create()
+builds the path to a new index one level at a time, and links each
+node into the tree before it allocates the next. If that allocation
+fails, the linked node stays. This is by design: once xas_nomem()
+has refilled the cache, the retry descends into the node and
+completes the path, and later stores reuse it too. But if the retry
+cannot allocate either, the store returns -ENOMEM and the node stays
+empty. __memcg_list_lru_alloc() gets there with GFP_NOWAIT when the
+page cache allocates a node under memory pressure.
 
-Hash only the page index and use mapping->host->i_ino as the seed. 
-hugetlbfs assigns each inode a nonzero 32-bit value from get_next_ino()
-before exposing the inode, and the value remains stable for the inode's
-lifetime.  jhash2() mixes the inode number before reducing the result to
-the mutex table size; the seed does not need to be unique, random, or
-secret.  This keeps the same mapping and index on the same mutex while
-varying bucket selection by inode, without encoding a kernel address.
+The leak is small, a few nodes per list_lru, and shows at umount.
 
-Link: https://patch.msgid.link/20261206004239.3250411-1-zcliangcn@gmail.com
-Fixes: 8382d914ebf7 ("mm, hugetlb: improve page-fault scalability")
-Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+Fix it by calling xa_destroy() once the entries are freed.
+
+Link: https://patch.msgid.link/20261204173929.2355221-1-hannes@cmpxchg.org
+Fixes: bbca91cca9a9 ("mm: list_lru: replace linear array with xarray")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Davidlohr Bueso <davidlohr@hp.com>
-Cc: <stable@vger.kernel.org>
+Cc: Dave Chinner <david@fromorbit.com>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
 
- mm/hugetlb.c |    9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ mm/list_lru.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes
-+++ a/mm/hugetlb.c
-@@ -6295,13 +6295,8 @@ backout_unlocked:
- #ifdef CONFIG_SMP
- u32 hugetlb_fault_mutex_hash(struct address_space *mapping, pgoff_t idx)
- {
--	unsigned long key[2];
--	u32 hash;
--
--	key[0] = (unsigned long) mapping;
--	key[1] = idx;
--
--	hash = jhash2((u32 *)&key, sizeof(key)/(sizeof(u32)), 0);
-+	const u32 hash = jhash2((u32 *)&idx, sizeof(idx) / sizeof(u32),
-+				mapping->host->i_ino);
- 
- 	return hash & (num_fault_mutexes - 1);
+--- a/mm/list_lru.c~mm-list_lru-fix-xarray-node-leak-at-destroy
++++ a/mm/list_lru.c
+@@ -513,6 +513,9 @@ static void memcg_destroy_list_lru(struc
+ 		xas_store(&xas, NULL);
+ 	}
+ 	xas_unlock_irq(&xas);
++
++	/* Erasing the entries leaves nodes that never held one; free those too. */
++	xa_destroy(&lru->xa);
  }
+ 
+ static void memcg_reparent_list_lru_one(struct list_lru *lru, int nid,
 _
 
-Patches currently in -mm which might be from zcliangcn@gmail.com are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch
+mm-swap-fix-large-swap-in-across-swap-file-extents.patch
+hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
+mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
+mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
+mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-filemap-update-the-folio-order-range-atomically.patch
+mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
+mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
+mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
+mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-list_lru-fix-xarray-node-leak-at-destroy.patch
+mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
 
