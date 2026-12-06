@@ -1,47 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796521234;
-	b=SPkkzjGbiJ9mLfBzP9++u9Y2QosfpFCAdrYJxHXs8T0reY6EZzcwug7TQCc/SrKVUT9M
-	 BGXlR1dNFRi2gsCOiRKFotoNv2Ug/9w4AEboQxqqum+8MsksEonV5WbJxl1YmTvur/ApH
-	 DYg+7eyTQWzvbr1yKo4n8HDOETjDXkwH/dsrcrcgO2ovn3O0h8/LGwt1ydVx+SYFyPt8v
-	 ZWeRss1LexHwxJilNT/rr8bGpXsM5nnWjNhEX0kWuBKcTqkXZkNkIV+GVBG5u4HjGza3y
-	 m/8iDJgzPZ6Q+thptMWvQcII3Y7G+9XJ+ta0N3hl4n5z3N+one+BgxQnDaMg+OymmcA==
+	t=1796530189;
+	b=GrBlACYVUsvFQ4WfReT8f7Aiss8yFFvvj4mVz0bDQ0oQM8QuiyYXCIV/QisWx9lH7L2D
+	 d/v5zy25ksiznN7Arbrbll0BCjBWkyKu55w+AxLPS556v7gcrgfgZ0li1Bh0jgJrjKKj4
+	 TCoXhgydIVA/2QwYo6yZjAFTJVU26H58WsuVeyy1/llioqg2uL2TNGE+H8H5xpUHdGtkA
+	 pfELECMe8CCRzi51IOmGFwsSMw1mRhLKFvlzDq7XFrMYNBI5EjhDxBZTY3OV2CXK7gjbf
+	 rtVFFoUxlPfnU78+vrhYiD2IaTM0uf7LtceX4RwlHMwapvlN/y3qrudFTiRvytOsi9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796521234;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=vrgaOKgm7qOPt1ifnwvn+FWS1EbraUjdMLXXVHVgz50=;
-	b=1G9QkAzTIAVfOZjKPpro7ZQk3Tmz9FPT/bLDJ8mJmAArw2odolbRkLTwPn6ZDVzAxTYL
-	 iUsp0qnRs8OfaF7PUgVNuq9WeIJa69LGuMUTiiq8UQ0y5xQZi0YsqFFKcRsxGjgtMCrrY
-	 cZa+V9FBUZdAIk9jHIxcjcefIbo2SQHVJ2iyhSk++3oiFsD2jFGqA8gEOsRh698VjD77b
-	 TfstHxNokhvLMKZfDTSc7cRpHjkkGgL5wenTDOiiGIDJ82AieYz6F/7aRaVTEixWGHiuC
-	 wV0czZNpEdup919/aQxodbwXPJAkNwe9BgrkTqgC3gmAD5ydydwmL++2QQaPXQGymZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796530189;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=wAjlm6P0MbVH/NbdioQwPdO2CEg62p+9xn5/GAOZ4kI=;
+	b=0EsvKzNOM6ygjQQmXS6espf6mztpRVj/M5EqJuU1UGKaWfeWoNYA+qqGScEroSnqohNn
+	 MgkQThZVugrBDbyRT00JGydNc05QXDrCO5+EZEo9Dou06FlTJynabaiXrIX4LacZqsbX1
+	 gBFBsBH6jP3vW/69sW6Sk7o1Rhxp/mYMcyzGZM9MHycEkPTpwst8DGPbhxt2Fg3TgvS5u
+	 8U+LHlKBB38ibA5sYfWnhOF+PAo5e5aGPN3EFi9Fq9JBc2/FjOy1yB0u2LD+GUr2c/O00
+	 XBKWfSZ15kfl1CMko66InSBNWZgkgqnoEgdh8H7RJmSBeTGOtOQkjJFJlRuc4OuUVvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kRai2lGf;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zy6KX+74;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77631606A31F;
-	Sun,  6 Dec 2026 01:40:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5327F606A31F;
+	Sun,  6 Dec 2026 04:09:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kRai2lGf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D19251F0092B;
-	Sun,  6 Dec 2026 01:40:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zy6KX+74
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58831F0092B;
+	Sun,  6 Dec 2026 04:09:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796521233;
-	bh=vrgaOKgm7qOPt1ifnwvn+FWS1EbraUjdMLXXVHVgz50=;
-	h=Date:To:From:Subject;
-	b=kRai2lGf8A0J5AWwFrG2s+zPJhwJ2OdAjfQbZOUdoAqUA/yZ+R+zfD5rBWCBfdvEs
-	 yVOLRDMDEoJw1USHOwZZJ+9CNZUsWVxQBY3shSwdK2BvbOoQX4VN57immYk4YD8eiN
-	 3um0wiUGNfGLGdHbAfOK8b7eyX5vfkAWtvgi6tSw=
-Date: Sat, 05 Dec 2026 17:40:33 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,shaggy@kernel.org,
-	sebasjosue84@gmail.com,keyakoto@gmail.com,jkoolstra@xs4all.nl,
+	d=linux-foundation.org; s=korg; t=1796530188;
+	bh=wAjlm6P0MbVH/NbdioQwPdO2CEg62p+9xn5/GAOZ4kI=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=zy6KX+745XlI5DBJB2mQlwBEm3LkrVmmSkKbY9BUA1LXde6S/3ovUTL8Wj86j+jAv
+	 uxYQXjU5ONr/m3XBLKagODOSHqmsM7jzCVS5yXtPzNoG21zmCa8wrCqcAuZmfs/Xgt
+	 OgYLILXLDgnbv88AEcGd+EYvulWzyPJBtmlF1cYk=
+Date: Sat, 05 Dec 2026 20:09:48 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
+	muchun.song@linux.dev,davidlohr@hp.com,david@kernel.org,zcliangcn@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [withdrawn] jfs-validate-xattr-entry-bounds-before-replacing-an-attribute.patch removed from -mm tree
-Message-Id: <20261206014033.D19251F0092B@smtp.kernel.org>
+In-Reply-To: <20261206004239.3250411-1-zcliangcn@gmail.com>
+References: <20261206004239.3250411-1-zcliangcn@gmail.com>
+Subject: + mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch added to mm-unstable branch
+Message-Id: <20261206040948.A58831F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -52,131 +55,89 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The quilt patch titled
-     Subject: jfs: validate xattr entry bounds before replacing an attribute
-has been removed from the -mm tree.  Its filename was
-     jfs-validate-xattr-entry-bounds-before-replacing-an-attribute.patch
+The patch titled
+     Subject: mm/hugetlb: stop hashing address_space pointers for fault mutexes
+has been added to the -mm mm-unstable branch.  Its filename is
+     mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch
 
-This patch was dropped because it was withdrawn
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch
+
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: jfs: validate xattr entry bounds before replacing an attribute
-Date: Sat, 21 Nov 2026 22:09:53 -0800
+From: Zhengchuan Liang <zcliangcn@gmail.com>
+Subject: mm/hugetlb: stop hashing address_space pointers for fault mutexes
+Date: Sat,  5 Dec 2026 16:42:39 -0800
 
-ea_get() checks the size of a JFS extended attribute list against the
-inode EA descriptor, but __jfs_setxattr() does not check the boundaries
-of the entries within that list. A malformed entry can claim more bytes
-than remain in the list. When that entry matches the name being replaced,
-__jfs_setxattr() subtracts its untrusted size from xattr_size and writes
-the new entry before the allocated buffer. The later size consistency
-check runs after the damage is done.
+hugetlb_fault_mutex_hash() hashes an address_space pointer and huge page
+index to select a mutex from a global table.  An unprivileged process can
+exercise it by faulting a HugeTLB memfd mapped with MAP_NORESERVE.  The
+mutex is selected before allocation, so the hash remains reachable when no
+huge pages are available and the fault returns SIGBUS.
 
-Seonggwon Yoon reproduced this with a 5021-byte list whose matching
-entry's value length was changed from 5000 to 5020. Its computed size
-became 5037 bytes, leaving xattr_size at -16. A setxattr() on the
-malformed JFS root inode then wrote 16 bytes before the kmalloc buffer.
-The report observed four KASAN invalid writes on v7.3.4 and v7.4-rc2.
+Fault timing under contention reveals whether chosen indices share a
+bucket.  These collisions allow exact recovery of the mapping pointer over
+the allocator-valid address range.  Since address_space is embedded at a
+fixed offset in struct hugetlbfs_inode_info, the leak also identifies the
+containing hugetlbfs_inode_cache object and replacement objects if its
+slab page is later reused.
 
-JFS cannot be mounted directly from an unprivileged user namespace.
-UDisks2 is used by familiar desktop file managers: GNOME Files gets disk
-information through GVfs's UDisks2 monitor [3], while KDE Plasma's device
-UI and Dolphin use Solid's UDisks2 backend [4][5]. On installations whose
-policy permits an active local user to set up a loop device from a file
-and request a mount through UDisks2 [2], its privileged daemon can mount
-a crafted JFS image supplied by that user. If the affected inode permits
-that user to set an attribute, the write is reachable without the user
-having mount privilege. The route depends on policy and JFS availability;
-the reported reproducer ran setxattr() as root.
+Hash only the page index and use mapping->host->i_ino as the seed. 
+hugetlbfs assigns each inode a nonzero 32-bit value from get_next_ino()
+before exposing the inode, and the value remains stable for the inode's
+lifetime.  jhash2() mixes the inode number before reducing the result to
+the mutex table size; the seed does not need to be unique, random, or
+secret.  This keeps the same mapping and index on the same mutex while
+varying bucket selection by inode, without encoding a kernel address.
 
-Reject a nonempty list shorter than its header. Before examining each
-entry, check that the fixed fields and the entire encoded name and value
-fit in the remaining list bytes. This also checks entries after the
-matching one before any move or replacement write. Return EUCLEAN for a
-malformed list; valid xattr updates retain their existing behavior.
-
-An earlier patch by Sebastian Alba Vives [1] identified the missing
-entry bounds check. This version checks the fixed fields before reading
-the encoded entry size and also checks the outer header length.
-
-Link: https://lore.kernel.org/r/20260413140328.173446-1-sebasjosue84@gmail.com [1]
-Link: https://storaged.org/udisks/docs/udisks-polkit-actions.html [2]
-Link: https://github.com/GNOME/gvfs/blob/master/monitor/udisks2/what-is-shown.txt [3]
-Link: https://develop.kde.org/docs/features/solid/ [4]
-Link: https://codebrowser.dev/kde/solid/src/solid/devices/backends/udisks2/udisksmanager.cpp.html [5]
+Link: https://patch.msgid.link/20261206004239.3250411-1-zcliangcn@gmail.com
+Fixes: 8382d914ebf7 ("mm, hugetlb: improve page-fault scalability")
+Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Seonggwon Yoon <keyakoto@gmail.com>
-Cc: Dave Kleikamp <shaggy@kernel.org>
-Cc: Sebastian Alba Vives <sebasjosue84@gmail.com>
-Cc: Jori Koolstra <jkoolstra@xs4all.nl>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Davidlohr Bueso <davidlohr@hp.com>
 Cc: <stable@vger.kernel.org>
 
- fs/jfs/xattr.c |   17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ mm/hugetlb.c |    9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
---- a/fs/jfs/xattr.c~jfs-validate-xattr-entry-bounds-before-replacing-an-attribute
-+++ a/fs/jfs/xattr.c
-@@ -687,9 +687,24 @@ int __jfs_setxattr(tid_t tid, struct ino
- 	ealist = (struct jfs_ea_list *) ea_buf.xattr;
- 	new_size = sizeof (struct jfs_ea_list);
+--- a/mm/hugetlb.c~mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes
++++ a/mm/hugetlb.c
+@@ -6295,13 +6295,8 @@ backout_unlocked:
+ #ifdef CONFIG_SMP
+ u32 hugetlb_fault_mutex_hash(struct address_space *mapping, pgoff_t idx)
+ {
+-	unsigned long key[2];
+-	u32 hash;
+-
+-	key[0] = (unsigned long) mapping;
+-	key[1] = idx;
+-
+-	hash = jhash2((u32 *)&key, sizeof(key)/(sizeof(u32)), 0);
++	const u32 hash = jhash2((u32 *)&idx, sizeof(idx) / sizeof(u32),
++				mapping->host->i_ino);
  
-+	if (xattr_size && xattr_size < sizeof(*ealist)) {
-+		rc = -EUCLEAN;
-+		goto release;
-+	}
-+
- 	if (xattr_size) {
--		for (ea = FIRST_EA(ealist); ea < END_EALIST(ealist);
-+		char *end = (char *)ealist + xattr_size;
-+
-+		for (ea = FIRST_EA(ealist); (char *)ea < end;
- 		     ea = NEXT_EA(ea)) {
-+			size_t remaining = end - (char *)ea;
-+
-+			if (remaining < sizeof(*ea) ||
-+			    EA_SIZE(ea) > remaining) {
-+				rc = -EUCLEAN;
-+				goto release;
-+			}
-+
- 			if ((namelen == ea->namelen) &&
- 			    (memcmp(name, ea->name, namelen) == 0)) {
- 				found = 1;
+ 	return hash & (num_fault_mutexes - 1);
+ }
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from zcliangcn@gmail.com are
 
-kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
-selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
-selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
-lib-test_xarray-check-unused-spare-node-after-range-creation.patch
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
-selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
-selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix.patch
-selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
-selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
-selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
-selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
-selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
-selftests-mm-test-mlock-and-munlock-range-normalisation-fix.patch
-selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix.patch
-lib-test_hmm-serialize-chunk-removal-with-migration.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
-hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit-fix.patch
-mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-ipc-msg-clamp-negative-msg_info-usage-counts.patch
-squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
-ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
-selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
-lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
-nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
-percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch
 
