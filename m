@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796667850;
-	b=2/R3Cbr0viC8dz2vj6B53vQeez5Scu0mx5vYGZ94BVd7pUmMDSBY/AzyIw1a5FaXi546
-	 alSGrmlwG7ZObTEPcvBevqo/XgrOmXF/KiBIiObCD/j81hq8eWel5l64F5E5k4VdqQEPf
-	 ZHPsog0NQWi1pCeia+Ep+HHtKaxzrD3gmQOnpIAmPTziIaWoAnLpLfZ47VWO2PmRq+EeO
-	 QpOIwu+2vlIg/MKdPvNgAKlbKOOv4jK2SlX0se9Qzeti/V81UVa2cs5XCm7AyGLHk4n/4
-	 ejXlaFF+O+Owq1ZgOxHZPVY1VmX1mXMNXF3ZEphCcBbE6zhZxwkPm3zCami5KoQ8tvg==
+	t=1796668495;
+	b=UTj7EVsHOJDAWVkpKCFkJYuHyBkHSfEUiuNINHlWX58hf4GU1K6cO6/9qyQAZWNjmbMv
+	 W+Cj6tSuaBrU9rwMivyW/0oXVnh9v4g9VJZfhkB7J5iSIQQiequsaTkUbfnCnohoJi5nU
+	 dpaYd+NU+jATne+dXyELAJitn1/qrpPFAeSNRNUu9BKNe/m9RXy9+jjjiTpWmBRDhXgu6
+	 Ql7acoyDYguQdClRGJ91FXQmoDHcGC8HXp42OyaJ6x3fvhCq+XIJJHsFMe8T96d1tkFTe
+	 Su6EbUGGoDeccIQahuZ9EFdD2K0n1BcCByTGS+/iSyek7lrmLuyYfZI1Y2Jt5nv2umg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796667850;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=tFF2seYTjDMAFj9WLxLFRU9oAi4Nxyfz7nP8Kll9Mik=;
-	b=GV4/EYqsAuikqWiVvvh/lpAwAN8Y+RqH6TbKBt+mqBhBFSwqlRp/NqdlgeIEifYUk2YH
-	 1N1pbzxW7EjkIyNbW1TZkDUuqLX/2LVL9iXmnPCWGS8A5PV+gAcaaCL82kMhvfjjfpigY
-	 ru9Hm60f/+OHJVnxj4zzuc8UCInxP/jOXtsg31/YtRsAcMkEEr919odSy6yEtzugO5BOY
-	 C0fi3uL7uAMJ4AljOm82TuVb7YBeFWWosSzcOCynK+52+lc5CMbGiz5HonVGMTaJNUVCl
-	 Y9pj1Mmll/Pz9tnIh3uHvT+5oSKbJ8Qybic2zJW2wSeZAnQ8dchAy6o/meE0vb7hJ/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668495;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=9/eZRq087fRipnzA50VQMvPzRLPHiQm3UTwKTDq85Rc=;
+	b=t+FMB0Y3qDdguXl44gpppHOM1Uu/N7E4irAK5XLYWr6XVzh8+vc9bpURmXmNY/HSvZ4W
+	 LJU1SgZurZ2edxNDhQB6rJrBhYPjjzdVIzuj4CEaXvialtVNnHVCjvva71WFoK22iunDk
+	 sdwprujm9XKq8wjjSAI72ANLb5YSAnipdpjFq4gIZBdkJq3VvoynT/5i3lYPFB9jGdFPD
+	 5F2OVwy+dvZ+OBHzA7hFsLxUCC03sz3Yr9R/zxGkgzcYc2X5QC2Xzgl330EncJeKijm3D
+	 BhSPsa92kbVcjJxINEqqpP2C88ou6n5cgDUJuTfrLgMUbyInD0OylOyAkgkwSonh47Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nA36Aw5n;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zNKUczKs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A28606A6A6;
-	Mon,  7 Dec 2026 18:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99778606A686
+	for <mm-commits@vger.kernel.org>; Mon,  7 Dec 2026 18:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nA36Aw5n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11F41F0093B;
-	Mon,  7 Dec 2026 18:24:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zNKUczKs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32DD61F00936;
+	Mon,  7 Dec 2026 18:34:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796667849;
-	bh=tFF2seYTjDMAFj9WLxLFRU9oAi4Nxyfz7nP8Kll9Mik=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=nA36Aw5njHMlDDVTKJ880vn/vLnSEpl7Qvv6J3CnoMcd+VwJTDoXExlWBJ7x9d59U
-	 wE8fnC34FPF40IDaTQwbPD2MvRNohkzNolFCQJM4er89ap87NRXKYl1URtV2q83BNL
-	 9fKAwjpCEtk90UrmhDhgm79QwU8+msz7fSjVGoT4=
-Date: Mon, 07 Dec 2026 10:24:09 -0800
-To: mm-commits@vger.kernel.org,yanquanmin1@huawei.com,stable@vger.kernel.org,
-	sj@kernel.org,jm5905938@gmail.com,kyuwon.cho@skku.edu,
+	d=linux-foundation.org; s=korg; t=1796668495;
+	bh=9/eZRq087fRipnzA50VQMvPzRLPHiQm3UTwKTDq85Rc=;
+	h=Date:To:From:Subject;
+	b=zNKUczKsFBhcR0o6/KV5/Lf2dxS0HvFIR2c32cy/2SIJdf5ezUX7k5TcQmhdkuzuN
+	 1GjNwP7uuaIfXCLdXZMdWH9hGhGsZxdObwspYBV+f8MIEmKUgux/bPlUKqRBcB/DLc
+	 U2V7OHKF+3wQ00gt7WtRl2yrwggkPqqE/2NNnCWM=
+Date: Mon, 07 Dec 2026 10:34:54 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,wangkefeng.wang@huawei.com,
+	vbabka@kernel.org,usama.arif@linux.dev,surenb@google.com,
+	shakeel.butt@linux.dev,pfalcato@suse.de,ljs@kernel.org,liam@infradead.org,
+	kasong@tencent.com,jannh@google.com,hughd@google.com,
+	hang.zhengyang1010@gmail.com,david@kernel.org,baolin.wang@linux.alibaba.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261207151050.88453-5-sj@kernel.org>
-References: <20261207151050.88453-5-sj@kernel.org>
-Subject: + mm-damon-paddr-prevent-address-wrap-in-stat-walks.patch added to mm-hotfixes-unstable branch
-Message-Id: <20261207182409.C11F41F0093B@smtp.kernel.org>
+Subject: [folded-merged] mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix.patch removed from -mm tree
+Message-Id: <20261207183455.32DD61F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,105 +55,239 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: mm/damon/paddr: prevent address wrap in stat walks
-has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
-     mm-damon-paddr-prevent-address-wrap-in-stat-walks.patch
+The quilt patch titled
+     Subject: mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix
+has been removed from the -mm tree.  Its filename was
+     mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-paddr-prevent-address-wrap-in-stat-walks.patch
-
-This patch will later appear in the mm-hotfixes-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because it was folded into mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry.patch
 
 ------------------------------------------------------
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-Subject: mm/damon/paddr: prevent address wrap in stat walks
-Date: Mon, 07 Dec 2026 07:10:48 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix
+Date: Sun, 06 Dec 2026 20:45:00 -0800
 
-damon_pa_stat() advances its cursor by PAGE_SIZE or the current folio
-size.  If the physical end of a region is near PHYS_ADDR_MAX, either
-addition can wrap the cursor to zero.
+look the entry up once in mincore_page(), and check its order
 
-Depending on where the wrap makes the loop restart, and on the folio
-states and sizes in the address range, the walk can repeat multiple times.
-In the worst case, it can be infinite.
+Sashiko found three problems with the second, lockless lookup in
+mincore_shmem_entry() [1]:
 
-As a result, kdamond can consume CPU and system resources indefinitely
-while accounting filter statistics.  Users cannot stop it because the
-busy kdamond does not respond to DAMON sysfs input.  Regions ending near
-PHYS_ADDR_MAX are rare in practice, but the consequence is severe.
+- The entry can be replaced between xas_load() and xas_get_order().  If an
+  order-0 swap entry is replaced by a large folio, xas_get_order() takes
+  the folio's sibling slots for the swap entry's, and mincore() looks at a
+  swap slot which is not this page's.  That slot can be another file's.
+  If it is past the end of the swap device, get_swap_device() logs "Bad
+  swap offset entry".
 
-Calculate the converted end once before the loop and saturate each advance
-at that end.
+- If the large entry is split between the two lookups, the page gets the
+  answer for the entry's first page.  That is the bug which this patch
+  fixes.
 
-Link: https://patch.msgid.link/20261207151050.88453-5-sj@kernel.org
-Fixes: c0cb9d91bf29 ("mm/damon/paddr: report filter-passed bytes back for DAMOS_STAT action")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-Signed-off-by: SJ Park <sj@kernel.org>
+- Every swapped-out shmem page is looked up twice.
+
+So look the entry up once.  mincore_get_entry() is filemap_get_entry()
+which also reads the order of a shadow or swap entry and then looks at the
+entry again.  If the entry has changed, it starts over.
+
+A lookup which runs while shmem_split_large_entry() is splitting the entry
+can still get the swap slot of another page of the same large entry,
+because the new entries hold the old swap value until the split has stored
+their own.  Closing that needs the xa_lock for every swapped-out page,
+which isn't worth it: the slot is always one of that entry's own, the next
+call gets it right, and mincore()'s answer can be stale by the time it
+returns anyway.
+
+Link: https://sashiko.dev/#/patchset/20261206042154.2023282-1-hang.zhengyang1010@gmail.com?part=1 [1]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: SJ Park <sj@kernel.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Quanmin Yan <yanquanmin1@huawei.com>
-Cc: Aveline Noir <jm5905938@gmail.com>
-Cc: <stable@vger.kernel.org>
+Cc: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Kefeng Wang <wangkefeng.wang@huawei.com>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Matthew Wilcox <willy@infradead.org>
+---
+Not compiled and not tested.  It applies on top of
+mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry.patch.
 
- mm/damon/paddr.c |   13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+One window is left.  shmem_split_large_entry() splits the entry with
+xas_try_split() and then stores the new swap values, so for a moment the
+new entries all hold the old value.  A lockless lookup at that moment gets
+the slot of another page of the same large entry.  It is always one of
+that entry's own slots.  Only the xa_lock would close this.
 
---- a/mm/damon/paddr.c~mm-damon-paddr-prevent-address-wrap-in-stat-walks
-+++ a/mm/damon/paddr.c
-@@ -402,23 +402,28 @@ static unsigned long damon_pa_stat(struc
- 		unsigned long addr_unit, struct damos *s,
- 		unsigned long *sz_filter_passed)
- {
--	phys_addr_t addr;
-+	phys_addr_t addr, end;
-+	unsigned long size;
- 	struct folio *folio = NULL;
+shmem_confirm_swap() and shmem_swapin_range() read the order in the same
+way and are not changed here.
+
+FOR THE TESTING CHAT
+
+Kernel: mm-new with this patch.  CONFIG_THP_SWAP=y, CONFIG_ZRAM=y,
+CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y, CONFIG_ZSWAP off, swap on zram
+only, as for the run of the four patches.
+
+1. tools/testing/selftests/mincore/mincore_selftest as root: all six tests
+   pass, and check_tmpfs_huge_swapped does not skip.
+
+2. If the hook of the earlier run can be reused: replace an order-0 swap
+   entry by an order-5 folio between xas_load() and xas_get_order() in
+   mincore_get_entry().  The lookup must start over, mincore() must give
+   the answer for the folio, and dmesg must not have "Bad swap offset
+   entry".
+
+Control: the same kernel without this patch and without
+mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry.patch.
+check_tmpfs_huge_swapped fails there.
+
+ mm/mincore.c |   62 ++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 39 insertions(+), 23 deletions(-)
+
+--- a/mm/mincore.c~mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix
++++ a/mm/mincore.c
+@@ -86,33 +86,44 @@ static unsigned char mincore_swap(swp_en
+ }
  
- 	if (!damos_ops_has_filter(s))
+ /*
+- * A large shmem swap entry holds the swap slot of its first index. If the
+- * entry at @index is still @radswap, return the slot of @index in it;
+- * otherwise return the slot @radswap holds.
++ * filemap_get_entry(), which also returns the order of a shadow or swap
++ * entry in @order.
+  */
+-static swp_entry_t mincore_shmem_entry(struct address_space *mapping,
+-				       pgoff_t index, void *radswap)
++static void *mincore_get_entry(struct address_space *mapping, pgoff_t index,
++			       int *order)
+ {
+-	swp_entry_t entry = radix_to_swp_entry(radswap);
+ 	XA_STATE(xas, &mapping->i_pages, index);
+-	int order = 0;
+-	void *cur;
+-
+-	if (!softleaf_is_swap(entry))
+-		return entry;
++	struct folio *folio;
+ 
+ 	rcu_read_lock();
+-	do {
+-		cur = xas_load(&xas);
+-		if (cur == radswap)
+-			order = xas_get_order(&xas);
+-	} while (xas_retry(&xas, cur));
++repeat:
++	xas_reset(&xas);
++	folio = xas_load(&xas);
++	if (xas_retry(&xas, folio))
++		goto repeat;
++	if (!folio)
++		goto out;
++
++	if (xa_is_value(folio)) {
++		*order = xas_get_order(&xas);
++		/* The entry can be replaced under us: look at it again */
++		smp_rmb();
++		if (xas_reload(&xas) != folio)
++			goto repeat;
++		goto out;
++	}
++
++	if (!folio_try_get(folio))
++		goto repeat;
++
++	if (unlikely(folio != xas_reload(&xas))) {
++		folio_put(folio);
++		goto repeat;
++	}
++out:
+ 	rcu_read_unlock();
+ 
+-	if (order)
+-		entry = swp_entry(swp_type(entry), swp_offset(entry) +
+-				  index - round_down(index, 1 << order));
+-	return entry;
++	return folio;
+ }
+ 
+ /*
+@@ -125,6 +136,8 @@ static unsigned char mincore_page(struct
+ {
+ 	unsigned char present;
+ 	struct folio *folio;
++	swp_entry_t entry;
++	int order = 0;
+ 
+ 	/*
+ 	 * When tmpfs swaps out a page from a file, any process mapping that
+@@ -132,15 +145,18 @@ static unsigned char mincore_page(struct
+ 	 * any other file mapping (ie. marked !present and faulted in with
+ 	 * tmpfs's .fault). So swapped out tmpfs mappings are tested here.
+ 	 */
+-	folio = filemap_get_entry(mapping, index);
++	folio = mincore_get_entry(mapping, index, &order);
+ 	if (!folio)
  		return 0;
  
- 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
--	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
-+	end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	while (addr < end) {
- 		folio = damon_get_folio(PHYS_PFN(addr));
- 		if (damon_pa_invalid_damos_folio(folio, s)) {
--			addr += PAGE_SIZE;
-+			size = PAGE_SIZE;
-+			addr = size < end - addr ? addr + size : end;
- 			continue;
- 		}
- 
- 		if (!damos_pa_filter_out(s, folio))
- 			*sz_filter_passed += folio_size(folio) / addr_unit;
--		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
-+		addr = PFN_PHYS(folio_pfn(folio));
-+		size = folio_size(folio);
-+		addr = size < end - addr ? addr + size : end;
- 		folio_put(folio);
+ 	if (xa_is_value(folio)) {
+ 		if (!shmem_mapping(mapping))
+ 			return 0;
+-		return mincore_swap(mincore_shmem_entry(mapping, index, folio),
+-				    true);
++		/* A large swap entry holds the swap slot of its first page */
++		entry = radix_to_swp_entry(folio);
++		if (order && softleaf_is_swap(entry))
++			entry.val += index - round_down(index, 1UL << order);
++		return mincore_swap(entry, true);
  	}
- 	s->last_applied = folio;
+ 	present = folio_test_uptodate(folio);
+ 	folio_put(folio);
 _
 
-Patches currently in -mm which might be from kyuwon.cho@skku.edu are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-mm-damon-paddr-prevent-address-wrap-in-pageout-walks.patch
-mm-damon-paddr-prevent-address-wrap-in-lru-action-walks.patch
-mm-damon-paddr-prevent-address-wrap-in-migration-walks.patch
-mm-damon-paddr-prevent-address-wrap-in-stat-walks.patch
+kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
+selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
+selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
+lib-test_xarray-check-unused-spare-node-after-range-creation.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
+selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
+selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
+selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
+selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix.patch
+selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
+selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
+selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
+selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
+selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
+selftests-mm-test-mlock-and-munlock-range-normalisation-fix.patch
+selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
+selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix.patch
+lib-test_hmm-serialize-chunk-removal-with-migration.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
+hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit-fix.patch
+mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+selftests-mincore-test-swapped-out-large-tmpfs-folios.patch
+selftests-mm-test-madv_willneed-on-a-swapped-out-large-tmpfs-folio.patch
+mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry.patch
+mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry.patch
+mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry-fix.patch
+ipc-msg-clamp-negative-msg_info-usage-counts.patch
+squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
+ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
+selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
+lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
+nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
+percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
