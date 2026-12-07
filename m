@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796594135;
-	b=tZfSElnixt7xckC6m96T61pvRcr3TkG7YFx8626dX7hu2fPTKC9EAtOB48F/j4fxzg9e
-	 PIMEYL2wX8Llx88RKFaQZt2m2lWaLTG79QzDXQG78NeiyBCCUnTIoE/z+5hlWsY7VTutf
-	 5oMaMinaOVhCJ/tCGpMJ9/cuRiMvOs1k0lVgFdtHz2sl5DLafSNXTJTLEfYozyIkYlCej
-	 PqgO4LRqbtVF7jR/cWKC30NcycWmaCCdm3YbUMe2sU42H1htSx4XMJKGd7iHhK30OClUL
-	 wZU6sJTMV2YQlooYJBGcGU5OZhRVsKmI/aPfsDaSxDxnHrTws2E6KTn/nrnvH5z4UGg==
+	t=1796605947;
+	b=wx2dzGE7KsOILJELuAdHSm0rMDRAdPIOacRLfbPj0eDwU2i/W2aAPs4JZ5PGCh0MQEdJ
+	 NBhlemN/PlGas6lsrW9rL5zYIDQCPXBuCQtMTMnKxm2FwbZ9OxNFmVYozSJzlJKMdiQjZ
+	 QrPLHZBPI/eZvKghGBEeV2e/2ErTfxx5GMv+htW7PpZDeaqC0uSAtV8FUtBPWAnyB+N7g
+	 K1N6ObWoTbJWJModJT+XXo6JTblAbRRnS2Ilfhd0kBEcrTbaddd2IZa+cRHF8YMKR8Ykk
+	 VA0RDt68hdpttKWtdoAGVJfYikS2V3Y/9B98f5CDM5xyElkI/pnUQaUrQ+cTe65JzyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796594135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796605947;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=okB6RkaBekkcHwS3hUarW6yxQ5qM3q4jftt3BPWf5mY=;
-	b=cIAEjdTdIOH3Q70WPHdYZJ0NCTIWexHcDKE3pJ1O31+Derx4hapnE/45DropHB4DsVyA
-	 uGV1RTWOq3azG2YHpliihEV2D7j8axXdoFgkr3kRi0FG/ja9OmXuukrL2D6sUXjewf80l
-	 eEQ5hJO467SdtIlTXi8RsJrEJNV0MYxrEbgRPIqPBufdiU7P2JU/VJZt3mFxv0LAMhw7n
-	 0e8kZ3la3LMqx4+jtRM9nN1QNkotbcRXDqAFdne9ps+UnCYRUTaIfhdKDNFEwFzoV8WCa
-	 gVqVMekz1w+tEOblWLPeJNf73w0QCIqjTH6dyP2hOz4hE8PSgo9k/HZQB1K7eTq9/xQ==
+	bh=a+kml9h0QdsNV3ny1K+BUTT9urigvVDN0GFKCSTi2nE=;
+	b=e+ofg5EcL1TEGwnPCKW2FvcYAQGYCCOotMFmH876PW2elS64cXYArUKfXV7iT/JPESwa
+	 DfUCkk7v6SNbdsycd7Rz4MIUVaQ6Uj5quvIvSDdcO/hKMGPBeX4J3W+k7hS8t65acJfj1
+	 ohgdxwjzZnmZYhZwddoj0DbHPRHJHwt77J7DgrdTIOLs4VXISzukn+Ktit8kT7ZhPXliQ
+	 fpxzVS/+nZbqTubQhflBNV9trMAoIu5sbp+0mk6qxelGJieyA3XEtJm5hkdxnACOucr2I
+	 EH+bAbNprvQ7AE7SD2bE2SqEVRFOIjgcu/LgYMhvpMaQTcVHA7Ew42F0/cv0f61pNcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MqbDd1zl;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Xb4OstWg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16E0606A330
-	for <mm-commits@vger.kernel.org>; Sun,  6 Dec 2026 21:55:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725EB606A31F
+	for <mm-commits@vger.kernel.org>; Mon,  7 Dec 2026 01:12:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MqbDd1zl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA9C1F0093B;
-	Sun,  6 Dec 2026 21:55:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Xb4OstWg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D8D31F0093B;
+	Mon,  7 Dec 2026 01:12:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796594134;
-	bh=okB6RkaBekkcHwS3hUarW6yxQ5qM3q4jftt3BPWf5mY=;
+	d=linux-foundation.org; s=korg; t=1796605947;
+	bh=a+kml9h0QdsNV3ny1K+BUTT9urigvVDN0GFKCSTi2nE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=MqbDd1zlAuc30G2Ye+KaXeZHZLg74PrR3YlI9uNIhzauTF4toAc2CnBDsbf8RnhSh
-	 Gr9GJ4oA73q+xFhM98odhFRdxcWlKhIsarl/TR4vmyuJWKH9A0kWaTacZ5wrVn6Cm4
-	 U2mvSPRgSUmBr6qTSKUdm9EEMw3z7cPRL/FhhLR4=
-Date: Sun, 06 Dec 2026 13:55:34 -0800
-To: mm-commits@vger.kernel.org,willy@infradead.org,jack@suse.cz,
-	1045704958@qq.com,akpm@linux-foundation.org
+	b=Xb4OstWg27oEUED2zlfyHsTjbo78t3nM3CjuQCRL4p3xZZLwEAgd/scbkNXEYppuo
+	 Jd4OmSDwA5cTlhNc/vh4cAn2lh/1zSC3RJ+y4mONjq8JDKTlguBBn/XJqr5nIYNaNj
+	 tMXdHyBz2zAIlO4L2buAb2EXcj0igDCvOlWVjJRE=
+Date: Sun, 06 Dec 2026 17:12:26 -0800
+To: mm-commits@vger.kernel.org,njavali@marvell.com,mkp@kernel.org,
+	james.bottomley@hansenpartnership.com,gr-qlogic-storage-upstream@marvell.com,
+	jun930436@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <tencent_8B77365D820A03A16DF87AB48716BB531C07@qq.com>
-References: <tencent_8B77365D820A03A16DF87AB48716BB531C07@qq.com>
-Subject: + mm-page-writeback-avoid-32-bit-truncation-of-balanced_dirty_ratelimit.patch added to mm-unstable branch
-Message-Id: <20261206215534.AAA9C1F0093B@smtp.kernel.org>
+In-Reply-To: <20261205230723.96179-2-jun930436@gmail.com>
+References: <20261205230723.96179-2-jun930436@gmail.com>
+Subject: + lib-btree-fix-btree_remove-of-a-key-0-that-is-not-in-the-tree.patch added to mm-nonmm-unstable branch
+Message-Id: <20261207011227.3D8D31F0093B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,14 +56,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/page-writeback: avoid 32-bit truncation of balanced_dirty_ratelimit
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-page-writeback-avoid-32-bit-truncation-of-balanced_dirty_ratelimit.patch
+     Subject: lib/btree: fix btree_remove() of a key 0 that is not in the tree
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     lib-btree-fix-btree_remove-of-a-key-0-that-is-not-in-the-tree.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-page-writeback-avoid-32-bit-truncation-of-balanced_dirty_ratelimit.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-btree-fix-btree_remove-of-a-key-0-that-is-not-in-the-tree.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -78,74 +79,72 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Jingyi Sun <1045704958@qq.com>
-Subject: mm/page-writeback: avoid 32-bit truncation of balanced_dirty_ratelimit
-Date: Sun,  6 Dec 2026 19:38:00 +0800
+From: Jyun-An Chen <jun930436@gmail.com>
+Subject: lib/btree: fix btree_remove() of a key 0 that is not in the tree
+Date: Sun, 06 Dec 2026 07:07:22 +0800
 
-In wb_update_dirty_ratelimit(), balanced_dirty_ratelimit is computed with
-div_u64() and then clamped to write_bw:
+Patch series "lib/btree: fix two bugs with key 0".
 
-	balanced_dirty_ratelimit = div_u64((u64)task_ratelimit * write_bw,
-					   dirty_rate | 1);
-	if (unlikely(balanced_dirty_ratelimit > write_bw))
-		balanced_dirty_ratelimit = write_bw;
+Unused slots in a lib/btree node hold key 0, and inner node keys can
+be lowered to 0, so key 0 is not handled correctly in two places.
+Patch 1 fixes btree_remove() of a key 0 that is not in the tree, which
+drops another entry from the tree and can write in front of the node.
+Patch 2 fixes btree_get_prev() wrapping around below key 0, which makes
+a btree_for_each_safe*() loop never terminate.
 
-Because balanced_dirty_ratelimit is unsigned long, on 32-bit architectures
-the 64-bit quotient is silently truncated to 32 bits before the comparison
-against write_bw.  The expected impact is that buffered writers on 32-bit
-can be throttled slightly too hard for about a second, which is very
-rare".
+The only in-tree user of lib/btree is qla2xxx, and I could not find a
+path there that hits either bug, so this is not known to fix a problem
+that users see today.  Key 0 is a valid key, though, and these fixes
+keep a future user of the library from running into them.
 
-When write bandwidth is moderately high and dirty_rate is small during an
-estimation interval (e.g.  dirty_rate == 0, making the divisor 1),
-(u64)task_ratelimit * write_bw can exceed 2^32 (starting around 181 MiB/s
-with pos_ratio == 2.0 or 256 MiB/s with pos_ratio == 1.0 on 4 KiB pages). 
-If the truncated 32-bit result wraps below write_bw, it bypasses the clamp
-and stores an erroneously small value (or zero) in
-wb->balanced_dirty_ratelimit, distorting wb->dirty_ratelimit updates.
 
-This was verified on QEMU ARM32 (virt, cortex-a15): with write_bw = 131072
-pages/s (512 MiB/s), task_ratelimit = 131072, and dirty_rate = 0,
-balanced_dirty_ratelimit wrapped to 0 instead of being clamped to 131072;
-with write_bw = 200000 and task_ratelimit = 21475, it wrapped to 32704
-instead of 200000.
+This patch (of 2):
 
-Clamp the u64 quotient against write_bw with min_t(u64, ...) before
-assigning it to balanced_dirty_ratelimit.
+Unused slots in a btree node hold key 0 and a NULL value.  When
+btree_remove() is called for key 0 and the tree does not contain it,
+getpos() stops at the first unused slot of the leaf (pos == fill), and
+keycmp() reports a match.  btree_remove_level() then removes that slot:
+nothing is shifted, and clearpair(geo, node, fill - 1) wipes the
+smallest real entry of the leaf, which is dropped from the tree without
+its value being returned to the caller.  If the leaf is the empty root
+node left behind after the last entry was removed, fill is 0 and
+clearpair() writes in front of the node.  If the leaf is full, pos is
+geo->no_pairs and keycmp() reads a value slot as if it were a key.
 
-Link: https://patch.msgid.link/tencent_8B77365D820A03A16DF87AB48716BB531C07@qq.com
-Fixes: be3ffa276446 ("writeback: dirty rate control")
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
+For example, with keys 1..5 in a btree32, btree_remove() of key 0
+returns NULL, and afterwards btree_lookup() of key 1 returns NULL too.
+
+Treat pos == fill as a miss.
+
+Link: https://lore.kernel.org/20261205230723.96179-1-jun930436@gmail.com
+Link: https://patch.msgid.link/20261205230723.96179-2-jun930436@gmail.com
+Fixes: 5db53f3e80de ("[LogFS] add new flash file system")
+Signed-off-by: Jyun-An Chen <jun930436@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: James Bottomley <james.bottomley@hansenpartnership.com>
+Cc: Martin K. Petersen <mkp@kernel.org>
+Cc: Nilesh Javali <njavali@marvell.com>
+Cc: QLOGIC ML <gr-qlogic-storage-upstream@marvell.com>
 
- mm/page-writeback.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ lib/btree.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/page-writeback.c~mm-page-writeback-avoid-32-bit-truncation-of-balanced_dirty_ratelimit
-+++ a/mm/page-writeback.c
-@@ -1380,13 +1380,13 @@ static void wb_update_dirty_ratelimit(st
- 	 * the dirty count meet the setpoint, but also where the slope of
- 	 * pos_ratio is most flat and hence task_ratelimit is least fluctuated.
- 	 */
--	balanced_dirty_ratelimit = div_u64((u64)task_ratelimit * write_bw,
--					   dirty_rate | 1);
- 	/*
- 	 * balanced_dirty_ratelimit ~= (write_bw / N) <= write_bw
- 	 */
--	if (unlikely(balanced_dirty_ratelimit > write_bw))
--		balanced_dirty_ratelimit = write_bw;
-+	balanced_dirty_ratelimit = min_t(u64,
-+					 div_u64((u64)task_ratelimit * write_bw,
-+						 dirty_rate | 1),
-+					 write_bw);
+--- a/lib/btree.c~lib-btree-fix-btree_remove-of-a-key-0-that-is-not-in-the-tree
++++ a/lib/btree.c
+@@ -600,7 +600,7 @@ static void *btree_remove_level(struct b
+ 	node = find_level(head, geo, key, level);
+ 	pos = getpos(geo, node, key);
+ 	fill = getfill(geo, node, pos);
+-	if ((level == 1) && (keycmp(geo, node, pos, key) != 0))
++	if (level == 1 && (pos == fill || keycmp(geo, node, pos, key) != 0))
+ 		return NULL;
+ 	ret = bval(geo, node, pos);
  
- 	/*
- 	 * We could safely do this and return immediately:
 _
 
-Patches currently in -mm which might be from 1045704958@qq.com are
+Patches currently in -mm which might be from jun930436@gmail.com are
 
-mm-page-writeback-avoid-32-bit-truncation-of-balanced_dirty_ratelimit.patch
+lib-list_sort-drop-stale-reference-to-plug_ctx_cmp.patch
+lib-btree-fix-btree_remove-of-a-key-0-that-is-not-in-the-tree.patch
+lib-btree-stop-btree_get_prev-from-wrapping-around-below-key-0.patch
 
