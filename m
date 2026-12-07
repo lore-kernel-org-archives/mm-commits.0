@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671832;
-	b=NMXazRjp5wH7W3U9NyrUnvZvphUKFI+JXMUedqlZkqrCj1duRkBCnVPnHRN4/u5DhOXB
-	 s7YayrSWQeiVaARkFF3cg/YRo0chUKAPI8n99/h69m6c2ugtJr8h5tVpJuXUDRlmSq5rC
-	 Fgoyb6a1zgmC/0i+zVGPLuicwH7KtqmgFYvvDOX0OFJ3Ado633bvTl0Jzp8m2KoYI4spf
-	 WwJjL4jS1xDiTft1w2pnoi6Q1Gx2GEwkAqdgS2Tv+x5oIcyesWvGZanTlO82YeY3MuBBi
-	 wZ0VmVZoUp/UvkRvxo1e4ePEiiGkewLRt377+/sl5TIsRZmSSldrS5uYDWzDnB7h2hQ==
+	t=1796671998;
+	b=SLR3W78ZDWRc+ZbcIxNCSxDmHDAiAvtXQGw+Q0WwKsmyIts6WbFELqsL8f8u/8iWtc7s
+	 8rvVDUifbNbuwb1fiqreLOqSsaLwr7BdmyzX9rT1GPsc6OuDlAtntx+IuFSkRGKJURk9m
+	 7p24RJGB48yfDuO/Ml9agE/sa/NYX+MddvmbSRjXH8t3cqMK8cK2blL5D9H9Ns5QeKp2v
+	 uraYcw/YWgxzDgBQPTAn17RL1U8dPh4p4XFrfR+Zy5/uro20QvzeHNYXYHwK550kAloQQ
+	 sjcIRv0nad4+W1R32/bzwpnuuZdmnULHxNtoargFJqZ+d44XYu06wPjdgkFDejxu8tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671998;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:From:To:References:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=JBrpHz7hKpMp37H7Ji2DgnNAi2A0ED2fz02S5+fWxs0=;
-	b=kaZFVxmhijzEmhO/izEkkphYXxqMozDTKMHTcX9OI7/WbOucHgIi1q6DWtzWFkugPEgm
-	 G4DU2euLgbb5nkDPSYA4zujavgnuKAemzaPXJCVV6lAW1ycc7LkLotwbEnGFokdqTZjOT
-	 Tg2wpIkbNjLIMh6Y7VFqPe2aF9PkvY/QnsVJpFEgfHohgzXqjFeJdqzPiaz9HyNjQLI9T
-	 hc0PTJxSX1dzRXs1Aps9JdltebdDZfnwvhIqhEKgDXzzaKicGHV/2xEf2uNk4r/pUt0yU
-	 8r4CVRikuoZt491ER8yjmQeluGYCJytsWtfHEpOAcelcw9zklDOG4MLiNA5h8v5cOsw==
+	bh=4VPNCvr1tZdUyZuhKscaRyUnFMHuO89noE9F4TO4RIU=;
+	b=3uSsSVTeYu09uqghVcjQVrzkZUZTHJ5Woy/qkottYvTpNMBvinGDu/4vLy+XqFoUpI93
+	 ot9oJX+DGJmZBB7Uy2DtkdrXpcYLZEsV47VQ2VRLzCdnHukToMWPOLHJnDnZHl23dmAGc
+	 gIgNNYdIti+FUTQG3BN+c7CuP8UBzgM+FYoouYKFp2n6fsVsw/blx6zUZ3kvLW7dI+KPT
+	 ojUobil4daqqBrb+OsSGznNOx2KV0llSxddiJq8OdWAp+T1xiJBYYdAkrnyt0dML9X4EQ
+	 Es7L1joVF5yJrX3NwCTSgXYC0kAEo/ZRuEyFoFDaFd8ndTVi0idawg8MwYU/MklRxDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cmzEXXc/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUlO6Tb9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C99C606A31C
-	for <mm-commits@vger.kernel.org>; Mon,  7 Dec 2026 19:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C50606A31C
+	for <mm-commits@vger.kernel.org>; Mon,  7 Dec 2026 19:33:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cmzEXXc/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A7F71F00936;
-	Mon,  7 Dec 2026 19:30:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUlO6Tb9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 376221F0093B;
+	Mon,  7 Dec 2026 19:33:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671831;
-	bh=JBrpHz7hKpMp37H7Ji2DgnNAi2A0ED2fz02S5+fWxs0=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=cmzEXXc/+jtPKCc+hWsFba0/0tqlY1JNnHhZ0+55eeXFvA43M/eeRmcPqgynwSMAP
-	 R9f3dT+6NX/CVxUGBfWxadYiLt+wr/ZlH92hAJ/rsIy8L68lBpqLJV+pQqP5rvIBMz
-	 zQjXz5BqFGzu4UmFsqK8VETG9rCsydOLuXsd6ypP2mWbjjIUlGC3uLtw9gJITGDHVB
-	 dxzqIY0HxsN8P7i70V4AJws1CULydiOOgaoCZw2iDeUoPp8WqtfyYwbuARI49e0tVx
-	 Zi5nZrUvceoa9i9wi/sO3N5+09v+wKY03fAb8jnH8NMZyZlTmGdgXccFiA/RfQ3q4X
-	 SlDENp/vmcQMw==
-Message-ID: <8b5bf041-e580-4942-a477-09822f54ea4a@kernel.org>
-Date: Mon, 7 Dec 2026 20:30:26 +0100
+	s=k20260515; t=1796671997;
+	bh=4VPNCvr1tZdUyZuhKscaRyUnFMHuO89noE9F4TO4RIU=;
+	h=Date:Subject:From:To:References:In-Reply-To;
+	b=EUlO6Tb9XmvDmk2oRZ1eIdtbu89HdLmr42LdfLYl8PgoPedkeST/+lDKnaxCvyTob
+	 qyv7nwh3YXgZa6jV7jLx6Zm5nt/FHf+EiyORofg+7YTJhD+8JNUbrCdtR+N/Br+zx1
+	 N/ZyOxlxaJJfc2SmCJeZfmDXRBrj8iWL/Tf1ea320uXfP9A5JBdyVNArjrQ9uYno+2
+	 EpkOTbeNUJp4/Mik96tIuGEY74HKz/fL6DqKbP1PLiJjGbagSrZtz2bs1nGmXL3/FE
+	 jXib5pISQs/yMQGH1eiLVjVUCrL+Vi3pqqNKrREGZrDNo0THuMvpBvLMnu/CMNgtog
+	 8EkvlCslwFFhg==
+Message-ID: <f49d1d2e-3b9c-44bc-a3d8-03aa0595faf1@kernel.org>
+Date: Mon, 7 Dec 2026 20:33:13 +0100
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,11 +55,12 @@ User-Agent: Mozilla Thunderbird
 Subject: Re: +
  mm-userfaultfd-store-the-childs-new-uffd-context-in-the-wait-queue-entry.patch
  added to mm-new branch
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>, mm-commits@vger.kernel.org,
  rppt@kernel.org, peterx@redhat.com, azpijr@gmail.com, tz2294@columbia.edu,
  Linus Torvalds <torvalds@linux-foundation.org>
 References: <20261101024557.3C3DF1F000C1@smtp.kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+ <8b5bf041-e580-4942-a477-09822f54ea4a@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
  xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
@@ -105,113 +106,118 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261101024557.3C3DF1F000C1@smtp.kernel.org>
+In-Reply-To: <8b5bf041-e580-4942-a477-09822f54ea4a@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/1/26 03:45, Andrew Morton wrote:
-> The patch titled
->      Subject: mm/userfaultfd: store the child's new uffd context in the wait queue entry
-> has been added to the -mm mm-new branch.  Its filename is
->      mm-userfaultfd-store-the-childs-new-uffd-context-in-the-wait-queue-entry.patch
+On 12/7/26 20:30, David Hildenbrand (Arm) wrote:
+> On 11/1/26 03:45, Andrew Morton wrote:
+>> The patch titled
+>>      Subject: mm/userfaultfd: store the child's new uffd context in the wait queue entry
+>> has been added to the -mm mm-new branch.  Its filename is
+>>      mm-userfaultfd-store-the-childs-new-uffd-context-in-the-wait-queue-entry.patch
+>>
+>> This patch will shortly appear at
+>>      https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-userfaultfd-store-the-childs-new-uffd-context-in-the-wait-queue-entry.patch
+>>
+>> This patch will later appear in the mm-new branch at
+>>     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+>>
+>> Note, mm-new is a provisional staging ground for work-in-progress
+>> patches, and acceptance into mm-new is a notification for others take
+>> notice and to finish up reviews.  Please do not hesitate to respond to
+>> review feedback and post updated versions to replace or incrementally
+>> fixup patches in mm-new.
+>>
+>> The mm-new branch of mm.git is not included in linux-next
+>>
+>> If a few days of testing in mm-new is successful, the patch will me moved
+>> into mm.git's mm-unstable branch, which is included in linux-next
+>>
+>> Before you just go and hit "reply", please:
+>>    a) Consider who else should be cc'ed
+>>    b) Prefer to cc a suitable mailing list as well
+>>    c) Ideally: find the original patch on the mailing list and do a
+>>       reply-to-all to that, adding suitable additional cc's
+>>
+>> *** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+>>
+>> The -mm tree is included into linux-next via various
+>> branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+>> and is updated there most days
+>>
+>> ------------------------------------------------------
+>> From: Tal Zussman <tz2294@columbia.edu>
+>> Subject: mm/userfaultfd: store the child's new uffd context in the wait queue entry
+>> Date: Sat, 31 Oct 2026 11:47:48 -0400
+>>
+>> A UFFD_EVENT_FORK message cannot carry the child's fd when it is queued,
+>> because the fd has to be installed in the fd table of whichever task reads
+>> the event.  The forking task has to hand the reader the new context
+>> itself.  It does that by casting the child's userfaultfd_ctx pointer into
+>> the arg.reserved.reserved1 field of the UAPI struct uffd_msg, which the
+>> readers cast back.
+>>
+>> That temporarily puts a kernel pointer in a struct that is copied to
+>> userspace, and results in ugly casts when passing the uffd context around.
+>> While resolve_userfault_fork() currently zeroes reserved1 before it is
+>> exposed to userspace, this unnecessarily risks leaking a kernel pointer to
+>> userspace if future modifications are buggy.
+>>
+>> Store the fork_ctx pointer in struct userfaultfd_wait_queue instead, which
+>> is kernel-internal and passed around anyway.  The casts and the zeroing go
+>> away, at the (negligible) cost of 8 more bytes on the stack.
+>>
+>> No functional change.
+>>
+>> Link: https://lore.kernel.org/20261031-uffd-fork-ctx-v1-1-a837fd576ffc@columbia.edu
+>> Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+>> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+>> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+>> Cc: Mike Rapoport <rppt@kernel.org>
+>> Cc: Peter Xu <peterx@redhat.com>
+>> ---
+>>
+>>  mm/userfaultfd.c |   19 ++++++-------------
+>>  1 file changed, 6 insertions(+), 13 deletions(-)
+>>
+>> --- a/mm/userfaultfd.c~mm-userfaultfd-store-the-childs-new-uffd-context-in-the-wait-queue-entry
+>> +++ a/mm/userfaultfd.c
+>> @@ -2443,6 +2443,8 @@ struct userfaultfd_wait_queue {
+>>  	struct uffd_msg msg;
+>>  	wait_queue_entry_t wq;
+>>  	struct userfaultfd_ctx *ctx;
+>> +	/* UFFD_EVENT_FORK: the context created for the child */
+>> +	struct userfaultfd_ctx *fork_ctx;
+>>  	bool waken;
 > 
-> This patch will shortly appear at
->      https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-userfaultfd-store-the-childs-new-uffd-context-in-the-wait-queue-entry.patch
+> Doing the mm-next merge today ...
 > 
-> This patch will later appear in the mm-new branch at
->     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+> There is now a contextual conflict with Linus' tree after
 > 
-> Note, mm-new is a provisional staging ground for work-in-progress
-> patches, and acceptance into mm-new is a notification for others take
-> notice and to finish up reviews.  Please do not hesitate to respond to
-> review feedback and post updated versions to replace or incrementally
-> fixup patches in mm-new.
+> commit 266bb18a180c86e80a4f9fcccbb91cb3b15d1fa2
+> Author: Lai Jiangshan <jiangshan.ljs@antgroup.com>
+> Date:   Mon Dec 7 23:13:59 2026 +0800
 > 
-> The mm-new branch of mm.git is not included in linux-next
+>     userfaultfd: remove the unused waken flag
 > 
-> If a few days of testing in mm-new is successful, the patch will me moved
-> into mm.git's mm-unstable branch, which is included in linux-next
+>     Commit f9bf352224d7 ("userfaultfd: simplify fault handling") removed the
+>     loop that checked waken to decide whether to sleep again.
 > 
-> Before you just go and hit "reply", please:
->    a) Consider who else should be cc'ed
->    b) Prefer to cc a suitable mailing list as well
->    c) Ideally: find the original patch on the mailing list and do a
->       reply-to-all to that, adding suitable additional cc's
+>     handle_userfault() now schedules at most once and returns VM_FAULT_RETRY
+>     so the caller can recheck the fault.
 > 
-> *** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+>     That left only the initialization and the store in the wake function.
+>     Remove the flag, both stores and the comment about ordering the store
+>     before the wakeup.
 > 
-> The -mm tree is included into linux-next via various
-> branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-> and is updated there most days
 > 
-> ------------------------------------------------------
-> From: Tal Zussman <tz2294@columbia.edu>
-> Subject: mm/userfaultfd: store the child's new uffd context in the wait queue entry
-> Date: Sat, 31 Oct 2026 11:47:48 -0400
-> 
-> A UFFD_EVENT_FORK message cannot carry the child's fd when it is queued,
-> because the fd has to be installed in the fd table of whichever task reads
-> the event.  The forking task has to hand the reader the new context
-> itself.  It does that by casting the child's userfaultfd_ctx pointer into
-> the arg.reserved.reserved1 field of the UAPI struct uffd_msg, which the
-> readers cast back.
-> 
-> That temporarily puts a kernel pointer in a struct that is copied to
-> userspace, and results in ugly casts when passing the uffd context around.
-> While resolve_userfault_fork() currently zeroes reserved1 before it is
-> exposed to userspace, this unnecessarily risks leaking a kernel pointer to
-> userspace if future modifications are buggy.
-> 
-> Store the fork_ctx pointer in struct userfaultfd_wait_queue instead, which
-> is kernel-internal and passed around anyway.  The casts and the zeroing go
-> away, at the (negligible) cost of 8 more bytes on the stack.
-> 
-> No functional change.
-> 
-> Link: https://lore.kernel.org/20261031-uffd-fork-ctx-v1-1-a837fd576ffc@columbia.edu
-> Signed-off-by: Tal Zussman <tz2294@columbia.edu>
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Cc: Peter Xu <peterx@redhat.com>
-> ---
-> 
->  mm/userfaultfd.c |   19 ++++++-------------
->  1 file changed, 6 insertions(+), 13 deletions(-)
-> 
-> --- a/mm/userfaultfd.c~mm-userfaultfd-store-the-childs-new-uffd-context-in-the-wait-queue-entry
-> +++ a/mm/userfaultfd.c
-> @@ -2443,6 +2443,8 @@ struct userfaultfd_wait_queue {
->  	struct uffd_msg msg;
->  	wait_queue_entry_t wq;
->  	struct userfaultfd_ctx *ctx;
-> +	/* UFFD_EVENT_FORK: the context created for the child */
-> +	struct userfaultfd_ctx *fork_ctx;
->  	bool waken;
+> No idea why that was taken through Linus' tree instead of the MM tree but I'm
+> sure there is a good reason ;)
 
-Doing the mm-next merge today ...
+Apparently just "obvious cleanup".
 
-There is now a contextual conflict with Linus' tree after
-
-commit 266bb18a180c86e80a4f9fcccbb91cb3b15d1fa2
-Author: Lai Jiangshan <jiangshan.ljs@antgroup.com>
-Date:   Mon Dec 7 23:13:59 2026 +0800
-
-    userfaultfd: remove the unused waken flag
-
-    Commit f9bf352224d7 ("userfaultfd: simplify fault handling") removed the
-    loop that checked waken to decide whether to sleep again.
-
-    handle_userfault() now schedules at most once and returns VM_FAULT_RETRY
-    so the caller can recheck the fault.
-
-    That left only the initialization and the store in the wake function.
-    Remove the flag, both stores and the comment about ordering the store
-    before the wakeup.
-
-
-No idea why that was taken through Linus' tree instead of the MM tree but I'm
-sure there is a good reason ;)
+https://lore.kernel.org/all/CAHk-=wit5VjmspAG3LF5GVnUd1uPnsir=OYUB=Rz68iY_ysO_A@mail.gmail.com/
 
 -- 
 Cheers,
