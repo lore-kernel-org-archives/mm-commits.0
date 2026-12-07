@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668495;
-	b=UTj7EVsHOJDAWVkpKCFkJYuHyBkHSfEUiuNINHlWX58hf4GU1K6cO6/9qyQAZWNjmbMv
-	 W+Cj6tSuaBrU9rwMivyW/0oXVnh9v4g9VJZfhkB7J5iSIQQiequsaTkUbfnCnohoJi5nU
-	 dpaYd+NU+jATne+dXyELAJitn1/qrpPFAeSNRNUu9BKNe/m9RXy9+jjjiTpWmBRDhXgu6
-	 Ql7acoyDYguQdClRGJ91FXQmoDHcGC8HXp42OyaJ6x3fvhCq+XIJJHsFMe8T96d1tkFTe
-	 Su6EbUGGoDeccIQahuZ9EFdD2K0n1BcCByTGS+/iSyek7lrmLuyYfZI1Y2Jt5nv2umg==
+	t=1796668522;
+	b=fiiDEYLxfsaic4x8ySDBiQ6ncqDSLwCFKJ/+Uhbv1Eerg4BsTQ53vIMzkZnpsm+MBwf5
+	 FQZj8+zo2Ax0wJ9xSsmfrwSB4KGgF6O/n5okox2e874loVAXkzLVwUmIUnZJxjtPv8X/j
+	 iMmDQZ11Q4dYd23stIuK7Tyfi5Pbi/MJUPH+3c+vAY5MSM9AsUh7Inwl9fT21TsCLIFQY
+	 +oXLtTh6SRCIHf0Th9h4SUgq+Ttbsc+bBr5v/0n1Xg823mrSS2PO9W0UJ8mLrc5v1dRKM
+	 n4qQqEvs7ymnQj9WlxUlRf5euI4M7S+9U3YtLOCXQaUhBhmUi+isAks6m8Kw7hceLew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668522;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=9/eZRq087fRipnzA50VQMvPzRLPHiQm3UTwKTDq85Rc=;
-	b=t+FMB0Y3qDdguXl44gpppHOM1Uu/N7E4irAK5XLYWr6XVzh8+vc9bpURmXmNY/HSvZ4W
-	 LJU1SgZurZ2edxNDhQB6rJrBhYPjjzdVIzuj4CEaXvialtVNnHVCjvva71WFoK22iunDk
-	 sdwprujm9XKq8wjjSAI72ANLb5YSAnipdpjFq4gIZBdkJq3VvoynT/5i3lYPFB9jGdFPD
-	 5F2OVwy+dvZ+OBHzA7hFsLxUCC03sz3Yr9R/zxGkgzcYc2X5QC2Xzgl330EncJeKijm3D
-	 BhSPsa92kbVcjJxINEqqpP2C88ou6n5cgDUJuTfrLgMUbyInD0OylOyAkgkwSonh47Q==
+	bh=7346ygK/BSGo6gP6nWsZf/aG+N8u/eQIKw4LkVphaYQ=;
+	b=PmN8sWLZiwzl9bvYvCtdy/pl8QmukVtk96BuNPnPK8+PQYAgtIsaUrKd7QWyO11cn6xG
+	 aHUxgt4+nyvb4yq+B80JuDH+FbJSwe93YhCu247RJbLUUnGOZqwGFwg93e6WgzOk/CXcg
+	 e9gNNYxx1k2iEdRn4SoXnmQZ73JfhPmGSWqllR48ZBN7oZFaum0hJ5GhSyeWZHN8R1d4o
+	 z2/jt6QBX9eMTX8P90fg05omUPOAERy9zGbpiYqu7VV5p8HIGVWv0q7fpRKBUjiPq5Pg7
+	 sshBdBFS+WUj51x12StpsKE/Hxq5r7a8Z5VevG95FjrJy70NvuP1zndGMCoPMluUKvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zNKUczKs;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ty8Wug16;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99778606A686
-	for <mm-commits@vger.kernel.org>; Mon,  7 Dec 2026 18:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B84606A32D
+	for <mm-commits@vger.kernel.org>; Mon,  7 Dec 2026 18:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zNKUczKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32DD61F00936;
-	Mon,  7 Dec 2026 18:34:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ty8Wug16
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261A01F00936;
+	Mon,  7 Dec 2026 18:35:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796668495;
-	bh=9/eZRq087fRipnzA50VQMvPzRLPHiQm3UTwKTDq85Rc=;
+	d=linux-foundation.org; s=korg; t=1796668522;
+	bh=7346ygK/BSGo6gP6nWsZf/aG+N8u/eQIKw4LkVphaYQ=;
 	h=Date:To:From:Subject;
-	b=zNKUczKsFBhcR0o6/KV5/Lf2dxS0HvFIR2c32cy/2SIJdf5ezUX7k5TcQmhdkuzuN
-	 1GjNwP7uuaIfXCLdXZMdWH9hGhGsZxdObwspYBV+f8MIEmKUgux/bPlUKqRBcB/DLc
-	 U2V7OHKF+3wQ00gt7WtRl2yrwggkPqqE/2NNnCWM=
-Date: Mon, 07 Dec 2026 10:34:54 -0800
-To: mm-commits@vger.kernel.org,willy@infradead.org,wangkefeng.wang@huawei.com,
-	vbabka@kernel.org,usama.arif@linux.dev,surenb@google.com,
-	shakeel.butt@linux.dev,pfalcato@suse.de,ljs@kernel.org,liam@infradead.org,
-	kasong@tencent.com,jannh@google.com,hughd@google.com,
+	b=Ty8Wug161eg/IgtuGdUJ06mSvadAzuFGJF13m74XvSQgHyrrIW5t76a3zChFJqEr2
+	 7xpgM0uV41Z3R/kIzhf7zRUEg7rzdWpBBdkabTpPFLJ/Q3vBbWhv5Hu4Exmy5hz3xG
+	 +hREwT61PefssPpRfQU52/5poLoqysyxbiAXbm+c=
+Date: Mon, 07 Dec 2026 10:35:21 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,vbabka@kernel.org,
+	surenb@google.com,shakeel.butt@linux.dev,pfalcato@suse.de,ljs@kernel.org,
+	liam@infradead.org,kasong@tencent.com,jannh@google.com,hughd@google.com,
 	hang.zhengyang1010@gmail.com,david@kernel.org,baolin.wang@linux.alibaba.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix.patch removed from -mm tree
-Message-Id: <20261207183455.32DD61F00936@smtp.kernel.org>
+Subject: [folded-merged] mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry-fix.patch removed from -mm tree
+Message-Id: <20261207183522.261A01F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,197 +55,87 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix
+     Subject: mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry-fix
 has been removed from the -mm tree.  Its filename was
-     mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix.patch
+     mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry-fix.patch
 
-This patch was dropped because it was folded into mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry.patch
+This patch was dropped because it was folded into mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry.patch
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix
-Date: Sun, 06 Dec 2026 20:45:00 -0800
+Subject: mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry-fix
+Date: Sun, 06 Dec 2026 20:55:00 -0800
 
-look the entry up once in mincore_page(), and check its order
+shmem_swapin_range() reads the order of a swap entry with xas_get_order()
+under rcu_read_lock() only, so the entry can be replaced between its
+lookup and xas_get_order().  If an order-0 swap entry is replaced by a
+large folio, xas_get_order() takes the folio's sibling slots for the swap
+entry's.  MADV_WILLNEED then reads swap slots which are not this file's
+into the swap cache, or get_swap_device() logs "Bad swap offset entry" if
+they are past the end of the swap device.
 
-Sashiko found three problems with the second, lockless lookup in
-mincore_shmem_entry() [1]:
+Look at the entry again after reading its order.  If it has changed, look
+it up again.
 
-- The entry can be replaced between xas_load() and xas_get_order().  If an
-  order-0 swap entry is replaced by a large folio, xas_get_order() takes
-  the folio's sibling slots for the swap entry's, and mincore() looks at a
-  swap slot which is not this page's.  That slot can be another file's.
-  If it is past the end of the swap device, get_swap_device() logs "Bad
-  swap offset entry".
-
-- If the large entry is split between the two lookups, the page gets the
-  answer for the entry's first page.  That is the bug which this patch
-  fixes.
-
-- Every swapped-out shmem page is looked up twice.
-
-So look the entry up once.  mincore_get_entry() is filemap_get_entry()
-which also reads the order of a shadow or swap entry and then looks at the
-entry again.  If the entry has changed, it starts over.
-
-A lookup which runs while shmem_split_large_entry() is splitting the entry
-can still get the swap slot of another page of the same large entry,
-because the new entries hold the old swap value until the split has stored
-their own.  Closing that needs the xa_lock for every swapped-out page,
-which isn't worth it: the slot is always one of that entry's own, the next
-call gets it right, and mincore()'s answer can be stale by the time it
-returns anyway.
-
-Link: https://sashiko.dev/#/patchset/20261206042154.2023282-1-hang.zhengyang1010@gmail.com?part=1 [1]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Jann Horn <jannh@google.com>
+Cc: Kairui Song <kasong@tencent.com>
 Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Kefeng Wang <wangkefeng.wang@huawei.com>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Matthew Wilcox <willy@infradead.org>
 ---
 Not compiled and not tested.  It applies on top of
-mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry.patch.
+mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry.patch.
 
-One window is left.  shmem_split_large_entry() splits the entry with
-xas_try_split() and then stores the new swap values, so for a moment the
-new entries all hold the old value.  A lockless lookup at that moment gets
-the slot of another page of the same large entry.  It is always one of
-that entry's own slots.  Only the xa_lock would close this.
-
-shmem_confirm_swap() and shmem_swapin_range() read the order in the same
-way and are not changed here.
+As in
+mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix.patch,
+a lookup while shmem_split_large_entry() is running can still get slots of
+other pages of the same large entry.  Here that only reads in pages of
+that entry which were not asked for.
 
 FOR THE TESTING CHAT
 
-Kernel: mm-new with this patch.  CONFIG_THP_SWAP=y, CONFIG_ZRAM=y,
-CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y, CONFIG_ZSWAP off, swap on zram
-only, as for the run of the four patches.
+Kernel and setup as for the run of the four patches, with this patch
+added.
 
-1. tools/testing/selftests/mincore/mincore_selftest as root: all six tests
-   pass, and check_tmpfs_huge_swapped does not skip.
+1. tools/testing/selftests/mm/madv_willneed as root: tmpfs_huge_whole and
+   tmpfs_huge_from_middle pass and do not skip.
 
 2. If the hook of the earlier run can be reused: replace an order-0 swap
-   entry by an order-5 folio between xas_load() and xas_get_order() in
-   mincore_get_entry().  The lookup must start over, mincore() must give
-   the answer for the folio, and dmesg must not have "Bad swap offset
-   entry".
+   entry by an order-5 folio between the lookup and xas_get_order() in
+   shmem_swapin_range().  The walk must look the index up again and go on,
+   and dmesg must not have "Bad swap offset entry".
 
 Control: the same kernel without this patch and without
-mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry.patch.
-check_tmpfs_huge_swapped fails there.
+mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry.patch.
+Both tests fail there.
 
- mm/mincore.c |   62 ++++++++++++++++++++++++++++++-------------------
- 1 file changed, 39 insertions(+), 23 deletions(-)
+ mm/madvise.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/mm/mincore.c~mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry-fix
-+++ a/mm/mincore.c
-@@ -86,33 +86,44 @@ static unsigned char mincore_swap(swp_en
- }
- 
- /*
-- * A large shmem swap entry holds the swap slot of its first index. If the
-- * entry at @index is still @radswap, return the slot of @index in it;
-- * otherwise return the slot @radswap holds.
-+ * filemap_get_entry(), which also returns the order of a shadow or swap
-+ * entry in @order.
-  */
--static swp_entry_t mincore_shmem_entry(struct address_space *mapping,
--				       pgoff_t index, void *radswap)
-+static void *mincore_get_entry(struct address_space *mapping, pgoff_t index,
-+			       int *order)
- {
--	swp_entry_t entry = radix_to_swp_entry(radswap);
- 	XA_STATE(xas, &mapping->i_pages, index);
--	int order = 0;
--	void *cur;
--
--	if (!softleaf_is_swap(entry))
--		return entry;
-+	struct folio *folio;
- 
- 	rcu_read_lock();
--	do {
--		cur = xas_load(&xas);
--		if (cur == radswap)
--			order = xas_get_order(&xas);
--	} while (xas_retry(&xas, cur));
-+repeat:
-+	xas_reset(&xas);
-+	folio = xas_load(&xas);
-+	if (xas_retry(&xas, folio))
-+		goto repeat;
-+	if (!folio)
-+		goto out;
-+
-+	if (xa_is_value(folio)) {
-+		*order = xas_get_order(&xas);
+--- a/mm/madvise.c~mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry-fix
++++ a/mm/madvise.c
+@@ -273,6 +273,12 @@ static void shmem_swapin_range(struct vm
+ 		 * the range may start or end in the middle of it.
+ 		 */
+ 		order = xas_get_order(&xas);
 +		/* The entry can be replaced under us: look at it again */
 +		smp_rmb();
-+		if (xas_reload(&xas) != folio)
-+			goto repeat;
-+		goto out;
-+	}
-+
-+	if (!folio_try_get(folio))
-+		goto repeat;
-+
-+	if (unlikely(folio != xas_reload(&xas))) {
-+		folio_put(folio);
-+		goto repeat;
-+	}
-+out:
- 	rcu_read_unlock();
- 
--	if (order)
--		entry = swp_entry(swp_type(entry), swp_offset(entry) +
--				  index - round_down(index, 1 << order));
--	return entry;
-+	return folio;
- }
- 
- /*
-@@ -125,6 +136,8 @@ static unsigned char mincore_page(struct
- {
- 	unsigned char present;
- 	struct folio *folio;
-+	swp_entry_t entry;
-+	int order = 0;
- 
- 	/*
- 	 * When tmpfs swaps out a page from a file, any process mapping that
-@@ -132,15 +145,18 @@ static unsigned char mincore_page(struct
- 	 * any other file mapping (ie. marked !present and faulted in with
- 	 * tmpfs's .fault). So swapped out tmpfs mappings are tested here.
- 	 */
--	folio = filemap_get_entry(mapping, index);
-+	folio = mincore_get_entry(mapping, index, &order);
- 	if (!folio)
- 		return 0;
- 
- 	if (xa_is_value(folio)) {
- 		if (!shmem_mapping(mapping))
- 			return 0;
--		return mincore_swap(mincore_shmem_entry(mapping, index, folio),
--				    true);
-+		/* A large swap entry holds the swap slot of its first page */
-+		entry = radix_to_swp_entry(folio);
-+		if (order && softleaf_is_swap(entry))
-+			entry.val += index - round_down(index, 1UL << order);
-+		return mincore_swap(entry, true);
- 	}
- 	present = folio_test_uptodate(folio);
- 	folio_put(folio);
++		if (xas_reload(&xas) != folio) {
++			xas_reset(&xas);
++			continue;
++		}
+ 		first = round_down(xas.xa_index, 1UL << order);
+ 		last = min(first + (1UL << order) - 1, end_index);
+ 		index = max(first, start_index);
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
@@ -280,7 +169,6 @@ selftests-mincore-test-swapped-out-large-tmpfs-folios.patch
 selftests-mm-test-madv_willneed-on-a-swapped-out-large-tmpfs-folio.patch
 mm-mincore-check-each-pages-own-swap-slot-in-a-large-shmem-entry.patch
 mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry.patch
-mm-madvise-make-madv_willneed-read-all-of-a-large-shmem-swap-entry-fix.patch
 ipc-msg-clamp-negative-msg_info-usage-counts.patch
 squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
 ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
