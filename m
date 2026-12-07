@@ -1,51 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681698;
-	b=LYFG20f/sfwolqFQZhOFXPg0IoKgZLvF6FiFwiQq+nK/KmkixB3KUZNhRiSgHgYbZW05
-	 Z/nCxjTXeBwcRS9rel9edAODVDpijaOtYRBjqGvZwY3MvO7peNVoixDlA3eHzstq/6/IK
-	 tFOCsY78UaYqaHaydc8A7JRTf+3zZaNEnwOyHS9pDOxFbV316ZkntcMD0OwrKdUY3sprU
-	 pmI1UYsblZ38xs5jQlu3ePG5SnvMvAhznulgdHtA1AM0hV6LXk+aL1x6USH/y9fC5QAMg
-	 LX9gE/oVj8sezREgImLMFgxoTvGtJ+xQFJ2q9Ba1jwdEtVraRum2qKg7VHrWG+UOyRw==
+	t=1796681834;
+	b=sSD5nTi1sb8diIn+431OrbYnm6cgWHinXrEJ7HhepT7/A10VljFNKpV3he5+ue0/aKzr
+	 CQ+Lcz5Re7eQ5p5RjOOf5KcsHSfo4f1s7F0pT+esespZw7m+f6BoS307rKRxECqKN1/Ko
+	 jU68dsF5ncH+AXyYdiY88I0u0Ugbvg2hVJ4GG/PGj/ztWgvb9VCr+ovzFP50MuXDNERPC
+	 acUHMCDEh6fa2NVfcA9BWQ0zT3wSLw045TxIltFMkt8qcqAS1wQHkS2np1MEVv+RtsISr
+	 UoCyAS5jFHRAwwG7gP3Mp3x0nTaSFgTP9WOMcRkSvr/KntVt04/akQ/ewtx2Yw7aGEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681834;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=+a/iQc/nY7M79B76iuN/q9D1iPg+BliteYUZw+YhXh8=;
-	b=QtQH+1oB2akhZ4Zo+snk71L78cBEOsXLkjWd6vj8x+La3m/qpL9OIZRaPvxNwHmtOZUf
-	 qWmcpWY6L4WchQm+xJkCv5XR3C7qrfhvxfIm11qc0TwzXx4yz8y/+dIAAEFb2tfLDm5DZ
-	 WPKvxrPtpWrrkB3owEtVxqAzZNwdVvWGo9056t6QfyiE6sQzQr3vJyrQaOXD5rCFqi1W8
-	 ZqYCc2lg6+G46qBQFf2yeNJTRqu3IquvAM8Mu4Bg1wJjuIOqXA5Il2wVaiMX5tGFZWviK
-	 OUBmjt2Onhh+Wy0eM7t0aqSkr1SaW2oTruEf4Ook2Bn8Opkev/rQJWQgrPcsV7uInSw==
+	bh=kPmg9EQ8JfzFjFcxhzePnMU+7n6QwKzajc5buikIIg0=;
+	b=WG3E011dY1U66IOeARhYjrFV/dKo4Ft/5s1ANifd8yMtk7M2n79Sgs88L+OlLl4K97jp
+	 wIOOXUptZwEYUw4LNFf0kEqZJ+TMWavH1MDKz4fL3E+xlGaHOcVAMXs77G5Wh6yP3aRWB
+	 hi4q79tUGmm8ExXRSD37pSYpa/goVLIQakQOCFGfVWEA5ijo+9mmNLFm43skb1rTVnii/
+	 HZ90zgRN8gXZbptZPXxuAXxDchwOCunlmCoyOwbOJ+4CGHawrRlgI02ToJVZuXRBWeeEl
+	 A2XMNdkS+8q6qh6iQS9px6Q2S6hDyxqd8JQI/7LGQoF6Dlcso/R5HYXQ8BbOABO8bSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zHSce+Qj;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YFlmReF5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2144606A31D
-	for <mm-commits@vger.kernel.org>; Mon,  7 Dec 2026 22:14:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 841DF606A31D
+	for <mm-commits@vger.kernel.org>; Mon,  7 Dec 2026 22:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zHSce+Qj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F2D51F0093B;
-	Mon,  7 Dec 2026 22:14:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YFlmReF5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7A81F0093B;
+	Mon,  7 Dec 2026 22:17:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796681698;
-	bh=+a/iQc/nY7M79B76iuN/q9D1iPg+BliteYUZw+YhXh8=;
+	d=linux-foundation.org; s=korg; t=1796681834;
+	bh=kPmg9EQ8JfzFjFcxhzePnMU+7n6QwKzajc5buikIIg0=;
 	h=Date:To:From:Subject;
-	b=zHSce+QjH3MVhs5A0Sr/sCfajVCMkiwuRKbm2qQRnq6YuPHD5w7Y5JE0byRb/1/oF
-	 p+KCTrJWioJ87px+GqyfyMJgYG3j2oGJdvJ+ICQ5LhD6oLTjc7lxttCDO3dhD2ALzJ
-	 r6APO1+/IgeefC0HfzuQeSNp3F69ITx5eNEfqogU=
-Date: Mon, 07 Dec 2026 14:14:57 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,yeoreum.yun@arm.com,
-	vbabka@kernel.org,usama.arif@linux.dev,surenb@google.com,shuah@kernel.org,
-	sarthak.sharma@arm.com,ryan.roberts@arm.com,rppt@kernel.org,
-	peterx@redhat.com,nico.pache@linux.dev,mhocko@suse.com,ljs@kernel.org,
-	liam@infradead.org,leon@kernel.org,lance.yang@linux.dev,kas@kernel.org,
-	jgg@ziepe.ca,dev.jain@arm.com,david@kernel.org,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,akpm@linux-foundation.org
+	b=YFlmReF5yjhI8R5BFxEX+SjSVWhqOHYgewiNbdIYpmrqEnakyb4yis2N1Foh9DV7I
+	 DfUgKHZVVE3Ggt7j5u8XcqFH5wvzwBLSR6YzuElwgwbBAWisxjZsb8EjtrfgEubvRl
+	 se7EIGJwWNMMODLoV1YIsjbecendcfQZVOhE4ixQ=
+Date: Mon, 07 Dec 2026 14:17:13 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	shuah@kernel.org,sarthak.sharma@arm.com,rppt@kernel.org,mhocko@suse.com,
+	ljs@kernel.org,liam@infradead.org,gourry@gourry.net,david@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch removed from -mm tree
-Message-Id: <20261207221458.4F2D51F0093B@smtp.kernel.org>
+Subject: [folded-merged] selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch removed from -mm tree
+Message-Id: <20261207221714.0D7A81F0093B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,63 +54,50 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix
+     Subject: selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix
 has been removed from the -mm tree.  Its filename was
-     kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix.patch
+     selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
 
-This patch was dropped because it was folded into kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize.patch
+This patch was dropped because it was folded into selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps.patch
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix
-Date: Thu Nov 19 10:09:01 AM PST 2026
+Subject: selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix
+Date: Fri Oct 30 04:18:27 PM PDT 2026
 
-add a temporary back-compat define for -next integration reasons
+read_pmd_pagesize() was renamed to pmd_psize()
 
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Leon Romanovsky <leon@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>
 Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Michal Hocko <mhocko@suse.com>
-Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Sarthak Sharma <sarthak.sharma@arm.com>
 Cc: Shuah Khan <shuah@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Usama Arif <usama.arif@linux.dev>
 Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: Zi Yan <ziy@nvidia.com>
 
- tools/testing/selftests/mm/vm_util.h |    2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/mm/madv_cold_pageout.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/tools/testing/selftests/mm/vm_util.h~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize-fix
-+++ a/tools/testing/selftests/mm/vm_util.h
-@@ -93,6 +93,8 @@ unsigned long pagemap_get_pfn(int fd, ch
- void clear_softdirty(void);
- bool check_for_pattern(FILE *fp, const char *pattern, char *buf, size_t len);
- uint64_t pmd_psize(void);
-+/* temporary cross-tree compatibility thing: */
-+#define read_pmd_pagesize() pmd_psize()
- unsigned long rss_anon(void);
- bool check_huge_anon(void *addr, size_t len, int nr_hpages, uint64_t hpage_size);
- bool check_huge_file(void *addr, size_t len, int nr_hpages, uint64_t hpage_size);
+--- a/tools/testing/selftests/mm/madv_cold_pageout.c~selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix
++++ a/tools/testing/selftests/mm/madv_cold_pageout.c
+@@ -711,7 +711,7 @@ int main(int argc, char **argv)
+ 	int pagemap_fd;
+ 
+ 	page_size = getpagesize();
+-	pmd_size = read_pmd_pagesize();
++	pmd_size = pmd_psize();
+ 	/* The harness forks each test, which inherits this. */
+ 	pin_to_current_cpu();
+ 	/* Only root can reserve the page that hugetlb_vma_is_rejected maps. */
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize.patch
-selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps-fix.patch
+selftests-mm-check-madv_cold-and-madv_pageout-on-partly-advised-thps.patch
 selftests-mm-retain-move-pmd-coverage-and-verify-huge-pmds.patch
 lib-test_xarray-check-unused-spare-node-after-range-creation.patch
 selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
