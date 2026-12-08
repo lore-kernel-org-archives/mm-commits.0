@@ -1,50 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689421;
-	b=Yr20iKTdsYFKxkHYjWThwVTDIuH3A1SIcMj0uG8Z6yo3dLaD+W5hTlOAr3v2qYXrjiPl
-	 y2967pQVJf5DnyIVFOAX2X0KWm/zrytbzMtUTSAqUwopv8V/vezMXTiFh5T59MeQrrJSA
-	 KQg8wZAIWJLwuYvxdTULQL2p3NItagpV+NZ9wbJ76DrZNnxTeqs/k+Oxv3ukdfegDDxg5
-	 nI5dnl8w2aoBffepz5ELcBIXk0MzHIl6Abr0LDrr40LEC7JaO0CHnALurND4ypsB9nEMQ
-	 iQWTYPB9fYIc08WAlKEBtOfM5+0nlmi0NESVJZL2TS63ptwyLCZ+2BfMBa5QiCZID6w==
+	t=1796690419;
+	b=mh+oAa4l7InFIYPfUfaTTfbYc0KMRptkMyxOqTweikPbflUsUeN3SQ0T2apaKAvg65g2
+	 S6TGiyvQNlRwnIFKcPErPuuhxJxZrZi68YCbuuRn3RbJYpDS5DLubnc8o2bacQ5/uv3L4
+	 CQzxbdrhG3TR/cavytw9f4kGI9C01vEmuCqxvOG1Ub6hr1BojPRNDxjIgFHBHZCEWVkGM
+	 QgQGm0LIVq13g6NFEActonHtm7FOQ8pP0VWNjIh9/4XDFoikwOryxCCitWxKe2aEyUY82
+	 lMHCEdsnu/vQ+5mDXsZQdNu1UzZSlBShCBXlTAPYKY1/IOJgGCUjhQyeUdcLJlDZ1LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796690419;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=IbHAWPmXHZZkiBdxpmZFbMQNj6wC7qaWvSZhwBIPSaw=;
-	b=u7WDCM2ABOTIz4SbcWrkbpBf3YRHiv+x01Ie60Oa5eZIkjdFu/REormzi8sQjVm5M4ZK
-	 fwi78rkz4UTSGBkZ2T/csKlg3l9+eJaCkE01nhsYhk0VmgmaVS1xsMjU/VJIlnS3iNVn2
-	 0c2ry5L6aZuWE0D4oXbiiLyrMBw+qNFDaMlWRgCJD9G2oVEygAe8FnSe5rzfGiTj8zv/k
-	 Re33D6DfRx5eHV7pPk57dne1Ip6RQYCpMT+wChqhJ2iJoMYY1IAa/YlkDDCx9okmL/zg7
-	 oA/83xpu8gZiBFAF5eirRjzqwkjaFoykixLztCh8pknsgLsSWvy85zKArIvXKtEmx1Q==
+	bh=yVmNwL62261tDb7hCF2WLU0u7GyReReCXUuUCGQMb18=;
+	b=LF6MRmefhbs1viQk+oSQYw9YwIgQUlWPyfMKv85zjfnFh6DstPHtJoolvE+bYu23EIOT
+	 O0t/SfgVt03EzV6d1+JHtoN1jERBTzX7TdPkaPlfmsR9E8EggGA3bywo0VUrK2JL578ni
+	 XmLqtPQyvVc028hGn9e44chWbsCRf03cdQ5rwBbtteYKduj+TOcCPYhvt05IsVZ/WwW7M
+	 b+kZs7BSpfpdAKuajnRHImERgKtgr9RHzRb+RVXyDIwFwHBQbss6Lki5oopFNZ7tlkCaM
+	 EwQJ4nZb4pRQNakHZn1N7qkug6416iiK2uhPZZ3Q1nqccMlT3ZnY7XVUDhAfeX0xEJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PC7YrcPM;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yclaiUoV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D8D606A32F
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 00:23:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E1B7606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 00:40:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PC7YrcPM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D932E1F00A12;
-	Tue,  8 Dec 2026 00:23:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yclaiUoV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0011F0092B;
+	Tue,  8 Dec 2026 00:40:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796689420;
-	bh=IbHAWPmXHZZkiBdxpmZFbMQNj6wC7qaWvSZhwBIPSaw=;
+	d=linux-foundation.org; s=korg; t=1796690419;
+	bh=yVmNwL62261tDb7hCF2WLU0u7GyReReCXUuUCGQMb18=;
 	h=Date:To:From:Subject;
-	b=PC7YrcPMSG3iIohQHff5mEs/ASOiGzkhqaND549VupLFqrMr+0XYHOqbrKnPkFW0D
-	 HeIMdBadk+2ldzjODCnWHLHKgTgiBmPtb2dp2PGUZksCwTrsaBqUPCLAAHT1iz2tNg
-	 mbaYMO/UxPHpIqQTt423gQFHp+1TB04Omi+GPJWo=
-Date: Mon, 07 Dec 2026 16:23:40 -0800
-To: mm-commits@vger.kernel.org,vgoyal@redhat.com,vbabka@kernel.org,
-	usama.anjum@arm.com,stefanha@redhat.com,shuah@kernel.org,rppt@kernel.org,
-	nao.horiguchi@gmail.com,miklos@szeredi.hu,mhocko@suse.com,
-	lylin1023@gmail.com,linmiaohe@huawei.com,liam@infradead.org,
-	konishi.ryusuke@gmail.com,gmaglione@redhat.com,eperezma@redhat.com,
-	david@kernel.org,amir73il@gmail.com,akpm@linux-foundation.org
+	b=yclaiUoVKgsc4UT3ODsVujHqcJ8OFwaDp2uBPUxLTwZzPnr+F1igOR+s7/HVGPH0e
+	 63fy3bKu8uQhvracOa260rLi2XZoVaf89uzq53lP5YLHGhZ+PaH7oHqt+UCE0LAVr8
+	 9c1aqavMLZZjY72IXIS18K40dYIYcbEh7xH9m1xQ=
+Date: Mon, 07 Dec 2026 16:40:18 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,ts930@dgu.ac.kr,
+	surenb@google.com,shuah@kernel.org,rppt@kernel.org,pfalcato@suse.de,
+	mhocko@suse.com,ljs@kernel.org,liam@infradead.org,jannh@google.com,
+	david@kernel.org,azpijr@gmail.com,alx@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix.patch removed from -mm tree
-Message-Id: <20261208002340.D932E1F00A12@smtp.kernel.org>
+Subject: [folded-merged] selftests-mm-test-mlock-and-munlock-range-normalisation-fix.patch removed from -mm tree
+Message-Id: <20261208004018.EF0011F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,47 +54,109 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm/memory-failure: clean up page-cache files after failed assertions
+     Subject: selftests-mm-test-mlock-and-munlock-range-normalisation-fix
 has been removed from the -mm tree.  Its filename was
-     selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix.patch
+     selftests-mm-test-mlock-and-munlock-range-normalisation-fix.patch
 
-This patch was dropped because it was folded into selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
+This patch was dropped because it was folded into selftests-mm-test-mlock-and-munlock-range-normalisation.patch
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests/mm/memory-failure: clean up page-cache files after failed assertions
-Date: Sun, 29 Nov 2026 00:06:39 -0800
+Subject: selftests-mm-test-mlock-and-munlock-range-normalisation-fix
+Date: Wed, 25 Nov 2026 13:05:16 -0800
 
-An assertion failure in either page-cache test skips its normal unlink.
-The dirty test can also leave a poisoned folio in the file, so teardown's
-unpoison_memory() fails and the next test reuses that file.
+ULONG_MAX has the test binary's width. A 32-bit
+binary on a 64-bit kernel passes 0xffffffff, which does not overflow
+the kernel's arithmetic. Requiring EINVAL can therefore fail on a
+correct kernel.
 
-Truncate the dirty file while it is still linked, then remove both test
-files in fixture teardown.  After a successful test these calls have no
-effect because the files have already been removed.
+Require the calls to fail on a 32-bit binary, while retaining the EINVAL
+check on a 64-bit binary.  The mlock tests continue to check that the
+failed calls did not change VmLck.
 
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/1c93b263b19d4465899bb81efd62bcb3.1@linux-foundation.org?part=4
-Cc: Kurt Lin <lylin1023@gmail.com>
+Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Alejandro Colomar <alx@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Park Tae-sun <ts930@dgu.ac.kr>
+Cc: Pedro Falcato <pfalcato@suse.de>
 Cc: Shuah Khan <shuah@kernel.org>
-Cc: Muhammad Usama Anjum <usama.anjum@arm.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
 
- tools/testing/selftests/mm/memory-failure.c |    3 +++
- 1 file changed, 3 insertions(+)
+ tools/testing/selftests/mm/mlock2-tests.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
---- a/tools/testing/selftests/mm/memory-failure.c~selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix
-+++ a/tools/testing/selftests/mm/memory-failure.c
-@@ -221,6 +221,9 @@ static void cleanup(struct __test_metada
+--- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-test-mlock-and-munlock-range-normalisation-fix
++++ a/tools/testing/selftests/mm/mlock2-tests.c
+@@ -286,6 +286,13 @@ static void test_munlock_zero_length(voi
+ 	munmap(map, 2 * page_size);
+ }
  
- FIXTURE_TEARDOWN(memory_failure)
++/* A 32-bit request may not wrap in a 64-bit kernel. */
++static bool overflow_rejected(int ret)
++{
++	return ret == -1 &&
++		(sizeof(unsigned long) == 4 || errno == EINVAL);
++}
++
+ static void test_mlock_length_wrap(void)
  {
-+	truncate("./dirty-page-cache-test-file", 0);
-+	unlink("./clean-page-cache-test-file");
-+	unlink("./dirty-page-cache-test-file");
- 	/*
- 	 * Injection may poison the page before failing or delivering SIGBUS, so
- 	 * clean up after every injection attempt.
+ 	unsigned long page_size = getpagesize();
+@@ -301,7 +308,7 @@ static void test_mlock_length_wrap(void)
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map, ULONG_MAX);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: mlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+@@ -313,7 +320,7 @@ static void test_mlock_length_wrap(void)
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map + 5, ULONG_MAX);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: unaligned mlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+@@ -345,7 +352,7 @@ static void test_mlock_addr_overflow(voi
+ 	vmlck_before = get_vmlck();
+ 	errno = 0;
+ 	ret = mlock(map, len);
+-	ksft_test_result(ret == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(ret),
+ 			 "%s: mlock() with an overflowing addr + len is rejected\n",
+ 			 __func__);
+ 
+@@ -369,18 +376,18 @@ static void test_munlock_range_overflow(
+ 		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
+ 
+ 	errno = 0;
+-	ksft_test_result(munlock(map, ULONG_MAX) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map, ULONG_MAX)),
+ 			 "%s: munlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+ 	errno = 0;
+-	ksft_test_result(munlock(map + 5, ULONG_MAX) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map + 5, ULONG_MAX)),
+ 			 "%s: unaligned munlock() with a wrapping length is rejected\n",
+ 			 __func__);
+ 
+ 	len = (size_t)(0UL - (unsigned long)map);
+ 	errno = 0;
+-	ksft_test_result(munlock(map, len) == -1 && errno == EINVAL,
++	ksft_test_result(overflow_rejected(munlock(map, len)),
+ 			 "%s: munlock() with an overflowing addr + len is rejected\n",
+ 			 __func__);
+ 
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
@@ -110,7 +170,7 @@ selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.p
 selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
 selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
 selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
-selftests-mm-test-mlock-and-munlock-range-normalisation-fix.patch
+selftests-mm-test-mlock-and-munlock-range-normalisation.patch
 selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
 selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix.patch
 lib-test_hmm-serialize-chunk-removal-with-migration.patch
@@ -121,8 +181,6 @@ mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
 mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
 hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit-fix.patch
 mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-selftests-mincore-test-swapped-out-large-tmpfs-folios.patch
-fix-v3.patch
 ipc-msg-clamp-negative-msg_info-usage-counts.patch
 squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
 ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
