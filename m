@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755528;
-	b=swvu3nTmDNoLuItdYXRwgDYUmDKp1PbrHwy42lGxUO9108VIFWEqJhUVqOgonAI2RYiS
-	 4/xetAIvf3PxHqUHAkebohpDEgq1ckPGlYhzAGGx/W/MxAaYy2p2qnW8WcsyuW9unqL8e
-	 mCjJFFegf4LJzTjXb2sUCnI2chX/np55ZvtBuGg7lTGMRR/v8gtMK0mlZYDlvEly9iPji
-	 YBTPYO7l+ABSBz+emsvKHK6hzM+4MxkVla2Rx891nyVwSbPxWQUywuVjiWi4xkjN7TQ7n
-	 RJ/vRPl8584RAljBVvImurnyF/3DfXFAEup9hPfMZGdkK7A6WP9dq2pGimerdgj2VxA==
+	t=1796755531;
+	b=AFxEniSyfjkRUpD8UTejitWO6XRnEMm3D7ixtbS6Mdqb7gFYNaCnhTCj7KPjyAp1baaA
+	 YPm7WOON4Pw9BfdcKdHN+lVvKRy2E6RKVnUdIdKCT1yhifvwBvkxg6IDkB6rPfF3Ik0Nd
+	 HTq+YpsNeXop3dJ6pCVUAQ0A8Dw1l2Gk9cl/s0qOZ7ggtxqap4UR/t5Wl+JtjSBsc7eVk
+	 yQPkU60nJ3l07pFxgBN+MAjbt0nzmwo1knVdLVw78IApOLpKEcrd20agR23AwMfPLq7Es
+	 wpngVlK329/D2twfLva0tWx54t5hw8ZBGGSOPO7OqYa2iiJ28qWZXttkAORt6N859OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755531;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=J2IHx11fvqXkxKwP9a+H6oIHJktQWCoPFnyXdBre86s=;
-	b=UPZlQBTY0YdOu+qkaJzoFJY0tidLl3+MXiyoKNvlQM/H/aK+QwoxZ+5LYDWizZ9JhoS2
-	 mhQHJNhhwnTYjwxL2nos06Ot97arctlghzS2NyQmhQQA9HoF0bo3VVQUSG55HrCsUspK5
-	 n9mCHv/nSN2hSe1kPqNbUkc4Yyr225PqUrAxha8hbyFTlb2yKP04uo4sd+/2VO0Tlo9ct
-	 ZdsU3Y4+kvh47zGJcGbt/LSDYVlZRf/vlrjm7Iiqm3LWsc9z2by0NmwFUnkwMlHQGB32r
-	 uyEoNwFJx2mqjojKc1ju0HW2Z9dMxYWzH2FUk1S1CMghN7gGQkSYhMgTfExCoYClHUw==
+	bh=7xNTpb/i1cNf96TDugSKXUBK56c6orvwLg96yoyBp/k=;
+	b=AJUbI5cOgvDKJ5FSjYh0HlxwkFkNCQvwTevxgOy5CNJ4PHCL2xlrgCzGTFjC+XFugc7A
+	 GYt57bPV+OoF2oEyOYLUwLJLiDM+EI1MKHwiBVvch1yJqc6N6MYS6vqL+rldjkKeHjYLi
+	 kMSog0gbRqJpDLX6qlUKEbOCNhmNIZqrHgVyZfB3w03hA/wAT7G+k/76nKHAvMNdLX0He
+	 2eo1NhyiX8S7Q8z7/KlyWkRgjDp12oo1P8Txk6btZM3DQETB08kQRw8aY0dojvJuhEbXU
+	 +cE9BoXJcgLcIdvTOA9v0Y47diKw5i6byKWlS689mr9UPBmIPtNgPCT9N2VJOSuPNtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sMys1Il9;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="IZS/kDQi";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC0A606A687
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:45:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B47B606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sMys1Il9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3212F1F00936;
-	Tue,  8 Dec 2026 18:45:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IZS/kDQi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CCB91F0092B;
+	Tue,  8 Dec 2026 18:45:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796755528;
-	bh=J2IHx11fvqXkxKwP9a+H6oIHJktQWCoPFnyXdBre86s=;
+	d=linux-foundation.org; s=korg; t=1796755530;
+	bh=7xNTpb/i1cNf96TDugSKXUBK56c6orvwLg96yoyBp/k=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=sMys1Il9GOOvAQEoLTbpr9OmnaXfDfW/P/QTztV8lkgfa1ngUAd8DjYxf6dCd0m/H
-	 kAxPc0x1MC2j01gMuwmsbQyU356/gSqsmgh0swg248cRe4cMU7/IiSaMh4qTr6LlM/
-	 JY/xn2HTXu5CLR8a+a6BxgbC3g/JHUVS1Z0nztVs=
-Date: Tue, 08 Dec 2026 10:45:27 -0800
+	b=IZS/kDQiQodtqEvuUyZvCNL7TsAFBLTASWafK9wr9i0Z9HwVsakAVAVN6oCRCL8rt
+	 jsPhqXOcnzbP61EHHv16TDUTNq1WoiMZWlefoaChOsvVxknY4KIIQwOObXKfFwrlt+
+	 e6ZmFJd4m/sZ8vFW5xM3OL0K3bYZLjI5zliHKGfk=
+Date: Tue, 08 Dec 2026 10:45:30 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-7-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-7-c58829b0625c@kernel.org>
-Subject: + mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch added to mm-unstable branch
-Message-Id: <20261208184528.3212F1F00936@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-8-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-8-c58829b0625c@kernel.org>
+Subject: + mm-memfd-mark-new-hugetlb-folios-migratable.patch added to mm-unstable branch
+Message-Id: <20261208184530.8CCB91F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb: always mark new page cache folios migratable
+     Subject: mm/memfd: mark new hugetlb folios migratable
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
+     mm-memfd-mark-new-hugetlb-folios-migratable.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-memfd-mark-new-hugetlb-folios-migratable.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,38 +78,31 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: always mark new page cache folios migratable
-Date: Tue, 08 Dec 2026 15:49:59 +0100
+Subject: mm/memfd: mark new hugetlb folios migratable
+Date: Tue, 08 Dec 2026 15:50:00 +0100
 
-hugetlb_no_page() and hugetlb_mfill_atomic_pte() only set
-hugetlb_migratable for a new folio once they installed the PTE.
+memfd_alloc_folio() adds a new hugetlb folio to the page cache, but
+never sets it migratable, unlike hugetlb_no_page() and
+hugetlbfs_fallocate().
 
-If they back out after adding the new folio to the page cache, for
-example because the PTE changed or is no longer empty, the folio will
-stay in the page cache without the migratable flag set.
+Later faults will find it as an existing folio and never set the
+migratable flag.
 
-Later faults will find it as an existing folio and never reset the flag.
-Such a folio can never be isolated for migration, which breaks memory
-offlining, alloc_contig_range(), longterm pinning and memory failure
-handling.
+Such a folio can never be isolated for migration, even once it is no
+longer pinned, which breaks memory offlining, alloc_contig_range() and
+memory failure handling.
 
-Worse, if the folio is not longterm pinnable, because it resides in
-ZONE_MOVABLE or CMA, memfd_pin_folios() and the longterm GUP path retry
-forever on -EAGAIN. memfd_pin_folios() cannot even be killed, which will
-be fixed independently.
-
-Let's fix it by setting hugetlb folios migratable whenever (1) a new
-anon folio gets mapped; or (2) a new folio was added to the page cache,
-like hugetlbfs_fallocate() already does.
+Let's fix it by setting the new folio migratable after adding it to the
+page cache, like hugetlbfs_fallocate() already does.
 
 This has low urgency.
 
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-7-c58829b0625c@kernel.org
-Fixes: cb6acd01e2e4 ("hugetlbfs: fix races and page leaks during migration")
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-8-c58829b0625c@kernel.org
+Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -170,81 +163,19 @@ Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ mm/memfd.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-always-mark-new-page-cache-folios-migratable
-+++ a/mm/hugetlb.c
-@@ -5947,12 +5947,11 @@ static vm_fault_t hugetlb_no_page(struct
- {
- 	const bool pagecache_folio = vmf->vma->vm_flags & VM_MAYSHARE;
- 	u32 hash = hugetlb_fault_mutex_hash(mapping, vmf->pgoff);
--	bool new_folio, new_anon_folio = false;
-+	bool folio_locked = true, new_anon_folio = false;
- 	struct vm_area_struct *vma = vmf->vma;
- 	struct mm_struct *mm = vma->vm_mm;
- 	struct hstate *h = hstate_vma(vma);
- 	vm_fault_t ret = VM_FAULT_SIGBUS;
--	bool folio_locked = true;
- 	struct folio *folio;
- 	pte_t new_pte;
- 
-@@ -5972,7 +5971,6 @@ static vm_fault_t hugetlb_no_page(struct
- 	 * Use page lock to guard against racing truncation
- 	 * before we get page_table_lock.
- 	 */
--	new_folio = false;
- 	folio = filemap_lock_hugetlb_folio(h, mapping, vmf->pgoff);
- 	if (IS_ERR(folio)) {
- 		if (!hugetlb_pgoff_valid(mapping, vmf->pgoff, /* partial= */ false))
-@@ -6042,7 +6040,6 @@ static vm_fault_t hugetlb_no_page(struct
- 		}
- 		folio_zero_user(folio, vmf->real_address);
- 		__folio_mark_uptodate(folio);
--		new_folio = true;
- 
- 		if (pagecache_folio) {
- 			int err = hugetlb_add_to_page_cache(folio, mapping,
-@@ -6063,6 +6060,7 @@ static vm_fault_t hugetlb_no_page(struct
- 				goto out;
+--- a/mm/memfd.c~mm-memfd-mark-new-hugetlb-folios-migratable
++++ a/mm/memfd.c
+@@ -152,6 +152,7 @@ struct folio *memfd_alloc_folio(struct f
  			}
- 			filemap_invalidate_unlock_shared(mapping);
+ 
+ 			hugetlb_set_folio_subpool(folio, subpool_inode(inode));
 +			folio_set_hugetlb_migratable(folio);
- 		} else {
- 			new_anon_folio = true;
- 			folio_lock(folio);
-@@ -6145,11 +6143,10 @@ static vm_fault_t hugetlb_no_page(struct
- 	}
- 
- 	/*
--	 * Only set hugetlb_migratable in newly allocated pages.  Existing pages
--	 * found in the pagecache may not have hugetlb_migratable if they have
--	 * been isolated for migration.
-+	 * We must set hugetlb folios migratable whenever (1) a new anon folio
-+	 * gets mapped; or (2) a new folio was added to the pagecache.
- 	 */
--	if (new_folio)
-+	if (new_anon_folio)
- 		folio_set_hugetlb_migratable(folio);
- 
- 	if (folio_locked)
-@@ -6638,6 +6635,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
- 		if (ret)
- 			goto out_release_nounlock;
- 		folio_in_pagecache = true;
-+		folio_set_hugetlb_migratable(folio);
- 	}
- 
- 	ptl = huge_pte_lock(h, dst_mm, dst_pte);
-@@ -6686,7 +6684,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
- 	/* No need to invalidate - it was non-present before */
- 	update_mmu_cache(dst_vma, dst_addr, dst_pte);
- 
--	if (!is_continue)
-+	if (!folio_in_pagecache)
- 		folio_set_hugetlb_migratable(folio);
- 	if (vm_shared || is_continue)
- 		folio_unlock(folio);
+ 			folio_unlock(folio);
+ 			filemap_invalidate_unlock_shared(memfd->f_mapping);
+ 			mutex_unlock(&hugetlb_fault_mutex_table[hash]);
 _
 
 Patches currently in -mm which might be from david@kernel.org are
