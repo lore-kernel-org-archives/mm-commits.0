@@ -1,48 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771826;
-	b=5gv7hcyLsl4gNYfjU1Lz/X05idn/y+OzqYOavZGKhLBYKv1Jb5uRJwzLEAFR14DGxv5A
-	 vf/KaJ4p16UdySf1yhwS3d705wM6tkedVV7TMNOy67Q926RZRXWm7buuSS+dKAcbiQAGM
-	 3v41p5SMW4vbmA6Gz42lJsT4LoPg3l+fbFU72i8q04T8Ydxj8RyR2qoGHdBgOvDX+mKtr
-	 AaH/wYbZML9xiM/YSYayYU0Yt+PHRpg12hcnrDeBCEHqq2950M4nUGi9M3NtfK/mKX5ui
-	 m32rIQsKu0b1jE5Hm2N30NTnX989hvv1ZuVNVlZSt7q4WBpKWV1uQraT7EzOTtfnx/Q==
+	t=1796771994;
+	b=T1WRq9RX+WyCZJH5aSjyOIU5nNtKnvr7o3k81KBbF6FMEyVy1YSLE+QNfprbi9oHrxWB
+	 afUIeRXeFSFZOybt3zuIdCDUlS1gT1suKX8Hdwx5GBkOvKMHdGSAp/P8K1sNN40DMWSJI
+	 9DHOizA0FdhZNAOdrQShzwfpSKC32TrKDxD4AmCoFkf3mUFxlBOG/gInekOExJOPxCgI+
+	 uHj6HELVVjTbfvayuMSK6R/+g3kLE0iG+VuBAGOTzu+B7oIpQqfeFRzoLvfKJd2xLK6i7
+	 AriuUrxWZioKL3nsBd+MLcR2Y7LQQUiMPiy66GFdw1J0/wGExtvnAwblw3GLLDYsNzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771994;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=sZ1kD2b8ECi5gxtmJafW0qw0a2z+aHXdJ5sqysb5HVU=;
-	b=2LJynQLGuYzbP0FsaRuTfkRJl00Ync8mCMXnOF/1SJT1K8r5IAwj3fvhIU4964qKFJ3q
-	 Y2ozLMtxhI5FK6Id5WS+HE5BclpaWn85Sc5WCN4+oHx4WZ2NiUMYZydDnpeUeqhT5RRVW
-	 g7AwRg+lTyO8tIpdffJCNOvR++z1fj0ck7AAdRtDFZdcFU2kE8vI+LXklpYFSe4hzoUN1
-	 0rygWKqPhiRCXh0bvTN3FD6uvbYxyDmkgdhhTXTEfu+IXjc8ZFelaHZwsQfTL/wjfoJwQ
-	 OLIC8iz6mwF7VO8jq1pZqqPIcs4RbK+z2iEPCZNV5m+4sdcen2mHYtUKUUIwwDpIKoQ==
+	bh=AKwkn+IyEAV+XIsjAKRXHFINsw3hVilbUz9CVmacyPM=;
+	b=bw5tI4+NVJ7SVauMgCOXhcJBp6D/jOhaMYj7sk+XAGvx66bjFHMXO3R/eJTU2LJalpiq
+	 kOEVCmL7xIK79c/khVqjKLTMoERkS/kMaiRAX2qLCaoMLwkwiJVzwOwannv/jB68SXaAA
+	 5BGwc5P5/Q/CRPh1yN9AgDKJOC7dJF5e8Ml3LJgSxyLPQ1IpmvVvooMdOk5h1DxRBEBXE
+	 57G3e7trO2L9+zPNy/mYrQltnIw1dV3d3kdMUBiMTvr5+S3L04lfKtJhAyQQVNbdaB2DE
+	 XF26dvEHVFLZZXiPo/ox2G3YiobaglU1GArDmejPrDHuJ7J2rccXT0oQIzQJZJpM1Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YD8fsj5S;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fI2l+VL9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32923606A31D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 23:17:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998D5606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 23:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YD8fsj5S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53081F0092B;
-	Tue,  8 Dec 2026 23:17:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fI2l+VL9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DCDA1F0092B;
+	Tue,  8 Dec 2026 23:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796771825;
-	bh=sZ1kD2b8ECi5gxtmJafW0qw0a2z+aHXdJ5sqysb5HVU=;
+	d=linux-foundation.org; s=korg; t=1796771994;
+	bh=AKwkn+IyEAV+XIsjAKRXHFINsw3hVilbUz9CVmacyPM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=YD8fsj5SyouOn3e03BDf0bx78N3w9HSk0Nq9Ahq3dlzeQD8PIn/6VGDfLZI2U24AE
-	 Pz/UZZFdjOwgwgWFl9+Z9ASwAcywATh7Zpr0XZGeQq7jpMIDaPVnWhJOoUWSHK0Ms8
-	 yEQIm3P79wT/vhyc1dUo68NO0buqPYVwseOjXG1Q=
-Date: Tue, 08 Dec 2026 15:17:05 -0800
-To: mm-commits@vger.kernel.org,ppwaskie@kernel.org,akpm@linux-foundation.org
+	b=fI2l+VL9X2YrvP9jz2+Oo8VLvnqM5RzQJo/xxviB1YBV20+jhEUtZ+cteQkVu2FtL
+	 7DFAA/UItPq7g+rpvfNicd3noh978Ak4X1yhmRMGLeGHU2Ff+th5qqmoldirD9ne4/
+	 MCTOGBxPlBzzM+XKjxPxF47/H+EYHVQLA977jOgE=
+Date: Tue, 08 Dec 2026 15:19:53 -0800
+To: mm-commits@vger.kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,nphamcs@gmail.com,muchun.song@linux.dev,
+	mhocko@kernel.org,kasong@tencent.com,harry@kernel.org,hannes@cmpxchg.org,
+	chrisl@kernel.org,yosry@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208220740.72118-1-ppwaskie@kernel.org>
-References: <20261208220740.72118-1-ppwaskie@kernel.org>
-Subject: + mailmap-add-entries-for-pj-waskiewicz.patch added to mm-nonmm-hotfixes-unstable branch
-Message-Id: <20261208231705.B53081F0092B@smtp.kernel.org>
+In-Reply-To: <20261208222554.1468689-1-yosry@kernel.org>
+References: <20261208222554.1468689-1-yosry@kernel.org>
+Subject: + mm-zswap-rename-mem_cgroup_zswap_writeback_enabled.patch added to mm-new branch
+Message-Id: <20261208231954.0DCDA1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,15 +57,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: mailmap: add entries for PJ Waskiewicz
-has been added to the -mm mm-nonmm-hotfixes-unstable branch.  Its filename is
-     mailmap-add-entries-for-pj-waskiewicz.patch
+     Subject: mm: zswap: rename mem_cgroup_zswap_writeback_enabled()
+has been added to the -mm mm-new branch.  Its filename is
+     mm-zswap-rename-mem_cgroup_zswap_writeback_enabled.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mailmap-add-entries-for-pj-waskiewicz.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-zswap-rename-mem_cgroup_zswap_writeback_enabled.patch
 
-This patch will later appear in the mm-nonmm-hotfixes-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -77,35 +91,118 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: PJ Waskiewicz <ppwaskie@kernel.org>
-Subject: mailmap: add entries for PJ Waskiewicz
-Date: Tue,  8 Dec 2026 14:07:40 -0800
+From: Yosry Ahmed <yosry@kernel.org>
+Subject: mm: zswap: rename mem_cgroup_zswap_writeback_enabled()
+Date: Tue, 08 Dec 2026 22:25:53 +0000
 
-Map previous work and current work addresses to my kernel.org address,
-which will be my main submission address going forward.
+In preparation for adding a folio_*() variant, shorten the already long
+name by replacing the mem_cgroup_*() prefix with memcg_*().
 
-Link: https://patch.msgid.link/20261208220740.72118-1-ppwaskie@kernel.org
-Signed-off-by: PJ Waskiewicz <ppwaskie@kernel.org>
+No functional change intended.
+
+Link: https://patch.msgid.link/20261208222554.1468689-1-yosry@kernel.org
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
 
- .mailmap |    3 +++
- 1 file changed, 3 insertions(+)
+ include/linux/memcontrol.h |    4 ++--
+ mm/memcontrol.c            |    2 +-
+ mm/page_io.c               |    2 +-
+ mm/zswap.c                 |    8 ++++----
+ 4 files changed, 8 insertions(+), 8 deletions(-)
 
---- a/.mailmap~mailmap-add-entries-for-pj-waskiewicz
-+++ a/.mailmap
-@@ -794,6 +794,9 @@ Peter Oruba <peter.oruba@amd.com>
- Peter Oruba <peter@oruba.de>
- Peter Rosin <peda@lysator.liu.se> <peda@axentia.se>
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev> <pierre-louis.bossart@linux.intel.com>
-+PJ Waskiewicz <ppwaskie@kernel.org> <pwaskiewicz@jumptrading.com>
-+PJ Waskiewicz <ppwaskie@kernel.org> <peter.p.waskiewicz.jr@intel.com>
-+PJ Waskiewicz <ppwaskie@kernel.org> <pjwaskiewicz@gmail.com>
- Pratyush Anand <pratyush.anand@gmail.com> <pratyush.anand@st.com>
- Pratyush Yadav <pratyush@kernel.org> <ptyadav@amazon.de>
- Praveen BP <praveenbp@ti.com>
+--- a/include/linux/memcontrol.h~mm-zswap-rename-mem_cgroup_zswap_writeback_enabled
++++ a/include/linux/memcontrol.h
+@@ -1954,7 +1954,7 @@ static inline void mem_cgroup_calculate_
+ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
+ void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
+ void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
+-bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg);
++bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg);
+ #else
+ static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
+ {
+@@ -1968,7 +1968,7 @@ static inline void obj_cgroup_uncharge_z
+ 					     size_t size)
+ {
+ }
+-static inline bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
++static inline bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
+ {
+ 	/* if zswap is disabled, do not block pages going to the swapping device */
+ 	return true;
+--- a/mm/memcontrol.c~mm-zswap-rename-mem_cgroup_zswap_writeback_enabled
++++ a/mm/memcontrol.c
+@@ -6433,7 +6433,7 @@ void obj_cgroup_uncharge_zswap(struct ob
+ 	rcu_read_unlock();
+ }
+ 
+-bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
++bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
+ {
+ 	/* if zswap is disabled, do not block pages going to the swapping device */
+ 	if (!zswap_is_enabled())
+--- a/mm/page_io.c~mm-zswap-rename-mem_cgroup_zswap_writeback_enabled
++++ a/mm/page_io.c
+@@ -252,7 +252,7 @@ int swap_writeout(struct swap_io_ctx *ct
+ 	}
+ 
+ 	rcu_read_lock();
+-	if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
++	if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
+ 		rcu_read_unlock();
+ 		folio_mark_dirty(folio);
+ 		return AOP_WRITEPAGE_ACTIVATE;
+--- a/mm/zswap.c~mm-zswap-rename-mem_cgroup_zswap_writeback_enabled
++++ a/mm/zswap.c
+@@ -938,7 +938,7 @@ static bool zswap_compress(struct folio
+ 	 */
+ 	if (comp_ret) {
+ 		rcu_read_lock();
+-		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
++		if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
+ 			rcu_read_unlock();
+ 			goto unlock;
+ 		}
+@@ -1285,7 +1285,7 @@ static unsigned long zswap_shrinker_scan
+ 	struct blk_plug plug;
+ 
+ 	if (!zswap_shrinker_enabled ||
+-			!mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
++			!memcg_zswap_writeback_enabled(sc->memcg)) {
+ 		sc->nr_scanned = 0;
+ 		return SHRINK_STOP;
+ 	}
+@@ -1313,7 +1313,7 @@ static unsigned long zswap_shrinker_coun
+ 	unsigned long nr_backing, nr_stored, nr_freeable, nr_disk_swapins_cur,
+ 		nr_remain;
+ 
+-	if (!zswap_shrinker_enabled || !mem_cgroup_zswap_writeback_enabled(memcg))
++	if (!zswap_shrinker_enabled || !memcg_zswap_writeback_enabled(memcg))
+ 		return 0;
+ 
+ 	/*
+@@ -1405,7 +1405,7 @@ static int shrink_memcg(struct mem_cgrou
+ 	int nid, shrunk = 0, scanned = 0;
+ 	struct blk_plug plug;
+ 
+-	if (!mem_cgroup_zswap_writeback_enabled(memcg))
++	if (!memcg_zswap_writeback_enabled(memcg))
+ 		return -ENOENT;
+ 
+ 	/*
 _
 
-Patches currently in -mm which might be from ppwaskie@kernel.org are
+Patches currently in -mm which might be from yosry@kernel.org are
 
-mailmap-add-entries-for-pj-waskiewicz.patch
+mm-zswap-rename-mem_cgroup_zswap_writeback_enabled.patch
+mm-zswap-add-folio_memcg_zswap_writeback_enabled.patch
 
