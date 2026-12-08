@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763545;
-	b=yJzNxwHJ+2T9/hKA5ciWldwpf5Wt6V1PIZhu0hBpYnfN9tOVa/xSktXANKb10jcE5BXT
-	 k1Vy4+WYLwoiHXs3emFUWp9r8YEmg/ectOkE8lEZKQJOn6QqQ8rN/7+NAQ4qP7MS9HLOR
-	 dzdyoJb3si2ublA6DdjEl/La6vp2Ran94lZcPR331OpA8+rLz0HPCOgDGaFSJqpytSYAk
-	 1Oga328adXELUoONALnrICycFn/BF9Pzu9v+JlksyKZNN6k6O41nO6Oosg0Rrwr3mKehn
-	 eDSLsSxxAHVhcE2iIXGwKrYwMvnH7k39qkl2B+m8zHKsCEJsmo1sSsflGOotW8BCmbw==
+	t=1796763548;
+	b=UBDotqwnvkf4hRwl78WKcd6hsea3PjFqCnglPKlv4VpNu6GvaL6+qN9+o13FpAUwpnUM
+	 RMWAdNn/oQddSH5SzJJ0rO8qEPJi/oin7jXniovhpH6p/dPlH+c9Glre6Ze5+/KA+7NVy
+	 epo9qSnsJtISWwqIBniSg3dW+10Z6OemI/DVDHStD46SX4K6vLvIXn3Bxb7klJuvNgqst
+	 Mb66WrzqO3HiTXhbmp/FDdjnSqmIvIN/EstXgwf7aTgqjvmHbg6COzD0mmd/GK7jDp+LT
+	 rfFd/oPLmyqelZ/0SG6aICmleZCnuFaGDqfEqxSCrh/rGFr5GeFoC8q8Eh07wp4bmyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763548;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=6UFEFNezIY091t4MKUX81/3o21fPtLAZAOWmvJ+tPGQ=;
-	b=Mn3N5Wp3pV11n6KmAjhqWKvWkImdXMHmeoslSrXuGUbWyXHYWcK5p30pkI+DqzT0WiZu
-	 0oZYFxnhGhzo13AxHImYnSODFJhnR5xgG2aPTZSagWp4TaTBrwEloxZSt+FN2pkzGfCW/
-	 gFLmMY78hYJO1VlEh54JwreMG3T1OeufpJUpRJFGMPq2ckG4cn//Sqy5FeoG1q3J3R7+Z
-	 3eEcQP1wBcm+r9gc8KFb3vzeva8GluIlIxzHvjea2LYdhidybLZzVuPq/BRRO8oi98016
-	 jwQbDNTz2J+hiH3Ute+w3pr8mkSP3RfoCR6VjRs+FRpZz/2/K/Mfka6JeSm57c9HSFg==
+	bh=Z6zyZPLZ7l8TrrqOyhkwk20aEm+wsa4CP7JiPmvPkcI=;
+	b=i6y6feTLg20gKkj1RM6J/pKzLwK8OLyDbfnUffhuPGDcaCxtomhobfRazZvYpae6+UOs
+	 JoNjBUhayd+TLM2/f9KyxDAO/MO3e9O7iJzuWAttpdpcf/CT5t4DGekbMxFCQsUA7yi0v
+	 zzOrISCy8cKaNS5A/Wk62VPdOB5C5tWMlotqWpUnr9oY5WPynBoPJHW8NZ/GG/PzsDIBJ
+	 T4MohS0OEDrud6hDyP2367fs0fhNCfc9T/8Sv7EnGZ5kbfZDSq6dPPyKNEGMy1CCnyQmQ
+	 I9ruhwTCGHuWRoSFvZvF+v/tGI2P5kOsAQGz5rsxQIOIuCakXJ0yPKm5CuO1TW6/qFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="crO/jWMs";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PZjlFg8L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98FA5606A31D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 20:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F0E606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 20:59:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=crO/jWMs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62A391F00936;
-	Tue,  8 Dec 2026 20:59:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PZjlFg8L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C77641F0092B;
+	Tue,  8 Dec 2026 20:59:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796763545;
-	bh=6UFEFNezIY091t4MKUX81/3o21fPtLAZAOWmvJ+tPGQ=;
+	d=linux-foundation.org; s=korg; t=1796763547;
+	bh=Z6zyZPLZ7l8TrrqOyhkwk20aEm+wsa4CP7JiPmvPkcI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=crO/jWMsEcUlS8FiLA5GOezCfZu8ySCphmJIhvq6z89tFgCEu1rslgySbtY0W23BK
-	 bH6cPW8DGoqZnXe4QKLncsWH1ShuClsFn+SmP3XFyyP2H+72Te8IH5iMOoUCakOucm
-	 YWi85vDfNO4pjCnz2bvtXprv/7wOD7RsoVeRr+xE=
-Date: Tue, 08 Dec 2026 12:59:04 -0800
+	b=PZjlFg8Ly32eFJIw3ixKm+lQJGqAvjty1hnh5ba3OcmlYOXINPBMpHvYspOVA2bXz
+	 m55ssWcdO+CAOBi51ABxIOn6HjEBQMhb6j1ly/Tb8PU9MBBc1erEDI2v80IasnUi7E
+	 9W3VyCvuGW+8m8VYtPbfyJUMSmbuRuzjqqir4nPE=
+Date: Tue, 08 Dec 2026 12:59:07 -0800
 To: mm-commits@vger.kernel.org,kasong@tencent.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209-mglru-fg-v9-16-9a20fce0c70d@tencent.com>
-References: <20261209-mglru-fg-v9-16-9a20fce0c70d@tencent.com>
-Subject: + mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split.patch added to mm-unstable branch
-Message-Id: <20261208205905.62A391F00936@smtp.kernel.org>
+In-Reply-To: <20261209-mglru-fg-v9-17-9a20fce0c70d@tencent.com>
+References: <20261209-mglru-fg-v9-17-9a20fce0c70d@tencent.com>
+Subject: + mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs.patch added to mm-unstable branch
+Message-Id: <20261208205907.C77641F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/huge_memory: mark folio as accessed more accurately on split
+     Subject: mm/mglru: make PG_workingset helpers work based on folio LRU refs
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split.patch
+     mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,33 +78,42 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Kairui Song <kasong@tencent.com>
-Subject: mm/huge_memory: mark folio as accessed more accurately on split
-Date: Wed, 09 Dec 2026 04:24:46 +0800
+Subject: mm/mglru: make PG_workingset helpers work based on folio LRU refs
+Date: Wed, 09 Dec 2026 04:24:47 +0800
 
-The behavior of updating the folio's access info isn't consistent for
-huge mapping splitting or ordinary unmapping. The page table's young
-flag has to be translated into folio's access info.
+folio_test_workingset() currently tests the PG_workingset bit, which
+is only the second lowest access bit of the folio LRU refs count now.
+Folios with refs 4 or 5 carry it in the LRU_REFS_MASK field
+and no longer have PG_workingset set, so the bit test misses them.
 
-Right now it only checks and sets the folio's referenced flag, which isn't
-enough since folio flag updates on access have their own rules. Ordinary
-unmapping (zapping) calls folio_mark_accessed(), but only for a VMA with
-recency: vma_has_recency() is false for VM_SEQ_READ, VM_RAND_READ and
-FMODE_NOREUSE areas, where an access carries no recency info by
-definition, so a split must not promote such a folio either.
+folio_set_workingset() currently sets the PG_workingset bit with a
+plain set_bit(), which also over-promotes folios at a higher refs
+count: e.g. a folio at refs 4 is bumped to refs 6, advancing it
+toward LRU_REFS_MAX and an earlier generation promotion.
 
-So use folio_mark_accessed_vma() here too, like the zapping paths. Keep
-accounting the young PTE as a cache access, sticking to the current
-behavior.
+Move both helpers into mm_inline.h, the test as an inline helper based
+on folio_lru_refs(), checking refs >= LRU_REFS_WORKINGSET.
 
-Link: https://patch.msgid.link/20261209-mglru-fg-v9-16-9a20fce0c70d@tencent.com
+The set stays reserved for the classical LRU, as under MGLRU the refs
+count is maintained by folio_inc_lru_refs(): it now warns when the folio
+is on a gen list, where the raw bit would corrupt its refs count.
+
+MADV_COLD, the one caller that runs on an on-list folio, sets the
+count with folio_set_lru_refs() instead. The one PageWorkingset() user
+in erofs is converted to the folio helper.
+
+There is no behavior change for the classical LRU: it does not maintain
+the refs count, so for a folio that was never on a gen list the test is
+equivalent to the PG_workingset bit test.
+
+This prepares the convention for follow up MGLRU change.
+
+Link: https://patch.msgid.link/20261209-mglru-fg-v9-17-9a20fce0c70d@tencent.com
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-Tested-by: Tianyi Chen <hi@tychen.cc>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Qi Zheng <qi.zheng@linux.dev>
@@ -127,6 +136,7 @@ Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Nhat Pham <nphamcs@gmail.com>
 Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: Zi Yan <ziy@nvidia.com>
 Cc: Gregory Price <gourry@gourry.net>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
@@ -143,39 +153,140 @@ Cc: Tal Zussman <tz2294@columbia.edu>
 Cc: Kairui Song <ryncsn@gmail.com>
 Cc: Xiang Liu <liuxiang.277@bytedance.com>
 Cc: Ehab Ababneh <ehab.ababneh@intel.com>
+Cc: wang lian <lianux.mm@gmail.com>
 Cc: Joanne Koong <joannelkoong@gmail.com>
 Cc: Hui Zhu <hui.zhu@linux.dev>
 Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
+Cc: Tianyi Chen <hi@tychen.cc>
 Cc: Aveline Noir <jm5905938@gmail.com>
 Cc: Ridong Chen <ridong.chen@linux.dev>
 
- mm/huge_memory.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ fs/btrfs/compression.c     |    1 +
+ fs/erofs/zdata.c           |    3 ++-
+ include/linux/mm_inline.h  |   30 ++++++++++++++++++++++++++++++
+ include/linux/page-flags.h |    2 --
+ mm/filemap.c               |    1 +
+ mm/madvise.c               |    2 +-
+ mm/page_io.c               |    1 +
+ 7 files changed, 36 insertions(+), 4 deletions(-)
 
---- a/mm/huge_memory.c~mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split
-+++ a/mm/huge_memory.c
-@@ -3110,8 +3110,8 @@ static void __split_huge_pud_locked(stru
+--- a/fs/btrfs/compression.c~mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs
++++ a/fs/btrfs/compression.c
+@@ -8,6 +8,7 @@
+ #include <linux/file.h>
+ #include <linux/fs.h>
+ #include <linux/pagemap.h>
++#include <linux/mm_inline.h>
+ #include <linux/folio_batch.h>
+ #include <linux/highmem.h>
+ #include <linux/kthread.h>
+--- a/fs/erofs/zdata.c~mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs
++++ a/fs/erofs/zdata.c
+@@ -6,6 +6,7 @@
+  */
+ #include "compress.h"
+ #include <linux/psi.h>
++#include <linux/mm_inline.h>
+ #include <linux/cpuhotplug.h>
+ #include <trace/events/erofs.h>
  
- 	if (!folio_test_dirty(folio) && pud_dirty(old_pud))
- 		folio_mark_dirty(folio);
--	if (!folio_test_referenced(folio) && pud_young(old_pud))
--		folio_set_referenced(folio);
-+	if (pud_young(old_pud))
-+		folio_mark_accessed_vma(folio, vma);
- 	folio_remove_rmap_pud(folio, page, vma);
- 	add_mm_counter(vma->vm_mm, mm_counter_file(folio),
- 		-HPAGE_PUD_NR);
-@@ -3233,8 +3233,8 @@ static void __split_huge_pmd_locked(stru
- 			folio = page_folio(page);
- 			if (!folio_test_dirty(folio) && pmd_dirty(old_pmd))
- 				folio_mark_dirty(folio);
--			if (!folio_test_referenced(folio) && pmd_young(old_pmd))
--				folio_set_referenced(folio);
-+			if (pmd_young(old_pmd))
-+				folio_mark_accessed_vma(folio, vma);
- 			folio_remove_rmap_pmd(folio, page, vma);
- 			add_mm_counter(mm, mm_counter_file(folio), -HPAGE_PMD_NR);
- 			folio_put(folio);
+@@ -1713,7 +1714,7 @@ drain_io:
+ 				DBG_BUGON(bvec.bv_len < sb->s_blocksize);
+ 			}
+ 
+-			if (unlikely(PageWorkingset(bvec.bv_page)) &&
++			if (unlikely(folio_test_workingset(page_folio(bvec.bv_page))) &&
+ 			    !memstall) {
+ 				psi_memstall_enter(&pflags);
+ 				memstall = 1;
+--- a/include/linux/mm_inline.h~mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs
++++ a/include/linux/mm_inline.h
+@@ -306,6 +306,21 @@ static inline void folio_migrate_lru_ref
+ 	folio_set_lru_refs(new, folio_lru_refs(old));
+ }
+ 
++/**
++ * folio_test_workingset - Test if a folio is in the workingset.
++ * @folio: the folio
++ *
++ * A folio is workingset when its LRU refs count reaches
++ * LRU_REFS_WORKINGSET. Under the classical LRU flag encoding,
++ * this is just testing the PG_workingset bit.
++ *
++ * Return: true if the folio is workingset.
++ */
++static __always_inline bool folio_test_workingset(const struct folio *folio)
++{
++	return lru_refs_is_workingset(folio_lru_refs(folio));
++}
++
+ #ifdef CONFIG_LRU_GEN
+ static inline bool lru_gen_is_old(struct lruvec *lruvec, int type, int gen)
+ {
+@@ -554,6 +569,21 @@ static inline void folio_clear_lru_refs(
+ 		folio_clear_referenced(folio);
+ }
+ 
++/*
++ * For the classical LRU or isolated folios only: with MGLRU the PG_workingset
++ * bit is part of the folio refs count maintained by folio_inc_lru_refs(),
++ * a raw set would corrupt it.  The warning below catches folios still on a
++ * gen list, the classical paths in the switching window only see off-list ones.
++ */
++static __always_inline void folio_set_workingset(struct folio *folio)
++{
++	unsigned long flags;
++
++	flags = set_mask_bits(folio_flags(folio, 0), BIT(PG_workingset),
++			      BIT(PG_workingset));
++	VM_WARN_ON_ONCE(lru_get_gen_flags(flags) != -1);
++}
++
+ static __always_inline
+ void lruvec_add_folio(struct lruvec *lruvec, struct folio *folio)
+ {
+--- a/include/linux/page-flags.h~mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs
++++ a/include/linux/page-flags.h
+@@ -551,8 +551,6 @@ PAGEFLAG(LRU, lru, PF_HEAD) __CLEARPAGEF
+ FOLIO_FLAG(active, FOLIO_HEAD_PAGE)
+ 	__FOLIO_CLEAR_FLAG(active, FOLIO_HEAD_PAGE)
+ 	FOLIO_TEST_CLEAR_FLAG(active, FOLIO_HEAD_PAGE)
+-PAGEFLAG(Workingset, workingset, PF_HEAD)
+-	TESTCLEARFLAG(Workingset, workingset, PF_HEAD)
+ PAGEFLAG(Checked, checked, PF_NO_COMPOUND)	   /* Used by some filesystems */
+ 
+ /* Xen */
+--- a/mm/filemap.c~mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs
++++ a/mm/filemap.c
+@@ -21,6 +21,7 @@
+ #include <linux/gfp.h>
+ #include <linux/mm.h>
+ #include <linux/swap.h>
++#include <linux/mm_inline.h>
+ #include <linux/leafops.h>
+ #include <linux/syscalls.h>
+ #include <linux/mman.h>
+--- a/mm/madvise.c~mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs
++++ a/mm/madvise.c
+@@ -380,7 +380,7 @@ static void madvise_cold_prep_folio(stru
+ 	if (!lru_gen_enabled()) {
+ 		folio_clear_lru_refs(folio);
+ 		if (folio_test_active(folio))
+-			folio_set_workingset(folio);
++			folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
+ 	} else {
+ 		folio_test_clear_young(folio);
+ 	}
+--- a/mm/page_io.c~mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs
++++ a/mm/page_io.c
+@@ -16,6 +16,7 @@
+ #include <linux/gfp.h>
+ #include <linux/pagemap.h>
+ #include <linux/swap.h>
++#include <linux/mm_inline.h>
+ #include <linux/bio.h>
+ #include <linux/swapops.h>
+ #include <linux/writeback.h>
 _
 
 Patches currently in -mm which might be from kasong@tencent.com are
