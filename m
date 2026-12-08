@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754057;
-	b=L4rJwKPkd8Poqvse1WkDsAwntHwCud/VPY/zfQkthbN2IXcAyAWTTA9F2HuakR6vevlC
-	 opjvbt5kRq2Dq+THkwIePhgs7pv2DgNmOcrrOpHTFtRnro3s7TnbAlVlSIWXr60o98wjy
-	 k4IenTrMLT/Rx8V1lD2CRTtwGTuNmBTJxB8cUh2AVnHGc8ihAZorupZl0y0r1PHcAy/6V
-	 pRIEN6unKqMQzhHc3QpkJ4UgCfBTiHTD2l3OiPlPvBiWB9827oBCvp92N/I+rKzss8DQ9
-	 bjDNYR5AbKyYL38iYbqvplZVfw0D72itCqdQeEnDrjX4PK5pNZnhsxKX8vt+ciyp4vw==
+	t=1796754059;
+	b=g6Ye6u3UNgfIC2zVZCn6MY28zVV+fYZAW8JP7KnN6Buqk+Nr5p0pflqc7ayIf3r/aLcc
+	 iAoXBAt+3LAdNVF+br5KS06DwFEO+hzlidLMbNdjwYPi8PomZ/zMJu9Z421jh7ONwtSxp
+	 hEDzVHA71wEn6sIlfyxe2G4ZpK/sITk7qErzv/iVf02bpgJctFtK650yghGS0hWp8/C1t
+	 p8oIRWSTG6aLwoBm5mjFQS4rKfYP7LnfgTGnZs/bkTrLU02U+tXEcryW0BE26HPQcEmWU
+	 ONP+eL67e82DdP8akSxk9MILmWbCu0A23/J66AfD8MHdh0REvXnuGOzcr2JFwQ757cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754059;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=isjAjVzvK7DkXghTUdsO7/KMqe51C/iI6qovdQ4uZCQ=;
-	b=Y6zznEz8mP6lza+fkCtXfS1lWzTLIxd5xXpRqAJufad387z3Z2uDkOGo5LS6IfDnYsye
-	 8ynENFsGVkGn7o6kVcZMKmWmW04wA6XqTSN+gw1BiWAEcrEZySln6LIhyab72JeU5HKpb
-	 qhUhQoKKDWN890naPkI+37b5KASzojJy9y5oetsr5MqasX6nVe2aads9+3PUlcJdRf03c
-	 dDBG+5ShOMv9bPrHtaX9eqnzmL1/AKmmBDAsqNahcI/AJ55luf4zg15+bjG40Uy6CpJUO
-	 0x5YGRUZpEzDtimsP6/O+EH0TA69dubwECK4fKSp25o7uZci++R5KTCOLcRnrly26mA==
+	bh=IlCMzdxWlYD7Gk1FwwO5W85eGoNlp3k2nsrrkPP+YDo=;
+	b=DQdoV/JMfQWD6iZgCMLrpPL0qwXZzL8/jWo7YNKvAEqrxGzDslLVlG5+rbMRIONH/mft
+	 +WL5x0li1xjvf73AP1hH2of89nZpM38gqCPRe45dZXiv3wudCR6+fZQI/p1VgQBS7UbX9
+	 lKbbW+fjo3CkBgCHpPjplybTGQPBeKuDALTGUkD0QwBDLwQZh2XOkDUGzSOtDjBClzmWB
+	 OCmQ+gpXb9qQzJZq4U9yBR6NNtHuUR1lJZOn8yBSp7d1qoR/lA9XSJvfnj9pj+KEyr6Jc
+	 IGF4ejJ2yAvZaLWlYBdOhjDdIQ+/gVw+D+W26t0o9fIe95+dzxm5s18s0Zc2qasmwug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1uJovx8j;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="QRhJh3/Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B9E606A334
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8053A606A330
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:20:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1uJovx8j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E09A1F0092B;
-	Tue,  8 Dec 2026 18:20:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QRhJh3/Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A6061F0092B;
+	Tue,  8 Dec 2026 18:20:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796754057;
-	bh=isjAjVzvK7DkXghTUdsO7/KMqe51C/iI6qovdQ4uZCQ=;
+	d=linux-foundation.org; s=korg; t=1796754059;
+	bh=IlCMzdxWlYD7Gk1FwwO5W85eGoNlp3k2nsrrkPP+YDo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1uJovx8j98/xXLFa7f7/AOns1t+KE8dD3N7y71qcDPo//xbjV8n+3LP2+IdRUmSa9
-	 nmd9CqbnXQwl7uIiRAAINJrWj5Jd/sfJqfTvtGGns5d6A0dZ+giJUaPkNpS01jHlkO
-	 EFHzQgRrwola/PZdETcoyV/rLF/oLL8axGhPr/Nk=
-Date: Tue, 08 Dec 2026 10:20:57 -0800
-To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
+	b=QRhJh3/ZyEWEQBvV5HF9J+omGzVvC8pdwA85Ajx3uhHG2RFIsCqmCz3QecLY22SrB
+	 EArQXFcBBuhyQMG4e1DVh5PopibQwA8V1EpHHmuLjlAeFhJNKSAOH0W+nFKI3NmJp9
+	 KVXjBkBw3CnEX1xoYtSaRvnwvo8H464+TJoYbRU0=
+Date: Tue, 08 Dec 2026 10:20:58 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-24-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-24-9bbeabb555d2@kernel.org>
-Subject: [to-be-updated] hugetlbfs-seal-shm_hugetlb-files-against-growth.patch removed from -mm tree
-Message-Id: <20261208182057.9E09A1F0092B@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-25-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-25-9bbeabb555d2@kernel.org>
+Subject: [to-be-updated] hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch removed from -mm tree
+Message-Id: <20261208182059.4A6061F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,52 +54,49 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: hugetlbfs: seal SHM_HUGETLB files against growth
+     Subject: hugetlbfs: zero all hugetlbfs-specific fields of new inodes
 has been removed from the -mm tree.  Its filename was
-     hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+     hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
 
 This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: hugetlbfs: seal SHM_HUGETLB files against growth
-Date: Thu, 03 Dec 2026 12:37:47 +0100
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: hugetlbfs: zero all hugetlbfs-specific fields of new inodes
+Date: Thu, 03 Dec 2026 12:37:48 +0100
 
-The size of a SysV shared memory segment is fixed at shmget(), and
-do_shmat() relies on that by mapping i_size bytes of the backing file.
+hugetlbfs_get_inode() initializes the seals of new hugetlbfs inodes, and
+the hugetlbfs inode tracepoints record them.
 
-However, with SHM_HUGETLB, the hugetlbfs file can be grown through an
-fd obtained from /proc/<pid>/map_files with ftruncate() or fallocate().
-Also, remap_file_pages() with a pgoff beyond the segment can grow it,
-because hugetlbfs_file_mmap() grows the file to the end of a writable
-mapping:
+However, we don't initialize the seals in two cases:
 
-    shmget(key, 4M, SHM_HUGETLB)            i_size = 4M
-    addr = shmat(id, NULL, 0)
-    remap_file_pages(addr, 2M, 0, 6M >> PAGE_SHIFT, 0)
-                                            i_size = 8M
-    shmat(id, NULL, 0)                      maps 8M
+ (1) For the root inode through hugetlbfs_get_root()
 
-Later calls to shmat() will map the bigger size.
+ (2) For an inode that alloc_inode() destroys right away because
+     inode_init_always() failed.
 
-Using /proc/<pid>/map_files requires CAP_CHECKPOINT_RESTORE, but
-remap_file_pages() does not require any privileges, so we focus on the
-latter.
+Consequently, when such an inode is evicted or destroyed with the
+tracepoints enabled, we record stale seals, and KMSAN reports an
+uninit-value.
 
-Let's fix it by setting F_SEAL_GROW on the inode when creating it for a
-segment. remap_file_pages() beyond the segment still succeeds, like for
-shmem segments, but accessing pages there now correctly results in
-SIGBUS.
+Reproduced by closing a hugetlb memfd with seals, and mounting and
+unmounting hugetlbfs with the hugetlbfs_evict_inode tracepoint enabled:
+the root inode reports the seals of the memfd.
 
-This has low urgency, and likely nobody ever ran into this in practice.
-Let's not CC stable.
+Let's fix it by zeroing all hugetlbfs-specific inode fields when
+allocating the inode in hugetlbfs_alloc_inode().
 
-[david@kernel.org: adjust description]
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-24-9bbeabb555d2@kernel.org
-Fixes: c8d78c1823f4 ("mm: replace remap_file_pages() syscall with emulation")
-Signed-off-by: Chris Mason <mason@kernel.org>
+We can now drop the manual initialization of resv_map in
+hugetlbfs_get_root().
+
+This has low urgency, as it only affects the tracepoints. No need to CC
+stable.
+
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-25-9bbeabb555d2@kernel.org
+Fixes: 318580ad7f28 ("hugetlbfs: support tracepoint")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Oscar Salvador <osalvador@kernel.org>
@@ -157,54 +154,51 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 
- fs/hugetlbfs/inode.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ fs/hugetlbfs/inode.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-seal-shm_hugetlb-files-against-growth
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes
 +++ a/fs/hugetlbfs/inode.c
-@@ -1561,8 +1561,11 @@ struct file *hugetlb_file_setup(const ch
- 				    S_IFREG | S_IRWXUGO, 0);
- 	if (!inode)
- 		goto out;
--	if (creat_flags == HUGETLB_SHMFS_INODE)
-+	if (creat_flags == HUGETLB_SHMFS_INODE) {
- 		inode->i_flags |= S_PRIVATE;
-+		/* The size of a segment is fixed at shmget(). */
-+		HUGETLBFS_I(inode)->seals |= F_SEAL_GROW;
-+	}
+@@ -905,7 +905,6 @@ static struct inode *hugetlbfs_get_root(
+ 		simple_inode_init_ts(inode);
+ 		inode->i_op = &hugetlbfs_dir_inode_operations;
+ 		inode->i_fop = &simple_dir_operations;
+-		HUGETLBFS_I(inode)->resv_map = NULL;
+ 		/* directory inodes start off with i_nlink == 2 (for "." entry) */
+ 		inc_nlink(inode);
+ 		lockdep_annotate_inode_mutex_key(inode);
+@@ -1207,6 +1206,7 @@ static struct inode *hugetlbfs_alloc_ino
+ 		hugetlbfs_inc_free_inodes(sbinfo);
+ 		return NULL;
+ 	}
++	memset_after(p, 0, vfs_inode);
+ 	return &p->vfs_inode;
+ }
  
- 	inode->i_size = size;
- 	clear_nlink(inode);
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from david@kernel.org are
 
-mm-swap-fix-large-swap-in-across-swap-file-extents.patch
-hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
-mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
-mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
-mm-vma-fix-uncharge-after-failed-stack-relocation.patch
-mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
-mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
-mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-mm-filemap-update-the-folio-order-range-atomically.patch
-mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
-mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
-mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
-mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-list_lru-fix-xarray-node-leak-at-destroy.patch
-mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
+mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
+mm-userfaultfd-prevent-poison-marker-loss.patch
+mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
+mm-hugetlb-account-temporary-folios-separately.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
+mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+mm-userfaultfd-reject-dax-mappings.patch
+mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
+mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
+mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 
