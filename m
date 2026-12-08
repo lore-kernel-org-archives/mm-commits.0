@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796760731;
-	b=lEIBsL2sAnLyypHX2Q+PBU7UZGrTtXa8c46HDMYrxPX/urgYOHmVXtyXa40TtZNKYxsb
-	 i1f0mSRiHKh3B+Y5q9fOX+hiPsSwvbmMtyqegjuZEMC5R7SizOC6oNkzHCClVzruTfsAj
-	 qkQt6jFoFCPUX9lFHJWYHiDNqJiL1RlklWpQ+y239J0OpwMS0rVQ0hSbW6aY5dKqraU5Q
-	 +UwBtmehBAZ93ALnyypCC1ZN3YY9GtKjvPdbjPjIp5lIEX5C0meQ+qluJ+sDlyT4H9I3x
-	 5jASvLhM0/N8tsT/UhoDTWl3UvDU1BkUkvey8umvK+hUVOTAGwYkRxE946HurHruMuQ==
+	t=1796760735;
+	b=eRx+C8SCqOfVn1tIO6uLLQ6fzGlhETRq5w71ysEd7OOBxQevigNueK9/S9wpIAlZzPZ6
+	 nmYc7ZoFn3TGhGWD8Tq5LursUxZsqmRVRUafx7Y8BOjYLO/0d9RawKivyZKwLMyjIFpgb
+	 dzNVU5K7GytFihS5i6ePE0HRhtsAgthO0pvfCgnBzusETXZI6Q/RZSFHWydJTz/ECDfyK
+	 uh3HdqCElDRsB/vUKrWNJt2RVB8FuPtjg9H2ZbDXHPMJClkeaF28w/Ercxi/BRgzKqTTc
+	 kBzo5//AVtaRVrkHcLnVxNQpcFqqOVJy/0qP9n309fBBwOwk8Y4FN8na17IFQ8V6XOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796760731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796760735;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=r5gt7S736nFSiLuUQtglkzBfUQ2UePvwJuwRxw4bhHc=;
-	b=h3EMX4ua16umPtPNRR9OniZ/aNMgA04iUGWhkfonNIPZ9PN8IOkNvapwJ95B6AKcrJPN
-	 +uKBaXJFu0fjdJ+tuXLJvtV+5XcerVrVO5Yz3Oug+HPOqhHWyMpIcCAv4KoiNIvVkxnSG
-	 PyGXrPhqRuw7UBqYTttprbfrNChNQEGN3ori+7HsWzrpVEZY75PvXI3g36qTMs0KX2EX3
-	 ZZ3dp/3/EVN8CL0WoGugLAd6/nX9yI8FzQfXmQZ81KE2/GGOtTrV9lf/75rSt/1VGxZfr
-	 gCg6GQZMj5UJYPZrIg+/qXiEeuBILULf9crBwxfOZDcglbp8fYS40yoNy2PgsCfX/TA==
+	bh=aVPP3xpHksgiZKaG5H22X5B+Mk/g5zqRVVXDCXUzs4E=;
+	b=R9o4ZR9JyYg9KXXh0jACWui9xNZXiw9j6zX/pNAKvnW7JnIA5NeNOCD3SrW+jC+GuPv3
+	 E3inzWWQnce1m8b78q2lCdZniQxbNw9453x1hEBUOVoVw5aiPNl2XqsJKOGIgLwUZuFvA
+	 ybPOEa8CRh+ZoMD5pPIOHmbq0KCu1tzV2i/SRncUbnO3DtAj7BYG7xfDOpsFPPTeq/aSn
+	 BWij0nGKolPUX04bvWcOCq9c23SIrAP0H3Y3HasKz1wqIeNubdsrF3HjdabgyNaeJ2e8y
+	 MgfRPQaM5UnzN+pRJ6BdGSXh3c91z4sS25Wmux+KprNBKbkfWTniJP7ySUeGKnuPjgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=P7j948sq;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="LeXT/KjZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E26606A32D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 20:12:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A001606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 20:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=P7j948sq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E00951F0092B;
-	Tue,  8 Dec 2026 20:12:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LeXT/KjZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B89DC1F0092B;
+	Tue,  8 Dec 2026 20:12:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796760731;
-	bh=r5gt7S736nFSiLuUQtglkzBfUQ2UePvwJuwRxw4bhHc=;
+	d=linux-foundation.org; s=korg; t=1796760734;
+	bh=aVPP3xpHksgiZKaG5H22X5B+Mk/g5zqRVVXDCXUzs4E=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=P7j948sqBBoTG5oL0D5ncXzJomYYAqsocY2ThDdA/lx/YgGDZ0kmo+6K/zzBlncs1
-	 zoeG/ngHrIIOS00xQjK8Daxo1Iib99kVVtYYgkY1EHH0gXX94nLM9e79P/kh1kyraB
-	 zP+sS+imqXn9YOLihg+TRUpFvbrCpH2scNBDxS7o=
-Date: Tue, 08 Dec 2026 12:12:10 -0800
+	b=LeXT/KjZZWR/0PkRLuhGwckpCMzWpKPSlDTyIuytG2uB+y/YgbPLwFfbFaB3jAkSP
+	 7Kt/+Yuiv2FUXHK+LE7Wgzf0mROjtHikqud6BIqM9B61CQn8pge6BvWCeiHp8Mted4
+	 uxP9pE5dMTh3O6O2oYfJuJdjmjnlwkwUu00hxQZU=
+Date: Tue, 08 Dec 2026 12:12:14 -0800
 To: mm-commits@vger.kernel.org,vbabka@kernel.org,sstabellini@kernel.org,
 	rppt@kernel.org,qi.zheng@linux.dev,osalvador@suse.de,
 	oleksandr_tyshchenko@epam.com,mhocko@suse.com,liam@infradead.org,
 	lance.yang@linux.dev,jgross@suse.com,david@kernel.org,azpijr@gmail.com,
 	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208034431.2106799-4-songmuchun@bytedance.com>
-References: <20261208034431.2106799-4-songmuchun@bytedance.com>
-Subject: + mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch added to mm-new branch
-Message-Id: <20261208201210.E00951F0092B@smtp.kernel.org>
+In-Reply-To: <20261208034431.2106799-5-songmuchun@bytedance.com>
+References: <20261208034431.2106799-5-songmuchun@bytedance.com>
+Subject: + mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch added to mm-new branch
+Message-Id: <20261208201214.B89DC1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/vmemmap-optimization: track optimization state in shared vmemmap pages
+     Subject: mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
 has been added to the -mm mm-new branch.  Its filename is
-     mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
+     mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -93,29 +93,15 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/vmemmap-optimization: track optimization state in shared vmemmap pages
-Date: Tue, 08 Dec 2026 11:44:30 +0800
+Subject: mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
+Date: Tue, 08 Dec 2026 11:44:31 +0800
 
-Updating HPG_vmemmap_optimized in __hugetlb_vmemmap_optimize_folio()
-is subtle and counterintuitive.  The flag cannot simply be set after
-optimization succeeds.  When TLB flushing is deferred, accesses can
-continue using the old head page after remapping.  The flag must
-therefore be set before remapping so that it is copied to the
-replacement head page, then cleared if optimization fails.  This
-couples the flag update to vmemmap remapping and TLB behavior.
+HPG_vmemmap_optimized duplicates the state recorded in the shared vmemmap
+backing page and must be updated on every mapping transition.  Derive the
+state with folio_test_vmemmap_optimized() instead and remove the flag and
+its explicit updates to simplify the code.
 
-A separate state transfer is required in gather_bootmem_prealloc_node(),
-which derives the optimization state from section metadata and copies it
-into HPG_vmemmap_optimized before the section state is cleared.  This
-extra action is needed only to keep the two representations synchronized.
-
-Reuse PG_owner_priv_1 in the first struct page slot of each shared
-backing page to record the optimization state, and provide
-folio_test_vmemmap_optimized() as the common query.  This lets consumers
-determine the state from the folio's vmemmap instead of maintaining and
-transferring a separate copy.
-
-Link: https://patch.msgid.link/20261208034431.2106799-4-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261208034431.2106799-5-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
@@ -131,115 +117,203 @@ Cc: Juergen Gross <jgross@suse.com>
 Cc: Stefano Stabellini <sstabellini@kernel.org>
 Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
 
- include/linux/page-flags.h           |    3 +++
- include/linux/vmemmap-optimization.h |   12 +++++++++++-
- mm/hugetlb_vmemmap.c                 |   12 ++++++++++--
- mm/sparse-vmemmap.c                  |    6 ++++++
- 4 files changed, 30 insertions(+), 3 deletions(-)
+ include/linux/hugetlb.h |    3 --
+ mm/hugetlb.c            |   15 +++++--------
+ mm/hugetlb_vmemmap.c    |   43 ++++++--------------------------------
+ mm/memory-failure.c     |    4 +--
+ 4 files changed, 15 insertions(+), 50 deletions(-)
 
---- a/include/linux/page-flags.h~mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages
-+++ a/include/linux/page-flags.h
-@@ -132,6 +132,9 @@ enum pageflags {
- 	/* Some filesystems */
- 	PG_checked = PG_owner_priv_1,
- 
-+	/* Set on the first struct page in a shared vmemmap backing page. */
-+	PG_vmemmap_optimized = PG_owner_priv_1,
-+
- 	/*
- 	 * Depending on the way an anonymous folio can be mapped into a page
- 	 * table (e.g., single PMD/PUD/CONT of the head page vs. PTE-mapped
---- a/include/linux/vmemmap-optimization.h~mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages
-+++ a/include/linux/vmemmap-optimization.h
-@@ -11,8 +11,8 @@
- 
- #include <linux/align.h>
- #include <linux/log2.h>
-+#include <linux/mm.h>
- #include <linux/mmdebug.h>
--#include <linux/mmzone.h>
- 
- /* The number of retained vmemmap pages with HVO enabled. */
- #define VMEMMAP_OPTIMIZATION_PAGES		1
-@@ -106,4 +106,14 @@ static inline bool vmemmap_optimizable_p
- 
- 	return (pfn & (nr_pages - 1)) >= VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
- }
-+
-+static inline bool folio_test_vmemmap_optimized(const struct folio *folio)
-+{
-+	const struct page *page = folio_page(folio, VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES);
-+
-+	if (!vmemmap_optimizable_order(folio_order(folio)))
-+		return false;
-+
-+	return test_bit(PG_vmemmap_optimized, &page->flags.f);
-+}
- #endif /* _LINUX_VMEMMAP_OPTIMIZATION_H */
---- a/mm/hugetlb_vmemmap.c~mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages
-+++ a/mm/hugetlb_vmemmap.c
-@@ -209,6 +209,11 @@ free_pages:
- 	return -ENOMEM;
- }
- 
-+static inline void ClearPageVmemmapOptimized(struct page *page)
-+{
-+	clear_bit(PG_vmemmap_optimized, &page->flags.f);
-+}
-+
- static struct page *vmemmap_dup_page_from_list(const struct page *src,
- 		struct list_head *vmemmap_pages)
- {
-@@ -216,6 +221,7 @@ static struct page *vmemmap_dup_page_fro
- 
- 	list_del(&dst->lru);
- 	copy_page(page_address(dst), page_address(src));
-+	ClearPageVmemmapOptimized(page_address(dst));
- 
- 	/* Ensure updates to @dst page are visible before set_pte_at(). */
- 	smp_wmb();
-@@ -331,7 +337,8 @@ static int vmemmap_pteify_folio(const st
-  * Note: The caller must hold vmemmap_remap_rwsem. If TLB flushing is deferred,
-  * the lock must remain held until the final TLB flush.
-  *
-- * Return: %0 on success, negative error code otherwise.
-+ * Return: %0 on success, with folio_test_vmemmap_optimized(@folio) returning
-+ * true once the TLB flush has completed, or a negative error code otherwise.
+--- a/include/linux/hugetlb.h~mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized
++++ a/include/linux/hugetlb.h
+@@ -612,7 +612,6 @@ hugetlb_get_unmapped_area(struct file *f
+  *	modifications require hugetlb_lock.
+  * HPG_freed - Set when page is on the free lists.
+  *	Synchronization: hugetlb_lock held for examination and modification.
+- * HPG_vmemmap_optimized - Set when the vmemmap pages of the page are freed.
+  * HPG_raw_hwp_unreliable - Set when the hugetlb page has a hwpoison sub-page
+  *     that is not tracked by raw_hwp_page list.
   */
- static int vmemmap_optimize_folio(const struct folio *folio,
- 		struct list_head *vmemmap_pages, unsigned long flags)
-@@ -382,7 +389,8 @@ static int vmemmap_optimize_folio(const
-  * tail page back to distinct backing pages allocated for @folio, while
-  * non-optimizable entries remain unchanged.
-  *
-- * Return: %0 on success, negative error code otherwise.
-+ * Return: %0 on success, with folio_test_vmemmap_optimized(@folio) returning
-+ * false once the TLB flush has completed, or a negative error code otherwise.
-  */
- static int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
- {
---- a/mm/sparse-vmemmap.c~mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages
-+++ a/mm/sparse-vmemmap.c
-@@ -189,6 +189,11 @@ static __ref struct page **vmemmap_tails
- 	return pages;
- }
+@@ -621,7 +620,6 @@ enum hugetlb_page_flags {
+ 	HPG_migratable,
+ 	HPG_temporary,
+ 	HPG_freed,
+-	HPG_vmemmap_optimized,
+ 	HPG_raw_hwp_unreliable,
+ 	HPG_cma,
+ 	__NR_HPAGEFLAGS,
+@@ -681,7 +679,6 @@ HPAGEFLAG(RestoreReserve, restore_reserv
+ HPAGEFLAG(Migratable, migratable)
+ HPAGEFLAG(Temporary, temporary)
+ HPAGEFLAG(Freed, freed)
+-HPAGEFLAG(VmemmapOptimized, vmemmap_optimized)
+ HPAGEFLAG(RawHwpUnreliable, raw_hwp_unreliable)
+ HPAGEFLAG(Cma, cma)
  
-+static inline void SetPageVmemmapOptimized(struct page *page)
-+{
-+	set_bit(PG_vmemmap_optimized, &page->flags.f);
-+}
-+
- struct page __ref *vmemmap_shared_tail_page(unsigned int order, struct zone *zone)
+--- a/mm/hugetlb.c~mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized
++++ a/mm/hugetlb.c
+@@ -1510,7 +1510,7 @@ void remove_hugetlb_folio(struct hstate
+ 	 * pages.  Otherwise, someone (memory error handling) may try to write
+ 	 * to tail struct pages.
+ 	 */
+-	if (!folio_test_hugetlb_vmemmap_optimized(folio))
++	if (!folio_test_vmemmap_optimized(folio))
+ 		__folio_clear_hugetlb(folio);
+ 
+ 	h->nr_huge_pages--;
+@@ -1522,14 +1522,13 @@ void add_hugetlb_folio(struct hstate *h,
  {
- 	const unsigned int idx = order - VMEMMAP_OPTIMIZATION_MIN_ORDER;
-@@ -215,6 +220,7 @@ struct page __ref *vmemmap_shared_tail_p
- 		memmap_init_page(page, zone_idx(zone), zone_to_nid(zone));
- 		prep_compound_tail(page, NULL, order);
+ 	int nid = folio_nid(folio);
+ 
+-	VM_BUG_ON_FOLIO(!folio_test_hugetlb_vmemmap_optimized(folio), folio);
++	VM_BUG_ON_FOLIO(!folio_test_vmemmap_optimized(folio), folio);
+ 
+ 	lockdep_assert_held(&hugetlb_lock);
+ 
+ 	/* Callers must clear transient flags before returning to the pool. */
+ 	VM_WARN_ON_ONCE_FOLIO((unsigned long)folio->private &
+-			      ~(BIT(HPG_vmemmap_optimized) |
+-				BIT(HPG_raw_hwp_unreliable) |
++			      ~(BIT(HPG_raw_hwp_unreliable) |
+ 				BIT(HPG_cma)), folio);
+ 
+ 	INIT_LIST_HEAD(&folio->lru);
+@@ -1550,7 +1549,7 @@ void add_hugetlb_folio(struct hstate *h,
+ static void __update_and_free_hugetlb_folio(struct hstate *h,
+ 						struct folio *folio)
+ {
+-	bool clear_flag = folio_test_hugetlb_vmemmap_optimized(folio);
++	bool clear_flag = folio_test_vmemmap_optimized(folio);
+ 
+ 	if (hstate_is_gigantic_no_runtime(h)) {
+ 		/* Callers must filter gigantic_no_runtime upstream. */
+@@ -1658,7 +1657,7 @@ static inline void flush_free_hpage_work
+ static void update_and_free_hugetlb_folio(struct hstate *h, struct folio *folio,
+ 				 bool atomic)
+ {
+-	if (!folio_test_hugetlb_vmemmap_optimized(folio) || !atomic) {
++	if (!folio_test_vmemmap_optimized(folio) || !atomic) {
+ 		__update_and_free_hugetlb_folio(h, folio);
+ 		return;
  	}
-+	SetPageVmemmapOptimized((struct page *)addr);
+@@ -3480,8 +3479,6 @@ static void __init gather_bootmem_preall
+ 		memmap_init_compound_page(page, pfn, zone, huge_page_order(h));
+ 		init_new_hugetlb_folio(folio);
  
- 	page = virt_to_page(addr);
- 	if (cmpxchg(&pages[idx], NULL, page) != NULL) {
+-		if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
+-			folio_set_hugetlb_vmemmap_optimized(folio);
+ 		section_set_compound_order_range(pfn, nr_pages, 0);
+ 
+ 		list_add(&folio->lru, &folio_list);
+@@ -4114,7 +4111,7 @@ static long demote_free_hugetlb_folios(s
+ 		int i;
+ 		bool cma;
+ 
+-		if (folio_test_hugetlb_vmemmap_optimized(folio))
++		if (folio_test_vmemmap_optimized(folio))
+ 			continue;
+ 
+ 		cma = folio_test_hugetlb_cma(folio);
+--- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized
++++ a/mm/hugetlb_vmemmap.c
+@@ -399,6 +399,9 @@ static int vmemmap_restore_folio(const s
+ 	int ret, nid = folio_nid(folio);
+ 	LIST_HEAD(vmemmap_pages);
+ 
++	if (!folio_test_vmemmap_optimized(folio))
++		return 0;
++
+ 	start += VMEMMAP_OPTIMIZATION_SIZE;
+ 	ret = alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / PAGE_SIZE,
+ 				      nid, GFP_KERNEL);
+@@ -418,18 +421,8 @@ early_param("hugetlb_free_vmemmap", huge
+ 
+ static int __hugetlb_vmemmap_restore_folio(struct folio *folio, unsigned long flags)
+ {
+-	int ret;
+-
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
+-
+-	if (!folio_test_hugetlb_vmemmap_optimized(folio))
+-		return 0;
+-
+-	ret = vmemmap_restore_folio(folio, flags);
+-	if (!ret)
+-		folio_clear_hugetlb_vmemmap_optimized(folio);
+-
+-	return ret;
++	return vmemmap_restore_folio(folio, flags);
+ }
+ 
+ /**
+@@ -467,7 +460,7 @@ long hugetlb_vmemmap_restore_folios(stru
+ 	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
+ 
+ 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
+-		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
++		if (folio_test_vmemmap_optimized(folio)) {
+ 			ret = __hugetlb_vmemmap_restore_folio(folio, flags);
+ 			if (ret)
+ 				break;
+@@ -489,37 +482,15 @@ static int __hugetlb_vmemmap_optimize_fo
+ 					    struct list_head *vmemmap_pages,
+ 					    unsigned long flags)
+ {
+-	int ret;
+-
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
+-
+-	/*
+-	 * Very Subtle
+-	 * If VMEMMAP_DEFER_TLB_FLUSH is set, TLB flushing is not performed
+-	 * immediately after remapping.  As a result, subsequent accesses
+-	 * and modifications to struct pages associated with the hugetlb
+-	 * page could be to the OLD struct pages.  Set the vmemmap optimized
+-	 * flag here so that it is copied to the new head page.  This keeps
+-	 * the old and new struct pages in sync.
+-	 * If there is an error during optimization, we will immediately FLUSH
+-	 * the TLB and clear the flag below.
+-	 */
+-	folio_set_hugetlb_vmemmap_optimized(folio);
+-	ret = vmemmap_optimize_folio(folio, vmemmap_pages, flags);
+-	if (ret)
+-		folio_clear_hugetlb_vmemmap_optimized(folio);
+-
+-	return ret;
++	return vmemmap_optimize_folio(folio, vmemmap_pages, flags);
+ }
+ 
+ /**
+  * hugetlb_vmemmap_optimize_folio - optimize @folio's vmemmap pages.
+  * @folio:     the folio whose vmemmap pages will be optimized.
+  *
+- * This function only tries to optimize @folio's vmemmap pages and does not
+- * guarantee that the optimization will succeed after it returns. The caller
+- * can use folio_test_hugetlb_vmemmap_optimized(@folio) to detect if @folio's
+- * vmemmap pages have been optimized.
++ * On success, folio_test_vmemmap_optimized(@folio) returns true.
+  */
+ void hugetlb_vmemmap_optimize_folio(struct folio *folio)
+ {
+--- a/mm/memory-failure.c~mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized
++++ a/mm/memory-failure.c
+@@ -2028,7 +2028,7 @@ static unsigned long folio_free_raw_hwp(
+ 	 * hugetlb_vmemmap_optimized hugepages can't be freed because struct
+ 	 * pages for tail pages are required but they don't exist.
+ 	 */
+-	if (move_flag && folio_test_hugetlb_vmemmap_optimized(folio))
++	if (move_flag && folio_test_vmemmap_optimized(folio))
+ 		return 0;
+ 
+ 	/*
+@@ -2045,7 +2045,7 @@ void folio_clear_hugetlb_hwpoison(struct
+ {
+ 	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
+ 		return;
+-	if (folio_test_hugetlb_vmemmap_optimized(folio))
++	if (folio_test_vmemmap_optimized(folio))
+ 		return;
+ 	folio_clear_hwpoison(folio);
+ 	folio_free_raw_hwp(folio, true);
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
