@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755551;
-	b=GNe+iu2M0i8f/CDYwLzLLdEsGJEADbUVNrpIrS6KNakvrvMerIUovdAnHld+JRMUBa5f
-	 K64Tu7hfWLkUejlKooBHiQ42DVIiBAteFZbA6D/UFIuMzOSzfvD+NqBDcmaHc4eBw8AUW
-	 A+s6Mo/7qq5S8e42e45ocRf1W2vGEligDrck8H2JJ0mCjCGpLd/H9RKRisE1mmWX68TiT
-	 0OFgmfv8R+X/gL09Xt8RnWsw2+JGsSqjvArMlntRFoMqzE4thCGwP0PbDLT1m52XZcXot
-	 141zaEXYaDsQpKVek/AG+DICDjlJNU3bXGUIn8m7ojQpdxGlpU8lSsW4oFb3T+F+dwA==
+	t=1796755553;
+	b=OJf8U3omiPRVLhpwEIvPZaV9U4X4eKgWLvhhTqci8Jmg3+GJ3pS0IEFCPFVx7mxSzBr3
+	 1GmquaQ2BlE2GbmuuZLOzTE0n+F1xe9rVflHhw/UAjfy7Fk3oAC3fa6vB0LmXZqVWcaTD
+	 Tv7kEQQ6JUSvq54MjFiQXVBcie4oWRkADyirMoUEybpt4RL0XbwVCIOTYrzo2HwHOIKTM
+	 gMHA+j5+1NP9Txl0GIoFT5Gkg1c9p31Ib2bD246fm2l6gSeiGjYXp4EJVLUX5bC12h/2f
+	 gqaNJEk5Pt/49wp9Z6S1UMXPg/FIXFVts5Wf7qPDsfxHlasLvTdhhg87p6i83zli+BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755553;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=QRhdUcqI9UY1bpxOFD3fSECDS2s1Ojzx52om6DQp3w8=;
-	b=igxZCOdUiexjMUxq+9zY29Ta0t6u1R8Sk7FTbdWa1vxnZONOwPCgH5kciKrj5QcYy7rL
-	 ByaPd+qfxnLc3DHlkSy8x9vBOVzs3oDgq1mTgh/TvBB7rWNH/4QPuBV+wyMQ3TQZYjBN5
-	 rt1PWBIIy3cvr7/rfor4n729g2FNkwKLjBkW6eYg43V+jUyHQhlyJ1kCjyjayw1nRdMbc
-	 J9B8icfW2lkRrSCK2ARzPyvtUB9qRMyu0hVxbBIQgXimbQAhgqZwuNU79gDa3uoS4EtuH
-	 WUKEYRz8rKKt4+fKba+eE0fP4ugP5pQa5pPNJ52h4iWP6F4FIAsNYRXnO7xSYwBRAtQ==
+	bh=RGeVMISaD/k4oggH8YPLBbgvqKYEZElP8vgEV3sqK/4=;
+	b=pQiuZfaCcEDj0S2MPJniuyCQQikzhvHZ5VpV9CS/OX6prYafopqliilfUfZYi0Oidh6R
+	 4weJ4eERJi8pVwxcAZb5/8mWsGCm63XrqJgIaLk8BLZ2h5qm1OPHijRS73iVZrpWPwBxx
+	 XxAfDbSusqr/Pl1jDicyugcPOuLp4TIlXdGE8DuOjpQ+t1mSScf8jwSuweg4TPAGJ4+0Z
+	 Wfzf4x2Hm+NPqYK5DS92Igp4yzcHQv/kABhuT2NVIw3IdcnhRrtdsnHenFp2dfK/9V3QT
+	 2IC4tE3J81kCCiTacJGXR4FFIN+Xtq05SY/LCoa5t4lYdk2CZxFzS1Q+THXlz6rIJmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=svlIIOv5;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sfuAS3cq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00327606A31D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD51606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:45:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=svlIIOv5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D88A1F0092B;
-	Tue,  8 Dec 2026 18:45:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sfuAS3cq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF2891F00936;
+	Tue,  8 Dec 2026 18:45:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796755550;
-	bh=QRhdUcqI9UY1bpxOFD3fSECDS2s1Ojzx52om6DQp3w8=;
+	d=linux-foundation.org; s=korg; t=1796755552;
+	bh=RGeVMISaD/k4oggH8YPLBbgvqKYEZElP8vgEV3sqK/4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=svlIIOv5sieS6Mnw42uyM/G/i7wo9IQnu4zNmtwkQ6mKmYSg6l6q320HD1KuMF5c8
-	 qZ0pMtqfS72cUIzCWPXt5o1CgnuHwQS0Q1JT2Q8fF8TS6XBMd1I2nZF1TFaB4d4cNi
-	 AOCjizHekIEOTjlgl+bVdBiMYolfWn3LMwHOAxDg=
-Date: Tue, 08 Dec 2026 10:45:50 -0800
+	b=sfuAS3cqnyyTNBFcJAEx5pKcbI7sRg9B/InasdCCmc/8LhovNf/oQ3DEQEHdNSgvy
+	 0SS4MaJALVCa/t8jA2kRRE5yZ3KMOzPswUOKHCmsPP6P7lk71xK7DedZfsxXzP3VaQ
+	 dzcFLLo8OzrnXu+aoMXhI8jw55UL23PlV2h5k+dU=
+Date: Tue, 08 Dec 2026 10:45:52 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-16-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-16-c58829b0625c@kernel.org>
-Subject: + hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch added to mm-unstable branch
-Message-Id: <20261208184550.7D88A1F0092B@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
+Subject: + hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch added to mm-unstable branch
+Message-Id: <20261208184552.CF2891F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: hugetlbfs: don't overflow the pseudo VMA address in fallocate()
+     Subject: hugetlbfs: don't overflow the end of the unmap range on 32-bit
 has been added to the -mm mm-unstable branch.  Its filename is
-     hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
+     hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,32 +78,33 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: hugetlbfs: don't overflow the pseudo VMA address in fallocate()
-Date: Tue, 08 Dec 2026 15:50:08 +0100
+Subject: hugetlbfs: don't overflow the end of the unmap range on 32-bit
+Date: Tue, 08 Dec 2026 15:50:09 +0100
 
-hugetlbfs_fallocate() allocates folios through a pseudo VMA that starts
-at address 0 and file offset 0. It passes the file offset of the folio
-as the address. The reservation code then derives the reserve map index
-of the folio from that address. Confusing.
+When truncating a file or punching a hole, hugetlb_vmdelete_list() uses
+vma_offset_end() to translate the end of the range in the file to an
+address in the VMA, limited to the end of the VMA.
 
-However, on 32-bit, that address overflows for file offsets at or above
-4 GiB, while we still add the folio to the page cache at the real index.
+However, the end of the range can lie far beyond the end of the VMA, and
+on 32-bit, calculating the address can overflow before we limit it.
 
-Consequently, fallocate() of a single hugetlb folio at offset 4 GiB
-consumes or restores the reservation at index 0, messing up the reservation
-accounting on truncation and eviction.
+Consequently, we might unmap only part of the VMA, or nothing at all. For
+example, when punching a hole covering the first 4.5 GiB of a file that
+is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
+hugetlb_unmap_file_folio() later unmaps the page cache folios, but
+anonymous folios in private mappings, and for example poison markers,
+stay in the hole.
 
-Let's fix it by setting the file offset of the folio in the pseudo VMA
-instead, and passing address 0.
+Let's fix it by checking whether the range ends beyond the VMA before
+calculating the address, which also simplifies the code.
 
-This has low urgency, as it only affects 32-bit kernels with hugetlb.
-No need to CC stable.
+This has low urgency, as it requires 32-bit and punching a hole that
+extends 4 GiB or more past the start of a mapping. No need to CC stable.
 
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-16-c58829b0625c@kernel.org
-Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org
+Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to take a range to delete")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Oscar Salvador <osalvador@kernel.org>
@@ -165,43 +166,45 @@ Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 
- fs/hugetlbfs/inode.c |    9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ fs/hugetlbfs/inode.c |   17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit
 +++ a/fs/hugetlbfs/inode.c
-@@ -727,7 +727,6 @@ static long hugetlbfs_fallocate(struct f
- 	struct hstate *h = hstate_inode(inode);
- 	struct vm_area_struct pseudo_vma;
- 	struct mm_struct *mm = current->mm;
--	loff_t hpage_size = huge_page_size(h);
- 	unsigned long hpage_shift = huge_page_shift(h);
- 	pgoff_t start, index, end;
- 	int error;
-@@ -774,10 +773,11 @@ static long hugetlbfs_fallocate(struct f
- 	for (index = start; index < end; index++) {
- 		/*
- 		 * This is supposed to be the vaddr where the page is being
--		 * faulted in, but we have no vaddr here.
-+		 * faulted in, but we have no vaddr here. Let the pseudo VMA
-+		 * map the folio at address 0 to avoid overflows.
- 		 */
-+		const unsigned long addr = 0;
- 		struct folio *folio;
--		unsigned long addr;
+@@ -346,10 +346,10 @@ static bool hugetlb_vma_maps_pfn(struct
+ }
  
- 		cond_resched();
+ /*
+- * Can vma_offset_start/vma_offset_end overflow on 32-bit arches?
+- * No, because the interval tree returns us only those vmas
+- * which overlap the truncated area starting at pgoff,
+- * and no vma on a 32-bit arch can span beyond the 4GB.
++ * The interval tree returns only VMAs that overlap the range starting at
++ * start, so vma_offset_start() stays within the VMA on 32-bit.
++ * The end can lie far beyond the VMA.  vma_offset_end() must check the
++ * page offset before converting it to an address.
+  */
+ static unsigned long vma_offset_start(struct vm_area_struct *vma, pgoff_t start)
+ {
+@@ -363,15 +363,12 @@ static unsigned long vma_offset_start(st
  
-@@ -790,8 +790,7 @@ static long hugetlbfs_fallocate(struct f
- 			goto out;
- 		}
+ static unsigned long vma_offset_end(struct vm_area_struct *vma, pgoff_t end)
+ {
+-	unsigned long t_end;
++	const pgoff_t nr_pages = end - vma->vm_pgoff;
  
--		/* addr is the offset within the file (zero based) */
--		addr = index * hpage_size;
-+		pseudo_vma.vm_pgoff = index << huge_page_order(h);
+-	if (!end)
++	if (!end || nr_pages >= vma_pages(vma))
+ 		return vma->vm_end;
  
- 		/* mutex taken here, fault path and hole punch */
- 		hash = hugetlb_fault_mutex_hash(mapping, index);
+-	t_end = ((end - vma->vm_pgoff) << PAGE_SHIFT) + vma->vm_start;
+-	if (t_end > vma->vm_end)
+-		t_end = vma->vm_end;
+-	return t_end;
++	return vma->vm_start + (nr_pages << PAGE_SHIFT);
+ }
+ 
+ /*
 _
 
 Patches currently in -mm which might be from david@kernel.org are
