@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763559;
-	b=mrG+4oZbW98KOoQxMMteJ2m8Ii9qEL78mq3R3QjLsfdZXuuiNfhhiZhQfWD8cNDCd4SR
-	 C7qWArMFIqPFwDdsJpOlQAJI4DQUvMUbbADgeKmx/sl1rH78ZeUDXB4XujAXaRw6SCVVF
-	 HAoVHJBROS6ZJY2EmYaGE35Qxz55GiqRXk+XCz+zt4mezXoK9F6F2/BgVT+BnOYV0eIs0
-	 qP0iM5WrPbsVuJ6cN4XIfmqLcT+oq7NdgOYYPdwsUBUq4F4PEXT+cA1HqttjPmYnzFGRF
-	 Wnv9XXFWx4new+IXU3XTwHhB2kHTUCaEILFOZYxo7YNomvGf20G8RL0CBWAOnEeM7GQ==
+	t=1796771826;
+	b=5gv7hcyLsl4gNYfjU1Lz/X05idn/y+OzqYOavZGKhLBYKv1Jb5uRJwzLEAFR14DGxv5A
+	 vf/KaJ4p16UdySf1yhwS3d705wM6tkedVV7TMNOy67Q926RZRXWm7buuSS+dKAcbiQAGM
+	 3v41p5SMW4vbmA6Gz42lJsT4LoPg3l+fbFU72i8q04T8Ydxj8RyR2qoGHdBgOvDX+mKtr
+	 AaH/wYbZML9xiM/YSYayYU0Yt+PHRpg12hcnrDeBCEHqq2950M4nUGi9M3NtfK/mKX5ui
+	 m32rIQsKu0b1jE5Hm2N30NTnX989hvv1ZuVNVlZSt7q4WBpKWV1uQraT7EzOTtfnx/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771826;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=LmzKH/Uaq8tsrNDRkzmxOFKHW2bSLh97B9XF7NFJt4o=;
-	b=XfjC2qaIDtEJl1fzdGfW4DCRAKFzkS1gEksIJZzpb9+VOmTDy7Ks5qlfGYgQXeH48xtA
-	 vefoDrLH1L8ufijV2xfX/yFDToYdB26ta7FhMQEoigvocTfUqdpavs+st7WkKAUeWSpIB
-	 sxuTNJr4IEbAP+M/QfDdQLr9BETHh7Qpe9ymvOAWr8kXhWxuzI4YiQ044pho67OESaNwe
-	 vVyDVyUu3SnpbV9zG7Yxqi+1wr8nJi+Gx1E9MkvwLv2896q+OSwJXUV5iJc6I2I35vctW
-	 hztsqcWTHoZ+QqPTVVkQmhhBTYx3cvF1r9GExDtl9iILSoPmN2OnOVbEPfOb0k2Q7fg==
+	bh=sZ1kD2b8ECi5gxtmJafW0qw0a2z+aHXdJ5sqysb5HVU=;
+	b=2LJynQLGuYzbP0FsaRuTfkRJl00Ync8mCMXnOF/1SJT1K8r5IAwj3fvhIU4964qKFJ3q
+	 Y2ozLMtxhI5FK6Id5WS+HE5BclpaWn85Sc5WCN4+oHx4WZ2NiUMYZydDnpeUeqhT5RRVW
+	 g7AwRg+lTyO8tIpdffJCNOvR++z1fj0ck7AAdRtDFZdcFU2kE8vI+LXklpYFSe4hzoUN1
+	 0rygWKqPhiRCXh0bvTN3FD6uvbYxyDmkgdhhTXTEfu+IXjc8ZFelaHZwsQfTL/wjfoJwQ
+	 OLIC8iz6mwF7VO8jq1pZqqPIcs4RbK+z2iEPCZNV5m+4sdcen2mHYtUKUUIwwDpIKoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oqxN3cCZ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YD8fsj5S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E6CA606A32D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 20:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32923606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 23:17:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oqxN3cCZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18AB21F0092B;
-	Tue,  8 Dec 2026 20:59:19 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YD8fsj5S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53081F0092B;
+	Tue,  8 Dec 2026 23:17:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796763559;
-	bh=LmzKH/Uaq8tsrNDRkzmxOFKHW2bSLh97B9XF7NFJt4o=;
+	d=linux-foundation.org; s=korg; t=1796771825;
+	bh=sZ1kD2b8ECi5gxtmJafW0qw0a2z+aHXdJ5sqysb5HVU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=oqxN3cCZv35lKtH6AkMP0jTMejPYZ8b9A4gawORAzFvRSJ/mun86NmIgrq9sfJSK2
-	 Mydq95PyFUk5LWnv8v7P7c4/fYaQDV550/zT37x71bJVeUuYfb+59PnSDS3DzEpH1v
-	 t6dBSqGcmFLTqImJMQc1AfdNvqv3Bw2/Udh5FALg=
-Date: Tue, 08 Dec 2026 12:59:18 -0800
-To: mm-commits@vger.kernel.org,kasong@tencent.com,akpm@linux-foundation.org
+	b=YD8fsj5SyouOn3e03BDf0bx78N3w9HSk0Nq9Ahq3dlzeQD8PIn/6VGDfLZI2U24AE
+	 Pz/UZZFdjOwgwgWFl9+Z9ASwAcywATh7Zpr0XZGeQq7jpMIDaPVnWhJOoUWSHK0Ms8
+	 yEQIm3P79wT/vhyc1dUo68NO0buqPYVwseOjXG1Q=
+Date: Tue, 08 Dec 2026 15:17:05 -0800
+To: mm-commits@vger.kernel.org,ppwaskie@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209-mglru-fg-v9-19-9a20fce0c70d@tencent.com>
-References: <20261209-mglru-fg-v9-19-9a20fce0c70d@tencent.com>
-Subject: + mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch added to mm-unstable branch
-Message-Id: <20261208205919.18AB21F0092B@smtp.kernel.org>
+In-Reply-To: <20261208220740.72118-1-ppwaskie@kernel.org>
+References: <20261208220740.72118-1-ppwaskie@kernel.org>
+Subject: + mailmap-add-entries-for-pj-waskiewicz.patch added to mm-nonmm-hotfixes-unstable branch
+Message-Id: <20261208231705.B53081F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,14 +54,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: make folio_inc_lru_refs lruvec lockless
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+     Subject: mailmap: add entries for PJ Waskiewicz
+has been added to the -mm mm-nonmm-hotfixes-unstable branch.  Its filename is
+     mailmap-add-entries-for-pj-waskiewicz.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mailmap-add-entries-for-pj-waskiewicz.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-nonmm-hotfixes-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -77,301 +77,35 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Kairui Song <kasong@tencent.com>
-Subject: mm/mglru: make folio_inc_lru_refs lruvec lockless
-Date: Wed, 09 Dec 2026 04:24:49 +0800
+From: PJ Waskiewicz <ppwaskie@kernel.org>
+Subject: mailmap: add entries for PJ Waskiewicz
+Date: Tue,  8 Dec 2026 14:07:40 -0800
 
-The lruvec spinlock in folio_inc_lru_refs was only taken to keep
-concurrent aging from corrupting the size counters.  This is no
-longer needed: the per-generation counters are atomic, and the
-active/inactive ABI counters are updated per folio and linearized by
-the CAS on the folio flags, so concurrent aging can no longer corrupt
-them.  The same argument is what lets folio_reset_lru_refs() update
-the counters without the lruvec lock.
+Map previous work and current work addresses to my kernel.org address,
+which will be my main submission address going forward.
 
-Use folio_lruvec_live_get()/folio_lruvec_live_put() to hold the RCU
-read lock around the lruvec lookup, drop the spinlock entirely, and
-update the active/inactive counters with __update_lru_size_lockless(),
-like folio_reset_lru_refs().
-
-Without the lock, aging can advance max_seq while a promotion is in
-flight.  Generations are indexed by seq % MAX_NR_GENS, so the folio
-flags can return to the value read earlier and the cmpxchg succeeds
-with a target gen computed from a stale max_seq.  Recheck max_seq after
-a gen-changing cmpxchg: if it moved, account the committed update and
-retry with LRU_REF_FORCE, which promotes the folio to the newest gen.
-The retry may count the access twice, which is acceptable and avoids
-folio_activate(), whose LRU lock causes latency jitter.  smp_rmb()
-orders the flags read, including the one returned by a failed
-cmpxchg(), before the max_seq read.
-
-Also simplify the post-CAS accounting guards: gen is only assigned
-non-negative values after the old_gen < 0 early exit, so gen != old_gen
-implies gen >= 0, and lru_gen_update_size() needs no explicit guard.
-The active/inactive ABI update keeps its gen >= 0 check because an
-off-LRU folio has no lruvec to update.
-
-Link: https://patch.msgid.link/20261209-mglru-fg-v9-19-9a20fce0c70d@tencent.com
-Signed-off-by: Kairui Song <kasong@tencent.com>
+Link: https://patch.msgid.link/20261208220740.72118-1-ppwaskie@kernel.org
+Signed-off-by: PJ Waskiewicz <ppwaskie@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-Tested-by: Tianyi Chen <hi@tychen.cc>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: SJ Park <sj@kernel.org>
-Cc: David Rientjes <rientjes@google.com>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: Vernon Yang <vernon2gm@gmail.com>
-Cc: wangzicheng <wangzicheng@honor.com>
-Cc: Tal Zussman <tz2294@columbia.edu>
-Cc: Kairui Song <ryncsn@gmail.com>
-Cc: Xiang Liu <liuxiang.277@bytedance.com>
-Cc: Ehab Ababneh <ehab.ababneh@intel.com>
-Cc: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-Cc: Joanne Koong <joannelkoong@gmail.com>
-Cc: Hui Zhu <hui.zhu@linux.dev>
-Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
-Cc: Aveline Noir <jm5905938@gmail.com>
-Cc: Ridong Chen <ridong.chen@linux.dev>
 
- include/linux/mm_inline.h |   12 +++---
- include/linux/mmzone.h    |    3 +
- mm/vmscan.c               |   63 +++++++++++++++++++++---------------
- 3 files changed, 46 insertions(+), 32 deletions(-)
+ .mailmap |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/include/linux/mm_inline.h~mm-mglru-make-folio_inc_lru_refs-lruvec-lockless
-+++ a/include/linux/mm_inline.h
-@@ -358,10 +358,9 @@ static inline bool lru_gen_is_old(struct
- 	       gen == lru_gen_from_seq(min_seq + 1);
- }
- 
--static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *folio,
--				       int old_gen, int new_gen)
-+static inline void lru_gen_update_size(struct lruvec *lruvec, int type,
-+				       struct folio *folio, int old_gen, int new_gen)
- {
--	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
-@@ -443,7 +442,7 @@ static inline bool lru_gen_add_folio(str
- 	/* use the refs from the atomic snapshot to avoid raced update */
- 	refs = lru_get_refs_flags(flags);
- 
--	lru_gen_update_size(lruvec, folio, -1, gen);
-+	lru_gen_update_size(lruvec, type, folio, -1, gen);
- 	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, delta);
-@@ -462,9 +461,10 @@ static inline bool lru_gen_del_folio(str
- 	unsigned long flags = READ_ONCE(*folio_flags(folio, 0)), new_flags;
- 	unsigned int refs;
- 	int gen;
-+	int type = folio_is_file_lru(folio);
- 	int zone = folio_zonenum(folio);
- 	int delta = folio_nr_pages(folio);
--	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
-+	enum lru_list lru = type * LRU_INACTIVE_FILE;
- 
- 	if (lru_get_gen_flags(flags) < 0)
- 		return false;
-@@ -485,7 +485,7 @@ static inline bool lru_gen_del_folio(str
- 			new_flags |= BIT(PG_active);
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &flags, new_flags));
- 
--	lru_gen_update_size(lruvec, folio, gen, -1);
-+	lru_gen_update_size(lruvec, type, folio, gen, -1);
- 	if (lru_refs_is_active(refs))
- 		lru += LRU_ACTIVE;
- 	__update_lru_size(lruvec, lru, zone, -delta);
---- a/include/linux/mmzone.h~mm-mglru-make-folio_inc_lru_refs-lruvec-lockless
-+++ a/include/linux/mmzone.h
-@@ -540,9 +540,10 @@ enum lruvec_flags {
- #define LRU_TIER_MIN		0U
- #define LRU_TIER_MAX		(MAX_NR_TIERS - 1)
- 
--/* Access source flags for folio_inc_lru_refs() */
-+/* Flags for folio_inc_lru_refs() */
- #define LRU_REF_MAPPED		0x1U
- #define LRU_REF_EXEC		0x2U
-+#define LRU_REF_FORCE		0x4U
- 
- #define LRU_REFS_REFERENCED	0x1
- #define LRU_REFS_WORKINGSET	0x2
---- a/mm/vmscan.c~mm-mglru-make-folio_inc_lru_refs-lruvec-lockless
-+++ a/mm/vmscan.c
-@@ -876,42 +876,39 @@ void folio_inc_lru_refs(struct folio *fo
- 	long nr_pages = folio_nr_pages(folio);
- 	struct lru_gen_folio *lrugen;
- 	struct lruvec *lruvec = NULL;
-+	bool aged = false;
- 
- 	/* The active threshold should be above workingset */
- 	BUILD_BUG_ON(LRU_REFS_ACTIVATED < LRU_REFS_WORKINGSET);
- 	BUILD_BUG_ON(LRU_REFS_WORKINGSET <= LRU_REFS_REFERENCED);
- 
-+retry:
- 	old_flags = READ_ONCE(*folio_flags(folio, 0));
- 	do {
- 		new_flags = old_flags;
- 		old_gen = lru_get_gen_flags(old_flags);
- 		old_refs = lru_get_refs_flags(old_flags);
--		file = folio_flags_is_file_lru(&old_flags);
- 		refs = old_refs + 1;
- 		gen = old_gen;
-+		file = folio_flags_is_file_lru(&old_flags);
- 		if (old_gen < 0 || (!flags && !old_refs))
- 			goto out;
--		/*
--		 * Lock the lruvec if the folio is on-list. We are already
--		 * doing lazy promotion so in theory we don't need this,
--		 * but for now, concurrent aging would still corrupt the
--		 * size counters.  This is a temporary limitation and
--		 * will be lifted very soon, so the lock here is not a
--		 * performance concern.
--		 */
- 		if (!lruvec) {
- 			lruvec = folio_lruvec_live_get(folio);
--			spin_lock_irq(&lruvec->lru_lock);
- 			lrugen = &lruvec->lrugen;
- 		}
-+		/*
-+		 * Read the flags before max_seq, paired with the store of a
-+		 * gen, which samples max_seq first.
-+		 */
-+		smp_rmb();
- 		max_seq = READ_ONCE(lrugen->max_seq);
- 		max_gen = lru_gen_from_seq(max_seq);
- 		if (old_gen == max_gen)
- 			goto out;
--
--		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
--			/* Promote second page table access or executable */
--			if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
-+		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC | LRU_REF_FORCE)) {
-+			if (lru_refs_is_workingset(refs) ||
-+			    flags & (LRU_REF_EXEC | LRU_REF_FORCE))
- 				gen = max_gen;
- 			/* First access only defers eviction of an old generation */
- 			else if (lru_gen_is_old(lruvec, file, old_gen))
-@@ -936,20 +933,35 @@ out:
- 			break;
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
- 
--	if (gen != old_gen)
--		lru_gen_update_size(lruvec, folio, old_gen, gen);
--	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && old_gen >= 0) {
-+	if (gen != old_gen) {
-+		/*
-+		 * Gen-index reuse can fool cmpxchg(). Retry locklessly, accepting
-+		 * an extra reference to avoid folio_activate() latency.
-+		 */
-+		if (unlikely(READ_ONCE(lrugen->max_seq) != max_seq)) {
-+			flags = LRU_REF_FORCE;
-+			aged = true;
-+		}
-+		lru_gen_update_size(lruvec, file, folio, old_gen, gen);
-+	}
-+
-+	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && gen >= 0) {
- 		enum lru_list lru = file * LRU_INACTIVE_FILE;
-+		enum zone_type zone = folio_zonenum(folio);
- 
--		__update_lru_size(lruvec, lru + lru_refs_is_active(old_refs),
--				  folio_zonenum(folio), -nr_pages);
--		__update_lru_size(lruvec, lru + lru_refs_is_active(refs),
--				  folio_zonenum(folio), nr_pages);
-+		__update_lru_size_lockless(lruvec,
-+					   lru + lru_refs_is_active(old_refs),
-+					   zone, -nr_pages);
-+		__update_lru_size_lockless(lruvec,
-+					   lru + lru_refs_is_active(refs),
-+					   zone, nr_pages);
-+	}
-+	if (aged) {
-+		aged = false;
-+		goto retry;
- 	}
--	if (lruvec) {
--		spin_unlock_irq(&lruvec->lru_lock);
-+	if (lruvec)
- 		folio_lruvec_live_put(lruvec);
--	}
- }
- 
- /**
-@@ -3599,12 +3611,13 @@ static int __folio_inc_gen(struct lruvec
- /* protect pages selected by the tier PID controller */
- static int folio_inc_gen(struct lruvec *lruvec, struct folio *folio, int old_gen)
- {
-+	int type = folio_is_file_lru(folio);
- 	int new_gen;
- 	bool gen_increased;
- 
- 	new_gen = __folio_inc_gen(lruvec, folio, old_gen, &gen_increased);
- 	if (gen_increased)
--		lru_gen_update_size(lruvec, folio, old_gen, new_gen);
-+		lru_gen_update_size(lruvec, type, folio, old_gen, new_gen);
- 
- 	return new_gen;
- }
+--- a/.mailmap~mailmap-add-entries-for-pj-waskiewicz
++++ a/.mailmap
+@@ -794,6 +794,9 @@ Peter Oruba <peter.oruba@amd.com>
+ Peter Oruba <peter@oruba.de>
+ Peter Rosin <peda@lysator.liu.se> <peda@axentia.se>
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev> <pierre-louis.bossart@linux.intel.com>
++PJ Waskiewicz <ppwaskie@kernel.org> <pwaskiewicz@jumptrading.com>
++PJ Waskiewicz <ppwaskie@kernel.org> <peter.p.waskiewicz.jr@intel.com>
++PJ Waskiewicz <ppwaskie@kernel.org> <pjwaskiewicz@gmail.com>
+ Pratyush Anand <pratyush.anand@gmail.com> <pratyush.anand@st.com>
+ Pratyush Yadav <pratyush@kernel.org> <ptyadav@amazon.de>
+ Praveen BP <praveenbp@ti.com>
 _
 
-Patches currently in -mm which might be from kasong@tencent.com are
+Patches currently in -mm which might be from ppwaskie@kernel.org are
 
-mm-mglru-report-evictable-sizes-per-type.patch
-mm-mglru-extract-lruvec_populated_min_seq-helper.patch
-mm-mglru-reclaim-from-the-oldest-populated-gen.patch
-mm-mglru-lift-the-forced-protection-of-reclaimer.patch
-mm-mglru-skip-zones-above-reclaim_idx-instead-of-rotating-them.patch
-mm-mglru-return-for-unavailable-anon-reclaim-earlier.patch
-mm-mglru-balance-anon-and-file-scan-budget-by-refault-rate.patch
-mm-mglru-lift-youngest-gen-protection-for-higher-priority.patch
-mm-memcontrol-allow-update-of-lru-statistic-without-holding-lru-lock.patch
-mm-memcontrol-avoid-potential-counter-leak-when-reparenting-local-stats.patch
-mm-memcg-add-folio-based-lruvec-live-helper.patch
-mm-mglru-make-generation-page-counters-atomic.patch
-mm-mglru-frequency-guided-workingset-promotion-mglru-fg.patch
-mm-mglru-make-folio-lru-referenced-times-count-a-generic-api.patch
-mm-mglru-move-add-del-lru-size-accounting-out-of-lru_gen_update_size.patch
-mm-mglru-gup-mark-folios-referenced-via-a-fast-helper.patch
-mm-mglru-smaps-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch
-mm-factor-out-folio_mark_accessed_vma.patch
-mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split.patch
-mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs.patch
-mm-mglru-folio-lru-refs-based-active-inactive-number-accounting.patch
-mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+mailmap-add-entries-for-pj-waskiewicz.patch
 
