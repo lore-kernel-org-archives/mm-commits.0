@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796771998;
-	b=rqCL0Cw4Q2/mdHwu6xXr+xK/qI0AAoIhpXaVJvL7nzXWumXgUjOD7ohJFXYXYu6NWgQE
-	 w2WIguLCRQgqrq4f+WulFNukvCbetLwoVyIDAVc+1ypJYFd3ggbdzjh/ywKE/23Q7H5a/
-	 aK/2Vg5SH2GAZEi2tzW+uJW3xilWH7NgXwSUsFu/j6yfcL6JXIqeDccuKWehHM6tf0Gie
-	 llbFqIdtJD2V9UwQoNu8Rw/sHANgLLm3XDisSZcpZzvO46GIHe9c0Vi1z0BDcfqmd9ks4
-	 PX4YbWuc73YWJOXtgfF3cVuPhy4vOdIOM6sOX7pEbuI7BNI9osdHs6V8VcQF6XBDMeQ==
+	t=1796773015;
+	b=Z2pFccasT2S7JkH8zoakBdgw+uP5Kzer28vxRIFVUi2Bw9kKp1VnywRWeonEKYfSDA6c
+	 ERNXqsjQdUKq9C4H55xFTFCXrKY3hiOX5wznQY2/wNNzlmsmagQReOHzkrimLN2Qs3f+8
+	 RGkxDjZRmkRbOtqmIhjXlApbRrtCT8neSaGi5RKV9iCX7yPl9QboXwCSCo5eOh2L+VTmn
+	 /+rd3LmToLxyQj2u+OTA/PvArZcWvT7CAF6WeDBq+YhJznVtpxkT2er9wihL4Qth6sqfB
+	 /JAb23N74IBw9kQ7jBHhnZJvR7QFEsut4WJ8vjdTJJGVPomjK+6dkxNlP+MHF54f7Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796771998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796773015;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=OlTZv9CQ7FfIHRUnf9uArC4O8+1CDVn5WwEoJV0HRww=;
-	b=s6hZvKXwCueQscvyu+OVLeWZG0/LlkCEFPijSUWOnsVpsE05m78vSAL+ZuA4074Nxwix
-	 NYw5kLg1Vd6dTh9nchGegT493VOhL/aPtNWSPEPyqZe0sggbMmX7Xibt/S/JnwYwWCunM
-	 mAnGu75V0rFIRjldNPH09vA85niP7+BFXomnxtdB8j4vLWtjnooRpH6ToPPaFPYgBoSGy
-	 if3qKopHvRYncCn0i+caJMbKSHHh24U0ikqHDQPHKjNocoQMX7CIpSDacCDu0EmdrWqPz
-	 KsqBo+UFwv36uzNYkULa9WK4BB8EV2MYar6Bb1VfiKNE5KdXCyIZsZmsV5X1XoitMUA==
+	bh=Zc+q1Mv7QaFSEFAvewq94bQZgRhC8HZPpjY+FUDW2iw=;
+	b=LbN9wqOkH6kG1txrwAIcoRMz/oaxykkoxWetlP0fxlUJQsbmDdq2HFtM32P1MM+zEnIy
+	 b/zLzfoWylZD2+W1CpKrPiOTDEjdoYD/2DCcgftFOtHoHr8Dgu9YdXA8gRDRLki8rfT/7
+	 o2saT6DdMQ06YXe3FzPHdmt9b9i7CfaZJTtiVlEXYNPLMZjltz3BekVM4zLp0cy+EKf2c
+	 CZ4L+oNkuqO2mdwOJxmAM63BaFVnzvopleN3Ai41MLrBLFpO7+a8m1T8RlwkpKbQ8r/n8
+	 7p95SzE0V/TJk8lOKdLxknKVSwem9l3bw7siI3QNH0SiecpMbk4HKLsvXgJT0TQHgJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Eom6B5et;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KTd63Whg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46459606A31D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 23:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCF9606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 23:36:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Eom6B5et
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8AF41F0092B;
-	Tue,  8 Dec 2026 23:19:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KTd63Whg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47DEB1F00936;
+	Tue,  8 Dec 2026 23:36:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796771997;
-	bh=OlTZv9CQ7FfIHRUnf9uArC4O8+1CDVn5WwEoJV0HRww=;
+	d=linux-foundation.org; s=korg; t=1796773014;
+	bh=Zc+q1Mv7QaFSEFAvewq94bQZgRhC8HZPpjY+FUDW2iw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Eom6B5etF0CujzSBInsGRzfrVo3rVSuobcvLlMwXDmMwFTrPGp6nhDc+85ugcxKKz
-	 0jnyvl+pYo9lcEuM8erqPyr05E51q6yNFX3pJaQuYdDNWWKwGllAFkRHOleIHf//YC
-	 P4HRkkzcvUeMvzj3SzAd9QVQuT49LQVFM9I1ls5s=
-Date: Tue, 08 Dec 2026 15:19:57 -0800
-To: mm-commits@vger.kernel.org,shakeel.butt@linux.dev,
-	roman.gushchin@linux.dev,nphamcs@gmail.com,muchun.song@linux.dev,
-	mhocko@kernel.org,kasong@tencent.com,harry@kernel.org,hannes@cmpxchg.org,
-	chrisl@kernel.org,yosry@kernel.org,akpm@linux-foundation.org
+	b=KTd63WhgS4jBOEzFgJr/Wi9jYKQC/MaDJtVIQBzjsoWm2UMlycw5cXqPygJX0mQfU
+	 3AcPffOD0hxK4/NnnD55/CHcJ994K/81E3m70zJVvL0RMnQIi1Ou0ETsTLAYisx0GR
+	 G33kH+d4PWj7OERi7kSkl95zqUymFObwiSAE3YVk=
+Date: Tue, 08 Dec 2026 15:36:53 -0800
+To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,roberto.sassu@huawei.com,
+	dmitry.kasatkin@gmail.com,dan@pereq.eu,ebiggers@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208222554.1468689-2-yosry@kernel.org>
-References: <20261208222554.1468689-2-yosry@kernel.org>
-Subject: + mm-zswap-add-folio_memcg_zswap_writeback_enabled.patch added to mm-new branch
-Message-Id: <20261208231957.C8AF41F0092B@smtp.kernel.org>
+In-Reply-To: <20261208231336.1002897-1-ebiggers@kernel.org>
+References: <20261208231336.1002897-1-ebiggers@kernel.org>
+Subject: + lib-integrity-move-digsigc-into-security-integrity.patch added to mm-nonmm-unstable branch
+Message-Id: <20261208233654.47DEB1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,26 +56,15 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm: zswap: add folio_memcg_zswap_writeback_enabled()
-has been added to the -mm mm-new branch.  Its filename is
-     mm-zswap-add-folio_memcg_zswap_writeback_enabled.patch
+     Subject: lib, integrity: move digsig.c into security/integrity/
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     lib-integrity-move-digsigc-into-security-integrity.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-zswap-add-folio_memcg_zswap_writeback_enabled.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-integrity-move-digsigc-into-security-integrity.patch
 
-This patch will later appear in the mm-new branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -91,102 +79,988 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Yosry Ahmed <yosry@kernel.org>
-Subject: mm: zswap: add folio_memcg_zswap_writeback_enabled()
-Date: Tue, 08 Dec 2026 22:25:54 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+Subject: lib, integrity: move digsig.c into security/integrity/
+Date: Tue,  8 Dec 2026 23:13:05 +0000
 
-A couple of callers of memcg_zswap_writeback_enabled() hold the RCU read
-lock only across the call just to pass in folio_memcg() safely, which
-leads to annoying to read error paths.
+The unowned file lib/digsig.c presents itself as a generic digital
+signature verification library.  However, it's actually an implementation
+of the IMA/EVM-specific obsolete v1 IMA/EVM signature format.  It is a
+high-level keyring consumer (not something that belongs in lib/crypto/),
+and it uses hardcoded SHA-1 hashing and a bespoke implementation of RSA
+PKCS#1 v1.5 on top of the MPI library.  (Note that both of these
+algorithms are obsolete.)
 
-Add a folio_*() helper that takes in a folio and takes care of holding
-the RCU read lock.
+All other kernel code that verifies digital signatures uses other code
+instead, namely the crypto_sig API
+(https://docs.kernel.org/crypto/api-sig.html) and the lib/crypto/ API
+(https://docs.kernel.org/crypto/libcrypto-signature.html).
 
-No functional change intended.
+Move this file alongside its only user in security/integrity/, where it
+belongs.  Specifically:
 
-Link: https://patch.msgid.link/20261208222554.1468689-2-yosry@kernel.org
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+- Rename the file from digsig.c to digsig_v1.c, to differentiate it from
+  the integrity subsystem's existing digsig.c.
+
+- Rename the function from digsig_verify() to
+  integrity_digsig_v1_verify() to clarify its purpose.
+
+- Fold <linux/digsig.h> into digsig_v1.c and integrity.h.
+
+- Delete Documentation/security/digsig.rst, which has no purpose now
+  that it is no longer claimed to be a library interface.
+
+Link: https://patch.msgid.link/20261208231336.1002897-1-ebiggers@kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Roberto Sassu <roberto.sassu@huawei.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Cc: Dan Carpenter <dan@pereq.eu>
 
- include/linux/memcontrol.h |   11 +++++++++++
- mm/page_io.c               |    5 +----
- mm/zswap.c                 |    7 ++-----
- 3 files changed, 14 insertions(+), 9 deletions(-)
+ Documentation/security/digsig.rst                    |  101 ---
+ Documentation/security/index.rst                     |    1 
+ Documentation/translations/zh_CN/security/digsig.rst |  103 ---
+ Documentation/translations/zh_CN/security/index.rst  |    1 
+ include/linux/digsig.h                               |   60 --
+ lib/Kconfig                                          |    9 
+ lib/Makefile                                         |    1 
+ lib/digsig.c                                         |  255 ---------
+ security/integrity/Kconfig                           |    3 
+ security/integrity/Makefile                          |    2 
+ security/integrity/digsig.c                          |    5 
+ security/integrity/digsig_v1.c                       |  271 ++++++++++
+ security/integrity/integrity.h                       |    2 
+ 13 files changed, 278 insertions(+), 536 deletions(-)
 
---- a/include/linux/memcontrol.h~mm-zswap-add-folio_memcg_zswap_writeback_enabled
-+++ a/include/linux/memcontrol.h
-@@ -1955,6 +1955,12 @@ bool obj_cgroup_may_zswap(struct obj_cgr
- void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
- void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
- bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg);
-+
-+static inline bool folio_memcg_zswap_writeback_enabled(const struct folio *folio)
-+{
-+	guard(rcu)();
-+	return memcg_zswap_writeback_enabled(folio_memcg(folio));
-+}
- #else
- static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
- {
-@@ -1973,6 +1979,11 @@ static inline bool memcg_zswap_writeback
- 	/* if zswap is disabled, do not block pages going to the swapping device */
- 	return true;
- }
-+
-+static inline bool folio_memcg_zswap_writeback_enabled(const struct folio *folio)
-+{
-+	return true;
-+}
- #endif
+diff --git a/Documentation/security/digsig.rst a/Documentation/security/digsig.rst
+deleted file mode 100644
+--- a/Documentation/security/digsig.rst
++++ /dev/null
+@@ -1,101 +0,0 @@
+-==================================
+-Digital Signature Verification API
+-==================================
+-
+-:Author: Dmitry Kasatkin
+-:Date: 06.10.2011
+-
+-
+-.. CONTENTS
+-
+-   1. Introduction
+-   2. API
+-   3. User-space utilities
+-
+-
+-Introduction
+-============
+-
+-Digital signature verification API provides a method to verify digital signature.
+-Currently digital signatures are used by the IMA/EVM integrity protection subsystem.
+-
+-Digital signature verification is implemented using cut-down kernel port of
+-GnuPG multi-precision integers (MPI) library. The kernel port provides
+-memory allocation errors handling, has been refactored according to kernel
+-coding style, and checkpatch.pl reported errors and warnings have been fixed.
+-
+-Public key and signature consist of header and MPIs::
+-
+-	struct pubkey_hdr {
+-		uint8_t		version;	/* key format version */
+-		time_t		timestamp;	/* key made, always 0 for now */
+-		uint8_t		algo;
+-		uint8_t		nmpi;
+-		char		mpi[0];
+-	} __packed;
+-
+-	struct signature_hdr {
+-		uint8_t		version;	/* signature format version */
+-		time_t		timestamp;	/* signature made */
+-		uint8_t		algo;
+-		uint8_t		hash;
+-		uint8_t		keyid[8];
+-		uint8_t		nmpi;
+-		char		mpi[0];
+-	} __packed;
+-
+-keyid equals to SHA1[12-19] over the total key content.
+-Signature header is used as an input to generate a signature.
+-Such approach insures that key or signature header could not be changed.
+-It protects timestamp from been changed and can be used for rollback
+-protection.
+-
+-API
+-===
+-
+-API currently includes only 1 function::
+-
+-	digsig_verify() - digital signature verification with public key
+-
+-
+-	/**
+-	* digsig_verify() - digital signature verification with public key
+-	* @keyring:	keyring to search key in
+-	* @sig:	digital signature
+-	* @sigen:	length of the signature
+-	* @data:	data
+-	* @datalen:	length of the data
+-	* @return:	0 on success, -EINVAL otherwise
+-	*
+-	* Verifies data integrity against digital signature.
+-	* Currently only RSA is supported.
+-	* Normally hash of the content is used as a data for this function.
+-	*
+-	*/
+-	int digsig_verify(struct key *keyring, const char *sig, int siglen,
+-			  const char *data, int datalen);
+-
+-User-space utilities
+-====================
+-
+-The signing and key management utilities evm-utils provide functionality
+-to generate signatures, to load keys into the kernel keyring.
+-Keys can be in PEM or converted to the kernel format.
+-When the key is added to the kernel keyring, the keyid defines the name
+-of the key: 5D2B05FC633EE3E8 in the example below.
+-
+-Here is example output of the keyctl utility::
+-
+-	$ keyctl show
+-	Session Keyring
+-	-3 --alswrv      0     0  keyring: _ses
+-	603976250 --alswrv      0    -1   \_ keyring: _uid.0
+-	817777377 --alswrv      0     0       \_ user: kmk
+-	891974900 --alswrv      0     0       \_ encrypted: evm-key
+-	170323636 --alswrv      0     0       \_ keyring: _module
+-	548221616 --alswrv      0     0       \_ keyring: _ima
+-	128198054 --alswrv      0     0       \_ keyring: _evm
+-
+-	$ keyctl list 128198054
+-	1 key in keyring:
+-	620789745: --alswrv     0     0 user: 5D2B05FC633EE3E8
+--- a/Documentation/security/index.rst~lib-integrity-move-digsigc-into-security-integrity
++++ a/Documentation/security/index.rst
+@@ -17,7 +17,6 @@ Security Documentation
+    self-protection
+    siphash
+    tpm/index
+-   digsig
+    landlock
+    secrets/index
+    ipe
+diff --git a/Documentation/translations/zh_CN/security/digsig.rst a/Documentation/translations/zh_CN/security/digsig.rst
+deleted file mode 100644
+--- a/Documentation/translations/zh_CN/security/digsig.rst
++++ /dev/null
+@@ -1,103 +0,0 @@
+-.. SPDX-License-Identifier: GPL-2.0
+-.. include:: ../disclaimer-zh_CN.rst
+-
+-:Original: Documentation/security/digsig.rst
+-
+-:翻译:
+- 赵硕 Shuo Zhao <zhaoshuo@cqsoftware.com.cn>
+-
+-===============
+-数字签名验证API
+-===============
+-
+-:作者: Dmitry Kasatkin
+-:日期: 2011.06.10
+-
+-
+-.. 内容
+-
+-   1.介绍
+-   2.API
+-   3.用户空间工具
+-
+-
+-介绍
+-====
+-
+-数字签名验证API提供了一种验证数字签名的方法。
+-目前，数字签名被IMA/EVM完整性保护子系统使用。
+-
+-数字签名验证是通过精简的GnuPG多精度整数(MPI)库的内核移植来实现的。
+-该内核版本提供了内存分配错误处理，已根据内核编码风格进行重构，并修复
+-了checkpatch.pl报告的错误和警告。
+-
+-公钥和签名由头部和MPIs组成::
+-
+-	struct pubkey_hdr {
+-		uint8_t		version;	/* 密钥格式版本 */
+-		time_t		timestamp;	/* 密钥时间戳，目前为0 */
+-		uint8_t		algo;
+-		uint8_t		nmpi;
+-		char		mpi[0];
+-	} __packed;
+-
+-	struct signature_hdr {
+-		uint8_t		version;	/* 签名格式版本 */
+-		time_t		timestamp;	/* 签名时间戳 */
+-		uint8_t		algo;
+-		uint8_t		hash;
+-		uint8_t		keyid[8];
+-		uint8_t		nmpi;
+-		char		mpi[0];
+-	} __packed;
+-
+-keyid等同对整个密钥的内容进行SHA1哈希运算后的第12到19字节。
+-签名头部用于生成签名的输入。这种方法确保了密钥或签名头部无法更改。
+-它保护时间戳不被更改，并可以用于回滚保护。
+-
+-API
+-===
+-
+-目前API仅包含一个函数::
+-
+-	digsig_verify() - 使用公钥进行数字签名验证
+-
+-	/**
+-	* digsig_verify() - 使用公钥进行数字签名验证
+-	* @keyring:   查找密钥的密钥环
+-	* @sig:       数字签名
+-	* @sigen:     签名的长度
+-	* @data:      数据
+-	* @datalen:   数据的长度
+-	* @return:    成功时返回0，失败时返回 -EINVAL
+-	*
+-	* 验证数据相对于数字签名的完整性。
+-	* 目前仅支持RSA算法。
+-	* 通常将内容的哈希值作为此函数的数据。
+-	*
+-	*/
+-	int digsig_verify(struct key *keyring, const char *sig, int siglen,
+-				  const char *data, int datalen);
+-
+-用户空间工具
+-============
+-
+-签名和密钥管理实用工具evm-utils提供了生成签名、加载密钥到内核密钥环中的功能。
+-密钥可以是PEM格式，或转换为内核格式。
+-当把密钥添加到内核密钥环时，keyid定义该密钥的名称：下面的示例中为5D2B05FC633EE3E8。
+-
+-以下是keyctl实用工具的示例输出::
+-
+-	$ keyctl show
+-	Session Keyring
+-	-3 --alswrv      0     0  keyring: _ses
+-	603976250 --alswrv      0    -1   \_ keyring: _uid.0
+-	817777377 --alswrv      0     0       \_ user: kmk
+-	891974900 --alswrv      0     0       \_ encrypted: evm-key
+-	170323636 --alswrv      0     0       \_ keyring: _module
+-	548221616 --alswrv      0     0       \_ keyring: _ima
+-	128198054 --alswrv      0     0       \_ keyring: _evm
+-
+-	$ keyctl list 128198054
+-	1 key in keyring:
+-	620789745: --alswrv     0     0 user: 5D2B05FC633EE3E8
+--- a/Documentation/translations/zh_CN/security/index.rst~lib-integrity-move-digsigc-into-security-integrity
++++ a/Documentation/translations/zh_CN/security/index.rst
+@@ -24,7 +24,6 @@ 安全文档
+    self-protection
+    siphash
+    tpm/index
+-   digsig
+    landlock
  
- 
---- a/mm/page_io.c~mm-zswap-add-folio_memcg_zswap_writeback_enabled
-+++ a/mm/page_io.c
-@@ -251,13 +251,10 @@ int swap_writeout(struct swap_io_ctx *ct
- 		goto out_unlock;
- 	}
- 
--	rcu_read_lock();
--	if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
--		rcu_read_unlock();
-+	if (!folio_memcg_zswap_writeback_enabled(folio)) {
- 		folio_mark_dirty(folio);
- 		return AOP_WRITEPAGE_ACTIVATE;
- 	}
--	rcu_read_unlock();
- 
- 	__swap_writeout(ctx, folio);
- 	return 0;
---- a/mm/zswap.c~mm-zswap-add-folio_memcg_zswap_writeback_enabled
-+++ a/mm/zswap.c
-@@ -937,12 +937,9 @@ static bool zswap_compress(struct folio
- 	 * to the active LRU list in the case.
- 	 */
- 	if (comp_ret) {
--		rcu_read_lock();
--		if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
--			rcu_read_unlock();
-+		if (!folio_memcg_zswap_writeback_enabled(folio))
- 			goto unlock;
+ TODOLIST:
+diff --git a/include/linux/digsig.h a/include/linux/digsig.h
+deleted file mode 100644
+--- a/include/linux/digsig.h
++++ /dev/null
+@@ -1,60 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0-only */
+-/*
+- * Copyright (C) 2011 Nokia Corporation
+- * Copyright (C) 2011 Intel Corporation
+- *
+- * Author:
+- * Dmitry Kasatkin <dmitry.kasatkin@nokia.com>
+- *                 <dmitry.kasatkin@intel.com>
+- */
+-
+-#ifndef _DIGSIG_H
+-#define _DIGSIG_H
+-
+-#include <linux/key.h>
+-
+-enum pubkey_algo {
+-	PUBKEY_ALGO_RSA,
+-	PUBKEY_ALGO_MAX,
+-};
+-
+-enum digest_algo {
+-	DIGEST_ALGO_SHA1,
+-	DIGEST_ALGO_SHA256,
+-	DIGEST_ALGO_MAX
+-};
+-
+-struct pubkey_hdr {
+-	uint8_t		version;	/* key format version */
+-	uint32_t	timestamp;	/* key made, always 0 for now */
+-	uint8_t		algo;
+-	uint8_t		nmpi;
+-	char		mpi[];
+-} __packed;
+-
+-struct signature_hdr {
+-	uint8_t		version;	/* signature format version */
+-	uint32_t	timestamp;	/* signature made */
+-	uint8_t		algo;
+-	uint8_t		hash;
+-	uint8_t		keyid[8];
+-	uint8_t		nmpi;
+-	char		mpi[];
+-} __packed;
+-
+-#if defined(CONFIG_SIGNATURE) || defined(CONFIG_SIGNATURE_MODULE)
+-
+-int digsig_verify(struct key *keyring, const char *sig, int siglen,
+-					const char *digest, int digestlen);
+-
+-#else
+-
+-static inline int digsig_verify(struct key *keyring, const char *sig,
+-				int siglen, const char *digest, int digestlen)
+-{
+-	return -EOPNOTSUPP;
+-}
+-
+-#endif /* CONFIG_SIGNATURE */
+-
+-#endif /* _DIGSIG_H */
+diff --git a/lib/digsig.c a/lib/digsig.c
+deleted file mode 100644
+--- a/lib/digsig.c
++++ /dev/null
+@@ -1,255 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-only
+-/*
+- * Copyright (C) 2011 Nokia Corporation
+- * Copyright (C) 2011 Intel Corporation
+- *
+- * Author:
+- * Dmitry Kasatkin <dmitry.kasatkin@nokia.com>
+- *                 <dmitry.kasatkin@intel.com>
+- *
+- * File: sign.c
+- *	implements signature (RSA) verification
+- *	pkcs decoding is based on LibTomCrypt code
+- */
+-
+-#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+-
+-#include <linux/err.h>
+-#include <linux/module.h>
+-#include <linux/slab.h>
+-#include <linux/key.h>
+-#include <crypto/sha1.h>
+-#include <keys/user-type.h>
+-#include <linux/mpi.h>
+-#include <linux/digsig.h>
+-
+-static const char *pkcs_1_v1_5_decode_emsa(const unsigned char *msg,
+-						unsigned long  msglen,
+-						unsigned long  modulus_bitlen,
+-						unsigned long *outlen)
+-{
+-	unsigned long modulus_len, ps_len, i;
+-
+-	modulus_len = (modulus_bitlen >> 3) + (modulus_bitlen & 7 ? 1 : 0);
+-
+-	/* test message size */
+-	if ((msglen > modulus_len) || (modulus_len < 11))
+-		return NULL;
+-
+-	/* separate encoded message */
+-	if (msg[0] != 0x00 || msg[1] != 0x01)
+-		return NULL;
+-
+-	for (i = 2; i < modulus_len - 1; i++)
+-		if (msg[i] != 0xFF)
+-			break;
+-
+-	/* separator check */
+-	if (msg[i] != 0)
+-		/* There was no octet with hexadecimal value 0x00
+-		to separate ps from m. */
+-		return NULL;
+-
+-	ps_len = i - 2;
+-
+-	*outlen = (msglen - (2 + ps_len + 1));
+-
+-	return msg + 2 + ps_len + 1;
+-}
+-
+-/*
+- * RSA Signature verification with public key
+- */
+-static int digsig_verify_rsa(struct key *key,
+-		    const char *sig, int siglen,
+-		       const char *h, int hlen)
+-{
+-	int err = -EINVAL;
+-	unsigned long len;
+-	unsigned long mlen, mblen;
+-	unsigned nret, l;
+-	int head, i;
+-	unsigned char *out1 = NULL;
+-	const char *m;
+-	MPI in = NULL, res = NULL, pkey[2];
+-	uint8_t *p, *datap;
+-	const uint8_t *endp;
+-	const struct user_key_payload *ukp;
+-	struct pubkey_hdr *pkh;
+-
+-	down_read(&key->sem);
+-	ukp = user_key_payload_locked(key);
+-
+-	if (!ukp) {
+-		/* key was revoked before we acquired its semaphore */
+-		err = -EKEYREVOKED;
+-		goto err1;
+-	}
+-
+-	if (ukp->datalen < sizeof(*pkh))
+-		goto err1;
+-
+-	pkh = (struct pubkey_hdr *)ukp->data;
+-
+-	if (pkh->version != 1)
+-		goto err1;
+-
+-	if (pkh->algo != PUBKEY_ALGO_RSA)
+-		goto err1;
+-
+-	if (pkh->nmpi != 2)
+-		goto err1;
+-
+-	datap = pkh->mpi;
+-	endp = ukp->data + ukp->datalen;
+-
+-	for (i = 0; i < pkh->nmpi; i++) {
+-		unsigned int remaining = endp - datap;
+-		pkey[i] = mpi_read_from_buffer(datap, &remaining);
+-		if (IS_ERR(pkey[i])) {
+-			err = PTR_ERR(pkey[i]);
+-			goto err;
 -		}
--		rcu_read_unlock();
+-		datap += remaining;
+-	}
+-
+-	mblen = mpi_get_nbits(pkey[0]);
+-	mlen = DIV_ROUND_UP(mblen, 8);
+-
+-	if (mlen == 0) {
+-		err = -EINVAL;
+-		goto err;
+-	}
+-
+-	err = -ENOMEM;
+-
+-	out1 = kzalloc(mlen, GFP_KERNEL);
+-	if (!out1)
+-		goto err;
+-
+-	nret = siglen;
+-	in = mpi_read_from_buffer(sig, &nret);
+-	if (IS_ERR(in)) {
+-		err = PTR_ERR(in);
+-		in = NULL;
+-		goto err;
+-	}
+-
+-	if (nret != siglen) {
+-		err = -EINVAL;
+-		goto err;
+-	}
+-
+-	if (mpi_cmp(in, pkey[0]) >= 0) {
+-		err = -EINVAL;
+-		goto err;
+-	}
+-
+-	res = mpi_alloc(mpi_get_nlimbs(in) * 2);
+-	if (!res)
+-		goto err;
+-
+-	err = mpi_powm(res, in, pkey[1], pkey[0]);
+-	if (err)
+-		goto err;
+-
+-	if (mpi_get_nlimbs(res) * BYTES_PER_MPI_LIMB > mlen) {
+-		err = -EINVAL;
+-		goto err;
+-	}
+-
+-	p = mpi_get_buffer(res, &l, NULL);
+-	if (!p) {
+-		err = -EINVAL;
+-		goto err;
+-	}
+-
+-	len = mlen;
+-	head = len - l;
+-	memcpy(out1 + head, p, l);
+-
+-	kfree(p);
+-
+-	m = pkcs_1_v1_5_decode_emsa(out1, len, mblen, &len);
+-
+-	if (!m || len != hlen || memcmp(m, h, hlen))
+-		err = -EINVAL;
+-
+-err:
+-	mpi_free(in);
+-	mpi_free(res);
+-	kfree(out1);
+-	while (--i >= 0)
+-		mpi_free(pkey[i]);
+-err1:
+-	up_read(&key->sem);
+-
+-	return err;
+-}
+-
+-/**
+- * digsig_verify() - digital signature verification with public key
+- * @keyring:	keyring to search key in
+- * @sig:	digital signature
+- * @siglen:	length of the signature
+- * @data:	data
+- * @datalen:	length of the data
+- *
+- * Returns 0 on success, -EINVAL otherwise
+- *
+- * Verifies data integrity against digital signature.
+- * Currently only RSA is supported.
+- * Normally hash of the content is used as a data for this function.
+- *
+- */
+-int digsig_verify(struct key *keyring, const char *sig, int siglen,
+-						const char *data, int datalen)
+-{
+-	struct signature_hdr *sh = (struct signature_hdr *)sig;
+-	struct sha1_ctx ctx;
+-	unsigned char hash[SHA1_DIGEST_SIZE];
+-	struct key *key;
+-	char name[20];
+-	int err;
+-
+-	if (siglen < sizeof(*sh) + 2)
+-		return -EINVAL;
+-
+-	if (sh->algo != PUBKEY_ALGO_RSA)
+-		return -ENOTSUPP;
+-
+-	sprintf(name, "%llX", __be64_to_cpup((uint64_t *)sh->keyid));
+-
+-	if (keyring) {
+-		/* search in specific keyring */
+-		key_ref_t kref;
+-		kref = keyring_search(make_key_ref(keyring, 1UL),
+-				      &key_type_user, name, true);
+-		if (IS_ERR(kref))
+-			key = ERR_CAST(kref);
+-		else
+-			key = key_ref_to_ptr(kref);
+-	} else {
+-		key = request_key(&key_type_user, name, NULL);
+-	}
+-	if (IS_ERR(key)) {
+-		pr_err("key not found, id: %s\n", name);
+-		return PTR_ERR(key);
+-	}
+-
+-	sha1_init(&ctx);
+-	sha1_update(&ctx, data, datalen);
+-	sha1_update(&ctx, sig, sizeof(*sh));
+-	sha1_final(&ctx, hash);
+-
+-	/* pass signature mpis address */
+-	err = digsig_verify_rsa(key, sig + sizeof(*sh), siglen - sizeof(*sh),
+-			     hash, sizeof(hash));
+-
+-	key_put(key);
+-
+-	return err ? -EINVAL : 0;
+-}
+-EXPORT_SYMBOL_GPL(digsig_verify);
+-
+-MODULE_LICENSE("GPL");
+--- a/lib/Kconfig~lib-integrity-move-digsigc-into-security-integrity
++++ a/lib/Kconfig
+@@ -458,15 +458,6 @@ config MPILIB
+ 	  It is used to implement RSA digital signature verification,
+ 	  which is used by IMA/EVM digital signature extension.
+ 
+-config SIGNATURE
+-	tristate
+-	depends on KEYS
+-	select CRYPTO_LIB_SHA1
+-	select MPILIB
+-	help
+-	  Digital signature verification. Currently only RSA is supported.
+-	  Implementation is done using GnuPG MPI library
+-
+ config DIMLIB
+ 	tristate
+ 	depends on NET
+--- a/lib/Makefile~lib-integrity-move-digsigc-into-security-integrity
++++ a/lib/Makefile
+@@ -228,7 +228,6 @@ obj-$(CONFIG_DQL) += dynamic_queue_limit
+ obj-$(CONFIG_GLOB) += glob.o
+ 
+ obj-$(CONFIG_DIMLIB) += dim/
+-obj-$(CONFIG_SIGNATURE) += digsig.o
+ 
+ lib-$(CONFIG_CLZ_TAB) += clz_tab.o
+ 
+--- a/security/integrity/digsig.c~lib-integrity-move-digsigc-into-security-integrity
++++ a/security/integrity/digsig.c
+@@ -12,7 +12,6 @@
+ #include <linux/cred.h>
+ #include <linux/kernel_read_file.h>
+ #include <linux/key-type.h>
+-#include <linux/digsig.h>
+ #include <linux/vmalloc.h>
+ #include <crypto/public_key.h>
+ #include <keys/system_keyring.h>
+@@ -73,8 +72,8 @@ int integrity_digsig_verify(const unsign
+ 	switch (sig[1]) {
+ 	case 1:
+ 		/* v1 API expect signature without xattr type */
+-		return digsig_verify(keyring, sig + 1, siglen - 1, digest,
+-				     digestlen);
++		return integrity_digsig_v1_verify(keyring, sig + 1, siglen - 1,
++						  digest, digestlen);
+ 	case 2: /* regular file data hash based signature */
+ 		return asymmetric_verify(keyring, sig, siglen, digest,
+ 					    digestlen);
+diff --git a/security/integrity/digsig_v1.c a/security/integrity/digsig_v1.c
+new file mode 100644
+--- /dev/null
++++ a/security/integrity/digsig_v1.c
+@@ -0,0 +1,271 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2011 Nokia Corporation
++ * Copyright (C) 2011 Intel Corporation
++ *
++ * Author:
++ * Dmitry Kasatkin <dmitry.kasatkin@nokia.com>
++ *                 <dmitry.kasatkin@intel.com>
++ *
++ * IMA/EVM v1 signature format (obsolete): RSA PKCS#1 v1.5 with SHA-1
++ */
 +
- 		comp_ret = 0;
- 		dlen = PAGE_SIZE;
- 		dst = kmap_local_folio(folio, index * PAGE_SIZE);
++#include <linux/err.h>
++#include <linux/slab.h>
++#include <linux/key.h>
++#include <crypto/sha1.h>
++#include <keys/user-type.h>
++#include <linux/mpi.h>
++
++#include "integrity.h"
++
++enum pubkey_algo {
++	PUBKEY_ALGO_RSA,
++	PUBKEY_ALGO_MAX,
++};
++
++struct pubkey_hdr {
++	uint8_t		version;	/* key format version */
++	uint32_t	timestamp;	/* key made, always 0 for now */
++	uint8_t		algo;
++	uint8_t		nmpi;
++	char		mpi[];
++} __packed;
++
++struct signature_hdr {
++	uint8_t		version;	/* signature format version */
++	uint32_t	timestamp;	/* signature made */
++	uint8_t		algo;
++	uint8_t		hash;
++	uint8_t		keyid[8];
++	uint8_t		nmpi;
++	char		mpi[];
++} __packed;
++
++static const char *pkcs_1_v1_5_decode_emsa(const unsigned char *msg,
++						unsigned long  msglen,
++						unsigned long  modulus_bitlen,
++						unsigned long *outlen)
++{
++	unsigned long modulus_len, ps_len, i;
++
++	modulus_len = (modulus_bitlen >> 3) + (modulus_bitlen & 7 ? 1 : 0);
++
++	/* test message size */
++	if ((msglen > modulus_len) || (modulus_len < 11))
++		return NULL;
++
++	/* separate encoded message */
++	if (msg[0] != 0x00 || msg[1] != 0x01)
++		return NULL;
++
++	for (i = 2; i < modulus_len - 1; i++)
++		if (msg[i] != 0xFF)
++			break;
++
++	/* separator check */
++	if (msg[i] != 0)
++		/* There was no octet with hexadecimal value 0x00
++		to separate ps from m. */
++		return NULL;
++
++	ps_len = i - 2;
++
++	*outlen = (msglen - (2 + ps_len + 1));
++
++	return msg + 2 + ps_len + 1;
++}
++
++/*
++ * RSA Signature verification with public key
++ */
++static int digsig_verify_rsa(struct key *key,
++		    const char *sig, int siglen,
++		       const char *h, int hlen)
++{
++	int err = -EINVAL;
++	unsigned long len;
++	unsigned long mlen, mblen;
++	unsigned nret, l;
++	int head, i;
++	unsigned char *out1 = NULL;
++	const char *m;
++	MPI in = NULL, res = NULL, pkey[2];
++	uint8_t *p, *datap;
++	const uint8_t *endp;
++	const struct user_key_payload *ukp;
++	struct pubkey_hdr *pkh;
++
++	down_read(&key->sem);
++	ukp = user_key_payload_locked(key);
++
++	if (!ukp) {
++		/* key was revoked before we acquired its semaphore */
++		err = -EKEYREVOKED;
++		goto err1;
++	}
++
++	if (ukp->datalen < sizeof(*pkh))
++		goto err1;
++
++	pkh = (struct pubkey_hdr *)ukp->data;
++
++	if (pkh->version != 1)
++		goto err1;
++
++	if (pkh->algo != PUBKEY_ALGO_RSA)
++		goto err1;
++
++	if (pkh->nmpi != 2)
++		goto err1;
++
++	datap = pkh->mpi;
++	endp = ukp->data + ukp->datalen;
++
++	for (i = 0; i < pkh->nmpi; i++) {
++		unsigned int remaining = endp - datap;
++		pkey[i] = mpi_read_from_buffer(datap, &remaining);
++		if (IS_ERR(pkey[i])) {
++			err = PTR_ERR(pkey[i]);
++			goto err;
++		}
++		datap += remaining;
++	}
++
++	mblen = mpi_get_nbits(pkey[0]);
++	mlen = DIV_ROUND_UP(mblen, 8);
++
++	if (mlen == 0) {
++		err = -EINVAL;
++		goto err;
++	}
++
++	err = -ENOMEM;
++
++	out1 = kzalloc(mlen, GFP_KERNEL);
++	if (!out1)
++		goto err;
++
++	nret = siglen;
++	in = mpi_read_from_buffer(sig, &nret);
++	if (IS_ERR(in)) {
++		err = PTR_ERR(in);
++		in = NULL;
++		goto err;
++	}
++
++	if (nret != siglen) {
++		err = -EINVAL;
++		goto err;
++	}
++
++	if (mpi_cmp(in, pkey[0]) >= 0) {
++		err = -EINVAL;
++		goto err;
++	}
++
++	res = mpi_alloc(mpi_get_nlimbs(in) * 2);
++	if (!res)
++		goto err;
++
++	err = mpi_powm(res, in, pkey[1], pkey[0]);
++	if (err)
++		goto err;
++
++	if (mpi_get_nlimbs(res) * BYTES_PER_MPI_LIMB > mlen) {
++		err = -EINVAL;
++		goto err;
++	}
++
++	p = mpi_get_buffer(res, &l, NULL);
++	if (!p) {
++		err = -EINVAL;
++		goto err;
++	}
++
++	len = mlen;
++	head = len - l;
++	memcpy(out1 + head, p, l);
++
++	kfree(p);
++
++	m = pkcs_1_v1_5_decode_emsa(out1, len, mblen, &len);
++
++	if (!m || len != hlen || memcmp(m, h, hlen))
++		err = -EINVAL;
++
++err:
++	mpi_free(in);
++	mpi_free(res);
++	kfree(out1);
++	while (--i >= 0)
++		mpi_free(pkey[i]);
++err1:
++	up_read(&key->sem);
++
++	return err;
++}
++
++/**
++ * integrity_digsig_v1_verify() - digital signature verification with public key
++ * @keyring:	keyring to search key in
++ * @sig:	digital signature
++ * @siglen:	length of the signature
++ * @data:	data
++ * @datalen:	length of the data
++ *
++ * Returns 0 on success, -EINVAL otherwise
++ *
++ * Verifies data integrity against digital signature.
++ * Currently only RSA is supported.
++ * Normally hash of the content is used as a data for this function.
++ *
++ */
++int integrity_digsig_v1_verify(struct key *keyring, const char *sig, int siglen,
++			       const char *data, int datalen)
++{
++	struct signature_hdr *sh = (struct signature_hdr *)sig;
++	struct sha1_ctx ctx;
++	unsigned char hash[SHA1_DIGEST_SIZE];
++	struct key *key;
++	char name[20];
++	int err;
++
++	if (siglen < sizeof(*sh) + 2)
++		return -EINVAL;
++
++	if (sh->algo != PUBKEY_ALGO_RSA)
++		return -ENOTSUPP;
++
++	sprintf(name, "%llX", __be64_to_cpup((uint64_t *)sh->keyid));
++
++	if (keyring) {
++		/* search in specific keyring */
++		key_ref_t kref;
++		kref = keyring_search(make_key_ref(keyring, 1UL),
++				      &key_type_user, name, true);
++		if (IS_ERR(kref))
++			key = ERR_CAST(kref);
++		else
++			key = key_ref_to_ptr(kref);
++	} else {
++		key = request_key(&key_type_user, name, NULL);
++	}
++	if (IS_ERR(key)) {
++		pr_err("key not found, id: %s\n", name);
++		return PTR_ERR(key);
++	}
++
++	sha1_init(&ctx);
++	sha1_update(&ctx, data, datalen);
++	sha1_update(&ctx, sig, sizeof(*sh));
++	sha1_final(&ctx, hash);
++
++	/* pass signature mpis address */
++	err = digsig_verify_rsa(key, sig + sizeof(*sh), siglen - sizeof(*sh),
++			     hash, sizeof(hash));
++
++	key_put(key);
++
++	return err ? -EINVAL : 0;
++}
+--- a/security/integrity/integrity.h~lib-integrity-move-digsigc-into-security-integrity
++++ a/security/integrity/integrity.h
+@@ -132,6 +132,8 @@ struct modsig;
+ 
+ int integrity_digsig_verify(const unsigned int id, const char *sig, int siglen,
+ 			    const char *digest, int digestlen, u8 algo);
++int integrity_digsig_v1_verify(struct key *keyring, const char *sig, int siglen,
++			       const char *digest, int digestlen);
+ int integrity_modsig_verify(unsigned int id, const struct modsig *modsig);
+ 
+ int __init integrity_init_keyring(const unsigned int id);
+--- a/security/integrity/Kconfig~lib-integrity-move-digsigc-into-security-integrity
++++ a/security/integrity/Kconfig
+@@ -19,8 +19,9 @@ if INTEGRITY
+ config INTEGRITY_SIGNATURE
+ 	bool "Digital signature verification using multiple keyrings"
+ 	default n
++	select CRYPTO_LIB_SHA1 # for digsig_v1
+ 	select KEYS
+-	select SIGNATURE
++	select MPILIB # for digsig_v1
+ 	help
+ 	  This option enables digital signature verification support
+ 	  using multiple keyrings. It defines separate keyrings for each
+--- a/security/integrity/Makefile~lib-integrity-move-digsigc-into-security-integrity
++++ a/security/integrity/Makefile
+@@ -7,7 +7,7 @@ obj-$(CONFIG_INTEGRITY) += integrity.o
+ 
+ integrity-y := iint.o
+ integrity-$(CONFIG_INTEGRITY_AUDIT) += integrity_audit.o
+-integrity-$(CONFIG_INTEGRITY_SIGNATURE) += digsig.o
++integrity-$(CONFIG_INTEGRITY_SIGNATURE) += digsig.o digsig_v1.o
+ integrity-$(CONFIG_INTEGRITY_ASYMMETRIC_KEYS) += digsig_asymmetric.o
+ integrity-$(CONFIG_INTEGRITY_PLATFORM_KEYRING) += platform_certs/platform_keyring.o
+ integrity-$(CONFIG_INTEGRITY_MACHINE_KEYRING) += platform_certs/machine_keyring.o
 _
 
-Patches currently in -mm which might be from yosry@kernel.org are
+Patches currently in -mm which might be from ebiggers@kernel.org are
 
-mm-zswap-rename-mem_cgroup_zswap_writeback_enabled.patch
-mm-zswap-add-folio_memcg_zswap_writeback_enabled.patch
+xor-remove-obsolete-mmx-optimized-code.patch
+raid6-remove-obsolete-mmx-optimized-code.patch
+raid6-simplify-cpu-feature-checks.patch
+um-define-kernel_fpu_begin_mask.patch
+xor-opt-out-of-initializing-mxcsr-and-387-state.patch
+raid6-opt-out-of-initializing-mxcsr-and-387-state.patch
+lib-integrity-move-digsigc-into-security-integrity.patch
 
