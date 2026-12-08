@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763511;
-	b=QkI2qcdIlsMNdVhimvw6cBG+afKG2zGwaRiG6UoAueHUa6dW44sbk7xxJ+aIgqSCY0N5
-	 KVanOncvYYs05CvkMd40thw+awGDYlSXIjHiaNsaoQ6oPI2yNlCUWJ0ygN9eLKbDTKJh6
-	 enEFWZCOivEUssmFmjAvXCaUXB5GIuLZYM1n4BiCgTzWMChqNgVBTWn8HRmAGrxDxLHf4
-	 HZzdKcyz8MmBxdL+ew5rsZMySqiD1X7GBVb3Xul5WQozrJtWyn1kfElIURXjIiwQPJY6Q
-	 xdIotMYoeSVETyou64RtKXwgF1ZbnVYU/49ZIHQEFe4jZNzmiUOChO8u0ocrQDnTA9g==
+	t=1796763516;
+	b=l3se2fhTL0t1jrckM3u5KVY52sqqDkmDnNotl6F5VFBKwXOuI8dIxvBPwJgFGExW2uHG
+	 aCXX1TznUNXdeVBn4Dof9Rxb8ertovhWf4EnDVIONalDfvDVoMvKCjQDYrFM6kbUvHZeo
+	 bRIbeonyCHlVdhh1+AQawvZkHyqH3rgIqvradb12Vqf5Qz6Hdhp4anK/Bg+Ai2URerYdu
+	 Ah5FJsl3Zh2Imn9Jn6OS9FmaCHsgbdB5ZbX8vVxkU6CUEWAbEpkS99u900xqv2zcgQql8
+	 j6+8ocXWgZrffJQ4oHwXYBh8+oxjj/zT3GD2XBlv5aLNy8XR4tczX2U3mdFkSIKBpNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763516;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=gQxKbLl9AMXQDhBD7+aa9Ub1gFaXhEiS0xI5JHjpxn0=;
-	b=J7X8XIw07YeDOOrnVwVjDp0TUql7v4jG27lnk8R5ogUhdCL5njpjQEZafiVaO7UlxxOW
-	 wKVYCQC7esnGlmSN21bkpq/qzSOx+Ir7+cYxYQFe3UW266gqSBXDQyFLPlJQRZsqrEFTQ
-	 ztYl3ldX3co7nChvYm2LHSCqrJsXw4UldwAIbIdd0c/HAd1ij6tq046BUSFmMf3nEQNxG
-	 yVKbFayFHeN7j+W6mhItq0LNj1BPRAHtekYIHFkrox9mQvJ78q7OK8clzXb14/S0uj1+z
-	 yVhUsSLFWNkGJSXWvf7x6PWbA5I9obhKn+l0EANjjvUV8rWnEET0raGizXDGgrs3Gdg==
+	bh=SbktUJjXAhQpkqk4rrhdnIpgU1GdgtiLoQaZfLKI1yU=;
+	b=m8iQz8un+kSQwS2I+5Y2E+DfWbnxv+bParnrQovoPQZ/uLtGRvhl0PS3avkkoLRyvQzC
+	 ITjX/seX64EwbQID+Lz+ZZd8xg89qrvx7FFoSEP80Owf6m5ALLvAblRzia3j3yJgJZevz
+	 qfPM/G/WsQHsdwdPuTl0bT4p7jl1v58cV7ZS0/nIQF/6n81hztP0+SFQ0NXi992LCfvXG
+	 G7zz4e+2JSG5t69dCYKigch/9eCmsKAdUN2R1ZkXWwX/fdmSOCkV21sq7MED82PC+X4yM
+	 ++JtanqBG4YgrPfRIJRvNXPJgBHs5kHTzR7o2T94hJLaaCzi6LP0BkDzP8CUFHMmjXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WsqFlptI;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=v0VZfyxU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9505606A33A
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 20:58:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B2A606A334
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 20:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WsqFlptI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9757C1F00936;
-	Tue,  8 Dec 2026 20:58:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=v0VZfyxU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 703C11F0092B;
+	Tue,  8 Dec 2026 20:58:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796763511;
-	bh=gQxKbLl9AMXQDhBD7+aa9Ub1gFaXhEiS0xI5JHjpxn0=;
+	d=linux-foundation.org; s=korg; t=1796763515;
+	bh=SbktUJjXAhQpkqk4rrhdnIpgU1GdgtiLoQaZfLKI1yU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=WsqFlptIfOHwKRsWtjnrGE2KePApyDPiYYxkIAvXnzzgql4t5cGUH8TsDZfCqBk8c
-	 cZq02rJezkEQqRMpkF3QF/f8avryE8bGyIHbjuEN0QESMu8N+R6hHTzGTlMzkgFglz
-	 s03yldbQFIzNg8ObtDFae5zDlFTOEgH1SONxv8dY=
-Date: Tue, 08 Dec 2026 12:58:31 -0800
-To: mm-commits@vger.kernel.org,kasong@tencent.com,akpm@linux-foundation.org
+	b=v0VZfyxU31GnqlTqh66dKuEDik+YSNKzodpTiNsEYVx96RNEbcmdb7RiI4Dbxpu85
+	 Iqywrv3seTlSWY5Iht3UikEE9W5niQ5p2BIyC7DwQo0IICLbICsCjhvUmX11ANZ6Ph
+	 K8XiaIyydF8x2cEmDrsZft/UTDjrSvHj2hUI35Dw=
+Date: Tue, 08 Dec 2026 12:58:35 -0800
+To: mm-commits@vger.kernel.org,chenridong@xiaomi.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209-mglru-fg-v9-5-9a20fce0c70d@tencent.com>
-References: <20261209-mglru-fg-v9-5-9a20fce0c70d@tencent.com>
-Subject: + mm-mglru-make-generation-page-counters-atomic.patch added to mm-unstable branch
-Message-Id: <20261208205831.9757C1F00936@smtp.kernel.org>
+In-Reply-To: <20261209-mglru-fg-v9-6-9a20fce0c70d@tencent.com>
+References: <20261209-mglru-fg-v9-6-9a20fce0c70d@tencent.com>
+Subject: + mm-mglru-skip-the-flags-cmpxchg-when-nothing-changes.patch added to mm-unstable branch
+Message-Id: <20261208205835.703C11F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: make generation page counters atomic
+     Subject: mm/mglru: skip the flags cmpxchg when nothing changes
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-mglru-make-generation-page-counters-atomic.patch
+     mm-mglru-skip-the-flags-cmpxchg-when-nothing-changes.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-make-generation-page-counters-atomic.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-skip-the-flags-cmpxchg-when-nothing-changes.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -77,26 +77,71 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Kairui Song <kasong@tencent.com>
-Subject: mm/mglru: make generation page counters atomic
-Date: Wed, 09 Dec 2026 04:24:35 +0800
+From: Ridong Chen <chenridong@xiaomi.com>
+Subject: mm/mglru: skip the flags cmpxchg when nothing changes
+Date: Wed, 09 Dec 2026 04:24:36 +0800
 
-No feature change, convert them to atomic so we can update them without
-holding the LRU lock. This is a prep for folio_inc_lru_refs(), which
-updates them via lru_gen_update_size() locklessly. A temporary underflow
-is fine: lruvec_gen_size() clamps a negative value to zero, and the
-counters only need to be eventually consistent.
+folio_update_gen() and folio_set_lru_refs() always end with a
+try_cmpxchg() on folio->flags, even when the new value equals the old
+one. The locked instruction still takes the struct page cacheline in
+exclusive state.
 
-Link: https://patch.msgid.link/20261209-mglru-fg-v9-5-9a20fce0c70d@tencent.com
+That is common in practice: a folio mapped by many processes is visited
+once per mm during a page table walk, and after the first visit it is
+already in the youngest generation with refs cleared and PG_workingset
+set. isolate_folio() and the eviction paths also call
+folio_set_lru_refs(folio, 0) on folios whose refs are already zero.
+
+Break out of the loop when the flags would not change. The update is
+complete at the point of that read: the flags already hold the target
+value, and a concurrent change to them is ordered after it. When the
+cmpxchg would have succeeded, the value written is the same, so no new
+state becomes reachable.
+
+What the patch drops is the retry. A retry re-reads the flags and
+recomputes new_flags from the newer value, so it overwrites a concurrent
+update with what this CPU wanted. For folio_update_gen(), a walker that
+read an older max_seq can lose the cmpxchg against a promotion done by
+another CPU, and then write its older generation back on the retry.
+folio_set_lru_refs() can likewise clear a refs increment that raced with
+it. Breaking out keeps the newer state.
+
+No caller relies on the full barrier that the locked instruction
+implied on the skipped path: the isolation path runs under the LRU
+lock, and the eviction putback, the page table walk and migration each
+own the folio or pin it via the page table lock or its migration lock.
+folio_mark_accessed() and lru_gen_clear_refs() only care about the
+resulting flags value, which is already in place. Note that
+lru_gen_inc_refs() already returns without any atomic when refs is at
+LRU_REFS_MAX and the folio is in the workingset.
+
+Tested on an i7-13700HX with turbo disabled and the performance
+governor. N processes map the same 2GiB tmpfs file (huge=never) and
+read every page, then one aging pass is triggered on their memcg
+through /sys/kernel/debug/lru_gen ("+ <memcg_id> 0 <max_seq> 200 1").
+Time per aging pass in ms, median of 5 runs of 10 passes each, averaged
+over 2 boots of each kernel:
+
+  processes    base   patched
+          1    32.9      31.7   -3.5%
+          8   195.1     160.2  -17.9%
+         32   755.8     592.2  -21.7%
+         64  1597.2    1260.6  -21.1%
+
+With one process, every visit changes the generation, so there is
+nothing to skip. Before the patch, perf annotate attributes 53-58% of
+the walk_update_folio() samples to the lock cmpxchg in the inlined
+folio_update_gen() in this test.
+
+[kasong@tencent.com: adapted and rebased for the series]
+Link: https://patch.msgid.link/20261209-mglru-fg-v9-6-9a20fce0c70d@tencent.com
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Kairui Song <kasong@tencent.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-Reviewed-by: SJ Park <sj@kernel.org>
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Reviewed-by: Vernon Yang <vernon2gm@gmail.com>
 Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
 Tested-by: Tianyi Chen <hi@tychen.cc>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
@@ -113,6 +158,7 @@ Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Barry Song <baohua@kernel.org>
 Cc: Axel Rasmussen <axelrasmussen@google.com>
 Cc: Yuanchu Xie <yuanchu@google.com>
 Cc: Wei Xu <weixugc@google.com>
@@ -128,153 +174,60 @@ Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Dev Jain <dev.jain@arm.com>
 Cc: Lance Yang <lance.yang@linux.dev>
 Cc: Hugh Dickins <hughd@google.com>
+Cc: SJ Park <sj@kernel.org>
 Cc: David Rientjes <rientjes@google.com>
 Cc: Yu Zhao <yuzhao@google.com>
-Cc: Vernon Yang <vernon2gm@gmail.com>
 Cc: wangzicheng <wangzicheng@honor.com>
 Cc: Tal Zussman <tz2294@columbia.edu>
 Cc: Kairui Song <ryncsn@gmail.com>
 Cc: Xiang Liu <liuxiang.277@bytedance.com>
 Cc: Ehab Ababneh <ehab.ababneh@intel.com>
+Cc: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
 Cc: Joanne Koong <joannelkoong@gmail.com>
 Cc: Hui Zhu <hui.zhu@linux.dev>
 Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
 Cc: Aveline Noir <jm5905938@gmail.com>
 
- include/linux/mm_inline.h |    6 ++----
- include/linux/mmzone.h    |    2 +-
- mm/vmscan.c               |   25 +++++++++++++------------
- mm/vmscan.h               |    2 +-
- 4 files changed, 17 insertions(+), 18 deletions(-)
+ include/linux/mm_inline.h |    2 ++
+ mm/vmscan.c               |    2 ++
+ 2 files changed, 4 insertions(+)
 
---- a/include/linux/mm_inline.h~mm-mglru-make-generation-page-counters-atomic
+--- a/include/linux/mm_inline.h~mm-mglru-skip-the-flags-cmpxchg-when-nothing-changes
 +++ a/include/linux/mm_inline.h
-@@ -287,11 +287,9 @@ static inline void lru_gen_update_size(s
- 	VM_WARN_ON_ONCE(old_gen == -1 && new_gen == -1);
- 
- 	if (old_gen >= 0)
--		WRITE_ONCE(lrugen->nr_pages[old_gen][type][zone],
--			   lrugen->nr_pages[old_gen][type][zone] - delta);
-+		atomic_long_sub(delta, &lrugen->nr_pages[old_gen][type][zone]);
- 	if (new_gen >= 0)
--		WRITE_ONCE(lrugen->nr_pages[new_gen][type][zone],
--			   lrugen->nr_pages[new_gen][type][zone] + delta);
-+		atomic_long_add(delta, &lrugen->nr_pages[new_gen][type][zone]);
- 
- 	/* addition */
- 	if (old_gen < 0) {
---- a/include/linux/mmzone.h~mm-mglru-make-generation-page-counters-atomic
-+++ a/include/linux/mmzone.h
-@@ -554,7 +554,7 @@ struct lru_gen_folio {
- 	/* the multi-gen LRU lists, lazily sorted on eviction */
- 	struct list_head folios[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
- 	/* the multi-gen LRU sizes, eventually consistent */
--	long nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
-+	atomic_long_t nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
- 	/* the exponential moving average of refaulted */
- 	unsigned long avg_refaulted[ANON_AND_FILE][MAX_NR_TIERS];
- 	/* the exponential moving average of evicted+protected */
---- a/mm/vmscan.c~mm-mglru-make-generation-page-counters-atomic
-+++ a/mm/vmscan.c
-@@ -3413,8 +3413,7 @@ static void reset_batch_size(struct lru_
- 			continue;
- 
- 		walk->nr_pages[gen][type][zone] = 0;
--		WRITE_ONCE(lrugen->nr_pages[gen][type][zone],
--			   lrugen->nr_pages[gen][type][zone] + delta);
-+		atomic_long_add(delta, &lrugen->nr_pages[gen][type][zone]);
- 
- 		if (lru_gen_is_active(lruvec, gen))
- 			lru += LRU_ACTIVE;
-@@ -4035,10 +4034,8 @@ static bool inc_min_seq(struct lruvec *l
- 		}
- 		flush_lru_batch(head, &batch_end, target_list);
- 
--		WRITE_ONCE(lrugen->nr_pages[old_gen][type][zone],
--			   lrugen->nr_pages[old_gen][type][zone] - delta);
--		WRITE_ONCE(lrugen->nr_pages[target_gen][type][zone],
--			   lrugen->nr_pages[target_gen][type][zone] + delta);
-+		atomic_long_sub(delta, &lrugen->nr_pages[old_gen][type][zone]);
-+		atomic_long_add(delta, &lrugen->nr_pages[target_gen][type][zone]);
- 		if (!remaining)
- 			return false;
- 	}
-@@ -4156,8 +4153,8 @@ restart:
- 	for (type = 0; type < ANON_AND_FILE; type++) {
- 		for (zone = 0; zone < MAX_NR_ZONES; zone++) {
- 			enum lru_list lru = type * LRU_INACTIVE_FILE;
--			long delta = lrugen->nr_pages[prev][type][zone] -
--				     lrugen->nr_pages[next][type][zone];
-+			long delta = atomic_long_read(&lrugen->nr_pages[prev][type][zone]) -
-+				     atomic_long_read(&lrugen->nr_pages[next][type][zone]);
- 
- 			if (!delta)
- 				continue;
-@@ -4693,8 +4690,13 @@ static void __lru_gen_reparent_memcg(str
- 	child_lrugen = &child_lruvec->lrugen;
- 	parent_lrugen = &parent_lruvec->lrugen;
- 
-+	/*
-+	 * The child is offline and the lockless updaters, which hold
-+	 * rcu_read_lock() over the update, avoid racing with reparenting,
-+	 * so the read/set/add operations below are safe.
-+	 */
- 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
--		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
-+		long nr_pages = atomic_long_read(&child_lrugen->nr_pages[gen][type][zone]);
- 		int child_lru_active, parent_lru_active;
- 
- 		/* Assuming that child pages are colder than parent pages */
-@@ -4708,9 +4710,8 @@ static void __lru_gen_reparent_memcg(str
- 		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
- 		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
- 
--		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
--		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
--			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-+		atomic_long_set(&child_lrugen->nr_pages[gen][type][zone], 0);
-+		atomic_long_add(nr_pages, &parent_lrugen->nr_pages[gen][type][zone]);
- 
- 		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
- 			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
---- a/mm/vmscan.h~mm-mglru-make-generation-page-counters-atomic
-+++ a/mm/vmscan.h
-@@ -126,7 +126,7 @@ static inline unsigned long lruvec_gen_s
- 	unsigned long size = 0;
- 
- 	for (int zone = 0; zone < max_zone; zone++)
--		size += max(READ_ONCE(lrugen->nr_pages[gen][type][zone]), 0L);
-+		size += max(atomic_long_read(&lrugen->nr_pages[gen][type][zone]), 0L);
- 
- 	return size;
+@@ -255,6 +255,8 @@ static inline void folio_set_lru_refs(st
+ 	do {
+ 		new_flags = old_flags;
+ 		lru_set_refs_flags(&new_flags, refs);
++		if (new_flags == old_flags)
++			break;
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
  }
+ 
+--- a/mm/vmscan.c~mm-mglru-skip-the-flags-cmpxchg-when-nothing-changes
++++ a/mm/vmscan.c
+@@ -3337,6 +3337,8 @@ static int folio_update_gen(struct folio
+ 		lru_set_gen_flags(&new_flags, new_gen);
+ 		lru_set_refs_flags(&new_flags, 0);
+ 		new_flags |= BIT(PG_workingset);
++		if (new_flags == old_flags)
++			break;
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+ 
+ 	*type = folio_flags_is_file_lru(&old_flags);
 _
 
-Patches currently in -mm which might be from kasong@tencent.com are
+Patches currently in -mm which might be from chenridong@xiaomi.com are
 
-mm-mglru-report-evictable-sizes-per-type.patch
-mm-mglru-extract-lruvec_populated_min_seq-helper.patch
-mm-mglru-reclaim-from-the-oldest-populated-gen.patch
-mm-mglru-lift-the-forced-protection-of-reclaimer.patch
-mm-mglru-skip-zones-above-reclaim_idx-instead-of-rotating-them.patch
-mm-mglru-return-for-unavailable-anon-reclaim-earlier.patch
-mm-mglru-balance-anon-and-file-scan-budget-by-refault-rate.patch
-mm-mglru-lift-youngest-gen-protection-for-higher-priority.patch
-mm-memcontrol-allow-update-of-lru-statistic-without-holding-lru-lock.patch
-mm-memcontrol-avoid-potential-counter-leak-when-reparenting-local-stats.patch
-mm-memcg-add-folio-based-lruvec-live-helper.patch
-mm-mglru-make-generation-page-counters-atomic.patch
-mm-mglru-frequency-guided-workingset-promotion-mglru-fg.patch
-mm-mglru-make-folio-lru-referenced-times-count-a-generic-api.patch
-mm-mglru-move-add-del-lru-size-accounting-out-of-lru_gen_update_size.patch
-mm-mglru-gup-mark-folios-referenced-via-a-fast-helper.patch
-mm-mglru-smaps-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-damon-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch
-mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch
-mm-factor-out-folio_mark_accessed_vma.patch
-mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split.patch
-mm-mglru-make-pg_workingset-helpers-work-based-on-folio-lru-refs.patch
-mm-mglru-folio-lru-refs-based-active-inactive-number-accounting.patch
-mm-mglru-make-folio_inc_lru_refs-lruvec-lockless.patch
+mm-memcontrol-drop-unused-vmscan-tracepoint-include.patch
+mm-vmscan-move-vmscan-tracepoints-to-a-local-header.patch
+mm-vmscan-move-struct-scan_control-to-a-dedicated-header.patch
+mm-vmscan-pass-scan_control-to-the-vmscan-tracepoints.patch
+mm-mglru-add-tracepoint-for-scan_folios.patch
+mm-mglru-add-lruvec_gen_size-helper.patch
+mm-mglru-add-tracepoint-for-aging.patch
+mm-mglru-pass-a-seq-range-to-lru_gen_add_folio.patch
+mm-mglru-deactivate-anon-folios-into-the-oldest-generation.patch
+mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq.patch
+mm-mglru-skip-the-flags-cmpxchg-when-nothing-changes.patch
+mm-mglru-prefetch-the-previous-folio-in-scan_folios.patch
 
