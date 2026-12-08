@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754037;
-	b=1BZkL3uoiVRz+Sp10Sjb2aJx3D2knJZggtOvc1mt6lzdmWgEQy1Z+EMpU/IGkVnhCtWJ
-	 GN/+2OroOHEXQTzBKNP336FJCKpeJwx+bQemZqDEqYGgDEpZjVoLVVGRJ4JmMCGJzJehg
-	 y60WD3N//7erU0x4Nj2KRjLLCDBba/1fMqDr+M5wxeRrzovjdKUw991knUu/9lt9jJTgF
-	 gmwh5STgVRa67hM+bOB1WQHCM5B3On+3OpmjHdabdBXRqOIl+zsellv7R7ql+zUjpq1ur
-	 j6c51LB3Q+D0mOyWnRlLgDIvpLSDInbH4+ifS+IhonvE4HRDtCx+NHbezaLiyfxMHqQ==
+	t=1796754038;
+	b=QiyF/N3uxuvZjiRjJZApFNW0i5u3teGE1ZCvy4MfzMpC4435GIzEMk7WmzeYoxtgfK++
+	 0Z1IV/gMOhii35K05eglS2h3/Oy179WtlT6z3uhRnGeNHoTY5IuqWTwI/vAKAylK7JHD5
+	 ro8r6gnTHnCEAPggVPIiZgm3awQ4PeSpmnQbL7/pogle/lOR58jBDHgYI4eC66wjKUoOh
+	 nru8AYYz7179BDHZjlGJiTcpTnIppwmBqDTFsx/MmLv/NrZeiMxWNSnAn5ZBq0PO4s2sv
+	 OkbyV+dAszaVrkl8D03Ha7B3L9BXeqK9zTA4ffq5HOiTRF9Yy1+SVbkLHGYRAG+kCcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754038;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=WGqUN9ohNEHAVsODv+PavesGUd8ovjgu9hNq1cYxYMk=;
-	b=Hhiew7pa0okTJaKElJ5cR0ws/EkUnXIYWDifaUjlLBG2fA//cU4n+v5Zv0vydkWBb7OO
-	 1Up3KHDRFAWGuO4SeQXpnEOy1kpBjBcy7/y5opz7UHtTcVcGWZKmCDgUBJVzwbBOtjsgm
-	 KHtd7jCY096ZHn9I6QQrvR2+YrkQ/HjGcD/gH5L08f6KJJNucLT8I/V2AP8zITzBtzBKW
-	 5AAVDt13G2Vv7tKSQ1Y56N9GK3SrN0Iis3i2JRe8ZZTke21loy/nuzIvILijGuGh1wiWx
-	 FZAEvYK7l5xHvOQSjXJ1lzvtbThRKLIsfIEL+r5ZaDkPfClFwg/RpS97SryL9XyNphw==
+	bh=vdSC4f+9ALudUGcXgzNPhJK05VO0LN0XfmC1nHTQPvM=;
+	b=Gk5BlLAANxUNfgeHb/u24wzJtN4VTU221c1+h2VA15tMgH7Nz4Fp1Ad5XckAmma/awXe
+	 o4C6zZum/ZPA7wC7CM0WUG9rUCilt8/nC+w0tmxTQut0Ca2/XtJMntZFOeI5U5NxJenwb
+	 iUg4soLTZjw1bgMzDq8rxFAqt9lTS3J0ctzPWgX1VRopTJnb6Suje0vT0/5+iWOjspcwv
+	 ylDcwHpFQuiK8a3/PSyIc8uE+cAcktz3IXmNrFSHy0w0oq+eC9JoykiQDExfWsM7I41GY
+	 6R27uHJXi/lEc18x87gg2C/XewfdZ+ELQOT8+uJqGhZVlPvfNzUFYM0zJFzgomo1NKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dw7O5lee;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wFjcMeNA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C48606A330
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA957606A32D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dw7O5lee
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2A571F00936;
-	Tue,  8 Dec 2026 18:20:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wFjcMeNA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A471F0092B;
+	Tue,  8 Dec 2026 18:20:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796754037;
-	bh=WGqUN9ohNEHAVsODv+PavesGUd8ovjgu9hNq1cYxYMk=;
+	d=linux-foundation.org; s=korg; t=1796754038;
+	bh=vdSC4f+9ALudUGcXgzNPhJK05VO0LN0XfmC1nHTQPvM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=dw7O5leeENOPYOf504bmCvlYId1GppzvWHBsG0bW3QuDkuUDG5Tdlp9NUQVEpOOPV
-	 zAc8DqKX9yk8pttRI/tn4U6DcI/a67KGCL+FlmLLsOw/kAcR9a9pslcjcNk+m5hSki
-	 hnlpAY4bcPD5IeB9ZTMf0y1OOqHrl/yvCF7AP/F0=
-Date: Tue, 08 Dec 2026 10:20:36 -0800
-To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
+	b=wFjcMeNANH9DbtIlgz8sjcqhbUtXJQWkjJmH0VhO8hp2a6GIvTPvaZahKaX3GU/21
+	 EQJfKCTYAxyxLfjYO4Pfc2dm2R/0YoCeRwoHMZx9NQrW8vDbUYpIZqXJruj3M6tdsS
+	 pdPMehUFACf5megwIHGF3IJg39880/RtcSHR4eQU=
+Date: Tue, 08 Dec 2026 10:20:38 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-12-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-12-9bbeabb555d2@kernel.org>
-Subject: [to-be-updated] mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch removed from -mm tree
-Message-Id: <20261208182036.E2A571F00936@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-13-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-13-9bbeabb555d2@kernel.org>
+Subject: [to-be-updated] fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch removed from -mm tree
+Message-Id: <20261208182038.A5A471F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,43 +54,55 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
+     Subject: fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+     fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
 
 This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
-Date: Thu, 03 Dec 2026 12:37:35 +0100
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
+Date: Thu, 03 Dec 2026 12:37:36 +0100
 
-Folios that span more bytes than can fit into an unsigned integer (e.g.,
-16 GiB folios on arm64) are problematic with UFFDIO_COPY: the result
-from copy_folio_from_user() can be truncated, possibly indicating
-success instead of an error.
+hugetlb does not support soft-dirty tracking: since commit f96f7a40874d
+("mm/hugetlb: fix hugetlb not supporting softdirty tracking"),
+vma_wants_writenotify() ignores VM_SOFTDIRTY for hugetlb VMAs, and
+clear_refs never clears the soft-dirty bits of hugetlb entries.
 
-We will then continue with the folio that has stale data, and make it
-accessible to user space.
+However, clear_refs still clears VM_SOFTDIRTY on hugetlb VMAs. With
+CONFIG_MEM_SOFT_DIRTY, a FOLL_FORCE write to a private hugetlb mapping
+without VM_WRITE can then loop in __get_user_pages() until the task is
+killed, with the mmap_lock held for reading:
 
-For example, if copy_folio_from_user() fails such that the number of
-bytes not copied is a multiple of 4 GiB, we'll get an effective ret ==
-0.
+    __get_user_pages()
+    retry:
+      follow_page_mask()
+        follow_huge_pmd()
+          can_follow_write_pmd()
+            pmd_needs_soft_dirty_wp() is true
+          returns NULL
+      faultin_page()
+        hugetlb_wp()
+          set_huge_ptep_maybe_writable()
+            no VM_WRITE: the entry stays as it is
+        returns 0
+      goto retry
 
-Let's fix it by simply testing the return value directly.
+Let's fix it by not clearing VM_SOFTDIRTY on hugetlb VMAs, so we always
+treat hugetlb pages as soft-dirty.
 
-This has medium urgency, as it's an information leak.
+This has low urgency, as the loop can be killed.
 
-[david@kernel.org: cleanup code and description]
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-12-9bbeabb555d2@kernel.org
-Fixes: 8fb5debc5fcd ("userfaultfd: hugetlbfs: add hugetlb_mcopy_atomic_pte for userfaultfd support")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-13-9bbeabb555d2@kernel.org
+Fixes: 052ccfbcc6cd ("mm/hugetlb: support FOLL_FORCE|FOLL_WRITE")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Oscar Salvador <osalvador@kernel.org>
+Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
 Cc: Mina Almasry <almasrymina@google.com>
 Cc: Davidlohr Bueso <dave@stgolabs.net>
@@ -147,56 +159,50 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |    5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ fs/proc/task_mmu.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy
-+++ a/mm/hugetlb.c
-@@ -6576,11 +6576,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
- 			goto out;
- 		}
+--- a/fs/proc/task_mmu.c~fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas
++++ a/fs/proc/task_mmu.c
+@@ -1807,6 +1807,9 @@ static ssize_t clear_refs_write(struct f
  
--		ret = copy_folio_from_user(folio, (const void __user *) src_addr,
--					   false);
--
- 		/* fallback to copy_from_user outside mmap_lock */
--		if (unlikely(ret)) {
-+		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
- 			ret = -ENOENT;
- 			/* Free the allocated folio which may have
- 			 * consumed a reservation.
+ 		if (type == CLEAR_REFS_SOFT_DIRTY) {
+ 			for_each_vma(vmi, vma) {
++				/* hugetlb does not support soft-dirty tracking. */
++				if (vma_is_hugetlb(vma))
++					continue;
+ 				if (!vma_test(vma, VMA_SOFTDIRTY_BIT))
+ 					continue;
+ 				vma_start_write(vma);
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from david@kernel.org are
 
-mm-swap-fix-large-swap-in-across-swap-file-extents.patch
-hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
-mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
-mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
-mm-vma-fix-uncharge-after-failed-stack-relocation.patch
-mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
-mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
-mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-mm-filemap-update-the-folio-order-range-atomically.patch
-mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
-mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
-mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
-mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-list_lru-fix-xarray-node-leak-at-destroy.patch
-mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
+mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
+mm-userfaultfd-prevent-poison-marker-loss.patch
+mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
+mm-hugetlb-account-temporary-folios-separately.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
+mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+mm-userfaultfd-reject-dax-mappings.patch
+mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
+hugetlbfs-fix-integer-overflow-when-punching-holes.patch
+hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
+hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
+hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
+hugetlbfs-dont-skip-private-vmas-when-unmapping-on-truncation.patch
+mm-hugetlb-serialize-private-faults-with-truncation.patch
+mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
+hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
+mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
+mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 
