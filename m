@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755555;
-	b=5C61fVufoJq9LZ1B8IdujAJ7kq3+H9Hy9J260sOAErtGL/EjlIoj+Ftsy/8PSt8IUHPj
-	 WlRrl1xuZQblkR6rVKwiXJOKWBvpxNCeMAi7RGsbFraubMcHbdj+1Ca4oH7Ym67IZCvbf
-	 TevjP21szPcEiJmlYrlk/xY9zCt0gIfSR2UNftx5qO+Ntsa+vxnlt20gComZ4oM29siB6
-	 QG08VWrGzfQ6O2NWKpGAI5vy60cdRJ7qoc3wbbs7fdRHEx1FkzlaSCOYhQoMaqHHH79z/
-	 aThp+0qZ1NKWPuvkwncTTvPGikkZe7O7QS4s8VPp7CEwV9OXybjV2al1sAMV3PJg7uA==
+	t=1796755558;
+	b=A+pJA5qZJ19CJqMBDRn4yghwxtytoUxZip3h9IfXiZPvkP76IZI2PF3eZcxff+RexOR5
+	 wywIsqU3au1od8phLQVc56bySz9RUoBS8pPzeP6nybEZ1yKyWrmY8yyXjeUieFbA2HX12
+	 ujdLTRCZXTbEmJ3quWTWUUxxS4VJUsw/dDZHJt/gMX2mmVdHmtWxvs54YuWA4rQ/SQbKX
+	 vPh/neNSmN5rVFTtdErcuJii67D+cJFMj+vkt/YCQKNYRVp02j9Es8Srq1B2WlP4fD3V6
+	 2aqUfnzHo/9m9JSxeOUJuDXVuXSu8X1gRq6K4KBZSkfEeq6bWANnqahGA3MH0CZ6AgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755558;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=nfXpx9x4tIaIjvfpozP6ZKO0rb4bU7Fwgws/9mEarQU=;
-	b=5BDo8SJNbPrMaVaEVUhvwP4bzwAGZVkSWObfrGjshvdazKkn9SSkudYgqyJ2QeZaDql7
-	 joE3YxcPvromamHKDF4Cq6gdj7O6QbvRAf2hxOuq7NHOcbI1BZCZ6vu9blZ8E/9SjoLjy
-	 38a1DEgkjSHQ9DNbtS77OCcp1ZKqntY7Zr1kx+trIu524UfLjD4RCUObN80R0uKY/JFJy
-	 69FWcjnteQW68rYUthBF6mXgQ/6KtJ45jhTfFZwdXVrpyiRCbOzaEgtAH6JBUfQvc5SXo
-	 aDCcCwKQF6sxyhUZs7om/y+aZFkUmmPSDZYFrvApTsv0ryIDl93luroyvUEWZmXLPnQ==
+	bh=EuFeKuD0mhDExP3rgjltaDjmNG0Zk5gVe43+g2C7HRs=;
+	b=ejYCBTA6AvOViJj0Sp4S+e0ny5vFqd/lJ92cDDIIiO7DUPQbqwwGhK4LGTMcN2xz7cvo
+	 1zftISNlWhLzi86pKlLOWxhaEhf1p/cg7KQhcsXEI29axmXuwamc2xViXYp5aBV1UleFL
+	 0ZCPXvONPckFz3YAnXm+Yh0zT6MIU/Ova9sofwQSXzKMegNyK7Vin1a5DG140G5sCZt+f
+	 T+OIsyDIDFI/Vtl217Cf/VPegW2ufaFdFYGqAzL/ph12BSFeeSFQDb3e32K1fFBDQPkMd
+	 rnYKeZ516kNYbZ0CTguuDjIylEOPzIvtTNBhR2A4k9YnidqUjtRaTnpB6YNDknGj4Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XUoMuxLs;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LB8q+G77;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAC2606A31D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:45:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E1C606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:45:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XUoMuxLs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E1A11F0092B;
-	Tue,  8 Dec 2026 18:45:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LB8q+G77
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87E5E1F0092B;
+	Tue,  8 Dec 2026 18:45:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796755555;
-	bh=nfXpx9x4tIaIjvfpozP6ZKO0rb4bU7Fwgws/9mEarQU=;
+	d=linux-foundation.org; s=korg; t=1796755557;
+	bh=EuFeKuD0mhDExP3rgjltaDjmNG0Zk5gVe43+g2C7HRs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=XUoMuxLsJ7T72+//OojCGQfNf9Jwv+2t+BHKfHmMmdFXDIa61/ebFfcCrG+znkNZZ
-	 sS6yCOBD/Yw92fQyvXDIPbA+sEvRaXxjZlhhB821/YuS5nYhlz/PbSysN+KC9TXbon
-	 nfXjOlbAsBCDOWdmOB1m0nXUx1LQokohcvK0KhlQ=
-Date: Tue, 08 Dec 2026 10:45:54 -0800
+	b=LB8q+G77mLJYob3vJylltj2OLXBMWj8bVYWPHddRt1JUhcJgfvz5/kcXDJoaxklWu
+	 u1rfLE92fFMv60y07lbLMKOdyRI7x6Ftb534Qcc+1HHbCo30p53/3rYlWYOABYXv8h
+	 UHn+Fad4//x2tcDLX1xD1nJJv3gaztKmnU14lnMk=
+Date: Tue, 08 Dec 2026 10:45:57 -0800
 To: mm-commits@vger.kernel.org,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-18-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-18-c58829b0625c@kernel.org>
-Subject: + hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch added to mm-unstable branch
-Message-Id: <20261208184555.2E1A11F0092B@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org>
+Subject: + mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch added to mm-unstable branch
+Message-Id: <20261208184557.87E5E1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,12 +54,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: hugetlbfs: recheck the vma range after the lock wait
+     Subject: mm/hugetlb: don't zap non-present entries when unmapping a folio
 has been added to the -mm mm-unstable branch.  Its filename is
-     hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+     mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,61 +78,36 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: hugetlbfs: recheck the vma range after the lock wait
-Date: Tue, 08 Dec 2026 15:50:10 +0100
+Subject: mm/hugetlb: don't zap non-present entries when unmapping a folio
+Date: Tue, 08 Dec 2026 15:50:11 +0100
 
-A hole punch or a truncation of a hugetlb file that races with a split
-of a shared vma can lead to a use-after-free read of a page table, and
-to an MMU notifier range with end <= start, which trips a WARN_ON_ONCE()
-in KVM.
+When the owner of a private hugetlb mapping fails to allocate a folio
+for COW, unmap_ref_private() unmaps the old folio from the forked
+children, and marks them with HPAGE_RESV_UNMAPPED, so they get a SIGBUS
+on their next access.
 
-hugetlb_unmap_file_folio() computes the address of the folio in a vma
-and walks the page tables to unmap the folio. As free_pgtables() unlinks
-a vma from the rmap tree before it frees its page tables, i_mmap_rwsem
-does not protect page tables outside of the vma, so walking them can
-result in a use-after-free read.
+hugetlb_unmap_range() is supposed to only unmap that folio, but it
+clears non-present page table entries unconditionally.
 
-The rmap tree walk guarantees that a found vma spans our folio. However,
-when we have to fall back to locking the vma lock first and drop the
-i_mmap_rwsem, we don't check whether that is still the case after we
-acquired the vma lock and the i_mmap_rwsem. The following is then
-possible:
+A child can silently lose its COWed folio while it is getting migrated,
+or a hwpoison entry or uffd poison marker, without HPAGE_RESV_UNMAPPED
+getting set. Consequently, it would not SIGBUS on the next access.
 
-    hugetlb_unmap_file_folio()          __split_vma(), new_below == 0
-    ==========================          =============================
-    hugetlb_vma_trylock_write() fails
-    i_mmap_unlock_write()
-    down_write(&vma_lock->rw_sema)
-                                        vma_prepare()
-                                          i_mmap_lock_write()
-                                        vma->vm_end = addr
-                                        vma_complete()
-                                          i_mmap_unlock_write()
-    i_mmap_lock_write()
-    vma_lock->vma is not NULL
-    vma_offset_start() >= vma->vm_end
-    vma_offset_end() == vma->vm_end
-    hugetlb_vma_maps_pfn(vma, v_start)
-    unmap_hugepage_range(vma, v_start, v_end)
+Let's fix it by ignoring non-present entries when unmapping a folio. As
+the folio is locked, migration entries of that folio do not apply.
 
-Similarly, a split with new_below == 1, where the vma keeps the upper
-part and vm_start and vm_pgoff move up, or shrinking the vma with
-mremap() can leave the vma not covering our folio.
-
-Let's fix it by checking whether the possibly split vma still spans our
-folio. Add a VM_WARN_ON_ONCE() to highlight the problem that was
-previously missed.
-
-This has medium urgency, as this is triggerable by unprivileged users.
+This has low urgency, as it requires a failing COW allocation in the
+owner racing with migration or memory failure in the child. Let's not CC
+stable.
 
 [david@kernel.org: adjust comment and description]
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-18-c58829b0625c@kernel.org
-Fixes: 40549ba8f8e0 ("hugetlb: use new vma_lock for pmd sharing synchronization")
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org
+Fixes: 8c4894c6bc79 ("hwpoison, hugetlbfs: fix "bad pmd" warning in unmapping hwpoisoned hugepage")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -190,36 +165,27 @@ Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Cc: <stable@vger.kernel.org>
 
- fs/hugetlbfs/inode.c |    8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ mm/hugetlb.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-recheck-the-vma-range-after-the-lock-wait
-+++ a/fs/hugetlbfs/inode.c
-@@ -439,10 +439,11 @@ retry:
- 		i_mmap_lock_write(mapping);
- 
- 		vma = vma_lock->vma;
--		if (!vma) {
-+		if (!vma || vma_start_pgoff(vma) >= end || vma_end_pgoff(vma) <= start) {
- 			/*
--			 * If lock is no longer attached to vma, then just
--			 * unlock, drop our reference and retry looking for
-+			 * If the lock is no longer attached to this vma, or if
-+			 * the vma changed and no longer covers the folio, then
-+			 * just unlock, drop our reference and retry looking for
- 			 * other vmas.
- 			 */
- 			up_write(&vma_lock->rw_sema);
-@@ -456,6 +457,7 @@ retry:
+--- a/mm/hugetlb.c~mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio
++++ a/mm/hugetlb.c
+@@ -5457,6 +5457,14 @@ static void hugetlb_unmap_range(struct m
  		 */
- 		v_start = vma_offset_start(vma, start);
- 		v_end = vma_offset_end(vma, end);
-+		VM_WARN_ON_ONCE(v_start >= v_end);
- 		if (hugetlb_vma_maps_pfn(vma, v_start, pfn))
- 			unmap_hugepage_range(vma, v_start, v_end, NULL,
- 					     ZAP_FLAG_DROP_MARKER);
+ 		if (unlikely(!pte_present(pte))) {
+ 			/*
++			 * If we have a folio provided, we only care about
++			 * present page table entries (folio is locked).
++			 */
++			if (folio_provided) {
++				spin_unlock(ptl);
++				continue;
++			}
++			/*
+ 			 * If the pte was wr-protected by uffd-wp in any of the
+ 			 * swap forms, meanwhile the caller does not want to
+ 			 * drop the uffd-wp bit in this zap, then replace the
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
