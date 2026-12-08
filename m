@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759162;
-	b=zj+1ol0Gj3anqZf/AqJ6km200uIOodecVfoNm6mYqYEmFib9WH9U9Uj+xiLQqdu/LVqy
-	 JfIYFJTysjMms4asrTAeMjIhjbs5YckjyRJRlhqSEuDndXK2vI8r/aIs8pOnR9DKKa4f/
-	 QCJwj9TdpiTh2TTptorb9KYGdqE0m/jfPF/crcv+uTi5hF16DAE9NgT4ZfBybP5mMw5ma
-	 cGfuKpK49YW507YGXpam6jYLP32lBf5uWC0AXe+m/lwyp5aPuLKTgKTKHgwM6AK2QG8Hl
-	 SwcemlaVNoAOsguH+1IVg4DFF0mnhMhKcO/qdDB9TukYdUiDgiPApL3kS9Rvnr+9JXA==
+	t=1796759770;
+	b=J/+UHeDC++6C22W+/IZEA/X52cFf2L0QgO0dJDuBtuk8/V0O/kV+wmLVnZCRux45X66T
+	 gneBc0dUU/xWBgmFVTsnULOvTodir7VoZPVtwIQQY0BLhVhTkIE8yYwxp5oA/01UBbFYN
+	 drxU+IQWOhLdOyD6XPmnWuv+Dlel1V+cjCXo2Xcci2SNA1aRl96p3k820zy0aykXMh9HX
+	 nkGGwr60KZP2ly048HcFvaqJIpi6fZrjVCg/sgT8neREBJpjOxLlKdDV0ZEchq7HMJSFk
+	 Wp2LUHWYFM7d1RXsQTwtSIh5IJ8pbZPgBXjtvXJ7Zw8cUj0lA4IIaCkaTpBlcMhuiIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759770;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Xficq3RQpKo4/M8cY9YGnxQmRcTzWIkKx6OicfhSxLA=;
-	b=gcy3+GZrEppFovDtSooXVYw/BkA/KJZbXcNOn0zvNBJXcOcqEYCvSk54pmsGlIZDBTt0
-	 xzBrgFS3Jw2HxYnQ6elKmbgkfbRzHGbC8AyzyhzNThqJtysplz+/GKlGCnUh6Bdl3QN5f
-	 Q23abd2MVTF6sInpQg7OXTYCRW1E7M4POpXIk3j88Khq6+ViNF7F+GJozq9bylPA0a74z
-	 CCOSCcIp/b7q3TmYYaFRfJWXSg/iVVfpf90JVtTlraJBdHv7lRXL8cGcFBLjbkpdyj9BG
-	 G6lmorkeqjONq7gnr7/B4sIVavzKI/G2iPynt41U6e9q4Gx00x4+y7rct8CoeFYy8gA==
+	bh=aXNzuIFBD6qZJXTsXUjGCkLZeo7w5oZDxb1uSJPOWmE=;
+	b=nkSKsC/8FIr1bbZuSO8TexoMMveWKClSpo0Nm0w6u442pnxPE0JgWBEKLAZIgT6V9rus
+	 MdjI+HKEVYbCminmXirb2TJKPZUiHJv3ctYn4TY9A3ubauYPsWcpzU55X5+BiS020Olk4
+	 4wXz6G8Kv2EsMfVN83RucOgXjwQTT+cn15N858SU01TPkbUOmRUhDbspMJ4cRtHhIIPQl
+	 nRTpU4CVLEKRLMKESCyZDWGJDm2XexE3VElERn6qsdWrZps5pDlLeStS7S8kxLqosdy7a
+	 00eypF+29un60xqcamralTTgcl+2PXSiNrXUIIwUsQYOr4QQOBRjvUJfgEa75xR+i4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bf4AZPWT;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KPJpAsBj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47370606A31D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 19:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C58606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 19:56:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bf4AZPWT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D80B1F0092B;
-	Tue,  8 Dec 2026 19:46:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KPJpAsBj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A291F0092B;
+	Tue,  8 Dec 2026 19:56:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796759161;
-	bh=Xficq3RQpKo4/M8cY9YGnxQmRcTzWIkKx6OicfhSxLA=;
+	d=linux-foundation.org; s=korg; t=1796759769;
+	bh=aXNzuIFBD6qZJXTsXUjGCkLZeo7w5oZDxb1uSJPOWmE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=bf4AZPWT7ZVnFzlXqF62HCFG3LKaNHdVWvwdvqEbDun45wqbZFTuuWwI1ooSrUxx0
-	 Lnt55mzT3KPbIdvmWUKCOoc0chNpeP1tpAPjqON1uRgL+vScdt7smigKywHvE/wBNc
-	 /OBZiVqaUsbDNm2jVsVHa5qMdZTQYnClh+5UxEcw=
-Date: Tue, 08 Dec 2026 11:46:01 -0800
-To: mm-commits@vger.kernel.org,shy828301@gmail.com,osalvador@suse.de,
-	nao.horiguchi@gmail.com,muchun.song@linux.dev,jthoughton@google.com,
-	david@kernel.org,lihongfu@kylinos.cn,akpm@linux-foundation.org
+	b=KPJpAsBjuL31kKWiyMcM7AUJWbhxMkVSBskLfX2W8dmA0kKxjbJcUA43JyGZ3w1zE
+	 FldApSPhoP+7+m6zR/vK3zc2S+2Zi1RUsk1Rh4glb7z5eOA4AUIrdlkQBtgJT/Ba/7
+	 pB/Qzz3SGxK1IF7WpBxPqoPaD3d6wU50SPTGUqrE=
+Date: Tue, 08 Dec 2026 11:56:09 -0800
+To: mm-commits@vger.kernel.org,mark@fasheh.com,lkp@intel.com,
+	jlbec@evilplan.org,heming.zhao@suse.com,joseph.qi@linux.alibaba.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-for-truncate_error-v1-1-c9325c3cd376@kylinos.cn>
-References: <20261208-for-truncate_error-v1-1-c9325c3cd376@kylinos.cn>
-Subject: + hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio.patch added to mm-new branch
-Message-Id: <20261208194601.9D80B1F0092B@smtp.kernel.org>
+In-Reply-To: <20261207110417.733837-1-joseph.qi@linux.alibaba.com>
+References: <20261207110417.733837-1-joseph.qi@linux.alibaba.com>
+Subject: + ocfs2-use-kmemdup-in-ocfs2_filecheck_repair_inode_block.patch added to mm-nonmm-unstable branch
+Message-Id: <20261208195609.94A291F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,26 +56,15 @@ Precedence: list
 
 
 The patch titled
-     Subject: hugetlbfs: report MF_DELAYED from hugetlbfs_error_remove_folio()
-has been added to the -mm mm-new branch.  Its filename is
-     hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio.patch
+     Subject: ocfs2: use kmemdup() in ocfs2_filecheck_repair_inode_block()
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     ocfs2-use-kmemdup-in-ocfs2_filecheck_repair_inode_block.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-use-kmemdup-in-ocfs2_filecheck_repair_inode_block.patch
 
-This patch will later appear in the mm-new branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -90,76 +79,81 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Hongfu Li <lihongfu@kylinos.cn>
-Subject: hugetlbfs: report MF_DELAYED from hugetlbfs_error_remove_folio()
-Date: Tue, 08 Dec 2026 16:53:54 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: ocfs2: use kmemdup() in ocfs2_filecheck_repair_inode_block()
+Date: Mon,  7 Dec 2026 19:04:17 +0800
 
-hugetlbfs_error_remove_folio() unconditionally returns 0 while the
-truncation of a hugetlbfs folio is actually deferred: me_huge_page() keeps
-the folio in the page cache and sets extra_pins unconditionally.
+The dinode block snapshot is allocated with kmalloc() and then filled with
+memcpy() of the same size.  kmemdup() does both in one call and is the
+idiom already used elsewhere in ocfs2 for the same buffer snapshot.  No
+functional change.
 
-Returning 0 makes truncate_error_folio() believe the folio was removed. 
-It then calls filemap_release_folio(), which for hugetlb has nothing to
-release and returns success, so it reports MF_RECOVERED.  The memory
-failure is therefore accounted, in the per-node statistics and the kernel
-log, as immediately and completely recovered even though the corrupted
-huge page is still around.
-
-The "return 0" is a leftover from commit 8625147cafaa ("hugetlbfs: don't
-delete error page from pagecache"), which stopped removing the poisoned
-folio from the page cache: keeping it there is what makes a later read()
-fail with -EIO and a later fault deliver SIGBUS, rather than silently
-allocating a fresh folio and hiding the corruption.
-
-hugetlbfs_error_remove_folio() should therefore return MF_DELAYED. 
-truncate_error_folio() already has a code path handling this value: since
-commit 9d442b019b0f ("mm: memory_failure: Allow truncate_error_folio to
-return MF_DELAYED"), it checks the callback's return value for MF_DELAYED
-and passes it up unchanged instead of treating it as an error. 
-me_huge_page() is written for exactly this situation, keeping the folio in
-the page cache and accounting for its extra pin.
-
-shmem and guest_memfd already report MF_DELAYED from their
-error_remove_folio handlers; hugetlbfs is the remaining one that keeps the
-folio but reports success.
-
-Link: https://patch.msgid.link/20261208-for-truncate_error-v1-1-c9325c3cd376@kylinos.cn
-Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+Link: https://patch.msgid.link/20261207110417.733837-1-joseph.qi@linux.alibaba.com
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: James Houghton <jthoughton@google.com>
-Cc: Yang Shi <shy828301@gmail.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261207111358.DjlJKfBq-lkp@intel.com/
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
 
- fs/hugetlbfs/inode.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ fs/ocfs2/inode.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio
-+++ a/fs/hugetlbfs/inode.c
-@@ -1076,7 +1076,11 @@ static int hugetlbfs_migrate_folio(struc
- static int hugetlbfs_error_remove_folio(struct address_space *mapping,
- 				struct folio *folio)
- {
--	return 0;
-+	/*
-+	 * The huge page is kept in the page cache and cannot be released
-+	 * here; the cleanup is deferred, so report MF_DELAYED.
-+	 */
-+	return MF_DELAYED;
- }
+--- a/fs/ocfs2/inode.c~ocfs2-use-kmemdup-in-ocfs2_filecheck_repair_inode_block
++++ a/fs/ocfs2/inode.c
+@@ -2291,10 +2291,9 @@ static int ocfs2_filecheck_repair_inode_
+ 	 * taken afterwards would record that stray flip rather than what was
+ 	 * read from disk.  A field by field undo would not restore it either.
+ 	 */
+-	orig = kmalloc(sb->s_blocksize, GFP_NOFS);
++	orig = kmemdup(bh->b_data, sb->s_blocksize, GFP_NOFS);
+ 	if (!orig)
+ 		return -OCFS2_FILECHECK_ERR_FAILED;
+-	memcpy(orig, bh->b_data, sb->s_blocksize);
  
- /*
+ 	rc = ocfs2_filecheck_validate_inode_block(sb, bh);
+ 	if (!rc)
 _
 
-Patches currently in -mm which might be from lihongfu@kylinos.cn are
+Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
 
-mm-hugetlb-charge-hugetlb-cgroup-and-memcg-in-alloc_hugetlb_folio_reserve.patch
-selftests-mm-mlock2-tests-fix-fclosenull-in-is_vmflag_set.patch
-selftests-mm-protection_keys-use-_exit-in-aarch64-ptrace-tracee.patch
-mm-hugetlb-fix-nr_hugetlb-accounting-for-kept-surplus-folios.patch
-hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
-mm-hugetlb-always-wait-for-free_hpage_work-in-test_pages_isolated.patch
-hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio.patch
+ocfs2-exempt-orphaned-dinodes-from-the-zero-nlink-check.patch
+ocfs2-abstract-the-zero-nlink-or-mode-dinode-check.patch
+ocfs2-abstract-the-dinode-i_blkno-mismatch-check.patch
+ocfs2-abstract-the-dinode-ocfs2_valid_fl-check.patch
+ocfs2-abstract-the-dinode-fs_generation-mismatch-check.patch
+ocfs2-abstract-the-dinode-suballoc-slot-checks.patch
+ocfs2-abstract-the-dinode-suballoc-bit-check.patch
+ocfs2-abstract-the-dinode-orphaned-slot-check.patch
+ocfs2-abstract-the-dinode-dio-orphaned-slot-check.patch
+ocfs2-abstract-the-inline-data-dinode-guard-and-cluster-check.patch
+ocfs2-abstract-the-inline-data-id_count-bound-check.patch
+ocfs2-abstract-the-inline-data-i_size-bound-check.patch
+ocfs2-abstract-the-fast-symlink-dinode-guard-and-size-check.patch
+ocfs2-abstract-the-fast-symlink-nul-termination-check.patch
+ocfs2-abstract-the-chain-list-dinode-guard-and-count-check.patch
+ocfs2-abstract-the-chain-list-next-free-record-check.patch
+ocfs2-abstract-the-chain-list-bits-per-cluster-check.patch
+ocfs2-abstract-the-dinode-refcount-location-check.patch
+ocfs2-abstract-the-zero-extent-list-count-check.patch
+ocfs2-abstract-the-oversized-extent-list-count-check.patch
+ocfs2-abstract-the-extent-list-next-free-record-check.patch
+ocfs2-report-unrepairable-corruption-from-online-filecheck-fix.patch
+ocfs2-check-dinode-nlink-and-mode-in-online-filecheck.patch
+ocfs2-check-dinode-suballoc-slot-in-online-filecheck.patch
+ocfs2-check-dinode-suballoc-bit-in-online-filecheck.patch
+ocfs2-check-dinode-orphaned-slots-in-online-filecheck.patch
+ocfs2-check-inline-data-dinodes-in-online-filecheck.patch
+ocfs2-check-fast-symlink-dinodes-in-online-filecheck.patch
+ocfs2-check-chain-list-dinodes-in-online-filecheck.patch
+ocfs2-check-dinode-refcount-location-in-online-filecheck.patch
+ocfs2-check-extent-list-dinodes-in-online-filecheck.patch
+ocfs2-dont-bug_on-when-a-group-extend-leaves-too-few-free-bits.patch
+ocfs2-validate-chain-allocator-clusters-per-group.patch
+ocfs2-check-chain-allocator-clusters-per-group-in-online-filecheck.patch
+ocfs2-keep-sub-page-overwrites-of-written-blocks-on-direct-i-o.patch
+ocfs2-write-the-dio-zeroed-head-tail-buffers-out-before-completion.patch
+ocfs2-make-buffered-writes-wait-for-in-flight-direct-writes.patch
+ocfs2-use-kmemdup-in-ocfs2_filecheck_repair_inode_block.patch
 
