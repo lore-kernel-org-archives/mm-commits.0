@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754025;
-	b=aRdR8/KJ0rhANMRzhEPTUAYYlr0XcmMh0jlJoStG+mFISbj74XySeVURVOVx9/7ZAO4w
-	 Ff7HhguSsaS0cw7E32Dr1ljYuyawMHmC5cqdjHP7XEjOTW7VOQHQd9Ij/nq4Sx6k5O1jW
-	 YdvloD4Af+tVOBOzdbVfdKaJoQkETY8uaTgBLtWPK/CZ8uHPKk5Zyd2o6850We0rKvB7o
-	 nYLTOHngLkDUjXR92J1AT+qQH4uogP8lwJNiYBGvmq9m+vVG+Ea8mtxwexBfQjtjbdA0b
-	 dT4LoOcFpXpoRDyy+bxTYoTTrtvJp3xH4Z40UJU1+KeoulpNze+4cs4EZTcNpazEUBQ==
+	t=1796754026;
+	b=LSl8phhhxm6OgSjJQy8UL6Tvg4lM/ZBjjXfGYxfJNfS7qhP9ukTr/TSwMMAIZcT+kOd+
+	 VCCUkBD7WrBxhWX3pTwVfa/CCdMsqAGL7kpKJSyfYsVTa239aHHnzzEh7P3OOaSGQ/G+X
+	 J9BBE52PVPvqxJ65G8qacCHVOI62a5xR9klnUJea1J+lsSzrj1Fra8HP35iK+yediTSX0
+	 qHXTQpi/z8rdyYNdTUFDZnjCwvHaEfzRurj9DzK27JO0MffS6CWpzJhgCPlgcI2/1q4UO
+	 dT29AeNbAEu5a2GY5TZCkg4SX7eYmM5h9ooofHJY7e/pqMkn86J12PZnkXJ4wgqoT9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754026;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/eUbymUA/aUgU9gCbEnrL0tlVAmtiem03ukdoWNP+uM=;
-	b=iIyGozprlGLV8BHbn7Lk9cf9F7BwF4TUtt3YhQtkK+xmQ5uvmPE6evGPIovLZaRsan+l
-	 bjBtFB60Uxj3Azcsi+dClmIzoKIdMJs7v7sTliYBB1WT41bBPbU2xoMmijqWL/f8MxlVf
-	 Lal66h5neG0tI6kHbLf5fTDT8+Unks0ZZ3zhrEnFIFP//jzSofYswWglfbAndyTYz4YLW
-	 ZVeUOTUU3losoLnc0bZB11fzJpwMyuDgF9i4oSSCWI9YdtUzdiuM/NkkadBsksRh6gQd+
-	 QHLeB2hLEjFpWsOVvE+90xbsvBWU8MlQlTeax8dfl+2IO6SELcR0BYNmzJmfHMrSqYw==
+	bh=3/IAwdYZNajcJJov4r7mwx7S4agysoVU0VmzdnTRRXQ=;
+	b=2j3d6THePfTGX1zMQU1FYBKG1FHx18gtM/ASv2D8WXWtgFfco/2QwyVLO7d8VpzIySjU
+	 OaweZ2LXEW6/BOo92X/0dSzlgQrP7u4IisHQ44fwGP67gu1t37IykBd4QX4wkdlobq0ei
+	 mFljvdsrhoCHVcSfXYVVV8pfGDIIKAkFB4lF0qrJR6kaH4cbekmMthKPRQVhpV52KIj/h
+	 pnB1C6j+tu1UI8L5rS8T1NhPTdfpeGXYm40ZQVkApMR+GtM0okRYvrMut/uKVZWbq9bsX
+	 icQaRQWz8qZHr+5itAlQawxLiPq755hLZahagYeue2FIgUvxvRczt9LHahnXTPN8kbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qMMCTkqq;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r+tLFmcI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C80606A32F
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07F0606A32D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qMMCTkqq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBDD31F00936;
-	Tue,  8 Dec 2026 18:20:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r+tLFmcI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 479DE1F00936;
+	Tue,  8 Dec 2026 18:20:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796754025;
-	bh=/eUbymUA/aUgU9gCbEnrL0tlVAmtiem03ukdoWNP+uM=;
+	d=linux-foundation.org; s=korg; t=1796754026;
+	bh=3/IAwdYZNajcJJov4r7mwx7S4agysoVU0VmzdnTRRXQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=qMMCTkqqeelQNemhM+7OdXZfZRkDgvcPPxJrKKFge9k5EoFApK2jSOg1cu29fwv5Y
-	 Tf7iXkNKruHE+GW0tHNUSWKEUqnCq7gkyKUkG1sJdUbqksnMggTBTOAHkAVps1AdaS
-	 RbOFWWg9WOip30lBu7/MiSgMgdDVNzujg5sLGOBs=
-Date: Tue, 08 Dec 2026 10:20:24 -0800
+	b=r+tLFmcI3pqOtfAVQWziND0JhQyJ4Xl+mWBVyxWu5hSZNYnILXOLDskhWgXLQx9GU
+	 iN/XizdEAJZnE0ZS28LD5vsFScmRuoS9R0S4a28n3KwM/WgEl85GenX20CwDTXLHGb
+	 97zSynZ2+9wXOpmAKAiSsJXrBA5qPzgpko+TQBXE=
+Date: Tue, 08 Dec 2026 10:20:25 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-4-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-4-9bbeabb555d2@kernel.org>
-Subject: [to-be-updated] mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch removed from -mm tree
-Message-Id: <20261208182024.EBDD31F00936@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org>
+Subject: [to-be-updated] mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch removed from -mm tree
+Message-Id: <20261208182026.479DE1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,59 +54,56 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: return the reservation to the subpool on error
+     Subject: mm/hugetlb: report reservations that we actually added from hugetlb_reserve_pages()
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
+     mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
 
 This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: return the reservation to the subpool on error
-Date: Thu, 03 Dec 2026 12:37:27 +0100
+Subject: mm/hugetlb: report reservations that we actually added from hugetlb_reserve_pages()
+Date: Thu, 03 Dec 2026 12:37:28 +0100
 
-When we fault in a folio in a shared hugetlb mapping at an index that is
-not reserved yet on a min_size= mount, alloc_hugetlb_folio() can take the
-reservation from the subpool minimum, and we perform the reservation for
-the folio's index in the reserve map.
+memfd_alloc_folio() uses hugetlb_reserve_pages() to reserve the index
+of the folio it is about to allocate. If allocating the folio or adding
+it to the page cache fails, it undoes that reservation, but only if
+hugetlb_reserve_pages() reported that it actually performed the
+reservation.
 
-If something goes wrong before adding the folio to the page cache,
-restore_reserve_on_error() is supposed to undo the reservation in the
-reserve map, and free_huge_folio() is supposed to return the reservation
-to the subpool, like we do for CoW mappings already.
+If the index was already reserved, for example through an mmap() of the
+same file, memfd_alloc_folio() must not undo that reservation.
 
-However, as the folio consumed a global reservation, it has
-HPG_restore_reserve set. So restore_reserve_on_error() keeps the
-reservation in the reserve map, and free_huge_folio() restores the global
-reservation instead of returning it to the subpool.
+However, if hugetlb_reserve_pages() races with another reservation for
+the same index, region_add_limited() can reserve fewer pages than
+region_chg() counted. hugetlb_reserve_pages() will then hand back the
+surplus charges, but still report the number of pages that region_chg()
+counted.
 
-Consequently, the reservation from the subpool minimum is stuck at that
-index until truncation. As vma_commit_reservation() does not charge the
-hugetlb cgroup reservation, a later fault at that index will consume it
-without a cgroup charge.
+Consequently, after racing with hugetlbfs_file_mmap() reserving the same
+index, memfd_alloc_folio() will undo the reservation of the mmap() caller
+on error, and a later fault at that index can fail with SIGBUS.
 
-Reproduced with a failing UFFDIO_COPY on a min_size= mount, followed by
-a fault at the same index, inside a hugetlb cgroup:
+Reproduced by artificially delaying hugetlb_reserve_pages() after
+region_chg() during IOMMU_IOAS_MAP_FILE of a hugetlb memfd, while another
+process mmap()s the memfd, and failing the page cache insertion with
+fault injection. Once all unreserved huge pages are in use, the mmap()
+caller gets SIGBUS on fault.
 
-	hugetlb.2MB.rsvd.current: 0 instead of 2097152
+Let's fix it by only reporting the reservations that we actually added.
+Other callers are not affected, as they only care about error vs.
+success, not the actual number of reserved pages.
 
-Let's fix it by clearing HPG_restore_reserve in shared mappings as well.
-On success, adding the folio to the page cache clears the flag.
+This has low urgency, as it requires an allocation failure after racing
+with an mmap() of the same file.
 
-Note that we have to clear the flag before vma_commit_reservation()
-now, such that the race handling can set it again when we raced with
-another reservation.
-
-This has low urgency, as it only affects the subpool minimum and the
-hugetlb cgroup reservation accounting on min_size= mounts.
-
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-4-9bbeabb555d2@kernel.org
-Fixes: 1c5ecae3a93f ("hugetlbfs: add minimum size accounting to subpools")
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-5-9bbeabb555d2@kernel.org
+Fixes: 717cf9357325 ("mm/memfd: reserve hugetlb folios before allocation")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Sashiko <sashiko-bot@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -166,70 +163,36 @@ Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: <stable@vger.kernel.org>
 
- Documentation/mm/hugetlbfs_reserv.rst |    4 ++--
- mm/hugetlb.c                          |   24 +++++++++++++++---------
- 2 files changed, 17 insertions(+), 11 deletions(-)
+ mm/hugetlb.c |   11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
---- a/Documentation/mm/hugetlbfs_reserv.rst~mm-hugetlb-return-the-reservation-to-the-subpool-on-error
-+++ a/Documentation/mm/hugetlbfs_reserv.rst
-@@ -257,8 +257,8 @@ compensate.  See the section
- :ref:`Reservation Map Helper Routines <resv_map_helpers>` for more
- information on these routines.
- 
--For CoW mappings, alloc_hugetlb_folio() calls
--folio_clear_hugetlb_restore_reserve() if the reservation came from the subpool.
-+alloc_hugetlb_folio() calls folio_clear_hugetlb_restore_reserve() if the
-+reservation came from the subpool.
- This makes free_huge_folio() return the reservation to the subpool on error.
- 
- 
---- a/mm/hugetlb.c~mm-hugetlb-return-the-reservation-to-the-subpool-on-error
+--- a/mm/hugetlb.c~mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages
 +++ a/mm/hugetlb.c
-@@ -2724,7 +2724,9 @@ static long vma_del_reservation(struct h
-  * In case 2, simply undo reserve map modifications done by alloc_hugetlb_folio.
+@@ -6871,9 +6871,9 @@ next:
+ /*
+  * Update the reservation map for the range [from, to].
   *
-  * For CoW mappings, allocations using a subpool reservation leave the
-- * flag clear and the reserve map unchanged.  free_huge_folio returns the
-+ * flag clear and the reserve map unchanged.  The same applies to shared
-+ * mappings, except that case 2 removes the reservation from the reserve map,
-+ * unless updating the reserve map fails.  free_huge_folio returns the
-  * reservation to the subpool.
+- * Returns the number of entries that would be added to the reservation map
+- * associated with the range [from, to].  This number is greater or equal to
+- * zero. -EINVAL or -ENOMEM is returned in case of any errors.
++ * Returns the number of huge pages that we reserved in the range [from, to],
++ * or a negative error code.  On a later error, callers must only undo
++ * these reservations, not reservations that already existed in the range.
   */
- void restore_reserve_on_error(struct hstate *h, struct vm_area_struct *vma,
-@@ -3202,6 +3204,18 @@ static struct folio *__alloc_hugetlb_fol
  
- 	hugetlb_set_folio_subpool(folio, spool);
- 
-+	/*
-+	 * On error, let folio freeing code return the reservation to the
-+	 * subpool, unless we consumed a reservation from the reserve map.
-+	 *
-+	 * In private mappings, the reserve map might not exist or already
-+	 * account for another folio at this index. In shared mappings,
-+	 * restore_reserve_on_error() will remove the reservation we are about
-+	 * to add to the reserve map, unless updating the reserve map fails.
-+	 */
-+	if (map_chg != MAP_CHG_REUSE)
-+		folio_clear_hugetlb_restore_reserve(folio);
-+
- 	if (map_chg != MAP_CHG_ENFORCED) {
- 		/* commit() is only needed if the map_chg is not enforced */
- 		retval = vma_commit_reservation(h, vma, addr);
-@@ -3232,14 +3246,6 @@ static struct folio *__alloc_hugetlb_fol
- 		}
- 	}
- 
--	/*
--	 * Return subpool reservations to the subpool on error. A CoW mapping
--	 * might not have a reserve map, or it might already account for
--	 * another folio at this index.
--	 */
--	if (map_chg != MAP_CHG_REUSE && vma_is_cow_mapping(vma))
--		folio_clear_hugetlb_restore_reserve(folio);
--
- 	return folio;
- 
- out_subpool_put:
+ long hugetlb_reserve_pages(struct inode *inode,
+@@ -7016,6 +7016,11 @@ retry:
+ 			rsv_adjust = hugepage_subpool_put_pages(spool,
+ 								chg - add);
+ 			hugetlb_acct_memory(h, -rsv_adjust);
++			/*
++			 * Only report the reservations that we added, such that
++			 * callers will not undo the racing reservations.
++			 */
++			chg = add;
+ 		} else if (h_cg) {
+ 			/*
+ 			 * The file_regions will hold their own reference to
 _
 
 Patches currently in -mm which might be from david@kernel.org are
@@ -246,7 +209,6 @@ mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
 mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
 mm-userfaultfd-reject-dax-mappings.patch
 mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
-mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
 mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
 mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
 mm-memfd-mark-new-hugetlb-folios-migratable.patch
