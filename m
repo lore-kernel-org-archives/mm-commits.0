@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754034;
-	b=CRKUcsAuSEOTB8NLJLwdu6aHJQwcbN7Fl7rYx3INVw+HdIcHVEii8fhThmqkW7hhSb0j
-	 8bE+XSlvGAiz3oiI9oKzREZ3q/LO6yV1U7w4HC8WIKdtyHA6vyMuL9NZjSiaKDPbzxklE
-	 3jo3GUZDaxYhT5le8EwxtkTdl4igg22yDIsom4gjze0BMgPr81Z+MWJRqsGhTYPIkpTno
-	 4ApTE8LJtAaOjbSM0dCqTX4QBkCyKaOcK37zOMyOSaYffqvFYUTWj+X225y3Mi0MTfx20
-	 jITt6M1hZpJLOJBp8dkYGAgSlJJrZLPTbE8JtvO/6dLpsK5uqGujfFJE1fzv5A0lWlw==
+	t=1796754035;
+	b=JWEXSvXgslA4WR4RCvkhlgL7bf6NBUE6qNYACurU96v9l3t6UnUdFYTFD/fZgw6aOjNu
+	 6Lf+O+pc6gqRAYD5kssxzZgfdIhWRQZODH8RnHz0L3RVJpfpdIL+i4Cxrdm7kkKb8Zfvo
+	 z7jJpDEcPkhdaFLi8Mg80RpzNij06kbz/QYUkD4RheBNrHuR43wt3aMt5NxCI/aW8Q6ww
+	 nSpiWbnxotSNQ2lAoV2UfGHXMwczv97xt31tYUOFTe8bJmk01xOPKsULSS3n9wEn2hUR/
+	 sZvXCYRKvsdYDuJNtzv4SoF7mRDukJQJBbK0tOXwp+zpOJaku0Tx/gN7xKKz29wy1Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754035;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ZNIYZsRdXM9XmEWcQo84r19QZ/cGBCivZd907vVRJsw=;
-	b=g2gHpceZc3Py7qwKIPxzjScmbxUsYNB0IiUN6O9vUiD0dbHybtgchFoDF/KZ/mgls8eh
-	 Q1U7/aHZUJjGxflruEQoQV/lwdw09IaN8y2RfPxtH9odH5fwaJRD6qxeZX5/0x8XKqz8m
-	 ZydkyeFGV8lyZJDNncmCu1++qjmm/VS8BAlQ6P7lyzjUWB44+tfbRHfJpsM77Kwub0E4i
-	 aVmAyHzPvpBPTg2yv1RJaaxaAxIYfmZxcvA4nxTXVP6Sc4USpRBHq7BHIade8PhS2ppq/
-	 kK1r5m2MZoGaJzloQz1wdpyDlH077sPyXukNWHxF3kpBZ6lSQkCSdVvGVlQBwmM0ytQ==
+	bh=TktfFziDurEA/p2Fh7mF1rmvtaWkI1uu1V72t6HlSzA=;
+	b=rj3u6NOEJwO2T+M60iGcUkYyP7lkNZsYxKlR7IYXsMDxLkNpFFsQwrSVkfNdJrc8wSwC
+	 vZtfDiLL1tSxL2cXydmymnbJFW8PKr1lUUDe9qsQgvbw7g9mTjTXznPMrnPRloZ5zT2OW
+	 9KzqZKk9AM8nEwcdikIwtIymZJZQPK69razsqnRFdSTLRDEQy/WjOfU0pnuLo4pV/TNba
+	 7k/CjiTg65fviminZUK0VMgWIgBZ4g+suHFEiI4+DMihT5hN/tbgl0GoWSFEf8beDWZcv
+	 xXaYZcJPCOBVbeNWVvGhKWKQ3mtMpwWTtfS6BjqVZn3yFeLVpqJK0u7bNOW3lfdLuQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gSQ7FpT9;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NseBo2+3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB9FA606A31D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:20:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E82606A32F
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:20:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gSQ7FpT9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A47A1F0092B;
-	Tue,  8 Dec 2026 18:20:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NseBo2+3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8DB1F0092B;
+	Tue,  8 Dec 2026 18:20:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796754034;
-	bh=ZNIYZsRdXM9XmEWcQo84r19QZ/cGBCivZd907vVRJsw=;
+	d=linux-foundation.org; s=korg; t=1796754035;
+	bh=TktfFziDurEA/p2Fh7mF1rmvtaWkI1uu1V72t6HlSzA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=gSQ7FpT96/ELL1H1lZQkTU8aCc/qD5enfhmxEWuOVcqnLim2h2r/v1fQnbjuXDlIa
-	 1CLqNMvI0oRgaxSeDlZAXkMp3KF2A/FI1wGQIk2p93wSmY13Cokl/q7tJmxgI3YYIz
-	 vSOlJUX8PTX+0sTHVlkyN95PcHB+GejWb4to8EdI=
-Date: Tue, 08 Dec 2026 10:20:33 -0800
+	b=NseBo2+3WU0ptQqsiTP4qTHqWBJbYMf9X2jhJDkxAQYdtMnsj51oFPBfK+MY1AMCm
+	 ZHO2do/z8o6Cm4+qQq/m7XPZJblN+UyVrd+c6zKSckgNQamTuXRhP6pGC2534O3HGK
+	 izirzTWPhWeQo407IylOvX9xyueDOpcdJ3LINvq0=
+Date: Tue, 08 Dec 2026 10:20:35 -0800
 To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-10-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-10-9bbeabb555d2@kernel.org>
-Subject: [to-be-updated] mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch removed from -mm tree
-Message-Id: <20261208182034.3A47A1F0092B@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org>
+Subject: [to-be-updated] mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch removed from -mm tree
+Message-Id: <20261208182035.8C8DB1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,44 +54,50 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: wait for deferred frees before failing an allocation
+     Subject: mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch
+     mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
 
 This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: wait for deferred frees before failing an allocation
-Date: Thu, 03 Dec 2026 12:37:33 +0100
+Subject: mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
+Date: Thu, 03 Dec 2026 12:37:34 +0100
 
-With optimized vmemmap, we defer freeing surplus folios to a workqueue,
-which restores the vmemmap and frees the folio, or adds it back to the
-pool if restoring the vmemmap fails.
+With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
+huge pages. If it ends up not reserving anything, it sets
+hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
+the hugetlb CMA area exists.
 
-However, until the worker has run, the memory is neither in the buddy nor
-in the pool.
+However, if the architecture does not support hugetlb CMA,
+hugetlb_cma_reserve() only warns and returns, but leaves
+hugetlb_cma_size as set by the command line.
 
-Consequently, a task that unmaps surplus folios and immediately faults
-in new ones can get SIGBUS.
+Consequently, we skip the boot-time allocation of gigantic huge pages,
+which matters on architectures where gigantic huge pages are allocated at
+boot, like powerpc with the hash MMU in an LPAR, where the firmware
+provides 16G pages. Further, we disable demotion of small huge pages and
+don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
+at all.
 
-Reproduced by artificially delaying the worker, filling memory with
-surplus folios, unmapping one and touching a new one: the task gets
-SIGBUS.
+This only affects architectures with gigantic huge pages but without
+hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
+an LPAR.
 
-Let's fix it by waiting for deferred frees and retrying once if an
-allocation fails while frees are pending.
+The fix is trivial, so let's just reset hugetlb_cma_size like we do on
+the other paths that don't reserve anything.
 
-This has low urgency, as it requires overcommitting surplus folios under
-memory pressure. No need to CC stable.
+This has low urgency, as it requires passing hugetlb_cma= on one of these
+architectures. No need to CC stable.
 
-Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-10-9bbeabb555d2@kernel.org
-Fixes: b65d4adbc0f0 ("mm: hugetlb: defer freeing of HugeTLB pages")
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-11-9bbeabb555d2@kernel.org
+Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -147,22 +153,21 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 
- mm/hugetlb.c |    3 +++
- 1 file changed, 3 insertions(+)
+ mm/hugetlb_cma.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation
-+++ a/mm/hugetlb.c
-@@ -3220,6 +3220,9 @@ static struct folio *__alloc_hugetlb_fol
- 	};
- 
- 	folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
-+	/* Wait for deferred freeing and retry once before giving up. */
-+	if (IS_ERR(folio) && flush_work(&free_hpage_work))
-+		folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
- 
- 	mpol_cond_put(mpol);
+--- a/mm/hugetlb_cma.c~mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it
++++ a/mm/hugetlb_cma.c
+@@ -249,6 +249,7 @@ void __init hugetlb_cma_reserve(void)
+ 	order = arch_hugetlb_cma_order();
+ 	if (!order) {
+ 		pr_warn("hugetlb_cma: the option isn't supported by current arch\n");
++		hugetlb_cma_size = 0;
+ 		return;
+ 	}
  
 _
 
@@ -180,7 +185,6 @@ mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
 mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
 mm-userfaultfd-reject-dax-mappings.patch
 mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
-mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
 fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
 hugetlbfs-fix-integer-overflow-when-punching-holes.patch
 hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
