@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796755887;
-	b=QYmWeS2B3hlvyS8WDXazfL1VgnOQZte30BLNW5KxSAbRRnJzqL0AQJ/qbSUqaDtFBoHd
-	 z64pGytT0sPq1dR81YMdiyjHfc5CkmTvv74I1ETmJ4MLvik3H9fDlZ11TUNBHXuzPCv0M
-	 fryYemkQdhFEs/oi13xamngva3nGXBMlMyfNkl28QyVFOz5jb+zrnAiUxRd9ndAuDGDlC
-	 qQW7WwpbrrfJz42ezluPmBtQv+Nlquj5yon/vQcA8sgEHooyvcicUZC3GLvTo94rNXw9t
-	 yZPxf0DCEVGQEUlZNH6PtRXjBZyqH7muLQQMGcismmj406iG7y8vmxqabfQfp3tKqmw==
+	t=1796755899;
+	b=ADk/YKWWRvChyE14yWFgGUM18/lL8iparVeXe95GH7fmARVM4G8gaTEhZbiky/vr2Q5J
+	 aKw5XVYhtg++ulxZ6H9JmXvieFFnG1u1RiW7M3dRpzNnhDmkOseC1ByyoheDypvp5Hy1f
+	 GgZkDxPrIOvRU1D48shKofbd5WnbjUOrKnhIaxVrnPad/0E8X+oskxli1P8uBfaHiVyRl
+	 mKLY0wTKyY3TKjcJtCnGzYxEVYnyl0RSCkURFBi7uS42SlK1+gh4kWKmU8w0HAPpM3f3J
+	 v8FtsRDT7IR9LDYmpk7/2VAwOto4ezTrbwkTqampuSYzCGzAlhaKcPGhztlXN7uYdbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796755887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796755899;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=mFfnHwEeh7BU0u1TCKYJ8DeW0bK/VZkABd+XxpRdVe8=;
-	b=t+dlrrDHjbSq4h0a/6UTNOWdZfOAs0bgHDlwDxYoHBi+S4KSXnqGCj+Djx4z0MAtsQJf
-	 cwJij20jYIJqIE3CpHG+AlB2HPC7GGqt1cKgwvEgHTapin02oYn3RQS8nM8K/INnQVWWT
-	 GCSZwYRi9LkeiO91jF41vTEw9SZ6uyXNr6CFZHvnbWpbvi9asjlEyFt/u8xkkP0UmpO89
-	 gmm12CwdgITfPnMrnqnluzyTTdtSg71exsSeY/LZlfq1T3edGK6VPNw1yiG7196BORllK
-	 SoIxeV0ItorNt6oZN+1MBgSlNoGGWooNwx1ZepDUDBdrEBalo5opqffUJ5oHwc6OTSQ==
+	bh=L7/trk61B79+xJl9QoUkATD/JLwxcb3Bq+Oog+KsRzk=;
+	b=V4Qg/Es3nz+h21+uyWEH/D1CYETdriweVSxE5X+NuFhQkI7UyAT8KfJyM2VE8FENaGJg
+	 VErJCx2HeG0XcM2MVVd3CvyF5LJrqSLtrFgBpt4JcSUC3s+BUf+OKhvY+Pf6Kqcfha5D9
+	 O812nncfz1Z2O4ZjYcfFlA0SeAu4YazGuiT3oNXHbrSYRq9CWWGGgm3j1S2m1EjLeHhw3
+	 xD782HvTDlssPw1MB8PFcQ4qeZzJbdP2TV+pqXrQ4kXONK3fZrWoH/NLmzEtUUzr5THjz
+	 Bm98L5UtzCcih9G2VAg4rVoQ5i6t/RSvzf5Li89DUxt8WXt3xVt8UhslwmQQy1BYBhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=d2kwsYsC;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="aDD/9yF+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFBF606A31D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:51:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AAF606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=d2kwsYsC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36C8A1F00936;
-	Tue,  8 Dec 2026 18:51:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aDD/9yF+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CB621F0092B;
+	Tue,  8 Dec 2026 18:51:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796755887;
-	bh=mFfnHwEeh7BU0u1TCKYJ8DeW0bK/VZkABd+XxpRdVe8=;
+	d=linux-foundation.org; s=korg; t=1796755899;
+	bh=L7/trk61B79+xJl9QoUkATD/JLwxcb3Bq+Oog+KsRzk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=d2kwsYsCiv223jbz5rxkNAWfoZYrWiLGKEFg1Sh+nEGkC7bVO5L41pXz4ml9aNMuR
-	 5xwSXy7aGWCrc8TK+6XlHHdyT61igeb8ZBJeykfN1C7UxDjjvDF4kUB1qXMRV/BcXL
-	 9GjByeuFYf0Knh87g5u42PocT9B7944U7/CT1pDg=
-Date: Tue, 08 Dec 2026 10:51:26 -0800
-To: mm-commits@vger.kernel.org,surenb@google.com,peterx@redhat.com,
-	david@kernel.org,rppt@kernel.org,akpm@linux-foundation.org
+	b=aDD/9yF+glkJ/qUP9yLWFiOMMWj4zgkYwY3oGDDrWfB5cpQexz7KSFFW8z8SsUTk7
+	 SzrKmZCz1yPHMDXjoVW/M839kNWiT/bE3fXwJUa+/hlC53q+EYLTUJg6zuzk45aErU
+	 B+TjqIEA10wQ4V1iufcDZNCqJAiN7miVsRDzZFIY=
+Date: Tue, 08 Dec 2026 10:51:38 -0800
+To: mm-commits@vger.kernel.org,surenb@google.com,rppt@kernel.org,
+	peterx@redhat.com,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <w70kCZ1GO7HQGFn@kernel.org>
-References: <w70kCZ1GO7HQGFn@kernel.org>
-Subject: + selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2.patch added to mm-unstable branch
-Message-Id: <20261208185127.36C8A1F00936@smtp.kernel.org>
+In-Reply-To: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+References: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
+Subject: [to-be-updated] selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix.patch removed from -mm tree
+Message-Id: <20261208185139.3CB621F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,49 +54,48 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2
-has been added to the -mm mm-unstable branch.  Its filename is
-     selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2.patch
+The quilt patch titled
+     Subject: selftests/mm: release partial hugetlb area on allocation failure
+has been removed from the -mm tree.  Its filename was
+     selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2.patch
-
-This patch will later appear in the mm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Mike Rapoport <rppt@kernel.org>
-Subject: selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2
-Date: Tue, 8 Dec 2026 19:46:14 +0200
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests/mm: release partial hugetlb area on allocation failure
+Date: Sat, 05 Dec 2026 08:53:51 -0800
 
-fix leak after mmap failure
+hugetlb_allocate_area() creates a memfd before mapping the test area.  If
+the first mmap() fails, the memfd stays open.  If mapping a shared alias
+fails, the first area also remains mapped.  An error allocating the source
+area returns directly from uffd_test_ctx_init(), bypassing the cleanup
+added by the preceding patch.  A skipped test can therefore leave huge
+pages reserved for later tests.
 
-Link: https://patch.msgid.link/w70kCZ1GO7HQGFn@kernel.org
-Signed-off-by: Mike Rapoport <rppt@kernel.org>
+Close the memfd on both failures, unmap the first area when its alias
+fails, and enter err_unmap_src for source allocation errors.  Preserve the
+original errno across cleanup.
+
+Fault injection of the alias mmap() left one live mapping before this
+change and none afterward.  The first mmap() failure and subsequent normal
+cases were also checked.  The userfaultfd selftests passed 122/122 with
+CONFIG_USERFAULTFD=y, CONFIG_HUGETLB_PAGE=y and CONFIG_HUGETLBFS=y. 
+CONFIG_CPA_DEBUG was disabled in the test kernel.
+
+Link: https://lore.kernel.org/r/20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Peter Xu <peterx@redhat.com>
 Cc: Suren Baghdasaryan <surenb@google.com>
 
- tools/testing/selftests/mm/uffd-common.c |   20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ tools/testing/selftests/mm/uffd-common.c |   16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
---- a/tools/testing/selftests/mm/uffd-common.c~selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2
+--- a/tools/testing/selftests/mm/uffd-common.c~selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix
 +++ a/tools/testing/selftests/mm/uffd-common.c
-@@ -90,21 +90,24 @@ static int hugetlb_allocate_area(uffd_gl
+@@ -90,21 +90,29 @@ static int hugetlb_allocate_area(uffd_gl
  	void *area_alias = NULL;
  	char **alloc_area_alias;
  	int mem_fd = uffd_mem_fd_create(size * 2, true);
@@ -107,10 +106,11 @@ Cc: Suren Baghdasaryan <surenb@google.com>
  			   (is_src ? 0 : MAP_NORESERVE),
  			   mem_fd, offset);
  	if (*alloc_area == MAP_FAILED) {
--		*alloc_area = NULL;
--		return -errno;
 +		ret = -errno;
-+		goto err_close;
+ 		*alloc_area = NULL;
+-		return -errno;
++		close(mem_fd);
++		return ret;
  	}
  
  	if (gopts->map_shared) {
@@ -120,26 +120,15 @@ Cc: Suren Baghdasaryan <surenb@google.com>
 -			return -errno;
 +		if (area_alias == MAP_FAILED) {
 +			ret = -errno;
-+			goto err_unmap;
++			munmap(*alloc_area, size);
++			*alloc_area = NULL;
++			close(mem_fd);
++			return ret;
 +		}
  	}
  
  	if (is_src) {
-@@ -117,6 +120,13 @@ static int hugetlb_allocate_area(uffd_gl
- 
- 	close(mem_fd);
- 	return 0;
-+
-+err_unmap:
-+	munmap(*alloc_area, size);
-+err_close:
-+	*alloc_area = NULL;
-+	close(mem_fd);
-+	return ret;
- }
- 
- static void hugetlb_alias_mapping(uffd_global_test_opts_t *gopts, __u64 *start,
-@@ -341,7 +351,7 @@ int uffd_test_ctx_init(uffd_global_test_
+@@ -341,7 +349,7 @@ int uffd_test_ctx_init(uffd_global_test_
  	if (ret) {
  		if (errmsg)
  			*errmsg = "memory allocation failed";
@@ -150,19 +139,32 @@ Cc: Suren Baghdasaryan <surenb@google.com>
  	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
 _
 
-Patches currently in -mm which might be from rppt@kernel.org are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-mm-cma-simplify-cma_declare_contiguous_multi.patch
-mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch
-mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch
-userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch
-userfaultfd-mark-zero-pages-moved-by-uffdio_move-soft-dirty.patch
-userfaultfd-mark-thps-moved-by-uffdio_move-soft-dirty.patch
-selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
-selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2.patch
-hibernation-make-swsusp_page-helpers-static.patch
-hibernation-ensure-secretmem-pages-dont-reach-a-snapshot.patch
-hibernate-handle-potential-errors-in-hibernate_mapunmap_page.patch
-hibernation-kfence-explicitly-map-unmap-kfence-pages.patch
-hibernation-make-hibernation-unavailable-when-debug_pagealloc-is-on.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
+selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
+selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
+selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
+selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
+selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
+selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
+selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
+selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
+selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
+lib-test_hmm-serialize-chunk-removal-with-migration.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
+mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+ipc-msg-clamp-negative-msg_info-usage-counts.patch
+squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
+ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
+selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
+lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
+nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
+percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
