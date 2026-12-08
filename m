@@ -1,50 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716722;
-	b=J61OYRa9acUYu8LI1T4u87xsWheYd3BJDIEYm1djQHE61GnsP0Yj/J6Of/KodhuFWIMJ
-	 96dwrAPtLXHUSeU1ch7JUYRlcVgb0XcQgVMsz3cirG9tL1mfSSQTrgjWVha7Vb4khxPEh
-	 g9Jb833Cuzt56df5KZLy4KLae6WRyAFwv16JA9i7aZXx/GvOw1LAlh2whbmKlYm7mj18S
-	 4/TtMHhjc//Yz7VfvNSJdrPudi+3zn00pQHelf8ouh4Rk4x59vqD1jOFa6SZ7fcZCg3+u
-	 x6O/u5r0P2Mr6u46+JfQ+6EJ9GHP42mBBJDdiEmDI5PPa+rUwjyLCLDvNwX1dYGz/sQ==
+	t=1796754023;
+	b=LvvKQr0UkvOhjzytHRTFYgWtL85/qjtSJjVfWcQPEbY9p2ZIq+NkxSlXG79IIsEIjhhg
+	 OW1qA3bz4T2E3XLWJ1F+lsfnAFy4cZ7El0v0aSqgPZrTnAOZz3OUtUlEDb8pvBliDwiL8
+	 H7opncDfDVn7P9yy+vV23w/N3RYTtcormMaqWxJH/N+QlpW8we3rHd0j1KeHvGxwvOI/5
+	 bR3PYO8N93AMcOeTJO3FtY+qmoxQcckLwKhFsInsqTcsbZlujb4zQ8yHwxqV+M1UgBzbs
+	 +eEgB4pTrYCrt4OXypwgfhaCVER7zZRI8PJ5bEJJ7ohXaaTnH7a39NTirSzM+JqbT4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796754023;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=O4L7B2UW61WbcuvulI0sC3zMyPattGIBjU5kBTtdFVI=;
-	b=QihBfDYoY8mx4sQBz0dU1tbtM5OZ7r8UW+osv7w8iuMed745fadpGCoxad8wZU1k2s3Y
-	 9PXDSu4U7kaGWKnMTztgB0fjRwoCP+y1Lf6nArsZAe/8By6EcDO0+86wvkV0ewDvhiqg1
-	 iernvv4uSp/xsa1OaIEUQ4aAt5FHCLAnnRO9zCYmJcdPufbTjZT8lFMGPdJI7r6spz0tJ
-	 O27Dspl+Dvqa2Sswcy4MFG4YjZvDKp31T49YepYAp9b0gEy/lene+8GxYqfYXc6JoD863
-	 AT3e9+WKoqg5fsGHtE90B/nABxQaTt1fro+FoByaSCR/Pc9AKQcAzy3t1QSjhKJHXow==
+	bh=pZTnHS+UDLtrtT3tridYP0O16S3vmQCZsEcVskJOHUA=;
+	b=mA/+rCiTbXKGBRkdtqSveYnaFuDIBxHeaBZK3a3ByniOOYCIoz81WMtW4XBuRch1+i/f
+	 uLeRUtGuN8nbqvv8gtX/UU6fw137yBO+vrOMt/Bd9IeIch5Auc4yOkG9eGeKZqrxEpTUX
+	 rlWJ491MJkoAITvF8opLNT51mQGpMjUQqRA3y2CUURuGRf/XBcu0cOc1wt3oIfnjvB3H6
+	 yKUvlfLPwaiXCBpqXHueVQYBB15DL/0hkBVoaELCLp9SYQMDSDEaGZFZEfN9bRphTk4kj
+	 U37rQV4jRlVaU2uQ1G6+uSrGbfVO+uZ+aWKV1be3z4KNDKL4jJbSUYJOGhjtDJR4qJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WPBk02af;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NF9tMssE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E21606A31D
-	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 07:58:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6E1606A31D
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 18:20:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WPBk02af
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C0151F0092B;
-	Tue,  8 Dec 2026 07:58:42 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NF9tMssE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4030D1F00936;
+	Tue,  8 Dec 2026 18:20:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796716722;
-	bh=O4L7B2UW61WbcuvulI0sC3zMyPattGIBjU5kBTtdFVI=;
+	d=linux-foundation.org; s=korg; t=1796754022;
+	bh=pZTnHS+UDLtrtT3tridYP0O16S3vmQCZsEcVskJOHUA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=WPBk02afo7/JDUOKb/aXhJ0zxYYV8j9aqFR9neoynJkcZ0vGHXQDQ2L1PoxOK8xA5
-	 20HqiNkymSg5zzkITFrd2o8w1jlQhLM42KcHU4MRNwR6GMTdmnGwkaRiqVSs/5821H
-	 Sis1OgJKQ+gSS7TE2WbUUFY/tTqcHcWZv9qW1ipA=
-Date: Mon, 07 Dec 2026 23:58:41 -0800
-To: mm-commits@vger.kernel.org,tj@kernel.org,ssengar@microsoft.com,
-	srivatsa@csail.mit.edu,jork.loeser@microsoft.com,dennis@kernel.org,
-	cl@gentwo.org,akpm@linux-foundation.org,ssengar@linux.microsoft.com
+	b=NF9tMssEENWsPfRBMPWpeajitJ6AVA9tbawsVY16ca8NImzi76pCMQ8DOgsz4yPPj
+	 Dq2QeTfPqSrUv5i4IRi0tA3TjVBOryzR5u6hwSu8zbSsrfST6pF1mqPFhVRzpIaF4X
+	 4BOPOqVRDYPcqGAxxC+NOGwHeIhlP01Ul4IiIVf8=
+Date: Tue, 08 Dec 2026 10:20:21 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261207191309.625624-1-ssengar@linux.microsoft.com>
-References: <20261207191309.625624-1-ssengar@linux.microsoft.com>
-Subject: + percpu_counter-compute-the-batch-value-only-once-at-boot.patch added to mm-nonmm-unstable branch
-Message-Id: <20261208075842.4C0151F0092B@smtp.kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-2-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-2-9bbeabb555d2@kernel.org>
+Subject: [to-be-updated] mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch removed from -mm tree
+Message-Id: <20261208182022.4030D1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,85 +53,245 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: percpu_counter: compute the batch value only once at boot
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     percpu_counter-compute-the-batch-value-only-once-at-boot.patch
+The quilt patch titled
+     Subject: mm/hugetlb: restore the reservation if vma_needs_reservation() fails
+has been removed from the -mm tree.  Its filename was
+     mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/percpu_counter-compute-the-batch-value-only-once-at-boot.patch
-
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Saurabh Sengar <ssengar@linux.microsoft.com>
-Subject: percpu_counter: compute the batch value only once at boot
-Date: Mon, 07 Dec 2026 11:13:09 -0800
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: mm/hugetlb: restore the reservation if vma_needs_reservation() fails
+Date: Thu, 03 Dec 2026 12:37:25 +0100
 
-percpu_counter_startup() sets up a hotplug state whose startup callback
-recomputes percpu_counter_batch from the number of online CPUs. Setting
-up the state runs the callback in the hotplug thread of each online CPU
-in turn. Every run stores the same value, but going through all the
-CPUs one after the other takes about 40 ms in a VM with 640 vCPUs.
+Patch series "mm/hugetlb: various fixes (2)", v2.
 
-The callback doesn't depend on the CPU it's invoked for, so compute the
-batch value once and set up the state without invoking the callback.
-Hold the CPU hotplug lock across both, so that no CPU can come online
-in between without the batch value being updated.
+Most of the new ones are from Sashiko reports, and some found while
+working on them.  Chris reported two more.
 
-In the same VM, percpu_counter_startup() then takes less than 1 ms.
+I was able to reproduce and test most of them.
 
-Link: https://patch.msgid.link/20261207191309.625624-1-ssengar@linux.microsoft.com
-Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
+ - Patch #1: hotfix for v7.4 (already in mm-hotfixes-stable)
+ - Patch #2 - #6: reservation handling fixes
+ - Patch #7 - #11: folio allocation and freeing fixes
+ - Patch #12 - #13: userfaultfd and soft-dirty fixes
+ - Patch #14 - #25: truncation, hole punching, fallocate() and inode fixes
+ - Patch #26 - #30: PMD table sharing and VMA lock fixes
+ - Patch #31 - #33: accounting fixes
+ - Patch #34: a hugetlb cgroup fix
+ - Patch #35: a cleanup / hardening patch
+
+
+This patch (of 34):
+
+When we fault in a folio in a shared hugetlb mapping at an index that is
+not reserved yet, for example because the mapping was created with
+MAP_NORESERVE, alloc_hugetlb_folio() is responsible for performing the
+hugetlb reservation for the folio's index in the reserve map.
+
+If something goes wrong before adding the folio to the page cache,
+restore_reserve_on_error() will call vma_needs_reservation(), which can
+fail to allocate a file_region in corner cases.
+
+In that case, we will leave the reserve map unchanged and free the folio
+without HPG_restore_reserve. Consequently, nothing backs the reservation.
+The same happens on a min_size= mount if alloc_hugetlb_folio() took the
+reservation from the subpool minimum: the folio then has
+HPG_restore_reserve, but we clear it when vma_needs_reservation() fails.
+
+When we later try again to allocate+populate the page cache, we will
+consume the reservation for that index in the reserve map, although we
+never accounted for a reservation. This will underflow resv_huge_pages
+and the subpool usage.
+
+Reproduced both cases with fault-injection, failing the file_region
+allocation in restore_reserve_on_error() when the first UFFDIO_COPY
+attempt into a MAP_SHARED|MAP_NORESERVE mapping fails:
+
+(1) memfd, after the retry:
+
+	HugePages_Rsvd: 0 -> 18446744073709551615
+
+(2) hugetlbfs mount with min_size=, after unmounting:
+
+	HugePages_Rsvd: 0 -> 18446744073709551615
+
+Let's fix it by setting or keeping HPG_restore_reserve for folios in
+shared mappings in this unlikely error case, such that free_huge_folio()
+will restore the reservation.
+
+Restructure the code to make it at least a little bit easier to
+understand.
+
+This has low urgency, as the file_region allocation is very unlikely to
+fail.
+
+Link: https://lore.kernel.org/20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org
+Link: https://patch.msgid.link/20261203-hugetlb_fixes_2-v2-2-9bbeabb555d2@kernel.org
+Fixes: 846be08578ed ("mm/hugetlb: expand restore_reserve_on_error functionality")
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Dennis Zhou <dennis@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>
-Cc: <ssengar@microsoft.com>
-Cc: <jork.loeser@microsoft.com>
-Cc: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@kernel.org>
+Cc: Hongfu Li <lihongfu@kylinos.cn>
+Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
+Cc: Mina Almasry <almasrymina@google.com>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Jann Horn <jannh@google.com>
+Cc: Guillaume Morin <guillaume@morinfr.org>
+Cc: Yang Shi <shy828301@gmail.com>
+Cc: James Houghton <jthoughton@google.com>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Sasha Levin <sashal@kernel.org>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Hongbo Li <lihongbo22@huawei.com>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Rakie Kim <rakie.kim@sk.com>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Andi Kleen <ak@linux.intel.com>
+Cc: David Rientjes <rientjes@google.com>
+Cc: Joern Engel <joern@lazybastard.org>
+Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
+Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: <stable@vger.kernel.org>
 
- lib/percpu_counter.c |   12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ mm/hugetlb.c |   39 ++++++++++++++++++++-------------------
+ 1 file changed, 20 insertions(+), 19 deletions(-)
 
---- a/lib/percpu_counter.c~percpu_counter-compute-the-batch-value-only-once-at-boot
-+++ a/lib/percpu_counter.c
-@@ -401,8 +401,16 @@ static int __init percpu_counter_startup
+--- a/mm/hugetlb.c~mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails
++++ a/mm/hugetlb.c
+@@ -2732,21 +2732,27 @@ void restore_reserve_on_error(struct hst
  {
- 	int ret;
+ 	long rc = vma_needs_reservation(h, vma, address);
  
--	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "lib/percpu_cnt:online",
--				compute_batch_value, NULL);
-+	/*
-+	 * compute_batch_value() doesn't depend on the CPU it's invoked for,
-+	 * so call it once instead of on each online CPU.
-+	 */
-+	cpus_read_lock();
-+	compute_batch_value(0);
-+	ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_ONLINE_DYN,
-+						   "lib/percpu_cnt:online",
-+						   compute_batch_value, NULL);
-+	cpus_read_unlock();
- 	WARN_ON(ret < 0);
- 	ret = cpuhp_setup_state_nocalls(CPUHP_PERCPU_CNT_DEAD,
- 					"lib/percpu_cnt:dead", NULL,
+-	if (folio_test_hugetlb_restore_reserve(folio)) {
+-		if (unlikely(rc < 0))
+-			/*
+-			 * Rare out of memory condition in reserve map
+-			 * manipulation.  Clear hugetlb_restore_reserve so
+-			 * that global reserve count will not be incremented
+-			 * by free_huge_folio.  This will make it appear
+-			 * as though the reservation for this folio was
+-			 * consumed.  This may prevent the task from
+-			 * faulting in the folio at a later time.  This
+-			 * is better than inconsistent global huge page
+-			 * accounting of reserve counts.
+-			 */
++	if (unlikely(rc < 0)) {
++		/*
++		 * Rare out of memory condition in reserve map manipulation.
++		 *
++		 * In shared mappings, the reserve map has the reservation for
++		 * this index, so let folio freeing code restore it.
++		 *
++		 * Otherwise, don't restore the reservation, making it appear
++		 * as though it was consumed. This may prevent the task from
++		 * faulting in the folio at a later time, but is better than
++		 * inconsistent global huge page accounting of reserve counts.
++		 */
++		if (vma->vm_flags & VM_MAYSHARE)
++			folio_set_hugetlb_restore_reserve(folio);
++		else
+ 			folio_clear_hugetlb_restore_reserve(folio);
+-		else if (rc)
++		return;
++	}
++
++	if (folio_test_hugetlb_restore_reserve(folio)) {
++		if (rc)
+ 			(void)vma_add_reservation(h, vma, address);
+ 		else
+ 			vma_end_reservation(h, vma, address);
+@@ -2771,11 +2777,6 @@ void restore_reserve_on_error(struct hst
+ 				 * on a subsequent allocation.
+ 				 */
+ 				folio_set_hugetlb_restore_reserve(folio);
+-		} else if (rc < 0) {
+-			/*
+-			 * Region cache allocation can fail even if an entry exists.
+-			 * Leave the flag and reserve map unchanged.
+-			 */
+ 		} else {
+ 			/*
+ 			 * No reservation present, do nothing
 _
 
-Patches currently in -mm which might be from ssengar@linux.microsoft.com are
+Patches currently in -mm which might be from david@kernel.org are
 
-percpu_counter-compute-the-batch-value-only-once-at-boot.patch
+mm-mprotect-dont-skip-uffd-marker-install-when-racing-with-pte-table-reclaim.patch
+mm-userfaultfd-prevent-poison-marker-loss.patch
+mm-hugetlb-compare-against-persistent-count-when-freeing-lowmem-folios.patch
+mm-hugetlb-preserve-reservations-when-shrinking-on-highmem.patch
+mm-hugetlb-account-temporary-folios-separately.patch
+mm-hugetlb-serialize-page-cache-allocations-with-truncation.patch
+mm-memfd-recheck-the-page-cache-before-allocating-a-hugetlb-folio.patch
+mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+mm-hugetlb-account-restored-reservations-before-freeing-folios.patch
+mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
+mm-userfaultfd-reject-dax-mappings.patch
+mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
+mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
+mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
+mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
+mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
+mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
+mm-memfd-mark-new-hugetlb-folios-migratable.patch
+mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
+mm-hugetlb-wait-for-deferred-frees-before-failing-an-allocation.patch
+mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
+fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+hugetlbfs-fix-integer-overflow-when-punching-holes.patch
+hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
+hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
+hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
+hugetlbfs-dont-skip-private-vmas-when-unmapping-on-truncation.patch
+mm-hugetlb-serialize-private-faults-with-truncation.patch
+mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
+hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
+mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
+mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
+mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
+mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
+mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
 
