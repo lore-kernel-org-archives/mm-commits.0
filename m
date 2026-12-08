@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796710468;
-	b=ouWn1g0/S7QtqBFe2dDz3SyyrKlahKWWiQEYFWc+db2749z4EAzTaP5LN3o0e9Ge/UoJ
-	 uz7ZPKn9kcvi9FX6AhNheN8vLxYv4bN3fIFcVeXzAbMTniVB2WK61wqubVZIrtXxlfyMp
-	 uuzQQ2U/4Uw6EfiZ+K9z4vUMGthEQWigY74qs9oY/kDwC6tIA5vRJAAYxDLfOu28bPK5U
-	 6SYKZkH8voMCvOK3hE6kEonnoehILVONtqp6fAt369pQ0pV7Cr4Cf5+wHV6whh3sJN85z
-	 KpOIN9ucB/UMgTann2V+QnHNuv+youh/J0sJhi+7HOVSwF7HztfvFhZx8ipKcGeaM3Q==
+	t=1796711421;
+	b=IracgOKiDIeHTW6FrBULpF9hjA2ysrsJ16/pCSsEz84Ccj6u3sVggHv0DOGe7qjV20rX
+	 FbH3hmZFNG9LpmhcA6sMTXMuiPDQQeAcM659T/BISHPE0zm4mKBdE7WeQl8FhocQoMWfE
+	 JeVziuQedNbrdgGUcZflq3mhlRqWJlo7Je8S3kkGPzLNQZcnJ23JagR/xosFFLh2TnFar
+	 QM8ns/pORKAmNRbnSiL2gRFAHPklEhSTp1gJVdlidsCxwiOLzQUVfCLE6x5bI57QotrlO
+	 cSA4esgXxmyjhxcoEtuu8KEkqxkCcT1C/0KG9OmBfQJgSJsYJSuQVkE/wE7I0jOuQ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796710468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796711421;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ATqZCmq2VVS5yL4T3R5DtVVDuACwmtGyG5lX1oE2LJU=;
-	b=RzF0eV6Gbvbcv/tib7LoA2mJX33A5d+pkhQf2qTUUPTNu+RhFmH31vZPG2vKlreLdOU8
-	 sYMRyC613sj1dZXstJgumHA+pErYO12yj0OEytIuR4G43YkcuyoC7bOqMwxoZnrc2rRl/
-	 AYOrwq5XK35/+YdPR6DV+lNWnZWeLFz7dzWHdhhfWcO/oxBI6cR+6qSUcQw5V254DQ/tx
-	 5kDfA7J0grBqYzEGtGLkLvswun5rsbiwXMAAUUhErWxV03FxFoKEyg1nyZaNuNlYfKFMO
-	 Vz9NDOnpY3bjc+70n+9+kTcRZCalaWxPYqn8FuAXEqhvUnRmf2DwKaemUVLPYk+C3yg==
+	bh=em/D0F0u7AY+t9HXWdFwp968S8qKDkTeYB6fcrE4R24=;
+	b=4sFbrMMMBOAXQOAl19dVmuMEtPfxIitW6nXbD5364cXGb5rfw7eLI1H6Pz5324plNQDY
+	 A4Eq60de6NFqcEHltm+FdKyBcAZR16Tpu2jHpbAnX8pLRnhC32QkfzwjaaO8XT1tGksqM
+	 51TsROZ0SN5rh7o5WHDZW8lglbbbRtc79uwDMGg2tiaWbyZHzVpNubXE2SVSKEZeWfe+I
+	 sJJnMFzxoAde4zLNd3UXKS3SxYVUwSjjZ3Yh0P5AHpWmGxNLAHvcCmfLOq+PnAhxjiHVg
+	 pQI6/RXTJYm6NvuGqk0pqMafzMO80hMuHwnIqI6Z92+y1tMEsI0T4L0Q9trntTbz12A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ACQjzMRb;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BLRi99RQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FCD606A31D;
-	Tue,  8 Dec 2026 06:14:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C72606A32F
+	for <mm-commits@vger.kernel.org>; Tue,  8 Dec 2026 06:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ACQjzMRb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5DA21F00936;
-	Tue,  8 Dec 2026 06:14:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BLRi99RQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EF7D1F00A04;
+	Tue,  8 Dec 2026 06:30:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796710467;
-	bh=ATqZCmq2VVS5yL4T3R5DtVVDuACwmtGyG5lX1oE2LJU=;
+	d=linux-foundation.org; s=korg; t=1796711420;
+	bh=em/D0F0u7AY+t9HXWdFwp968S8qKDkTeYB6fcrE4R24=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ACQjzMRbnv9jl/2T+BWa1rKekCB3ckpWjfBRjH2lcbJdqGm2XNOMqiFQQaSb8xSjR
-	 2PExRdFgRgMwW4InUfZnDzLsk1MplXyM50PmJJd8n9sUzGQ8mB0XKlDGMl752u5vNQ
-	 uCzbTTYkExOGpbNlaLAFQrVDcV8yCxl+AF73YwFM=
-Date: Mon, 07 Dec 2026 22:14:27 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
-	nao.horiguchi@gmail.com,muchun.song@linux.dev,hillf.zj@alibaba-inc.com,
-	david@kernel.org,lihongfu@kylinos.cn,akpm@linux-foundation.org
+	b=BLRi99RQH6dBkZGNZSwMMSJ1OfMt7oJltC8OIYZbaNX0zHp4C898XJUZdlRNP3nzz
+	 62AMIEQ5YMkxhc826r94RbnARGBuidm7jfawx6RTK0774z2nx/8Ez54fMCwxxadTL0
+	 0HLrrw2T1BLEBndksDRs+Fvu/KbaprT+8ZZgNAhY=
+Date: Mon, 07 Dec 2026 22:30:20 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,shuah@kernel.org,
+	rppt@kernel.org,mhocko@suse.com,liam@infradead.org,david@kernel.org,
+	warren.xiong@ugreen.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn>
-References: <20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn>
-Subject: + hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch added to mm-unstable branch
-Message-Id: <20261208061427.B5DA21F00936@smtp.kernel.org>
+In-Reply-To: <28A603EA0DDD56D6+20261208061340.3146-1-warren.xiong@ugreen.com>
+References: <28A603EA0DDD56D6+20261208061340.3146-1-warren.xiong@ugreen.com>
+Subject: + selftests-mm-check-mprotect-return-values-in-soft-dirty-test.patch added to mm-new branch
+Message-Id: <20261208063020.8EF7D1F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,15 +56,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: hugetlbfs: don't update i_size and ctime when fallocate() is interrupted
-has been added to the -mm mm-unstable branch.  Its filename is
-     hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
+     Subject: selftests/mm: check mprotect return values in soft-dirty test
+has been added to the -mm mm-new branch.  Its filename is
+     selftests-mm-check-mprotect-return-values-in-soft-dirty-test.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-mm-check-mprotect-return-values-in-soft-dirty-test.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -79,52 +90,62 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Hongfu Li <lihongfu@kylinos.cn>
-Subject: hugetlbfs: don't update i_size and ctime when fallocate() is interrupted
-Date: Tue, 08 Dec 2026 12:43:05 +0800
+From: Warren Xiong <warren.xiong@ugreen.com>
+Subject: selftests/mm: check mprotect return values in soft-dirty test
+Date: Tue,  8 Dec 2026 14:13:40 +0800
 
-hugetlbfs_fallocate() returns -EINTR when a signal arrives, but it only
-breaks out of the allocation loop: the post-loop metadata update still
-runs, so i_size is grown to offset + len and ctime is bumped even though
-that part of the range was never allocated.  Faulting in the unbacked
-range afterwards can fail with SIGBUS under memory pressure while the file
-claims to be allocated.
+test_mprotect() does not check the return values of mprotect() when
+changing a mapping to read-only and back to read-write.
 
-Take the error path instead, leaving the metadata update to the case where
-the loop ran to completion.
+If the first mprotect() fails, the mapping remains writable and the
+subsequent soft-dirty checks can still pass without exercising the
+intended protection change.
 
-Link: https://patch.msgid.link/20261208-for-fallocate-v1-1-171b44e94598@kylinos.cn
-Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
-Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+Check both return values and abort the test if either call fails, matching
+the existing error handling in test_merge().
+
+Tested on x86-64 with Linux 7.0.0-44-generic.  All 19 tests pass. 
+Temporarily passing an unaligned address to the first mprotect() call
+makes the original test pass while the updated test exits with failure.
+
+ChatGPT was used to identify the unchecked return values, draft the fix
+and changelog, and design the fault injection test.  The submitter
+reviewed, built and tested the patch.
+
+Link: https://patch.msgid.link/28A603EA0DDD56D6%2B20261208061340.3146-1-warren.xiong@ugreen.com
+Signed-off-by: Warren Xiong <warren.xiong@ugreen.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Hillf Danton <hillf.zj@alibaba-inc.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: <stable@vger.kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
 
- fs/hugetlbfs/inode.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/mm/soft-dirty.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted
-+++ a/fs/hugetlbfs/inode.c
-@@ -784,7 +784,7 @@ static long hugetlbfs_fallocate(struct f
- 		 */
- 		if (signal_pending(current)) {
- 			error = -EINTR;
--			break;
-+			goto out;
- 		}
- 
- 		/* addr is the offset within the file (zero based) */
+--- a/tools/testing/selftests/mm/soft-dirty.c~selftests-mm-check-mprotect-return-values-in-soft-dirty-test
++++ a/tools/testing/selftests/mm/soft-dirty.c
+@@ -167,11 +167,13 @@ static void test_mprotect(int pagemap_fd
+ 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
+ 			 "Test %s-%s soft-dirty clear after clear_refs\n",
+ 			 __func__, type[anon]);
+-	mprotect(map, pagesize, PROT_READ);
++	if (mprotect(map, pagesize, PROT_READ))
++		ksft_exit_fail_msg("mprotect RO failed\n");
+ 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
+ 			 "Test %s-%s soft-dirty clear after marking RO\n",
+ 			 __func__, type[anon]);
+-	mprotect(map, pagesize, PROT_READ|PROT_WRITE);
++	if (mprotect(map, pagesize, PROT_READ|PROT_WRITE))
++		ksft_exit_fail_msg("mprotect RW failed\n");
+ 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
+ 			 "Test %s-%s soft-dirty clear after marking RW\n",
+ 			 __func__, type[anon]);
 _
 
-Patches currently in -mm which might be from lihongfu@kylinos.cn are
+Patches currently in -mm which might be from warren.xiong@ugreen.com are
 
-mm-hugetlb-charge-hugetlb-cgroup-and-memcg-in-alloc_hugetlb_folio_reserve.patch
-selftests-mm-mlock2-tests-fix-fclosenull-in-is_vmflag_set.patch
-selftests-mm-protection_keys-use-_exit-in-aarch64-ptrace-tracee.patch
-mm-hugetlb-fix-nr_hugetlb-accounting-for-kept-surplus-folios.patch
-hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
+selftests-mm-check-mprotect-return-values-in-soft-dirty-test.patch
 
