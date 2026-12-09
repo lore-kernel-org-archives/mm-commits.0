@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793392;
-	b=tsrs2ylB96GGz5198Ny9zBaxzwMOvub8X0nm3SXf/BQFuYLSwWE/w82FYvcPZz1woIlc
-	 kWLc83N/x16uW+8c+I09kpIyFb+85+KJ9RENsn6L+sqzKikbX4e+FMVP8FlncA5a4WTwB
-	 gljhK5wZKojlNM4mSlASy1vfv56ZXi9yYC8UshU8OPszR4J9+WsCY0Aor1x6F4W2SXJgc
-	 3OTJdTn7GnErQPMqiJxr7wFzdimtRet0+/IJYtt/pnWNV0gQ9bBJaM2uj+Q9+axsrdwix
-	 qkm5+ohn87QZIt9wWChKDYcb5NXlYFWag9GBYHCQ2FQ0MT4EKCl5Q38W8TkuztS6FEA==
+	t=1796793393;
+	b=EoJYV7m/SFfYQHA3K2Yfxmfymp7wCiAh81+zsVxb7m07kGyE12f9Mgb0gszwt5EOZ+V6
+	 tyFONvaTKoASkjoVn5iAfIiKTYLQn4EFzMj09/29CG6jRG4L9hA6c1pYumsB1DaNktPIa
+	 pAmGB4H5p3MauJTS38/YC2b7JwRtGzOpygVnfBApbdWAbZL1oRYGqzB99q2q6ZKBwlHHC
+	 4y+4h87ZJSyco4epCavp8lGyDGBplesHt9qzEO6VI+CPjzlGS6UgJffHJJXhN3eBJKb/I
+	 U3+QABJovjhech32CNq9VWHblGo30Ps7Fo1r/R1sk9YaIoObmRfSzJjNGMBOAazcZkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793393;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=hPUG/57hFTG/WZo3+IgrnbeFVwG9+ICXqEeM4gqjGdk=;
-	b=DxFChcWh7zxMjaHKlteFnYrWPR4qiFxormVF61tL9jdQZ/J9zhijK+a8sM0f27RfYbcd
-	 TRQ8kJbkyPM707f/+yXYTj4nQXKGi4ZhaSqVu7lILPXosXZCQZPaMwQynHVhBKKGmngsg
-	 WOT+hMBgvOC48ToxF5H9qI3mGl62vadlDtJBBbNZHkLCAuN9JDORkRyMEokuQUlUjWwAZ
-	 Cp8KDVfGtD5LtInZ5EVgYb4Xpp6qySGXKhO9TnmKiS9r4HffgUeP/NdFX1kxkDtW42pf0
-	 t6H7q8Jn2KIXCxb8toeqwY5w9cyOHVCMftSEXkUrWyH8ndNGnkLbwCY/KJw0ET3m6zw==
+	bh=PqPUGWK6Q40Hb5/6lF6DRqjpQ2zQOnm4N2S8H1vAN80=;
+	b=eWCrRKVjdrBasDbxxKKj8C/qruodTMwEnadagdx8a8ITC7bqkhybtMQtDpCa9S7BrhGT
+	 RoL+u+qrT/DH4SZ5e5DZyIuLe3+SBTBH/eZfPMP+TL6Y5tU3d/ksbRH1T3yJ8VbKcxzgk
+	 NIET59EVObTME+aj2Y8FgsUX1Vf4oLTOUSP83awD9AVLSzLMTw66LFk7A7KNQpsPQk2Aa
+	 rQDvv8oRH8h4rqGYFE+EhduslhznAj+crPeuErSGdK0iaVwgyMb2OrJCvbL/+R648KSO5
+	 YUY/6GczxkYvuyhiVDRxJSRfQxAlO5HHFrJXkMrXgkJARzOPfV1oXjGaZ6Rp8HPVpyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZM+Przov;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oi06m5DH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B896606A335;
-	Wed,  9 Dec 2026 05:16:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897DD606A320;
+	Wed,  9 Dec 2026 05:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZM+Przov
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EABD81F0092B;
-	Wed,  9 Dec 2026 05:16:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oi06m5DH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44F2C1F0092B;
+	Wed,  9 Dec 2026 05:16:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796793392;
-	bh=hPUG/57hFTG/WZo3+IgrnbeFVwG9+ICXqEeM4gqjGdk=;
+	d=linux-foundation.org; s=korg; t=1796793393;
+	bh=PqPUGWK6Q40Hb5/6lF6DRqjpQ2zQOnm4N2S8H1vAN80=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ZM+PrzovlwiUkehh/MBcKesDgL5Eu4bXRdm5lFkvVqCzH5bqbHXGHIN82KTCL/nhy
-	 QGVN+JbdQ+SqwfYmVzFLoQObeG9v/Yn8Y53buN/xr0tcKE3rGs7eG/u9Rex1hTCnB0
-	 x2Tq9YooQ956FpmrCr9BLum/mc1mkQ877k3y4qSU=
-Date: Tue, 08 Dec 2026 21:16:31 -0800
+	b=oi06m5DHGUZd+gPcYMbazBmmkOpcsBLhnvSrlMFgQYRg321oxhwq3Qz32kiHiSfNS
+	 GLWrMzIugsWMZ9vD9MksGP26soxCifED2UR+YluqloOEKxfUqtbrN5bDd984kvHQVt
+	 eEgriGf7nCm1J406LFc51Rx8r1VTG3h8IvIRyivc=
+Date: Tue, 08 Dec 2026 21:16:32 -0800
 To: mm-commits@vger.kernel.org,yanquanmin1@huawei.com,stable@vger.kernel.org,
-	sj@kernel.org,jm5905938@gmail.com,hyeongtak.ji@sk.com,honggyu.kim@sk.com,
-	kyuwon.cho@skku.edu,akpm@linux-foundation.org
+	sj@kernel.org,jm5905938@gmail.com,kyuwon.cho@skku.edu,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261207151050.88453-4-sj@kernel.org>
-References: <20261207151050.88453-4-sj@kernel.org>
-Subject: [merged mm-hotfixes-stable] mm-damon-paddr-prevent-address-wrap-in-migration-walks.patch removed from -mm tree
-Message-Id: <20261209051631.EABD81F0092B@smtp.kernel.org>
+In-Reply-To: <20261207151050.88453-5-sj@kernel.org>
+References: <20261207151050.88453-5-sj@kernel.org>
+Subject: [merged mm-hotfixes-stable] mm-damon-paddr-prevent-address-wrap-in-stat-walks.patch removed from -mm tree
+Message-Id: <20261209051633.44F2C1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,19 +56,19 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/paddr: prevent address wrap in migration walks
+     Subject: mm/damon/paddr: prevent address wrap in stat walks
 has been removed from the -mm tree.  Its filename was
-     mm-damon-paddr-prevent-address-wrap-in-migration-walks.patch
+     mm-damon-paddr-prevent-address-wrap-in-stat-walks.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-Subject: mm/damon/paddr: prevent address wrap in migration walks
-Date: Mon, 07 Dec 2026 07:10:47 -0800
+Subject: mm/damon/paddr: prevent address wrap in stat walks
+Date: Mon, 07 Dec 2026 07:10:48 -0800
 
-damon_pa_migrate() advances its cursor by PAGE_SIZE or the current folio
+damon_pa_stat() advances its cursor by PAGE_SIZE or the current folio
 size.  If the physical end of a region is near PHYS_ADDR_MAX, either
 addition can wrap the cursor to zero.
 
@@ -76,16 +76,16 @@ Depending on where the wrap makes the loop restart, and on the folio
 states and sizes in the address range, the walk can repeat multiple times.
 In the worst case, it can be infinite.
 
-As a result, kdamond can migrate unexpectedly much memory and consume
-system resources.  Users cannot stop it because the busy kdamond does not
-respond to DAMON sysfs input.  Regions ending near PHYS_ADDR_MAX are rare
-in practice, but the consequence is severe.
+As a result, kdamond can consume CPU and system resources indefinitely
+while accounting filter statistics.  Users cannot stop it because the
+busy kdamond does not respond to DAMON sysfs input.  Regions ending near
+PHYS_ADDR_MAX are rare in practice, but the consequence is severe.
 
 Calculate the converted end once before the loop and saturate each advance
 at that end.
 
-Link: https://patch.msgid.link/20261207151050.88453-4-sj@kernel.org
-Fixes: b51820ebea65 ("mm/damon/paddr: introduce DAMOS_MIGRATE_COLD action for demotion")
+Link: https://patch.msgid.link/20261207151050.88453-5-sj@kernel.org
+Fixes: c0cb9d91bf29 ("mm/damon/paddr: report filter-passed bytes back for DAMOS_STAT action")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
@@ -93,24 +93,24 @@ Suggested-by: SJ Park <sj@kernel.org>
 Reviewed-by: SJ Park <sj@kernel.org>
 Cc: Quanmin Yan <yanquanmin1@huawei.com>
 Cc: Aveline Noir <jm5905938@gmail.com>
-Cc: Honggyu Kim <honggyu.kim@sk.com>
-Cc: Hyeongtak Ji <hyeongtak.ji@sk.com>
 Cc: <stable@vger.kernel.org>
 
  mm/damon/paddr.c |   13 +++++++++----
  1 file changed, 9 insertions(+), 4 deletions(-)
 
---- a/mm/damon/paddr.c~mm-damon-paddr-prevent-address-wrap-in-migration-walks
+--- a/mm/damon/paddr.c~mm-damon-paddr-prevent-address-wrap-in-stat-walks
 +++ a/mm/damon/paddr.c
-@@ -361,15 +361,18 @@ static unsigned long damon_pa_migrate(st
+@@ -402,23 +402,28 @@ static unsigned long damon_pa_stat(struc
  		unsigned long addr_unit, struct damos *s,
  		unsigned long *sz_filter_passed)
  {
--	phys_addr_t addr, applied;
-+	phys_addr_t addr, end, applied;
+-	phys_addr_t addr;
++	phys_addr_t addr, end;
 +	unsigned long size;
- 	LIST_HEAD(folio_list);
  	struct folio *folio = NULL;
+ 
+ 	if (!damos_ops_has_filter(s))
+ 		return 0;
  
  	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
 -	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
@@ -124,17 +124,15 @@ Cc: <stable@vger.kernel.org>
  			continue;
  		}
  
-@@ -384,7 +387,9 @@ static unsigned long damon_pa_migrate(st
- 				folio_is_file_lru(folio));
- 		list_add(&folio->lru, &folio_list);
- put_folio:
+ 		if (!damos_pa_filter_out(s, folio))
+ 			*sz_filter_passed += folio_size(folio) / addr_unit;
 -		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
 +		addr = PFN_PHYS(folio_pfn(folio));
 +		size = folio_size(folio);
 +		addr = size < end - addr ? addr + size : end;
  		folio_put(folio);
  	}
- 	applied = damon_migrate_pages(&folio_list, s->target_nid);
+ 	s->last_applied = folio;
 _
 
 Patches currently in -mm which might be from kyuwon.cho@skku.edu are
