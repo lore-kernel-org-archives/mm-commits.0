@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795136;
-	b=5RfnybrcyKzjA18azO/+MRDJr4bczgD4Yv5gWLOsc8RbwVqPA7ZWAElXa5C8jqxaftpA
-	 wHH5ghb6hWeYfDMQZLsMGK1zweALuE4/drjk1xq8Dk8dPVG6Vc3C35EYM9+N1qSU/ugu2
-	 IV13gw6MTT0HSl978u66upH430scsn9h5Rp9y8ereeL6H5V64s3IsWzEiDeRl8X3zkiJf
-	 ddiuHPQq6Bqcgumq44DKBCOBaEm6jYJ6Gao9v6RPW2dy/jxHBsjPFH9b2dZPVaHlr6FCB
-	 EmNGG/3J/RCylYMfcx20SzWVin1TzONdBw+dRlPpP7n/sgoTy5gqPtKp0JSGJ/u7fXA==
+	t=1796795137;
+	b=cBIRP4r0317q+mDoSmtuC7xf37l0DxdkblC0ks4Ftp3JWSMozIP1uuHKGzD8JpRMoOFp
+	 /s3rl9FyeMGI7PEqNwPMBWTT41B6OTjGrM/qXyqufODV7vOb4OyTQEGogk6sJRPQZKdKo
+	 p7ccRK6mPp3DJsiMhK4a9iNXmNzTNkXZElx8rsWNCzZISAIkZmzpWEJOCeLx9X3ONsJrC
+	 XiUpNNrAyZsa81Nmk+4AALS3HbdQqm2gXp3P0lRXmmcwassQtLvgxQPcyHKfd7lmz8/ti
+	 pbXOpM+0Hb8slNbVC6NJjZdsHVZ/PEehQRV1AYCSqaEQwPgqdGPWgBboWeewrDp5Ssg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795137;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=sdZ9ST8bmzo3BfH7FDgmVhHG/vqNYQA+TVm9eLdQreM=;
-	b=t/IwkK/nxvUt525vP+xL4oe/rvOx12I6lqCnyuP28iS+08U32aqAhF8B5Fudpm2XP5fl
-	 DZQGCe5TZ6XLXFPzkKvy5SNhNbmDfEu6jZ/iaymHEq2xT+0oVBJaqdPLsbUvS8ONfOnzN
-	 PcMVQGwi5gFySh5QpaCZgG3J0hYuoNFPqSkPNSsrBSK3zQlPGLK9ZmsAZM1SDPuBcGi0G
-	 O/HrLI9tsRfS5BDjYH2uUp6anqHeIZdMsyMoMxvXBg34q87K3GKdJpAr7v/v5XDS/pZ47
-	 /oE+MqzHha3nvz5eOUCcTt5R+6065+jvsTPb0TGKJn7ZFEuSJ3mZ+tFGXWZmkkrcq/Q==
+	bh=8EEsfRA7W9Tx8tIlcy5qlWUwGb3gKplxVaihtr0t+Wo=;
+	b=kgwktfy69siwt155m0Q4AnNxSbSXOz7gZfdoL26mBWrGeTJSzUIxLZIS/2uf3fogkkzD
+	 +APf9mvKnV1uaKnz/8cDL9YkHpeeqqAZ+OrDHBLBdeEkKdcGufovsZpmcHk13JnqHpd79
+	 DQigfYtjWjUGwozEmHsl6HtSqWjayOOq00HCoMaaswbDeDo/vE7fsy6xhy1eDL2FTZQQE
+	 Rkxt+Q8wXcKBkDS1tdnWmWCQYcqOJHCj3Ro7gjWy1sAzB4ipcEJKMeVkEdzj7yjwENh7k
+	 iG565QeJgVxJJxK90SFwEE+xUmgTzN+wz0drqxVsjTdX5vPUMrY7kTja4g5P5gjNlHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="NDkE/AUO";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qH339tbt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D44F606A320
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6DA606A32F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NDkE/AUO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275131F0092B;
-	Wed,  9 Dec 2026 05:45:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qH339tbt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 582D01F0092B;
+	Wed,  9 Dec 2026 05:45:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795136;
-	bh=sdZ9ST8bmzo3BfH7FDgmVhHG/vqNYQA+TVm9eLdQreM=;
+	d=linux-foundation.org; s=korg; t=1796795137;
+	bh=8EEsfRA7W9Tx8tIlcy5qlWUwGb3gKplxVaihtr0t+Wo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=NDkE/AUOSRzte4tNIj2BRDdGSG9g7jH6i3E1mnh4IOLdGl2f7to9RB9t+ey7tSh9W
-	 OQYJi7S7AV4Q6kC0jcXr2251J/Ak+HES8DAI25cT1of/9Yl8HhvgN7yPNFoRmt9D9O
-	 4nejvBz9nPobotGJry/VCg9rrog2XC4JyCzgyg+o=
-Date: Tue, 08 Dec 2026 21:45:35 -0800
+	b=qH339tbtY6RoASQoizF3UGc5YBJcg+gJ4tnwXfALM/LVzMyKBQFMcea9JAlHu6Hek
+	 RTiWqq38eGH5ZkecgePZ6yB0LFfatobmRsrg72DPMRg9N5JZw15p0J3vo3ti7SHAI2
+	 BjG7S+qee6Dd3WnoHmLkZMPxEXe8W5wI6epIPhOs=
+Date: Tue, 08 Dec 2026 21:45:36 -0800
 To: mm-commits@vger.kernel.org,zhangbo56@xiaomi.com,richardycc@google.com,
 	minchan@kernel.org,hdanton@sina.com,bgeffon@google.com,baohua@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261025021839.1542805-9-senozhatsky@chromium.org>
-References: <20261025021839.1542805-9-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-lz4-use-lz4_decompress_safe_usingdict.patch removed from -mm tree
-Message-Id: <20261209054536.275131F0092B@smtp.kernel.org>
+In-Reply-To: <20261025021839.1542805-10-senozhatsky@chromium.org>
+References: <20261025021839.1542805-10-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-lz4hc-use-lz4_decompress_safe_usingdict.patch removed from -mm tree
+Message-Id: <20261209054537.582D01F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,41 +56,42 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: lz4: use LZ4_decompress_safe_usingDict()
+     Subject: zram: lz4hc: use LZ4_decompress_safe_usingDict()
 has been removed from the -mm tree.  Its filename was
-     zram-lz4-use-lz4_decompress_safe_usingdict.patch
+     zram-lz4hc-use-lz4_decompress_safe_usingdict.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: lz4: use LZ4_decompress_safe_usingDict()
-Date: Sun, 25 Oct 2026 11:18:24 +0900
+Subject: zram: lz4hc: use LZ4_decompress_safe_usingDict()
+Date: Sun, 25 Oct 2026 11:18:25 +0900
 
-Use LZ4_decompress_safe_usingDict() in lz4_decompress() and drop the
-per-CPU dstrm allocation.  Store the compression workspace directly
-in ctx->context.
+Use LZ4_decompress_safe_usingDict() in lz4hc_decompress() so we don't
+need per-CPU LZ4_streamDecode_t anymore.  This also lets us drop
+struct lz4hc_ctx and keep compression workspace in ctx->context, just
+like backend_lz4 does.
 
-Using vmalloc(LZ4_MEM_COMPRESS) instead of kzalloc() for cstrm and
-dict_stream when a dictionary is configured also avoids power-of-2
-page rounding (~16 KB rounded up to 32 KB), saving ~12 KB per stream.
+Using vmalloc(LZ4HC_MEM_COMPRESS) instead of kzalloc() for cstrm when a
+dictionary is configured also avoids power-of-2 page rounding (~256 KB
+rounded up to 512 KB), saving ~252 KB per CPU.
 
-Link: https://patch.msgid.link/20261025021839.1542805-9-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261025021839.1542805-10-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Brian Geffon <bgeffon@google.com>
+Acked-by: Brian Geffon <bgeffon@google.com>
 Cc: Barry Song <baohua@kernel.org>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 Cc: Bo Zhang <zhangbo56@xiaomi.com>
 Cc: Hillf Danton <hdanton@sina.com>
 
- drivers/block/zram/backend_lz4.c |   76 +++++------------------------
- 1 file changed, 14 insertions(+), 62 deletions(-)
+ drivers/block/zram/backend_lz4hc.c |   70 ++++-----------------------
+ 1 file changed, 11 insertions(+), 59 deletions(-)
 
---- a/drivers/block/zram/backend_lz4.c~zram-lz4-use-lz4_decompress_safe_usingdict
-+++ a/drivers/block/zram/backend_lz4.c
+--- a/drivers/block/zram/backend_lz4hc.c~zram-lz4hc-use-lz4_decompress_safe_usingdict
++++ a/drivers/block/zram/backend_lz4hc.c
 @@ -4,18 +4,10 @@
  
  #include <linux/kernel.h>
@@ -98,74 +99,48 @@ Cc: Hillf Danton <hdanton@sina.com>
 -#include <linux/slab.h>
  #include <linux/vmalloc.h>
  
- #include "backend_lz4.h"
+ #include "backend_lz4hc.h"
  
--struct lz4_ctx {
+-struct lz4hc_ctx {
 -	void *mem;
 -
 -	LZ4_streamDecode_t *dstrm;
--	LZ4_stream_t *cstrm;
+-	LZ4_streamHC_t *cstrm;
 -};
 -
- static void lz4_release_params(struct zcomp_params *params)
+ static void lz4hc_release_params(struct zcomp_params *params)
  {
- 	LZ4_stream_t *dict_stream = params->drv_data;
-@@ -24,7 +16,7 @@ static void lz4_release_params(struct zc
- 	if (!dict_stream)
- 		return;
+ 	LZ4_streamHC_t *dict_stream = params->drv_data;
+@@ -65,61 +57,32 @@ static int lz4hc_setup_params(struct zco
  
--	kfree(dict_stream);
-+	vfree(dict_stream);
- }
- 
- static int lz4_setup_params(struct zcomp_params *params)
-@@ -42,14 +34,14 @@ static int lz4_setup_params(struct zcomp
- 	if (!params->dict || !params->dict_sz)
- 		return 0;
- 
--	dict_stream = kzalloc_obj(*dict_stream);
-+	dict_stream = vzalloc(sizeof(*dict_stream));
- 	if (!dict_stream)
- 		return -ENOMEM;
- 
- 	ret = LZ4_loadDict(dict_stream,
- 			   params->dict, params->dict_sz);
- 	if (ret != params->dict_sz) {
--		kfree(dict_stream);
-+		vfree(dict_stream);
- 		return -EINVAL;
- 	}
- 	params->drv_data = dict_stream;
-@@ -59,61 +51,32 @@ static int lz4_setup_params(struct zcomp
- 
- static void lz4_destroy(struct zcomp_ctx *ctx)
+ static void lz4hc_destroy(struct zcomp_ctx *ctx)
  {
--	struct lz4_ctx *zctx = ctx->context;
+-	struct lz4hc_ctx *zctx = ctx->context;
 -
 -	if (!zctx)
 -		return;
 -
--	vfree(zctx->mem);
 -	kfree(zctx->dstrm);
 -	kfree(zctx->cstrm);
+-	vfree(zctx->mem);
 -	kfree(zctx);
 +	vfree(ctx->context);
  }
  
- static int lz4_create(struct zcomp_params *params, struct zcomp_ctx *ctx)
+ static int lz4hc_create(struct zcomp_params *params, struct zcomp_ctx *ctx)
  {
--	struct lz4_ctx *zctx;
-+	BUILD_BUG_ON(sizeof(LZ4_stream_t) != LZ4_MEM_COMPRESS);
+-	struct lz4hc_ctx *zctx;
++	BUILD_BUG_ON(sizeof(LZ4_streamHC_t) != LZ4HC_MEM_COMPRESS);
  
 -	zctx = kzalloc_obj(*zctx);
 -	if (!zctx)
-+	ctx->context = vmalloc(LZ4_MEM_COMPRESS);
++	ctx->context = vmalloc(LZ4HC_MEM_COMPRESS);
 +	if (!ctx->context)
  		return -ENOMEM;
 -
 -	ctx->context = zctx;
 -	if (params->dict_sz == 0) {
--		zctx->mem = vmalloc(LZ4_MEM_COMPRESS);
+-		zctx->mem = vmalloc(LZ4HC_MEM_COMPRESS);
 -		if (!zctx->mem)
 -			goto error;
 -	} else {
@@ -181,36 +156,36 @@ Cc: Hillf Danton <hdanton@sina.com>
  	return 0;
 -
 -error:
--	lz4_destroy(ctx);
--	return -ENOMEM;
+-	lz4hc_destroy(ctx);
+-	return -EINVAL;
  }
  
- static int lz4_compress(struct zcomp_params *params, struct zcomp_ctx *ctx,
- 			struct zcomp_req *req)
+ static int lz4hc_compress(struct zcomp_params *params, struct zcomp_ctx *ctx,
+ 			  struct zcomp_req *req)
  {
--	struct lz4_ctx *zctx = ctx->context;
+-	struct lz4hc_ctx *zctx = ctx->context;
  	int ret;
  
 -	if (!zctx->cstrm) {
 +	if (!params->drv_data) {
- 		ret = LZ4_compress_fast(req->src, req->dst, req->src_len,
- 					req->dst_len, params->level,
--					zctx->mem);
-+					ctx->context);
+ 		ret = LZ4_compress_HC(req->src, req->dst, req->src_len,
+ 				      req->dst_len, params->level,
+-				      zctx->mem);
++				      ctx->context);
  	} else {
  		/* Cstrm needs to be reset */
 -		memcpy(zctx->cstrm, params->drv_data, sizeof(*zctx->cstrm));
--		ret = LZ4_compress_fast_continue(zctx->cstrm, req->src,
-+		memcpy(ctx->context, params->drv_data, sizeof(LZ4_stream_t));
-+		ret = LZ4_compress_fast_continue(ctx->context, req->src,
- 						 req->dst, req->src_len,
- 						 req->dst_len, params->level);
+-		ret = LZ4_compress_HC_continue(zctx->cstrm, req->src, req->dst,
++		memcpy(ctx->context, params->drv_data, sizeof(LZ4_streamHC_t));
++		ret = LZ4_compress_HC_continue(ctx->context, req->src, req->dst,
+ 					       req->src_len, req->dst_len);
  	}
-@@ -126,22 +89,11 @@ static int lz4_compress(struct zcomp_par
- static int lz4_decompress(struct zcomp_params *params, struct zcomp_ctx *ctx,
- 			  struct zcomp_req *req)
+ 	if (!ret)
+@@ -131,22 +94,11 @@ static int lz4hc_compress(struct zcomp_p
+ static int lz4hc_decompress(struct zcomp_params *params, struct zcomp_ctx *ctx,
+ 			    struct zcomp_req *req)
  {
--	struct lz4_ctx *zctx = ctx->context;
+-	struct lz4hc_ctx *zctx = ctx->context;
  	int ret;
  
 -	if (!zctx->dstrm) {
