@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795083;
-	b=q5JRhof+GlUilKqvrX7/DpKvha/S1bd9VSvnert+OAgt4/eWsiwBuqMxH+QXeF2Blmhq
-	 hZsHsw7F8cD1/GYbI3IFqzXB45Tx0ySEZX4teQ+6wfU1gclktowcHnmIUCiejeMVRncDt
-	 DyZXZTftLRaEtdcU8Vu2zmL5aXrdxrN/tbnQtXtWEyomedsn0H97T5ougoEZlyWfaB2oO
-	 wh5Q22uXGTe5R5IhSvV/p3iyv1rs+tazTdpdosIYpIGUFusL9wogOddg0AVR2urxYkbSq
-	 vn+O6z+JKiYVyXJ5aMEHAox6B5Na8/qWv710QVME77sDH5ZZP9NsWCkCiLPPIqNqKvQ==
+	t=1796795084;
+	b=EiXb+xcsl8a2lIClMOSTy5z/EUwiLO1aPipqhkOylCEjmKyBiBAxQBtHJ8xJHI6XEwcS
+	 0dtZzS0DiLdyueTz8zCpxHe8F9dKGBdrllnhmsAgdiNAQSvt87V2sAiTGuYegmn51Iw7Z
+	 ANo8VBCVw0FjmBLGb/zaurhKjpnSRMEbGCcS1pYeazRj4CxQC4MmMT7rDvfAnNnIyysdR
+	 kxjn5PkHzQ0zD+Dmk4MCLJTsuxeQkt1IlJmyMoJbwf+0RF3XwXhep0zkcVspkIe+UtMCX
+	 2Oep4EGgqJjucIW4CGGLu9yLDi0YOP4NIt08BOZqpaUbY5qsAcyft2b0m5LAARgLlyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795084;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=+p313Ent2RR6hOmnjbTJgoRwIDcmWP5y/haKGVEhH6U=;
-	b=raM/HLCPGYhzZyLSyyqGCXuU2JXqOyyJJfX7R9f4RFOsWYM/MD5OPAvomf0xrKt17dgy
-	 8JSp0T5/lP5TTMG01L8gGpb/KFUfTcNdpi+ScxLQMV69OdfajCheGTSHyT0H6z3QLbaF7
-	 stDKsiZj+CMkLOdTUXU91BY85uXqKk2wmafMJc9t/oWGNvU/EH4KF94fxAJJ3natEzyvO
-	 0ilenpXEB15r3HFW8a7MCCxfF6uskAGHVQu81FRZRcK1qHA3O+ppEvKENAE4FzMlussa0
-	 bZbjyxV5++KDkI73wYNDLjnvVpwTaTeSkto73Qg5t/MgQDgHNuiczQ608gSwQp44RiQ==
+	bh=ZRqSAN7mY5+z6VX89Pbpxdv/0q/IUKqhna5yvg2bMyw=;
+	b=XinH4XkNZ83abNBynJ/3h4NkDIXEF4pETyv72+LrYhTtklHfHyVwYOFSAkvYr+zbBHoD
+	 ganA54nSxgeN6lZzaaBi2YWLfPuxVAp0yulUM7zIMYg3MC6WVpbI+Fq0KN6d9Cs0Pr0+m
+	 9ZfpyCxv9m1Hu7TmlXPaccwN58IjXHfCq6XfB98R3rEdhM6oXA9Meh4oXqZ6KJWn7ZyKZ
+	 44MJ2l5BMvRCnB5UouTXqL/fla20jDamPvk+7wr6oRumBz3u14xfcsd8mVypXOKlNqtrc
+	 CGzXBe7hyZCQU5j4NCadC6sV7J8hm9SgKwZdbj9jTVeHTCszzOLmPuJOjzp84G+z0HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=z+suh7rx;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Grq8uOY1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DE0606A320;
-	Wed,  9 Dec 2026 05:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E9B606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=z+suh7rx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE121F00936;
-	Wed,  9 Dec 2026 05:44:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Grq8uOY1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D92D61F00936;
+	Wed,  9 Dec 2026 05:44:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795082;
-	bh=+p313Ent2RR6hOmnjbTJgoRwIDcmWP5y/haKGVEhH6U=;
+	d=linux-foundation.org; s=korg; t=1796795084;
+	bh=ZRqSAN7mY5+z6VX89Pbpxdv/0q/IUKqhna5yvg2bMyw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=z+suh7rx+jw1AbXWpy6D2U+BCkXyDy4Eye4kRtFISKT6J+8G8wIkuOX3UiKriWSYr
-	 AeU503Ro01iYvI5K8joiWrRkmdYVN74GPRFaNCKHhy60MRldvsD95VMTB7xABLw62m
-	 jw8Eo0e4DTNgAhs1lrIA1VFb2KhNyBoaP8uS+Nqg=
-Date: Tue, 08 Dec 2026 21:44:42 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,stable@vger.kernel.org,
-	sarthak.sharma@arm.com,pfalcato@suse.de,osalvador@suse.de,
-	muchun.song@linux.dev,ljs@kernel.org,liam@infradead.org,jannh@google.com,
-	david@kernel.org,azpijr@gmail.com,akpm@linux-foundation.org,
-	josef@toxicpanda.com
+	b=Grq8uOY1909+0o1HPLlXL+/HZC0KtvbfL5/7Bdk+Z5H9NYj6XRfEyOCnQ1uCRHc1S
+	 cfh6Lgtm4hTqfuU+gu06aliseD7iGWSZt1fQnUf7AgvZ7YbNWdR1HxADv9EWvXCnn5
+	 GoyzwbPEJ4sUQn8gvrPtuihLJx+zzKHwfElld3Wc=
+Date: Tue, 08 Dec 2026 21:44:43 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,sarthak.sharma@arm.com,
+	pfalcato@suse.de,osalvador@suse.de,muchun.song@linux.dev,ljs@kernel.org,
+	liam@infradead.org,jannh@google.com,david@kernel.org,azpijr@gmail.com,
+	akpm@linux-foundation.org,josef@toxicpanda.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261105-b4-mremap-pre-split-v3-1-f8789de76849@toxicpanda.com>
-References: <20261105-b4-mremap-pre-split-v3-1-f8789de76849@toxicpanda.com>
-Subject: [merged mm-stable] mm-mremap-fix-hugetlb-reservation-leak-on-partial-move.patch removed from -mm tree
-Message-Id: <20261209054442.AAE121F00936@smtp.kernel.org>
+In-Reply-To: <20261105-b4-mremap-pre-split-v3-2-f8789de76849@toxicpanda.com>
+References: <20261105-b4-mremap-pre-split-v3-2-f8789de76849@toxicpanda.com>
+Subject: [merged mm-stable] selftests-mm-test-a-partial-mremap-of-hugetlb-memory.patch removed from -mm tree
+Message-Id: <20261209054443.D92D61F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,67 +57,29 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mremap: fix hugetlb reservation leak on partial move
+     Subject: selftests/mm: test a partial mremap() of hugetlb memory
 has been removed from the -mm tree.  Its filename was
-     mm-mremap-fix-hugetlb-reservation-leak-on-partial-move.patch
+     selftests-mm-test-a-partial-mremap-of-hugetlb-memory.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Josef Bacik <josef@toxicpanda.com>
-Subject: mm/mremap: fix hugetlb reservation leak on partial move
-Date: Thu, 05 Nov 2026 14:02:03 +0000
+Subject: selftests/mm: test a partial mremap() of hugetlb memory
+Date: Thu, 05 Nov 2026 14:02:04 +0000
 
-Patch series "mm/mremap: fix accounting on a partial move", v3.
+hugetlb-mremap only moves whole mappings, so it did not catch the
+reservation leak of a partial move.
 
-This fixes a hugetlb reservation leak and two Committed_AS bugs in
-mremap().
+Map four private huge pages without touching them, move the second one,
+unmap everything, and check that the number of reserved huge pages is back
+where it was.
 
-If you move part of a private hugetlb mapping we take the reservation map
-away from the whole old VMA before the part that's moving is split off, so
-the parts that stay never give their reservations back.  The first patch
-splits hugetlb VMAs ahead of the move, the way Lorenzo did for the mlock()
-+ MREMAP_DONTUNMAP case, and it's tagged for stable.  The second is a
-selftest for it.
-
-The next two fix the accounting for when the unmap at the end of a move
-fails, we either charged memory that was never accounted or lost track of
-the charge for the whole VMA.  There's also a test for an old size of 0,
-which nothing covered.
-
-Everything that isn't hugetlb still splits at the end of the move.
-
-
-This patch (of 5):
-
-Moving a part of a private hugetlb mapping with mremap() leaks the huge
-page reservations of the parts that stay.  They are not returned when the
-mapping is unmapped, when the process exits or when the pool is resized.
-
-fixup_hugetlb_reservations() takes the reservation map away from the old
-VMA while that VMA still spans its whole range, because the moved part is
-only split off by the unmap at the end of the move.  hugetlb_vm_op_close()
-then finds no map in the parts that remain and returns nothing for them:
-
-    mmap() of 4 pages, MAP_PRIVATE | MAP_HUGETLB    HugePages_Rsvd: 4
-    mremap() of the second page to a new address    HugePages_Rsvd: 4
-    munmap() of all of it                           HugePages_Rsvd: 3
-
-The source is unmapped in this case, so the number of VMAs ends up where
-it did before and the check against sysctl_max_map_count stays as it is.
-
-Fix by splitting a hugetlb VMA in prep_move_vma() before a part of it is
-moved, as commit 597e4b9ab48a ("mm/mremap: fix locked_vm leak by splitting
-VMA for MREMAP_DONTUNMAP") does for an mlock()'d VMA.  A backport needs
-that commit, which is tagged for stable itself.
-
-Link: https://lore.kernel.org/20261105-b4-mremap-pre-split-v3-0-f8789de76849@toxicpanda.com
-Link: https://patch.msgid.link/20261105-b4-mremap-pre-split-v3-1-f8789de76849@toxicpanda.com
-Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
+Link: https://patch.msgid.link/20261105-b4-mremap-pre-split-v3-2-f8789de76849@toxicpanda.com
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
   https://lore.kernel.org/20261105185943.3d6f4b34fbdbba8599bc7360@linux-foundation.org
@@ -130,77 +91,83 @@ Cc: Pedro Falcato <pfalcato@suse.de>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Sarthak Sharma <sarthak.sharma@arm.com>
-Cc: <stable@vger.kernel.org>
 
- mm/mremap.c |   27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ tools/testing/selftests/mm/hugetlb-mremap.c |   52 +++++++++++++++++-
+ 1 file changed, 50 insertions(+), 2 deletions(-)
 
---- a/mm/mremap.c~mm-mremap-fix-hugetlb-reservation-leak-on-partial-move
-+++ a/mm/mremap.c
-@@ -1023,7 +1023,7 @@ static void vrm_stat_account(struct vma_
+--- a/tools/testing/selftests/mm/hugetlb-mremap.c~selftests-mm-test-a-partial-mremap-of-hugetlb-memory
++++ a/tools/testing/selftests/mm/hugetlb-mremap.c
+@@ -100,6 +100,51 @@ static void register_region_with_uffd(ch
+ 	ksft_print_msg("Registered memory at address %p with userfaultfd\n", addr);
  }
  
- static bool __check_map_count_against_split(struct mm_struct *mm,
--					    bool pre_split,
-+					    bool source_stays,
- 					    bool before_unmaps)
- {
- 	const int sys_map_count = get_sysctl_max_map_count();
-@@ -1077,14 +1077,14 @@ static bool __check_map_count_against_sp
- 	 */
- 	map_count += 2;
- 
--	/* If pre-split, the -1 observed above doesn't apply. */
--	if (pre_split)
-+	/* If the split off source stays, the -1 observed above doesn't apply. */
-+	if (source_stays)
- 		map_count++;
- 
- 	return map_count <= sys_map_count;
- }
- 
--static bool needs_pre_split(struct vma_remap_struct *vrm)
-+static bool split_source_stays(struct vma_remap_struct *vrm)
- {
- 	/*
- 	 * An MREMAP_DONTUNMAP of a mlock()'d VMA needs to unlock the
-@@ -1094,11 +1094,23 @@ static bool needs_pre_split(struct vma_r
- 		vma_test(vrm->vma, VMA_LOCKED_BIT);
- }
- 
-+static bool needs_pre_split(struct vma_remap_struct *vrm)
++/*
++ * Move one page out of the middle of a private mapping that has not been
++ * touched, so that every page of it still holds its reservation.  Once all of
++ * it is unmapped, all of the reservations have to be back in the pool.
++ */
++static void test_partial_move(unsigned long hugepage_size)
 +{
-+	/*
-+	 * fixup_hugetlb_reservations() takes the reservations away from the
-+	 * source VMA.  The parts of it that do not move have to keep theirs.
-+	 */
-+	if (vma_is_hugetlb(vrm->vma))
-+		return true;
++	const int flags = MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB;
++	const int prot = PROT_READ | PROT_WRITE;
++	const unsigned long nr = 4;
++	unsigned long resv = hugetlb_nr_resv_pages(hugepage_size);
++	unsigned long resv_after;
++	char *src, *dst, *addr;
 +
-+	return split_source_stays(vrm);
++	/* The pages of the test before this one can still be in use. */
++	if (!hugetlb_setup_default(resv + nr + 1)) {
++		ksft_test_result_skip("Partial move: not enough free huge pages\n");
++		return;
++	}
++
++	src = mmap(NULL, nr * hugepage_size, prot, flags, -1, 0);
++	if (src == MAP_FAILED)
++		ksft_exit_fail_msg("mmap src: %s\n", strerror(errno));
++
++	/* The destination has to be hugetlb-backed, mremap() replaces it. */
++	dst = mmap(NULL, hugepage_size, prot, flags, -1, 0);
++	if (dst == MAP_FAILED)
++		ksft_exit_fail_msg("mmap dst: %s\n", strerror(errno));
++
++	addr = mremap(src + hugepage_size, hugepage_size, hugepage_size,
++		      MREMAP_MAYMOVE | MREMAP_FIXED, dst);
++	if (addr == MAP_FAILED)
++		ksft_exit_fail_msg("partial mremap: %s\n", strerror(errno));
++
++	munmap(addr, hugepage_size);
++	munmap(src, nr * hugepage_size);
++
++	resv_after = hugetlb_nr_resv_pages(hugepage_size);
++	if (resv_after != resv)
++		ksft_print_msg("Reserved huge pages: %lu before, %lu after\n",
++			       resv, resv_after);
++	ksft_test_result(resv_after == resv,
++			 "Partial move returns all reservations\n");
 +}
 +
- /* Do we violate the map count limit if we split VMAs when moving the VMA? */
- static bool check_map_count_against_split(struct vma_remap_struct *vrm)
+ int main(int argc, char *argv[])
  {
- 	return __check_map_count_against_split(current->mm,
--		needs_pre_split(vrm), /*before_unmaps=*/false);
-+		split_source_stays(vrm), /*before_unmaps=*/false);
+ 	unsigned long hugepage_size;
+@@ -107,7 +152,7 @@ int main(int argc, char *argv[])
+ 	size_t length = 0;
+ 
+ 	ksft_print_header();
+-	ksft_set_plan(1);
++	ksft_set_plan(2);
+ 
+ 	if (argc >= 2 && !strcmp(argv[1], "-h"))
+ 		ksft_exit_fail_msg("Usage: %s [length_in_MB]\n", argv[0]);
+@@ -175,5 +220,8 @@ int main(int argc, char *argv[])
+ 	close(fd);
+ 
+ 	ksft_test_result(!ret, "Read same data\n");
+-	ksft_exit(!ret);
++
++	test_partial_move(hugepage_size);
++
++	ksft_finished();
  }
- 
- /* Do we violate the map count limit if we split VMAs prior to early unmaps? */
-@@ -1147,10 +1159,7 @@ static unsigned long prep_move_vma(struc
- 	if (err)
- 		return err;
- 
--	/*
--	 * To account mlock()'d pages correctly in the MREMAP_DONTUNMAP
--	 * case perform any split ahead of time for an mlock()'d VMA.
--	 */
-+	/* Perform any split ahead of time if the source VMA has to be distinct. */
- 	if (needs_pre_split(vrm)) {
- 		VMA_ITERATOR(vmi, vma->vm_mm, old_addr);
- 
 _
 
 Patches currently in -mm which might be from josef@toxicpanda.com are
