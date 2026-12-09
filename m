@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836993;
-	b=VSks0QyanedgjCsOI7i96kjLKtF65pMlkvgo82czCjUW4OccfeJu1jUu0wxpj1W8CBH5
-	 zqmyD17b81d1HSURuKtQvWfHWjFeKY0orc6VYWH4pAvBl/qofPDWCHIWRedFjwIOoxMH+
-	 fulh65UIUCw8xakhIGwpM+ElPRBJpJ49UYwN5U6d9R52ufcpUiHWrL4EdvR4K8grISvGM
-	 PprOWSFjg59zZ/h6VmnBuTShVCMChW+3pR19DMwwWDywV7BlYzmeaK5ENWUb1igvhxNaM
-	 WS04NFVWQ+0muD/zfDJCdqLjuZHnKlSCZo37I0AJnxM+TmlD8xQQF7Nuzl3L4I30DVA==
+	t=1796836994;
+	b=n28YPW/R/HsGI8T3pCtM9bhGsUTZwWrBSUF/zIzf6u8GpTaWnVQWi1XY0uSya2fz6PmD
+	 bk923nZbmh8wM7J/j5f/m8PR5zfS74aHBOPKfZJGmz6KSBhfCops0o0Pi60M4Ml08OmZb
+	 /bXfqhmgn+XB/K6wQT76Vqqz8HE4Uhh6s0NA2ji8vmMA1C+iDYTxQjJwVl2Q95gA3PwgJ
+	 55BzkcA09imO2rU9janwpv+geoBqdRB7TAB31RW6R7bV1Y7xdG8GtVd2ptoaoffA5tlBo
+	 8g+TMPQpvwMHI6SWQXAQjlomgOyA3kNXHVPfBU2J2BrHeCLnuPmeZ8gapmwdq1mAYMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836994;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Zp48GtRhDoP8Ne5K1rAWpquWxgVWOP9vljtbfpL3K/w=;
-	b=DmKxbFmSDU1B+rJVEivmva2U6EyizRrts+SpWpJKQHP8qIpp2xKYccKVmL93glCOD4t1
-	 g2M+ogrm2X0PbpwSixbeyEOhhIIUm+LWxitOwaiEJSO/GmVrnqB7JyhsYNlYPuXDe9NJv
-	 k8OPY/i0uo/GOvEr92ZQiwP88HEG/wMiHrBwDbTSXDV9hoHEB/hC0DIFTNZGF+VYd01fE
-	 Ec8uwYGpqtCl38gmjnrXJPgJJNlirDT5QLai2MHJPROTWlt9REbrOgAYBi49f8K8U85HA
-	 71eETFYPLLbLKK6L8uI2KPuNwzQiDoYmOEHBN6Vb5xmyeTEsKMMfIUifvgCdxeLX4UA==
+	bh=zUeukrdQONRMbVPCC424v7mkmpyqHOfV08judsIf/Hw=;
+	b=wzZd+tH2Gv1QJy3WSo4H7B+llsoDBhtkFhtMEyLEN04JcY0a/bS7oOSKATRn9JxErOcF
+	 JQ27fteefAhpeIuKL8Z6AxVSDV05Dkgij1t7CGksBKvFzmJWk/5rakyJrgHONs2P42qpz
+	 aHg67QgIUjSXERLd+a6LXzaspwubfOKmuNX1TFRi7jAHI6jhCOQkU41YTf4A4dptfPUJf
+	 idw4FlPW7ZweavUivehw1+dmqDdBoqy/g/IKlSoPtRmfHEUH12tCDuYntiVb9EfzIEgyL
+	 ryk6is345E7R9AOV6fy8ULpFTqZ8ql3crYhJZ8+L/ebt6PT0AWj2ToejjWmsE1mSi9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jYsMmHfD;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tzsB3xJa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429FE606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C21E606A32F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jYsMmHfD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50A31F0092B;
-	Wed,  9 Dec 2026 17:23:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tzsB3xJa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1141A1F0092B;
+	Wed,  9 Dec 2026 17:23:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836992;
-	bh=Zp48GtRhDoP8Ne5K1rAWpquWxgVWOP9vljtbfpL3K/w=;
+	d=linux-foundation.org; s=korg; t=1796836994;
+	bh=zUeukrdQONRMbVPCC424v7mkmpyqHOfV08judsIf/Hw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=jYsMmHfDCo/7NqNpYsgOqTCvAmNBrzqnYKVA6AJPHADbW3SjYBOOnBC25PQkBtkfZ
-	 a97PRcsG1TKt3H6o3HvPNaGiISfcO78AO70pgHPXmIm8GlmW699vTdGFmSyrbd8owm
-	 zNHd9NwPK7ToJv9S66AJZeO+E1KNJjWGvdHnpwLs=
-Date: Wed, 09 Dec 2026 09:23:12 -0800
-To: mm-commits@vger.kernel.org,mporter@kernel.crashing.org,
-	james010kim@gmail.com,error27@gmail.com,alex.bou9@gmail.com,
-	akpm@linux-foundation.org,Frank.Li@nxp.com
+	b=tzsB3xJaCXNNJpEzHdv9stEEVCGaVU1zSVOg91wfQegTtnR8hjX7N97jrPLgfZEjd
+	 qrmbC4Wow/Ip0DQu5tVeBp1gqSwcPAEUdzrBuljkp9OmR3I5wzqT9nPVuCdqK4z/EG
+	 iU1hVHQRTYyseNY2zLzdTITSu/XZYR+weXR1GC9M=
+Date: Wed, 09 Dec 2026 09:23:13 -0800
+To: mm-commits@vger.kernel.org,surenb@google.com,shuah@kernel.org,
+	andrii@kernel.org,sashal@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261103143759.1168880-1-Frank.Li@oss.nxp.com>
-References: <20261103143759.1168880-1-Frank.Li@oss.nxp.com>
-Subject: [merged mm-nonmm-stable] rapidio-use-dmaengine_desc_set_callback.patch removed from -mm tree
-Message-Id: <20261209172312.C50A31F0092B@smtp.kernel.org>
+In-Reply-To: <20261103142304.122564-1-sashal@kernel.org>
+References: <20261103142304.122564-1-sashal@kernel.org>
+Subject: [merged mm-nonmm-stable] selftests-proc-search-the-kernel-headers-before-the-tools-copies.patch removed from -mm tree
+Message-Id: <20261209172314.1141A1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,51 +55,62 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: rapidio: use dmaengine_desc_set_callback()
+     Subject: selftests/proc: search the kernel headers before the tools copies
 has been removed from the -mm tree.  Its filename was
-     rapidio-use-dmaengine_desc_set_callback.patch
+     selftests-proc-search-the-kernel-headers-before-the-tools-copies.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Frank Li <Frank.Li@nxp.com>
-Subject: rapidio: use dmaengine_desc_set_callback()
-Date: Tue,  3 Nov 2026 09:37:56 -0500
+From: Sasha Levin <sashal@kernel.org>
+Subject: selftests/proc: search the kernel headers before the tools copies
+Date: Tue, 03 Nov 2026 09:23:04 -0500
 
-Replace open-coded assignments to callback and callback_param fields of
-struct dma_async_tx_descriptor with calls to the
-dmaengine_desc_set_callback() helper in rio_mport_cdev driver.
+The proc tests are the only selftests that add $(TOOLS_INCLUDES) without
+$(KHDR_INCLUDES) in front of it.  The <linux/types.h> in
+tools/include/uapi then replaces the real one, and unlike the real one it
+does not include <asm/types.h>.  On powerpc and s390, <signal.h> pulls in
+the kernel's asm/sigcontext.h, which needs __vector128 from asm/types.h,
+so eight proc tests fail to build on powerpc and six on s390:
 
-No functional change intended. Prepare to make struct
-dma_async_tx_descriptor private to the DMA engine.
+  /usr/lib/linux/uapi/s390/asm/sigcontext.h:73:9: error: unknown type name '__vector128'
 
-Link: https://patch.msgid.link/20261103143759.1168880-1-Frank.Li@oss.nxp.com
-Signed-off-by: Frank Li <Frank.Li@nxp.com>
+Put $(KHDR_INCLUDES) before $(TOOLS_INCLUDES), as the other selftests that
+use TOOLS_INCLUDES do, so that <linux/types.h> comes from the headers of
+the kernel under test.
+
+Link: https://patch.msgid.link/20261103142304.122564-1-sashal@kernel.org
+Fixes: 81510a0eaa69 ("selftests/proc: add PROCMAP_QUERY ioctl tests")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matt Porter <mporter@kernel.crashing.org>
-Cc: Alexandre Bounine <alex.bou9@gmail.com>
-Cc: James Kim <james010kim@gmail.com>
-Cc: Dan Carpenter <error27@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
 
- drivers/rapidio/devices/rio_mport_cdev.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ tools/testing/selftests/proc/Makefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/rapidio/devices/rio_mport_cdev.c~rapidio-use-dmaengine_desc_set_callback
-+++ a/drivers/rapidio/devices/rio_mport_cdev.c
-@@ -717,8 +717,7 @@ static int do_dma_request(struct mport_d
- 		goto err_out;
- 	}
+--- a/tools/testing/selftests/proc/Makefile~selftests-proc-search-the-kernel-headers-before-the-tools-copies
++++ a/tools/testing/selftests/proc/Makefile
+@@ -1,6 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ CFLAGS += -Wall -O2 -Wno-unused-function
+-CFLAGS += $(TOOLS_INCLUDES)
++CFLAGS += $(KHDR_INCLUDES) $(TOOLS_INCLUDES)
+ LDFLAGS += -pthread
  
--	tx->callback = dma_xfer_callback;
--	tx->callback_param = req;
-+	dmaengine_desc_set_callback(tx, dma_xfer_callback, NULL, req);
- 
- 	req->status = DMA_IN_PROGRESS;
- 	kref_get(&req->refcount);
+ TEST_GEN_PROGS :=
 _
 
-Patches currently in -mm which might be from Frank.Li@nxp.com are
+Patches currently in -mm which might be from sashal@kernel.org are
 
+selftests-prctl-skip-the-anonymous-vma-naming-test-when-unsupported.patch
+selftests-kexec-select-tests-using-the-target-compiler.patch
+selftests-size-use-nolibc-startup-and-syscall-wrappers.patch
+selftests-acct-make-the-busy-loop-sink-volatile.patch
+kallsyms-embed-source-file-line-info-in-kernel-stack-traces.patch
+kallsyms-extend-lineinfo-to-loadable-modules.patch
+kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction.patch
+kallsyms-add-kunit-tests-for-lineinfo-feature.patch
 
