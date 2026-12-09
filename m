@@ -1,54 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795123;
-	b=c+T9jMSu5MmeIiEv97/fyPllYa9phFrkGqA3REPX9Jb0TvsNvqajzAM7p+9u1knfwcTl
-	 kPPJlg8hyLWKmVKQnzTwIfC1eMgM251tOs8TlfH81dRjjDdTkFovC+aLYrkQvQvhMR/CM
-	 OudHZ+kQtqFszBFL7/Ai7H5UBqVH8YugjthXx4IVlFi+7+YiKIAYvjgDDQKqEsAJStNzs
-	 g8FMLSb7k6bUVDeQe/HXKvKq/Nx2qvFGMmRdeyaViX/AznMCvBRIaZCBoP/KhP/BMYuJq
-	 oBJBl+DCd6Tlro9tiZ1FOMKalnNF8jA7cPWcAo/WBKKFNeawetXpo3i2E/kUFIZXXdQ==
+	t=1796795126;
+	b=cLLGLvMmRBzd0MBxFvNKSU5w6BK13lXfRdjQ+RuVOlwtZgCl3qwgGB0FXoSAMhc7sep1
+	 yrb3nB+gKbDocxFGYoPGpTOwiiR7nJuHoEFCxI/53poKQILjEnzgOgc/bIsPyyO8IX/BI
+	 S58dmgXesAZd/9//YTI4zdg66RI2zJ7AZPxUwhRn3IeFc/TwvcZwfJZL7003kfQH24M6a
+	 PoR8v0Jk5khWkUuk8NzxnQNfyLBHf9V41Y+Jq3+OvWUoV0oNSUaxRbL7R0tDybE+Bp1kJ
+	 Pysq1+7jvIdIBMALlsiPu7wjTBZya05mBWIkhYEPuUk5kRAdk1EejgIka8o+kavt8MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795123;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=CEQMj4i8dSiqYPHQMWhgLgCk/2bSjZFKENph+cb6yNQ=;
-	b=O/gA5/dlcVcrGUuyCBQyPoLvSupgw07vLKFAIrcyn6Wf4u1OXvpgTXH0+bRRlWqoDO+z
-	 vdbJQ5DmJzH3LKdKvuvNtO3yTWF2BTb2rgzVqhOlHJyw6uBEyx6WLWp7+sORQuLKVPFuY
-	 349qeP0Bfs/21KMe1Z7wUaid9K/wgWjbPyO5ljAYrEwO/gUo2oJ/Z4GmVsuKyGS3nwrrO
-	 SWkYvepfYRglirpWXfYll5AB6M2FDV3EkICy47Mje+KsuSU+6KrRkcWYhu/u3Bq4catNC
-	 0tKME6ni6ByIXVvuiKvc5ewT2hO5e0Pms1aJlaxMEvUXE8tzntAZQLPWY/acCCs/MfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795126;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=DKVtvAWbaviVTLnEJYlLrxM0wTTUujVEnibrFqeZG2Q=;
+	b=dkJDE2IAwaPpFoZM0GJwzoe9fncchI+Lx3qolNpV1zKn3cHse22r4L/4F5Os4xerUptr
+	 k2mZTwlZzy+FI62heW3Po1Jp5doCO2ygmTaDTHsgYvHNIQEScoNFBXC9SeK9ZXoLJGIwf
+	 Aq+wt2w+tqxP8YrkF2+yV2sdd10DMILzhSHPvZc32XbYacdI9PjEMaUvm04LE1jFdH+jD
+	 aRuG4D4ehTrVm4OYFwXkWXrJGLJK7DvLlsCT0QC7OEfsWHijk99ZmJfx3jKtSxhd5d5w8
+	 E0oendFTaEgI2Iw/4h1aA0MhS18TmZhlBhOUPymU8GHQcnGcj9C373Ipnbz7w9O5auQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Pz6Xxy9i;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=L6ZsZeZJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64631606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0F8606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Pz6Xxy9i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341F81F00936;
-	Wed,  9 Dec 2026 05:45:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=L6ZsZeZJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85BFA1F0092B;
+	Wed,  9 Dec 2026 05:45:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795123;
-	bh=CEQMj4i8dSiqYPHQMWhgLgCk/2bSjZFKENph+cb6yNQ=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Pz6Xxy9i7RXPyEIFyCupky/OnsqACB1vRMv0OeaLAJXYnAg8E6ZzdKT2Nb6Lf2HWg
-	 SFEtfdefUgeFsYIgbY/ComSn4Ta1Z2Mrfi57yEqFOC7vjEWRdFiQKCqs/K+e5oQNkD
-	 1WsRFPppzSV44Z+ch8WBS1z+aFz6X0imVcI0avIc=
-Date: Tue, 08 Dec 2026 21:45:22 -0800
-To: mm-commits@vger.kernel.org,xueyuan.chen21@gmail.com,will@kernel.org,
-	urezki@gmail.com,ryan.roberts@arm.com,rppt@kernel.org,npiggin@gmail.com,
-	mpe@ellerman.id.au,maddy@linux.ibm.com,leo.yan@arm.com,
-	jiangwenxiaomi@gmail.com,jiangwen6@xiaomi.com,dev.jain@arm.com,
-	david@kernel.org,chleroy@kernel.org,catalin.marinas@arm.com,
-	anshuman.khandual@arm.com,andrew+kernel@donnellan.id.au,baohua@kernel.org,
+	d=linux-foundation.org; s=korg; t=1796795126;
+	bh=DKVtvAWbaviVTLnEJYlLrxM0wTTUujVEnibrFqeZG2Q=;
+	h=Date:To:From:Subject;
+	b=L6ZsZeZJbXK19k4VrHDzcvDDS3rHXFr5zvF+EVqKRBYBkr56ey+cFuWw9eI8NcRAb
+	 hFk0rotHCDayYn4ewuG7HXU+Lv3ljzji96wa0+86zTFzZSq6TpeH0OLX0zuL+lECP7
+	 HhoWCsm8+IqZ6RTdYABUA9qqY/ZpCe4o+0zsA++A=
+Date: Tue, 08 Dec 2026 21:45:26 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,tytso@mit.edu,
+	lczerner@redhat.com,jack@suse.cz,hughd@google.com,dennylin0707@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107134953.748622-11-jiangwenxiaomi@gmail.com>
-References: <20261107134953.748622-11-jiangwenxiaomi@gmail.com>
-Subject: [merged mm-stable] mm-vmalloc-align-vm_area-so-vmap-can-batch-mappings.patch removed from -mm tree
-Message-Id: <20261209054523.341F81F00936@smtp.kernel.org>
+Subject: [merged mm-stable] mm-skip-empty-finite-ranges-in-truncate_pagecache_range.patch removed from -mm tree
+Message-Id: <20261209054526.85BFA1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,120 +53,72 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmalloc: align vm_area so vmap() can batch mappings
+     Subject: mm: skip empty finite ranges in truncate_pagecache_range
 has been removed from the -mm tree.  Its filename was
-     mm-vmalloc-align-vm_area-so-vmap-can-batch-mappings.patch
+     mm-skip-empty-finite-ranges-in-truncate_pagecache_range.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-Subject: mm/vmalloc: align vm_area so vmap() can batch mappings
-Date: Sat, 07 Nov 2026 21:49:53 +0800
+From: Hungyu Lin <dennylin0707@gmail.com>
+Subject: mm: skip empty finite ranges in truncate_pagecache_range
+Date: Wed,  4 Nov 2026 18:27:00 +0000
 
-Try to align the vmap virtual address to PMD_SHIFT or a larger PTE mapping
-size hinted by the architecture, so contiguous pages can be batch-mapped
-when setting PMD or PTE entries.  We do not expect any significant
-overhead for this.
+For a finite range ending before the first page boundary,
+truncate_pagecache_range() calculates unmap_end as -1.  The unsigned
+comparison then treats the empty full-page interval as nonempty.
 
-Add __get_vm_area_node_aligned_caller() as a wrapper over
-__get_vm_area_node() to simplify repeated calls with fixed arguments.
+For example, lstart == 0 and lend == 0 cause unmap_mapping_range() to be
+called with a zero length, meaning unmap to EOF.  Punching one byte at
+offset zero in a mapped FUSE file can therefore remove mappings outside
+the hole, causing unnecessary page-table work and subsequent faults.
 
-Link: https://patch.msgid.link/20261107134953.748622-11-jiangwenxiaomi@gmail.com
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
+Set unmap_end to zero for these small finite ranges so that the existing
+unsigned comparison skips the empty interval.  Explicitly handle lend ==
+-1 and lend == LLONG_MAX with LLONG_MAX, preserving EOF handling and
+avoiding wrapping in the endpoint calculation at the largest inclusive
+end.
+
+Link: https://lore.kernel.org/20261104182700.88789-1-dennylin0707@gmail.com
+Link: https://lore.kernel.org/r/20261027211505.22044-1-dennylin0707@gmail.com
+Fixes: 5a7203947a1d ("mm: teach truncate_inode_pages_range() to handle non page aligned ranges")
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
-  Link: https://lore.kernel.org/20261107134953.748622-11-jiangwenxiaomi@gmail.com
-Tested-by: Leo Yan <leo.yan@arm.com>
-  Link: https://lore.kernel.org/20261107134953.748622-11-jiangwenxiaomi@gmail.com
-Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Reviewed-by: Dev Jain <dev.jain@arm.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Will Deacon <will@kernel.org>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Anshuman Khandual <anshuman.khandual@arm.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Christophe Leroy <chleroy@kernel.org>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Andrew Donnellan <andrew+kernel@donnellan.id.au>
-Cc: Wen Jiang <jiangwenxiaomi@gmail.com>
+Suggested-by: Jan Kara <jack@suse.cz>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Lukas Czerner <lczerner@redhat.com>
+Cc: Theodore Ts'o <tytso@mit.edu>
+Cc: Hugh Dickins <hughd@google.com>
 
- mm/vmalloc.c |   36 ++++++++++++++++++++++++++++++++++--
- 1 file changed, 34 insertions(+), 2 deletions(-)
+ mm/truncate.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
---- a/mm/vmalloc.c~mm-vmalloc-align-vm_area-so-vmap-can-batch-mappings
-+++ a/mm/vmalloc.c
-@@ -3373,6 +3373,14 @@ struct vm_struct *get_vm_area_caller(uns
- 				  NUMA_NO_NODE, GFP_KERNEL, caller);
- }
- 
-+static struct vm_struct *__get_vm_area_node_aligned_caller(unsigned long size,
-+		unsigned long align, unsigned long flags, const void *caller)
-+{
-+	return __get_vm_area_node(size, align, PAGE_SHIFT, flags,
-+				  VMALLOC_START, VMALLOC_END,
-+				  NUMA_NO_NODE, GFP_KERNEL, caller);
-+}
+--- a/mm/truncate.c~mm-skip-empty-finite-ranges-in-truncate_pagecache_range
++++ a/mm/truncate.c
+@@ -954,7 +954,15 @@ void truncate_pagecache_range(struct ino
+ {
+ 	struct address_space *mapping = inode->i_mapping;
+ 	loff_t unmap_start = round_up(lstart, PAGE_SIZE);
+-	loff_t unmap_end = round_down(1 + lend, PAGE_SIZE) - 1;
++	loff_t unmap_end;
 +
- /**
-  * find_vm_area - find a continuous kernel virtual area
-  * @addr:	  base address
-@@ -3704,6 +3712,30 @@ out:
- 	return err;
- }
- 
-+static struct vm_struct *vmap_get_aligned_vm_area(unsigned long size,
-+		unsigned long flags, pgprot_t prot, const void *caller)
-+{
-+	struct vm_struct *vm_area;
-+	unsigned int shift;
++	if (lend == -1 || lend == LLONG_MAX)
++		unmap_end = LLONG_MAX;
++	else if (lend < PAGE_SIZE - 1)
++		unmap_end = 0;
++	else
++		unmap_end = round_down(1 + lend, PAGE_SIZE) - 1;
 +
-+	if (arch_vmap_pmd_supported(prot) && size >= PMD_SIZE) {
-+		vm_area = __get_vm_area_node_aligned_caller(size, PMD_SIZE,
-+				flags, caller);
-+		if (vm_area)
-+			return vm_area;
-+	}
-+
-+	shift = arch_vmap_pte_supported_shift(size);
-+	if (shift > PAGE_SHIFT) {
-+		vm_area = __get_vm_area_node_aligned_caller(size, 1UL << shift,
-+				flags, caller);
-+		if (vm_area)
-+			return vm_area;
-+	}
-+
-+	return __get_vm_area_node_aligned_caller(size, PAGE_SIZE, flags, caller);
-+}
-+
- /**
-  * vmap - map an array of pages into virtually contiguous space
-  * @pages: array of page pointers
-@@ -3742,8 +3774,8 @@ void *vmap(struct page **pages, unsigned
- 		return NULL;
- 
- 	size = (unsigned long)count << PAGE_SHIFT;
--	area = get_vm_area_caller(size, flags | VM_UNINITIALIZED,
--				  __builtin_return_address(0));
-+	area = vmap_get_aligned_vm_area(size, flags | VM_UNINITIALIZED, prot,
-+					__builtin_return_address(0));
- 	if (!area)
- 		return NULL;
- 
+ 	/*
+ 	 * This rounding is currently just for example: unmap_mapping_range
+ 	 * expands its hole outwards, whereas we want it to contract the hole
 _
 
-Patches currently in -mm which might be from baohua@kernel.org are
+Patches currently in -mm which might be from dennylin0707@gmail.com are
 
-mm-mglru-avoid-placing-rejected-folios-below-populated-gen.patch
-mm-mglru-run-aging-when-one-type-is-drained.patch
-mm-mglru-run-aging-when-one-type-is-drained-fix.patch
-mm-mglru-restrict-eviction-accounting-to-eligible-zones.patch
-mm-mglru-reduce-lru-lock-contention-by-shrinking-folio-batches-in-inc_min_seq.patch
-mm-mglru-make-swappiness=1-file-reclaim-more-aggressive.patch
-mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command-fix.patch
+hugetlbfs-report-inode-limits-without-a-memory-subpool.patch
+delayacct-preserve-delay-extrema-when-aggregating-taskstats.patch
+shmem-clamp-negative-used-block-samples-in-statfs.patch
 
