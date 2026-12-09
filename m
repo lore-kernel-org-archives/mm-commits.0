@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837025;
-	b=PNnxsU7j9tURk+ppKe6i6fk9mc1IjxdcClcUptQ3Gp1cUx4m0K0tqHjmCPi3BSxTbSf3
-	 W/PdP1tvUPAA0zAK+AWnmP9Pgt5Dcb8KWEIBgIAF0nZfzrJpuhQRoz3DWBNMrFwwRw7hz
-	 ttw23OmeAxzag0dXFh4C5NxW4nLOuL4XLdI9l58y3UE52GTxw1AZrVNvNSvJwqeVOF6bR
-	 WRqx3OcaQ7HEIe4t0H8IBAj9MDAFPF1uhssQm/j/DReuwVQcIT6vgJlrI94qMOw6tjP4S
-	 7+jzSiLBSXGjxt9uDretinYnxfmTWvM57bAUSOJ2s6Ot27Xlqy8YePWfW+UJD+Njtrg==
+	t=1796837026;
+	b=yNqkXYYvCsRVKcZq3/o0+IlwcrB6cOABQTWT4mZYeGYovZUrCu1wDP5o3Hdi3QuAicR0
+	 L4e9xKExR4pE0gkAWYBa/5GujjXnYz8yjfA0ZnYAJJjpEB70oYLzgbAZ6uJCbiLm+VFgb
+	 rIwD/gfXVfdbaBAvrts/vspCAHGjnX/LcAUVIRDygxhBf1QfqWU+l/002GpWOH8yshYH1
+	 xGoTZ0kNNrrf1f2s60SuLnoUMk6pvNQlf4KxY/KmGnGVp/WtSup0i2lMNFZRT1zhjKglG
+	 FMtH7eq5y+csK9fXH3fvjRjoKYIB3nxgllAhJ9w/3Nv6L63dIRBfgduvk/kUXH9JCmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837026;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=EqAnHDAC4POBy21Sys6VCElDhDpt5yWTCTtY3aSnmT4=;
-	b=sZm8CWP8HB1EKbQI5CQytIJHcV6PEhfXtSKjAV40EHe3oVIFyFqtGfk8k/H/j4HFO3Tt
-	 4ofOPxAOVjF4cEzd4oHEi8VnoRZdeTqTmG86XWjHLY+3Ah2lxrFnVbG9J2iKYoNsw1SSN
-	 APQf1oKPRh5gn9dTzBlkyFJcn14awoA07Esy0V3zEUndqvo3Ar2ZjF2QHY/lePEWjFRed
-	 ct01iUbo05v4A7Hxu66vk7pb4rpeqadJDz0FKuzdNHekE4dM9Jzju8/D/bkjDm+hT5IB/
-	 RYIfgyurD1vF1wfnJ1Hz+dRk5Y4t/Dr1XPhVhrRIA9XIQv3Bq7cpR9Q+9AiYYZF6Mug==
+	bh=oJz3sm/bzXqlwOv5S9iV89IwG9ZZ7G9nrH5wtvLJjig=;
+	b=h397U8M7JRVOpjFabKYpEhjrtXqiK/R7wdLsZ92Wt9FTB4pXbHtpbxBUXyJLd4DmHeus
+	 Pmu03O/DjIlyjH0kIQIKXdQJ6UIa9u9Lx9xLVI6+MZ8qI1PkBZNOb4vjl9POoXO55/UR3
+	 pH2Eo2gtfYnIu0UTcgSCM8zHJQ5t9g9U39tvF8/1oAzF9NiulujmBmCW/AKGDfmovHgXJ
+	 7ux1fDqKb/njOFHCMKIOGma04RB4Ra+QofHGvWS1ELtSPmRPuXKxvs9fbvdKat8kgnZPU
+	 an46m1HnbLh/b5NQ1UXeEt4fWKjemxIsUlBKwluTaiw/8y5nNQIaUlRNnVmwawG1R4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="F/y50gUS";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EltGqGCT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4283E606A330
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D4A606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=F/y50gUS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031881F00936;
-	Wed,  9 Dec 2026 17:23:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EltGqGCT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C011F0092B;
+	Wed,  9 Dec 2026 17:23:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796837025;
-	bh=EqAnHDAC4POBy21Sys6VCElDhDpt5yWTCTtY3aSnmT4=;
+	d=linux-foundation.org; s=korg; t=1796837026;
+	bh=oJz3sm/bzXqlwOv5S9iV89IwG9ZZ7G9nrH5wtvLJjig=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=F/y50gUSSygWWpALAJKSlyYKcbHr2Nc3hnUnaOXgVgBmVrN4CNOSL8TKi44egcHoT
-	 nZLp6eATUDE2VdCHJ0XzoW9l5w8PHNvRvshdtE+Yt/ZbpRpqw30TvVzkxbddSJ4uhk
-	 c8e0TzGaQbs7pTgCWB5YndaXxQ8QKMiQrAbVmJA8=
-Date: Wed, 09 Dec 2026 09:23:44 -0800
+	b=EltGqGCTNfrImwmbXmnTampwR0z3JfFahJZp6PhuJRe7pparybWYLhbiTNWcGCtQF
+	 vXnvm/3UNxRJNn9Nj6kGrrWtXQfs539zgLP/pM/iutJfUuUCJT0I6HC2m6O/NWcBPX
+	 wkft+jVY7g5/jx3hTUU+x0WCX2gvp0bOvE3ej2kc=
+Date: Wed, 09 Dec 2026 09:23:45 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,jlbec@evilplan.org,
 	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261109122121.21473-16-joseph.qi@linux.alibaba.com>
-References: <20261109122121.21473-16-joseph.qi@linux.alibaba.com>
-Subject: [merged mm-nonmm-stable] ocfs2-abstract-the-chain-list-dinode-guard-and-count-check.patch removed from -mm tree
-Message-Id: <20261209172345.031881F00936@smtp.kernel.org>
+In-Reply-To: <20261109122121.21473-17-joseph.qi@linux.alibaba.com>
+References: <20261109122121.21473-17-joseph.qi@linux.alibaba.com>
+Subject: [merged mm-nonmm-stable] ocfs2-abstract-the-chain-list-next-free-record-check.patch removed from -mm tree
+Message-Id: <20261209172346.58C011F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,74 +55,60 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: abstract the chain list dinode guard and count check
+     Subject: ocfs2: abstract the chain list next free record check
 has been removed from the -mm tree.  Its filename was
-     ocfs2-abstract-the-chain-list-dinode-guard-and-count-check.patch
+     ocfs2-abstract-the-chain-list-next-free-record-check.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: abstract the chain list dinode guard and count check
-Date: Mon, 09 Nov 2026 20:21:05 +0800
+Subject: ocfs2: abstract the chain list next free record check
+Date: Mon, 09 Nov 2026 20:21:06 +0800
 
-Introduce ocfs2_dinode_has_chain_list() for the OCFS2_CHAIN_FL test that
-selects the id2.i_chain union arm, and ocfs2_dinode_has_bad_chain_count()
-for the cl_count against ocfs2_chain_recs_per_inode() test.
+Fold the cl_next_free_rec against cl_count test into a predicate.
 
-This mirrors the guard predicates already used for the inline-data and
-fast symlink groups, and ocfs2_dinode_has_extents() for the extent list
-group.
+ocfs2_claim_suballoc_bits() in suballoc.c open-codes a similar test that
+also rejects cl_next_free_rec == 0.  It is left alone because this
+predicate is not equivalent to it.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261109122121.21473-16-joseph.qi@linux.alibaba.com
+Link: https://patch.msgid.link/20261109122121.21473-17-joseph.qi@linux.alibaba.com
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 
- fs/ocfs2/inode.c |   16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ fs/ocfs2/inode.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/fs/ocfs2/inode.c~ocfs2-abstract-the-chain-list-dinode-guard-and-count-check
+--- a/fs/ocfs2/inode.c~ocfs2-abstract-the-chain-list-next-free-record-check
 +++ a/fs/ocfs2/inode.c
-@@ -226,6 +226,18 @@ static bool ocfs2_dinode_has_unterminate
- 	return strnlen((char *)di->id2.i_symlink, i_size + 1) != i_size;
+@@ -238,6 +238,12 @@ static bool ocfs2_dinode_has_bad_chain_c
+ 		ocfs2_chain_recs_per_inode(sb);
  }
  
-+static bool ocfs2_dinode_has_chain_list(struct ocfs2_dinode *di)
++static bool ocfs2_dinode_has_bad_chain_next_free(struct ocfs2_dinode *di)
 +{
-+	return le32_to_cpu(di->i_flags) & OCFS2_CHAIN_FL;
-+}
-+
-+static bool ocfs2_dinode_has_bad_chain_count(struct super_block *sb,
-+					     struct ocfs2_dinode *di)
-+{
-+	return le16_to_cpu(di->id2.i_chain.cl_count) !=
-+		ocfs2_chain_recs_per_inode(sb);
++	return le16_to_cpu(di->id2.i_chain.cl_next_free_rec) >
++		le16_to_cpu(di->id2.i_chain.cl_count);
 +}
 +
  void ocfs2_set_inode_flags(struct inode *inode)
  {
  	unsigned int flags = OCFS2_I(inode)->ip_attr;
-@@ -1840,12 +1852,12 @@ int ocfs2_validate_inode_block(struct su
- 		}
- 	}
- 
--	if (le32_to_cpu(di->i_flags) & OCFS2_CHAIN_FL) {
-+	if (ocfs2_dinode_has_chain_list(di)) {
- 		struct ocfs2_chain_list *cl = &di->id2.i_chain;
- 		u16 bpc = 1 << (OCFS2_SB(sb)->s_clustersize_bits -
- 				sb->s_blocksize_bits);
- 
--		if (le16_to_cpu(cl->cl_count) != ocfs2_chain_recs_per_inode(sb)) {
-+		if (ocfs2_dinode_has_bad_chain_count(sb, di)) {
- 			rc = ocfs2_error(sb, "Invalid dinode %llu: chain list count %u\n",
- 					 (unsigned long long)bh->b_blocknr,
+@@ -1863,7 +1869,7 @@ int ocfs2_validate_inode_block(struct su
  					 le16_to_cpu(cl->cl_count));
+ 			goto bail;
+ 		}
+-		if (le16_to_cpu(cl->cl_next_free_rec) > le16_to_cpu(cl->cl_count)) {
++		if (ocfs2_dinode_has_bad_chain_next_free(di)) {
+ 			rc = ocfs2_error(sb, "Invalid dinode %llu: chain list index %u\n",
+ 					 (unsigned long long)bh->b_blocknr,
+ 					 le16_to_cpu(cl->cl_next_free_rec));
 _
 
 Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
