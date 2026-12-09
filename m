@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794948;
-	b=qFrU7itIeMehhkAUHw/9k7jyAHNAxmV8APotM2PMOCo3ZrXahepK8+q04YMrFdNgXhNa
-	 8H68sibDe6ql0v2IX7n9V68pSwOaUk7wmgZHlGO7diiMcFhWPf44UzUau4k0gJQ2iDlG+
-	 ZJbj3cfyn8zqGnhiU9O9ScRs+G/H6PIQv78/yiT1LwPPWvnWgOPJPkUIiryDnCyI+utb5
-	 MXoB4CBqqsQFRXmmjraACpK8mKmoDu6VCX8snWBWxoveyuLD2/Srx9wHvncC31qjnf9KC
-	 wX4D2AvYFTywAJmDTONDEn2ognEDPwLpkbepqhvU+OgP0pBjOZizx3ZXMm0eTut+8bA==
+	t=1796794950;
+	b=kSiFBjZahnxwmgyrV3No6yOlRYq9KzzRLsn940LYN0zn0kbayTZ+1HfSe1gh6mD+P+T5
+	 k0IYtXZTgAoF3GFLKGkAugmyRIcKKKLCvWwDVTE9yNn7a0FFGBz3QTPoBan21MU8gUaLa
+	 pQFEpJhYpdSXdk+3gyDzDt9QVyPePoipuhZ1IoL/eBfR6QtC0vBOh7wahFZd1W3TWAUcE
+	 DLv5SvOL9DJnd7hiVNNfdIN4yuJlTdj5cllY3I/Fa1dAXTiHbhiag5XgMCUkB9Qr4TTYg
+	 jZsr0cWWaRUZd1ZZmskvKKOLHLsBwlJgfwiBxWyHBWZtR66l/iqonX7IUSD2g8gJHpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794950;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=aTcJ8UdyuFzGqDxIIjMB6VmN9zb0OKZT6lzGmvy1v18=;
-	b=3dO6cCr5mf1ar7XlbolK7aBEPAJ3ixnGKDOj0G+HeZobEp6lT0MbJlLyJ7gANBymt1Pw
-	 DEJCMtJLg+7oFFsC6zmaK4l0S/EHDcVuv3/1SPBOH2j2boZA7DYQYV4H8tD7MJUBsKyL5
-	 L+0VrGwAUw0TbT2KO4I/bz/nTIwhQf1YATqoFyGwCMjPUEJe9savcT/Jd+J1cZp6dGrE5
-	 10xd2hcHNnSIx16uOzmRVt8jGtnb+cDGzBbv44lqFja/K+mtnHqqDoxFuQQwESFA7EtwQ
-	 WnKo3WLcLOqi+LwT3nmcUBJQjnyXIKV41LunQx6GjasMlH2wta0YOh/pPc5EDEcwyGw==
+	bh=/TeB3wS1Vs4lD2KI7+2wKA0sf75EY7a80IDCHKzLuzo=;
+	b=aiW5RzG2fjqgxYblFCSee6KvZp2sCs4gJ3D0Geba9LlhIIP70Hx/S22BVwDq1rzvAp+L
+	 nzd7zVe7/7D9dZK7O6yuBXbRTH2EPzrue8s8F36oafzDmWgMzt8KgK10pbO/C+RMibfwA
+	 djCxlndnAhF0B/EuLRchqXBDsM7yBpEyrubB69G2kphHFGAC2G3OMsnzQ4C1JG79xcmrl
+	 lRwX0vcZRynu7TTIgrUNsr1KjPs8xylLSM1UbckIzCZrgeoEumMR3TxLDMhA4LGKCmlO4
+	 g6ZoC0mKrQRO95Gb0grAOKo34/5BFH8dDMtkOEdPws/yZ/3dmJxW6I9G8EWky0MXtog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=u1ZO2DSF;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BGJp9FBt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1903606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251FE606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=u1ZO2DSF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9E11F0092B;
-	Wed,  9 Dec 2026 05:42:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BGJp9FBt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2E0F1F0092B;
+	Wed,  9 Dec 2026 05:42:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794948;
-	bh=aTcJ8UdyuFzGqDxIIjMB6VmN9zb0OKZT6lzGmvy1v18=;
+	d=linux-foundation.org; s=korg; t=1796794950;
+	bh=/TeB3wS1Vs4lD2KI7+2wKA0sf75EY7a80IDCHKzLuzo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=u1ZO2DSFF3HCDEys5hRHbSb7FZCfYEkjeE05nEa3J0iZwjSQlIFCB9uuJMyhsfAAA
-	 cNZUX0TJ3wYgwAesTc+yVILY1cpOaTksNc7EC3WoxF20EJNYfvaBKZjh1XD/Wql25S
-	 //HcM9IwiK9gn6r0xIh40z+OwfL+7LZ96FyZLgMc=
-Date: Tue, 08 Dec 2026 21:42:28 -0800
+	b=BGJp9FBthnBRO7MkrMP0oreqjirrpz9PHlEuRzE/OaSmOFqcWhR0dR2EjIhC8eOuw
+	 RBfnG+A/zwJEGBgwhJpG+h/sVuxDhncgo7EPEbOS0jFDi6G8Gi42reFMRsUos/KNW5
+	 5vpT8UqG0FaAVMf6SgNgH0O2wtv2CsGmoODqkmE4=
+Date: Tue, 08 Dec 2026 21:42:29 -0800
 To: mm-commits@vger.kernel.org,sj@kernel.org,shakeel.butt@linux.dev,
 	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
 	harry@kernel.org,hannes@cmpxchg.org,tz2294@columbia.edu,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261014-memcg-unused-page-helpers-v1-1-240b37c53831@columbia.edu>
-References: <20261014-memcg-unused-page-helpers-v1-1-240b37c53831@columbia.edu>
-Subject: [merged mm-stable] mm-memcontrol-remove-mod_memcg_page_state.patch removed from -mm tree
-Message-Id: <20261209054228.9B9E11F0092B@smtp.kernel.org>
+In-Reply-To: <20261014-memcg-unused-page-helpers-v1-2-240b37c53831@columbia.edu>
+References: <20261014-memcg-unused-page-helpers-v1-2-240b37c53831@columbia.edu>
+Subject: [merged mm-stable] mm-memcontrol-remove-page_memcg_check.patch removed from -mm tree
+Message-Id: <20261209054229.E2E0F1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,79 +57,64 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: memcontrol: remove mod_memcg_page_state()
+     Subject: mm: memcontrol: remove page_memcg_check()
 has been removed from the -mm tree.  Its filename was
-     mm-memcontrol-remove-mod_memcg_page_state.patch
+     mm-memcontrol-remove-page_memcg_check.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Tal Zussman <tz2294@columbia.edu>
-Subject: mm: memcontrol: remove mod_memcg_page_state()
-Date: Wed, 14 Oct 2026 13:08:20 -0400
+Subject: mm: memcontrol: remove page_memcg_check()
+Date: Wed, 14 Oct 2026 13:08:21 -0400
 
-Patch series "mm: memcontrol: remove two unused helpers", v1.
+The last caller was removed in commit 90f095b816e2 ("mm/page_owner: use
+memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg()").
+Remove it.
 
-They were happily unused until I decided to disturb their peace.
-
-
-This patch (of 2):
-
-The last caller was removed in commit c466412c73c3 ("mm: memcontrol:
-switch to native NR_VMALLOC vmstat counter"). Remove it.
-
-Link: https://lore.kernel.org/20261014-memcg-unused-page-helpers-v1-0-240b37c53831@columbia.edu
-Link: https://patch.msgid.link/20261014-memcg-unused-page-helpers-v1-1-240b37c53831@columbia.edu
+Link: https://patch.msgid.link/20261014-memcg-unused-page-helpers-v1-2-240b37c53831@columbia.edu
 Signed-off-by: Tal Zussman <tz2294@columbia.edu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
 Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
 Acked-by: Muchun Song <muchun.song@linux.dev>
 Reviewed-by: SJ Park <sj@kernel.org>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
 
- include/linux/memcontrol.h |   20 --------------------
- 1 file changed, 20 deletions(-)
+ include/linux/memcontrol.h |   12 ------------
+ 1 file changed, 12 deletions(-)
 
---- a/include/linux/memcontrol.h~mm-memcontrol-remove-mod_memcg_page_state
+--- a/include/linux/memcontrol.h~mm-memcontrol-remove-page_memcg_check
 +++ a/include/linux/memcontrol.h
-@@ -964,21 +964,6 @@ void mem_cgroup_print_oom_group(struct m
- void mod_memcg_state(struct mem_cgroup *memcg,
- 		     enum memcg_stat_item idx, int val);
- 
--static inline void mod_memcg_page_state(const struct page *page,
--					enum memcg_stat_item idx, int val)
--{
--	struct mem_cgroup *memcg;
--
--	if (mem_cgroup_disabled())
--		return;
--
--	rcu_read_lock();
--	memcg = folio_memcg(page_folio(page));
--	if (memcg)
--		mod_memcg_state(memcg, idx, val);
--	rcu_read_unlock();
--}
--
- unsigned long memcg_events(const struct mem_cgroup *memcg, int event);
- unsigned long memcg_page_state(const struct mem_cgroup *memcg, int idx);
- unsigned long memcg_page_state_output(const struct mem_cgroup *memcg, int item);
-@@ -1419,11 +1404,6 @@ static inline void mod_memcg_state(struc
- {
+@@ -506,13 +506,6 @@ static inline struct mem_cgroup *folio_m
+ 	return obj_cgroup_memcg(objcg);
  }
  
--static inline void mod_memcg_page_state(const struct page *page,
--					enum memcg_stat_item idx, int val)
+-static inline struct mem_cgroup *page_memcg_check(const struct page *page)
 -{
+-	if (PageTail(page))
+-		return NULL;
+-	return folio_memcg_check((const struct folio *)page);
 -}
 -
- static inline unsigned long memcg_page_state(const struct mem_cgroup *memcg, int idx)
+ static inline struct mem_cgroup *get_mem_cgroup_from_objcg(const struct obj_cgroup *objcg)
  {
- 	return 0;
+ 	struct mem_cgroup *memcg;
+@@ -1095,11 +1088,6 @@ static inline struct mem_cgroup *folio_m
+ {
+ 	return NULL;
+ }
+-
+-static inline struct mem_cgroup *page_memcg_check(const struct page *page)
+-{
+-	return NULL;
+-}
+ 
+ static inline struct mem_cgroup *get_mem_cgroup_from_objcg(const struct obj_cgroup *objcg)
+ {
 _
 
 Patches currently in -mm which might be from tz2294@columbia.edu are
