@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795131;
-	b=GwQNENRFUumCO6AOobefBTOgLigvc8wc361VRrHip3ETX2qrCEL2bM4ZgMotZGl9cSZw
-	 mU2S6/fyMwanBTv49nLKMmUMKpb6AB5bLyw7B3Cgwi6psl9ZzSDaq6U4FGveQCwTEa10q
-	 dA92VXRGzVsY+CEPMLIynR8QLODATeBA4TLk/EWzaewrEs8ZiTM79jzVaHQRJDhRoNw/R
-	 g9kpXevqT0k8j4YRdq8WzO0gxMKplDy0EPRsQDau1IgIQQ6aXFNxiHg7kv4tluinH+pun
-	 HiK87x16O2gwNJf/BktQxt+UmSlGzD2puzev+x0qsGmhyE/ihZ3/bEcM/2Q88WnIyTQ==
+	t=1796795132;
+	b=lwKESPuMrOPTlwQIDQaLLH3lwH6oVFBmbfH4xoW0EjMnnTTzgTCVPQQj7ExGFIejQSgk
+	 NRnzL2YqcezZx50aOFJKYAkXlR7iWMQNt9UiobZ3ISDkOFe3oZogsC5vh24lEFPgs7Izq
+	 lVhTXrDD1P5h3KP9gmstDyMINoeD9oqD8cbGrjdpjDb+GHmyPZu6yT/dUpAKZGqiKKTsX
+	 nydqm2GxYrjp2TlBo/Ga4XBx8Lc8BDfIp1Jh7ms/MclgjSU2Z2cAAXOwOnoKX/n8iGICh
+	 SmPqozS0idQIp4W1AgBbH/gCtkCWggTKZ6kyE5Tm+Y0WvpyV/6bXRP9hVS84mGAeZ3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795131;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795132;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=eDIgQ2HhKqWVz3pJMBQ9hwtgxcVRLmHPZDwhDtHJyqE=;
-	b=Gc7If/eG7e4+u4fp8Ti8ZZZtXHXdP8QPfVQ3R4f6MK6g+nDEGWpsOm6jwe7dnD2EIY6b
-	 fzbT/Ux46eAa/r/s4Jr1gR6SvSKd9nt+XGmlWK4zp7JI1DjqomcNVmCidoxyhD3NehKEn
-	 5Tp3xhW4sMOmMHYtJKJ34NYWCsge1INEDwg0M+Og23SY2zdBkj4XVnbwxZNP4URymeqLe
-	 sBSeEwrUS7vnSwxcFjGuiGm5b6HSNFrFVvl82g5nmrvXHZbKzfTOhq1Ehq2/itcu1t+eh
-	 cUBB3Rl9cBu1xaHO5XQuLryRMGJf9WsigCyTLdYlto5z+ECC++GbVBdSYIpsV8NsiNw==
+	bh=5UDubkXP/NPl35YkSvhGz1xF8UpoA2xMyDTvmxORQoQ=;
+	b=GlGeOzVX8MU7+d9gMg09s10Z+hFfbyXjWSvM870whiJ+/RYN8yw4xO5g9aqgiNKM2mTd
+	 s0zzfY/9fgDNv3hKX5kSjPxl78LJhTRm9VBbdMIO8EYQlLBG5dR/yPBMAq/4Yns3PVF2s
+	 XuJ8td8A0izH6kRJdv7ss9uISr/EFg9Tg7v8xTIfrte7yFUupqaAtH0Wf0uRJ3E65D/R2
+	 KouMRadjOEcz8FiVgJBuZ+0K6QJjDskM7rs5/n8OV1JHq8X71kwCXR1j+LkciOUh7NdBD
+	 hjt0xXTukl4CQAPuEP4YR/0LTc9Eej3mUpJIg7BLbrpizch99u0ZgpCVw9EbiLM5lZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0QcuQjpm;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MaI45njI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93C13606A320
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C40606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0QcuQjpm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E1C01F0092B;
-	Wed,  9 Dec 2026 05:45:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MaI45njI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F3601F0092B;
+	Wed,  9 Dec 2026 05:45:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795131;
-	bh=eDIgQ2HhKqWVz3pJMBQ9hwtgxcVRLmHPZDwhDtHJyqE=;
+	d=linux-foundation.org; s=korg; t=1796795132;
+	bh=5UDubkXP/NPl35YkSvhGz1xF8UpoA2xMyDTvmxORQoQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=0QcuQjpmjCWkywDhA47EihwlzG4n0D7vRXLiWKZ+p9oQK2NDYGJp6gUDJ+ciEPLyr
-	 zr5FKgkONadhd5+j4iJu/ExOvvzKx8SrDAc0q6juY/1dueJntB5ITVhJlvo3Sqzno4
-	 ALpmbV/gcrl0+ew890gN9U+X+sZrelK6RRfuOmX4=
-Date: Tue, 08 Dec 2026 21:45:30 -0800
+	b=MaI45njIPxAcrrboQbgKZoCi9FIz9ZIE+0Ky5XvyA9xEUvlq/zr93SxcYP3BN5vnK
+	 jqQKNY8Qv8eyS2VMRxaMiWzzhsy40drEbF3UcCOlrHFJ8aSBbAcIgTx78CoXf6MaHE
+	 U19HiP4dUx41+nXReml70T0Pvt0S6/698Smisoic=
+Date: Tue, 08 Dec 2026 21:45:32 -0800
 To: mm-commits@vger.kernel.org,zhangbo56@xiaomi.com,richardycc@google.com,
 	minchan@kernel.org,hdanton@sina.com,bgeffon@google.com,baohua@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261025021839.1542805-5-senozhatsky@chromium.org>
-References: <20261025021839.1542805-5-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-move-mark_slot_accessed-under-existing-slot-lock-sections.patch removed from -mm tree
-Message-Id: <20261209054531.5E1C01F0092B@smtp.kernel.org>
+In-Reply-To: <20261025021839.1542805-6-senozhatsky@chromium.org>
+References: <20261025021839.1542805-6-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-remove-stale-warn_on-from-zram_read_page.patch removed from -mm tree
+Message-Id: <20261209054532.8F3601F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,25 +56,23 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: move mark_slot_accessed() under existing slot lock sections
+     Subject: zram: remove stale WARN_ON() from zram_read_page()
 has been removed from the -mm tree.  Its filename was
-     zram-move-mark_slot_accessed-under-existing-slot-lock-sections.patch
+     zram-remove-stale-warn_on-from-zram_read_page.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: move mark_slot_accessed() under existing slot lock sections
-Date: Sun, 25 Oct 2026 11:18:20 +0900
+Subject: zram: remove stale WARN_ON() from zram_read_page()
+Date: Sun, 25 Oct 2026 11:18:21 +0900
 
-zram_bio_read() and zram_bio_write() take slot lock just to
-mark_slot_accessed(), right after zram_read_page() and
-zram_write_page() have already taken and released it.  Move
-mark_slot_accessed() into those existing slot lock read/write
-sections.
+The zram_read_page() WARN_ON() is not accurate anymore, because, in
+theory, async read from bdev can return -EIO or -ENOMEM.  We report
+errors to upper layers via bi_status, so upper layers printk errors.
 
-Link: https://patch.msgid.link/20261025021839.1542805-5-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261025021839.1542805-6-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Brian Geffon <bgeffon@google.com>
@@ -84,64 +82,21 @@ Cc: Richard Chang <richardycc@google.com>
 Cc: Bo Zhang <zhangbo56@xiaomi.com>
 Cc: Hillf Danton <hdanton@sina.com>
 
- drivers/block/zram/zram_drv.c |   12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ drivers/block/zram/zram_drv.c |    4 ----
+ 1 file changed, 4 deletions(-)
 
---- a/drivers/block/zram/zram_drv.c~zram-move-mark_slot_accessed-under-existing-slot-lock-sections
+--- a/drivers/block/zram/zram_drv.c~zram-remove-stale-warn_on-from-zram_read_page
 +++ a/drivers/block/zram/zram_drv.c
-@@ -2188,6 +2188,7 @@ static int zram_read_page(struct zram *z
- 	int ret;
+@@ -2204,10 +2204,6 @@ static int zram_read_page(struct zram *z
+ 		ret = read_from_bdev(zram, page, index, blk_idx, parent);
+ 	}
  
- 	slot_lock(zram, index);
-+	mark_slot_accessed(zram, index);
- 	if (!test_slot_flag(zram, index, ZRAM_WB)) {
- 		/* Slot should be locked through out the function call */
- 		ret = read_from_zspool(zram, page, index);
-@@ -2244,6 +2245,7 @@ static int write_same_filled_page(struct
- 	slot_free(zram, index);
- 	set_slot_flag(zram, index, ZRAM_SAME);
- 	set_slot_handle(zram, index, fill);
-+	mark_slot_accessed(zram, index);
- 	slot_unlock(zram, index);
- 
- 	atomic64_inc(&zram->stats.same_pages);
-@@ -2283,6 +2285,7 @@ static int write_incompressible_page(str
- 	set_slot_flag(zram, index, ZRAM_HUGE);
- 	set_slot_handle(zram, index, handle);
- 	set_slot_size(zram, index, PAGE_SIZE);
-+	mark_slot_accessed(zram, index);
- 	slot_unlock(zram, index);
- 
- 	atomic64_add(PAGE_SIZE, &zram->stats.compr_data_size);
-@@ -2348,6 +2351,7 @@ static int zram_write_page(struct zram *
- 	slot_free(zram, index);
- 	set_slot_handle(zram, index, handle);
- 	set_slot_size(zram, index, comp_len);
-+	mark_slot_accessed(zram, index);
- 	slot_unlock(zram, index);
- 
- 	/* Update stats */
-@@ -2756,10 +2760,6 @@ static void zram_bio_read(struct zram *z
- 		}
- 		flush_dcache_page(bv.bv_page);
- 
--		slot_lock(zram, index);
--		mark_slot_accessed(zram, index);
--		slot_unlock(zram, index);
+-	/* Should NEVER happen. Return bio error if it does. */
+-	if (WARN_ON(ret < 0))
+-		pr_err("Decompression failed! err=%d, page=%lu\n", ret, index);
 -
- 		bio_advance_iter_single(bio, &iter, bv.bv_len);
- 	} while (iter.bi_size);
- 
-@@ -2786,10 +2786,6 @@ static void zram_bio_write(struct zram *
- 			break;
- 		}
- 
--		slot_lock(zram, index);
--		mark_slot_accessed(zram, index);
--		slot_unlock(zram, index);
--
- 		bio_advance_iter_single(bio, &iter, bv.bv_len);
- 	} while (iter.bi_size);
+ 	return ret;
+ }
  
 _
 
