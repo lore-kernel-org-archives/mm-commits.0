@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798405;
-	b=M/PNkJEJjq66MxmBm6qmlbx1XYnM/e0JCCHNkWRx8cVPFOZmRRSozWdM8THoXCP2PN3G
-	 9cmcLdOJ48uPHSzl/ZoL7BeerA6rcemTGY0mM/sf1ot95hev7bqSAYRinJD/TjDE6MWzo
-	 6nZO+8KWFAImoY0GHgwItNToI0ea4D1OpdPjmKp8FCuhO8uPRr+yqZkOjA4uAQJ6llA4M
-	 HWroxxXvrwArAMNEnhv+U1BmFaLXZCktrwG0XEeV6ZeBpseKHBhuT7K9Ke1ul8dD5Nl9a
-	 jV2K4MtJK/LvplwNS85ap/JTBuuFy7GnWa1YczskOe82WKPe8pblw8qcWrJQp5ohNGA==
+	t=1796798407;
+	b=GqzN6jwSniP1XsWNCRuGqEUvlmi4Nr/5IknPfQT3NZxM9OjPjzl+sZQn9Mb5bDP+pbU+
+	 ddxNBATOUKjNuHBuez4yEI4Rh+i+2T8a1/9oegccOFXJ5oaM4BM+xYm9WdY/imsNYy/0p
+	 KEUJzqID5/OAWoElYQscI7fyxcS3O2HyTBmQDgdmp7MJt8vkXnS1QJDWBvi5Y4KHWHuIZ
+	 X4vwuEZeo/O/sJrCL8eGBCX8jUKp0Y6obYSvDyF1oH6OQXgetfRC6iUExInap8yYopzfp
+	 g+hFfReSZH1KAoCDuiqt2iCA4fJ4cc8OEt5PkgYeqeoLob9cZKDKAA8ipzMrxYKbbzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798407;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=j3jdO7YanvFdleLffFJgczt9nZFpJqCfPqrzlRniNd0=;
-	b=x3WCFd+UkVy/Z5uMnW1+xZ7kgGs8qpvXA5ynlWDuRwiNty52zXJX9ikkxpQDiCjuXZX0
-	 EMP0YAnOPHhb18we4GohpyrWgEreF6S+ru0x6/e/HF4XDxj0NECj/AtyDIw2cN1/UWUyy
-	 SYf/8ZiTheAYLBAxvro/6NkUTQ1v+QhEXK3bWybJ803LwiS0/E9ANJ6qVF3k8oKkBPPxr
-	 C5vjKKsP31EVRc5PMP2eHdOJFuF8YT/m9KK5/upYADg13WCnQekcZkOBnrTkWP9mnC4Xe
-	 oX86nDb1v1yc1+ZmzYsjKqSB6+Nh49v9dlzmfBetM8rhvwWcuz9wdUQO/0K9irD15sQ==
+	bh=MW6k2DRNxttRUudkccODfoEn7J8/2ZXLaZQZmAUyfCk=;
+	b=5SoTsctCy3Jj93XyUbSQ0vvOURAStZCp34AlusVQE0gfum+tT+cwp9I7NQcu+mb3rH45
+	 4y+K1M6yu60pcZlo7e5aiZ76vLS5i9mg73chg0ZiWpn0RHCopLY6EoScunrVYzTDfS8NU
+	 oEVzU/yagXPzB9XW4PFLPUfWC61kt9mWc3l1pYekniz5tSsyJeszU+pewup9807NEBitQ
+	 4/dkAKgX5t/XRi2TH4jGQMl0L6yeITh9V5AJSfYVgmuNQcPjXVVVbYhmfRG3qwL/LI966
+	 FwHmw4BAZn93kbIQDZNnDe+5Zm9v+oHIf9CvbF3YK8vXilfDrsHO6xgrK1HItVkD+bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=huRVpVPu;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ltv7zTDk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA21606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 06:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2233606A330
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 06:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=huRVpVPu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B91E91F0092B;
-	Wed,  9 Dec 2026 06:40:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ltv7zTDk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24CBC1F0092B;
+	Wed,  9 Dec 2026 06:40:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796798404;
-	bh=j3jdO7YanvFdleLffFJgczt9nZFpJqCfPqrzlRniNd0=;
+	d=linux-foundation.org; s=korg; t=1796798407;
+	bh=MW6k2DRNxttRUudkccODfoEn7J8/2ZXLaZQZmAUyfCk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=huRVpVPuXv9Yy+GMPGqwT81ZJ4I/kQ+5Bxda2EVqOzrbBTuogrtz8Y8I/ZwqGBPyg
-	 O8Evovqf8VgNRY7/9fADTMKqnYYKTSCrJn1Yjxil4wR4LaKF8hqX7S/mvGfliGdUUr
-	 pjjnwFFBajM+Rf1JDR0O5wzZlhwZkKK2z5eCsQj8=
-Date: Tue, 08 Dec 2026 22:40:04 -0800
+	b=Ltv7zTDkFAQTSI4b5rUnX1pKBgZXPb0rOk644quIqYcWfZlq8uzMh3jCdJ0h8iESY
+	 gOUrHAnOKfr4lvEfvPLbkftiCpeN7Ymrj0HD19pK2HQAE9sVnpFljt0QIC6o5vSLK6
+	 mU0m1WC9BIiUoyBau0esuB87NoZMdatkBEwGr5TI=
+Date: Tue, 08 Dec 2026 22:40:06 -0800
 To: mm-commits@vger.kernel.org,rppt@kernel.org,ritesh.list@gmail.com,
 	qi.zheng@linux.dev,pavrampu@linux.ibm.com,mpe@ellerman.id.au,
 	maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
 	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205032627.4745-2-songmuchun@bytedance.com>
-References: <20261205032627.4745-2-songmuchun@bytedance.com>
-Subject: + mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch added to mm-unstable branch
-Message-Id: <20261209064004.B91E91F0092B@smtp.kernel.org>
+In-Reply-To: <20261205032627.4745-3-songmuchun@bytedance.com>
+References: <20261205032627.4745-3-songmuchun@bytedance.com>
+Subject: + mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch added to mm-unstable branch
+Message-Id: <20261209064007.24CBC1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/sparse-vmemmap: use page-table constructors for runtime tables
+     Subject: mm/sparse-vmemmap: align page-table helpers with core MM
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
+     mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -82,64 +82,19 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/sparse-vmemmap: use page-table constructors for runtime tables
-Date: Sat, 05 Dec 2026 11:26:21 +0800
+Subject: mm/sparse-vmemmap: align page-table helpers with core MM
+Date: Sat, 05 Dec 2026 11:26:22 +0800
 
-Patch series "mm: Generalize HVO vmemmap population", v2.
+Core MM page-table allocators take a parent entry and address and return
+the next-level entry. The sparse-vmemmap helpers instead return the entry
+they just populated, leaving the following helper to derive the next
+level.
 
-PowerPC radix currently uses a private HVO vmemmap population path because
-the generic path lacks several properties it requires. This duplicates the
-generic sparse-vmemmap page-table walk even though the HVO layout itself
-does not require architecture-specific handling.
+Make each intermediate helper take the entry it populates and return the
+next-level entry, matching the core MM convention. No functional change
+is intended.
 
-First, PowerPC uses the regular page-table allocators for runtime vmemmap
-tables, while the generic path uses vmemmap_alloc_block() for intermediate
-tables, bypassing the normal page-table constructor and destructor
-lifecycle.
-
-Second, with 64 KiB base pages, multiple sparsemem sections can share one
-vmemmap PTE. The generic HVO path rejects an existing PTE even when it maps
-the expected shared tail page.
-
-Third, a PMD-sized vmemmap mapping can also span multiple sections. An
-HVO-capable section can therefore encounter an ordinary mapping created
-for a neighboring section. The generic path rejects it instead of reusing
-it and disabling HVO for the current section.
-
-Fourth, the HVO path maps the vmemmap with PTEs, and PowerPC needs a
-ptesync once they are set. Its radix__vmemmap_pte_populate() issued one
-for every PTE, while the generic vmemmap_pte_populate() did not. The
-generic path now calls flush_cache_vmap() after population, which is a
-ptesync on PowerPC, so the per-PTE ptesync can be removed.
-
-This series removes these restrictions. Patches 1 and 2 address the first
-issue, patch 3 the second, patch 4 the third, and patch 5 the fourth.
-
-Patch 6 is a standalone fix posted earlier but not yet merged:
-
-  https://lore.kernel.org/all/20261030115326.1005755-1-songmuchun@bytedance.com/
-
-Since the final conversion removes the affected PowerPC code, carrying the
-fix here preserves it as a distinct commit that can be backported to
-kernels using the old implementation.
-
-Patch 7 then removes the PowerPC HVO page-table walk and switches radix
-to the generic path.
-
-
-This patch (of 7):
-
-Runtime page-table pages are expected to pass through matching
-constructors and destructors. The generic sparse-vmemmap path instead
-allocates intermediate tables with vmemmap_alloc_block(), leaving even
-runtime tables constructor-free.
-
-This mixed lifecycle has already required NR_PAGETABLE teardown fixes on
-x86-64, arm64, and RISC-V. Use the standard page-table allocators once
-slab is available, while retaining memblock allocation for early tables.
-
-Link: https://lore.kernel.org/20261205032627.4745-1-songmuchun@bytedance.com
-Link: https://patch.msgid.link/20261205032627.4745-2-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261205032627.4745-3-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
@@ -154,139 +109,181 @@ Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
 Cc: Pavithra <pavrampu@linux.ibm.com>
 
- mm/sparse-vmemmap.c |   89 +++++++++++++++++++++++++++---------------
- 1 file changed, 59 insertions(+), 30 deletions(-)
+ mm/sparse-vmemmap.c |   80 +++++++++++++++++++-----------------------
+ 1 file changed, 37 insertions(+), 43 deletions(-)
 
---- a/mm/sparse-vmemmap.c~mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables
+--- a/mm/sparse-vmemmap.c~mm-sparse-vmemmap-align-page-table-helpers-with-core-mm
 +++ a/mm/sparse-vmemmap.c
-@@ -150,17 +150,6 @@ int __meminit section_nr_vmemmap_pages(u
- 	return 0;
+@@ -288,10 +288,9 @@ static __meminit void *vmemmap_alloc_pte
+ 	return page_address(page);
  }
  
--static void * __meminit vmemmap_alloc_block_zero(unsigned long size, int node)
--{
--	void *p = vmemmap_alloc_block(size, node);
--
--	if (!p)
+-static pte_t * __meminit vmemmap_pte_populate(pmd_t *pmd, unsigned long addr, int node,
+-		struct vmem_altmap *altmap)
++static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
++		int node, struct vmem_altmap *altmap)
+ {
+-	pte_t *pte = pte_offset_kernel(pmd, addr);
+ 	unsigned long pfn = page_to_pfn((struct page *)addr);
+ 	const unsigned int order = pfn_to_section_compound_order(pfn);
+ 
+@@ -300,7 +299,7 @@ static pte_t * __meminit vmemmap_pte_pop
+ 		void *p = vmemmap_alloc_pte(pfn, node, altmap);
+ 
+ 		if (!p)
+-			return NULL;
++			return -ENOMEM;
+ 
+ 		entry = pfn_pte(PHYS_PFN(__pa(p)), PAGE_KERNEL);
+ 		/* Map the shared tail page as read-only to catch illegal writes. */
+@@ -308,8 +307,8 @@ static pte_t * __meminit vmemmap_pte_pop
+ 			entry = pte_wrprotect(entry);
+ 		set_pte_at(&init_mm, addr, pte, entry);
+ 	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn, order)))
 -		return NULL;
--	memset(p, 0, size);
--
--	return p;
--}
--
- #ifdef CONFIG_VMEMMAP_OPTIMIZATION
- #define VMEMMAP_OPTIMIZATION_NR_ORDERS	(MAX_FOLIO_ORDER - VMEMMAP_OPTIMIZATION_MIN_ORDER + 1)
- 
-@@ -323,15 +312,31 @@ static pte_t * __meminit vmemmap_pte_pop
- 	return pte;
+-	return pte;
++		return -ENOMEM;
++	return 0;
  }
  
-+static __ref void *vmemmap_pgtable_alloc(int node)
-+{
-+	void *pgtable = memblock_alloc_try_nid(PAGE_SIZE, PAGE_SIZE,
-+					       __pa(MAX_DMA_ADDRESS),
-+					       MEMBLOCK_ALLOC_NOLEAKTRACE,
-+					       node);
-+	if (!pgtable)
-+		panic("Failed to allocate page table for vmemmap\n");
-+
-+	return pgtable;
-+}
-+
- static pmd_t * __meminit vmemmap_pmd_populate(pud_t *pud, unsigned long addr, int node)
+ static __ref void *vmemmap_pgtable_alloc(int node)
+@@ -324,26 +323,23 @@ static __ref void *vmemmap_pgtable_alloc
+ 	return pgtable;
+ }
+ 
+-static pmd_t * __meminit vmemmap_pmd_populate(pud_t *pud, unsigned long addr, int node)
++static __meminit pte_t *vmemmap_pmd_populate(pmd_t *pmd, unsigned long addr, int node)
  {
- 	pmd_t *pmd = pmd_offset(pud, addr);
+-	pmd_t *pmd = pmd_offset(pud, addr);
++	if (slab_is_available())
++		return pte_alloc_kernel(pmd, addr);
++
  	if (pmd_none(*pmd)) {
--		void *p = vmemmap_alloc_block_zero(PAGE_SIZE, node);
--		if (!p)
--			return NULL;
--		kernel_pte_init(p);
--		pmd_populate_kernel(&init_mm, pmd, p);
-+		if (slab_is_available()) {
-+			if (!pte_alloc_kernel(pmd, addr))
-+				return NULL;
-+		} else {
-+			pte_t *pte = vmemmap_pgtable_alloc(node);
-+
-+			kernel_pte_init(pte);
-+			pmd_populate_kernel(&init_mm, pmd, pte);
-+		}
+-		if (slab_is_available()) {
+-			if (!pte_alloc_kernel(pmd, addr))
+-				return NULL;
+-		} else {
+-			pte_t *pte = vmemmap_pgtable_alloc(node);
++		pte_t *pte = vmemmap_pgtable_alloc(node);
+ 
+-			kernel_pte_init(pte);
+-			pmd_populate_kernel(&init_mm, pmd, pte);
+-		}
++		kernel_pte_init(pte);
++		pmd_populate_kernel(&init_mm, pmd, pte);
  	}
- 	return pmd;
+-	return pmd;
++
++	return pte_offset_kernel(pmd, addr);
  }
-@@ -340,11 +345,19 @@ static pud_t * __meminit vmemmap_pud_pop
+ 
+-static pud_t * __meminit vmemmap_pud_populate(p4d_t *p4d, unsigned long addr, int node)
++static __meminit pmd_t *vmemmap_pud_populate(pud_t *pud, unsigned long addr, int node)
  {
- 	pud_t *pud = pud_offset(p4d, addr);
+-	pud_t *pud = pud_offset(p4d, addr);
  	if (pud_none(*pud)) {
--		void *p = vmemmap_alloc_block_zero(PAGE_SIZE, node);
--		if (!p)
--			return NULL;
--		pmd_init(p);
--		pud_populate(&init_mm, pud, p);
-+		pmd_t *pmd;
-+
-+		if (slab_is_available()) {
-+			pmd = pmd_alloc_one(&init_mm, addr);
-+			if (!pmd)
-+				return NULL;
-+		} else {
-+			pmd = vmemmap_pgtable_alloc(node);
-+			pmd_init(pmd);
-+		}
-+
-+		smp_wmb(); /* See comment in pmd_install(). */
-+		pud_populate(&init_mm, pud, pmd);
+ 		pmd_t *pmd;
+ 
+@@ -359,12 +355,12 @@ static pud_t * __meminit vmemmap_pud_pop
+ 		smp_wmb(); /* See comment in pmd_install(). */
+ 		pud_populate(&init_mm, pud, pmd);
  	}
- 	return pud;
+-	return pud;
++
++	return pmd_offset(pud, addr);
  }
-@@ -353,11 +366,19 @@ static p4d_t * __meminit vmemmap_p4d_pop
+ 
+-static p4d_t * __meminit vmemmap_p4d_populate(pgd_t *pgd, unsigned long addr, int node)
++static __meminit pud_t *vmemmap_p4d_populate(p4d_t *p4d, unsigned long addr, int node)
  {
- 	p4d_t *p4d = p4d_offset(pgd, addr);
+-	p4d_t *p4d = p4d_offset(pgd, addr);
  	if (p4d_none(*p4d)) {
--		void *p = vmemmap_alloc_block_zero(PAGE_SIZE, node);
--		if (!p)
--			return NULL;
--		pud_init(p);
--		p4d_populate_kernel(addr, p4d, p);
-+		pud_t *pud;
-+
-+		if (slab_is_available()) {
-+			pud = pud_alloc_one(&init_mm, addr);
-+			if (!pud)
-+				return NULL;
-+		} else {
-+			pud = vmemmap_pgtable_alloc(node);
-+			pud_init(pud);
-+		}
-+
-+		smp_wmb(); /* See comment in pmd_install(). */
-+		p4d_populate_kernel(addr, p4d, pud);
+ 		pud_t *pud;
+ 
+@@ -380,12 +376,12 @@ static p4d_t * __meminit vmemmap_p4d_pop
+ 		smp_wmb(); /* See comment in pmd_install(). */
+ 		p4d_populate_kernel(addr, p4d, pud);
  	}
- 	return p4d;
+-	return p4d;
++
++	return pud_offset(p4d, addr);
  }
-@@ -366,10 +387,18 @@ static pgd_t * __meminit vmemmap_pgd_pop
+ 
+-static pgd_t * __meminit vmemmap_pgd_populate(unsigned long addr, int node)
++static __meminit p4d_t *vmemmap_pgd_populate(pgd_t *pgd, unsigned long addr, int node)
  {
- 	pgd_t *pgd = pgd_offset_k(addr);
+-	pgd_t *pgd = pgd_offset_k(addr);
  	if (pgd_none(*pgd)) {
--		void *p = vmemmap_alloc_block_zero(PAGE_SIZE, node);
--		if (!p)
--			return NULL;
--		pgd_populate_kernel(addr, pgd, p);
-+		p4d_t *p4d;
-+
-+		if (slab_is_available()) {
-+			p4d = p4d_alloc_one(&init_mm, addr);
-+			if (!p4d)
-+				return NULL;
-+		} else {
-+			p4d = vmemmap_pgtable_alloc(node);
-+		}
-+
-+		smp_wmb(); /* See comment in pmd_install(). */
-+		pgd_populate_kernel(addr, pgd, p4d);
+ 		p4d_t *p4d;
+ 
+@@ -400,7 +396,8 @@ static pgd_t * __meminit vmemmap_pgd_pop
+ 		smp_wmb(); /* See comment in pmd_install(). */
+ 		pgd_populate_kernel(addr, pgd, p4d);
  	}
- 	return pgd;
+-	return pgd;
++
++	return p4d_offset(pgd, addr);
  }
+ 
+ int __meminit vmemmap_populate_basepages(unsigned long start, unsigned long end,
+@@ -413,21 +410,21 @@ int __meminit vmemmap_populate_basepages
+ 	pte_t *pte;
+ 
+ 	for (unsigned long addr = start; addr < end; addr += PAGE_SIZE) {
+-		pgd = vmemmap_pgd_populate(addr, node);
+-		if (!pgd)
+-			return -ENOMEM;
+-		p4d = vmemmap_p4d_populate(pgd, addr, node);
++		pgd = pgd_offset_k(addr);
++		p4d = vmemmap_pgd_populate(pgd, addr, node);
+ 		if (!p4d)
+ 			return -ENOMEM;
+-		pud = vmemmap_pud_populate(p4d, addr, node);
++		pud = vmemmap_p4d_populate(p4d, addr, node);
+ 		if (!pud)
+ 			return -ENOMEM;
+-		pmd = vmemmap_pmd_populate(pud, addr, node);
++		pmd = vmemmap_pud_populate(pud, addr, node);
+ 		if (!pmd)
+ 			return -ENOMEM;
+-		pte = vmemmap_pte_populate(pmd, addr, node, altmap);
++		pte = vmemmap_pmd_populate(pmd, addr, node);
+ 		if (!pte)
+ 			return -ENOMEM;
++		if (vmemmap_pte_populate(pte, addr, node, altmap))
++			return -ENOMEM;
+ 		vmemmap_verify(pte, node, addr, addr + PAGE_SIZE);
+ 	}
+ 
+@@ -464,21 +461,18 @@ int __meminit vmemmap_populate_hugepages
+ 		unsigned long pfn = page_to_pfn((struct page *)addr);
+ 		const struct mem_section *ms = __pfn_to_section(pfn);
+ 
+-		next = pmd_addr_end(addr, end);
+-
+-		pgd = vmemmap_pgd_populate(addr, node);
+-		if (!pgd)
+-			return -ENOMEM;
+-
+-		p4d = vmemmap_p4d_populate(pgd, addr, node);
++		pgd = pgd_offset_k(addr);
++		p4d = vmemmap_pgd_populate(pgd, addr, node);
+ 		if (!p4d)
+ 			return -ENOMEM;
+-
+-		pud = vmemmap_pud_populate(p4d, addr, node);
++		pud = vmemmap_p4d_populate(p4d, addr, node);
+ 		if (!pud)
+ 			return -ENOMEM;
++		pmd = vmemmap_pud_populate(pud, addr, node);
++		if (!pmd)
++			return -ENOMEM;
+ 
+-		pmd = pmd_offset(pud, addr);
++		next = pmd_addr_end(addr, end);
+ 		if (pmd_none(pmdp_get(pmd)) && !section_vmemmap_optimizable(ms)) {
+ 			void *p;
+ 
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
