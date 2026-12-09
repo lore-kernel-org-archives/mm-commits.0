@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836970;
-	b=ddMcwePyPwbyDLmHh4Cz/5oBuzxwt56JhLxjreDjZYhygJbV6aCSp+fEINcKN2CdsOFJ
-	 9s5TA0/YqYZobtS1qmB07uURKPbQTnNZC6X1BV9KP9hQ+hSJsrE1/xG5jGwwfX1+QuS3n
-	 VI2INP2ixMvWxA2AOGE7QSpRGtbNnAXJdMY+Wzfsh71qWghgjAxRtV3ZEvlriew+a6PiM
-	 BHKADDo2tb3eTeuyppgRYAtatHlIkvEBUFSTHAT8NbVYbVSXA62kPW9BibDbfEJ48hY40
-	 oEm8lAfm58nQhOLNBAr7gvXGvP4uDZeMmkbU5BEdDH3dcPA1MPm+iPIx0mj8wfKuVog==
+	t=1796836976;
+	b=I1/cX+nK4Z9E7gVDPqaNViJrA3HA3dPCpMO8FwKq5Y1AGHMypwQ/jlQU3Gq+h+v7G3o9
+	 R5D89TIHM27nAkRCJeW0icQ1eoRdKe5uZDbyYTkgTE05WcSQAaxJqHFvjYWk9tf9wCSrN
+	 cWFPCd2nGJNKeTZVCii8jdoR/UMwre9JAQKAmNsjc4pEr8RMang+xlMxcVdaB0KG9ZpcH
+	 WWiNqE/g9fLk6xAVBA8pint8kYjcsCxLf8BQhPbJ72uXiHNjdpXwrDZ3dKiLwGiw+Asi4
+	 C8G0oHFBXaRKwLhoHazfuXLudxAAzg1FYVIq/fO9KlH5d4k8LL/5wZKb5YJAUCXlkpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836976;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=0q2mf4cbzAtq64WQzaNoUq86NHx9ckVYnozjYulM1FE=;
-	b=fiBdhUVXxuRwLQprpq9Eyj/0lBgHFnupUerX6+kYrj9kBQfyuC74aLhNJA3+laJ97FbU
-	 yzMVdgtPO7H78K0+PkAwr7PeW1wpC6lL0ZOROy7wJmZCveKn6CFUA+TzY4h9qVVak426D
-	 U5HIjAkLw9VUs39c5xyHL86f7FYDLSjR6eilCMumT1eDzwQuAUVo1kID5SPwWRGKini/4
-	 4yvvWWOVQITkFguy98B7tXLjExI2gTrVSJGldqZq1y2VtyJny7S0f0XyKeDnESgj2Zs00
-	 qLHoSh/lcY06c41wQInfaxrl0fltk91WqUz/Hb7XKZlOjUh23595pXnIszX58xr8ANA==
+	bh=6kIFwk6PFCW56kzF2W3Mt/TqGSmihLH5oxOILlCiU3k=;
+	b=0qwNIX2bov188+1qhqGB3pZ7JyKqvaPTMNTFQM9oEoBVwYK0Nt4MMHATClGIk2O/Ug0t
+	 KlYArkZXfhOL2kSHkswlnmRzZ5BDS1YSE+zVVhuXpdQ2Dqu8VTreQmJA8LKnbySBVvzL5
+	 G1EDArtK+xefxpljJ52cSPEBo6cIB6tgVFOMYRbCkzB2Pdjm2tbrmV1loD5Cj8caEUbYy
+	 voXWrvHxv4kVB0biHrDbXN6TTTIoKU086kgZtcRrgC0xV/XzZzi+uamvGZ2wI7kwnE647
+	 CHrAVJKu7DCJA7MlUiokFREEgSBG82PvkMWExXmxWOyYFNwN5OjXYZO/E1SNXTofVMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=soQCFz9I;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=k5slr8av;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B801606A335;
-	Wed,  9 Dec 2026 17:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743A7606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=soQCFz9I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695631F0092B;
-	Wed,  9 Dec 2026 17:22:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=k5slr8av
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8671F0092B;
+	Wed,  9 Dec 2026 17:22:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836969;
-	bh=0q2mf4cbzAtq64WQzaNoUq86NHx9ckVYnozjYulM1FE=;
+	d=linux-foundation.org; s=korg; t=1796836976;
+	bh=6kIFwk6PFCW56kzF2W3Mt/TqGSmihLH5oxOILlCiU3k=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=soQCFz9Ihqcz1YU1x68odM+cbD68I20JKUsuVw50IFAkqYNp/DqExBg2oyAogmvTS
-	 4iHIh7kKOxP/5pl7k/d5JLcnaYWjLMBZ+ZW/xZgkmgim+cAV29mbuAQ/Qt+6d0Xb22
-	 L1okTdhLaBAL36jDatCwGdhJ064iv6F6wAfE4Yfk=
-Date: Wed, 09 Dec 2026 09:22:48 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
-	manfred@colorfullife.com,dave@stgolabs.net,1075151112@qq.com,
+	b=k5slr8avKGi11DzKzZIxDsZnvHR81BYm+JmzkGu5zvyPIgSI1RWfdV5y69emvhHSt
+	 jHJKPGDmZrhMrKNoBc5/W6ydNjQjJES/vzV/3FLlOsoUp1BAAHEKOYd+MZgzO6tFjX
+	 0EhM1dkzZn67ZLxZhRnRZPOPcxLl8IWBdREJo55Q=
+Date: Wed, 09 Dec 2026 09:22:55 -0800
+To: mm-commits@vger.kernel.org,balbirs@nvidia.com,brads@mainlining.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <tencent_0D48FFD2E604EA5FED532748CCAAD5139905@qq.com>
-References: <tencent_0D48FFD2E604EA5FED532748CCAAD5139905@qq.com>
-Subject: [merged mm-nonmm-stable] ipc-mqueue-reject-negative-queues_max-values.patch removed from -mm tree
-Message-Id: <20261209172249.695631F0092B@smtp.kernel.org>
+In-Reply-To: <20261101005743.3022780-1-brads@mainlining.org>
+References: <20261101005743.3022780-1-brads@mainlining.org>
+Subject: [merged mm-nonmm-stable] taskstats-use-nla_put_u32-in-mk_reply.patch removed from -mm tree
+Message-Id: <20261209172255.EB8671F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,62 +55,55 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ipc: mqueue: reject negative queues_max values
+     Subject: taskstats: use nla_put_u32() in mk_reply()
 has been removed from the -mm tree.  Its filename was
-     ipc-mqueue-reject-negative-queues_max-values.patch
+     taskstats-use-nla_put_u32-in-mk_reply.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Yingjie Wang <1075151112@qq.com>
-Subject: ipc: mqueue: reject negative queues_max values
-Date: Wed, 26 Aug 2026 14:10:40 +0800
+From: Bradley Morgan <brads@mainlining.org>
+Subject: taskstats: use nla_put_u32() in mk_reply()
+Date: Sun, 01 Nov 2026 00:57:40 +0000
 
-fs.mqueue.queues_max is documented as the maximum number of POSIX message
-queues.  Its sysctl entry uses proc_dointvec, but its backing field,
-ipc_namespace::mq_queues_max, is unsigned int.
+Patch series "taskstats: four more tidy-ups in the genl path".
 
-Consequently, writing -1 is accepted and reads back as -1, while the
-stored bit pattern is UINT_MAX.  The admission check in do_mq_open() then
-permits an effectively unbounded number of queues for callers without
-CAP_SYS_RESOURCE, rather than enforcing the configured maximum.
+Four small cleanups from reading kernel/taskstats.c again.  No functional
 
-Use proc_dointvec_minmax with a zero lower bound.  This rejects negative
-input while retaining the previously accepted nonnegative signed-int
-range, including zero.
 
-The issue was reproduced on 6.12.80 and 6.12.105.  With queues_max=1, an
-unprivileged workload could create one of three requested queues and the
-rest failed with ENOSPC.  With queues_max=-1, all three creations
-succeeded.  After this change, writing -1 fails with EINVAL, and the
-finite and zero-value controls retain their prior behavior.
+This patch (of 4):
 
-Link: https://patch.msgid.link/tencent_0D48FFD2E604EA5FED532748CCAAD5139905@qq.com
-Fixes: bdc8e5f85f9a ("namespaces: mqueue namespace: adapt sysctl")
-Signed-off-by: Yingjie Wang <1075151112@qq.com>
+mk_reply() open codes a u32 attribute, nla_put() with sizeof(pid) and
+&pid fed to it by hand.  nla_put_u32() is those same three arguments
+already collapsed, and it is what the readers of this attribute use.
+The helper returns 0 or a negative error, so the bare if() catches
+exactly what the < 0 comparison caught.
+
+No functional change.
+
+Link: https://lore.kernel.org/20261101005616.3022705-1-brads@mainlining.org
+Link: https://patch.msgid.link/20261101005743.3022780-1-brads@mainlining.org
+Signed-off-by: Bradley Morgan <brads@mainlining.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Manfred Spraul <manfred@colorfullife.com>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: <stable@vger.kernel.org>
+Reviewed-by: Balbir Singh <balbirs@nvidia.com>
 
- ipc/mq_sysctl.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ kernel/taskstats.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/ipc/mq_sysctl.c~ipc-mqueue-reject-negative-queues_max-values
-+++ a/ipc/mq_sysctl.c
-@@ -26,7 +26,8 @@ static const struct ctl_table mq_sysctls
- 		.data		= &init_ipc_ns.mq_queues_max,
- 		.maxlen		= sizeof(int),
- 		.mode		= 0644,
--		.proc_handler	= proc_dointvec,
-+		.proc_handler	= proc_dointvec_minmax,
-+		.extra1		= SYSCTL_ZERO,
- 	},
- 	{
- 		.procname	= "msg_max",
+--- a/kernel/taskstats.c~taskstats-use-nla_put_u32-in-mk_reply
++++ a/kernel/taskstats.c
+@@ -386,7 +386,7 @@ static struct taskstats *mk_reply(struct
+ 	if (!na)
+ 		goto err;
+ 
+-	if (nla_put(skb, type, sizeof(pid), &pid) < 0) {
++	if (nla_put_u32(skb, type, pid)) {
+ 		nla_nest_cancel(skb, na);
+ 		goto err;
+ 	}
 _
 
-Patches currently in -mm which might be from 1075151112@qq.com are
+Patches currently in -mm which might be from brads@mainlining.org are
 
 
