@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837052;
-	b=tV5xNF2niFUyxlmQMCoE6jA6ifnlZOflrckMeHil6Z2zpEKEEDhP68cBUW2hCz4RASJM
-	 6S+J1xO23ku72ZwyVqINWYzUtNDZFmfD4dmejJVQfBW+Y9xr2YupERhJMtCoWzOdxrIjY
-	 m2NJaRoQSlRpj08v/9mUjj8uhps8RLCGEomf86tNVPZY0M1zIyv0DwllUw4qPBj35WoyI
-	 61jUABaMSwLhUK76EiypaKAH/n9wANZADJos3sHBz8ZQlQDtAo571N8bUGPE8OYC2tgGd
-	 NJDVoOX5g31kCm/nK0cShdo0+qx2G0ACs5mt+7jO5Cb1G4n35l8Eokh6Pa6NH980myA==
+	t=1796837053;
+	b=akGiCnEHfwrKUNqtMlnXuiwOjI53lXw3A5r1i8DzVS6GiUcPTQ14YIw4nZY3/hc0fZD6
+	 kBFM6j27WujuXjuUQ9q7B+2h7ZUUd9OGGqrC4KFtqeOYSBey2Izw0+fFOpOfOjvH/PhJR
+	 8f83FgD7ooU0DVZOOvvSNtt+CZDcjlE1sk/OAYprOu5suSPoTuW7ZNX7A+UQFCObf7tOW
+	 qTRbux0PP0Rxs48OGTaBxBvOJOOrqldZ9hXSxFdio3zNPY86rqADYHbN/2qH+45SBMKbB
+	 zzfPgyE1iLz6ebq0O+giYZxgQcOToZrPtGyNO94U9fUKY9Dw8+HMypMGSp7JyxYV1QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837053;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=9bD4AXYCT29uwGPOCY5G6JRtwzhggV3PaYNqvU3Uzlg=;
-	b=x99WZ4IKJDD/rYMaNMT84ZD1+burtOKXEQCGEaEQ1l/ycnXPU9aB7OxD4e/Es2ego4tB
-	 2H+S3YlC8obOy6+VzxvbVwiuP/5XwRSuprP8/UOHGlhb6enRNZmIh+4w3MLnc7I14GRb6
-	 0VSWAEnBogt3W/wEYrUnrntm8ve9CZvIiL35fOOJjpUM15Xl8/F5+YZeas7DrJNKe9jsP
-	 22L62sJA59xX1E5ZfaSTrF+uXABLTLpdh0wO5fqDQOOEXk/e+ExRsTjsLg70SRjIJbT4q
-	 hmZxfPBul4tsTsBNyD8wCZtQjYa0O/GgciU0ceq/iN8SnrZDzBy7wrH8W8qiF0qM7dg==
+	bh=mlVjpL4ns9d9ZaiFcKq4uDNqqd7ed/VKun44mapplGM=;
+	b=a8cwxBjYHlI/I3SxeHlyvzmpBBE6lv3kJPS7xVE8Ma24VzfuZ6/uYBc8T/VyxEgfTNwr
+	 wOQPDxjlulF8CmllaZ9DwNoO19OSt69yaT7X/p722FJe+2AtsmI2YApYJquREiNUWO7+z
+	 BzcjP3XmG6tUjWyZ4cCSQhX+USI04nWDMnSOZ5l1s4TpCh9B/hKOPoANDNDaYO/ktQuTV
+	 ep8vqfJeOOINe5Wo8OS0DqVev8CpYmjhNdASzP/MKx+aw0NreZd4ISfLrwPVwqKOlzG5b
+	 Hyyvjd4phwEjqIV8COQggeWnVO1D16Y4QzMj4/Wg8XupAOiFStAP9B4Qe98NcUL6Gsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qGGMHsUI;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CGHN8Zpe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94150606A338
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:24:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA912606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qGGMHsUI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6025A1F0092B;
-	Wed,  9 Dec 2026 17:24:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CGHN8Zpe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A61AC1F00936;
+	Wed,  9 Dec 2026 17:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796837052;
-	bh=9bD4AXYCT29uwGPOCY5G6JRtwzhggV3PaYNqvU3Uzlg=;
+	d=linux-foundation.org; s=korg; t=1796837053;
+	bh=mlVjpL4ns9d9ZaiFcKq4uDNqqd7ed/VKun44mapplGM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=qGGMHsUI1i/D9+pjvalNHI4wYcXZYT6Qp6SjR6XDDiShUkGiKCvS1uRxj5Ag1JPEg
-	 2oOiylldWmiiA4ldgmQQR9tVGgpJBB1TTRxGy2M++/TBd4J2hcK6tsXJrNtwjM2u8n
-	 tAVVkzAHkFzVpgndutwk5ICPONd5Fmrd6nZq+kpw=
-Date: Wed, 09 Dec 2026 09:24:11 -0800
-To: mm-commits@vger.kernel.org,
-	syzbot+c73ff6790f3d6c635abc@syzkaller.appspotmail.com,mark@fasheh.com,
-	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
-	a.p.zijlstra@chello.nl,847807867@qq.com,akpm@linux-foundation.org
+	b=CGHN8ZpenjHb7pms8Ool1mws6UYjM2zZMZAZm3I5E0iZCjd/uuZAfXM23fBaFtxkF
+	 p0tb72Mgr/de4cwR97KY1JrMwtKgYjrKOvtHGBfyCkoggT2CwOv/JZjCN3l3ooSM3b
+	 h547sX6vdm3T95HQ9eAmQDNbNJqGJA+kZrDbLUJI=
+Date: Wed, 09 Dec 2026 09:24:13 -0800
+To: mm-commits@vger.kernel.org,phillip@squashfs.org.uk,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <tencent_DEBEB3490E975A2C62C2D7DD573A9A254F05@qq.com>
-References: <tencent_DEBEB3490E975A2C62C2D7DD573A9A254F05@qq.com>
-Subject: [merged mm-nonmm-stable] ocfs2-fix-lockdep-class-of-newly-created-directories.patch removed from -mm tree
-Message-Id: <20261209172412.6025A1F0092B@smtp.kernel.org>
+In-Reply-To: <20261125014737.347231-2-phillip@squashfs.org.uk>
+References: <20261125014737.347231-2-phillip@squashfs.org.uk>
+Subject: [merged mm-nonmm-stable] squashfs-convert-squashfs_compressed_-to-inline-functions.patch removed from -mm tree
+Message-Id: <20261209172413.A61AC1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,102 +55,248 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: fix lockdep class of newly created directories
+     Subject: Squashfs: convert SQUASHFS_COMPRESSED_* to inline functions
 has been removed from the -mm tree.  Its filename was
-     ocfs2-fix-lockdep-class-of-newly-created-directories.patch
+     squashfs-convert-squashfs_compressed_-to-inline-functions.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Shuai Liu <847807867@qq.com>
-Subject: ocfs2: fix lockdep class of newly created directories
-Date: Tue, 10 Nov 2026 09:45:06 +0800
+From: Phillip Lougher <phillip@squashfs.org.uk>
+Subject: Squashfs: convert SQUASHFS_COMPRESSED_* to inline functions
+Date: Wed, 25 Nov 2026 01:47:15 +0000
 
-Directories and regular files use different lockdep classes for i_rwsem
-(i_mutex_dir_key vs i_mutex_key) so that lockdep can verify the documented
-locking order "parent[2] -> child -> normal" without spurious class-level
-cycles: e.g.  cross-directory rename takes I_MUTEX_CHILD on the source
-directory followed by an unclassed I_MUTEX_NORMAL on the target inode,
-while other paths take I_MUTEX_NORMAL on a file before touching a
-child-class inode.
+Patch series "Squashfs: fix a lot of AI issues and AI style issues", v4.
 
-Since commit 14358e6ddaed ("lockdep: annotate dir vs file i_mutex"), this
-split is applied in unlock_new_inode(), which relies on the inode being
-created with I_NEW set.  ocfs2 creates inodes through new_inode() (no
-I_NEW) and instantiates them with a plain d_instantiate(), so
-lockdep_annotate_inode_mutex_key() never runs on this path.  Every
-directory created after mount therefore keeps the plain i_mutex_key class
-for its whole lifetime, breaking the dir/file class separation that the
-VFS locking order relies on.
+Note: this is an intermediary patch-set, and not the final patch-set.
+It is intended to see if the issues Sashiko AI reported on the V3 patch-
+set have been dealt with in a way that stops the AI from complaining.
 
-With such a directory the class-level chain
+If that has been achieved then the next step will be to deal wih
+additional issues raised by other AIs, and which could cause Sashiko to
+start complaining again.
 
-  i_mutex_key/I_MUTEX_NORMAL -> i_mutex_key/I_MUTEX_CHILD
+This is not so much see androids fighting but see androids conflicting
+which is much more boring.  Your understanding is appreciated.
 
-recorded by the reflink path (ocfs2_vfs_reflink() locks the source inode,
-then __ocfs2_reflink() takes I_MUTEX_CHILD on the orphan inode) collides
-with the chain
+This large patch-set is inspired by the recent spate of AI generated
+code reports.  Four of the patches directly fix AI reported issues, and
+the rest have been found manually by a read-through and testing of the
+code.
 
-  i_mutex_key/I_MUTEX_CHILD -> i_mutex_key
+In all cases (except patches 1 - 8, 18 - 20) the patches deal with
+over-sights relating to variable overflow, arithmetic overflow, variable
+signedness or just lack of sanity checking of data read from disk.
+These can cause the code to fail, and which could be used as a potential
+exploit.
 
-recorded by vfs_rename() when renaming a directory onto an existing
-file, and lockdep reports a "possible deadlock in vfs_rename":
+Patches 18, 19, and 20 fix potential excessive memory use exploits.  The
+code in question was written in the early days when Squashfs filesystems
+were small, but with very large filesystems it could try to allocate
+memory in excess of 4 MiB, and up to 64 MiB.
 
-  syz-executor105/5623 is trying to acquire lock:
-  ffff8880767009a0 (&sb->s_type->i_mutex_key#18){+.+.}-{4:4}, at: vfs_rename+0x6e3
-  but task is already holding lock:
-  ffff8880764ff9a0 (&sb->s_type->i_mutex_key#18/2){+.+.}-{4:4}, at: vfs_rename+0x64d
+The patches can be broken down as follows:
 
-  Chain exists of:
-    &sb->s_type->i_mutex_key#18 --> &oi->ip_alloc_sem --> &sb->s_type->i_mutex_key#18/2
+Patches 1 - 6 are preparatory patches.  They convert old fashioned
+#define macros into inline functions.  These being typed make widths and
+signedness explicit, and allow additional checking to be added in later
+patches.
 
-Fix it by calling lockdep_annotate_inode_mutex_key() in
-ocfs2_get_init_inode() right after the final mode is established, before
-the inode can be found or locked by anyone else.  This is the same
-treatment shmem got (commit b45d71fb89ab8adf, "mm: shmem.c: Correctly
-annotate new inodes for lockdep"), following the hugetlbfs pattern of
-annotating right after new inode creation.  Freshly created ocfs2
-directories are now properly separated from files in lockdep and the
-rename vs reflink cycle disappears.
+Patch 7 fixes an incorrect offset value in TRACE statements in
+squashfs_read_inode().  This was new to the v2 patch-set.
 
-The C reproducer from syzbot (mount ocfs2 image, OCFS2_IOC_REFLINK, mkdir
-two directories, rename a directory onto the reflinked file) hits the
-lockdep warning on every run without the fix and runs cleanly with it.
+Patch 8 was new to the v3 patch-set.  The patch is an attempt to stop
+Sashiko from getting stuck in logical contradictions when some
+sanity checks are introduced later.
 
-Link: https://patch.msgid.link/tencent_DEBEB3490E975A2C62C2D7DD573A9A254F05@qq.com
-Fixes: 14358e6ddaed ("lockdep: annotate dir vs file i_mutex")
-Signed-off-by: Shuai Liu <847807867@qq.com>
+Patches 9 - 17 fix various issues relating to variable overflow,
+arithmetic overflow and add additional sanity checking to prevent these
+issues from occurring.
+
+Patches 18 - 20 remove the excessive allocation of memory by introducing
+caches, which limit the maximum usage to 4 pages.
+
+Patches 21 - 22 were new to the v2 patch-set.  They deal with some
+issues Sashiko reported in the original patch-set.
+
+Patch 23 was also new to the v2 patch-set.  It adds an additional belts
+and braces sanity check.
+
+Patches 9 - 21 have reproducers which show how the existing code faults
+can be exploited, in some cases which can allow a Squashfs filesystem
+to be tampered with to make files readable by unprivileged users.
+
+
+This patch (of 23):
+
+Convert old fashioned #define macros into inline functions.  This has
+the following improvements:
+
+1. Inline functions are typed, which makes the width and signedness of
+   input and outputs explicit, which reduces errors.
+
+2. The inline functions enable more sanity checking to be added in
+   later commits.
+
+3. Inline functions are easier to read than #define macros, which
+   improves code comprehension.
+
+Link: https://lore.kernel.org/20261125014737.347231-1-phillip@squashfs.org.uk
+Link: https://patch.msgid.link/20261125014737.347231-2-phillip@squashfs.org.uk
+Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+c73ff6790f3d6c635abc@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=c73ff6790f3d6c635abc
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Peter Zijlstra <a.p.zijlstra@chello.nl>
 
- fs/ocfs2/namei.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ fs/squashfs/block.c            |   11 +++++----
+ fs/squashfs/cache.c            |    1 
+ fs/squashfs/file.c             |    3 +-
+ fs/squashfs/squashfs_fs.h      |   17 ---------------
+ fs/squashfs/squashfs_helpers.h |   35 +++++++++++++++++++++++++++++++
+ 5 files changed, 44 insertions(+), 23 deletions(-)
 
---- a/fs/ocfs2/namei.c~ocfs2-fix-lockdep-class-of-newly-created-directories
-+++ a/fs/ocfs2/namei.c
-@@ -203,6 +203,13 @@ static struct inode *ocfs2_get_init_inod
- 		set_nlink(inode, 2);
- 	mode = mode_strip_sgid(&nop_mnt_idmap, dir, mode);
- 	inode_init_owner(&nop_mnt_idmap, inode, dir, mode);
-+	/*
-+	 * This inode never goes through unlock_new_inode() (there is no
-+	 * I_NEW state on this path), so the directory vs file lockdep
-+	 * class split for i_rwsem has to be done here, before the inode
-+	 * becomes visible to anybody else.
-+	 */
-+	lockdep_annotate_inode_mutex_key(inode);
- 	status = dquot_initialize(inode);
- 	if (status) {
- 		iput(inode);
+--- a/fs/squashfs/block.c~squashfs-convert-squashfs_compressed_-to-inline-functions
++++ a/fs/squashfs/block.c
+@@ -23,6 +23,7 @@
+ 
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "decompressor.h"
+ #include "page_actor.h"
+@@ -292,7 +293,7 @@ int squashfs_read_data(struct super_bloc
+ {
+ 	struct squashfs_sb_info *msblk = sb->s_fs_info;
+ 	struct bio *bio = NULL;
+-	int compressed;
++	bool compressed;
+ 	int res;
+ 	int offset;
+ 
+@@ -300,8 +301,8 @@ int squashfs_read_data(struct super_bloc
+ 		/*
+ 		 * Datablock.
+ 		 */
+-		compressed = SQUASHFS_COMPRESSED_BLOCK(length);
+-		length = SQUASHFS_COMPRESSED_SIZE_BLOCK(length);
++		compressed = squashfs_compressed_block(length);
++		length = squashfs_compressed_size_block(length);
+ 		TRACE("Block @ 0x%llx, %scompressed size %d, src size %d\n",
+ 			index, compressed ? "" : "un", length, output->length);
+ 	} else {
+@@ -341,8 +342,8 @@ int squashfs_read_data(struct super_bloc
+ 		bio_uninit(bio);
+ 		kfree(bio);
+ 
+-		compressed = SQUASHFS_COMPRESSED(length);
+-		length = SQUASHFS_COMPRESSED_SIZE(length);
++		compressed = squashfs_compressed(length);
++		length = squashfs_compressed_size(length);
+ 		index += 2;
+ 
+ 		TRACE("Block @ 0x%llx, %scompressed size %d\n", index - 2,
+--- a/fs/squashfs/cache.c~squashfs-convert-squashfs_compressed_-to-inline-functions
++++ a/fs/squashfs/cache.c
+@@ -42,6 +42,7 @@
+ 
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "page_actor.h"
+ 
+--- a/fs/squashfs/file.c~squashfs-convert-squashfs_compressed_-to-inline-functions
++++ a/fs/squashfs/file.c
+@@ -39,6 +39,7 @@
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
+ #include "squashfs_fs_i.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "page_actor.h"
+ 
+@@ -188,7 +189,7 @@ static long long read_indexes(struct sup
+ 				err = size;
+ 				goto failure;
+ 			}
+-			block += SQUASHFS_COMPRESSED_SIZE_BLOCK(size);
++			block += squashfs_compressed_size_block(size);
+ 		}
+ 		n -= blocks;
+ 	}
+--- a/fs/squashfs/squashfs_fs.h~squashfs-convert-squashfs_compressed_-to-inline-functions
++++ a/fs/squashfs/squashfs_fs.h
+@@ -101,22 +101,6 @@
+ #define SQUASHFS_XATTR_VALUE_OOL        256
+ #define SQUASHFS_XATTR_PREFIX_MASK      0xff
+ 
+-/* Flag whether block is compressed or uncompressed, bit is set if block is
+- * uncompressed */
+-#define SQUASHFS_COMPRESSED_BIT		(1 << 15)
+-
+-#define SQUASHFS_COMPRESSED_SIZE(B)	(((B) & ~SQUASHFS_COMPRESSED_BIT) ? \
+-		(B) & ~SQUASHFS_COMPRESSED_BIT :  SQUASHFS_COMPRESSED_BIT)
+-
+-#define SQUASHFS_COMPRESSED(B)		(!((B) & SQUASHFS_COMPRESSED_BIT))
+-
+-#define SQUASHFS_COMPRESSED_BIT_BLOCK	(1 << 24)
+-
+-#define SQUASHFS_COMPRESSED_SIZE_BLOCK(B)	((B) & \
+-						~SQUASHFS_COMPRESSED_BIT_BLOCK)
+-
+-#define SQUASHFS_COMPRESSED_BLOCK(B)	(!((B) & SQUASHFS_COMPRESSED_BIT_BLOCK))
+-
+ static inline int squashfs_block_size(__le32 raw)
+ {
+ 	u32 size = le32_to_cpu(raw);
+@@ -449,5 +433,4 @@ struct squashfs_xattr_id_table {
+ 	__le32			xattr_ids;
+ 	__le32			unused;
+ };
+-
+ #endif
+diff --git a/fs/squashfs/squashfs_helpers.h a/fs/squashfs/squashfs_helpers.h
+new file mode 100644
+--- /dev/null
++++ a/fs/squashfs/squashfs_helpers.h
+@@ -0,0 +1,35 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef SQUASHFS_HELPERS_H
++#define SQUASHFS_HELPERS_H
++/*
++ * Copyright (c) 2026
++ * Phillip Lougher <phillip@squashfs.org.uk>
++ */
++
++/* Flag whether block is compressed or uncompressed, bit is set if block is
++ * uncompressed
++ */
++#define SQUASHFS_COMPRESSED_BIT		(1 << 15)
++
++static inline s16 squashfs_compressed_size(s16 size)
++{
++	return size & ~SQUASHFS_COMPRESSED_BIT;
++}
++
++static inline bool squashfs_compressed(s16 size)
++{
++	return (size & SQUASHFS_COMPRESSED_BIT) == 0;
++}
++
++#define SQUASHFS_COMPRESSED_BIT_BLOCK		(1 << 24)
++
++static inline s32 squashfs_compressed_size_block(s32 size)
++{
++	return size & ~SQUASHFS_COMPRESSED_BIT_BLOCK;
++}
++
++static inline bool squashfs_compressed_block(s32 size)
++{
++	return (size & SQUASHFS_COMPRESSED_BIT_BLOCK) == 0;
++}
++#endif
 _
 
-Patches currently in -mm which might be from 847807867@qq.com are
+Patches currently in -mm which might be from phillip@squashfs.org.uk are
 
 
