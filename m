@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795115;
-	b=DX0jX/oj7YLgq4lxZhOMZtSuDIsjHACmtELJB6VtFbtNlopKc4rzf9CA5tj8yrX4vEdH
-	 4w7yMZr1EQfKdY1ctg0zh8ApXlo5nByA4mU04i+cZy7nwy8nl0LNp72JPCLnK7GCVC/4b
-	 rsNf+fKtiJuNxFR0stQYYUWcSYuH14j/GltgysmJVJa3Ih9FjNgr/D/G/4FH4eQZ/k/3r
-	 SDPIE5d7LsDjvHvRN8W1+1saUZOX88kDooGokmpDInb4KdtZeh3EOKX3g4Bp7EZxAzjee
-	 Aedi5ytpH/PUOnj8YKkqAg0va0OCC1NSIy+3P+1wELOV8UJETZdgTzpNXjZid3/QzAQ==
+	t=1796795116;
+	b=Dd+Zofq0ik7CCwTMhrt6McP+OTAKzzohR01/SLDHdS20+KSZYIsoRmdCOEyCkVMx05XI
+	 jJIEWJgw2l6m0s8BUAvhOJU8kwQowt/DPNiluKNm/2/xk55jzCIesJfwnvMtxbxWhLIBR
+	 3MnXpijxn146JU0RRN7Uje5a0jKv56FnhiquGUHu5LBJCUsGRtu0BAsJ9+sdAEnaQwUeE
+	 SNK8xv9Bl1vatKp5wFEZkq/XDOzlZIWUqfzDtimOgqTYuWVJtIw8pL6boaWytO3nxU85P
+	 yCZhXMS4OMhgbQeN+fnNhPNmaq91cdH1lMP1dkjXtpi67Cwys7HSa/w6W87rOx2HSVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795116;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=LgZrZe0CYgAP8m+Xj3gho8a150L64c6DbBgcwCvbRYM=;
-	b=kmWU32kQR191zTvpuiHt7kY6+PRCdtzCfvyfg4SMqnRTWxH7+OXevlHEjhy6q/vh3iS+
-	 y9OH4F5aqaj9Mt+fhwFNZIb8lo2jL2Nc/WwXQ0E0UlNkg9j6Zr0FYskTb9swMxyjFiiLL
-	 29kXRa2NlRzHPRDMQv1Y9v1ePpdSESyYCVzj3YkffsPikKO1l/KQaCWC3K77jC3Ynp/mo
-	 GtTnIoSTOhdsz6238/hOZFUrFIG1fYEDUrwdwWJzCdmGTnAFk1kgwpjswB5Hs1A0w7I/F
-	 LG8OyYAH4FFAJeOZ35W753YnqPw5EJYZm0VJnNwaMz7GHRTOxiOURQ0m66NkBA/Lr0w==
+	bh=CKAQFItNNkbIdOEfsL0j6t9Ev7RXkmRV3MfNwDrAH44=;
+	b=C7zxLPWhYC5NlRtxImLZXpLSZRcrPggTVwfhz+kz86SSNQMVLNnqEjhF8feyGuTH9Aks
+	 Ip2qwGNcjy5osxs4u0FtlHsVArcK0pB2tit4WiTpk+gWxGd7yogshEGk1AlcMsXwPbWCj
+	 N1xL4anZtYsAqJF6hGEocYvasG0WFNLzSlljl1P4a9Eucb/DomvJ+LWyEO0FCkK7aMGGn
+	 RoE2+jg3xDlj2/OUeTNOzWjxzc5gTNEqeHUXjV7y6uXnawJajJ4/sTOyyF3iGo8iEE/I/
+	 AHmDdwJGgyOdAOaCcmvDFNvGgdW+YZmPnwK5i31rbW+cx646k9QQPhOC0hFNThjMmsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=O1OzLwd3;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LiLSnGTi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0EFC606A320
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910B0606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=O1OzLwd3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8A431F00936;
-	Wed,  9 Dec 2026 05:45:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LiLSnGTi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604BB1F0092B;
+	Wed,  9 Dec 2026 05:45:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795114;
-	bh=LgZrZe0CYgAP8m+Xj3gho8a150L64c6DbBgcwCvbRYM=;
+	d=linux-foundation.org; s=korg; t=1796795116;
+	bh=CKAQFItNNkbIdOEfsL0j6t9Ev7RXkmRV3MfNwDrAH44=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=O1OzLwd3ZBdWXWDdBkQ68tFjv3pDbZQ1k0yXA+GryLmTpqoQ15aKRCRp/GlZW0Ezv
-	 s/EB/BOUZBWBWaaM3QOn5sajCii08srZdLBthJXwcxdPZxgEsuvGSPli9hDS5Ogyy+
-	 /YqQ0pz+MY67SB+gHt8Xh8M1qqnQg6PbsskffJwA=
-Date: Tue, 08 Dec 2026 21:45:14 -0800
+	b=LiLSnGTip/fp3eyFu2Z+OcxJCXPlbM028rETAKmkgt+bk/9nAzLi/KjB5TlMI33t0
+	 H8fZxHq8fQoNLR6zz6bLFsSiiqcDJWJFWB6Py11uQenoyYqFtG+HDYjovPUnOcQkQ8
+	 AsHpsYrdJE9iX3w515wJWJfGFmPQL+uh+wO0Fk8c=
+Date: Tue, 08 Dec 2026 21:45:15 -0800
 To: mm-commits@vger.kernel.org,xueyuan.chen21@gmail.com,will@kernel.org,
 	urezki@gmail.com,ryan.roberts@arm.com,rppt@kernel.org,npiggin@gmail.com,
 	mpe@ellerman.id.au,maddy@linux.ibm.com,leo.yan@arm.com,
-	jiangwenxiaomi@gmail.com,jiangwen6@xiaomi.com,dev.jain@arm.com,
-	david@kernel.org,chleroy@kernel.org,catalin.marinas@arm.com,
-	anshuman.khandual@arm.com,andrew+kernel@donnellan.id.au,baohua@kernel.org,
+	jiangwenxiaomi@gmail.com,dev.jain@arm.com,david@kernel.org,
+	chleroy@kernel.org,catalin.marinas@arm.com,baohua@kernel.org,
+	anshuman.khandual@arm.com,andrew+kernel@donnellan.id.au,jiangwen6@xiaomi.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107134953.748622-8-jiangwenxiaomi@gmail.com>
-References: <20261107134953.748622-8-jiangwenxiaomi@gmail.com>
-Subject: [merged mm-stable] mm-vmalloc-extend-page-table-walk-to-support-larger-page_shift-sizes-and-eliminate-page-table-rewalk.patch removed from -mm tree
-Message-Id: <20261209054514.B8A431F00936@smtp.kernel.org>
+In-Reply-To: <20261107134953.748622-9-jiangwenxiaomi@gmail.com>
+References: <20261107134953.748622-9-jiangwenxiaomi@gmail.com>
+Subject: [merged mm-stable] mm-vmalloc-extract-vm_shift-to-consolidate-mapping-shift-selection.patch removed from -mm tree
+Message-Id: <20261209054516.604BB1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,57 +60,38 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmalloc: extend page table walk to support larger page_shift sizes and eliminate page table rewalk
+     Subject: mm/vmalloc: extract vm_shift() to consolidate mapping shift selection
 has been removed from the -mm tree.  Its filename was
-     mm-vmalloc-extend-page-table-walk-to-support-larger-page_shift-sizes-and-eliminate-page-table-rewalk.patch
+     mm-vmalloc-extract-vm_shift-to-consolidate-mapping-shift-selection.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-Subject: mm/vmalloc: extend page table walk to support larger page_shift sizes and eliminate page table rewalk
-Date: Sat, 07 Nov 2026 21:49:50 +0800
+From: Wen Jiang <jiangwen6@xiaomi.com>
+Subject: mm/vmalloc: extract vm_shift() to consolidate mapping shift selection
+Date: Sat, 07 Nov 2026 21:49:51 +0800
 
-vmap_pages_range_noflush_walk() (formerly vmap_small_pages_range_noflush())
-provides a clean interface by taking struct page **pages and mapping them
-via direct PTE iteration. This avoids the page table rewalk seen when
-using vmap_range_noflush() for page_shift values other than PAGE_SHIFT.
+Extract the vmalloc mapping shift selection from
+__vmalloc_node_range_noprof() into vm_shift(), preparing for reuse by the
+vmap batching path.
 
-Extend it to support larger page_shift values, and add PMD- and
-contiguous-PTE mappings as well.
+No functional change.
 
-Rename it to vmap_pages_range_noflush_walk() since it now handles
-more than just small pages.
-
-For vmalloc() allocations with VM_ALLOW_HUGE_VMAP, we no longer need to
-iterate over pages one by one via vmap_range_noflush(), which would
-otherwise lead to page table rewalk. The code is now unified with the
-PAGE_SHIFT case by simply calling vmap_pages_range_noflush_walk().
-
-The pages array may hold several physically discontiguous chunks that
-are mapped with the same @shift. If the virtual range is not aligned to
-the chunk size, a PMD boundary can split a chunk, and the walk resumes
-in the next PMD in the middle of it. arch_vmap_pte_range_map_size()
-only checks CONT_PTE_SIZE alignment there and could map past the end of
-the chunk, so clamp each PTE-level mapping to the remainder of the
-current chunk.
-
-[jiangwen6@xiaomi.com: use an unsigned long page index in the walker]
-  Link: https://patch.msgid.link/20261111030920.1297625-1-jiangwenxiaomi@gmail.com
-Link: https://patch.msgid.link/20261107134953.748622-8-jiangwenxiaomi@gmail.com
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Link: https://patch.msgid.link/20261107134953.748622-9-jiangwenxiaomi@gmail.com
 Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: Dev Jain <dev.jain@arm.com>
 Tested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
-  Link: https://lore.kernel.org/20261107134953.748622-8-jiangwenxiaomi@gmail.com
+  Link: https://lore.kernel.org/20261107134953.748622-9-jiangwenxiaomi@gmail.com
 Tested-by: Leo Yan <leo.yan@arm.com>
-  Link: https://lore.kernel.org/20261107134953.748622-8-jiangwenxiaomi@gmail.com
-Reviewed-by: Dev Jain <dev.jain@arm.com>
+  Link: https://lore.kernel.org/20261107134953.748622-9-jiangwenxiaomi@gmail.com
 Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Reviewed-by: Dev Jain <dev.jain@arm.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
 Cc: Catalin Marinas <catalin.marinas@arm.com>
 Cc: Will Deacon <will@kernel.org>
+Cc: Barry Song <baohua@kernel.org>
 Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Anshuman Khandual <anshuman.khandual@arm.com>
 Cc: David Hildenbrand <david@kernel.org>
@@ -122,204 +103,41 @@ Cc: Nicholas Piggin <npiggin@gmail.com>
 Cc: Andrew Donnellan <andrew+kernel@donnellan.id.au>
 Cc: Wen Jiang <jiangwenxiaomi@gmail.com>
 
- mm/vmalloc.c |   98 +++++++++++++++++++++++++++++--------------------
- 1 file changed, 59 insertions(+), 39 deletions(-)
+ mm/vmalloc.c |   14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
---- a/mm/vmalloc.c~mm-vmalloc-extend-page-table-walk-to-support-larger-page_shift-sizes-and-eliminate-page-table-rewalk
+--- a/mm/vmalloc.c~mm-vmalloc-extract-vm_shift-to-consolidate-mapping-shift-selection
 +++ a/mm/vmalloc.c
-@@ -557,9 +557,12 @@ void vunmap_range(unsigned long addr, un
+@@ -3617,6 +3617,14 @@ void vunmap(const void *addr)
  }
+ EXPORT_SYMBOL(vunmap);
  
- static int vmap_pages_pte_range(pmd_t *pmd, unsigned long addr,
--		unsigned long end, pgprot_t prot, struct page **pages, int *nr,
--		pgtbl_mod_mask *mask)
-+		unsigned long end, pgprot_t prot, struct page **pages,
-+		unsigned long *nr, pgtbl_mod_mask *mask, unsigned int shift)
- {
-+	const unsigned long chunk_pages = 1UL << (shift - PAGE_SHIFT);
-+	unsigned long pfn, size, chunk_end;
-+	unsigned int nr_pages;
- 	int err = 0;
- 	pte_t *pte;
- 
-@@ -590,9 +593,13 @@ static int vmap_pages_pte_range(pmd_t *p
- 			break;
- 		}
- 
--		set_pte_at(&init_mm, addr, pte, mk_pte(page, prot));
--		(*nr)++;
--	} while (pte++, addr += PAGE_SIZE, addr != end);
-+		pfn = page_to_pfn(page);
++static inline unsigned int vm_shift(pgprot_t prot, unsigned long size)
++{
++	if (arch_vmap_pmd_supported(prot) && size >= PMD_SIZE)
++		return PMD_SHIFT;
 +
-+		/* A PMD boundary may split a chunk; never map past its end. */
-+		chunk_end = addr + ((ALIGN(pfn + 1, chunk_pages) - pfn) << PAGE_SHIFT);
-+		size = vmap_set_ptes(pte, addr, min(end, chunk_end), pfn, prot, shift);
-+		nr_pages = PFN_DOWN(size);
-+	} while (pte += nr_pages, *nr += nr_pages, addr += size, addr != end);
- 
- 	lazy_mmu_mode_disable();
- 	*mask |= PGTBL_PTE_MODIFIED;
-@@ -601,67 +608,95 @@ static int vmap_pages_pte_range(pmd_t *p
- }
- 
- static int vmap_pages_pmd_range(pud_t *pud, unsigned long addr,
--		unsigned long end, pgprot_t prot, struct page **pages, int *nr,
--		pgtbl_mod_mask *mask)
-+		unsigned long end, pgprot_t prot, struct page **pages,
-+		unsigned long *nr, pgtbl_mod_mask *mask, unsigned int shift)
- {
- 	pmd_t *pmd;
- 	unsigned long next;
-+	int err;
- 
- 	pmd = pmd_alloc_track(&init_mm, pud, addr, mask);
- 	if (!pmd)
- 		return -ENOMEM;
- 	do {
- 		next = pmd_addr_end(addr, end);
--		if (vmap_pages_pte_range(pmd, addr, next, prot, pages, nr, mask))
--			return -ENOMEM;
++	return arch_vmap_pte_supported_shift(size);
++}
 +
-+		if (shift >= PMD_SHIFT) {
-+			struct page *page = pages[*nr];
-+			phys_addr_t phys_addr;
-+
-+			if (WARN_ON(!page))
-+				return -ENOMEM;
-+			if (WARN_ON(!pfn_valid(page_to_pfn(page))))
-+				return -EINVAL;
-+
-+			phys_addr = page_to_phys(page);
-+
-+			if (vmap_try_huge_pmd(pmd, addr, next, phys_addr, prot, shift)) {
-+				*mask |= PGTBL_PMD_MODIFIED;
-+				*nr += 1U << (PMD_SHIFT - PAGE_SHIFT);
-+				continue;
-+			}
-+		}
-+		err = vmap_pages_pte_range(pmd, addr, next, prot, pages, nr, mask, shift);
-+		if (err)
-+			return err;
- 	} while (pmd++, addr = next, addr != end);
- 	return 0;
- }
+ /**
+  * vmap - map an array of pages into virtually contiguous space
+  * @pages: array of page pointers
+@@ -4136,11 +4144,7 @@ void *__vmalloc_node_range_noprof(unsign
+ 		 * supporting them.
+ 		 */
  
- static int vmap_pages_pud_range(p4d_t *p4d, unsigned long addr,
--		unsigned long end, pgprot_t prot, struct page **pages, int *nr,
--		pgtbl_mod_mask *mask)
-+		unsigned long end, pgprot_t prot, struct page **pages,
-+		unsigned long *nr, pgtbl_mod_mask *mask, unsigned int shift)
- {
- 	pud_t *pud;
- 	unsigned long next;
-+	int err;
- 
- 	pud = pud_alloc_track(&init_mm, p4d, addr, mask);
- 	if (!pud)
- 		return -ENOMEM;
- 	do {
- 		next = pud_addr_end(addr, end);
--		if (vmap_pages_pmd_range(pud, addr, next, prot, pages, nr, mask))
--			return -ENOMEM;
-+		err = vmap_pages_pmd_range(pud, addr, next, prot, pages, nr, mask, shift);
-+		if (err)
-+			return err;
- 	} while (pud++, addr = next, addr != end);
- 	return 0;
- }
- 
- static int vmap_pages_p4d_range(pgd_t *pgd, unsigned long addr,
--		unsigned long end, pgprot_t prot, struct page **pages, int *nr,
--		pgtbl_mod_mask *mask)
-+		unsigned long end, pgprot_t prot, struct page **pages,
-+		unsigned long *nr, pgtbl_mod_mask *mask, unsigned int shift)
- {
- 	p4d_t *p4d;
- 	unsigned long next;
-+	int err;
- 
- 	p4d = p4d_alloc_track(&init_mm, pgd, addr, mask);
- 	if (!p4d)
- 		return -ENOMEM;
- 	do {
- 		next = p4d_addr_end(addr, end);
--		if (vmap_pages_pud_range(p4d, addr, next, prot, pages, nr, mask))
--			return -ENOMEM;
-+		err = vmap_pages_pud_range(p4d, addr, next, prot, pages, nr, mask, shift);
-+		if (err)
-+			return err;
- 	} while (p4d++, addr = next, addr != end);
- 	return 0;
- }
- 
--static int vmap_small_pages_range_noflush(unsigned long addr, unsigned long end,
--		pgprot_t prot, struct page **pages)
-+/*
-+ * It can take an array of pages which are not all contiguous, but it
-+ * may have contiguous chunks, as hinted by @shift.
-+ */
-+static int vmap_pages_range_noflush_walk(unsigned long addr, unsigned long end,
-+		pgprot_t prot, struct page **pages, unsigned int shift)
- {
- 	unsigned long start = addr;
- 	pgd_t *pgd;
- 	unsigned long next;
- 	int err = 0;
--	int nr = 0;
-+	unsigned long nr = 0;
- 	pgtbl_mod_mask mask = 0;
- 
- 	BUG_ON(addr >= end);
-@@ -670,7 +705,7 @@ static int vmap_small_pages_range_noflus
- 		next = pgd_addr_end(addr, end);
- 		if (pgd_bad(*pgd))
- 			mask |= PGTBL_PGD_MODIFIED;
--		err = vmap_pages_p4d_range(pgd, addr, next, prot, pages, &nr, &mask);
-+		err = vmap_pages_p4d_range(pgd, addr, next, prot, pages, &nr, &mask, shift);
- 		if (err)
- 			break;
- 	} while (pgd++, addr = next, addr != end);
-@@ -693,28 +728,13 @@ static int vmap_small_pages_range_noflus
- int __vmap_pages_range_noflush(unsigned long addr, unsigned long end,
- 		pgprot_t prot, struct page **pages, unsigned int page_shift)
- {
--	unsigned int i, nr = (end - addr) >> PAGE_SHIFT;
+-		if (arch_vmap_pmd_supported(prot) && size >= PMD_SIZE)
+-			shift = PMD_SHIFT;
+-		else
+-			shift = arch_vmap_pte_supported_shift(size);
 -
- 	if (WARN_ON_ONCE(page_shift < PAGE_SHIFT))
- 		return -EINVAL;
++		shift = vm_shift(prot, size);
+ 		align = max(original_align, 1UL << shift);
+ 	}
  
--	if (!IS_ENABLED(CONFIG_HAVE_ARCH_HUGE_VMALLOC) ||
--			page_shift == PAGE_SHIFT)
--		return vmap_small_pages_range_noflush(addr, end, prot, pages);
--
--	for (i = 0; i < nr; i += 1U << (page_shift - PAGE_SHIFT)) {
--		int err;
--
--		err = vmap_range_noflush(addr, addr + (1UL << page_shift),
--					page_to_phys(pages[i]), prot,
--					page_shift);
--		if (err)
--			return err;
-+	if (!IS_ENABLED(CONFIG_HAVE_ARCH_HUGE_VMALLOC))
-+		page_shift = PAGE_SHIFT;
- 
--		addr += 1UL << page_shift;
--	}
--
--	return 0;
-+	return vmap_pages_range_noflush_walk(addr, end, prot, pages, page_shift);
- }
- 
- int vmap_pages_range_noflush(unsigned long addr, unsigned long end,
 _
 
-Patches currently in -mm which might be from baohua@kernel.org are
+Patches currently in -mm which might be from jiangwen6@xiaomi.com are
 
-mm-mglru-avoid-placing-rejected-folios-below-populated-gen.patch
-mm-mglru-run-aging-when-one-type-is-drained.patch
-mm-mglru-run-aging-when-one-type-is-drained-fix.patch
-mm-mglru-restrict-eviction-accounting-to-eligible-zones.patch
-mm-mglru-reduce-lru-lock-contention-by-shrinking-folio-batches-in-inc_min_seq.patch
-mm-mglru-make-swappiness=1-file-reclaim-more-aggressive.patch
-mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command-fix.patch
 
