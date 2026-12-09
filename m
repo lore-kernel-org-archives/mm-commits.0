@@ -1,50 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794922;
-	b=brWVh6Qi9lkLEnwE8w5W3hbrEPBYRJEJOo1dNI6UUabQFfLu7EUdLvo76TYu5CdNLrLH
-	 lThc0p+oRaADFfdlhoEuE2ag5M6xnmHzVzW30yQ7LklH/Sqq5iU5hDIHgdSrps7iaHYe8
-	 1Kp0O0HYA22ve+lkPIXuAE792sruoEj+PwrrACzopRJ76RzUtQ+DdCDZIT2SLWDPkzuML
-	 69qx0ZMeIo2zmx7ldgmb69OSp/ioDjfSqpcds4UlnJbO9ldfskU+iLBZUVHvI/2Eqz02t
-	 xAc7KM9m+BqL5RXat2Jxi7tM27lY9+3W+c4yECvfMGkHH1Ype/PmF3KJfWpd/+EwSwA==
+	t=1796794924;
+	b=muQ52Drdsb8fLukM61MmR6SRNGqNE0ETuaGl1NT4zaIXvNRwWV/ba9GJNiUXFSN8DPq6
+	 LJKaq+uy68HejbMzRHRkFT1G4SUDzwz61+tUUkilsuW3ViV/omJM1cOJpNdZ/7CJ5BhD8
+	 HOYyTnCo271ORg5v4RwNl2LZQsN2APXS5MogKyjB58E1u65p1Vv4sRerWpqrxVfDLHA0I
+	 daXozmHETjzd1nRl8PLcL6/j2RZl2iDKR1lMwTC81qWkfve2rehHK3ONE8JkrO+Sg9gTt
+	 lOorZD3DHcsW44V4jBhnQSxHjWGjhITuRRFMs6fJBy8X+FckOhL/WprLKHYexXH5HSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794924;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=nzFGfFyiE1q3MRyKKFuMXXOnJ1vc3AhqA9hJyHYunak=;
-	b=H3/8anZL1KoO6JSFc19lwd2ZbVMuq78IaGjm6uX5eBiRZa/THpV4Fyqu6hNVP+vqyEUr
-	 JZwXtemqDdQu18sHbMrgtQMryrDzoSCJWyDrT0xNxeU8Zc2LVB1u68EPNsE+5WeLpR/iB
-	 7YLz1aFiYClfnYhDpuLC3I+xx4iFvnbIxZqviO4hGBGYMBLbRwbwJ08UWzEsAQ3Trbv02
-	 ft81NK6xMskc0k9Xv1c4OExzvtvxcNxBryCBEnOeTFe6osTI+h3vhrk5Gbp102SR4QHkX
-	 bt+25rjwI/f4G1pLjKL9KXgRjHTlPBS11De8i46KcCq+SLNbNH+UgZb9rXQVoysz47w==
+	bh=9x3OzLAgUVjngQ45O44ENre90PeXsfH1L90PEWsqtBE=;
+	b=Ku34BgHo8Yg+cet3XSvsLYOlDXBzBOr9tV/qhT4z24a5gnjr0HXudG3Ntcu4Hx29Jdgg
+	 D2eKsi5bX3OKXCHe/x0GBsh2BUbCfi7BsF1/HqVS4WpCjhuxYYlHpoZIU1k2KWJNO37eJ
+	 RFJ7FiJvFGTRKG4FvdPQy8z1jzSV8rWi2T+kvOL/W40dumd6C6/E+mKiePyn3JIikLy/l
+	 7vbY5T2eJUA2RzZjXyWFg625yuaopoVuTp6FjPzRq+ad5aSwxhsB0UZVKcZtCEjC0ujPC
+	 uDE/4g8cikZhNn2R4RSog1wiAsoA2K5I/eFPeRfYmi5oD451eNPt8Z4tGho/MxWDpyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uQeSbx8e;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1axjxuiK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F4B606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 415C4606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uQeSbx8e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB8AB1F00936;
-	Wed,  9 Dec 2026 05:42:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1axjxuiK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BD561F00936;
+	Wed,  9 Dec 2026 05:42:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794922;
-	bh=nzFGfFyiE1q3MRyKKFuMXXOnJ1vc3AhqA9hJyHYunak=;
+	d=linux-foundation.org; s=korg; t=1796794924;
+	bh=9x3OzLAgUVjngQ45O44ENre90PeXsfH1L90PEWsqtBE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=uQeSbx8e7rmeCh77EAA0PyNoXoCIFnE/1wExAwrHD3g0oLr9I8IaulqQNqIWwsJsC
-	 q8yU72WCD5bLjD5TdiOWkIHh+XAX57YwTkK1i5JnYndAkFtvBySILBwkFEnMu4N5mR
-	 cm425S6Ni7bY1fUH5UFMaqwfBuZmmDGdri8n3nu8=
-Date: Tue, 08 Dec 2026 21:42:02 -0800
-To: mm-commits@vger.kernel.org,shakeel.butt@linux.dev,
-	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
-	hannes@cmpxchg.org,kuniyu@google.com,akpm@linux-foundation.org
+	b=1axjxuiKCB6oV3vykJhaj4O1XHpej7OnlylMpjqfJKJsc6axfuDTkDSIZAYg+AK0G
+	 Lc3By6HnsZXvG9rmu1dCSdsCNzjY4EOZMG11cHvN3kp72vf7JlY/1Q+5fV0MoCQlw2
+	 3884LMDnGGDmK0cb/qIrW1+3+Mvcq4gbRIC7kQxs=
+Date: Tue, 08 Dec 2026 21:42:03 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	sshegde@linux.ibm.com,skhan@linuxfoundation.org,rppt@kernel.org,
+	ritesh.list@gmail.com,rdunlap@infradead.org,qi.zheng@linux.dev,
+	pavrampu@linux.ibm.com,osalvador@suse.de,npiggin@gmail.com,
+	mpe@ellerman.id.au,mhocko@suse.com,maddy@linux.ibm.com,ljs@kernel.org,
+	liam@infradead.org,lance.yang@linux.dev,david@kernel.org,corbet@lwn.net,
+	chleroy@kernel.org,muchun.song@linux.dev,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261029194452.3189365-5-kuniyu@google.com>
-References: <20261029194452.3189365-5-kuniyu@google.com>
-Subject: [merged mm-stable] memcg-uncharge-pages-outside-memcg_stocklock-in-refill_stock.patch removed from -mm tree
-Message-Id: <20261209054202.AB8AB1F00936@smtp.kernel.org>
+In-Reply-To: <20261019090830.1917657-2-songmuchun@bytedance.com>
+References: <20261019090830.1917657-2-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-sparse-vmemmap-map-shared-vmemmap-tail-pages-as-read-only.patch removed from -mm tree
+Message-Id: <20261209054204.0BD561F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,165 +60,107 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: memcg: uncharge pages outside memcg_stock.lock in refill_stock()
+     Subject: mm/sparse-vmemmap: map shared vmemmap tail pages as read-only
 has been removed from the -mm tree.  Its filename was
-     memcg-uncharge-pages-outside-memcg_stocklock-in-refill_stock.patch
+     mm-sparse-vmemmap-map-shared-vmemmap-tail-pages-as-read-only.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Kuniyuki Iwashima <kuniyu@google.com>
-Subject: memcg: uncharge pages outside memcg_stock.lock in refill_stock()
-Date: Thu, 29 Oct 2026 19:44:15 +0000
+From: Muchun Song <muchun.song@linux.dev>
+Subject: mm/sparse-vmemmap: map shared vmemmap tail pages as read-only
+Date: Mon, 19 Oct 2026 17:08:27 +0800
 
-On host w/ AMD EPYC 9B45 128-Core Processor (Zen 5 Turin,
-2 sockets, 512 vCPUs), tcp_rr w/ 20000 flows throughput often
-degrades by ~50%, 32M -> 17M~27M.
+Patch series "mm: Enforce read-only shared vmemmap tail mappings", v1.
 
-In the bad case, the number of involuntary context switches
-was extremely high by 12x (241733 -> 3093367).
+This series is split out from the earlier, larger series "mm: Generalize
+HVO for HugeTLB and device DAX" [1]. While the parent series generalizes
+vmemmap optimization across HugeTLB and device DAX, this subset addresses
+a single, self-contained step: mapping shared vmemmap tail pages read-only
+at population time.
 
-In perf record, 96% samples had the same pattern, where the
-thread was interrupted during page_counter_uncharge() by softirq,
-and later ksoftirqd was woken up:
+After the previous HugeTLB and device DAX conversions, both can install
+optimized shared-tail mappings during vmemmap population. These mappings
+should be read-only because each shared tail vmemmap page backs metadata
+for many tail pages. HugeTLB applies this protection in a later,
+subsystem-specific pass, but device DAX currently lacks it.
 
-  # perf record -C 0-15 -e sched:sched_wakeup -g \
-      -o /tmp/sched_wakeup.data -- sleep 1
-  # perf report -i /tmp/sched_wakeup.data --stdio --no-children
-    96.36%  tcp_rr   [kernel.kallsyms]  [k] wake_up_process
-            |
-            ---wake_up_process
-               |
-                --96.00%--irq_exit_rcu
-                          |
-                           --95.82%--sysvec_call_function_single
-                                     asm_sysvec_call_function_single
-                                     |
-                                      --95.58%--page_counter_uncharge
-                                                mem_cgroup_sk_uncharge
-                                                sock_rfree
-                                                tcp_recvmsg
-                                                __x64_sys_recvfrom
-                                                do_syscall_64
-                                                entry_SYSCALL_64_after_hwframe
+This series moves the protection into the generic sparse-vmemmap and
+powerpc radix population paths. This protects device DAX mappings and
+makes the HugeTLB-specific vmemmap_wrprotect_hvo() pass redundant. With
+that pass gone, the bootmem-only optimization wrapper has no distinct
+work and is removed as well.
 
-  # perf script -i /tmp/sched_wakeup.data | grep -A 20 "comm=ksoftirqd"
-  tcp_rr  101952 [001]  9679.340985: sched:sched_wakeup: comm=ksoftirqd/1 pid=23 prio=120 target_cpu=001
-  	ffffffffb64cd0cc wake_up_process+0xe6c ([kernel.kallsyms])
-  	ffffffffb64cb034 irq_exit_rcu+0x264 ([kernel.kallsyms])
-  	ffffffffb68ad31c sysvec_call_function_single+0xcc ([kernel.kallsyms])
-  	ffffffffb560158a asm_sysvec_call_function_single+0x1a ([kernel.kallsyms])
-  	ffffffffb653c4ce page_counter_uncharge+0x2e ([kernel.kallsyms])
-  	ffffffffb6541b28 mem_cgroup_sk_uncharge+0x3c8 ([kernel.kallsyms])
-  	ffffffffb6561383 sock_rfree+0x83 ([kernel.kallsyms])
-  	ffffffffb6577faf tcp_recvmsg+0x2ff ([kernel.kallsyms])
-  	ffffffffb65604d9 __x64_sys_recvfrom+0x159 ([kernel.kallsyms])
+This is intended to be the fifth smaller step toward the broader HVO
+generalization. The remaining HVO naming and enablement consolidation is
+left for follow-up series.
 
-The problem is that when stock_pages exceeds MEMCG_STOCK_HIGH
-or all slots in struct memcg_stock_pcp are full, refill_stock()
-calls memcg_uncharge() or drain_stock() while holding
-memcg_stock.lock.
 
-Because local_trylock() only disables preemption and leaves
-interrupts and softirqs enabled, an RPS IPI arriving while
-refill_stock() stalls on page_counter_uncharge() invokes
-NET_RX_SOFTIRQ (process_backlog()) on the same CPU while
-memcg_stock.lock is held.
+This patch (of 4):
 
-Every incoming packet in process_backlog() then fails
-local_trylock() in consume_stock() and falls back to
-try_charge_memcg() and refill_stock(), hammering the global
-page_counter atomic twice per packet, and slow processing
-finally wakes up ksoftirqd.
+Both early HugeTLB HVO and device DAX use the common vmemmap population
+path for shared tail mappings. Map these pages read-only so that illegal
+writes fault instead of corrupting metadata shared by multiple tail
+pages.
 
-Let's move memcg_uncharge() and css_put() outside
-local_unlock(&memcg_stock.lock) in refill_stock().
+For early HugeTLB, this moves existing write protection into initial
+population without changing the final mapping. Device DAX gains the same
+protection.
 
-With the change, the flakiness disappeared on the 512 vCPU platform.
-
-In addition, on machine w/ AMD EPYC 7B12 64-Core Processor (Zen 2
-Rome, 2 sockets, 256 vCPU), tcp_rr w/ 10000 flows achieves 36% more
-throughput with lower latency.
-
-  tcp_rr (10000 flows, 128 threads, 60s, average of 3 runs):
-
-  Metric                     |       Baseline |    Patched |    Diff
-  ---------------------------+----------------+------------+--------
-  Throughput (RPS)           |     20,884,499 | 28,453,051 | +36.24%
-  Latency Mean (us)          |         478.46 |     351.07 | -26.63%
-  Latency p50 (us)           |         453.96 |     343.04 | -24.43%
-  Latency p90 (us)           |         669.00 |     479.57 | -28.32%
-  Latency p99 (us)           |         969.38 |     593.92 | -38.73%
-
-Link: https://patch.msgid.link/20261029194452.3189365-5-kuniyu@google.com
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://lore.kernel.org/all/20260513130542.35604-1-songmuchun@bytedance.com/ [1]
+Link: https://lore.kernel.org/20261019090830.1917657-1-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261019090830.1917657-2-songmuchun@bytedance.com
+Signed-off-by: Muchun Song <muchun.song@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
 
- mm/memcontrol.c |   27 +++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ Documentation/mm/vmemmap_dedup.rst |    3 +--
+ mm/sparse-vmemmap.c                |    3 +++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
---- a/mm/memcontrol.c~memcg-uncharge-pages-outside-memcg_stocklock-in-refill_stock
-+++ a/mm/memcontrol.c
-@@ -2300,23 +2300,31 @@ static void refill_stock(struct mem_cgro
+--- a/Documentation/mm/vmemmap_dedup.rst~mm-sparse-vmemmap-map-shared-vmemmap-tail-pages-as-read-only
++++ a/Documentation/mm/vmemmap_dedup.rst
+@@ -204,5 +204,4 @@ There's no remapping of vmemmap given th
+ System RAM ranges initialized at boot. Thus the tail page deduplication
+ happens at a later stage when we populate the sections.
  
- 		stock_pages = stock->nr_pages[i] + nr_pages;
- 		if (unlikely(stock_pages > MEMCG_STOCK_HIGH)) {
--			memcg_uncharge(memcg,
--				       stock_pages - MEMCG_STOCK_LOW);
--			stock_pages = MEMCG_STOCK_LOW;
-+			WRITE_ONCE(stock->nr_pages[i], MEMCG_STOCK_LOW);
-+			stock_pages -= MEMCG_STOCK_LOW;
-+		} else {
-+			WRITE_ONCE(stock->nr_pages[i], stock_pages);
-+			stock_pages = 0;
- 		}
+-Deduplicated tail pages are not mapped read-only. The mapping layout is the same
+-as HugeTLB.
++The mapping layout is the same as HugeTLB.
+--- a/mm/sparse-vmemmap.c~mm-sparse-vmemmap-map-shared-vmemmap-tail-pages-as-read-only
++++ a/mm/sparse-vmemmap.c
+@@ -295,6 +295,9 @@ static pte_t * __meminit vmemmap_pte_pop
+ 			return NULL;
  
--		WRITE_ONCE(stock->nr_pages[i], stock_pages);
--
- 		local_unlock(&memcg_stock.lock);
-+
-+		if (unlikely(stock_pages))
-+			memcg_uncharge(memcg, stock_pages);
- 		return;
- 	}
- 
-+	cached = NULL;
-+	stock_pages = 0;
-+
- 	i = empty_slot;
- 	if (i == -1) {
- 		i = stock->drain_idx++;
- 		if (stock->drain_idx == NR_MEMCG_STOCK)
- 			stock->drain_idx = 0;
--		drain_stock(stock, i);
-+
-+		cached = stock->cached[i];
-+		stock_pages = stock->nr_pages[i];
- 	}
- 
- 	css_get(&memcg->css);
-@@ -2324,6 +2332,13 @@ static void refill_stock(struct mem_cgro
- 	WRITE_ONCE(stock->nr_pages[i], nr_pages);
- 
- 	local_unlock(&memcg_stock.lock);
-+
-+	if (unlikely(cached)) {
-+		if (stock_pages)
-+			memcg_uncharge(cached, stock_pages);
-+
-+		css_put(&cached->css);
-+	}
- }
- 
- static bool is_memcg_drain_needed(struct memcg_stock_pcp *stock,
+ 		entry = pfn_pte(PHYS_PFN(__pa(p)), PAGE_KERNEL);
++		/* Map the shared tail page as read-only to catch illegal writes. */
++		if (vmemmap_optimizable_pfn(pfn))
++			entry = pte_wrprotect(entry);
+ 		set_pte_at(&init_mm, addr, pte, entry);
+ 	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn)))
+ 		return NULL;
 _
 
-Patches currently in -mm which might be from kuniyu@google.com are
+Patches currently in -mm which might be from muchun.song@linux.dev are
 
 
