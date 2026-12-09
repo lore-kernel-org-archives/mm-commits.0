@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837038;
-	b=HDuNPAZQWqNWsejgZC9QHUPNPiKSJWkqm1cDxAX+/gG61SDezRFWaExj81bDrjt5okNH
-	 oOka9c1vIUdCfm5Iyhc9dqtdvQZnvv55mf4EsDl2y1fiWmQqJCORqKg1nY0AGavTnVMbF
-	 wEvGNXcu5bkCeVDHoCWxx+/PBu6w9DG2kQRNoDf06+oDzReGic9QpwcxCr8BCfv0vPOHk
-	 +xoaCtCvwXMqKX562gVpkA87wLmIq7oxIcCrc6iSB21zzw1Wu124reHrMv9qhTcCOiAGs
-	 4QVRKCzwQ9f9VRbmlb2Oa9FlJrMClu/Y075ivuaPuzpth0Qsxdtj2W8EQTWrB6LNOFw==
+	t=1796837039;
+	b=YHXUlTtor0BoEwEtPyMNP4TlOw0TnKCq/+xSZSZ1WBLnBdi5BrmoUPwDZwPgqutU7yIN
+	 LToTDibZ1b/7PcJFXlrPSk2ydTqz4M9hBQZjGUDQSX4FNsZvv0HliI282qY6BfFDM3IM5
+	 AELXpftUk1ahhv10kxXBqgXcDPZWhCVfDNj5seJO4dcC/Eq7rmiPsfWTpUtfo52Y3y3Ff
+	 4ZvTjCxSLx7Mo8o43xMaYfs8p7LaH8wwe4Z1EWfC96dAK4MBCEEMIzROwYnvxnFbttoHq
+	 I65OyvNjt9W58Y2FFdcTBOBeeJ9aaQhouC/chRRo01wGm5E6Rq4xUVqTOBXD/gkSqXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837039;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=gB7u0kpwukLEDjx/NTWqXDUJPGsj9f5XamBmY79gESw=;
-	b=m5gDH4n6V/tqYciWGrTC4i6fvGXMLFXISo1AoduIrXGvCG/qAoT5AyMccJf64ZK7uQYP
-	 duR/uZrHqJ8il4HAWAa9jAXLCGypHHiTc566L1f7mGVNTCFJSGzBGiKOOAYAtfAvjw0NG
-	 yeTMQH2IcNfC7M/SKPG+y2ZNcKRdezfRsYGm85sCxrzRaoAc1fsTs3weT5itEioOjAqeU
-	 Vi6dcANebSkw9U/CE1q+7I9PQGpjhI31panw7FJk1HJ6sBryW05H6AxdAEREmnuoAbTuI
-	 n/RnCpuOKy+++OeFLy55NRYYREyVvllESIhDUClFXZuwZYdIJu0ZJKZVL8Jy02QMijA==
+	bh=pDDEA619Rc3FPLJ2IIqIW7mp688QKoWQ8qnHKvcZhfo=;
+	b=HMjmOEFEGhpzrCMmaM73jeZPdNP9aQ4U3jaM/5QI/OUGKEFKR5eymRy5XULLQKtlYpSk
+	 iJjKLXodt4yr/fWBqVsiKLFWO001V5kV+ky7UkbhBzTKJeD+NkCHPrakoILn72TRmyJHy
+	 nNiGdY8T/EuKyYbPajn6OjcFzjKXCOe5M8RoDb8MlX3OrSwXVHPib+eHPzJyKhz/C6W7U
+	 FWi+zTeeOI21Q9d4wn1sIdXMPptmZrj1p6jfXuymKab1xtwpR4K5A5duLiDmxb5veSMV8
+	 7EHEU0rhmo6DeKcX34vJC7HziVimDUumkWJuXxI5t+CWQMe/FRdf0gbSP7TsFuQ+N/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uIoFpAnT;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nQxYucwz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489D3606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 936BA606A32F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uIoFpAnT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F811F0092B;
-	Wed,  9 Dec 2026 17:23:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nQxYucwz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E0D71F00936;
+	Wed,  9 Dec 2026 17:23:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796837038;
-	bh=gB7u0kpwukLEDjx/NTWqXDUJPGsj9f5XamBmY79gESw=;
+	d=linux-foundation.org; s=korg; t=1796837039;
+	bh=pDDEA619Rc3FPLJ2IIqIW7mp688QKoWQ8qnHKvcZhfo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=uIoFpAnTrcWNvnqtj6XSEfz+iePYryi05JsCvqqqwMIF6vJxCkAM3Okq8FVqK41La
-	 5lF7K9tf2vacIQl+pD2dyPBaDNWJnAW9IVuR4NH1lpyUpGFdGDMiYGlQqb0RUBKlS/
-	 j7hK202KyhuUS3wOH/uwUh6ynW14uUnSD5fvD3Fo=
-Date: Wed, 09 Dec 2026 09:23:57 -0800
+	b=nQxYucwzf0Hwx2ciD/w4nWOVWWpcd5zNcP1+fU+wFKVonVUOb67KyH1S/s1vTZ5iN
+	 dNDVXuUVin7wvqFFW+SDx4ZFf8De5aK2CTsQLrcvId81FlhUBiA/YTgsRFzin03oco
+	 YwCnw9IpFBivdz7tkYOrSzRp0uS1V0DpEyLi1Sog=
+Date: Wed, 09 Dec 2026 09:23:58 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,jlbec@evilplan.org,
 	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261109122121.21473-26-joseph.qi@linux.alibaba.com>
-References: <20261109122121.21473-26-joseph.qi@linux.alibaba.com>
-Subject: [merged mm-nonmm-stable] ocfs2-check-dinode-suballoc-bit-in-online-filecheck.patch removed from -mm tree
-Message-Id: <20261209172358.12F811F0092B@smtp.kernel.org>
+In-Reply-To: <20261109122121.21473-27-joseph.qi@linux.alibaba.com>
+References: <20261109122121.21473-27-joseph.qi@linux.alibaba.com>
+Subject: [merged mm-nonmm-stable] ocfs2-check-dinode-orphaned-slots-in-online-filecheck.patch removed from -mm tree
+Message-Id: <20261209172359.5E0D71F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,45 +55,52 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: check dinode suballoc bit in online filecheck
+     Subject: ocfs2: check dinode orphaned slots in online filecheck
 has been removed from the -mm tree.  Its filename was
-     ocfs2-check-dinode-suballoc-bit-in-online-filecheck.patch
+     ocfs2-check-dinode-orphaned-slots-in-online-filecheck.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: check dinode suballoc bit in online filecheck
-Date: Mon, 09 Nov 2026 20:21:15 +0800
+Subject: ocfs2: check dinode orphaned slots in online filecheck
+Date: Mon, 09 Nov 2026 20:21:16 +0800
 
-Wire the suballoc bit range predicate into the filecheck validator.  A
-suballocator group bitmap lives in a single block, so a bit at or beyond
-ocfs2_suballoc_bits_per_block() can never be valid; accepting it would
-later trip the BUG_ON() in _ocfs2_free_suballoc_bits() when the inode is
-deleted.
+Wire both orphaned slot predicates into the filecheck validator.  Each
+predicate keeps its flag guard, so a stale slot field on an inode that
+is not orphaned is still accepted.
 
-Link: https://patch.msgid.link/20261109122121.21473-26-joseph.qi@linux.alibaba.com
+Link: https://patch.msgid.link/20261109122121.21473-27-joseph.qi@linux.alibaba.com
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 
- fs/ocfs2/inode.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ fs/ocfs2/inode.c |   18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
---- a/fs/ocfs2/inode.c~ocfs2-check-dinode-suballoc-bit-in-online-filecheck
+--- a/fs/ocfs2/inode.c~ocfs2-check-dinode-orphaned-slots-in-online-filecheck
 +++ a/fs/ocfs2/inode.c
-@@ -2047,6 +2047,15 @@ static int ocfs2_filecheck_validate_inod
+@@ -2056,6 +2056,24 @@ static int ocfs2_filecheck_validate_inod
  		goto bail;
  	}
  
-+	if (ocfs2_dinode_has_bad_suballoc_bit(sb, di)) {
++	if (ocfs2_dinode_has_bad_orphaned_slot(sb, di)) {
 +		mlog(ML_ERROR,
-+		     "Filecheck: invalid dinode #%llu: suballoc bit %u\n",
++		     "Filecheck: invalid dinode #%llu: orphaned slot %u\n",
 +		     (unsigned long long)bh->b_blocknr,
-+		     le16_to_cpu(di->i_suballoc_bit));
++		     le16_to_cpu(di->i_orphaned_slot));
++		rc = -OCFS2_FILECHECK_ERR_INVALIDINO;
++		goto bail;
++	}
++
++	if (ocfs2_dinode_has_bad_dio_orphaned_slot(sb, di)) {
++		mlog(ML_ERROR,
++		     "Filecheck: invalid dinode #%llu: DIO orphaned slot %u\n",
++		     (unsigned long long)bh->b_blocknr,
++		     le16_to_cpu(di->i_dio_orphaned_slot));
 +		rc = -OCFS2_FILECHECK_ERR_INVALIDINO;
 +		goto bail;
 +	}
