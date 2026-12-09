@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794954;
-	b=Af8LjvSLzJ14WuxDj4AiBTruS7gwl0cX5X3QhArglamPsKCmaDG7Y3keaSaFr2urPuEp
-	 rYKrFG9Dm98aBX3Msi5OL2r8bXWJGXkxfADlV42r9H4ddtWBQrqcanEO0TY9/dC0w4m9f
-	 uNB0BrgzC+t48T326DnenIlcn43U2TVbeF7En4sezgcGY+PE3q6JNFc/hn3EEC+p7IfoL
-	 m4wUjbnooZyv8dzBNoloogyhOdgB4qkiYp6LXONDpn8dH7qKqzvvVg+pXnMRyqm4lhCy/
-	 jHsuYDA3ASbMDZ/PYWgPDJn5zJreuX92p/3XREZFeTPb0RARXRgWKMSOpKMZcI1jnFg==
+	t=1796794955;
+	b=1bmHLJRGDhHMOVxm+lBLoVVfJfUzeWy0aaVdWui2hRMUYvikXKVdAeh7I+e1yM2x73vH
+	 mwf1ysoX0eU6FuVrg5bYvxLC8/NlUCiVKKaGZLJk0ys6QH/i1uKIzV6fbRfdN3dYKTCv6
+	 V521qssbBzcIQAIKXlnQrYhAZxbG2eCL6VLp5V1a4roLotdJEdMEqXxN/0WlBrFmtyvII
+	 DIB89I3FsTsQmOgE+L6xp+FhnDFO+z5StzE2/6GqHs7Olkm8mxU5bpZrdWhMQiNHJkgXO
+	 gRNVPysDWgjtHOdYwjPfMykLCR5xoD6Jh/72jZS/sJWLNQ8icuRVzafMac0CGLr0JTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794955;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=NoNh4jsSxcIechzcDp4ohxJkL8qSbQpYNiZncFCPN9s=;
-	b=lBbw+E0kMFsbqXIpz3QpJ2NSx6UwGp48DCnnUrbX77Vd+WBdm1QrhZnCBo+NYHrvfLpC
-	 kaNnJ59ydhu4JKMIDi/q6LCEJ8ZpkHEi2oDKikT9KObu/LiNYeBhB3saSZaVLP/4fqft2
-	 jm7UXuOtfq4JEoG0z9Rw26wV8oxYbF8E/6cZwvI3LcFTlzYACmHMjtP2LAchnNsJkdAKy
-	 p8LHtugcIo1Dj6a7UXnlu20+LBlz7FAC0JkJz2oo7BIa8JsYW1PV/QRHi1pAKEkQgyR4t
-	 Z9MMaE2XttvZpKEsz4A06SWPNIzslCSQGgnTJ8bEUXkAAZbjAgk+s0rpPe1vwBBJOOg==
+	bh=7OQIyX7dCskSSZtUEWWLO/xAjNAh6jVKI6a2aFZ9wuI=;
+	b=Ltq/vVKXury+RogshL2ex09z/VT7ti906nY5Uj7kB/ert0j4qeCRh6lUAocxQPfT7vGl
+	 QKTV9cEiyWqaFwkVQzpYF5UlDU9jcgpSSN/TxPIMzmXk1JZXsgFTDl12O3uxvuOS18RFX
+	 MdrUNxPmldNnJAaaPyvSEJo+LL1pljlx/8yZtodvUCvNeEUgRbY8oCMoxrFYBowUAa0b6
+	 Y/WwXaVNHA+Yh2sPy7Kmq92ZjxhSYsnKFuMkl4YWFhXjGZ+RZKI5hHBhd8rAIP7B2sSDO
+	 qohixwbjbV+yl9PZQ/kZUQcfbqSdnOiMok0OBQdM+iN+HRM3V1E0S+FOFaH+NR5s/1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kaj4Oi6M;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=K5GUXj1s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B2D4606A32F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C155606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kaj4Oi6M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C86B91F0092B;
-	Wed,  9 Dec 2026 05:42:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=K5GUXj1s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27E931F0092B;
+	Wed,  9 Dec 2026 05:42:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794953;
-	bh=NoNh4jsSxcIechzcDp4ohxJkL8qSbQpYNiZncFCPN9s=;
+	d=linux-foundation.org; s=korg; t=1796794955;
+	bh=7OQIyX7dCskSSZtUEWWLO/xAjNAh6jVKI6a2aFZ9wuI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=kaj4Oi6M7Z/alLYh7+wkQAIjGyCspjpgPuTD4R9ELu7cT3vZKZCrM6R1RN19/fCo4
-	 1vIlrKYYo8gbPkB5g4EGTVBuGvgJg/c6AWGvIMjxRmSiufcp8NKcIe8PO8eybtizaf
-	 YHywRJKeQYSU/HoOCRy2ebwOZyzor+0pOenZiXLw=
-Date: Tue, 08 Dec 2026 21:42:33 -0800
-To: mm-commits@vger.kernel.org,tsbogend@alpha.franken.de,rppt@kernel.org,
-	kernel@xen0n.name,james.bottomley@hansenpartnership.com,deller@gmx.de,
-	david@kernel.org,chenhuacai@kernel.org,arnd@arndb.de,muchun.song@linux.dev,
-	akpm@linux-foundation.org
+	b=K5GUXj1srrqCjgFhZgLlHg7TaObdHzkrJQgrnV22Tj3uzLpvUV657xJJgnDxR2kx1
+	 T14meg7I7qFP0FYt0d4lZELo+aUPMnHJ1j0tuBDxPEhlfbh09Uv7C9FHagIMy4Xi2r
+	 F14sIAGZzT/LUs1csgukOU8Xy0m9Re4lZ6vTrsS4=
+Date: Tue, 08 Dec 2026 21:42:34 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
+	usama.arif@linux.dev,surenb@google.com,shuah@kernel.org,
+	sarthak.sharma@arm.com,ryan.roberts@arm.com,rppt@kernel.org,
+	peterx@redhat.com,nico.pache@linux.dev,mhocko@suse.com,ljs@kernel.org,
+	liam@infradead.org,leon@kernel.org,lance.yang@linux.dev,kas@kernel.org,
+	jgg@ziepe.ca,dev.jain@arm.com,david@kernel.org,baolin.wang@linux.alibaba.com,
+	baohua@kernel.org,yeoreum.yun@arm.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261014035910.687847-4-songmuchun@bytedance.com>
-References: <20261014035910.687847-4-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-generalize-pud-page-table-allocation.patch removed from -mm tree
-Message-Id: <20261209054233.C86B91F0092B@smtp.kernel.org>
+In-Reply-To: <20261013-fix_hpage_macro-v7-1-3d77129e0557@arm.com>
+References: <20261013-fix_hpage_macro-v7-1-3d77129e0557@arm.com>
+Subject: [merged mm-stable] kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize.patch removed from -mm tree
+Message-Id: <20261209054235.27E931F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,149 +60,482 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: generalize PUD page table allocation
+     Subject: kselftest: mm: rename read_pmd_pagesize() to pmd_psize()
 has been removed from the -mm tree.  Its filename was
-     mm-generalize-pud-page-table-allocation.patch
+     kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <muchun.song@linux.dev>
-Subject: mm: generalize PUD page table allocation
-Date: Wed, 14 Oct 2026 11:59:10 +0800
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: kselftest: mm: rename read_pmd_pagesize() to pmd_psize()
+Date: Tue, 13 Oct 2026 11:37:03 +0100
 
-The generic PUD allocator assumes order-0 page tables and zero-valued empty
-entries. MIPS and LoongArch need pud_init() to install their invalid
-entries. MIPS also uses PUD_TABLE_ORDER to describe the allocation size.
+Patch series "kselftest: mm: remove HPAGE_SIZE and HPAGE_SHIFT macro", v7.
 
-Default PUD_TABLE_ORDER to zero, honor architecture overrides, and invoke
-pud_init() from the generic allocator. MIPS and LoongArch can then drop
-their duplicate helpers and use the generic constructor handling and kernel
-ptdesc marking.
+HPAGE_SIZE and HPAGE_SHIFT macro is written based on the 4KB PAGE_SIZE.
+When this macro is used in some test, test result would be strange in
+the system where PAGE_SIZE is more then 4KB.
 
-This also switches their user PUD allocations from GFP_KERNEL to
-GFP_PGTABLE_USER, so they are accounted to the active memory cgroup
-context. Allocations for init_mm continue to use GFP_PGTABLE_KERNEL.
+Here is the example with transhuge-stress test with 16KB PAGE_SIZE:
 
-Link: https://patch.msgid.link/20261014035910.687847-4-songmuchun@bytedance.com
-Signed-off-by: Muchun Song <muchun.song@linux.dev>
+  transhuge-stress: allocate 61073 transhuge pages, using 122146 MiB virtual memory and 1908 MiB of ram
+    3.292 s/loop, 0.054 ms/page,  37106.002 MiB/s       2566 succeed, 58507 failed, 2566 different pages
+    0.591 s/loop, 0.010 ms/page, 206850.792 MiB/s          0 succeed, 61073 failed,    0 different pages
+    0.527 s/loop, 0.009 ms/page, 231895.107 MiB/s          0 succeed, 61073 failed,    0 different pages
+    3.292 s/loop, 0.054 ms/page,  37106.002 MiB/s       2566 succeed, 58507 failed, 2566 different pages
+    0.591 s/loop, 0.010 ms/page, 206850.792 MiB/s          0 succeed, 61073 failed,    0 different pages
+    0.527 s/loop, 0.009 ms/page, 231895.107 MiB/s          0 succeed, 61073 failed,    0 different pages
+    0.527 s/loop, 0.009 ms/page, 231839.704 MiB/s          0 succeed, 61073 failed,    0 different pages
+    0.528 s/loop, 0.009 ms/page, 231544.782 MiB/s          0 succeed, 61073 failed,    0 different pages
+    0.528 s/loop, 0.009 ms/page, 231462.074 MiB/s          0 succeed, 61073 failed,    0 different pages
+    0.527 s/loop, 0.009 ms/page, 231770.300 MiB/s          0 succeed, 61073 failed,    0 different pages
+    ...
+  ok 1 Completed
+
+To address this, remove the HPAGE_SIZE and HPAGE_SHIFT macro,
+introduce pmd_pshift() and rename read_pmd_pagesize() to pmd_psize()
+to keep consistency with psize() and pshift().
+
+Also, run the KSM_MERGE_TIME_HUGE_PAGES test with a size of 512 MiB,
+which is the least common multiple of the PMD sizes for 4 KiB, 16 KiB,
+and 64 KiB base pages. Since allocate_transhuge() allocates mappings in
+PMD-sized units, the test may fail with the previous size of 100 MiB,
+which is not a multiple of the PMD size when the base page size is
+16 KiB or 64 KiB.
+
+After this patch, output of transhuge-stress:
+
+  transhuge-stress: allocate 3817 transhuge pages, using 122146 MiB virtual memory and 119 MiB of ram
+    2.558 s/loop, 0.670 ms/page,  47755.759 MiB/s       2585 succeed, 1232 failed, 2585 different pages
+    2.640 s/loop, 0.692 ms/page,  46268.432 MiB/s       2585 succeed, 1232 failed, 2585 different pages
+    2.635 s/loop, 0.690 ms/page,  46360.298 MiB/s       2585 succeed, 1232 failed, 2585 different pages
+    2.782 s/loop, 0.729 ms/page,  43899.795 MiB/s       2616 succeed, 1201 failed, 2616 different pages
+    2.692 s/loop, 0.705 ms/page,  45380.876 MiB/s       2627 succeed, 1190 failed, 2627 different pages
+    2.612 s/loop, 0.684 ms/page,  46765.812 MiB/s       2628 succeed, 1189 failed, 2628 different pages
+    2.683 s/loop, 0.703 ms/page,  45520.990 MiB/s       2630 succeed, 1187 failed, 2630 different pages
+    2.727 s/loop, 0.714 ms/page,  44789.321 MiB/s       2631 succeed, 1186 failed, 2631 different pages
+    ...
+  ok 1 Completed
+
+Additionally, introduce size_to_shift() for future users that need to
+obtain shift of a huge-page which is other than pmd_psize().
+
+
+This patch (of 3):
+
+For consistency with psize(), rename read_pmd_pagesize() to
+pmd_psize(). There is no functional change.
+
+[akpm@linux-foundation.org: add a temporary back-compat define for -next integration reasons]
+Link: https://lore.kernel.org/20261013-fix_hpage_macro-v7-0-3d77129e0557@arm.com
+Link: https://patch.msgid.link/20261013-fix_hpage_macro-v7-1-3d77129e0557@arm.com
+Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Tested-by: Sarthak Sharma <sarthak.sharma@arm.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Sarthak Sharma <sarthak.sharma@arm.com>
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Huacai Chen <chenhuacai@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: James Bottomley <james.bottomley@hansenpartnership.com>
-Cc: Helge Deller <deller@gmx.de>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Nico Pache <nico.pache@linux.dev>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
 
- arch/loongarch/include/asm/pgalloc.h |   16 ----------------
- arch/mips/include/asm/pgalloc.h      |   15 ---------------
- include/asm-generic/pgalloc.h        |   11 +++++++++--
- 3 files changed, 9 insertions(+), 33 deletions(-)
+ tools/testing/selftests/mm/cow.c                   |    2 -
+ tools/testing/selftests/mm/folio_split_race_test.c |    2 -
+ tools/testing/selftests/mm/hmm-tests.c             |   22 +++++------
+ tools/testing/selftests/mm/khugepaged.c            |    2 -
+ tools/testing/selftests/mm/khugepaged_race.c       |    2 -
+ tools/testing/selftests/mm/khugepaged_sync_check.c |    2 -
+ tools/testing/selftests/mm/migration.c             |    4 +-
+ tools/testing/selftests/mm/mkdirty.c               |    2 -
+ tools/testing/selftests/mm/pagemap_ioctl.c         |    2 -
+ tools/testing/selftests/mm/prctl_thp_disable.c     |    4 +-
+ tools/testing/selftests/mm/process_madv.c          |    2 -
+ tools/testing/selftests/mm/soft-dirty.c            |    2 -
+ tools/testing/selftests/mm/split_huge_page_test.c  |    2 -
+ tools/testing/selftests/mm/uffd-common.c           |    6 +--
+ tools/testing/selftests/mm/uffd-unit-tests.c       |    8 ++--
+ tools/testing/selftests/mm/uffd-wp-mremap.c        |    2 -
+ tools/testing/selftests/mm/vm_util.c               |    4 +-
+ tools/testing/selftests/mm/vm_util.h               |    4 +-
+ 18 files changed, 38 insertions(+), 36 deletions(-)
 
---- a/arch/loongarch/include/asm/pgalloc.h~mm-generalize-pud-page-table-allocation
-+++ a/arch/loongarch/include/asm/pgalloc.h
-@@ -8,7 +8,6 @@
- #include <linux/mm.h>
- #include <linux/sched.h>
+--- a/tools/testing/selftests/mm/cow.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/cow.c
+@@ -1888,7 +1888,7 @@ int main(int argc, char **argv)
+ 	thp_save_settings();
  
--#define __HAVE_ARCH_PUD_ALLOC_ONE
- #include <asm-generic/pgalloc.h>
+ 	pagesize = getpagesize();
+-	pmdsize = read_pmd_pagesize();
++	pmdsize = pmd_psize();
+ 	if (pmdsize) {
+ 		/* Only if THP is supported. */
+ 		thp_read_settings(&default_settings);
+--- a/tools/testing/selftests/mm/folio_split_race_test.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/folio_split_race_test.c
+@@ -234,7 +234,7 @@ int main(void)
+ 	ksft_print_header();
  
- static inline void pmd_populate_kernel(struct mm_struct *mm,
-@@ -51,21 +50,6 @@ extern pgd_t *pgd_alloc(struct mm_struct
- #endif
+ 	page_size = getpagesize();
+-	pmd_pagesize = read_pmd_pagesize();
++	pmd_pagesize = pmd_psize();
  
- #ifndef __PAGETABLE_PUD_FOLDED
--
--static inline pud_t *pud_alloc_one(struct mm_struct *mm, unsigned long address)
--{
--	pud_t *pud;
--	struct ptdesc *ptdesc = pagetable_alloc(GFP_KERNEL, 0);
--
--	if (!ptdesc)
--		return NULL;
--	pagetable_pud_ctor(ptdesc);
--	pud = ptdesc_address(ptdesc);
--
--	pud_init(pud);
--	return pud;
--}
--
- #define __pud_free_tlb(tlb, x, addr)	tlb_remove_ptdesc((tlb), virt_to_ptdesc(x))
+ 	if (!thp_available() || !pmd_pagesize)
+ 		ksft_exit_skip("Transparent Hugepages not available\n");
+--- a/tools/testing/selftests/mm/hmm-tests.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/hmm-tests.c
+@@ -568,7 +568,7 @@ TEST_F(hmm, anon_write_child)
  
- #endif /* __PAGETABLE_PUD_FOLDED */
---- a/arch/mips/include/asm/pgalloc.h~mm-generalize-pud-page-table-allocation
-+++ a/arch/mips/include/asm/pgalloc.h
-@@ -13,7 +13,6 @@
- #include <linux/mm.h>
- #include <linux/sched.h>
+ 	for (migrate = 0; migrate < 2; ++migrate) {
+ 		for (use_thp = 0; use_thp < 2; ++use_thp) {
+-			npages = ALIGN(use_thp ? read_pmd_pagesize() : HMM_BUFFER_SIZE,
++			npages = ALIGN(use_thp ? pmd_psize() : HMM_BUFFER_SIZE,
+ 				       self->page_size) >> self->page_shift;
+ 			ASSERT_NE(npages, 0);
+ 			size = npages << self->page_shift;
+@@ -729,7 +729,7 @@ TEST_F(hmm, anon_write_huge)
+ 	int *ptr;
+ 	int ret;
  
--#define __HAVE_ARCH_PUD_ALLOC_ONE
- #include <asm-generic/pgalloc.h>
+-	size = 2 * read_pmd_pagesize();
++	size = 2 * pmd_psize();
  
- static inline void pmd_populate_kernel(struct mm_struct *mm, pmd_t *pmd,
-@@ -52,20 +51,6 @@ extern pgd_t *pgd_alloc(struct mm_struct
+ 	buffer = hmm_buffer_alloc(size, size,
+ 				  PROT_READ | PROT_WRITE,
+@@ -1940,7 +1940,7 @@ TEST_F(hmm, migrate_anon_huge_empty)
+ 	int *ptr;
+ 	int ret;
  
- #ifndef __PAGETABLE_PUD_FOLDED
+-	size = read_pmd_pagesize();
++	size = pmd_psize();
  
--static inline pud_t *pud_alloc_one(struct mm_struct *mm, unsigned long address)
--{
--	pud_t *pud;
--	struct ptdesc *ptdesc = pagetable_alloc(GFP_KERNEL, PUD_TABLE_ORDER);
--
--	if (!ptdesc)
--		return NULL;
--	pagetable_pud_ctor(ptdesc);
--	pud = ptdesc_address(ptdesc);
--
--	pud_init(pud);
--	return pud;
--}
--
- static inline void p4d_populate(struct mm_struct *mm, p4d_t *p4d, pud_t *pud)
+ 	buffer = hmm_buffer_alloc(2 * size, size,
+ 				  PROT_READ,
+@@ -1983,7 +1983,7 @@ TEST_F(hmm, migrate_anon_huge_zero)
+ 	int ret;
+ 	int val;
+ 
+-	size = read_pmd_pagesize();
++	size = pmd_psize();
+ 
+ 	buffer = hmm_buffer_alloc(2 * size, size,
+ 				  PROT_READ,
+@@ -2037,7 +2037,7 @@ TEST_F(hmm, migrate_anon_huge_free)
+ 	int *ptr;
+ 	int ret;
+ 
+-	size = read_pmd_pagesize();
++	size = pmd_psize();
+ 
+ 	buffer = hmm_buffer_alloc(2 * size, size,
+ 				  PROT_READ | PROT_WRITE,
+@@ -2090,7 +2090,7 @@ TEST_F(hmm, migrate_anon_huge_fault)
+ 	int *ptr;
+ 	int ret;
+ 
+-	size = read_pmd_pagesize();
++	size = pmd_psize();
+ 
+ 	buffer = hmm_buffer_alloc(2 * size, size,
+ 				  PROT_READ | PROT_WRITE,
+@@ -2160,7 +2160,7 @@ TEST_F(hmm, migrate_partial_unmap_fault)
  {
- 	set_p4d(p4d, __p4d((unsigned long)pud));
---- a/include/asm-generic/pgalloc.h~mm-generalize-pud-page-table-allocation
-+++ a/include/asm-generic/pgalloc.h
-@@ -182,24 +182,31 @@ static inline void pmd_free(struct mm_st
- 
- #if CONFIG_PGTABLE_LEVELS > 3
- 
-+#ifndef PUD_TABLE_ORDER
-+#define PUD_TABLE_ORDER	0
-+#endif
-+
- static inline pud_t *__pud_alloc_one_noprof(struct mm_struct *mm, unsigned long addr)
+ 	struct hmm_buffer *buffer;
+ 	unsigned long npages;
+-	unsigned long size = read_pmd_pagesize();
++	unsigned long size = pmd_psize();
+ 	unsigned long unmap_size;
+ 	unsigned long offsets[3];
+ 	unsigned long i;
+@@ -2225,7 +2225,7 @@ TEST_F(hmm, migrate_remap_fault)
  {
- 	gfp_t gfp = GFP_PGTABLE_USER;
- 	struct ptdesc *ptdesc;
-+	pud_t *pud;
+ 	struct hmm_buffer *buffer;
+ 	unsigned long npages;
+-	unsigned long size = read_pmd_pagesize();
++	unsigned long size = pmd_psize();
+ 	unsigned long offsets[3];
+ 	unsigned long i;
+ 	void *old_ptr, *new_ptr = NULL;
+@@ -2322,7 +2322,7 @@ TEST_F(hmm, migrate_anon_huge_err)
+ 	int *ptr;
+ 	int ret;
  
- 	if (mm == &init_mm)
- 		gfp = GFP_PGTABLE_KERNEL;
+-	size = read_pmd_pagesize();
++	size = pmd_psize();
  
--	ptdesc = pagetable_alloc_noprof(gfp, 0);
-+	ptdesc = pagetable_alloc_noprof(gfp, PUD_TABLE_ORDER);
- 	if (!ptdesc)
- 		return NULL;
+ 	buffer = hmm_buffer_alloc(2 * size, 2 * size,
+ 				  PROT_READ | PROT_WRITE,
+@@ -2412,7 +2412,7 @@ TEST_F(hmm, migrate_anon_huge_zero_err)
+ 	int *ptr;
+ 	int ret;
  
- 	pagetable_pud_ctor(ptdesc);
-+	pud = ptdesc_address(ptdesc);
-+	pud_init(pud);
+-	size = read_pmd_pagesize();
++	size = pmd_psize();
  
- 	if (mm == &init_mm)
- 		ptdesc_set_kernel(ptdesc);
+ 	buffer = hmm_buffer_alloc(2 * size, 2 * size,
+ 				  PROT_READ,
+@@ -2608,7 +2608,7 @@ cleanup:
+ TEST_F_TIMEOUT(hmm, benchmark_thp_migration, 120)
+ {
+ 	struct benchmark_results thp_results, regular_results;
+-	size_t thp_size = read_pmd_pagesize();
++	size_t thp_size = pmd_psize();
+ 	int iterations = 5;
  
--	return ptdesc_address(ptdesc);
-+	return pud;
+ 	if (!thp_size)
+--- a/tools/testing/selftests/mm/khugepaged.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/khugepaged.c
+@@ -1686,7 +1686,7 @@ int main(int argc, char **argv)
+ 		ksft_exit_skip("Transparent Hugepages not available\n");
+ 
+ 	page_size = getpagesize();
+-	hpage_pmd_size = read_pmd_pagesize();
++	hpage_pmd_size = pmd_psize();
+ 	if (!hpage_pmd_size)
+ 		ksft_exit_fail_msg("Reading PMD pagesize failed\n");
+ 	hpage_pmd_nr = hpage_pmd_size / page_size;
+--- a/tools/testing/selftests/mm/khugepaged_race.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/khugepaged_race.c
+@@ -372,7 +372,7 @@ int main(int argc, char **argv)
+ 		ksft_exit_skip("Transparent Hugepages not available\n");
+ 
+ 	page_size = getpagesize();
+-	hpage_pmd_size = read_pmd_pagesize();
++	hpage_pmd_size = pmd_psize();
+ 	if (!hpage_pmd_size)
+ 		ksft_exit_fail_msg("Reading PMD pagesize failed\n");
+ 
+--- a/tools/testing/selftests/mm/khugepaged_sync_check.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/khugepaged_sync_check.c
+@@ -140,7 +140,7 @@ int main(void)
+ 		ksft_exit_skip("Order %d is not a supported anon THP order\n",
+ 			       TARGET_ORDER);
+ 
+-	hpage_pmd_size = read_pmd_pagesize();
++	hpage_pmd_size = pmd_psize();
+ 	if (!hpage_pmd_size)
+ 		ksft_exit_fail_msg("Reading PMD pagesize failed\n");
+ 	pagemap_fd = open("/proc/self/pagemap", O_RDONLY);
+--- a/tools/testing/selftests/mm/migration.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/migration.c
+@@ -228,7 +228,7 @@ TEST_F_TIMEOUT(migration, private_anon_t
+ 	if (!thp_is_enabled())
+ 		SKIP(return, "Transparent Hugepages not available");
+ 
+-	pmdsize = read_pmd_pagesize();
++	pmdsize = pmd_psize();
+ 	if (!pmdsize)
+ 		SKIP(return, "Reading PMD pagesize failed");
+ 
+@@ -262,7 +262,7 @@ TEST_F_TIMEOUT(migration, shared_anon_th
+ 	if (!thp_is_enabled())
+ 		SKIP(return, "Transparent Hugepages not available");
+ 
+-	pmdsize = read_pmd_pagesize();
++	pmdsize = pmd_psize();
+ 	if (!pmdsize)
+ 		SKIP(return, "Reading PMD pagesize failed");
+ 
+--- a/tools/testing/selftests/mm/mkdirty.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/mkdirty.c
+@@ -330,7 +330,7 @@ int main(void)
+ 	int err, tests = 2;
+ 
+ 	pagesize = getpagesize();
+-	thpsize = read_pmd_pagesize();
++	thpsize = pmd_psize();
+ 	if (thpsize) {
+ 		ksft_print_msg("[INFO] detected THP size: %zu KiB\n",
+ 			       thpsize / 1024);
+--- a/tools/testing/selftests/mm/pagemap_ioctl.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/pagemap_ioctl.c
+@@ -1653,7 +1653,7 @@ int main(int __attribute__((unused)) arg
+ 	ksft_print_header();
+ 
+ 	page_size = getpagesize();
+-	hpage_size = read_pmd_pagesize();
++	hpage_size = pmd_psize();
+ 
+ 	if (init_uffd())
+ 		ksft_exit_skip("Failed to initialize userfaultfd\n");
+--- a/tools/testing/selftests/mm/prctl_thp_disable.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/prctl_thp_disable.c
+@@ -132,7 +132,7 @@ FIXTURE_SETUP(prctl_thp_disable_complete
+ 	if (!thp_available())
+ 		SKIP(return, "Transparent Hugepages not available\n");
+ 
+-	self->pmdsize = read_pmd_pagesize();
++	self->pmdsize = pmd_psize();
+ 	if (!self->pmdsize)
+ 		SKIP(return, "Unable to read PMD size\n");
+ 
+@@ -240,7 +240,7 @@ FIXTURE_SETUP(prctl_thp_disable_except_m
+ 	if (!thp_available())
+ 		SKIP(return, "Transparent Hugepages not available\n");
+ 
+-	self->pmdsize = read_pmd_pagesize();
++	self->pmdsize = pmd_psize();
+ 	if (!self->pmdsize)
+ 		SKIP(return, "Unable to read PMD size\n");
+ 
+--- a/tools/testing/selftests/mm/process_madv.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/process_madv.c
+@@ -141,7 +141,7 @@ TEST_F(process_madvise, remote_collapse)
+ 		void *map_addr;
+ 	} info;
+ 
+-	huge_page_size = read_pmd_pagesize();
++	huge_page_size = pmd_psize();
+ 	if (huge_page_size <= 0)
+ 		SKIP(return, "Could not determine a valid huge page size.\n");
+ 
+--- a/tools/testing/selftests/mm/soft-dirty.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/soft-dirty.c
+@@ -87,7 +87,7 @@ static void test_hugepage(int pagemap_fd
+ 		return;
+ 	}
+ 
+-	size_t hpage_len = read_pmd_pagesize();
++	size_t hpage_len = pmd_psize();
+ 	if (!hpage_len)
+ 		ksft_exit_fail_msg("Reading PMD pagesize failed");
+ 
+--- a/tools/testing/selftests/mm/split_huge_page_test.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/split_huge_page_test.c
+@@ -615,7 +615,7 @@ int main(int argc, char **argv)
+ 
+ 	pagesize = getpagesize();
+ 	pageshift = ffs(pagesize) - 1;
+-	pmd_pagesize = read_pmd_pagesize();
++	pmd_pagesize = pmd_psize();
+ 	if (!pmd_pagesize)
+ 		ksft_exit_fail_msg("Reading PMD pagesize failed\n");
+ 
+--- a/tools/testing/selftests/mm/uffd-common.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/uffd-common.c
+@@ -137,7 +137,7 @@ static void shmem_release_pages(uffd_glo
+ static int shmem_allocate_area(uffd_global_test_opts_t *gopts, void **alloc_area, bool is_src)
+ {
+ 	void *area_alias = NULL;
+-	size_t bytes = gopts->nr_pages * gopts->page_size, hpage_size = read_pmd_pagesize();
++	size_t bytes = gopts->nr_pages * gopts->page_size, hpage_size = pmd_psize();
+ 	unsigned long offset = is_src ? 0 : bytes;
+ 	char *p = NULL, *p_alias = NULL;
+ 	int mem_fd = uffd_mem_fd_create(bytes * 2, false);
+@@ -194,10 +194,10 @@ static void shmem_alias_mapping(uffd_glo
+ 
+ static void shmem_check_pmd_mapping(uffd_global_test_opts_t *gopts, void *p, int expect_nr_hpages)
+ {
+-	size_t len = expect_nr_hpages * read_pmd_pagesize();
++	size_t len = expect_nr_hpages * pmd_psize();
+ 
+ 	if (!check_huge_file(gopts->area_dst_alias, len, expect_nr_hpages,
+-			     read_pmd_pagesize()))
++			     pmd_psize()))
+ 		err("Did not find expected %d number of hugepages",
+ 		    expect_nr_hpages);
  }
- #define __pud_alloc_one(...)	alloc_hooks(__pud_alloc_one_noprof(__VA_ARGS__))
+--- a/tools/testing/selftests/mm/uffd-unit-tests.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/uffd-unit-tests.c
+@@ -588,7 +588,7 @@ static void uffd_minor_test_common(uffd_
+ 		uffd_test_ops->check_pmd_mapping(gopts,
+ 						 gopts->area_dst,
+ 						 gopts->nr_pages * gopts->page_size /
+-						 read_pmd_pagesize());
++						 pmd_psize());
+ 		/*
+ 		 * This won't cause uffd-fault - it purely just makes sure there
+ 		 * was no corruption.
+@@ -1914,7 +1914,7 @@ static void uffd_move_handle_fault(uffd_
+ static void uffd_move_pmd_handle_fault(uffd_global_test_opts_t *gopts, struct uffd_msg *msg,
+ 				       struct uffd_args *args)
+ {
+-	uffd_move_handle_fault_common(gopts, msg, args, read_pmd_pagesize());
++	uffd_move_handle_fault_common(gopts, msg, args, pmd_psize());
+ }
  
+ static void
+@@ -2030,7 +2030,7 @@ static void uffd_move_pmd_test(uffd_glob
+ {
+ 	if (madvise(gopts->area_dst, gopts->nr_pages * gopts->page_size, MADV_HUGEPAGE))
+ 		err("madvise(MADV_HUGEPAGE) failure");
+-	uffd_move_test_common(gopts, targs, read_pmd_pagesize(),
++	uffd_move_test_common(gopts, targs, pmd_psize(),
+ 			      uffd_move_pmd_handle_fault);
+ }
+ 
+@@ -2038,7 +2038,7 @@ static void uffd_move_pmd_split_test(uff
+ {
+ 	if (madvise(gopts->area_dst, gopts->nr_pages * gopts->page_size, MADV_NOHUGEPAGE))
+ 		err("madvise(MADV_NOHUGEPAGE) failure");
+-	uffd_move_test_common(gopts, targs, read_pmd_pagesize(),
++	uffd_move_test_common(gopts, targs, pmd_psize(),
+ 			      uffd_move_pmd_handle_fault);
+ }
+ 
+--- a/tools/testing/selftests/mm/uffd-wp-mremap.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/uffd-wp-mremap.c
+@@ -38,7 +38,7 @@ static int detect_thp_sizes(size_t sizes
+ 	int i;
+ 
+ 	/* thp not supported at all. */
+-	if (!read_pmd_pagesize())
++	if (!pmd_psize())
+ 		return 0;
+ 
+ 	orders = thp_supported_orders();
+--- a/tools/testing/selftests/mm/vm_util.c~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/vm_util.c
+@@ -155,7 +155,7 @@ bool check_for_pattern(FILE *fp, const c
+ 	return false;
+ }
+ 
+-uint64_t read_pmd_pagesize(void)
++uint64_t pmd_psize(void)
+ {
+ 	int fd;
+ 	char buf[20];
+@@ -437,7 +437,7 @@ static bool __check_huge(void *addr, siz
+ 	char *start = addr;
+ 	char *end = start + len;
+ 
+-	pmd_pagesize = read_pmd_pagesize();
++	pmd_pagesize = pmd_psize();
+ 	if (!pmd_pagesize)
+ 		ksft_exit_fail_msg("reading PMD pagesize failed\n");
+ 
+--- a/tools/testing/selftests/mm/vm_util.h~kselftest-mm-rename-read_pmd_pagesize-to-pmd_psize
++++ a/tools/testing/selftests/mm/vm_util.h
+@@ -92,7 +92,9 @@ bool pagemap_is_populated(int fd, char *
+ unsigned long pagemap_get_pfn(int fd, char *start);
+ void clear_softdirty(void);
+ bool check_for_pattern(FILE *fp, const char *pattern, char *buf, size_t len);
+-uint64_t read_pmd_pagesize(void);
++uint64_t pmd_psize(void);
++/* temporary cross-tree compatibility thing: */
++#define read_pmd_pagesize() pmd_psize()
+ unsigned long rss_anon(void);
+ bool check_huge_anon(void *addr, size_t len, int nr_hpages, uint64_t hpage_size);
+ bool check_huge_file(void *addr, size_t len, int nr_hpages, uint64_t hpage_size);
 _
 
-Patches currently in -mm which might be from muchun.song@linux.dev are
+Patches currently in -mm which might be from yeoreum.yun@arm.com are
 
 
