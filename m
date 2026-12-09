@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795002;
-	b=fu3xejJdo1D5UmqSO9e+vYzOo1FdpLdx69OSYbO2yiFPsXUyvE8LPfYAatogEBgibRD9
-	 U9v4rQfwi5EJUK/c7RG6xfuTQiY2ru9sPLS/avA8kB5T753qwrc8GXYiGBWikZiYGowYi
-	 /pJoXXNKQkXO/A3zissqUnNMHi7qBORzUMDCyvLgAtda//pLKTqRE/ifLGAqR4VKIL03K
-	 iyGN3WJ/uewe4ZvESTN8c8l5ebNi6jnEpRt+DhL4pnH2bF0CbwZ5Dx2PyJrAl9j0mjHRy
-	 rJGCQWfMyNpgvXc2nH/KGOQti7/h6UuRnMGxFfQz9HuAUDWSw7ubeGiJrjSPZuP1gcA==
+	t=1796795003;
+	b=i84PEvwayYbTpcj9HqXXXqgxSpEDEzGYlhw6Ej90RgcMZiXblSNVZO4fSSlqTLJfaj29
+	 f1qquxbUPKVg92kdO6kdn0KyibBb2fJK3OGJZVZy6MBE3MO63j2W96YfoVxq7dsfFsE9p
+	 jljKDdOhaMvWGCEhwNGe8xikQQfjmc2qeh9SukfmU90zpS+Fpao43TJutkfZNZA6AoylM
+	 s4fMql2+j2euo5K70R6RsA+PpnVD68Ma5boIYB+x/DTss5oGh0EPoeffizTqGWJeliY+w
+	 4jJuOdjWf2gRwLywWRazt+KS+lrPA01CTi8PlRcq9sqFq5n4MQGIcd53eM+iTbITcpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795003;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=trtpp8tbEnHyBG7KkkVcE59n/BWlGm344JxlyZiSvSE=;
-	b=fSF+vuflixtmgxUDvUGKLdUCwOXb8pD35LgPR2pGQGqSoMAToqSLl4hywPx+xIsyrCrR
-	 fLJaJa2tftO59e7V/jpoGWu4Qc8+NUc2C6vpsGdv4wTGeC3oV0ANmMD4hwmg+4PoWipBo
-	 PUziif0445Rw3nw+BVPc9K7T9oixq4VtnQLuQ+3nrSY9zl4JsMPDwbArRP/sFsdID7OMZ
-	 R1sDqarruF4w5fDKJXMa3kJxSYf3NDEju2ryzR/BtFUT+nxOFgUgBFzy3QM03FB0fEhSm
-	 pK2uxNDhrCXN9GZYrnGEQFCs3U7izi4XRQmOvLMNQD6ZiC2i5V5XwIt31DF1IqkAWeA==
+	bh=gTgQclkeOidz6gJ6siKPvrFjJvYJ33aEMMyyF+Khroo=;
+	b=rqMJueiNfs1W3bQIb8lz+HV5SKgO4PPYSicbD1BbRdomI8AARLpCANI1fEWgjlIyENXx
+	 kUtspUyYheboSCgSzzqMXxRsu1sun+EpzxHCOb9ZfYdgElwCUbZciNF+Wix0Sn62NPDzR
+	 NzHiDNY2jYU2hp7ivU851+6JWmnvsQ0TzU5BZMmjPETLCbxO0SKHltg72M7EeIMjro3Dn
+	 zhFp0syd45esOiy96xNal1j9yqfSzUqaWgCIqXBdiLXrlo7MyFhx4Zi2JLCTeK9AH1nmV
+	 lxp9M2Dznu4GPSWo1Te2/+k2SP3cVerRdRAASv4TsmGkKKNTKLc6UgqG3xokO3Bb/SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W+y5qruv;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YlnWmbAP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7981C606A338
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA4E0606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W+y5qruv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 443061F0092B;
-	Wed,  9 Dec 2026 05:43:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YlnWmbAP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 745C81F00936;
+	Wed,  9 Dec 2026 05:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795002;
-	bh=trtpp8tbEnHyBG7KkkVcE59n/BWlGm344JxlyZiSvSE=;
+	d=linux-foundation.org; s=korg; t=1796795003;
+	bh=gTgQclkeOidz6gJ6siKPvrFjJvYJ33aEMMyyF+Khroo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=W+y5qruvmaHbpDSlpYKW4x10UV66nSkR/N+LumKjNAL2ht54e2Dn85umOqKRjC1yW
-	 +4HLcNfs6/F56BdLcJHG20ZnjKk/hCVY31ylslVqONgyT8NN5OsQoLDKr6QijaVqHp
-	 KkUd8XVT+f2ibiEc8ENTeyDxOx+SKBmChnb0/8Xw=
-Date: Tue, 08 Dec 2026 21:43:21 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,shuah@kernel.org,sh@gentwo.org,
-	ruanjinjie@huawei.com,manuelebnerli@mailbox.org,lienze@kylinos.cn,
-	jm5905938@gmail.com,adrianhuang0701@gmail.com,jaeyeon.lee.dev@gmail.com,
-	akpm@linux-foundation.org
+	b=YlnWmbAP1vfsUVnR7qzoUx11FNIPa29gmiKfyXt7Lg9eahoHkHktioIeYY+nziGYa
+	 wEnONig38mtR7B7zjKlZMFEWg+sTCFeSyWAfi0GRT+ifYcEnQxnJsvwqDI6DjYiK6M
+	 7p5pwXFHAv3D+mk47KqGOghu3+h1nMD8zIZBWnak=
+Date: Tue, 08 Dec 2026 21:43:23 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,sh@gentwo.org,
+	ruanjinjie@huawei.com,lienze@kylinos.cn,jm5905938@gmail.com,
+	jaeyeon.lee.dev@gmail.com,adrianhuang0701@gmail.com,
+	manuelebnerli@mailbox.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261102150757.93058-7-sj@kernel.org>
-References: <20261102150757.93058-7-sj@kernel.org>
-Subject: [merged mm-stable] selftests-damon-sysfspy-stop-obsolete_target-shells-hanging-the-test.patch removed from -mm tree
-Message-Id: <20261209054322.443061F0092B@smtp.kernel.org>
+In-Reply-To: <20261102150757.93058-8-sj@kernel.org>
+References: <20261102150757.93058-8-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-reclaim-fix-typo-and-grammar.patch removed from -mm tree
+Message-Id: <20261209054323.745C81F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,72 +57,87 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/damon/sysfs.py: stop obsolete_target shells hanging the test
+     Subject: mm/damon/reclaim: fix typo and grammar
 has been removed from the -mm tree.  Its filename was
-     selftests-damon-sysfspy-stop-obsolete_target-shells-hanging-the-test.patch
+     mm-damon-reclaim-fix-typo-and-grammar.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Jaeyeon Lee <jaeyeon.lee.dev@gmail.com>
-Subject: selftests/damon/sysfs.py: stop obsolete_target shells hanging the test
-Date: Mon, 02 Nov 2026 07:07:53 -0800
+From: Manuel Ebner <manuelebnerli@mailbox.org>
+Subject: mm/damon/reclaim: fix typo and grammar
+Date: Mon, 02 Nov 2026 07:07:54 -0800
 
-The obsolete_target test spawns three 'sh' processes as monitoring
-targets.  The processes inherit stdin from the test.  When the test is
-run via 'make run_tests' from an interactive terminal, the kselftest
-runner executes it under 'timeout', which puts it in a background
-process group.  The 'sh' processes then try to read the terminal, so
-the kernel sends SIGTTIN to the whole process group.  This stops the
-'sh' processes, and also the child the test has just forked to spawn
-the next 'sh', before it can run 'sh'.  The test then waits on that
-child forever, until the kselftest runner kills it after 45 seconds.
-The test passes when run directly.
+DAMON_RCLAIM -> DAMON_RECLAIM
+set as -> set to
 
-Fix this by passing stdin=subprocess.PIPE when spawning the processes.
-The processes then read from a pipe that never receives input, so they
-stay alive and idle as the test expects.
-
-Link: https://patch.msgid.link/20261102150757.93058-7-sj@kernel.org
-Signed-off-by: Jaeyeon Lee <jaeyeon.lee.dev@gmail.com>
+Link: https://patch.msgid.link/20261102150757.93058-8-sj@kernel.org
+Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Enze Li <lienze@kylinos.cn>
 Reviewed-by: SJ Park <sj@kernel.org>
-Tested-by: Aveline Noir <jm5905938@gmail.com>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>
-Cc: Enze Li <lienze@kylinos.cn>
-Cc: Jinjie Ruan <ruanjinjie@huawei.com>
 Cc: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
+CC: Adrian Huang (Lenovo) <adrianhuang0701@gmail.com>
+Cc: Aveline Noir <jm5905938@gmail.com>
+Cc: Jaeyeon Lee <jaeyeon.lee.dev@gmail.com>
+Cc: Jinjie Ruan <ruanjinjie@huawei.com>
 Cc: "Shubhang Kaushik (Ampere)" <sh@gentwo.org>
 
- tools/testing/selftests/damon/sysfs.py |   12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ mm/damon/reclaim.c |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
---- a/tools/testing/selftests/damon/sysfs.py~selftests-damon-sysfspy-stop-obsolete_target-shells-hanging-the-test
-+++ a/tools/testing/selftests/damon/sysfs.py
-@@ -390,12 +390,12 @@ def main():
-     kdamonds.stop()
- 
-     # test obsolete_target.
--    proc1 = subprocess.Popen(['sh'], stdout=subprocess.PIPE,
--                             stderr=subprocess.PIPE)
--    proc2 = subprocess.Popen(['sh'], stdout=subprocess.PIPE,
--                             stderr=subprocess.PIPE)
--    proc3 = subprocess.Popen(['sh'], stdout=subprocess.PIPE,
--                             stderr=subprocess.PIPE)
-+    proc1 = subprocess.Popen(['sh'], stdin=subprocess.PIPE,
-+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-+    proc2 = subprocess.Popen(['sh'], stdin=subprocess.PIPE,
-+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-+    proc3 = subprocess.Popen(['sh'], stdin=subprocess.PIPE,
-+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-     kdamonds = _damon_sysfs.Kdamonds(
-             [_damon_sysfs.Kdamond(
-                 contexts=[_damon_sysfs.DamonCtx(
+--- a/mm/damon/reclaim.c~mm-damon-reclaim-fix-typo-and-grammar
++++ a/mm/damon/reclaim.c
+@@ -19,8 +19,8 @@
+ /*
+  * Enable or disable DAMON_RECLAIM.
+  *
+- * You can enable DAMON_RCLAIM by setting the value of this parameter as ``Y``.
+- * Setting it as ``N`` disables DAMON_RECLAIM.  Note that DAMON_RECLAIM could
++ * You can enable DAMON_RECLAIM by setting the value of this parameter to ``Y``.
++ * Setting it to ``N`` disables DAMON_RECLAIM.  Note that DAMON_RECLAIM could
+  * do no real monitoring and reclamation due to the watermarks-based activation
+  * condition.  Refer to below descriptions for the watermarks parameter for
+  * this.
+@@ -31,9 +31,9 @@ static bool enabled __read_mostly;
+  * Make DAMON_RECLAIM reads the input parameters again, except ``enabled``.
+  *
+  * Input parameters that updated while DAMON_RECLAIM is running are not applied
+- * by default.  Once this parameter is set as ``Y``, DAMON_RECLAIM reads values
++ * by default.  Once this parameter is set to ``Y``, DAMON_RECLAIM reads values
+  * of parameters except ``enabled`` again.  Once the re-reading is done, this
+- * parameter is set as ``N``.  If invalid parameters are found while the
++ * parameter is set to ``N``.  If invalid parameters are found while the
+  * re-reading, DAMON_RECLAIM will be disabled.
+  */
+ static bool commit_inputs __read_mostly;
+@@ -92,11 +92,11 @@ module_param(quota_autotune_feedback, ul
+ /*
+  * Auto-tune monitoring intervals.
+  *
+- * If this parameter is set as ``Y``, DAMON_RECLAIM automatically tunes DAMON's
++ * If this parameter is set to ``Y``, DAMON_RECLAIM automatically tunes DAMON's
+  * sampling and aggregation intervals.  The auto-tuning aims to capture
+  * meaningful amount of access events in each DAMON-snapshot, while keeping the
+  * sampling intervals 5 milliseconds in minimum, and 10 seconds in maximum.
+- * Setting this as ``N`` disables the auto-tuning.
++ * Setting this to ``N`` disables the auto-tuning.
+  *
+  * Disabled by default.
+  */
+@@ -151,7 +151,7 @@ static unsigned long addr_unit __read_mo
+ /*
+  * Skip anonymous pages reclamation.
+  *
+- * If this parameter is set as ``Y``, DAMON_RECLAIM does not reclaim anonymous
++ * If this parameter is set to ``Y``, DAMON_RECLAIM does not reclaim anonymous
+  * pages.  By default, ``N``.
+  */
+ static bool skip_anon __read_mostly;
 _
 
-Patches currently in -mm which might be from jaeyeon.lee.dev@gmail.com are
+Patches currently in -mm which might be from manuelebnerli@mailbox.org are
 
 
