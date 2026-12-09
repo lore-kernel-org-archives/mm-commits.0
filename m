@@ -1,50 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836925;
-	b=G4LWZdfHTUDo1Tfhrn9OF47Peq8patsutjICXkN8t2KK4PlO6wV1TOnOqRMRriuImBiv
-	 g3v98M29sBhLNpUoDBfApII0ApUPP34b54HuyZup+IOUNNoiV28TBAj8VEPEtrL8QCXR6
-	 PEvj+PVOpk9j+SdOj+NtA4EQ6l3v/ebN8jiUevfyJKKqR4CM3oImA0EwYGRbi3+b3fSQo
-	 Qq7L/ZKviKwZ5jBt54gzx3FPl2jPD+igNdhle/Ir88vkbJqzZaL9jJWSjuH1VBscNtIiL
-	 Cqnk/ZImwTt+cJ/17ybFxKhDa5o8pa03UhZdmjPyGNI1l9HHBs6QutYHGEg7ncO66xw==
+	t=1796836926;
+	b=QmeV3I+FQqSUm29EG5UpJwMGhURszBMcT7MCwcDH60g4Ayp0f7JWLaiq1J0Pf5NvIO7D
+	 OJlayAkLvTtx9hau4x3Y3p/42/qLdipXoABX8NiWrieDTttP0qA1EET+MU2w9EPR+Mi+v
+	 14rHvaO6UeaMOAnCIK+v7UU3tyoYcAQUko1BsyU36ehN10fdoSorbWLXVromPpmW4nXZJ
+	 1Aq1mu5HEylNehSEwG62sKW+K5nw0rih0czkOIXgtTqJymZjz6e3/mP8vnt8xWgvJQCHh
+	 Q02yjVDYkambMWDFfnENUZdzmI/2o91Kly/Z5VUcJoyVanjR0ssC2iaR92GrOizKyPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836925;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=0fZaGZLuKMo8hsQFtAU+KsI9hXarDfjuRIrkibaa8Uw=;
-	b=dcP4bCWWBK8ZJgBrEEEbUP835xy0uLZXOtc2xuz5mP/NPAcx4QIs69anIFh/dizZjgiQ
-	 U5pA2/gmaen1B7M4MElQSims4SuDFr40tuzCvxui3fEcBBopzDzJJlGCyvqCh+xmcmMfA
-	 ebcuq4iQZNOdUmjKnjgGyrNfQ6YTohlmLvkJ74vp5/97Qso974XrPhgyyJz8fRQ79u85V
-	 DAhBjFGCNdFfX1Bd90tkXh1fr3U2NNYMgFTn5xraPo0+7l0+OO3h7pbLEwqXZM5IA7wq3
-	 +y+902gQ2h0+d2kOPzl7wLfQALDjN0GZCTNWJkhnHyyA5qaXurOpC82EHVNhZFX++rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836926;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=TuPNNVpIskWwYe7eHinoyQ0wldAW8Mqs5XHS5K9ukqs=;
+	b=JKp6Il+y/7T0yqpaJ/wBp0PBXXFMHzP3KOoIilXltxqX48aTUduTtZmbyaDQCt9I8D1H
+	 cVeDB6YpjW4ThHtH0sUwM4sKp+p5zpH3tqI3USqTKJv0OYSdAbs/UaM4Yv6FR354j0KPX
+	 fz8Wm58+V/yt/FjAH+ab+JSnOOYELep1IKzWpiZwwVY4fJtuDj4gbtN0OTckH/l28DFhN
+	 s0gQXaiWYzg1GUyP62ftutnMAOZ6Lf4E74ihtpI5O80XWsXEEcOXiNBmegYfr7vMLdIl6
+	 5Ea+iEz41m4ZqMf0rlEXYfVU3dnggv/+b8dM6vS0Ra62Xe9vzZIFNQ7PSUTMtJi4rGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RFbVEiif;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mTTJTR1G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F50606A68D;
-	Wed,  9 Dec 2026 17:22:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988BE606A682;
+	Wed,  9 Dec 2026 17:22:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RFbVEiif
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46361F00A12;
-	Wed,  9 Dec 2026 17:22:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mTTJTR1G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310A31F0092B;
+	Wed,  9 Dec 2026 17:22:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836925;
-	bh=0fZaGZLuKMo8hsQFtAU+KsI9hXarDfjuRIrkibaa8Uw=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=RFbVEiifOyirmukc1oQ2T4H1hYLipcbiLETJAT5TkhbMkzcwpdmOznUcrQ+88LKH/
-	 gJLhfVKBQwfDJ1WKTNBR/R+jVWLx4xGynczSIctip9jYLPKPg9IMG6rVLvcc9LFssN
-	 VS1qqHT4bNw/nmjV4o6/GTmObyYrwUlfoSsr34DA=
-Date: Wed, 09 Dec 2026 09:22:04 -0800
+	d=linux-foundation.org; s=korg; t=1796836926;
+	bh=TuPNNVpIskWwYe7eHinoyQ0wldAW8Mqs5XHS5K9ukqs=;
+	h=Date:To:From:Subject;
+	b=mTTJTR1Gg4kh2Iy9hUko01xb0+0b28zujf4xzFEpgzRQkTmpqkmX4dMH1GQhg5eA9
+	 qq5vvI/Zgs1SqNWjpQdb+uw0E3E5PEkOW6WmKdXyhsKhV2zGaAYyopKYa0IwbHfIfB
+	 2rxPo5QcCd9ge6X/HRXS/vYdR9dEiysUC3pZ0OOo=
+Date: Wed, 09 Dec 2026 09:22:05 -0800
 To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
-	manfred@colorfullife.com,dave@stgolabs.net,david.laight.linux@gmail.com,
+	manfred@colorfullife.com,david.laight.linux@gmail.com,dave@stgolabs.net,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20251119224140.8616-6-david.laight.linux@gmail.com>
-References: <20251119224140.8616-6-david.laight.linux@gmail.com>
-Subject: [merged mm-nonmm-stable] ipc-msg-fix-saturation-of-percpu-counts-in-msgctl_info.patch removed from -mm tree
-Message-Id: <20261209172204.E46361F00A12@smtp.kernel.org>
+Subject: [merged mm-nonmm-stable] ipc-msg-clamp-negative-msg_info-usage-counts.patch removed from -mm tree
+Message-Id: <20261209172206.310A31F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,63 +53,83 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ipc/msg: fix saturation of percpu counts in msgctl_info()
+     Subject: ipc/msg: clamp negative MSG_INFO usage counts
 has been removed from the -mm tree.  Its filename was
-     ipc-msg-fix-saturation-of-percpu-counts-in-msgctl_info.patch
+     ipc-msg-clamp-negative-msg_info-usage-counts.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: David Laight <david.laight.linux@gmail.com>
-Subject: ipc/msg: fix saturation of percpu counts in msgctl_info()
-Date: Wed, 19 Nov 2025 22:41:01 +0000
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: ipc/msg: clamp negative MSG_INFO usage counts
+Date: Thu, 29 Oct 2026 01:43:24 +0000
 
-While the percpu_counter_sum() values are unlikely to be large the code
-tries to saturate them using min_t(int, percpu_counter_sum(), INT_MAX)
-This just doesn't work since the high bits are all masked and then the
-(possibly negative) value assigned.
+MSG_INFO can report negative usage during ordinary queue traffic.  For
+example, ipcs -q -u prints negative header counts and converts negative
+byte counts into enormous unsigned used-space values.
 
-When aggregate System V message queue usage exceeds INT_MAX, MSG_INFO
-returns wrapped statistics instead of saturating them.  At 2 GiB of queued
-data the byte count becomes negative, and at 4 GiB it becomes zero. 
-Consequently, ipcs -q -u can display an enormous used-space value or
-report no queued data despite substantial usage.  Monitoring programs
-using this interface can therefore substantially underreport or overreport
-resource consumption.  The bug affects statistics; it does not corrupt
-queued messages or alter queue-limit enforcement.
+percpu_counter_sum() can sample the sending CPU before an enqueue and the
+receiving CPU after the matching dequeue, yielding a negative total. 
+Clamp both counts to [0, INT_MAX] before converting to int.  The
+statistics remain an approximate, non-atomic snapshot.
 
-Replace the min_t() with a plain min().
-
-Link: https://patch.msgid.link/20251119224140.8616-6-david.laight.linux@gmail.com
 Fixes: 72d1e611082e ("ipc/msg: mitigate the lock contention with percpu counter")
-Signed-off-by: David Laight <david.laight.linux@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Laight <david.laight.linux@gmail.com>
 Cc: Davidlohr Bueso <dave@stgolabs.net>
 Cc: Manfred Spraul <manfred@colorfullife.com>
 Cc: <stable@vger.kernel.org>
 
- ipc/msg.c |    6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ ipc/msg.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/ipc/msg.c~ipc-msg-fix-saturation-of-percpu-counts-in-msgctl_info
+--- a/ipc/msg.c~ipc-msg-clamp-negative-msg_info-usage-counts
 +++ a/ipc/msg.c
-@@ -504,11 +504,9 @@ static int msgctl_info(struct ipc_namesp
+@@ -504,10 +504,10 @@ static int msgctl_info(struct ipc_namesp
  	max_idx = ipc_get_maxidx(&msg_ids(ns));
  	up_read(&msg_ids(ns).rwsem);
  	if (cmd == MSG_INFO) {
--		msginfo->msgmap = min_t(int,
--				     percpu_counter_sum(&ns->percpu_msg_hdrs),
-+		msginfo->msgmap = min(percpu_counter_sum(&ns->percpu_msg_hdrs),
- 				     INT_MAX);
--		msginfo->msgtql = min_t(int,
--		                     percpu_counter_sum(&ns->percpu_msg_bytes),
-+		msginfo->msgtql = min(percpu_counter_sum(&ns->percpu_msg_bytes),
- 				     INT_MAX);
+-		msginfo->msgmap = min(percpu_counter_sum(&ns->percpu_msg_hdrs),
+-				     INT_MAX);
+-		msginfo->msgtql = min(percpu_counter_sum(&ns->percpu_msg_bytes),
+-				     INT_MAX);
++		msginfo->msgmap = clamp(percpu_counter_sum(&ns->percpu_msg_hdrs),
++					0, INT_MAX);
++		msginfo->msgtql = clamp(percpu_counter_sum(&ns->percpu_msg_bytes),
++					0, INT_MAX);
  	} else {
  		msginfo->msgmap = MSGMAP;
+ 		msginfo->msgpool = MSGPOOL;
 _
 
-Patches currently in -mm which might be from david.laight.linux@gmail.com are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
+selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
+selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
+selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
+selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
+selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
+selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
+selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
+selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
+selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
+lib-test_hmm-serialize-chunk-removal-with-migration.patch
+mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
+mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix.patch
+ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
+selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
+lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
+nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
+percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
+lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+kernfs-fix-a-race-on-the-count-of-mmapped-files.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
