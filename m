@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795072;
-	b=sqSFyQgIdOJ158rZfZF+rTrQWJfr2DMGQ3Sd+pSbNdd9f8zYV0L7v7lrm4Id5r89Ft4B
-	 byWNva210s6bfO7Y0u8SpI1MFMHcfiOzI8IbmHhCN0Dk79i9boZeJCTo3Toj65KUdoJWA
-	 iHmk/QTOTQVjXnqlzQ4Aw5ROndYYvfR/wXuPJ3iMJfaqHuaW6uWbrJd1EKzhVAfxN8jzx
-	 e+vC0q7bi+ifF+vWS6gO1qiVCUnj3xCxkqIFyenVw+6/rGKSp4vjIniPCXAsAUoOTsNBE
-	 xNTDvqxEFrI6OOxE3Lz57kqkTBDDh+TM0vP2bbVp+e+QbC/BhjGmjhsBADjDXE7QchQ==
+	t=1796795074;
+	b=O7m81fdf2C7CzvMgAxA/75McTHpnk9ndX7y2DpcVupoh7OZ3nmgkmF+4pNOq0lGrdTBI
+	 IENvJSyb2Dsv5KLATjfO5k/GzTt2xnJGSOh0Wn8LtCyykmQnB9MiKbchQE0sgOQvHsQG2
+	 AO+nuFSSN4LdGM2dda/RQYbzODOv3Ws0Sg0srEkOmkAInrRu4g5TTAdS4iZ8O7ZfUGAJ+
+	 +X1M/5WEhpFB6DsMobyOzXbwDx5RmQvVc6hmcjPOoNDZBTxJQNhFcVqYnTq0XYGZzo0ae
+	 V6d3BI80rEX01HZOfZ0MDtPxlCZW3anvIK92Kks7BOPC9tq/Qiztl3oOqxXsgOUISrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795074;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=PkuCI1Uy9u7u7/9pjEQmkwKchhiu0rMDEaMeA821Ogo=;
-	b=tt80biNUIVi34iGUDEXKRU99igAyJflwFUaB2BJ4Xqms2g377ja15DwYFx7Ocj0dDywA
-	 lrf0LtPiG844Kw6EOivfliYa+39mV7tlblABCtcCu7B4JpdfL68mgwubcuDIeRGXXFoPQ
-	 kBxq+tlukFwYDecqPo7cy+WICgl4NTzKG2OWA1mIojtWJi8VOzMfiJ7NjpPHt4p9AAsOW
-	 DqTo1yRObnOaDhKvfqEhPwbB6LK09RCyhHPVaAsxIHeChJDBjRx1cIStA3boAEyvdtYZn
-	 GaRVanK+Io4IlGFj5YymmlMLAjRA5iEJVp4F4LXIhr3VfdHCvv09Ye4+jTKkporJvXQ==
+	bh=XLDE4NK2nSq+zKfEuQVB/qf7/sOdptO54wr3mrpB0xs=;
+	b=o9vVxVHh6wdK9a5mHNs7zYi408mKFJHIVnSd6nXRDdkIzD5PqJhTFB4Lrla1ESAa5WqQ
+	 CwhcvpIVIyNOPt3MX6ZRcfnR5duAWgkX1SVzdhoaqoDfsuTlxCuxHvT7T2h2cTkVTZHlI
+	 uWw7OmgIwKjQriEC0P1qY3QmThicu0daBlv+JmRgAocHSisNeTSnryad4xXEbW1rK9rcr
+	 IPdnsixJQbr4KBsLeSpFn3L9a1XJ45mI8pWic37l0YP0gZtJ8MJFWWawL2ova1L/qQFr+
+	 +lFKPO7IYWIwT70yNGllXlU9YOM9DcgdGACaGMpAE87Hs7KH4KLLFed/7662XsYHGhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i8PGCQyC;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="tn/f7CzU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D7E606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDA8606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i8PGCQyC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935641F0092B;
-	Wed,  9 Dec 2026 05:44:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tn/f7CzU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA70D1F0092B;
+	Wed,  9 Dec 2026 05:44:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795072;
-	bh=PkuCI1Uy9u7u7/9pjEQmkwKchhiu0rMDEaMeA821Ogo=;
+	d=linux-foundation.org; s=korg; t=1796795073;
+	bh=XLDE4NK2nSq+zKfEuQVB/qf7/sOdptO54wr3mrpB0xs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=i8PGCQyC2LTGQiD1InX4xf2dST8ws8ssjFNXp62cbcgIYZX0LDTqsdfLXbpewctdX
-	 LiYi1NU7nV/vNCxJPRLPJIXLQmCPCpc4SJUhgML+UadefhSc+fUzUHbz5iZf0O3t8v
-	 hk8eCdn8fArppjCTkSrRevvEg551U0mQ4HK9RTBA=
-Date: Tue, 08 Dec 2026 21:44:32 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	shuah@kernel.org,rppt@kernel.org,peterx@redhat.com,mhocko@suse.com,
-	ljs@kernel.org,liam@infradead.org,david@kernel.org,sashal@kernel.org,
+	b=tn/f7CzUyAsx99EGUzlGOSXiih/BSaU0eyNq1pCULw/afuIyqoKDXSQBJcIrZNNAR
+	 LNs/nCwI0Mg9uvi4aytW0yCXpQt2BzQrXjc4KddCk42uCeQGkY8J5WxCENv3ycAXrD
+	 ovSG7vuU2bxFVKQlYVt90XB3lBmfevdMRI16V4Mw=
+Date: Tue, 08 Dec 2026 21:44:33 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,yeoreum.yun@arm.com,
+	shuah@kernel.org,kas@kernel.org,david@kernel.org,ampr.mhd@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261103150232.291827-1-sashal@kernel.org>
-References: <20261103150232.291827-1-sashal@kernel.org>
-Subject: [merged mm-stable] selftests-mm-uffd-wp-mremap-keep-the-thp-sizes-in-unsigned-long.patch removed from -mm tree
-Message-Id: <20261209054432.935641F0092B@smtp.kernel.org>
+In-Reply-To: <20261102185130.30504-1-ampr.mhd@gmail.com>
+References: <20261102185130.30504-1-ampr.mhd@gmail.com>
+Subject: [merged mm-stable] selftests-mm-handle-child-status-safely-in-khugepaged.patch removed from -mm tree
+Message-Id: <20261209054433.CA70D1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,77 +56,175 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: uffd-wp-mremap: keep the THP sizes in unsigned long
+     Subject: selftests/mm: handle child status safely in khugepaged
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-uffd-wp-mremap-keep-the-thp-sizes-in-unsigned-long.patch
+     selftests-mm-handle-child-status-safely-in-khugepaged.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Sasha Levin <sashal@kernel.org>
-Subject: selftests/mm: uffd-wp-mremap: keep the THP sizes in unsigned long
-Date: Tue, 03 Nov 2026 10:02:32 -0500
+From: Muhammad Mahdi Amirpour <ampr.mhd@gmail.com>
+Subject: selftests/mm: handle child status safely in khugepaged
+Date: Mon, 02 Nov 2026 22:21:30 +0330
 
-Commit 0020a1f5ca36 ("selftests/mm: hugepage_settings: use unsigned long
-in detect_hugetlb_page_size") changed the sizes of the test cases to
-unsigned long, but left thpsizes and detect_thp_sizes() with size_t.  On
-32-bit architectures size_t is unsigned int, and gcc 14 rejects the test
-cases that point at thpsizes:
+collapse_fork(), collapse_fork_compound() and collapse_max_ptes_shared()
+take the child result from WEXITSTATUS() without checking WIFEXITED(). 
+For a child killed by a signal WEXITSTATUS() is 0, which is KSFT_PASS: the
+parent runs its own checks and the test reports ok even though the child
+crashed.
 
-  uffd-wp-mremap.c:299:26: error: initialization of 'long unsigned int *' from incompatible pointer type 'size_t *' {aka 'unsigned int *'} [-Wincompatible-pointer-types]
+Fail the test when the child did not exit normally, and print the signal
+that killed it.  Also fail when fork() fails, instead of reading an
+uninitialised status.
 
-Use unsigned long for the THP sizes as well.
+Use get_child_status() in all four fork tests, and use wait_for_child() to
+handle fork() and waitpid() in the three blocking-wait tests.
 
-Link: https://patch.msgid.link/20261103150232.291827-1-sashal@kernel.org
-Fixes: 0020a1f5ca36 ("selftests/mm: hugepage_settings: use unsigned long in detect_hugetlb_page_size")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261102185130.30504-1-ampr.mhd@gmail.com
+Fixes: bd212a7dbdb1 ("kselftest: mm: return fail when child test result is fail in khugepaged")
+Signed-off-by: Muhammad Mahdi Amirpour <ampr.mhd@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Shuah Khan <shuah@kernel.org>
+Cc: Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: Zi Yan <ziy@nvidia.com>
 
- tools/testing/selftests/mm/uffd-wp-mremap.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/testing/selftests/mm/khugepaged.c |   61 +++++++++++++++++-----
+ 1 file changed, 48 insertions(+), 13 deletions(-)
 
---- a/tools/testing/selftests/mm/uffd-wp-mremap.c~selftests-mm-uffd-wp-mremap-keep-the-thp-sizes-in-unsigned-long
-+++ a/tools/testing/selftests/mm/uffd-wp-mremap.c
-@@ -15,7 +15,7 @@ static int pagemap_fd;
- static int nr_pagesizes = 1;
- static unsigned long pagesize;
- static int nr_thpsizes;
--static size_t thpsizes[20];
-+static unsigned long thpsizes[20];
- static int nr_hugetlbsizes;
- static unsigned long hugetlbsizes[10];
- 
-@@ -30,7 +30,7 @@ static void check_uffd_wp_feature_suppor
- 		ksft_exit_skip("uffd-wp feature not supported\n");
+--- a/tools/testing/selftests/mm/khugepaged.c~selftests-mm-handle-child-status-safely-in-khugepaged
++++ a/tools/testing/selftests/mm/khugepaged.c
+@@ -1006,9 +1006,44 @@ static void collapse_compound_extreme(st
+ 	ksft_test_result_report(exit_status, "%s\n", __func__);
  }
  
--static int detect_thp_sizes(size_t sizes[], int max)
-+static int detect_thp_sizes(unsigned long sizes[], int max)
+-static void collapse_fork(struct collapse_context *c, struct mem_ops *ops)
++static int get_child_status(int wstatus)
++{
++	char buf[64];
++
++	if (WIFEXITED(wstatus))
++		return WEXITSTATUS(wstatus);
++
++	if (WIFSIGNALED(wstatus)) {
++		snprintf(buf, sizeof(buf), "Child killed by signal %d",
++			 WTERMSIG(wstatus));
++		fail(buf);
++	} else {
++		fail("Child terminated abnormally");
++	}
++
++	return KSFT_FAIL;
++}
++
++static int wait_for_child(pid_t pid)
  {
- 	int count = 0;
- 	unsigned long orders;
+ 	int wstatus;
++
++	if (pid < 0) {
++		fail("fork() failed");
++		return KSFT_FAIL;
++	}
++
++	if (waitpid(pid, &wstatus, 0) == -1) {
++		fail("waitpid() failed");
++		return KSFT_FAIL;
++	}
++
++	return get_child_status(wstatus);
++}
++
++static void collapse_fork(struct collapse_context *c, struct mem_ops *ops)
++{
++	pid_t pid;
+ 	void *p;
+ 
+ 	p = ops->setup_area(1);
+@@ -1021,7 +1056,8 @@ static void collapse_fork(struct collaps
+ 		fail("Fail");
+ 
+ 	ksft_print_msg("Share small page over fork()...");
+-	if (!fork()) {
++	pid = fork();
++	if (pid == 0) {
+ 		/* Do not touch settings on child exit */
+ 		if (ops->check_huge(p, hpage_pmd_size, 0, hpage_pmd_size))
+ 			success("OK");
+@@ -1037,8 +1073,7 @@ static void collapse_fork(struct collaps
+ 		_exit(exit_status);
+ 	}
+ 
+-	wait(&wstatus);
+-	exit_status = WEXITSTATUS(wstatus);
++	exit_status = wait_for_child(pid);
+ 	if (exit_status == KSFT_FAIL)
+ 		goto out;
+ 
+@@ -1055,12 +1090,13 @@ out:
+ 
+ static void collapse_fork_compound(struct collapse_context *c, struct mem_ops *ops)
+ {
+-	int wstatus;
++	pid_t pid;
+ 	void *p;
+ 
+ 	p = alloc_hpage(ops);
+ 	ksft_print_msg("Share huge page over fork()...");
+-	if (!fork()) {
++	pid = fork();
++	if (pid == 0) {
+ 		/* Do not touch settings on child exit */
+ 		if (ops->check_huge(p, hpage_pmd_size, 1, hpage_pmd_size))
+ 			success("OK");
+@@ -1087,8 +1123,7 @@ static void collapse_fork_compound(struc
+ 		_exit(exit_status);
+ 	}
+ 
+-	wait(&wstatus);
+-	exit_status = WEXITSTATUS(wstatus);
++	exit_status = wait_for_child(pid);
+ 	if (exit_status == KSFT_FAIL)
+ 		goto out;
+ 
+@@ -1106,12 +1141,13 @@ out:
+ static void collapse_max_ptes_shared(struct collapse_context *c, struct mem_ops *ops)
+ {
+ 	int max_ptes_shared = thp_read_num("khugepaged/max_ptes_shared");
+-	int wstatus;
++	pid_t pid;
+ 	void *p;
+ 
+ 	p = alloc_hpage(ops);
+ 	ksft_print_msg("Share huge page over fork()...");
+-	if (!fork()) {
++	pid = fork();
++	if (pid == 0) {
+ 		/* Do not touch settings on child exit */
+ 		if (ops->check_huge(p, hpage_pmd_size, 1, hpage_pmd_size))
+ 			success("OK");
+@@ -1148,8 +1184,7 @@ static void collapse_max_ptes_shared(str
+ 		_exit(exit_status);
+ 	}
+ 
+-	wait(&wstatus);
+-	exit_status = WEXITSTATUS(wstatus);
++	exit_status = wait_for_child(pid);
+ 	if (exit_status == KSFT_FAIL)
+ 		goto out;
+ 
+@@ -1250,7 +1285,7 @@ static void collapse_fork_cow_race(struc
+ 	for (; i < n; i++)
+ 		ip[i * stride] = i + 0xbeef0000;
+ 	/* A child that died reading the racing pages is a failure, not a zero */
+-	child_status = WIFEXITED(wstatus) ? WEXITSTATUS(wstatus) : KSFT_FAIL;
++	child_status = get_child_status(wstatus);
+ 
+ 	ksft_print_msg("Check the parent sees only its own writes...");
+ 	for (i = 0; i < n; i++)
 _
 
-Patches currently in -mm which might be from sashal@kernel.org are
+Patches currently in -mm which might be from ampr.mhd@gmail.com are
 
-selftests-proc-search-the-kernel-headers-before-the-tools-copies.patch
-selftests-prctl-select-the-tests-by-arch-alone.patch
-selftests-prctl-skip-the-anonymous-vma-naming-test-when-unsupported.patch
-selftests-kexec-select-tests-using-the-target-compiler.patch
-selftests-size-use-nolibc-startup-and-syscall-wrappers.patch
-selftests-acct-make-the-busy-loop-sink-volatile.patch
-kallsyms-embed-source-file-line-info-in-kernel-stack-traces.patch
-kallsyms-extend-lineinfo-to-loadable-modules.patch
-kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction.patch
-kallsyms-add-kunit-tests-for-lineinfo-feature.patch
 
