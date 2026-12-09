@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836967;
-	b=kuCLOmFGIsGgyuxQ5IG61gGpEJeAqRxR2w0aMKCHq69zToNKWKmXB62BmxOEuNfgGAlj
-	 Qblxz3o+Sll4PNqR9t2js6T7HVdMQL649vgn56U6b1lS/wz+TpZHIyEKgBtPt7mS5G/Lw
-	 gsoyasDNBFzf20DGmYr3WIYoGUBrj824yi7OrscNV9LLjV0/eEHAUGHlc9exjTONwk6JK
-	 CO+npkMXYvJXWonidkh/IK+4MdxodNOVaP1I3z3NDwP+Vokmta9zGJ+yI/8aIzs6Hqkab
-	 VCqBv6yuUIIfiFGP1RglKdauKb7JderOVDGpxjermyL5bhsQazcOLMeKcpYSgfMp+UA==
+	t=1796836968;
+	b=nl5f17LWxl/f+F0pG5uNaxeGOmPaerU5Og3U9ZZJa8l2n7CS1NRUcOeiaAcILkjqJkjU
+	 ox82dIoQwBTOWDBT6UXV4FiqIRecHXBZT1jqGf+uvhjvyK6VPtzNoTSkrQTvvmhsaRV81
+	 fCP+SP3LbCfMHo0QZ6EOQ+kPd7aH2cbSNVqctwqLXqlGFbZNYuhhFNAxkG8UJg0bUlpm2
+	 ZtXJkQq3jeOodATOpNqkhqy9QJtHXpr3fbhCBirHBZVR2QCK88qudO9GYTAbu+v/wd+xr
+	 X7e9hEyTQA+ot9cuxzEyR+WQAN+EQ6/jiQuJMlUE8eQSFxuK8Nynj4g2bdAnNY6Xv7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836968;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=bK5KEGyrRHkgP9TPsODtKAswL3Hvirq9jiN2OipDNyg=;
-	b=M+VA3+JiwyxVqQSrtwF1t30/phIca62TmZ1Bfy9WtxsT+K8EynROyUwecl45CdLxqJt5
-	 06NqNDobNBu+6nZh4I8b/3H5GF4bcwtSZhrLQflTxh1TnWias69k2L0+f0kVi1slYSxxS
-	 LzW0ELpXkvcsSd8QhNRtXEHrqdaNzlg94qw+oZq+Z31/B31wf+18ontTA4uCpO3Vw2F3x
-	 4GoH/xaTHa7orbF/cceL635/4CDjuo6wuRNDJvb3UmZEiL6+u9Y/JY/X4zFJyivjjFwA+
-	 R4jXXNWaYwKgMSFKKTouNQIB+YgIPnJBxG6o9zU2cT+rykV5KfQQ5YD5EI9LU2Ftd6A==
+	bh=Wxlz3L2yRlSHbwK46DoNo3HakBEInfn9xr+IGShLlgs=;
+	b=41zmIoyEAkMW7O0sA/bs/4p+s25EWMG8bTut05zBDhV1jiapUjqzpxloUtHg9CHyF4TK
+	 hrWxI4I78xeUIKtnbW7LQkKY1Rv3s9AhWJ2G1LkviS8BbdkUdqfxxSlbj7cxzjESBUZir
+	 JvYm1CrSbPVORC2hZKmqA5WUasil7wFe2AEWsaftR4hhk36ob+8lA6hEPmD/WMjwWy8ef
+	 6bXYFpz3YyayONoDOAqwI4pNnkNng9nR659EbAGR26GCbvrI8O4r8cBNYzP0035z8kh5j
+	 g51KH8FpOrwZ+aUtLJvKIBBRzu7pr8ZkFZnMQNmrG+ToK96X8qAuuR219SFVT+PQKpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nH7LHHVv;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ENoAJyHj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05EBC606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C411606A32F;
+	Wed,  9 Dec 2026 17:22:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nH7LHHVv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C70191F0092B;
-	Wed,  9 Dec 2026 17:22:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ENoAJyHj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15FC41F0092B;
+	Wed,  9 Dec 2026 17:22:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836966;
-	bh=bK5KEGyrRHkgP9TPsODtKAswL3Hvirq9jiN2OipDNyg=;
+	d=linux-foundation.org; s=korg; t=1796836968;
+	bh=Wxlz3L2yRlSHbwK46DoNo3HakBEInfn9xr+IGShLlgs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=nH7LHHVvsE0ecOM/M18QIfWU8YRGyd1d2ikMUY+S7C0dmFsKs+9wOdnkhCe91p5FF
-	 Xcwcspwf2/p+j/kKewXWOPPjABP3XKNGQa5+x/BBFNzxMprTJ/0yOI4i94IZqUu56q
-	 va8D+N+S2oLj3DAH/GVd5Da7SfKKneIsl/Fbg5Bk=
-Date: Wed, 09 Dec 2026 09:22:46 -0800
-To: mm-commits@vger.kernel.org,yonghong.song@linux.dev,song@kernel.org,
-	rostedt@goodmis.org,mhiramat@kernel.org,memxor@gmail.com,matt@bobrowski.net,
-	mathieu.desnoyers@efficios.com,martin.lau@linux.dev,marscheng@google.com,
-	kpsingh@kernel.org,jserv@ccns.ncku.edu.tw,jolsa@kernel.org,
-	ihor.solodrai@linux.dev,hch@infradead.org,emil@etsalapatis.com,
-	eleanor.lin@realtek.com,eddyz87@gmail.com,daniel@iogearbox.net,
-	ast@kernel.org,andrii@kernel.org,visitorckw@gmail.com,
+	b=ENoAJyHjiS4Mq5HkHbpeGdZQ26L2XHQN0HKI5sEH7dAAcXSMrQWqJrOMkqhxy4m7C
+	 wWojwffQ7va88MfQ6Sp+CxgRrtc8/F4r+ocTDakiOoT9TslYCUzfRd7p5Qg7txU5Wo
+	 qjgF9EHL4ZZFmJJq3MVu05NElDk0OOr348VhPEvo=
+Date: Wed, 09 Dec 2026 09:22:47 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
+	shyamsaini@linux.microsoft.com,samitolvanen@google.com,petr.pavlu@suse.com,
+	kees@kernel.org,gregkh@linuxfoundation.org,xujiakai24@mails.ucas.ac.cn,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20260910165222.1186628-3-visitorckw@gmail.com>
-References: <20260910165222.1186628-3-visitorckw@gmail.com>
-Subject: [merged mm-nonmm-stable] revert-lib-sortc-add-_nonatomic-variants-with-cond_resched.patch removed from -mm tree
-Message-Id: <20261209172246.C70191F0092B@smtp.kernel.org>
+In-Reply-To: <20260918100712.3124994-1-xujiakai24@mails.ucas.ac.cn>
+References: <20260918100712.3124994-1-xujiakai24@mails.ucas.ac.cn>
+Subject: [merged mm-nonmm-stable] params-serialize-lookup_or_create_module_kobject.patch removed from -mm tree
+Message-Id: <20261209172248.15FC41F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,215 +57,112 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Revert "lib/sort.c: add _nonatomic() variants with cond_resched()"
+     Subject: params: serialize lookup_or_create_module_kobject()
 has been removed from the -mm tree.  Its filename was
-     revert-lib-sortc-add-_nonatomic-variants-with-cond_resched.patch
+     params-serialize-lookup_or_create_module_kobject.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Kuan-Wei Chiu <visitorckw@gmail.com>
-Subject: Revert "lib/sort.c: add _nonatomic() variants with cond_resched()"
-Date: Thu, 10 Sep 2026 16:52:21 +0000
+From: Jiakai Xu <xujiakai24@mails.ucas.ac.cn>
+Subject: params: serialize lookup_or_create_module_kobject()
+Date: Fri, 18 Sep 2026 10:07:12 +0000
 
-This reverts commit e2a33a2a3258794891cdd6ca4b1318da6594d157.
+lookup_or_create_module_kobject() first looks up the module kobject with
+kset_find_obj() and, if not found, creates a new one with
+kobject_init_and_add().  The function is called at runtime from
+module_add_driver() since commit f95bbfe18512 ("drivers: base: handle
+module_kobject creation"), which means two concurrent driver
+registrations for the same built-in module name can both miss the
+lookup and race to create the same kobject.
 
-With no remaining users in the kernel tree, remove sort_nonatomic() and
-sort_r_nonatomic() to clean up dead code. This effectively drops the
-wrapper function __sort_r() and eliminates the may_schedule branch and
-cond_resched() call from the inner loop of the core sorting routine,
-slightly simplifying and optimizing the code.
+The loser of the race gets -EEXIST from kobject_init_and_add() and its
+kobject is removed from module_kset by kobject_add_internal() before
+the failure is reported.  The error path then calls kobject_put(),
+which invokes module_kobj_release(), but that only completes
+->kobj_completion and never frees the dynamically allocated
+module_kobject, leaking it (96 bytes) along with the object having been
+detached from the kset.
 
-Link: https://patch.msgid.link/20260910165222.1186628-3-visitorckw@gmail.com
-Signed-off-by: Kuan-Wei Chiu <visitorckw@gmail.com>
+This is triggerable by unprivileged users, e.g. by concurrently issuing
+the USB_RAW_IOCTL_RUN ioctl of the raw-gadget driver, which registers the
+"raw_gadget" driver on the gadget bus:
+
+  sysfs: cannot create duplicate filename '/module/raw_gadget'
+  ...
+  Adding module 'raw_gadget' to sysfs failed (-17), the system may be
+  unstable.
+  ...
+  unreferenced object 0xffff8880188dacc0 (size 96):
+    backtrace:
+      lookup_or_create_module_kobject+0x47/0x100
+      module_add_driver+0x73/0x1b0
+      bus_add_driver+0x1d9/0x340
+      driver_register+0xde/0x170
+
+Fix it by serializing the lookup and the creation with a mutex, so that
+the second caller finds the kobject created by the first one instead of
+racing with it.
+
+The patch fixes the module_kobject leak in this specific race condition,
+but not in cases when kobject_init_and_add() (or sysfs_create_file())
+fails for another reason.  
+
+Link: https://patch.msgid.link/20260918100712.3124994-1-xujiakai24@mails.ucas.ac.cn
+Fixes: f95bbfe18512 ("drivers: base: handle module_kobject creation")
+Fixes: 7c76c813cfc4 ("kernel: globalize lookup_or_create_module_kobject()")
+Signed-off-by: Jiakai Xu <xujiakai24@mails.ucas.ac.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Song Liu <song@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Eduard Zingerman <eddyz87@gmail.com>
-Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: KP Singh <kpsingh@kernel.org>
-Cc: <matt@bobrowski.net>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: Ihor Solodrai <ihor.solodrai@linux.dev>
-Cc: <martin.lau@linux.dev>
-Cc: Yonghong Song <yonghong.song@linux.dev>
-Cc: Emil Tsalapatis <emil@etsalapatis.com>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: <hch@infradead.org>
-Cc: Ching-Chun (Jim) Huang <jserv@ccns.ncku.edu.tw>
-Cc: Yu-Chun Lin <eleanor.lin@realtek.com>
-Cc: <marscheng@google.com>
+Cc: Petr Pavlu <petr.pavlu@suse.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Shyam Saini <shyamsaini@linux.microsoft.com>
+Cc: Sami Tolvanen <samitolvanen@google.com>
+Cc: Kees Cook <kees@kernel.org>
+Cc: <stable@vger.kernel.org>
 
- include/linux/sort.h |   11 ----
- lib/sort.c           |  110 +++++++++++------------------------------
- 2 files changed, 31 insertions(+), 90 deletions(-)
+ kernel/params.c |   14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
---- a/include/linux/sort.h~revert-lib-sortc-add-_nonatomic-variants-with-cond_resched
-+++ a/include/linux/sort.h
-@@ -23,15 +23,4 @@ void sort(void *base, size_t num, size_t
- 	  cmp_func_t cmp_func,
- 	  swap_func_t swap_func);
+--- a/kernel/params.c~params-serialize-lookup_or_create_module_kobject
++++ a/kernel/params.c
+@@ -3,6 +3,7 @@
+  * Helpers for initial module or kernel cmdline parsing
+  * Copyright (C) 2001 Rusty Russell.
+  */
++#include <linux/cleanup.h>
+ #include <linux/ctype.h>
+ #include <linux/device.h>
+ #include <linux/err.h>
+@@ -20,6 +21,12 @@
+ /* Protects all built-in parameters, modules use their own param_lock */
+ static DEFINE_MUTEX(param_lock);
  
--/* Versions that periodically call cond_resched(): */
--
--void sort_r_nonatomic(void *base, size_t num, size_t size,
--		      cmp_r_func_t cmp_func,
--		      swap_r_func_t swap_func,
--		      const void *priv);
--
--void sort_nonatomic(void *base, size_t num, size_t size,
--		    cmp_func_t cmp_func,
--		    swap_func_t swap_func);
--
- #endif
---- a/lib/sort.c~revert-lib-sortc-add-_nonatomic-variants-with-cond_resched
-+++ a/lib/sort.c
-@@ -186,13 +186,36 @@ static size_t parent(size_t i, unsigned
- 	return i / 2;
- }
- 
--#include <linux/sched.h>
--
--static void __sort_r(void *base, size_t num, size_t size,
--		     cmp_r_func_t cmp_func,
--		     swap_r_func_t swap_func,
--		     const void *priv,
--		     bool may_schedule)
-+/**
-+ * sort_r - sort an array of elements
-+ * @base: pointer to data to sort
-+ * @num: number of elements
-+ * @size: size of each element
-+ * @cmp_func: pointer to comparison function
-+ * @swap_func: pointer to swap function or NULL
-+ * @priv: third argument passed to comparison function
-+ *
-+ * This function does a heapsort on the given array.  You may provide
-+ * a swap_func function if you need to do something more than a memory
-+ * copy (e.g. fix up pointers or auxiliary data), but the built-in swap
-+ * avoids a slow retpoline and so is significantly faster.
-+ *
-+ * The comparison function must adhere to specific mathematical
-+ * properties to ensure correct and stable sorting:
-+ * - Antisymmetry: cmp_func(a, b) must return the opposite sign of
-+ * cmp_func(b, a).
-+ * - Transitivity: if cmp_func(a, b) <= 0 and cmp_func(b, c) <= 0, then
-+ * cmp_func(a, c) <= 0.
-+ *
-+ * Sorting time is O(n log n) both on average and worst-case. While
-+ * quicksort is slightly faster on average, it suffers from exploitable
-+ * O(n*n) worst-case behavior and extra memory requirements that make
-+ * it less suitable for kernel use.
++/*
++ * Serializes module kobject lookup and creation in
++ * lookup_or_create_module_kobject()
 + */
-+void sort_r(void *base, size_t num, size_t size,
-+	    cmp_r_func_t cmp_func,
-+	    swap_r_func_t swap_func,
-+	    const void *priv)
- {
- 	/* pre-scale counters for performance */
- 	size_t n = num * size, a = (num/2) * size;
-@@ -263,9 +286,6 @@ static void __sort_r(void *base, size_t
- 			b = parent(b, lsbit, size);
- 			do_swap(base + b, base + c, size, swap_func, priv);
- 		}
--
--		if (may_schedule)
--			cond_resched();
- 	}
++static DEFINE_MUTEX(mod_kobject_mutex);
++
+ /* Use the module's mutex, or if built-in use the built-in mutex */
+ #ifdef CONFIG_MODULES
+ #define KPARAM_MUTEX(mod)	((mod) ? &(mod)->param_lock : &param_lock)
+@@ -754,6 +761,13 @@ lookup_or_create_module_kobject(const ch
+ 	struct kobject *kobj;
+ 	int err;
  
- 	n -= size;
-@@ -273,63 +293,8 @@ static void __sort_r(void *base, size_t
- 	if (n == size * 2 && do_cmp(base, base + size, cmp_func, priv) > 0)
- 		do_swap(base, base + size, size, swap_func, priv);
- }
--
--/**
-- * sort_r - sort an array of elements
-- * @base: pointer to data to sort
-- * @num: number of elements
-- * @size: size of each element
-- * @cmp_func: pointer to comparison function
-- * @swap_func: pointer to swap function or NULL
-- * @priv: third argument passed to comparison function
-- *
-- * This function does a heapsort on the given array.  You may provide
-- * a swap_func function if you need to do something more than a memory
-- * copy (e.g. fix up pointers or auxiliary data), but the built-in swap
-- * avoids a slow retpoline and so is significantly faster.
-- *
-- * The comparison function must adhere to specific mathematical
-- * properties to ensure correct and stable sorting:
-- * - Antisymmetry: cmp_func(a, b) must return the opposite sign of
-- * cmp_func(b, a).
-- * - Transitivity: if cmp_func(a, b) <= 0 and cmp_func(b, c) <= 0, then
-- * cmp_func(a, c) <= 0.
-- *
-- * Sorting time is O(n log n) both on average and worst-case. While
-- * quicksort is slightly faster on average, it suffers from exploitable
-- * O(n*n) worst-case behavior and extra memory requirements that make
-- * it less suitable for kernel use.
-- */
--void sort_r(void *base, size_t num, size_t size,
--	    cmp_r_func_t cmp_func,
--	    swap_r_func_t swap_func,
--	    const void *priv)
--{
--	__sort_r(base, num, size, cmp_func, swap_func, priv, false);
--}
- EXPORT_SYMBOL(sort_r);
- 
--/**
-- * sort_r_nonatomic - sort an array of elements, with cond_resched
-- * @base: pointer to data to sort
-- * @num: number of elements
-- * @size: size of each element
-- * @cmp_func: pointer to comparison function
-- * @swap_func: pointer to swap function or NULL
-- * @priv: third argument passed to comparison function
-- *
-- * Same as sort_r, but preferred for larger arrays as it does a periodic
-- * cond_resched().
-- */
--void sort_r_nonatomic(void *base, size_t num, size_t size,
--		      cmp_r_func_t cmp_func,
--		      swap_r_func_t swap_func,
--		      const void *priv)
--{
--	__sort_r(base, num, size, cmp_func, swap_func, priv, true);
--}
--EXPORT_SYMBOL(sort_r_nonatomic);
--
- void sort(void *base, size_t num, size_t size,
- 	  cmp_func_t cmp_func,
- 	  swap_func_t swap_func)
-@@ -339,19 +304,6 @@ void sort(void *base, size_t num, size_t
- 		.swap = swap_func,
- 	};
- 
--	return __sort_r(base, num, size, _CMP_WRAPPER, SWAP_WRAPPER, &w, false);
-+	return sort_r(base, num, size, _CMP_WRAPPER, SWAP_WRAPPER, &w);
- }
- EXPORT_SYMBOL(sort);
--
--void sort_nonatomic(void *base, size_t num, size_t size,
--		    cmp_func_t cmp_func,
--		    swap_func_t swap_func)
--{
--	struct wrapper w = {
--		.cmp  = cmp_func,
--		.swap = swap_func,
--	};
--
--	return __sort_r(base, num, size, _CMP_WRAPPER, SWAP_WRAPPER, &w, true);
--}
--EXPORT_SYMBOL(sort_nonatomic);
++	/*
++	 * The lookup and the creation must be done atomically, otherwise
++	 * concurrent callers may race to create the same kobject, and the
++	 * loser of the race gets -EEXIST from kobject_init_and_add().
++	 */
++	guard(mutex)(&mod_kobject_mutex);
++
+ 	kobj = kset_find_obj(module_kset, name);
+ 	if (kobj)
+ 		return to_module_kobject(kobj);
 _
 
-Patches currently in -mm which might be from visitorckw@gmail.com are
+Patches currently in -mm which might be from xujiakai24@mails.ucas.ac.cn are
 
 
