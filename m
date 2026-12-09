@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836978;
-	b=xSwNMQqS5XbNRNDxJaAZ7NRBkTT2XxZOyTeqC00N9pxm0yNVaQR4jOzJljiTIR8jFgqG
-	 sJJNr5ZQQ6rlBwCjnyAr0E1Qrr2e6/tOM3+NMd+xoFZ1V+Z+9zOxN3DIEp7BqVj+Tzh3Y
-	 VRMyHqlz0IevqIRLmbWk7Pkm6Pc7omFLZnupV8MDMk1ARFB+svFiY/+OiYx7zuW8UlPl+
-	 BT7GDaHd89Rvsqt764OrCEVgKXkKPs14oD3Vx/6JVc+F5RnrrWyslJ2OjGdd11JwVoZm9
-	 Oe2FekLZs+Ebq+yRXUM10zuIO/7yzEYzYyFAILq93oKFwmLu732m/pvxQcHlqzsO1ig==
+	t=1796836980;
+	b=NDvG4ZarZ39GSrYTgJC9qtV8J1TreMtjz9XqRybtKf4AeGPwfC2qHekn9JYeXcAVfUal
+	 DqVpZxnQfgpNH8qJLpnjIAnt9eHR5/KBrlgi7jDDX7Z/9bamQYmkU6wvzianVe4KBVekm
+	 D7qNKl0W3h0Dh5LLTdw4/BP5j/Envn8yD8xW0HTEcTxqy2zGbkHc7T/0QUktIoNJq4nUE
+	 ZdUMm30d+BDtG/6UVgQ4w89FYPf9wcIG6r33WCSLlMD8G3DuLYlgZHM1HQpAxg6TiQX6d
+	 dgTG7QRiqOdrEmjUKQifGOPZMnOFvohKGJEXgP4mRhmWUHDCPNhBq1MvuvQcY7NgPXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836980;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=MbSKoO/qY6DWVz8ZGv5F3yhO6CzIOL+/tGv33IrD/Kw=;
-	b=XiO6ChugLb0QSRqDq/7epj8iDvJobLAFVEqAFLXg8VlMM7rouNwJU+vHWzGuirbF42oC
-	 F3jAnbfZxG1raCU664QA8Q4rprd9/3hC5v72Wu0trtUKnEjrYUxikbW+noTgaHZZpXNWj
-	 x5zL01CK5dXqKz0icRDqz2ljb/uJtbZ0HS8q23cxvbmaQ4qU0spVgpxRzT0lxOc44IMo8
-	 bTE2dpWHFSF4jb/ekgAwrJ8MFFcyORsLBAZ2s/wK4Na6e4WHcOiur5J3HEgIRoM/GgxlN
-	 tTAdtKrRCnaD213uiYAjJpIeO6wOkMMuPWIoVlhwPJe+wtIX/AlwwSMJzvfxvugi8Lw==
+	bh=ndEILUHArMLUfgtqvtrv4wrJMT9fG8DPhuSCxNlPSUk=;
+	b=xb81/0rv880KUSEy5BQkllZtywDFrUYBOhZArIvWw9/OeffEz4GTTmcUU59v7+G9zKHH
+	 oVkUqJmKy+oNnIjQgE5747UvbBHm++bUpxxHE8PC1SRTRSOoUw9rIHvwyItv4jBpu4WLH
+	 NzxtnU9QUQ1JHBDWYv5GjYUScBHOyz1lUH3c/LRIjeQYRsLrhDI0cBP+TEdLTOBCYDvhV
+	 G/cjQcSle2j1EG6YNqq59AHfwSlf8skkIe4px87lpRciO72MnICqDSUmp/nLepebqvJPp
+	 SCCYLABYp+n9KxhA5A8Uo9nIxZUxEhPTovq3WMRelVKeZE+Sn2GVrrQbsc6YP8QP3Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gJtQe4Ku;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZRWqQFWQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DE2606A32F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BAD1606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gJtQe4Ku
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 814B51F00936;
-	Wed,  9 Dec 2026 17:22:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZRWqQFWQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E9E1F0092B;
+	Wed,  9 Dec 2026 17:22:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836978;
-	bh=MbSKoO/qY6DWVz8ZGv5F3yhO6CzIOL+/tGv33IrD/Kw=;
+	d=linux-foundation.org; s=korg; t=1796836979;
+	bh=ndEILUHArMLUfgtqvtrv4wrJMT9fG8DPhuSCxNlPSUk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=gJtQe4KurCQwvZKymck2142USdjmP7x3b++t6qNshuptos/fbk9vrlu6UNLO5Us1B
-	 bPrpRBKcDQ9r9eUp2OwOxfD0RtL10LR9ZeWwwOhMx+R705uYSCJtPCurs8M84AgON7
-	 Lsu1e5xBKRr6T+labHC70Q5eGy/4Kvo1/4Mxgubw=
-Date: Wed, 09 Dec 2026 09:22:58 -0800
+	b=ZRWqQFWQDkSR01nPwXNxtKJDWFcjBJjZ6au2y2/41tVi+Q0vUSx0nyxuYKZ3tgxhi
+	 4XKBLT6QDHf+w8gRE5q6h25RSBFKwhQQbJgdxJoDfsfR0He/cdTh6H7VmeTaa4pa4c
+	 2ru9PbXGU/9CBLqaK0fEwyccIOlrGrMRNX/jFi3U=
+Date: Wed, 09 Dec 2026 09:22:59 -0800
 To: mm-commits@vger.kernel.org,balbirs@nvidia.com,brads@mainlining.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261101005743.3022780-3-brads@mainlining.org>
-References: <20261101005743.3022780-3-brads@mainlining.org>
-Subject: [merged mm-nonmm-stable] taskstats-reuse-na-in-cgroupstats_user_cmd.patch removed from -mm tree
-Message-Id: <20261209172258.814B51F00936@smtp.kernel.org>
+In-Reply-To: <20261101005743.3022780-4-brads@mainlining.org>
+References: <20261101005743.3022780-4-brads@mainlining.org>
+Subject: [merged mm-nonmm-stable] taskstats-use-div_u64-for-the-elapsed-time-in-tgid_stats_add_task.patch removed from -mm tree
+Message-Id: <20261209172259.C9E9E1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,43 +55,45 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: taskstats: reuse na in cgroupstats_user_cmd()
+     Subject: taskstats: use div_u64() for the elapsed time in tgid_stats_add_task()
 has been removed from the -mm tree.  Its filename was
-     taskstats-reuse-na-in-cgroupstats_user_cmd.patch
+     taskstats-use-div_u64-for-the-elapsed-time-in-tgid_stats_add_task.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Bradley Morgan <brads@mainlining.org>
-Subject: taskstats: reuse na in cgroupstats_user_cmd()
-Date: Sun, 01 Nov 2026 00:57:42 +0000
+Subject: taskstats: use div_u64() for the elapsed time in tgid_stats_add_task()
+Date: Sun, 01 Nov 2026 00:57:43 +0000
 
-cgroupstats_user_cmd() already pulled CGROUPSTATS_CMD_ATTR_FD into na to
-check that the user sent it, then indexes info->attrs[] a second time to
-read the value out of the very same attribute.  Read it from na.
+tgid_stats_add_task() converts utime and stime with div_u64() and the
+elapsed time with do_div(), two ways of doing the same 64-bit divide four
+lines apart.  do_div() clobbers its first argument, which is the only
+reason delta needs a statement of its own.  Both end up at a native
+divide on 64-bit and at __div64_32() on 32-bit, so this is only about
+picking one.
 
-No functional change.
-
-Link: https://patch.msgid.link/20261101005743.3022780-3-brads@mainlining.org
+Link: https://patch.msgid.link/20261101005743.3022780-4-brads@mainlining.org
 Signed-off-by: Bradley Morgan <brads@mainlining.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Balbir Singh <balbirs@nvidia.com>
 
- kernel/taskstats.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/taskstats.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/kernel/taskstats.c~taskstats-reuse-na-in-cgroupstats_user_cmd
+--- a/kernel/taskstats.c~taskstats-use-div_u64-for-the-elapsed-time-in-tgid_stats_add_task
 +++ a/kernel/taskstats.c
-@@ -417,7 +417,7 @@ static int cgroupstats_user_cmd(struct s
- 	if (!na)
- 		return -EINVAL;
+@@ -226,8 +226,7 @@ static void tgid_stats_add_task(struct t
+ 	/* calculate task elapsed time in nsec */
+ 	delta = now_ns - tsk->start_time;
+ 	/* Convert to micro seconds */
+-	do_div(delta, NSEC_PER_USEC);
+-	stats->ac_etime += delta;
++	stats->ac_etime += div_u64(delta, NSEC_PER_USEC);
  
--	fd = nla_get_u32(info->attrs[CGROUPSTATS_CMD_ATTR_FD]);
-+	fd = nla_get_u32(na);
- 	CLASS(fd, f)(fd);
- 	if (fd_empty(f))
- 		return -EBADF;
+ 	task_cputime(tsk, &utime, &stime);
+ 	stats->ac_utime += div_u64(utime, NSEC_PER_USEC);
 _
 
 Patches currently in -mm which might be from brads@mainlining.org are
