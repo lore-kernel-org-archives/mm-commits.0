@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794950;
-	b=kSiFBjZahnxwmgyrV3No6yOlRYq9KzzRLsn940LYN0zn0kbayTZ+1HfSe1gh6mD+P+T5
-	 k0IYtXZTgAoF3GFLKGkAugmyRIcKKKLCvWwDVTE9yNn7a0FFGBz3QTPoBan21MU8gUaLa
-	 pQFEpJhYpdSXdk+3gyDzDt9QVyPePoipuhZ1IoL/eBfR6QtC0vBOh7wahFZd1W3TWAUcE
-	 DLv5SvOL9DJnd7hiVNNfdIN4yuJlTdj5cllY3I/Fa1dAXTiHbhiag5XgMCUkB9Qr4TTYg
-	 jZsr0cWWaRUZd1ZZmskvKKOLHLsBwlJgfwiBxWyHBWZtR66l/iqonX7IUSD2g8gJHpg==
+	t=1796794951;
+	b=OZSjRP5PlFXqE5R6MKwuOPcQXUbDk/hVrqvr5vNXj2KEp9QvRNpHPbHfqPBc5bYfO3vr
+	 RHuGw1IwijuTB32W+scevfZZczBxIPxbfbuQ1eaDLSZaPJ+Ls1WCJThE07549KyojhBzy
+	 8d36nIHP6mhHvAoLixXvOspPD5ShUxyxzlKjSHmEHwOWVab0b1bQ8Vv388SCcyh8LJNUn
+	 2ed/d2QFnQ/yF4xNSQliz87Igt8T2MyO4ibh1oycrCHiDm1b80+cmc9JTOIQQ8Ye5J1Bf
+	 8iLE3SA32oq6wY1SeEMzi7IinUQd8la9vcQhGnjLffYDAb6ZfaMuhr8Fv8Fv7Iolk4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794951;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/TeB3wS1Vs4lD2KI7+2wKA0sf75EY7a80IDCHKzLuzo=;
-	b=aiW5RzG2fjqgxYblFCSee6KvZp2sCs4gJ3D0Geba9LlhIIP70Hx/S22BVwDq1rzvAp+L
-	 nzd7zVe7/7D9dZK7O6yuBXbRTH2EPzrue8s8F36oafzDmWgMzt8KgK10pbO/C+RMibfwA
-	 djCxlndnAhF0B/EuLRchqXBDsM7yBpEyrubB69G2kphHFGAC2G3OMsnzQ4C1JG79xcmrl
-	 lRwX0vcZRynu7TTIgrUNsr1KjPs8xylLSM1UbckIzCZrgeoEumMR3TxLDMhA4LGKCmlO4
-	 g6ZoC0mKrQRO95Gb0grAOKo34/5BFH8dDMtkOEdPws/yZ/3dmJxW6I9G8EWky0MXtog==
+	bh=4sXfUU2cQv5viY6A7yvrx5LSeu/uem7IHmmRKjrjTek=;
+	b=v6JqDOqFVZLVbhuLr0yY2SYV4GxyZlMX+AJaBYwJZOifRlDE5+ySYwJ1muFcGlnV4WwL
+	 UeIdWoY3PbXbzBLXbZXdh2l0eMqgucKCcOvIbLaPZQVk7iclOuvvpUyHFKOv8s2z8R/Vm
+	 KWRnuK0QDhmXQlfy35vPWmK6HE9IoTTmjaAxdptVRFpeMueuIGkXSRHuqTAe6gGExSrU/
+	 9v4xCx3fN/zJT/wGRbNJBp+ydVigvuuj1DT9dvupHkepawd65eC5WaXFzzbRN+unr6Onk
+	 etxlPQ/uS58GsuTP6gS1NKnlJeFvIMnr2NG8p6mEwKGlGrilfW521iv0JH02Y/oYDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BGJp9FBt;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QBDTWrbS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251FE606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69ED9606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BGJp9FBt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2E0F1F0092B;
-	Wed,  9 Dec 2026 05:42:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QBDTWrbS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 311CF1F00936;
+	Wed,  9 Dec 2026 05:42:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794950;
-	bh=/TeB3wS1Vs4lD2KI7+2wKA0sf75EY7a80IDCHKzLuzo=;
+	d=linux-foundation.org; s=korg; t=1796794951;
+	bh=4sXfUU2cQv5viY6A7yvrx5LSeu/uem7IHmmRKjrjTek=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=BGJp9FBthnBRO7MkrMP0oreqjirrpz9PHlEuRzE/OaSmOFqcWhR0dR2EjIhC8eOuw
-	 RBfnG+A/zwJEGBgwhJpG+h/sVuxDhncgo7EPEbOS0jFDi6G8Gi42reFMRsUos/KNW5
-	 5vpT8UqG0FaAVMf6SgNgH0O2wtv2CsGmoODqkmE4=
-Date: Tue, 08 Dec 2026 21:42:29 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,shakeel.butt@linux.dev,
-	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
-	harry@kernel.org,hannes@cmpxchg.org,tz2294@columbia.edu,
+	b=QBDTWrbSq/Z/OkHtpefvFKXJG7CMCD9ZnjlRQnDNBCHtWV6cU7/NvyqoUdhtCNeB5
+	 JuUROXtXdCcC38ahFTFSfu/LAbcnSj31DecKsR5SfHnr/Orwi0QHhxE0RkTji9ZMU7
+	 ISn37P1xNi9TuJt7v8pXdatIrm4t5sxismX659yI=
+Date: Tue, 08 Dec 2026 21:42:30 -0800
+To: mm-commits@vger.kernel.org,tsbogend@alpha.franken.de,rppt@kernel.org,
+	kernel@xen0n.name,james.bottomley@hansenpartnership.com,deller@gmx.de,
+	david@kernel.org,chenhuacai@kernel.org,arnd@arndb.de,muchun.song@linux.dev,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261014-memcg-unused-page-helpers-v1-2-240b37c53831@columbia.edu>
-References: <20261014-memcg-unused-page-helpers-v1-2-240b37c53831@columbia.edu>
-Subject: [merged mm-stable] mm-memcontrol-remove-page_memcg_check.patch removed from -mm tree
-Message-Id: <20261209054229.E2E0F1F0092B@smtp.kernel.org>
+In-Reply-To: <20261014035910.687847-2-songmuchun@bytedance.com>
+References: <20261014035910.687847-2-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-generalize-kernel-pte-table-allocation.patch removed from -mm tree
+Message-Id: <20261209054231.311CF1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,73 +57,119 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: memcontrol: remove page_memcg_check()
+     Subject: mm: generalize kernel PTE table allocation
 has been removed from the -mm tree.  Its filename was
-     mm-memcontrol-remove-page_memcg_check.patch
+     mm-generalize-kernel-pte-table-allocation.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Tal Zussman <tz2294@columbia.edu>
-Subject: mm: memcontrol: remove page_memcg_check()
-Date: Wed, 14 Oct 2026 13:08:21 -0400
+From: Muchun Song <muchun.song@linux.dev>
+Subject: mm: generalize kernel PTE table allocation
+Date: Wed, 14 Oct 2026 11:59:08 +0800
 
-The last caller was removed in commit 90f095b816e2 ("mm/page_owner: use
-memcg_data snapshot to avoid TOCTOU in print_page_owner_memcg()").
-Remove it.
+Patch series "mm: Generalize page table allocation helpers".
 
-Link: https://patch.msgid.link/20261014-memcg-unused-page-helpers-v1-2-240b37c53831@columbia.edu
-Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+A subsequent series will switch runtime vmemmap population to the generic
+page-table allocators.  Since vmemmap tables belong to init_mm, the
+allocators must select GFP_PGTABLE_KERNEL and mark the ptdesc as a kernel
+page table.
+
+Some architecture-specific allocators do not preserve both semantics. 
+LoongArch and MIPS choose PMD/PUD GFP flags without checking the mm, which
+can charge kernel PMD tables to a memcg and leave user PUD tables
+unaccounted.  The private PMD/PUD allocators also omit kernel ptdesc
+marking.
+
+Rather than duplicate this handling in each architecture, extend the
+generic PTE, PMD and PUD allocators to support architecture initialization
+hooks and non-zero table orders.  LoongArch, MIPS and parisc can then drop
+their private allocators and inherit the generic GFP selection and ptdesc
+handling.
+
+This series only prepares the allocation interfaces; the runtime
+vmemmap conversion will be submitted separately.
+
+
+This patch (of 3):
+
+Architectures whose empty kernel PTE representation is not all zero must
+initialize new kernel PTE tables.  LoongArch therefore wraps
+__pte_alloc_one_kernel() solely to call kernel_pte_init().
+
+Call the architecture initialization hook from the generic allocator so
+LoongArch can use it directly. The default hook is empty, so this does not
+change other architectures.
+
+Link: https://lore.kernel.org/20261014035910.687847-1-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261014035910.687847-2-songmuchun@bytedance.com
+Signed-off-by: Muchun Song <muchun.song@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: SJ Park <sj@kernel.org>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: WANG Xuerui <kernel@xen0n.name>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: James Bottomley <james.bottomley@hansenpartnership.com>
+Cc: Helge Deller <deller@gmx.de>
 
- include/linux/memcontrol.h |   12 ------------
- 1 file changed, 12 deletions(-)
+ arch/loongarch/include/asm/pgalloc.h |   11 -----------
+ include/asm-generic/pgalloc.h        |    6 +++++-
+ 2 files changed, 5 insertions(+), 12 deletions(-)
 
---- a/include/linux/memcontrol.h~mm-memcontrol-remove-page_memcg_check
-+++ a/include/linux/memcontrol.h
-@@ -506,13 +506,6 @@ static inline struct mem_cgroup *folio_m
- 	return obj_cgroup_memcg(objcg);
- }
+--- a/arch/loongarch/include/asm/pgalloc.h~mm-generalize-kernel-pte-table-allocation
++++ a/arch/loongarch/include/asm/pgalloc.h
+@@ -10,7 +10,6 @@
  
--static inline struct mem_cgroup *page_memcg_check(const struct page *page)
+ #define __HAVE_ARCH_PMD_ALLOC_ONE
+ #define __HAVE_ARCH_PUD_ALLOC_ONE
+-#define __HAVE_ARCH_PTE_ALLOC_ONE_KERNEL
+ #include <asm-generic/pgalloc.h>
+ 
+ static inline void pmd_populate_kernel(struct mm_struct *mm,
+@@ -45,16 +44,6 @@ extern void pagetable_init(void);
+ 
+ extern pgd_t *pgd_alloc(struct mm_struct *mm);
+ 
+-static inline pte_t *pte_alloc_one_kernel(struct mm_struct *mm)
 -{
--	if (PageTail(page))
--		return NULL;
--	return folio_memcg_check((const struct folio *)page);
+-	pte_t *pte = __pte_alloc_one_kernel(mm);
+-
+-	if (pte)
+-		kernel_pte_init(pte);
+-
+-	return pte;
 -}
 -
- static inline struct mem_cgroup *get_mem_cgroup_from_objcg(const struct obj_cgroup *objcg)
- {
- 	struct mem_cgroup *memcg;
-@@ -1095,11 +1088,6 @@ static inline struct mem_cgroup *folio_m
- {
- 	return NULL;
- }
--
--static inline struct mem_cgroup *page_memcg_check(const struct page *page)
--{
--	return NULL;
--}
+ #define __pte_free_tlb(tlb, pte, address)	tlb_remove_ptdesc((tlb), page_ptdesc(pte))
  
- static inline struct mem_cgroup *get_mem_cgroup_from_objcg(const struct obj_cgroup *objcg)
+ #ifndef __PAGETABLE_PMD_FOLDED
+--- a/include/asm-generic/pgalloc.h~mm-generalize-kernel-pte-table-allocation
++++ a/include/asm-generic/pgalloc.h
+@@ -19,6 +19,7 @@
+ static inline pte_t *__pte_alloc_one_kernel_noprof(struct mm_struct *mm)
  {
+ 	struct ptdesc *ptdesc = pagetable_alloc_noprof(GFP_PGTABLE_KERNEL, 0);
++	pte_t *pte;
+ 
+ 	if (!ptdesc)
+ 		return NULL;
+@@ -29,7 +30,10 @@ static inline pte_t *__pte_alloc_one_ker
+ 
+ 	ptdesc_set_kernel(ptdesc);
+ 
+-	return ptdesc_address(ptdesc);
++	pte = ptdesc_address(ptdesc);
++	kernel_pte_init(pte);
++
++	return pte;
+ }
+ #define __pte_alloc_one_kernel(...)	alloc_hooks(__pte_alloc_one_kernel_noprof(__VA_ARGS__))
+ 
 _
 
-Patches currently in -mm which might be from tz2294@columbia.edu are
+Patches currently in -mm which might be from muchun.song@linux.dev are
 
-userfaultfd-use-anonymous-memory-for-uffdio_zeropage-on-private-file-mappings.patch
-userfaultfd-refuse-uffdio_move-into-a-non-present-huge-destination-pmd.patch
-fs-proc-task_mmu-downgrade-writable-migration-entries-in-pagemap_scan-write-protect.patch
-fs-proc-task_mmu-write-protect-device-private-thps-in-pagemap_scan.patch
-mm-huge_memory-build-the-moved-huge-zero-pmd-from-the-destination-vma.patch
-mm-mremap-resolve-uffd-state-when-the-context-is-dropped-not-during-the-move.patch
-mm-userfaultfd-check-the-hugetlb-alignment-of-every-vma-in-the-pre-scan.patch
 
