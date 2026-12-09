@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836933;
-	b=swIV1F8R7v10SYNSiWysIwZJbzh68EuOjpbTtdjusC5/E7TAsZSI9gEbBJM2mdtjyjVh
-	 g17A/Mk4I57aFwhqskXhv8bS/w56pc2t1IGGSAlFnnzcEuU+/L9z/AEnbhxuhjL0gnijL
-	 vth/D2XHkuPWJ6tvQMJ3FEosSWiqu3C/JumW555XauUq6N0dleiC5XwnIFfCA30IdQHbM
-	 w/TFufcmuSrbqQeOkTadVFs9/fq3ytO2E5sB5GMrWIHoAZhMDZ6ArdypGJZKwhAoGRz03
-	 fmZOb4MqrPoZ8ZD98Jw3815YhO6xculYbVP3evk3b3tyVY9lWbF6duUjV1yfuctxQXA==
+	t=1796836934;
+	b=4F58F67SdB2bbaUz6WJ2bvcr2CDP6sIBNpUi1F0hic1bSvUFR/8EtaiD1TmaFoH6tx+B
+	 uvyQY1FSBiVrSHY+i7r2p5HwGBwC8z0YnnMFr/8hq1a6M+rU1jZYSw7JiHnsNKFj35bGT
+	 mpv9yzevvLG8dqfm4AUx3i4wPwhMIthC1iNbTWFcpFhk3G8Vr1RYPIL2q0ASEvu6HM6dm
+	 ki0nyEihuh3E8RyZI1yLu18t9+t4xnLLsTxFPQxD9BCdh6nTOis//X70eRh9aRIIorPhG
+	 JP0BBHqPdSmBmKNkO/o4zKuUOVVsTnCq9kXsujhHNkPU0DR8e+DXYFbK+NuVjAgKUKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836934;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=e655pPptIzAre5QYIep1QCiY/Uzn3mC8xxceIofrrK0=;
-	b=oYEg1DdVxYJIDqEUiYUMXgPoWDDf+mBW5ADoeDPJpnedyn4r0BTWiyllXdGTLiKvZxKs
-	 gfNEnkZ6/QmtIlGHhOHxlXmQXG5KAV9xsynZveg3DJWcNlcsZ1P/p6R9OJk0/SYe5HKRV
-	 GScsKU3egAfJcZGOoeozLyyjFZ3GHcz19EWm/LXEysKv4M1hD1hZ92dT5XqrpXkqvu2pZ
-	 Sz2KebUjniiYzItOmlPavy4VAw2e6g3/qdutxYZAPvGOIkjMFZjruEKmI8GNp3/ADCZE8
-	 Ti4jX15SKXwA5jYoH619xv2wVZ4rkX1UJph7gxiHqMSX0LL/HSTqId9bVjym3vi3qag==
+	bh=u+/ENik65z3Oz5FZMbcUdgw/33C/trp6pWuXyED0ZEE=;
+	b=PpijlJ+kcMTL4qw3BkEoAQbxpDwIh5e5SI1OQp40hqhOeDPnINFT2P75y6JtaWjf3/GK
+	 9bxvUAQuMq81QYc+5l8pkBypqRadK2KFFAdRhT0iONtItrpIbt+6pgmpvtS1edYRDKVEw
+	 o/dMQsmRJAbswYtc+BUCccjWKAGhcDG0I0dqnn/0+QlVjEC1MVPyV496Q7+fCPsetQr6S
+	 fIB7qt7B2WyBrSGXkxsjvWSIT8YbW0uGxGouRs4TNZS/MKSRxlnTl6BDnelmMw3TaL1AO
+	 iu0V+RFw3xTnBlj/3d5dNJyIpyB0v9tcEqF3xmOxgNuPYIDJ6jK9XeZaEUvd1n9FAPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HMd7ql4G;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=b3V2PuVS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEE2606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB9A606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HMd7ql4G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9EB71F0092B;
-	Wed,  9 Dec 2026 17:22:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=b3V2PuVS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CEB41F00936;
+	Wed,  9 Dec 2026 17:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836932;
-	bh=e655pPptIzAre5QYIep1QCiY/Uzn3mC8xxceIofrrK0=;
+	d=linux-foundation.org; s=korg; t=1796836934;
+	bh=u+/ENik65z3Oz5FZMbcUdgw/33C/trp6pWuXyED0ZEE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=HMd7ql4Gj+x3/W7S0CV3S4eoG9m2aOsfnL9IBy2Ndos4GD+zzt/WhuXne9Z7Gr5bo
-	 bTgrWnBHimPDLz2+vk+HH6zpLXIt64KzhfdYeaTCTkopdvVJinJzzvRkm5tO6fbGPe
-	 Ferq80qK+bVhpbQoYXwRae0r2AdH1W97nY4dYsMg=
-Date: Wed, 09 Dec 2026 09:22:12 -0800
+	b=b3V2PuVSrihYsq2qXkdqHF9l934Ma9yfI9hOEKczqYOW/3dZXoucw4oSTPKOHywTg
+	 SJjfDeL0BxjuLgAqudXBSAAhPjJAUTI/wSO2OTY/PUWhLsurQNJ3iAZ2LBK3+7WCRc
+	 C23a3wnqbvpZBHn0lKgXJO/W9uIoqiA05Ua+p/gc=
+Date: Wed, 09 Dec 2026 09:22:13 -0800
 To: mm-commits@vger.kernel.org,willy@infradead.org,tzimmermann@suse.de,
 	tursulin@ursulin.net,skhan@linuxfoundation.org,simona@ffwll.ch,
 	ryan_chen@aspeedtech.com,rodrigo.vivi@intel.com,rdunlap@infradead.org,
@@ -45,13 +45,13 @@ To: mm-commits@vger.kernel.org,willy@infradead.org,tzimmermann@suse.de,
 	joonas.lahtinen@linux.intel.com,joe@perches.com,joel@jms.id.au,
 	jani.nikula@linux.intel.com,corbet@lwn.net,christian.koenig@amd.com,
 	billy_tsai@aspeedtech.com,andy@kernel.org,andrew@codeconstruct.com.au,
-	andi.shyti@kernel.org,alexander.deucher@amd.com,airlied@gmail.com,
-	d@ilvokhin.com,akpm@linux-foundation.org
+	andi.shyti@linux.intel.com,andi.shyti@kernel.org,alexander.deucher@amd.com,
+	airlied@gmail.com,d@ilvokhin.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <d57489b8bec240794a7a8aaac6e1e3e0d78ea331.1793027261.git.d@ilvokhin.com>
-References: <d57489b8bec240794a7a8aaac6e1e3e0d78ea331.1793027261.git.d@ilvokhin.com>
-Subject: [merged mm-nonmm-stable] drm-amdgpu-switch-to-__nonnull_args-macro.patch removed from -mm tree
-Message-Id: <20261209172212.A9EB71F0092B@smtp.kernel.org>
+In-Reply-To: <5bfdc1491d297b5e98cf42322c790f06481c28c7.1793027261.git.d@ilvokhin.com>
+References: <5bfdc1491d297b5e98cf42322c790f06481c28c7.1793027261.git.d@ilvokhin.com>
+Subject: [merged mm-nonmm-stable] drm-gem-switch-to-__nonnull_args-macro.patch removed from -mm tree
+Message-Id: <20261209172214.0CEB41F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -63,17 +63,17 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: drm/amdgpu: switch to __nonnull_args() macro
+     Subject: drm/gem: awitch to __nonnull_args() macro
 has been removed from the -mm tree.  Its filename was
-     drm-amdgpu-switch-to-__nonnull_args-macro.patch
+     drm-gem-switch-to-__nonnull_args-macro.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Dmitry Ilvokhin <d@ilvokhin.com>
-Subject: drm/amdgpu: switch to __nonnull_args() macro
-Date: Wed, 28 Oct 2026 08:19:45 +0000
+Subject: drm/gem: awitch to __nonnull_args() macro
+Date: Wed, 28 Oct 2026 08:19:46 +0000
 
 Commit 22302af28d3f ("cleanup: Annotate guard constructors with
 nonnull") added the macro __nonnull_args() to wrap raw compiler
@@ -83,10 +83,12 @@ Replace __attribute__((nonnull)) with __nonnull_args() to standardize
 nonnull attribute usage across the tree and keep the attribute's quirks
 in one place rather than open-coded at every call site.
 
-Link: https://patch.msgid.link/d57489b8bec240794a7a8aaac6e1e3e0d78ea331.1793027261.git.d@ilvokhin.com
+Link: https://patch.msgid.link/5bfdc1491d297b5e98cf42322c790f06481c28c7.1793027261.git.d@ilvokhin.com
 Signed-off-by: Dmitry Ilvokhin <d@ilvokhin.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+Reviewed-by: Andi Shyti <andi.shyti@linux.intel.com>
+Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
 Cc: Alex Deucher <alexander.deucher@amd.com>
 Cc: Christian König <christian.koenig@amd.com>
 Cc: David Airlie <airlied@gmail.com>
@@ -103,7 +105,6 @@ Cc: Ryan Chen <ryan_chen@aspeedtech.com>
 Cc: Billy Tsai <billy_tsai@aspeedtech.com>
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
 Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
 Cc: Kees Cook <kees@kernel.org>
 Cc: Andy Shevchenko <andy@kernel.org>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
@@ -113,20 +114,20 @@ Cc: Shuah Khan <skhan@linuxfoundation.org>
 Cc: Randy Dunlap <rdunlap@infradead.org>
 Cc: Andi Shyti <andi.shyti@kernel.org>
 
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c |    2 +-
+ include/drm/drm_gem.h |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c~drm-amdgpu-switch-to-__nonnull_args-macro
-+++ a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-@@ -307,7 +307,7 @@ static int amdgpu_ttm_map_buffer(struct
-  * move and different for a BO to BO copy.
-  *
-  */
+--- a/include/drm/drm_gem.h~drm-gem-switch-to-__nonnull_args-macro
++++ a/include/drm/drm_gem.h
+@@ -566,7 +566,7 @@ static inline void drm_gem_object_get(st
+ 	kref_get(&obj->refcount);
+ }
+ 
 -__attribute__((nonnull))
 +__nonnull_args()
- static int amdgpu_ttm_copy_mem_to_mem(struct amdgpu_device *adev,
- 				      struct amdgpu_ttm_buffer_entity *entity,
- 				      const struct amdgpu_copy_mem *src,
+ static inline void
+ __drm_gem_object_put(struct drm_gem_object *obj)
+ {
 _
 
 Patches currently in -mm which might be from d@ilvokhin.com are
