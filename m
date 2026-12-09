@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795062;
-	b=IsxNcDwMdTRULEoWBfA0qQX/eP4DZCld29pS/rTlfzjbNmPKL8567auQvZZVcX601xLU
-	 jmVlv6xWpzkWSatdsjXLuovFwe7Q7TGABeEXhSkUD5coi2Ru2hrIhz8c3519jlpodiWVb
-	 6II6DrCt20dUdpIJvK01n62fZpcfy47kro3qBRGWaieI6rTJ6p0xE9edyHts19A6GZj9X
-	 1kJTCRtBnpoQfjDuWIOdZ2sND98gOrI4UFK4tjPZYK48HH66Gf5/8z+UZQxGdCJ16KEUL
-	 FhCNLAO+XlX2kffv8cjSWvJf6tlHyvmv4/z2wBKqEP6E3CDyTWGj3ONsJL/ER5k+Xww==
+	t=1796795064;
+	b=Trn0QSi5aWkM07rRFnabc9z8gdPn9roBbx6WL8AZoNCHmbe5j0PVwzJ1NYZch3DY5O9f
+	 QDG4S+Ef0uqunKn4mLKpWqu3NMwdSBtLgbDY3bOD/Ur+wfAaOeoNxMF5BemBZnK0/ZlQJ
+	 arsMtLBo+J1KVHsi/qIBCi0zZzwR2AUVaZdMva6NCCh/+oNCS0psPe+RuCEF5KTo3Squh
+	 NQcQhH6qC2ygnDbO1xeEVDZqL8dQbCkAghDP4FvfyUOqtiWTNc4Oc5pfCj7fQtDEcWxlF
+	 3OtPYFbu8QD09mzm6bvzkZbB+XXQsCb5IbA3ktAJe8k/X3NbJEedRWSFixWdAHmPRYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795062;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=//AZfP82SLNO/vmFJCHanm69bP63H/ncmo7jRE/oqIk=;
-	b=lv0xcKZM3sG1XvtxysOvEflUzwio0DB08L1aZp2xj7k0A3J6fXy6mtGr+2pgQc9waPco
-	 PMG30GYqeYrPYfv7Tzv3HXcOv3hVIsj6FK+tc8cAtha4FDH2I9ZKtHoV5NmomcScHZ/LU
-	 9Wc1yNt9Y1zCffYCD11r8SPEL/qNJE+5AOrMHVuAvJx7DeGBNMi4yI793CaqjQDNcE3X8
-	 StauxCCzroqMis0R1K/zz00dhKJ390Q2kIUa53WBB29y/oClBZ7E0BdvxNBLduoyX0sTX
-	 lag4338Q0akqw4cdmgdapOkHg4xN10uaHPbr+1yfMze19LJINPckcO1JNYXNKiBWUoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795064;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=DuMnZvAFt/9oOumVOB0RHdtFjrQ2TLyu8ABM8S/t+9g=;
+	b=xCZWH/A9Pae3mBgoYR9NQxz5R9fxFSfOQg9391yaQCk0LzkMSD2FdgrYsDcdIp9W6eJx
+	 8TP6ZvJK9aTLKQBqXeO09EZuQtxFs005pFNginyX/x+pvjZOcZYf+w8kG3qVr2BGfJDt2
+	 cOsjdQ7BI23U5PQL6uVErgRitKJ730uiIJ7mJOY5L+bd8N1FSVMdWqlprD5g6p1p8U9oY
+	 +CeAjDPPgLHWpWEjwx6pl0tY8XaTI4m1idM4W1/FBHe9Cv1ekcmJ3dLxnmC9ef9bbMR4+
+	 yPqarpmQ7ItH3xTvq7pHJyFYwAqUopdtBtuZad/SXidWdZYprykr5qFB4paYOtyk5vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3a8e3kf;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="P0/DfVpg";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7796E606A320;
-	Wed,  9 Dec 2026 05:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB412606A33A
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3a8e3kf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6B71F0092B;
-	Wed,  9 Dec 2026 05:44:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=P0/DfVpg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7849F1F0092B;
+	Wed,  9 Dec 2026 05:44:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795062;
-	bh=//AZfP82SLNO/vmFJCHanm69bP63H/ncmo7jRE/oqIk=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=i3a8e3kfobKy4PpxcsaW/P0I6e9LrmjkGBqzHTE7/p+p/JlDDbOZy2m2jsUsYfxy5
-	 7a65nlCdrd4MEf7pb2U43PhRkbqujtWncvvBLRBeiAOxLEfDCr79ledu15d2VdWqbe
-	 XLYGrSD/HG8Ixuw9hJpF9oRy6rOY++Veh6mhtJ/g=
-Date: Tue, 08 Dec 2026 21:44:21 -0800
+	d=linux-foundation.org; s=korg; t=1796795064;
+	bh=DuMnZvAFt/9oOumVOB0RHdtFjrQ2TLyu8ABM8S/t+9g=;
+	h=Date:To:From:Subject;
+	b=P0/DfVpgPJ0CGOksgMgT21iLcQn9eQIKZ7ncNfoVoa2hDWaoXR35iCh4v3i77mnDn
+	 EFp0BHWFQiC1/OULo6RQY63b/62BxxMXiGBjZPNwUIrO0ZtBCsPPNnCkICboTpRrHo
+	 Oe7C20UzfE/hHYi9QvL41tjkHA+zoDqP9yixCE34=
+Date: Tue, 08 Dec 2026 21:44:24 -0800
 To: mm-commits@vger.kernel.org,youngjun.park@lge.com,yosry@kernel.org,
 	vbabka@kernel.org,usamaarif642@gmail.com,surenb@google.com,
-	stable@vger.kernel.org,shikemeng@huaweicloud.com,ryncsn@gmail.com,
-	rppt@kernel.org,nphamcs@gmail.com,neil@brown.name,mt4022@columbia.edu,
-	mhocko@suse.com,ljs@kernel.org,liam@infradead.org,kasong@tencent.com,
-	josef@toxicpanda.com,hch@lst.de,hannes@cmpxchg.org,hanchuanhua@oppo.com,
-	david@kernel.org,chrisl@kernel.org,chengming.zhou@linux.dev,
-	baoquan.he@linux.dev,baohua@kernel.org,mason@kernel.org,
-	akpm@linux-foundation.org
+	shikemeng@huaweicloud.com,ryncsn@gmail.com,rppt@kernel.org,nphamcs@gmail.com,
+	neil@brown.name,mt4022@columbia.edu,mhocko@suse.com,mason@kernel.org,
+	ljs@kernel.org,liam@infradead.org,kasong@tencent.com,josef@toxicpanda.com,
+	hch@lst.de,hanchuanhua@oppo.com,david@kernel.org,chrisl@kernel.org,
+	chengming.zhou@linux.dev,baoquan.he@linux.dev,baohua@kernel.org,
+	hannes@cmpxchg.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261104-swap-fixes-v2-2-204be064be5b@tencent.com>
-References: <20261104-swap-fixes-v2-2-204be064be5b@tencent.com>
-Subject: [merged mm-stable] mm-swap-fix-large-swap-in-across-swap-file-extents.patch removed from -mm tree
-Message-Id: <20261209054422.0A6B71F0092B@smtp.kernel.org>
+Subject: [merged mm-stable] mm-swap-keep-the-swap-in-pressure-window-open-across-a-batch.patch removed from -mm tree
+Message-Id: <20261209054424.7849F1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -62,64 +58,50 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm, swap: fix large swap-in across swap file extents
+     Subject: mm/swap: keep the swap-in pressure window open across a batch
 has been removed from the -mm tree.  Its filename was
-     mm-swap-fix-large-swap-in-across-swap-file-extents.patch
+     mm-swap-keep-the-swap-in-pressure-window-open-across-a-batch.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm, swap: fix large swap-in across swap file extents
-Date: Wed, 04 Nov 2026 00:18:15 +0800
+From: Johannes Weiner <hannes@cmpxchg.org>
+Subject: mm/swap: keep the swap-in pressure window open across a batch
+Date: Wed, 04 Nov 2026 00:18:17 +0800
 
-A page fault can give an unprivileged process blocks of other users'
-files instead of its own swapped-out data. This affects systems with a
-swap file on a synchronous block device, such as brd or zram. For an
-anonymous mapping it also takes a huge page size below the PMD size
-(mTHP), such as 64 KiB, that is enabled for anonymous memory.
+For asynchronous block devices, swap reads are batched and submitted later
+since commit dda8fb68b590 ("mm/swap: also use struct swap_iocb for block
+I/O"), but the caller submits the batch after the pressure window in
+swap_read_folio() has closed.  Batching is cheap, the submission is the
+part that can block, and that is no longer counted as pressure since then.
 
-A swap area is divided into slots of one page each. A swap file is a
-regular file, so adjacent swap slots can lie in two extents, far apart
-on disk. A folio is read from swap with a single bio that starts at the
-sector of the folio's first slot. So all slots of a large folio must be
-contiguous on disk.
+Keep the pressure window open across the batch instead: swap_read_folio()
+opens it on the first folio, and swap_read_submit() closes it after the
+submission, also when the batch ends up with no folio queued.  Each batch
+is then billed for its own read.
 
-The swap allocator knows this: it only hands out a run of slots for a
-large folio if the swap area is a block device (SWP_BLKDEV).
+A single workingset refault marks its whole batch as stalled, which is
+fine here: the batch is submitted as a whole, so its submission holds
+up that refault too.  Before the batching, a blocking submission was billed
+only to the folio that issued it, even when it also delayed the refaults
+queued behind it in the same task, so this might be more accurate rather
+than less.  Synchronous reads are already one folio per batch after the
+previous patch, which keeps their attribution tight.
 
-The swap-in path does not. On a synchronous device (SWP_SYNCHRONOUS_IO),
-one that always completes I/O in the submitter's context, do_swap_page()
-can read several swapped-out pages as one large folio (a large swap-in).
-thp_swapin_suitable_orders() makes that decision, and looks only at the
-swap offsets (the slot numbers) in the page table.
+The same hole has been there for a swap file on a file system that submits
+through swap_fs_prepare_rw(), since commit 5169b844b7dd ("mm: submit
+multipage reads for SWP_FS_OPS swap-space"), which started batching its
+reads and deferring the submission to the caller, so this covers it there
+as well.
 
-Pages that were swapped out one at a time can end up in consecutive,
-aligned slots, and are then read as one large folio. If the extent of
-the first slot ends inside that folio, the rest of the folio is filled
-from the blocks that follow the extent on disk. These blocks can belong
-to other files.
-
-Reproduced with a fragmented swap file on brd and 64 KiB folios enabled.
-After single pages were swapped out, a fault returned blocks of a
-root-owned file with mode 0600.
-
-Fix this by allowing a large swap-in only when SWP_BLKDEV is set.
-
-Known gaps:
-- A swap file on zram, brd, pmem or btt is now read one page at a time,
-  even where its slots lie in one extent. Its swpin counters in
-  /sys/kernel/mm/transparent_hugepage/hugepages-*/stats stay at 0.
-- There could be devices with SWP_SYNCHRONOUS_IO but not
-  SWP_BLKDEV, so the new check would have to let that device pass.
-
-[kasong@tencent.com: simplify the note about the unmerged xswap patch]
-Link: https://patch.msgid.link/20261104-swap-fixes-v2-2-204be064be5b@tencent.com
-Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io devices")
-Signed-off-by: Chris Mason <mason@kernel.org>
+[kasong@tencent.com: added commit message and slight tweaks]
+Link: https://lore.kernel.org/20261104-swap-fixes-v2-4-204be064be5b@tencent.com
+Link: https://lore.kernel.org/linux-mm/auOz00OGB_8dgniC@cmpxchg.org/
+Fixes: dda8fb68b590 ("mm/swap: also use struct swap_iocb for block I/O")
+Fixes: 5169b844b7dd ("mm: submit multipage reads for SWP_FS_OPS swap-space")
+Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
 Signed-off-by: Kairui Song <kasong@tencent.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Nhat Pham <nphamcs@gmail.com>
 Cc: Chris Li <chrisl@kernel.org>
@@ -130,7 +112,7 @@ Cc: Youngjun Park <youngjun.park@lge.com>
 Cc: Usama Arif <usamaarif642@gmail.com>
 Cc: Chengming Zhou <chengming.zhou@linux.dev>
 Cc: Yosry Ahmed <yosry@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
@@ -142,91 +124,164 @@ Cc: Mani Tofigh <mt4022@columbia.edu>
 Cc: NeilBrown <neil@brown.name>
 Cc: Christoph Hellwig <hch@lst.de>
 Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Kairui Song <ryncsn@gmail.com>
-Cc: <stable@vger.kernel.org>
 
- mm/memory.c |   16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ include/linux/swap_ops.h |   10 ++++
+ mm/page_io.c             |   79 +++++++++++++++++++++++--------------
+ 2 files changed, 60 insertions(+), 29 deletions(-)
 
---- a/mm/memory.c~mm-swap-fix-large-swap-in-across-swap-file-extents
-+++ a/mm/memory.c
-@@ -4892,7 +4892,8 @@ static inline unsigned long thp_swap_sui
- 	return orders;
- }
- 
--static unsigned long thp_swapin_suitable_orders(struct vm_fault *vmf)
-+static unsigned long thp_swapin_suitable_orders(struct swap_info_struct *si,
-+						struct vm_fault *vmf)
- {
- 	struct vm_area_struct *vma = vmf->vma;
- 	unsigned long orders;
-@@ -4917,6 +4918,14 @@ static unsigned long thp_swapin_suitable
- 	if (!zswap_never_enabled())
- 		return 0;
- 
-+	/*
-+	 * Neighbouring slots of a swap file can lie in two extents, and a folio
-+	 * is read with one bio. The flag is set in swapon() and stays, so the
-+	 * race is benign.
-+	 */
-+	if (!data_race(si->flags & SWP_BLKDEV))
-+		return 0;
+--- a/include/linux/swap_ops.h~mm-swap-keep-the-swap-in-pressure-window-open-across-a-batch
++++ a/include/linux/swap_ops.h
+@@ -17,6 +17,16 @@ struct swap_iocb {
+ struct swap_io_ctx {
+ 	struct swap_iocb	*sio;
+ 	struct swap_info_struct	*sis;
 +
- 	entry = softleaf_from_pte(vmf->orig_pte);
++	/*
++	 * Pressure window: opened by swap_read_folio() on the first folio
++	 * of a batch, closed by swap_read_submit(). Mirrors per-task
++	 * state, so the task that opened it must be the one to close it.
++	 */
++	bool			workingset;
++	bool			in_delayacct;
++	bool			in_thrashing;
++	unsigned long		in_memstall;
+ };
+ 
+ /*
+--- a/mm/page_io.c~mm-swap-keep-the-swap-in-pressure-window-open-across-a-batch
++++ a/mm/page_io.c
+@@ -350,13 +350,11 @@ static void swap_add_folio(struct swap_i
+ 	struct swap_info_struct *sis = __swap_entry_to_info(folio->swap);
+ 	struct swap_iocb *sio = ctx->sio;
+ 
+-	if (sio && !swap_can_merge(ctx, folio, rw)) {
+-		if (rw == WRITE)
+-			swap_write_submit(ctx);
+-		else
+-			swap_read_submit(ctx);
+-		sio = ctx->sio;
+-	}
++	/*
++	 * Callers flush a batch this folio can't join before adding it,
++	 * see swap_read_folio() and __swap_writeout().
++	 */
++	VM_WARN_ON_ONCE(sio && !swap_can_merge(ctx, folio, rw));
+ 
+ 	if (!sio) {
+ 		ctx->sis = sis;
+@@ -399,6 +397,14 @@ void __swap_writeout(struct swap_io_ctx
+ 
+ 	folio_start_writeback(folio);
+ 	folio_unlock(folio);
++
++	/*
++	 * Flush a batch this folio can't join before adding it, as in
++	 * swap_read_folio(). But the write path opens no pressure window,
++	 * so there is nothing to order this against.
++	 */
++	if (ctx->sio && !swap_can_merge(ctx, folio, WRITE))
++		swap_write_submit(ctx);
+ 	swap_add_folio(ctx, folio, WRITE);
+ }
+ 
+@@ -470,31 +476,44 @@ void swap_read_folio(struct swap_io_ctx
+ 	struct swap_info_struct *sis = __swap_entry_to_info(folio->swap);
+ 	bool synchronous = sis->flags & SWP_SYNCHRONOUS_IO;
+ 	bool workingset = folio_test_workingset(folio);
+-	unsigned long pflags;
+-	bool in_thrashing;
+ 
+ 	VM_BUG_ON_FOLIO(!folio_test_swapcache(folio) && !synchronous, folio);
+ 	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
+ 	VM_BUG_ON_FOLIO(folio_test_uptodate(folio), folio);
+ 
  	/*
- 	 * Get a list of all the (large) orders below PMD_ORDER that are enabled
-@@ -4953,7 +4962,8 @@ static unsigned long thp_swapin_suitable
- 	return orders;
++	 * A batch this folio can't join is submitted before the pressure
++	 * window opens, so that each batch is billed for its own read
++	 * rather than for the next folio's lookup and decompression.
++	 */
++	if (ctx->sio && !swap_can_merge(ctx, folio, READ))
++		swap_read_submit(ctx);
++
++	/*
+ 	 * Count submission time as memory stall and delay. When the device
+ 	 * is congested, or the submitting cgroup IO-throttled, submission
+-	 * can be a significant part of overall IO time.
++	 * can be a significant part of overall IO time. Reads are batched and
++	 * submitted later, so both windows stay open on @ctx, and are closed
++	 * by swap_read_submit() after the submission, also when the batch
++	 * ends up with no folio queued.
+ 	 */
+-	if (workingset) {
+-		delayacct_thrashing_start(&in_thrashing);
+-		psi_memstall_enter(&pflags);
++	if (!ctx->in_delayacct) {
++		delayacct_swapin_start();
++		ctx->in_delayacct = true;
++	}
++	if (workingset && !ctx->workingset) {
++		delayacct_thrashing_start(&ctx->in_thrashing);
++		psi_memstall_enter(&ctx->in_memstall);
++		ctx->workingset = true;
+ 	}
+-	delayacct_swapin_start();
+ 
+ 	if (swap_read_folio_zeromap(folio)) {
+ 		folio_unlock(folio);
+-		goto finish;
++		return;
+ 	}
+ 
+ 	if (zswap_load(folio) != -ENOENT)
+-		goto finish;
++		return;
+ 
+ 	/* We have to read from slower devices. Increase zswap protection. */
+ 	zswap_folio_swapin(folio);
+@@ -506,13 +525,6 @@ void swap_read_folio(struct swap_io_ctx
+ 	 */
+ 	if (synchronous)
+ 		swap_read_submit(ctx);
+-
+-finish:
+-	if (workingset) {
+-		delayacct_thrashing_end(&in_thrashing);
+-		psi_memstall_leave(&pflags);
+-	}
+-	delayacct_swapin_end();
  }
- #else /* !CONFIG_TRANSPARENT_HUGEPAGE */
--static unsigned long thp_swapin_suitable_orders(struct vm_fault *vmf)
-+static unsigned long thp_swapin_suitable_orders(struct swap_info_struct *si,
-+						struct vm_fault *vmf)
+ 
+ static void swap_write_end(struct swap_iocb *sio, bool failed)
+@@ -725,10 +737,19 @@ void swap_write_submit(struct swap_io_ct
+ 
+ void swap_read_submit(struct swap_io_ctx *ctx)
  {
- 	return 0;
+-	if (!ctx->sio)
+-		return;
+-	count_vm_events(NRSWPIN, 1);
+-	ctx->sis->ops->submit_read(ctx);
+-	ctx->sio = NULL;
+-	ctx->sis = NULL;
++	if (ctx->sio) {
++		count_vm_events(NRSWPIN, 1);
++		ctx->sis->ops->submit_read(ctx);
++		ctx->sio = NULL;
++		ctx->sis = NULL;
++	}
++	if (ctx->workingset) {
++		delayacct_thrashing_end(&ctx->in_thrashing);
++		psi_memstall_leave(&ctx->in_memstall);
++		ctx->workingset = false;
++	}
++	if (ctx->in_delayacct) {
++		delayacct_swapin_end();
++		ctx->in_delayacct = false;
++	}
  }
-@@ -5094,7 +5104,7 @@ vm_fault_t do_swap_page(struct vm_fault
- 		/* Swapin bypasses readahead for SWP_SYNCHRONOUS_IO devices and zswap */
- 		if (swap_entry_synchronous(si, entry))
- 			folio = swapin_sync(entry, GFP_HIGHUSER_MOVABLE,
--					    thp_swapin_suitable_orders(vmf) | BIT(0),
-+					    thp_swapin_suitable_orders(si, vmf) | BIT(0),
- 					    vmf, NULL, 0);
- 		else
- 			folio = swapin_readahead(entry, GFP_HIGHUSER_MOVABLE, vmf);
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from hannes@cmpxchg.org are
 
-hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
-mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
-mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
-mm-vma-fix-uncharge-after-failed-stack-relocation.patch
-mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
-mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
-mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-mm-filemap-update-the-folio-order-range-atomically.patch
-mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
-mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
-mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
-mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
-mm-list_lru-fix-xarray-node-leak-at-destroy.patch
-mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
 
