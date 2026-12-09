@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794938;
-	b=3Eguwno96eBqlywfTg3ogzmSywcNLjzKev7p68LTIJQ9pBF6qNU3sql8MC0vTL2PfYwQ
-	 yFIUPTRHKVa7988w6G74B2CBDpl6NZt9pfgIsW6lAgQvRYqc+agxFiwer3EtwIffGGwQ4
-	 r8wfqF72zU+jwASmUr7UDqpkSIjcBO9VzPBwIuksLJeIMg59efxrEIJnHynj/Njj0U/7A
-	 q0kFXsZ8/9092+pDNVeyPOgBA9ShtCRlclkJUMqdEmnsL8OZXxqHEjch5GJG2JRVm3+iU
-	 q639/2YR4svp4jAOtAH/UkiljMqVLNaLac8I+esKKJMKBifZFQatWjfTe+nVbWHh/ww==
+	t=1796794939;
+	b=0IF6pkaFsB0T9UgzH4BT3s0uu+9TGzKSlUFGwLLSIOYa0wB+WDl7W+IgzwNPAgJMk8c+
+	 waYzpMoGiNI2L8u0jKoUiAH6Oojvkd/2RB/9AtumMEzhvSmZx5njA0Sb+fgKaAwK7Wl0A
+	 35tEmt8W/fTHgpukkHo74o5EqKHJcvfuIGOrP6TnFIwsuEn+xzeBy8o9i9gx2Cs9dq7qt
+	 QtntRLQBu2ehEwk5KGApp58/Rad10BfKltCkSNZ2izkmgv0xOXvZuuVzdHhu1j+HZVWEo
+	 SDfAARpEJjpl8eYyjn2wferG2scNK2hrE0bkUcp/TAxGMHofHoD6t4H+g5pd/59FsFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794939;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Rc06WwEtjXFIwY6f4TTKm2tZGBEO5mHimLcolSHaFgs=;
-	b=PqJtIs/0r4u315lH6HPhtsI5/zuyaIVnPoX49wPJyxYDXmRkA8WQx2v5SlFH2Zdk/8os
-	 tGdJq4id0LsnJtZAyAkpiieksEG58N+TEUOA/fuJ2lcy2kzKoSZFjD9XRYA8GEA3TJbyi
-	 UkwScN93AH4YbYiEAl9R98k0B9lMJmjnf5P9oX+1HRbUBKZnE1pwoW4k5TdQI9aaM9U0H
-	 ialHUKSxgmUWsoAUXJm0ZutdQ7yzh4J09VSzln+ey7uA0t+AYsZwm76vSkiKNiTitwP2p
-	 oPepOC7HsyeQlp/+TAxnlSgkI4yUIriM3YXtOFuuLtKA7OTm4WLALKCG/osYzDtGftQ==
+	bh=FJ6Ap6ZHdN8ujJ5JaEKpMFDd5EmJ5mTxhSIbfLxiXnU=;
+	b=I09AYChxMPhh8CksdJ2Jv590ZQGAiovS/QLOXxgKV4XWgy1QIo7T2O0aVzztJVuq22Vc
+	 youzx8tAD+m5+WUfoyhOsbQO0xs8iPvPniLV+3qJBPZor5A0wahOuJev8hVInXH1dsPAO
+	 k6C3okdIn8GIqr7uV2ZOE0BrgXDEBSOb0yk49phzwPkGJYbocZLZ1vpzmOHs+CHEwERDS
+	 rOIWF7bgwD02rDW9god6ZKk2XWMc5unw/Rs9amBzZZJdh3Uo0EoDcu0RgXvM+E/FJ+QU9
+	 ZTk8/gzS5CnqBcZ8lQko8Xs8nwkT1+lDbd4jmdm0AZ5FxezmC0qRDgicDd/tFFJS7LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qDW4boL2;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="hA+/6UBw";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78005606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FA8606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qDW4boL2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446EB1F00936;
-	Wed,  9 Dec 2026 05:42:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hA+/6UBw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3A51F0092B;
+	Wed,  9 Dec 2026 05:42:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794938;
-	bh=Rc06WwEtjXFIwY6f4TTKm2tZGBEO5mHimLcolSHaFgs=;
+	d=linux-foundation.org; s=korg; t=1796794939;
+	bh=FJ6Ap6ZHdN8ujJ5JaEKpMFDd5EmJ5mTxhSIbfLxiXnU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=qDW4boL2EGAyldN413L5n8DeB5miPZ6ZQGsBMl0x13L3o6wW50svgxm1ENwVZg+9A
-	 hltIcc0PifoXlYVJm9SCHfSAeIkYnnPY07TJtcK9f4n19o5xtyFDDxIInqI7HlFszs
-	 F3c3X6HG93MiPQN0QmL+flR2dBld1KWh3l1/5szI=
-Date: Tue, 08 Dec 2026 21:42:17 -0800
+	b=hA+/6UBw9Ia+DYkooNwQcEy1EAaUVDVQTkZJqwHICjSf+GYZeyHB+hDa3ifmXIa7u
+	 TNwKZCHTCg3kfgabJzJDgm//rteET8EjsPJGuYNqzbCyqG68VVYYk1unkZ2a2HC7vb
+	 3d3U7ouJuyv9gDD1B4CnnQCyzS7DqyZuR+xo/fv8=
+Date: Tue, 08 Dec 2026 21:42:19 -0800
 To: mm-commits@vger.kernel.org,will@kernel.org,vincenzo.frascino@arm.com,
 	tglx@kernel.org,svens@linux.ibm.com,sshegde@linux.ibm.com,shuah@kernel.org,
 	ryabinin.a.a@gmail.com,ritesh.list@gmail.com,pjw@kernel.org,peter@pcc.me.uk,
@@ -49,10 +49,10 @@ To: mm-commits@vger.kernel.org,will@kernel.org,vincenzo.frascino@arm.com,
 	andreyknvl@gmail.com,alex@ghiti.fr,agordeev@linux.ibm.com,
 	odys.yuan@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261023-bug-word-at-a-time-zeropad-kasan-v2-1-be0ecfbae847@gmail.com>
-References: <20261023-bug-word-at-a-time-zeropad-kasan-v2-1-be0ecfbae847@gmail.com>
-Subject: [merged mm-stable] word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad.patch removed from -mm tree
-Message-Id: <20261209054218.446EB1F00936@smtp.kernel.org>
+In-Reply-To: <20261023-bug-word-at-a-time-zeropad-kasan-v2-2-be0ecfbae847@gmail.com>
+References: <20261023-bug-word-at-a-time-zeropad-kasan-v2-2-be0ecfbae847@gmail.com>
+Subject: [merged mm-stable] kasan-test-cover-load_unaligned_zeropad.patch removed from -mm tree
+Message-Id: <20261209054219.8D3A51F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -64,64 +64,36 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: word-at-a-time: check the first byte in load_unaligned_zeropad()
+     Subject: kasan/test: cover load_unaligned_zeropad()
 has been removed from the -mm tree.  Its filename was
-     word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad.patch
+     kasan-test-cover-load_unaligned_zeropad.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Qiliang Yuan <odys.yuan@gmail.com>
-Subject: word-at-a-time: check the first byte in load_unaligned_zeropad()
-Date: Fri, 23 Oct 2026 09:49:48 +0800
+Subject: kasan/test: cover load_unaligned_zeropad()
+Date: Fri, 23 Oct 2026 09:49:49 +0800
 
-Patch series "word-at-a-time: let KASAN see load_unaligned_zeropad()", v2.
+On architectures with CONFIG_DCACHE_WORD_ACCESS, load_unaligned_zeropad()
+does the word loads of the dcache name compare and of path name hashing.
 
-load_unaligned_zeropad() is inline assembly, so KASAN and KCSAN never see
-the word loads that sized_strscpy(), the dcache name compare, path name
-hashing and x86 csum_partial() do through it.  While reviewing a strscpy()
-KASAN fix, Peter Collingbourne suggested checking the first byte inside
-load_unaligned_zeropad() itself, as read_word_at_a_time() does [1].
+None of the KASAN test cases reads memory through it, so nothing noticed
+that KASAN did not check these loads at all.
 
-Patch 1 adds that check on the six architectures that implement
-load_unaligned_zeropad(). Patch 2 adds a KASAN KUnit case for it.
+Add a case that reads a freed object through load_unaligned_zeropad() and
+expects a report.  Skip it with hardware tag-based KASAN, since arm64
+turns tag checking off for this load:
 
+  kasan_load_unaligned_zeropad, x86_64, generic KASAN
+  without "word-at-a-time: check the first byte in
+  load_unaligned_zeropad()"                                 FAILED
+  with it                                                   PASSED
 
-This patch (of 2):
-
-load_unaligned_zeropad() reads a word that may run into an unmapped page
-and recovers through an exception fixup.  It does the word loads of
-sized_strscpy() and of the name compare in dentry_string_cmp(), path
-components in hash_name() and hashlen_string(), and the trailing bytes in
-x86's csum_partial().
-
-It is inline assembly on every architecture that implements it, so KASAN
-and KCSAN never see these loads, while read_word_at_a_time() at least
-checks the first byte of each word.  A use-after-free or out-of-bounds
-read of a name handed to path lookup goes unreported, and so does
-strscpy() reading from a bad source, which the kasan_strings KUnit case
-expects to be reported.  On x86_64 with generic KASAN:
-
-  KASAN and string KUnit suites      failures
-                                  before    after
-  CONFIG_FORTIFY_SOURCE=n              1        0
-  CONFIG_FORTIFY_SOURCE=y              1        0
-
-Check the first byte with instrument_read() at the start of
-load_unaligned_zeropad() on every architecture, as read_word_at_a_time()
-does.  All callers only load a word whose first byte belongs to the string
-or buffer they read, so the check does not flag their intended reads past
-the end.  Add a no-op instrument_read() for the powerpc selftest that
-builds the header in user space.
-
-Link: https://lore.kernel.org/r/CAPQLkRhXZwozmfhNd_PEx1ihwdH1_5qthP6PANYJ_m-v9vfQTw@mail.gmail.com [1]
-Link: https://lore.kernel.org/20261023-bug-word-at-a-time-zeropad-kasan-v2-0-be0ecfbae847@gmail.com
-Link: https://patch.msgid.link/20261023-bug-word-at-a-time-zeropad-kasan-v2-1-be0ecfbae847@gmail.com
+Link: https://patch.msgid.link/20261023-bug-word-at-a-time-zeropad-kasan-v2-2-be0ecfbae847@gmail.com
 Signed-off-by: Qiliang Yuan <odys.yuan@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Peter Collingbourne <peter@pcc.me.uk>
-Reviewed-by: Marco Elver <elver@google.com>
 Reviewed-by: Andrey Ryabinin <ryabinin.a.a@gmail.com>
 Cc: Russell King <linux@armlinux.org.uk>
 Cc: Catalin Marinas <catalin.marinas@arm.com>
@@ -148,150 +120,64 @@ Cc: Borislav Petkov <bp@alien8.de>
 Cc: Dave Hansen <dave.hansen@linux.intel.com>
 Cc: H. Peter Anvin <hpa@zytor.com>
 Cc: Shuah Khan <shuah@kernel.org>
+Cc: Marco Elver <elver@google.com>
 Cc: Alexander Potapenko <glider@google.com>
 Cc: Andrey Konovalov <andreyknvl@gmail.com>
 Cc: Dmitry Vyukov <dvyukov@google.com>
 Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
 Cc: Kees Cook <kees@kernel.org>
+Cc: Peter Collingbourne <peter@pcc.me.uk>
 
- arch/arm/include/asm/word-at-a-time.h                           |    5 +++++
- arch/arm64/include/asm/word-at-a-time.h                         |    4 ++++
- arch/powerpc/include/asm/word-at-a-time.h                       |    4 ++++
- arch/riscv/include/asm/word-at-a-time.h                         |    4 ++++
- arch/s390/include/asm/word-at-a-time.h                          |    4 ++++
- arch/x86/include/asm/word-at-a-time.h                           |    4 ++++
- tools/testing/selftests/powerpc/primitives/linux/instrumented.h |    3 +++
- 7 files changed, 28 insertions(+)
+ mm/kasan/kasan_test_c.c |   24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
---- a/arch/arm64/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
-+++ a/arch/arm64/include/asm/word-at-a-time.h
-@@ -8,6 +8,7 @@
- #include <linux/uaccess.h>
+--- a/mm/kasan/kasan_test_c.c~kasan-test-cover-load_unaligned_zeropad
++++ a/mm/kasan/kasan_test_c.c
+@@ -28,6 +28,9 @@
+ #include <trace/events/printk.h>
  
- #include <linux/bitops.h>
-+#include <linux/instrumented.h>
- #include <linux/wordpart.h>
+ #include <asm/page.h>
++#ifdef CONFIG_DCACHE_WORD_ACCESS
++#include <asm/word-at-a-time.h>
++#endif
  
- struct word_at_a_time {
-@@ -45,6 +46,9 @@ static inline unsigned long load_unalign
+ #include "kasan.h"
+ #include "../slab.h"
+@@ -1807,6 +1810,26 @@ static void kasan_memcmp(struct kunit *t
+ 	kfree(ptr);
+ }
+ 
++static void kasan_load_unaligned_zeropad(struct kunit *test)
++{
++#ifdef CONFIG_DCACHE_WORD_ACCESS
++	char *ptr;
++
++	/* The tag check is turned off for this load on arm64 with MTE. */
++	KASAN_TEST_NEEDS_CONFIG_OFF(test, CONFIG_KASAN_HW_TAGS);
++
++	ptr = kmalloc(64, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, ptr);
++	kfree(ptr);
++
++	OPTIMIZER_HIDE_VAR(ptr);
++	KUNIT_EXPECT_KASAN_FAIL_READ(test,
++		kasan_int_result = load_unaligned_zeropad(ptr));
++#else
++	kunit_skip(test, "Test requires CONFIG_DCACHE_WORD_ACCESS=y");
++#endif
++}
++
+ static void kasan_strings(struct kunit *test)
  {
- 	unsigned long ret;
- 
-+	/* Check only the first byte, the rest may lie past the object */
-+	instrument_read(addr, 1);
-+
- 	__mte_enable_tco_async();
- 
- 	/* Load word from unaligned pointer addr */
---- a/arch/arm/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
-+++ a/arch/arm/include/asm/word-at-a-time.h
-@@ -56,6 +56,8 @@ static inline unsigned long find_zero(un
- #include <asm-generic/word-at-a-time.h>
- #endif
- 
-+#include <linux/instrumented.h>
-+
- #ifdef CONFIG_DCACHE_WORD_ACCESS
- 
- /*
-@@ -69,6 +71,9 @@ static inline unsigned long load_unalign
- {
- 	unsigned long ret, tmp;
- 
-+	/* Check only the first byte, the rest may lie past the object */
-+	instrument_read(addr, 1);
-+
- 	/* Load word from unaligned pointer addr */
- 	asm(
- 	"1:	ldr	%0, [%2]\n"
---- a/arch/powerpc/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
-+++ a/arch/powerpc/include/asm/word-at-a-time.h
-@@ -5,6 +5,7 @@
-  * Word-at-a-time interfaces for PowerPC.
-  */
- #include <linux/bitops.h>
-+#include <linux/instrumented.h>
- #include <linux/wordpart.h>
- #include <asm/asm-compat.h>
- #include <asm/extable.h>
-@@ -168,6 +169,9 @@ static inline unsigned long load_unalign
- {
- 	unsigned long ret, offset, tmp;
- 
-+	/* Check only the first byte, the rest may lie past the object */
-+	instrument_read(addr, 1);
-+
- 	asm(
- 	"1:	" PPC_LL "%[ret], 0(%[addr])\n"
- 	"2:\n"
---- a/arch/riscv/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
-+++ a/arch/riscv/include/asm/word-at-a-time.h
-@@ -11,6 +11,7 @@
- 
- #include <asm/asm-extable.h>
- #include <linux/bitops.h>
-+#include <linux/instrumented.h>
- #include <linux/wordpart.h>
- 
- struct word_at_a_time {
-@@ -60,6 +61,9 @@ static inline unsigned long load_unalign
- {
- 	unsigned long ret;
- 
-+	/* Check only the first byte, the rest may lie past the object */
-+	instrument_read(addr, 1);
-+
- 	/* Load word from unaligned pointer addr */
- 	asm(
- 	"1:	" REG_L " %0, %2\n"
---- a/arch/s390/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
-+++ a/arch/s390/include/asm/word-at-a-time.h
-@@ -3,6 +3,7 @@
- #define _ASM_WORD_AT_A_TIME_H
- 
- #include <linux/bitops.h>
-+#include <linux/instrumented.h>
- #include <linux/wordpart.h>
- #include <asm/asm-extable.h>
- #include <asm/bitsperlong.h>
-@@ -52,6 +53,9 @@ static inline unsigned long load_unalign
- {
- 	unsigned long data;
- 
-+	/* Check only the first byte, the rest may lie past the object */
-+	instrument_read(addr, 1);
-+
- 	asm_inline volatile(
- 		"0:	lg	%[data],0(%[addr])\n"
- 		"1:\n"
---- a/arch/x86/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
-+++ a/arch/x86/include/asm/word-at-a-time.h
-@@ -3,6 +3,7 @@
- #define _ASM_WORD_AT_A_TIME_H
- 
- #include <linux/bitops.h>
-+#include <linux/instrumented.h>
- #include <linux/wordpart.h>
- 
- struct word_at_a_time {
-@@ -71,6 +72,9 @@ static inline unsigned long load_unalign
- {
- 	unsigned long ret;
- 
-+	/* Check only the first byte, the rest may lie past the object */
-+	instrument_read(addr, 1);
-+
- 	asm volatile(
- 		"1:	mov %[mem], %[ret]\n"
- 		"2:\n"
-diff --git a/tools/testing/selftests/powerpc/primitives/linux/instrumented.h a/tools/testing/selftests/powerpc/primitives/linux/instrumented.h
-new file mode 100644
---- /dev/null
-+++ a/tools/testing/selftests/powerpc/primitives/linux/instrumented.h
-@@ -0,0 +1,3 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* There is nothing for KASAN or KCSAN to check in user space. */
-+#define instrument_read(p, size)	((void)(p), (void)(size))
+ 	char *ptr;
+@@ -2403,6 +2426,7 @@ static struct kunit_case kasan_kunit_tes
+ 	KUNIT_CASE(kasan_alloca_oob_right),
+ 	KUNIT_CASE(kasan_memchr),
+ 	KUNIT_CASE(kasan_memcmp),
++	KUNIT_CASE(kasan_load_unaligned_zeropad),
+ 	KUNIT_CASE(kasan_strings),
+ 	KUNIT_CASE(kasan_bitops_generic),
+ 	KUNIT_CASE(kasan_bitops_tags),
 _
 
 Patches currently in -mm which might be from odys.yuan@gmail.com are
