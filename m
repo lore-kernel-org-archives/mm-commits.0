@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836980;
-	b=NDvG4ZarZ39GSrYTgJC9qtV8J1TreMtjz9XqRybtKf4AeGPwfC2qHekn9JYeXcAVfUal
-	 DqVpZxnQfgpNH8qJLpnjIAnt9eHR5/KBrlgi7jDDX7Z/9bamQYmkU6wvzianVe4KBVekm
-	 D7qNKl0W3h0Dh5LLTdw4/BP5j/Envn8yD8xW0HTEcTxqy2zGbkHc7T/0QUktIoNJq4nUE
-	 ZdUMm30d+BDtG/6UVgQ4w89FYPf9wcIG6r33WCSLlMD8G3DuLYlgZHM1HQpAxg6TiQX6d
-	 dgTG7QRiqOdrEmjUKQifGOPZMnOFvohKGJEXgP4mRhmWUHDCPNhBq1MvuvQcY7NgPXA==
+	t=1796836981;
+	b=eeKV/nlQ7E3nNYdE9o/H8msSKiBwbA/DWgn3NJUag1nJEp0LcMNEMDRzd31m3XMRSh7R
+	 TXPmET6nkt8BY4dA88OmMBqd8YEaG4UHLu9PV7sDP+tdLNkDdpmZS1FvmQz/s/R+f4DVC
+	 PH8xj1nYc/s6Q+x3Jk4B1ns4Oy52+VuAQHkYMLWv4++O5aquNZzAFmT0dmZ8FP6I9ufMq
+	 sF/GbDr4HKQs1V7c9FSJp4QTqSaRaXVgeKcnXvJ21yT/Q3PyOLsCscvBngGr74EGPsBbF
+	 iU0Fx2Btl0DfdF6Yah8rSbrUKPtQ9Rnen+dJspbnNcgstk1ImZsit6j0g8Wroavb5kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836981;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ndEILUHArMLUfgtqvtrv4wrJMT9fG8DPhuSCxNlPSUk=;
-	b=xb81/0rv880KUSEy5BQkllZtywDFrUYBOhZArIvWw9/OeffEz4GTTmcUU59v7+G9zKHH
-	 oVkUqJmKy+oNnIjQgE5747UvbBHm++bUpxxHE8PC1SRTRSOoUw9rIHvwyItv4jBpu4WLH
-	 NzxtnU9QUQ1JHBDWYv5GjYUScBHOyz1lUH3c/LRIjeQYRsLrhDI0cBP+TEdLTOBCYDvhV
-	 G/cjQcSle2j1EG6YNqq59AHfwSlf8skkIe4px87lpRciO72MnICqDSUmp/nLepebqvJPp
-	 SCCYLABYp+n9KxhA5A8Uo9nIxZUxEhPTovq3WMRelVKeZE+Sn2GVrrQbsc6YP8QP3Zw==
+	bh=5K1trESlUFpR3lSkRmaOADUOnKsgRJbia/oPYluzxFw=;
+	b=B/DAma9xFeIE5a1HFtAV+D+IW02nevxUWroPov5WNvG4WiVQWp69Zg2v7FGDHFfdpY3V
+	 41ZRoS+t5EcHakzsy9CK5VEGCO+jQb2HTOpd/PgwucRtWmIfyMbkTiGyxw0LN1iToSgSB
+	 mnNYNK3FrWz1nHbfY0vIq+Ud3d/oYgpmWtDfsewN+OJvkf/4KzOIUYPwhg4kIHdVKXRwG
+	 Gj9SeSlZG9PZuIzboXYL+mbiL/4eVXcFWId3FaguoG6JUYC7zBPnFm+MTAN8gSt5MfRiy
+	 ujL3bchVeq1wZkiZYLig3qBChqNJGBrSuy424SavHgCpE/z4amrUME1706+U71sDNyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZRWqQFWQ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dtwDT5Zs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BAD1606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9197C606A334
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZRWqQFWQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E9E1F0092B;
-	Wed,  9 Dec 2026 17:22:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dtwDT5Zs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D61D1F0092B;
+	Wed,  9 Dec 2026 17:23:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836979;
-	bh=ndEILUHArMLUfgtqvtrv4wrJMT9fG8DPhuSCxNlPSUk=;
+	d=linux-foundation.org; s=korg; t=1796836981;
+	bh=5K1trESlUFpR3lSkRmaOADUOnKsgRJbia/oPYluzxFw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ZRWqQFWQDkSR01nPwXNxtKJDWFcjBJjZ6au2y2/41tVi+Q0vUSx0nyxuYKZ3tgxhi
-	 4XKBLT6QDHf+w8gRE5q6h25RSBFKwhQQbJgdxJoDfsfR0He/cdTh6H7VmeTaa4pa4c
-	 2ru9PbXGU/9CBLqaK0fEwyccIOlrGrMRNX/jFi3U=
-Date: Wed, 09 Dec 2026 09:22:59 -0800
-To: mm-commits@vger.kernel.org,balbirs@nvidia.com,brads@mainlining.org,
-	akpm@linux-foundation.org
+	b=dtwDT5ZseEH7zQHKLA89bgkWSRLiLKNBOzLdt/cs3UK5zoSy6aqRnfBJGyHmaL/CO
+	 JFMmX0P9hcWU5obb9iXK2bId95THDQ6vty7gNVz0UgOGeX5ciONDhTX8VyHbmpDlEK
+	 vMttPTw0QNYSHbmdr7rmWiX7pH5KE1dOg5hJ0688=
+Date: Wed, 09 Dec 2026 09:23:00 -0800
+To: mm-commits@vger.kernel.org,shuah@kernel.org,adobriyan@gmail.com,
+	drifabdelmalekmohamedsaid@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261101005743.3022780-4-brads@mainlining.org>
-References: <20261101005743.3022780-4-brads@mainlining.org>
-Subject: [merged mm-nonmm-stable] taskstats-use-div_u64-for-the-elapsed-time-in-tgid_stats_add_task.patch removed from -mm tree
-Message-Id: <20261209172259.C9E9E1F0092B@smtp.kernel.org>
+In-Reply-To: <20261023183434.9109-1-drifabdelmalekmohamedsaid@gmail.com>
+References: <20261023183434.9109-1-drifabdelmalekmohamedsaid@gmail.com>
+Subject: [merged mm-nonmm-stable] selftests-proc-proc-empty-vm-wait-for-childs-sigsegv-instead-of-sleep1.patch removed from -mm tree
+Message-Id: <20261209172301.1D61D1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,47 +55,89 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: taskstats: use div_u64() for the elapsed time in tgid_stats_add_task()
+     Subject: selftests/proc: proc-empty-vm: wait for child's SIGSEGV instead of sleep(1)
 has been removed from the -mm tree.  Its filename was
-     taskstats-use-div_u64-for-the-elapsed-time-in-tgid_stats_add_task.patch
+     selftests-proc-proc-empty-vm-wait-for-childs-sigsegv-instead-of-sleep1.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Bradley Morgan <brads@mainlining.org>
-Subject: taskstats: use div_u64() for the elapsed time in tgid_stats_add_task()
-Date: Sun, 01 Nov 2026 00:57:43 +0000
+From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+Subject: selftests/proc: proc-empty-vm: wait for child's SIGSEGV instead of sleep(1)
+Date: Fri, 23 Oct 2026 19:34:33 +0100
 
-tgid_stats_add_task() converts utime and stime with div_u64() and the
-elapsed time with do_div(), two ways of doing the same 64-bit divide four
-lines apart.  do_div() clobbers its first argument, which is the only
-reason delta needs a statement of its own.  Both end up at a native
-divide on 64-bit and at __div64_32() on 32-bit, so this is only about
-picking one.
+The test had a TODO asking for a reliable way to know when the child's
+munmap() has finished, and used sleep(1) in the meantime.
 
-Link: https://patch.msgid.link/20261101005743.3022780-4-brads@mainlining.org
-Signed-off-by: Bradley Morgan <brads@mainlining.org>
+Unmapping the whole address space leaves the child with no code to run, so
+it segfaults.  Since it is traced, the SIGSEGV stop is reported to the
+parent through waitpid(), which is exactly the signal the TODO wanted. 
+Wait for it there and drop the sleep and the TODO.
+
+The stop is now consumed up front, so SIGKILL the child before the final
+reap.
+
+Link: https://patch.msgid.link/20261023183434.9109-1-drifabdelmalekmohamedsaid@gmail.com
+Fixes: 5bc73bb3451b ("proc: test how it holds up with mapping'less process")
+Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Balbir Singh <balbirs@nvidia.com>
+Reviewed-by: Alexey Dobriyan <adobriyan@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>
 
- kernel/taskstats.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ tools/testing/selftests/proc/proc-empty-vm.c |   24 +++++++++--------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
---- a/kernel/taskstats.c~taskstats-use-div_u64-for-the-elapsed-time-in-tgid_stats_add_task
-+++ a/kernel/taskstats.c
-@@ -226,8 +226,7 @@ static void tgid_stats_add_task(struct t
- 	/* calculate task elapsed time in nsec */
- 	delta = now_ns - tsk->start_time;
- 	/* Convert to micro seconds */
--	do_div(delta, NSEC_PER_USEC);
--	stats->ac_etime += delta;
-+	stats->ac_etime += div_u64(delta, NSEC_PER_USEC);
+--- a/tools/testing/selftests/proc/proc-empty-vm.c~selftests-proc-proc-empty-vm-wait-for-childs-sigsegv-instead-of-sleep1
++++ a/tools/testing/selftests/proc/proc-empty-vm.c
+@@ -41,6 +41,7 @@
+ #include <sys/types.h>
+ #include <sys/wait.h>
+ #include <unistd.h>
++#include <signal.h>
  
- 	task_cputime(tsk, &utime, &stime);
- 	stats->ac_utime += div_u64(utime, NSEC_PER_USEC);
+ #ifdef __amd64__
+ #define TEST_VSYSCALL
+@@ -500,13 +501,18 @@ int main(void)
+ #endif
+ 		return EXIT_FAILURE;
+ 	} else {
+-		/*
+-		 * TODO find reliable way to signal parent that munmap(2) completed.
+-		 * Child can't do it directly because it effectively doesn't exist
+-		 * anymore. Looking at child's VM files isn't 100% reliable either:
+-		 * due to a bug they may not become empty or empty-like.
+-		 */
+-		sleep(1);
++		int wstatus;
++		pid_t p;
++
++		for (;;) {
++			p = waitpid(pid, &wstatus, 0);
++			if (p == -1 && errno == EINTR)
++				continue;
++			break;
++		}
++		assert(p == pid);
++		assert(WIFSTOPPED(wstatus));
++		assert(WSTOPSIG(wstatus) == SIGSEGV);
+ 
+ 		if (rv == EXIT_SUCCESS) {
+ 			rv = test_proc_pid_maps(pid);
+@@ -525,10 +531,8 @@ int main(void)
+ 		}
+ 
+ 		/* Cut the rope. */
+-		int wstatus;
++		kill(pid, SIGKILL);
+ 		waitpid(pid, &wstatus, 0);
+-		assert(WIFSTOPPED(wstatus));
+-		assert(WSTOPSIG(wstatus) == SIGSEGV);
+ 	}
+ 
+ 	return rv;
 _
 
-Patches currently in -mm which might be from brads@mainlining.org are
+Patches currently in -mm which might be from drifabdelmalekmohamedsaid@gmail.com are
 
 
