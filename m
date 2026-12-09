@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795061;
-	b=VY1126J8IP3f3QKobAlWlYYy01udfKEHDl1E+c0yYtUDs/vZHX+jOnu3CdJIU0ug/YN6
-	 xUINt6/S7uzs3a/Agy6MTlUuiHkQPoW/30SgdjjFCg7HN2W/I66wmh5jdDyqlu+FdWONZ
-	 4Qn1xUFwyBvVm8bcmvn/scp86hjqxFB11LKxrV0DMo+HV6Po8NyI1zVtfvuXiOYLIOK7U
-	 bIB+3a/oPy9pqaLT8aVufSR8yVMuz79UzeT0GblH0ka1BSTnODEgx+MAydcznKOsjhI0t
-	 OSdDSlTcGmY/d9pDoCl/LfuwAcBp2ehS2h5Eee9OPzVoVMJfROWmCWsGyHyZxXOiwMg==
+	t=1796795062;
+	b=IsxNcDwMdTRULEoWBfA0qQX/eP4DZCld29pS/rTlfzjbNmPKL8567auQvZZVcX601xLU
+	 jmVlv6xWpzkWSatdsjXLuovFwe7Q7TGABeEXhSkUD5coi2Ru2hrIhz8c3519jlpodiWVb
+	 6II6DrCt20dUdpIJvK01n62fZpcfy47kro3qBRGWaieI6rTJ6p0xE9edyHts19A6GZj9X
+	 1kJTCRtBnpoQfjDuWIOdZ2sND98gOrI4UFK4tjPZYK48HH66Gf5/8z+UZQxGdCJ16KEUL
+	 FhCNLAO+XlX2kffv8cjSWvJf6tlHyvmv4/z2wBKqEP6E3CDyTWGj3ONsJL/ER5k+Xww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795062;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=QWcb9JBovYvlxttqB/4cFObxDW+Al2pOl4j6r6N8qhQ=;
-	b=e1SV7ryJ7YZ92px2HUP3CgRT+IZ/hKClGGIB/W9dz68LunUdXFDauxOzkEG5h0VmcF30
-	 b8fes1UpdTxebFjZPLxqy0j4xhog0qUzzLmDakCloZb1CQ+m+Kx/C3Dt69NAHMpiwpml/
-	 1fi9QpqYBtC2ctZem+N4v4Hrb80w/wTaoKHqkVkmp6BY/h/YicRIJOlnGEJLoLOrj9JOm
-	 Rpc8wnU08itaLaVd6aLXfqx242x+/ivzWnX7EwR5e2TIRyzIuO+y82irRo3YQUki0l07R
-	 U1LXyziT7BfqU9HUYaq5DscWUa+Anwsb3/Y0PrznO/jWgD+fckQ4Q/kP7zrOVuhsiiQ==
+	bh=//AZfP82SLNO/vmFJCHanm69bP63H/ncmo7jRE/oqIk=;
+	b=lv0xcKZM3sG1XvtxysOvEflUzwio0DB08L1aZp2xj7k0A3J6fXy6mtGr+2pgQc9waPco
+	 PMG30GYqeYrPYfv7Tzv3HXcOv3hVIsj6FK+tc8cAtha4FDH2I9ZKtHoV5NmomcScHZ/LU
+	 9Wc1yNt9Y1zCffYCD11r8SPEL/qNJE+5AOrMHVuAvJx7DeGBNMi4yI793CaqjQDNcE3X8
+	 StauxCCzroqMis0R1K/zz00dhKJ390Q2kIUa53WBB29y/oClBZ7E0BdvxNBLduoyX0sTX
+	 lag4338Q0akqw4cdmgdapOkHg4xN10uaHPbr+1yfMze19LJINPckcO1JNYXNKiBWUoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TjIgiQSJ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3a8e3kf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B577606A31D;
-	Wed,  9 Dec 2026 05:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7796E606A320;
+	Wed,  9 Dec 2026 05:44:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TjIgiQSJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5B401F00936;
-	Wed,  9 Dec 2026 05:44:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i3a8e3kf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6B71F0092B;
+	Wed,  9 Dec 2026 05:44:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795060;
-	bh=QWcb9JBovYvlxttqB/4cFObxDW+Al2pOl4j6r6N8qhQ=;
+	d=linux-foundation.org; s=korg; t=1796795062;
+	bh=//AZfP82SLNO/vmFJCHanm69bP63H/ncmo7jRE/oqIk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TjIgiQSJxYIc95wevqpwHN4rUN4zFZLlr9DfrAXzXhkUWDsbxfQ1TyqFQ8YdtaUkk
-	 EbssE7uT247JQQ55rS7HGq0WvC1d+NoQGRzjNxOaShDRpjQCMRhbvp1evHGg/aXpPK
-	 9FwJYUR4DMze8TtV//DQrSHvw7W7lcaZFlq/EMtU=
-Date: Tue, 08 Dec 2026 21:44:20 -0800
+	b=i3a8e3kfobKy4PpxcsaW/P0I6e9LrmjkGBqzHTE7/p+p/JlDDbOZy2m2jsUsYfxy5
+	 7a65nlCdrd4MEf7pb2U43PhRkbqujtWncvvBLRBeiAOxLEfDCr79ledu15d2VdWqbe
+	 XLYGrSD/HG8Ixuw9hJpF9oRy6rOY++Veh6mhtJ/g=
+Date: Tue, 08 Dec 2026 21:44:21 -0800
 To: mm-commits@vger.kernel.org,youngjun.park@lge.com,yosry@kernel.org,
 	vbabka@kernel.org,usamaarif642@gmail.com,surenb@google.com,
 	stable@vger.kernel.org,shikemeng@huaweicloud.com,ryncsn@gmail.com,
 	rppt@kernel.org,nphamcs@gmail.com,neil@brown.name,mt4022@columbia.edu,
-	mhocko@suse.com,mason@kernel.org,ljs@kernel.org,liam@infradead.org,
-	kasong@tencent.com,hch@lst.de,hannes@cmpxchg.org,hanchuanhua@oppo.com,
+	mhocko@suse.com,ljs@kernel.org,liam@infradead.org,kasong@tencent.com,
+	josef@toxicpanda.com,hch@lst.de,hannes@cmpxchg.org,hanchuanhua@oppo.com,
 	david@kernel.org,chrisl@kernel.org,chengming.zhou@linux.dev,
-	baoquan.he@linux.dev,baohua@kernel.org,josef@toxicpanda.com,
+	baoquan.he@linux.dev,baohua@kernel.org,mason@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261104-swap-fixes-v2-1-204be064be5b@tencent.com>
-References: <20261104-swap-fixes-v2-1-204be064be5b@tencent.com>
-Subject: [merged mm-stable] mm-zswap-drop-the-stale-zswap-entry-of-a-zero-folio.patch removed from -mm tree
-Message-Id: <20261209054420.D5B401F00936@smtp.kernel.org>
+In-Reply-To: <20261104-swap-fixes-v2-2-204be064be5b@tencent.com>
+References: <20261104-swap-fixes-v2-2-204be064be5b@tencent.com>
+Subject: [merged mm-stable] mm-swap-fix-large-swap-in-across-swap-file-extents.patch removed from -mm tree
+Message-Id: <20261209054422.0A6B71F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -62,92 +62,66 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/zswap: drop the stale zswap entry of a zero folio
+     Subject: mm, swap: fix large swap-in across swap file extents
 has been removed from the -mm tree.  Its filename was
-     mm-zswap-drop-the-stale-zswap-entry-of-a-zero-folio.patch
+     mm-swap-fix-large-swap-in-across-swap-file-extents.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Josef Bacik <josef@toxicpanda.com>
-Subject: mm/zswap: drop the stale zswap entry of a zero folio
-Date: Wed, 04 Nov 2026 00:18:14 +0800
+From: Chris Mason <mason@kernel.org>
+Subject: mm, swap: fix large swap-in across swap file extents
+Date: Wed, 04 Nov 2026 00:18:15 +0800
 
-Patch series "mm/swap, zswap: fix stale zswap data and swap-in bugs", v2.
+A page fault can give an unprivileged process blocks of other users'
+files instead of its own swapped-out data. This affects systems with a
+swap file on a synchronous block device, such as brd or zram. For an
+anonymous mapping it also takes a huge page size below the PMD size
+(mTHP), such as 64 KiB, that is enabled for anonymous memory.
 
-There are some bug fixes found by AI and collected by David, mostly
-originally from Anthropic.  After filtering and dropping a few that are
-already being patched up by the community [1] [2], these are the 3 we
-kept.  The accounting fix is in two patches now, the second one from
-Johannes to cover asynchronous devices too.
+A swap area is divided into slots of one page each. A swap file is a
+regular file, so adjacent swap slots can lie in two extents, far apart
+on disk. A folio is read from swap with a single bio that starts at the
+sector of the folio's first slot. So all slots of a large folio must be
+contiguous on disk.
 
-Patches 1 and 2 are marked for stable, they affect v6.12 and later.
-Patches 3 and 4 only affect v7.3 and later, so they are not marked for
-stable.
+The swap allocator knows this: it only hands out a run of slots for a
+large folio if the swap area is a block device (SWP_BLKDEV).
 
-The zswap bug in patch 1 can return stale data instead of the zeroes that
-were written, so it is data corruption and seems critical.  The extent
-fix in patch 2 is more urgent than it might look, as it can also read in
-unexpected data, but the setup could be really rare.
+The swap-in path does not. On a synchronous device (SWP_SYNCHRONOUS_IO),
+one that always completes I/O in the submitter's context, do_swap_page()
+can read several swapped-out pages as one large folio (a large swap-in).
+thp_swapin_suitable_orders() makes that decision, and looks only at the
+swap offsets (the slot numbers) in the page table.
 
-For the extent fix, in the long term we might actually want to detect
-extent contiguity and allow mTHP swap-in for single-extent swap files.
-We already disable mTHP allocation for swap files, so the current fix is
-trivial. It seems the most minimal and correct one for now.
-Optimization and cleanups can come later.
+Pages that were swapped out one at a time can end up in consecutive,
+aligned slots, and are then read as one large folio. If the extent of
+the first slot ends inside that folio, the rest of the folio is filled
+from the blocks that follow the extent on disk. These blocks can belong
+to other files.
 
-Patch 3 gives up readahead batching for synchronous devices, as its
-changelog says; that only affects the MADV_WILLNEED and swapoff walks, the
-fault path never batched.
+Reproduced with a fragmented swap file on brd and 64 KiB folios enabled.
+After single pages were swapped out, a fault returned blocks of a
+root-owned file with mode 0600.
 
+Fix this by allowing a large swap-in only when SWP_BLKDEV is set.
 
-This patch (of 4):
+Known gaps:
+- A swap file on zram, brd, pmem or btt is now read one page at a time,
+  even where its slots lie in one extent. Its swpin counters in
+  /sys/kernel/mm/transparent_hugepage/hugepages-*/stats stay at 0.
+- There could be devices with SWP_SYNCHRONOUS_IO but not
+  SWP_BLKDEV, so the new check would have to let that device pass.
 
-A folio can stay in the swap cache after zswap_store() has stored it,
-when a swapin fault gets a reference on it before reclaim can remove it.
-do_swap_page() maps an exclusive folio writable and, for a read fault,
-keeps it in the swap cache, so it can be modified and swapped out again
-to the same slot. zswap_store() handles this, it replaces the old entry,
-or drops it if the store fails or zswap got disabled, "otherwise,
-writeback could overwrite the new data in the swapfile".
-
-swap_writeout() does not get as far as zswap_store() if the folio is
-zero-filled now. It only sets the zero flag of the slot, and the zswap
-entry with the previous contents stays in the tree and on the LRU:
-
-  reclaim            fault              zswap shrinker
-  zswap_store(D1)
-                     swap cache hit,
-                     map, write zeroes
-  swap_writeout()
-    zero flag set
-  folio reclaimed
-                                        zswap_writeback_entry()
-                                          swap_cache_alloc_folio()
-                                          decompress D1, uptodate
-                     swap cache hit:
-                     maps D1
-
-Swapin looks at the zero flag first, but only when it has to read the
-folio. The folio that zswap writeback leaves in the swap cache is up to
-date as far as anybody can tell, so the process gets its old data back
-instead of the zeroes it has written, until that folio is reclaimed.
-
-Invalidate the zswap entries in the zero-filled case as well. The folio
-is locked and in the swap cache, which keeps zswap writeback away.
-
-[kasong@tencent.com: fix zswap_invalidate() arguments]
-Link: https://lore.kernel.org/20261104-swap-fixes-v2-0-204be064be5b@tencent.com
-Link: https://patch.msgid.link/20261104-swap-fixes-v2-1-204be064be5b@tencent.com
-Fixes: 0ca0c24e3211 ("mm: store zero pages to be swapped out in a bitmap")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+[kasong@tencent.com: simplify the note about the unmerged xswap patch]
+Link: https://patch.msgid.link/20261104-swap-fixes-v2-2-204be064be5b@tencent.com
+Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io devices")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
 Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-Reviewed-by: Yosry Ahmed <yosry@kernel.org>
 Cc: Chris Li <chrisl@kernel.org>
 Cc: Kemeng Shi <shikemeng@huaweicloud.com>
 Cc: Baoquan He <baoquan.he@linux.dev>
@@ -155,6 +129,8 @@ Cc: Barry Song <baohua@kernel.org>
 Cc: Youngjun Park <youngjun.park@lge.com>
 Cc: Usama Arif <usamaarif642@gmail.com>
 Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Cc: Yosry Ahmed <yosry@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
@@ -165,36 +141,92 @@ Cc: Chuanhua Han <hanchuanhua@oppo.com>
 Cc: Mani Tofigh <mt4022@columbia.edu>
 Cc: NeilBrown <neil@brown.name>
 Cc: Christoph Hellwig <hch@lst.de>
-Cc: Chris Mason <mason@kernel.org>
+Cc: Josef Bacik <josef@toxicpanda.com>
 Cc: Kairui Song <ryncsn@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/page_io.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ mm/memory.c |   16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
---- a/mm/page_io.c~mm-zswap-drop-the-stale-zswap-entry-of-a-zero-folio
-+++ a/mm/page_io.c
-@@ -224,7 +224,17 @@ int swap_writeout(struct swap_io_ctx *ct
- 	 * acquired internally by swap_zeromap_folio_set/clear.
- 	 */
- 	if (is_folio_zero_filled(folio)) {
-+		swp_entry_t entry = folio->swap;
-+
- 		swap_zeromap_folio_set(folio);
-+
-+		/*
-+		 * The folio may have been stored in zswap before and dirtied
-+		 * again while it stayed in the swap cache. Drop the old copy,
-+		 * or zswap writeback would bring it back into the swap cache.
-+		 */
-+		zswap_invalidate(swp_type(entry), swp_offset(entry),
-+				 folio_nr_pages(folio));
- 		goto out_unlock;
- 	}
+--- a/mm/memory.c~mm-swap-fix-large-swap-in-across-swap-file-extents
++++ a/mm/memory.c
+@@ -4892,7 +4892,8 @@ static inline unsigned long thp_swap_sui
+ 	return orders;
+ }
  
+-static unsigned long thp_swapin_suitable_orders(struct vm_fault *vmf)
++static unsigned long thp_swapin_suitable_orders(struct swap_info_struct *si,
++						struct vm_fault *vmf)
+ {
+ 	struct vm_area_struct *vma = vmf->vma;
+ 	unsigned long orders;
+@@ -4917,6 +4918,14 @@ static unsigned long thp_swapin_suitable
+ 	if (!zswap_never_enabled())
+ 		return 0;
+ 
++	/*
++	 * Neighbouring slots of a swap file can lie in two extents, and a folio
++	 * is read with one bio. The flag is set in swapon() and stays, so the
++	 * race is benign.
++	 */
++	if (!data_race(si->flags & SWP_BLKDEV))
++		return 0;
++
+ 	entry = softleaf_from_pte(vmf->orig_pte);
+ 	/*
+ 	 * Get a list of all the (large) orders below PMD_ORDER that are enabled
+@@ -4953,7 +4962,8 @@ static unsigned long thp_swapin_suitable
+ 	return orders;
+ }
+ #else /* !CONFIG_TRANSPARENT_HUGEPAGE */
+-static unsigned long thp_swapin_suitable_orders(struct vm_fault *vmf)
++static unsigned long thp_swapin_suitable_orders(struct swap_info_struct *si,
++						struct vm_fault *vmf)
+ {
+ 	return 0;
+ }
+@@ -5094,7 +5104,7 @@ vm_fault_t do_swap_page(struct vm_fault
+ 		/* Swapin bypasses readahead for SWP_SYNCHRONOUS_IO devices and zswap */
+ 		if (swap_entry_synchronous(si, entry))
+ 			folio = swapin_sync(entry, GFP_HIGHUSER_MOVABLE,
+-					    thp_swapin_suitable_orders(vmf) | BIT(0),
++					    thp_swapin_suitable_orders(si, vmf) | BIT(0),
+ 					    vmf, NULL, 0);
+ 		else
+ 			folio = swapin_readahead(entry, GFP_HIGHUSER_MOVABLE, vmf);
 _
 
-Patches currently in -mm which might be from josef@toxicpanda.com are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-hugetlb-keep-surplus-folios-when-the-pool-shrinks.patch
+hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
+mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
+mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
+mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-filemap-update-the-folio-order-range-atomically.patch
+mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
+mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
+mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
+mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
+mm-list_lru-fix-xarray-node-leak-at-destroy.patch
+mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
 
