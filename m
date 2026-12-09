@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796775884;
-	b=dOwcMTxkicGAST1VFFBfHliY9/Vn20i26mLrpBJXMAj/jxHdIPHiGhca76gq2ld8gsyX
-	 RvJIYMhye8/pFOIw1x/AyJ8kPw7O3ZpYBFvi4PgkxNZMERgZcNdPxZKsdhBoxa6dpRH4S
-	 j+e3rQyaFt2Hr9x9WP60+VL+6uhO2akOWxuequX3TxyWwLI3FtW1MIQTI/61RLJoysUKn
-	 mMM+VaX9ldvoae7m1BPOKsv9R1YNzHhGScaAk+8a9lDfIjKvLDX6N1R2G1sPjR2dBCJ8X
-	 LrUth6/9Me8BqOeFdYOOWjRDljOZVtMZgtKUPFPjTJd83N20PF9u1r4DAqMT9lq9tJA==
+	t=1796776646;
+	b=CccA1lWvwHQBUCanICA2Y8WXjTCQZjDJqsFbWE0zYs2U03NOzU6cmocZrJz7jguH0oz0
+	 9MfxoKCfSB9jOlqdR7NIysAzAmxMzemGAes4UeCSdVlsuwUxTBmEVbVxY2Ogu5eyYnK/j
+	 Vrz/XXf+ydccgDB+RsRcE45j1NJDcGagkmOjo/KWUJx6djvZPbbdxh2cLpDxsZ3XfQjq1
+	 cxW+vouCVvS+xgAcH1o80WMNYUMfZRibLw9KZxL/Q4mR/UEb/DxImvJflrf2PxANNyMu3
+	 +uPgTcvMugu0Ux8fomHi5ns9HWQ3nDB0QgRGkb+JOEn5PoBUD9P44+uZyGQ5B/F9O3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796775884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796776646;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=vyhxoMiWVqToxRvFB6jF01wPaBffrmEAc21FvZRPnMg=;
-	b=fqRcZvTWXhvqYMBAlKQItZ8aUD0toqOPKJPxohCZnlHLQ64urD4lzKUzwjKE/gh/KxEH
-	 gXBSQ/z+y7ahkz0K5sQCYWaN6B/cHZCJyGJ8raxM4o+ov03Zx53n0pa9mTcw71GLGxkP+
-	 1aJPT2KK5NwhT35U5JDQKEHZuKUB1JV8/DB8BO6aZUB5qDU64sU0P+pgB6oTIwPZyl0Hj
-	 4WmjsQh/m31OE9c9hZuWpafynjgxw0jpFe07BLLZlYqw8BRciA87M9dav2U58b4uh4pFA
-	 tXoc4Ww5Z1zIr/q9/lrqbpLjk2HlGr8c9g4XoFHi1YtPHy3IRUA64iaE26025W05QJg==
+	bh=cZcetKcU2+jjQqZ2GKSFU2qSFyQPZx/nS+asW4YXPZw=;
+	b=TCZcduj5kcpDEqKOZMYZzdtbqQUdoMqaIBGsGd92o7JsfNvSZMs/KpgXcjeQlQXou2K8
+	 oGDclVl1RXvW9P2/KK20GaVrXQS+67caFbEz/maultyk1136iq5qM91UMgWR1TXCTJLLc
+	 Le8JDoMLa9/01NjOUXVyP5EPpmKujdyvUanEEeinYSr4d7H+LL/s6IVy51A5zO1UBCQwd
+	 cXeix90h6Q4p0lc3ETaRrX0rQBzlT15RIMQxoN9FRaMB7rlgLJc6ekKRDLI26dBCsdvVY
+	 BKJy1QOGGKzXBEJeM3k1IIA0WgEz/O9dRwDF8E3eepYIvcVK1pOoZ5hhrxYq1UbkSiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uZ5G7PKl;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zmjDumSt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BD7606A330
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 00:24:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBC8606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 00:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uZ5G7PKl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 489F31F0092B;
-	Wed,  9 Dec 2026 00:24:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zmjDumSt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12E3C1F0092B;
+	Wed,  9 Dec 2026 00:37:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796775883;
-	bh=vyhxoMiWVqToxRvFB6jF01wPaBffrmEAc21FvZRPnMg=;
+	d=linux-foundation.org; s=korg; t=1796776646;
+	bh=cZcetKcU2+jjQqZ2GKSFU2qSFyQPZx/nS+asW4YXPZw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=uZ5G7PKlDOAN/EiYdf5D+gKUhiury+HIgz2/dvswmi8hgNtilJq/xJKUZZoiVCqMc
-	 hduAdfz1nbDh5tFNxqa+Iq5sN1yICCj/EwmuKVG3KLa+8F2LlmMq2NeB9qMsm/0TeN
-	 RLbUyaS2///I3vWf12ipRm9Kl/xSkdJvZ64jjAUc=
-Date: Tue, 08 Dec 2026 16:24:42 -0800
-To: mm-commits@vger.kernel.org,wuqiang.matt@bytedance.com,mhiramat@kernel.org,
-	baijiaju1990@gmail.com,hanguidong02@gmail.com,akpm@linux-foundation.org
+	b=zmjDumStsl/voAE5z30gmw4osHgTvoYM+7E/Bjlq3RJBneI9Y3Qfaa/NrQAY60Inm
+	 YYSdasDHNbtRcku53dHGJOoZRlfdCW+5uPP3XVqpExql7THSxo5ce5h+tsOCSp4gaH
+	 BcM2VuCo/c+rmbN56u62NPlQukxfyHureXQPAebc=
+Date: Tue, 08 Dec 2026 16:37:25 -0800
+To: mm-commits@vger.kernel.org,osalvador@suse.de,muchun.song@linux.dev,
+	david@kernel.org,lienze@kylinos.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261128124922.3900189-1-hanguidong02@gmail.com>
-References: <20261128124922.3900189-1-hanguidong02@gmail.com>
-Subject: + objpool-fix-missing-acquire-when-reading-slot-last.patch added to mm-nonmm-unstable branch
-Message-Id: <20261209002443.489F31F0092B@smtp.kernel.org>
+In-Reply-To: <20261128133954.87349-1-enze.li@linux.dev>
+References: <20261128133954.87349-1-enze.li@linux.dev>
+Subject: + mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch added to mm-new branch
+Message-Id: <20261209003726.12E3C1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,15 +55,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: objpool: fix missing acquire when reading slot->last
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     objpool-fix-missing-acquire-when-reading-slot-last.patch
+     Subject: mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
+has been added to the -mm mm-new branch.  Its filename is
+     mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/objpool-fix-missing-acquire-when-reading-slot-last.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch
 
-This patch will later appear in the mm-nonmm-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -78,80 +89,90 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Gui-Dong Han <hanguidong02@gmail.com>
-Subject: objpool: fix missing acquire when reading slot->last
-Date: Sat, 28 Nov 2026 20:49:22 +0800
+From: Enze Li <lienze@kylinos.cn>
+Subject: mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
+Date: Sat, 28 Nov 2026 21:39:54 +0800
 
-__objpool_try_add_slot() writes slot->entries[idx] and publishes it with
-smp_store_release(&slot->last, tail + 1).  __objpool_try_get_slot() checks
-slot->last with plain READ_ONCE() before loading slot->entries[idx].
+Every other place that accounts a new huge page already calls
+account_new_hugetlb_folio(), and add_hugetlb_folio() was the odd one out,
+still open-coding the same two increments.  Swap it over.
 
-Because idx is derived from head rather than slot->last, there is no
-address dependency to order the entry load after the slot->last checks. 
-On weakly ordered architectures, the entry load can be reordered after
-smp_load_acquire(&slot->head) but before the slot->last checks, reading a
-stale entry from the previous ring cycle:
+No functional change intended.
 
-  // Initially: head == last == k, entries[idx] holds old_obj
-
-  CPU 0                         CPU 1
-  -----                         -----
-  // __objpool_try_add_slot()   // __objpool_try_get_slot()
-                                head = smp_load_acquire(&slot->head);
-                                // reordered before slot->last checks:
-                                obj = READ_ONCE(slot->entries[idx]);
-                                  // reads old_obj
-  WRITE_ONCE(slot->entries[idx], new_obj);
-  smp_store_release(&slot->last, k + 1);
-                                while (head != READ_ONCE(slot->last))
-                                  // sees k + 1
-                                if (READ_ONCE(slot->last) - head - 1
-                                    >= pool->nr_objs)
-                                  // sees k + 1
-                                try_cmpxchg_release(&slot->head,
-                                                    &head, k + 1);
-                                return obj;
-
-CPU 1 then returns old_obj while new_obj is lost.
-
-I reproduced it on ARM64 (Apple M5 Pro via QEMU HVF with -cpu host,
-running Ubuntu 26.04.1 LTS, kernel 7.0.0-43-generic).  Using a 2-CPU
-ping-pong test module (2 pre-allocated objects cycled between CPU 0 push
-and CPU 1 pop, checking whether the popped pointer matches the expected
-object for each round), the unpatched code returned a stale object (2/5
-runs failed within 200M iterations, 3/3 within 1B).  With
-smp_load_acquire(), 1x200M + 2x1B runs all passed.
-
-Use smp_load_acquire(&slot->last) in the range check to pair with
-smp_store_release(&slot->last, ...). The initial loop condition can
-remain READ_ONCE().
-
-Link: https://patch.msgid.link/20261128124922.3900189-1-hanguidong02@gmail.com
-Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPMC")
-Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
+Link: https://patch.msgid.link/20261128133954.87349-1-enze.li@linux.dev
+Signed-off-by: Enze Li <lienze@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Matt Wu <wuqiang.matt@bytedance.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Jia-Ju Bai <baijiaju1990@gmail.com>
+Reviewed-by: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
 
- include/linux/objpool.h |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/hugetlb.c |   32 ++++++++++++++------------------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
 
---- a/include/linux/objpool.h~objpool-fix-missing-acquire-when-reading-slot-last
-+++ a/include/linux/objpool.h
-@@ -144,7 +144,8 @@ static inline void *__objpool_try_get_sl
- 		 * that is equivalent to 'last - head - 1 < nr_objs' as
- 		 * 'last' and 'head' are both unsigned int32
- 		 */
--		if (READ_ONCE(slot->last) - head - 1 >= pool->nr_objs) {
-+		/* pair with smp_store_release() in __objpool_try_add_slot() */
-+		if (smp_load_acquire(&slot->last) - head - 1 >= pool->nr_objs) {
- 			head = READ_ONCE(slot->head);
- 			continue;
- 		}
+--- a/mm/hugetlb.c~mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio
++++ a/mm/hugetlb.c
+@@ -1251,6 +1251,19 @@ bool __vma_private_lock(struct vm_area_s
+ 		is_vma_resv_set(vma, HPAGE_RESV_OWNER);
+ }
+ 
++static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio)
++{
++	const int nid = folio_nid(folio);
++
++	lockdep_assert_held(&hugetlb_lock);
++	h->nr_huge_pages++;
++	h->nr_huge_pages_node[nid]++;
++	if (folio_test_hugetlb_temporary(folio)) {
++		h->temporary_huge_pages++;
++		h->temporary_huge_pages_node[nid]++;
++	}
++}
++
+ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
+ {
+ 	VM_WARN_ON_ONCE_VMA(!vma_is_hugetlb(vma), vma);
+@@ -1532,8 +1545,7 @@ void add_hugetlb_folio(struct hstate *h,
+ 				BIT(HPG_cma)), folio);
+ 
+ 	INIT_LIST_HEAD(&folio->lru);
+-	h->nr_huge_pages++;
+-	h->nr_huge_pages_node[nid]++;
++	account_new_hugetlb_folio(h, folio);
+ 
+ 	if (adjust_surplus) {
+ 		h->surplus_huge_pages++;
+@@ -1902,22 +1914,6 @@ void free_huge_folio(struct folio *folio
+ 		kfree(spool);
+ }
+ 
+-/*
+- * Must be called with the hugetlb lock held
+- */
+-static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio)
+-{
+-	const int nid = folio_nid(folio);
+-
+-	lockdep_assert_held(&hugetlb_lock);
+-	h->nr_huge_pages++;
+-	h->nr_huge_pages_node[nid]++;
+-	if (folio_test_hugetlb_temporary(folio)) {
+-		h->temporary_huge_pages++;
+-		h->temporary_huge_pages_node[nid]++;
+-	}
+-}
+-
+ void init_new_hugetlb_folio(struct folio *folio)
+ {
+ 	__folio_set_hugetlb(folio);
 _
 
-Patches currently in -mm which might be from hanguidong02@gmail.com are
+Patches currently in -mm which might be from lienze@kylinos.cn are
 
-objpool-fix-missing-acquire-when-reading-slot-last.patch
+docs-hugetlbpagerst-clarify-hugepages_total-in-hugetlbpagerst.patch
+mm-hugetlb-drop-unused-mm-parameter-from-unmap_ref_private.patch
+mm-hugetlb_cma-remove-two-unused-include-files.patch
+mm-damon-core-use-list_nextprev_entry-in-damon_nextprev_region.patch
+docs-mm-damon-design-replace-same-to-with-same-as.patch
+selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
+mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch
 
