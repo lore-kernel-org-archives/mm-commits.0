@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795055;
-	b=vDgH0DRnmpICU7DZ4hx3QjUlZZf9piBujPavobCnRAWAnn9cCtLiSxcCxTU2Wb7lFmxY
-	 ZEknqX0d5iKWyu5PrSfAaFwC/7cG2a/ZPTd2UzgsMAboC6l+ZigVfommZK1Fvb80BVF9G
-	 7kA1LlXl46UH4ifHJa24sQZXNkjMsdcRRVVLErLFoPqb01JTT9gofYCgxNUoZUaWjLnUn
-	 TIELvJcp6hgi92swqu/nl1RmhcXEpDkQugoMTetbIgrfJF/iIwWANHvYBXkb+YzGcisT1
-	 daqdH14E+gla0rN8bajFIX6eVfZr9AxNRWwdzODEVqxuU5pkIw7BnowX1UWQkcFHMvw==
+	t=1796795056;
+	b=sd5ycbw0C/eV+tFKXKrHwhs3g4QoYyoC//02/GEAGi5Fl9l5fmlQIa7OeTa01haHsPgQ
+	 UVgloh/5hUZw00GkUOi6fSHn4kSDjJnOXgp7LuGTCgXslGMgEdPuytcmQuSW+js1tvxaw
+	 b98HzA5OeFrDu2N0YyiFZ839Efgg2tOpzJZpLNfD5rRM7sM4SuzrH97q8zk6MnJSadY+L
+	 24Nob+JT8Zzt/l24Ku3A8hZIe0F6oJmr/DohA30i58wxGzW0vA9BM33LedBiBSCRFRi64
+	 o9E/kFqLPgBy37KX1robuDdkhCAE1UFE8eRHLqcZVnc4Tl3oO/5tj9HQxAbcyorQB7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795056;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=z8jwWvOf+HM/y1VfRsGJz9l1+yHePGQ2ZKy/K7yTNPE=;
-	b=XEkdwdpYdjQSQJiHGBO6XzCgew/usyn5BaP+/dltpZtUuFaLX6o89awSpLAo+aeZOAQo
-	 UKTi/e/d1bAdJkGLtnpW8dd+FFygQV4cJjm3tyI8GFeEkyzBb/fBRC6i9AhLSj4lBzkdQ
-	 KNTfp1RHZ+u0uTD6QHISyro1IfI4EVOo82YAFXaN3T3SK22ioTQEDqIDtWWDKh0dLg/zs
-	 XE4jsYHcdmSPucFSBFW1zVjNwQsZa6l5aV/zYydisd5N7aezCp9H65OoNxGH+m3xH7Znv
-	 1FSN9Z2XvqY10rwiJHt54xHDaoQl0mNv5pNKkj3C+qdAfWmEmNbKH3niZZ/PEIXdyxw==
+	bh=AmLB9dmWRxmPZLUu9lCawemBzLNq5t3MWMcmttcNr68=;
+	b=1EuT9OWzFj0o2aztMuGjLuuHwwUXsP4CTFHg6p98xlgu8wFyG5Cod5jJDT4MOFygvUiV
+	 2VIKvNHB+u3b0t/mGDWp0u5oa6EYjIgKM7mcS3JNrG0+Wxmpb3MTLe+wCAOPYmOtjt+Sm
+	 adCvU7rp1+mSwmdRrvuK7p9L9tJYFEBqykYjCDI/ZAetSoUmHRUuJa9jCGPCjaFQaQEgp
+	 /cDieVmmKBTWBciGkhQROr6yGkD4uIwEo1hZlmtLtr43EtZPbPBGUquhLPS9dQjvn9n53
+	 Zs2tl/bMU85JJLXYlXuXLGs6M0+2mTugthVHt5HEG6bybzOozcfhZtS1bbJOI+7BytA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vwa4hfc+;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZNocIH46;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1251606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B73A606A334
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vwa4hfc+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76EDE1F00936;
-	Wed,  9 Dec 2026 05:44:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZNocIH46
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 168831F00936;
+	Wed,  9 Dec 2026 05:44:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795054;
-	bh=z8jwWvOf+HM/y1VfRsGJz9l1+yHePGQ2ZKy/K7yTNPE=;
+	d=linux-foundation.org; s=korg; t=1796795056;
+	bh=AmLB9dmWRxmPZLUu9lCawemBzLNq5t3MWMcmttcNr68=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=vwa4hfc+rwf/leCNFA8ncrYS5eyrCdCZ1fSGatZK3JSeR4xVbrGVxFb3Izi1KLUld
-	 DXZnsSdeHQJBidnyNUZaNW1Z60DX4gnGLuaR+CdSi8Gjnu+BsWwZn649u4vqH9I8R+
-	 BFfOXC+6gAnDeu+4ojEtSCcP15VmL1dKbgIEIxGw=
-Date: Tue, 08 Dec 2026 21:44:14 -0800
+	b=ZNocIH46xXMdJZuwiKLA0fyaXdrpf3OWU80Ne9reAnbJKD2VXuYavqk6bGAao+BHD
+	 AvsboLXAhXwxCUnqDJGn/Ho0WaG+SI9yWeESspnUbzKz/devFM1bCJKvxaJDApvMpa
+	 ko6jk56ucPPvJkndO1qzch1tAYjo529lr2fh0PPI=
+Date: Tue, 08 Dec 2026 21:44:15 -0800
 To: mm-commits@vger.kernel.org,zhangyili01@baidu.com,rppt@kernel.org,
 	qi.zheng@linux.dev,osalvador@suse.de,osalvador@kernel.org,
 	lance.yang@linux.dev,kas@kernel.org,jthoughton@google.com,david@kernel.org,
 	chenhuacai@kernel.org,akpm@linux-foundation.org,muchun.song@linux.dev
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107022756.77731-11-songmuchun@bytedance.com>
-References: <20261107022756.77731-11-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb_vmemmap-make-vmemmap-optimization-folio-oriented.patch removed from -mm tree
-Message-Id: <20261209054414.76EDE1F00936@smtp.kernel.org>
+In-Reply-To: <20261107022756.77731-12-songmuchun@bytedance.com>
+References: <20261107022756.77731-12-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-hugetlb_vmemmap-make-vmemmap-restoration-folio-oriented.patch removed from -mm tree
+Message-Id: <20261209054416.168831F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,31 +57,31 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: hugetlb_vmemmap: make vmemmap optimization folio-oriented
+     Subject: mm: hugetlb_vmemmap: make vmemmap restoration folio-oriented
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_vmemmap-make-vmemmap-optimization-folio-oriented.patch
+     mm-hugetlb_vmemmap-make-vmemmap-restoration-folio-oriented.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Muchun Song <muchun.song@linux.dev>
-Subject: mm: hugetlb_vmemmap: make vmemmap optimization folio-oriented
-Date: Sat, 07 Nov 2026 10:27:53 +0800
+Subject: mm: hugetlb_vmemmap: make vmemmap restoration folio-oriented
+Date: Sat, 07 Nov 2026 10:27:54 +0800
 
-Vmemmap optimization operates on one folio at a time, but the current
-interface exposes a raw address range and requires the HugeTLB caller to
-prepare part of the operation.  This splits the common mechanism across
-layers and obscures its natural unit of work.
+Like optimization, vmemmap restoration operates on one folio at a time,
+but the current interface exposes a raw address range and requires the
+HugeTLB caller to prepare part of the operation.  This splits the common
+mechanism across layers and obscures its natural unit of work.
 
-Make the folio the unit of vmemmap optimization and move the common
+Make the folio the unit of vmemmap restoration and move the common
 mechanics behind a folio-oriented interface.  This keeps HugeTLB-specific
-eligibility and state in the caller while making the remapping code
-applicable to any eligible folio.
+eligibility and state in the caller and gives both directions of HVO
+consistent folio-level interfaces.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261107022756.77731-11-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261107022756.77731-12-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <muchun.song@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
@@ -96,120 +96,78 @@ Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
 Cc: Huacai Chen <chenhuacai@kernel.org>
 
- mm/hugetlb_vmemmap.c |   68 +++++++++++++++++++----------------------
- 1 file changed, 33 insertions(+), 35 deletions(-)
+ mm/hugetlb_vmemmap.c |   37 +++++++++++++------------------------
+ 1 file changed, 13 insertions(+), 24 deletions(-)
 
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-make-vmemmap-optimization-folio-oriented
+--- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-make-vmemmap-restoration-folio-oriented
 +++ a/mm/hugetlb_vmemmap.c
-@@ -233,6 +233,11 @@ static struct page *vmemmap_dup_page_fro
- 	return dst;
- }
- 
-+static inline unsigned long folio_vmemmap_size(const struct folio *folio)
-+{
-+	return folio_nr_pages(folio) * sizeof(struct page);
-+}
-+
- static inline struct page *folio_vmemmap_shared_tail_page(const struct folio *folio)
- {
- 	return vmemmap_shared_tail_page(folio_order(folio), folio_zone(folio));
-@@ -302,28 +307,42 @@ static int vmemmap_remap_split(unsigned
+@@ -366,21 +366,21 @@ static int vmemmap_optimize_folio(const
  }
  
  /**
-- * vmemmap_remap_free - remap a vmemmap range and collect old backing pages
+- * vmemmap_remap_alloc - remap the vmemmap virtual address range [@start, end)
+- *			 to the page which is from the @vmemmap_pages
+- *			 respectively.
 - * @start:	start address of the vmemmap virtual address range that we want
 - *		to remap.
 - * @end:	end address of the vmemmap virtual address range that we want to
 - *		remap.
-- * @vmemmap_pages: input/output list whose first entry supplies the new backing
-- *		page for @start; replaced backing pages are added to the list for
-- *		the caller to free.
 - * @flags:	modifications to vmemmap_remap_walk flags
-+ * vmemmap_optimize_folio - optimize the vmemmap backing of a folio
-+ * @folio:	folio whose vmemmap pages should be optimized.
-+ * @vmemmap_pages: list holding replacement pages for the remap and displaced
-+ *		backing pages for the caller to free.
++ * vmemmap_restore_folio - restore the vmemmap backing of a folio
++ * @folio:	folio whose vmemmap pages should be restored.
 + * @flags:	vmemmap remap control flags passed to vmemmap_remap_walk.
 + *
-+ * Remap @folio's vmemmap so optimizable entries point at the shared tail page
-+ * while non-optimizable entries are copied into replacement pages. Caller is
-+ * responsible for freeing the pages left on the @vmemmap_pages list, even on
-+ * failure.
++ * Remap @folio's vmemmap so optimizable entries are restored from the shared
++ * tail page back to distinct backing pages allocated for @folio, while
++ * non-optimizable entries remain unchanged.
   *
   * Return: %0 on success, negative error code otherwise.
   */
--static int vmemmap_remap_free(unsigned long start, unsigned long end,
-+static int vmemmap_optimize_folio(const struct folio *folio,
- 		struct list_head *vmemmap_pages, unsigned long flags)
+-static int vmemmap_remap_alloc(unsigned long start, unsigned long end,
+-			       unsigned long flags)
++static int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
  {
--	int ret;
+-	int ret, nid = page_to_nid((struct page *)start);
 +	unsigned long start = (unsigned long)folio_page(folio, 0);
 +	unsigned long end = start + folio_vmemmap_size(folio);
-+	gfp_t gfp_mask = GFP_KERNEL | __GFP_NOWARN;
 +	int ret, nid = folio_nid(folio);
+ 	LIST_HEAD(vmemmap_pages);
  	struct vmemmap_remap_walk walk = {
- 		.remap_pte	= vmemmap_optimize_pte,
- 		.vmemmap_pages	= vmemmap_pages,
+ 		.remap_pte	= vmemmap_restore_pte,
+@@ -388,6 +388,7 @@ static int vmemmap_remap_alloc(unsigned
  		.flags		= flags,
  	};
  
-+	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
-+
-+	if (!vmemmap_optimizable_order(folio_order(folio)))
-+		return -EOPNOTSUPP;
-+
-+	ret = alloc_vmemmap_page_list(vmemmap_pages, VMEMMAP_OPTIMIZATION_PAGES,
-+				      nid, gfp_mask);
-+	if (ret)
-+		return ret;
-+
- 	ret = vmemmap_remap_range(start, end, &walk);
- 	if (!ret || !walk.nr_walked)
- 		return ret;
-@@ -490,17 +509,12 @@ static int __hugetlb_vmemmap_optimize_fo
- 					    struct list_head *vmemmap_pages,
- 					    unsigned long flags)
++	start += VMEMMAP_OPTIMIZATION_SIZE;
+ 	ret = alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / PAGE_SIZE,
+ 				      nid, GFP_KERNEL);
+ 	if (ret)
+@@ -407,7 +408,6 @@ static int __hugetlb_vmemmap_restore_fol
+ 					   struct folio *folio, unsigned long flags)
  {
+ 	int ret;
 -	unsigned long vmemmap_start, vmemmap_end;
--	gfp_t gfp_mask = GFP_KERNEL | __GFP_NOWARN;
--	int nid, ret = 0;
-+	int ret;
  
  	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
--	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
+ 	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
+@@ -415,18 +415,7 @@ static int __hugetlb_vmemmap_restore_fol
+ 	if (!folio_test_hugetlb_vmemmap_optimized(folio))
+ 		return 0;
  
- 	if (!vmemmap_should_optimize_folio(h, folio))
--		return ret;
--
--	nid = folio_nid(folio);
-+		return 0;
- 
- 	/*
- 	 * Very Subtle
-@@ -514,23 +528,7 @@ static int __hugetlb_vmemmap_optimize_fo
- 	 * the TLB and clear the flag below.
- 	 */
- 	folio_set_hugetlb_vmemmap_optimized(folio);
--
--	ret = alloc_vmemmap_page_list(vmemmap_pages, VMEMMAP_OPTIMIZATION_PAGES,
--				      nid, gfp_mask);
--	if (ret)
--		goto out;
--
 -	vmemmap_start	= (unsigned long)&folio->page;
 -	vmemmap_end	= vmemmap_start + hugetlb_vmemmap_size(h);
 -
+-	vmemmap_start	+= VMEMMAP_OPTIMIZATION_SIZE;
+-
 -	/*
--	 * Remap the vmemmap virtual address range [@vmemmap_start, @vmemmap_end).
--	 * Add pages previously mapping the range to vmemmap_pages list so that
--	 * they can be freed by the caller.
+-	 * The pages which the vmemmap virtual address range [@vmemmap_start,
+-	 * @vmemmap_end) are mapped to are freed to the buddy allocator.
+-	 * When a HugeTLB page is freed to the buddy allocator, previously
+-	 * discarded vmemmap pages must be allocated and remapping.
 -	 */
--	ret = vmemmap_remap_free(vmemmap_start, vmemmap_end,
--				 vmemmap_pages, flags);
--out:
-+	ret = vmemmap_optimize_folio(folio, vmemmap_pages, flags);
- 	if (ret)
+-	ret = vmemmap_remap_alloc(vmemmap_start, vmemmap_end, flags);
++	ret = vmemmap_restore_folio(folio, flags);
+ 	if (!ret)
  		folio_clear_hugetlb_vmemmap_optimized(folio);
  
 _
