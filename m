@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795108;
-	b=ufbeDdkactCBudjl1klIP+dOwBSjiOlfdimHRVsmrnRrWDZyQn1o8ZVD5c8nIYH2xJh2
-	 SgQ7BQTDBlbUKmmtKCTeXlRg2NUhr8fOxsNg/BgCsbOibPK37o+ejsiTiOHW/2D+4pv5y
-	 sdmwAewB/oWus9wdWBGV8WyI81heTiCTiwgo1ipleKdprSoeC/C8iGAk/IR5V9aIonEiV
-	 AQg5+7Oh5e1y/SoM5gs02rGdvpuwuKpkuAzFmG3uwbJSTFBLt2qfaHgbikKfwqcsYtuRe
-	 fIlTOsTcvEo9Jn3WtCLBXUZluPgHj7byEiGvZOlMPLmFTSiHoD0+BSCnPvIFfyuzZBw==
+	t=1796795109;
+	b=C5Y0OGWbtNpY+ZJ2NGKnk5kfVQWlayN1loDkAvwxjGU43GLTHPc4etShFwCicvoTGEgu
+	 2Ly7K8cF6R3XGIbNCoFPdep/XBbkG8keH5Y0hIHOJlnc8KjwTSHX41cqdiPySIe50hvf7
+	 bF3fYPtfwEd46keeLDatIoQgHzHY1q+0iYV4e/gqf4rydb6hDIWshq1TDJ2HBx5/Khiw0
+	 uAZZ/rplSrZNx6QjKwmLD9cQFrxivbxwiHCxv5ina2KmAEI6ULm8ipmrEDNOIp9ML0on/
+	 I0P8zj1pQIvHcjBkGdQyjTXCysyJjRWQFJJEK54qgbydJGPEFDqrceku09+JEd8BHxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795109;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7gxoOOKT+ch2z7AUtTsR7Mx6oXQrjY9Sk6RS00cTpJk=;
-	b=4LwC+x5i9BOzTwEE1RPVAxpnCaSpw42rnDNeeVh74NInYC+7wFS8gqDwle1giXkVsRKE
-	 z3iomWmT2S2XX9Gn/amschV8iyGQbdFvs5LIWm4F9fbzAZoxNH40xz6Yj7J7bimptxE/m
-	 sEkP5e1L9JBzP06+pvC00IbuFAM1KgyccAzPTYcXhv4wGfzh3QFVAVtq+HyJItQLLpRPe
-	 Ur5RYd+5cW0L1TgJqLVT3VsAkK8RNMkr+6qi2rYYddCCRcbbOWwdhMTT7K30A6DPX3Sqh
-	 NVB5Ok2XRA7PVyC4xHv9QPLL/Wao7caAHKcHtvU6CqhzuDQxLExjU0yzdx+0t8p9DGA==
+	bh=aKzpCIsYKv/8GXZlcfHS4GKfpLPqK+FbG9Di8aNjBDQ=;
+	b=tH1KMZ2ks38PqAKgsJVEeHE8s///eyNKCX6icUx4x19qb9KiTptUpsUbXPIynSxtwui6
+	 Mrv8LcJVFseUpBF+Hie9zftxrcd1w9pU1na6vlv9ESu3EF2/leni6Yi233hxNfHg2w7TF
+	 qO6EFvD01uYEkWdudOr/EyAfmPgM7EAC36Qn+cXyUyj3Lt/FMzf2vThI/xlmMFHfUSux/
+	 OAGrIHiDpM40thgsOwI+Bi2ZJAizmy/AYSpLRiq8mzyPkUBuNLn2zUJrZLKslWTTm2mwK
+	 EuYIxWkLGTxXLPV1uPhnb5s6VDC6So2MAlBOSM7wtNcP+B6kB2xaa36j0fYG020UP9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dNXkoxfx;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bLiW9j0K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F531606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6254A606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dNXkoxfx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006751F0092B;
-	Wed,  9 Dec 2026 05:45:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bLiW9j0K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3029B1F0092B;
+	Wed,  9 Dec 2026 05:45:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795108;
-	bh=7gxoOOKT+ch2z7AUtTsR7Mx6oXQrjY9Sk6RS00cTpJk=;
+	d=linux-foundation.org; s=korg; t=1796795109;
+	bh=aKzpCIsYKv/8GXZlcfHS4GKfpLPqK+FbG9Di8aNjBDQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=dNXkoxfxgjogN2bGi2nze2trLic3aKJwNDY6ucLJusRMeZzL0NmBPhrsTeiEciJY6
-	 1iptAemMwRATc/P7g+1vnbDoqmEOs6hnwHC0Cet32B2bVMY01rM47/9W8qkCDMcsiX
-	 A2MATNIV35m2yLf71vHzX5XsSAP8RJ4u9/MUkH18=
-Date: Tue, 08 Dec 2026 21:45:07 -0800
+	b=bLiW9j0KJOWfluOtVel46rWiMUOdhR9XUoedKqPDj04O8MxJ9NJhrZ8uOeF72pJ5+
+	 L7pM5ymIsNKvpXNU6Mu87MkijaXqlHxyZZYR6WSmYh369V/WaqlY9Q6hDoqUNqNjz8
+	 2OVyYg9ndHBw76oZqCpWLrYajpda00z68JGrXHxs=
+Date: Tue, 08 Dec 2026 21:45:08 -0800
 To: mm-commits@vger.kernel.org,xueyuan.chen21@gmail.com,will@kernel.org,
 	urezki@gmail.com,ryan.roberts@arm.com,rppt@kernel.org,npiggin@gmail.com,
 	mpe@ellerman.id.au,maddy@linux.ibm.com,leo.yan@arm.com,
@@ -45,10 +45,10 @@ To: mm-commits@vger.kernel.org,xueyuan.chen21@gmail.com,will@kernel.org,
 	anshuman.khandual@arm.com,andrew+kernel@donnellan.id.au,jiangwen6@xiaomi.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107134953.748622-3-jiangwenxiaomi@gmail.com>
-References: <20261107134953.748622-3-jiangwenxiaomi@gmail.com>
-Subject: [merged mm-stable] powerpc-8xx-add-vmap_pte_set_huge.patch removed from -mm tree
-Message-Id: <20261209054508.006751F0092B@smtp.kernel.org>
+In-Reply-To: <20261107134953.748622-4-jiangwenxiaomi@gmail.com>
+References: <20261107134953.748622-4-jiangwenxiaomi@gmail.com>
+Subject: [merged mm-stable] mm-vmalloc-use-vmap_pte_set_huge-vmap_pte_clear_huge-for-pte-level-block-mappings.patch removed from -mm tree
+Message-Id: <20261209054509.3029B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,113 +60,169 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: powerpc/8xx: add vmap_pte_set_huge()
+     Subject: mm/vmalloc: use vmap_pte_set_huge()/vmap_pte_clear_huge() for PTE-level block mappings
 has been removed from the -mm tree.  Its filename was
-     powerpc-8xx-add-vmap_pte_set_huge.patch
+     mm-vmalloc-use-vmap_pte_set_huge-vmap_pte_clear_huge-for-pte-level-block-mappings.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Wen Jiang <jiangwen6@xiaomi.com>
-Subject: powerpc/8xx: add vmap_pte_set_huge()
-Date: Sat, 07 Nov 2026 21:49:45 +0800
+Subject: mm/vmalloc: use vmap_pte_set_huge()/vmap_pte_clear_huge() for PTE-level block mappings
+Date: Sat, 07 Nov 2026 21:49:46 +0800
 
-vmap installs PTE-level block mappings (SZ_16K/SZ_512K on powerpc/8xx)
-by reusing set_huge_pte_at(), a HugeTLB helper gated by
-CONFIG_HUGETLB_PAGE. This makes the feature silently unavailable on
-CONFIG_HUGETLB_PAGE=n kernels and couples mm/vmalloc.c to HugeTLB
-internals it does not otherwise need.
+vmap installs PTE-level block mappings by reusing set_huge_pte_at() and
+huge_ptep_get_and_clear() under #ifdef CONFIG_HUGETLB_PAGE. This makes
+the feature silently unavailable on CONFIG_HUGETLB_PAGE=n kernels and
+couples mm/vmalloc.c to HugeTLB internals it does not otherwise need.
 
-Add vmap_pte_set_huge() to powerpc/8xx, next to the existing
-pmd_clear_huge()/pud_clear_huge() in mm/nohash/8xx.c. It builds the huge
-PTE and writes it into the backing cells directly, without going through
-set_huge_pte_at(), so it does not depend on CONFIG_HUGETLB_PAGE.
+Now that arm64 and powerpc/8xx provide vmap_pte_set_huge() and
+vmap_pte_clear_huge(), add the generic fallbacks next to the existing
+pmd/pud_set_huge() family and convert vmap_pte_range() and
+vunmap_pte_range() to the new helpers. The CONFIG_HUGETLB_PAGE guards
+around the block-mapping paths are dropped, so PTE-level block mappings
+now also work on CONFIG_HUGETLB_PAGE=n kernels, and mm/vmalloc.c no
+longer includes <linux/hugetlb.h>.
 
-No vmap_pte_clear_huge() is needed: 8xx does not implement
-arch_vmap_pte_range_unmap_size(), so the vmap unmap path never takes the
-PTE-clearing branch.
+The fallbacks exist only to keep the build working on architectures
+without PTE-level block mapping support. They are unreachable there:
+the callers only run when arch_vmap_pte_range_map_size() or
+arch_vmap_pte_range_unmap_size() return a size other than PAGE_SIZE,
+which requires an arch implementation. BUILD_BUG() makes that
+explicit rather than silently doing nothing.
 
-In practice PPC_8xx selects HUGETLBFS unconditionally, so
-CONFIG_HUGETLB_PAGE=n does not occur there today; this is a decoupling
-cleanup rather than a new configuration.
-
-There is no caller yet: mm/vmalloc.c is converted later in this series,
-once the generic fallbacks are in place.
-
-Link: https://patch.msgid.link/20261107134953.748622-3-jiangwenxiaomi@gmail.com
+Link: https://patch.msgid.link/20261107134953.748622-4-jiangwenxiaomi@gmail.com
 Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 Tested-by: Leo Yan <leo.yan@arm.com>
 Cc: Catalin Marinas <catalin.marinas@arm.com>
 Cc: Will Deacon <will@kernel.org>
-Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Cc: Barry Song <baohua@kernel.org>
 Cc: Dev Jain <dev.jain@arm.com>
 Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Anshuman Khandual <anshuman.khandual@arm.com>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Xueyuan Chen <xueyuan.chen21@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>
 Cc: Nicholas Piggin <npiggin@gmail.com>
 Cc: Andrew Donnellan <andrew+kernel@donnellan.id.au>
 Cc: Wen Jiang <jiangwenxiaomi@gmail.com>
 
- arch/powerpc/include/asm/nohash/32/pte-8xx.h |    4 ++
- arch/powerpc/mm/nohash/8xx.c                 |   29 +++++++++++++++++
- 2 files changed, 33 insertions(+)
+ include/linux/pgtable.h |   29 +++++++++++++++++++++++++++++
+ mm/vmalloc.c            |   19 ++++++-------------
+ 2 files changed, 35 insertions(+), 13 deletions(-)
 
---- a/arch/powerpc/include/asm/nohash/32/pte-8xx.h~powerpc-8xx-add-vmap_pte_set_huge
-+++ a/arch/powerpc/include/asm/nohash/32/pte-8xx.h
-@@ -235,6 +235,10 @@ static inline pte_t ptep_get(pte_t *ptep
+--- a/include/linux/pgtable.h~mm-vmalloc-use-vmap_pte_set_huge-vmap_pte_clear_huge-for-pte-level-block-mappings
++++ a/include/linux/pgtable.h
+@@ -2228,6 +2228,35 @@ static inline int pmd_free_pte_page(pmd_
  }
- #endif /* CONFIG_PPC_16K_PAGES */
+ #endif	/* CONFIG_HAVE_ARCH_HUGE_VMAP */
  
-+#define __HAVE_ARCH_VMAP_PTE_SET_HUGE
-+void vmap_pte_set_huge(pte_t *ptep, unsigned long addr, phys_addr_t phys,
-+		       pgprot_t prot, unsigned long size);
-+
- #endif
- 
- #endif /* __KERNEL__ */
---- a/arch/powerpc/mm/nohash/8xx.c~powerpc-8xx-add-vmap_pte_set_huge
-+++ a/arch/powerpc/mm/nohash/8xx.c
-@@ -220,3 +220,32 @@ int pmd_clear_huge(pmd_t *pmd)
- {
- 	 return 0;
- }
++/*
++ * PTE-level block mappings for vmap.
++ *
++ * vmap_pte_set_huge() only has to be implemented by architectures whose
++ * arch_vmap_pte_range_map_size() can return a size other than PAGE_SIZE.
++ */
++#ifndef __HAVE_ARCH_VMAP_PTE_SET_HUGE
++static inline void vmap_pte_set_huge(pte_t *ptep, unsigned long addr,
++				     phys_addr_t phys, pgprot_t prot,
++				     unsigned long size)
++{
++	BUILD_BUG();
++}
++#endif
 +
 +/*
-+ * vmap PTE-level block mapping. Sets a present kernel mapping directly,
-+ * so unlike set_huge_pte_at() it needs neither CONFIG_HUGETLB_PAGE nor
-+ * set_pte_filter() (a no-op for non-exec kernel mappings).
++ * Likewise, vmap_pte_clear_huge() only has to be implemented by architectures
++ * whose arch_vmap_pte_range_unmap_size() can return a size other than
++ * PAGE_SIZE.
 + */
-+void vmap_pte_set_huge(pte_t *ptep, unsigned long addr, phys_addr_t phys,
-+		       pgprot_t prot, unsigned long size)
++#ifndef __HAVE_ARCH_VMAP_PTE_CLEAR_HUGE
++static inline pte_t vmap_pte_clear_huge(pte_t *ptep, unsigned long addr,
++					unsigned long size)
 +{
-+	pmd_t *pmdp = pmd_off(&init_mm, addr);
-+	pte_t pte = pfn_pte(PHYS_PFN(phys), prot);
-+	pte_basic_t val;
-+	pte_basic_t *entry = (pte_basic_t *)ptep;
-+	int num, i;
-+
-+	pte = arch_make_huge_pte(pte, ilog2(size), 0);
-+	val = pte_val(pte);
-+
-+	/*
-+	 * Make sure hardware valid bit is not set. We don't do
-+	 * tlb flush for this update.
-+	 */
-+	VM_WARN_ON(pte_hw_valid(*ptep) && !pte_protnone(*ptep));
-+
-+	num = number_of_cells_per_pte(pmdp, val, 1);
-+
-+	for (i = 0; i < num; i++, entry++, val += SZ_4K)
-+		*entry = val;
++	BUILD_BUG();
++	return __pte(0);
 +}
++#endif
++
+ #ifndef __HAVE_ARCH_FLUSH_PMD_TLB_RANGE
+ #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+ /*
+--- a/mm/vmalloc.c~mm-vmalloc-use-vmap_pte_set_huge-vmap_pte_clear_huge-for-pte-level-block-mappings
++++ a/mm/vmalloc.c
+@@ -38,7 +38,6 @@
+ #include <linux/rbtree_augmented.h>
+ #include <linux/overflow.h>
+ #include <linux/pgtable.h>
+-#include <linux/hugetlb.h>
+ #include <linux/sched/mm.h>
+ #include <asm/tlbflush.h>
+ #include <asm/shmparam.h>
+@@ -100,7 +99,7 @@ static int vmap_pte_range(pmd_t *pmd, un
+ 	pte_t *pte;
+ 	u64 pfn;
+ 	struct page *page;
+-	unsigned long size = PAGE_SIZE;
++	unsigned long size;
+ 
+ 	if (WARN_ON_ONCE(!PAGE_ALIGNED(end - addr)))
+ 		return -EINVAL;
+@@ -121,17 +120,12 @@ static int vmap_pte_range(pmd_t *pmd, un
+ 			BUG();
+ 		}
+ 
+-#ifdef CONFIG_HUGETLB_PAGE
+ 		size = arch_vmap_pte_range_map_size(addr, end, pfn, max_page_shift);
+ 		if (size != PAGE_SIZE) {
+-			pte_t entry = pfn_pte(pfn, prot);
+-
+-			entry = arch_make_huge_pte(entry, ilog2(size), 0);
+-			set_huge_pte_at(&init_mm, addr, pte, entry, size);
++			vmap_pte_set_huge(pte, addr, PFN_PHYS(pfn), prot, size);
+ 			pfn += PFN_DOWN(size);
+ 			continue;
+ 		}
+-#endif
+ 		set_pte_at(&init_mm, addr, pte, pfn_pte(pfn, prot));
+ 		pfn++;
+ 	} while (pte += PFN_DOWN(size), addr += size, addr != end);
+@@ -391,25 +385,24 @@ static void vunmap_pte_range(pmd_t *pmd,
+ {
+ 	pte_t *pte;
+ 	pte_t ptent;
+-	unsigned long size = PAGE_SIZE;
++	unsigned long size;
+ 
+ 	pte = pte_offset_kernel(pmd, addr);
+ 	lazy_mmu_mode_enable();
+ 
+ 	do {
+-#ifdef CONFIG_HUGETLB_PAGE
+ 		size = arch_vmap_pte_range_unmap_size(addr, pte);
+ 		if (size != PAGE_SIZE) {
+ 			if (WARN_ON(!IS_ALIGNED(addr, size))) {
+ 				addr = ALIGN_DOWN(addr, size);
+ 				pte = PTR_ALIGN_DOWN(pte, sizeof(*pte) * (size >> PAGE_SHIFT));
+ 			}
+-			ptent = huge_ptep_get_and_clear(&init_mm, addr, pte, size);
++			ptent = vmap_pte_clear_huge(pte, addr, size);
+ 			if (WARN_ON(end - addr < size))
+ 				size = end - addr;
+-		} else
+-#endif
++		} else {
+ 			ptent = ptep_get_and_clear(&init_mm, addr, pte);
++		}
+ 		WARN_ON(!pte_none(ptent) && !pte_present(ptent));
+ 	} while (pte += (size >> PAGE_SHIFT), addr += size, addr != end);
+ 
 _
 
 Patches currently in -mm which might be from jiangwen6@xiaomi.com are
