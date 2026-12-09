@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794967;
-	b=NAnj9Rhnq/dne+uiMHDrSaP/BDc6ZsMKZ3Ga56giUVN+Qd5Bll1h8a2xFUca/H3Rdzkk
-	 UWupTJHK2xbr8Ioq7BkK3ixuQ8Wkz1+xal8d2S68VL3wGvLtFmcUd2aOfAT/B/dwQA5xq
-	 LwyQ6aKjObuo/nIvoZr89t0nbd8S5V5zPL1+1RJiJ16faDfAfijezwFiDBc/Equ4+UsMJ
-	 Roc1SW5gHMx6sVG2bAoJl0ZpsHeXsr/iLKXcyt0at2O4DCE5TZe0x3ZbyRFEzlWPxdPvf
-	 Lj5+MErw0kX5iPwjdEKEcjHWKOt+BGZpz2ygkp5+cXjq2HA+8BJOsCELEoBY+Bd5ORQ==
+	t=1796794968;
+	b=BFoXBu0BF8NrQjMWd61a4ulJkP8qtPqVzgnLua85f09VYaHajpv/Ww8Ndpc/VWYI05p3
+	 HcU1Oz2CngnUqJBHI4gdnuxQA01Im6IaeP/ms/00qBhFnnnXeJLPpz2POXuhn97RRHwvH
+	 /p1v5P2KPy2bl8gfxPoQQ6QFjDhzPi5+m9wVhLyLzsHmvtFIQ54LzhJD73RCFoavj3ROH
+	 /X4JTdp1MGM4x/seXnDsZiCcELPKzprUTZQMgmNzvu6ABeyCIxi+0CfWeHEbcbG1DZqiK
+	 n77o1as6UZSPoOSq9igq/9wQONHWma2NHCjTTUUm01yEsWjiJvfGEJeBMjMLz8/5EVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794968;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=qFCk5278jvwPswYHnF9JaJSEXx2Wuf25JEFLFpJEBw0=;
-	b=tsUDqg59GPM0soKWeuz+w/vH1hRQavnpwbUQuGSx5Cc6AXxhX2me+fwcH1WJTa60L590
-	 3tDEB7dTOGqwg6Z/r3Tufw16DjFSmWbBTz0TFhmmW+26wzqgISB41uoiuJLHolGZTDywE
-	 YRl2saAucH/vC2n3LkkVzGipTQfl57gVclVDhZYvcROJI/BW7APvSGBtckOwHqtgb9kIE
-	 22dl5ne0gCCrEZ7TfTrDUuUqTFx5uwrEbSVpOnF+a4zV81M5qWYfFMUpDZK0Pa7VxXUI1
-	 oTTOn5hqFY+yipTgy2EztxtDBq35QzWtZ18/p0Fu9gnqsxz+++gQecaeo19zGxH4u7w==
+	bh=mTb5VGPZSMpk78Mc8Lz7kH+ltBnEHY5ABke9/miuxyA=;
+	b=fdTGhO0mdgw8eHWjEyfpd1I0WCkR/zFhq5j8L6FPYWHK7/oPkEIGjIwhyeDvZRtSD2UR
+	 7PvSjyy/cp0CiR+0NYhKFq21DUyUNeLuUvlZYjRkNqpsLxVfJ1MfINlyz4IFUX5zFZaBw
+	 nlGsNB0GLOCE18A62ZDKEvd8TW6nd0vbREs2RTbX3HHSeKLxpQJmNQxAILcfZ+RiIDp68
+	 FqWVY2Ol0Y5Z8mjtstGOEV+C8EaPJ/yZhnQgjjiWdWcf+N2AzIElPuaHHJFVWHAG90xnf
+	 IR24SDgjp/lNBCpVibzE4uldaOLcFrbSL263i/BpLt2mmwRubJ681kLFCa5aX2u5XHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eo4KlvQR;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KW1GN9HB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBFC606A336
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65073606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eo4KlvQR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98BA1F0092B;
-	Wed,  9 Dec 2026 05:42:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KW1GN9HB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F8331F0092B;
+	Wed,  9 Dec 2026 05:42:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794967;
-	bh=qFCk5278jvwPswYHnF9JaJSEXx2Wuf25JEFLFpJEBw0=;
+	d=linux-foundation.org; s=korg; t=1796794968;
+	bh=mTb5VGPZSMpk78Mc8Lz7kH+ltBnEHY5ABke9/miuxyA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=eo4KlvQRK00ctwXPlWsZuHSB+VnVSg/O18iAdLbUga461kA8XmfcmMbsfmVIwsAxc
-	 WnRwt17tgdS6pmXmZouMxC/aa/ktCCuWXDvq3ukEbQiENu54Z+C2+RfXwQUnWQnwhA
-	 SfXH+4zwsahRfIkU6CMdX4mj+TYB9maC6WytvZrA=
-Date: Tue, 08 Dec 2026 21:42:46 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	shuah@kernel.org,sarthak.sharma@arm.com,rppt@kernel.org,mhocko@suse.com,
-	ljs@kernel.org,liam@infradead.org,david@kernel.org,gourry@gourry.net,
-	akpm@linux-foundation.org
+	b=KW1GN9HBCuIDYeEMxELMJu3B0Eksr8o4vwNTYAsGETiTr+JiactGp+n+lz/OT145t
+	 QtwZSIUdd167iU60CMkURz0TVNZxN7h64QtaxbyguEWcJp+sdXZx82hx34XUWXxNR5
+	 Bp7E8QJ6xFlEVJOJD2gTWWMpQKy1Hjjt+yfSO54Y=
+Date: Tue, 08 Dec 2026 21:42:47 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,catalin.marinas@arm.com,
+	leitao@debian.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261019171206.3331374-8-gourry@gourry.net>
-References: <20261019171206.3331374-8-gourry@gourry.net>
-Subject: [merged mm-stable] selftests-mm-check-that-unauthorized-madv_pageout-skips-large-file-folios.patch removed from -mm tree
-Message-Id: <20261209054246.D98BA1F0092B@smtp.kernel.org>
+In-Reply-To: <20261030-kmemleak-gray-drain-v2-1-3ec29a96668e@debian.org>
+References: <20261030-kmemleak-gray-drain-v2-1-3ec29a96668e@debian.org>
+Subject: [merged mm-stable] mm-kmemleak-scan-modified-objects-as-soon-as-they-are-grayed.patch removed from -mm tree
+Message-Id: <20261209054248.2F8331F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,181 +55,152 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: check that unauthorized MADV_PAGEOUT skips large file folios
+     Subject: mm: kmemleak: scan modified objects as soon as they are grayed
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-check-that-unauthorized-madv_pageout-skips-large-file-folios.patch
+     mm-kmemleak-scan-modified-objects-as-soon-as-they-are-grayed.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-Subject: selftests/mm: check that unauthorized MADV_PAGEOUT skips large file folios
-Date: Mon, 19 Oct 2026 13:12:06 -0400
+From: Breno Leitao <leitao@debian.org>
+Subject: mm: kmemleak: scan modified objects as soon as they are grayed
+Date: Fri, 30 Oct 2026 11:31:10 -0700
 
-A caller that neither owns nor may write a file may page out the COW
-pages of a private mapping of it, but not its file pages. When the
-advised range only partly covers a large file folio, the folio must be
-filtered out before it is split, on separate paths for PMD- and
-PTE-mapped folios.
+kmemleak keeps reporting the guard page of a systemd-journald thread stack
+on Meta's debug kernels, even with min_unref_scans set:
 
-Splitting a file folio unmaps all of it, and a partly covered folio can
-only be reclaimed after a split, so a split is the failure to look for.
+  unreferenced object 0xffff88829a30ae40 (size 256):
+    comm "systemd-journal", pid 961, jiffies 4294814590
+    backtrace (crc 49b3881c):
+      kmem_cache_alloc_noprof+0x2ee/0x630
+      vm_area_dup+0x36/0x750
+      __split_vma+0xef/0x7d0
+      vma_modify+0x11c3/0x18a0
+      vma_modify_flags+0x1ea/0x2a0
+      mprotect_fixup+0x249/0x630
+      do_mprotect_pkey+0x531/0x820
+      __x64_sys_mprotect+0x7c/0x90
 
-Check that partial MADV_PAGEOUT by such a caller leaves every mapped page
-of a PMD-sized shmem folio mapped, both when a PMD maps it and when a
-mapping of half of it maps it with PTEs. Since this checks for a split
-rather than for reclaim, it needs no swap.
+The VMA is still mapped.  It was never faulted in, so it has no anon_vma
+and no file, and the only pointer to it is a slot in a maple tree leaf. 
+The mm tree runs in RCU mode: every write replaces the leaf with a copy
+and frees the old one after a grace period.  journald rewrites its tree
+every couple of seconds, while a scan on a large debug host takes many
+minutes, so the leaf kmemleak queued is freed before its turn, and the
+copy that replaced it was linked after its parent had been scanned.
 
-Link: https://patch.msgid.link/20261019171206.3331374-8-gourry@gourry.net
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+The pass over modified objects is meant to catch such moved references,
+and the new leaf, being a new white object, does get grayed there.
+
+But the gray list is only scanned after the whole object_list walk, and by
+then that copy has been replaced and freed as well.  The confirmation scan
+has no such pass, so the miss repeats round after round no matter how many
+consecutive scans are required.
+
+Scan the gray list during the walk instead, within a jiffy of an object
+being grayed.  Do it from a variant of kmemleak_cond_resched(), which
+already pins the current object while the RCU read lock is dropped.  The
+live leaf is then read shortly after the walk reaches it, before it can be
+freed.
+
+Scanning the gray list after every grayed object made a full scan 41%
+slower (1.72s -> 2.42s, arm64 guest with lockdep) when the pass grays a
+million objects that do not point to each other.  Scanning it at most once
+a jiffy keeps that at the baseline, leaves idle, file storm and mmap churn
+workloads unchanged, and still removes the false positives at HZ=100.
+
+I was able to come up with a reproducer that reproduces these false
+positives most of the time:
+
+https://github.com/leitao/linux/commit/1291579c487303c5ffbea2cf532649d26329c8a9
+
+Link: https://patch.msgid.link/20261030-kmemleak-gray-drain-v2-1-3ec29a96668e@debian.org
+Signed-off-by: Breno Leitao <leitao@debian.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Sarthak Sharma <sarthak.sharma@arm.com>
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shuah Khan <shuah@kernel.org>
 
- tools/testing/selftests/mm/madv_cold_pageout.c |  114 +++++++++++++++
- 1 file changed, 114 insertions(+)
+ mm/kmemleak.c |   31 ++++++++++++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
 
---- a/tools/testing/selftests/mm/madv_cold_pageout.c~selftests-mm-check-that-unauthorized-madv_pageout-skips-large-file-folios
-+++ a/tools/testing/selftests/mm/madv_cold_pageout.c
-@@ -195,6 +195,33 @@ static void pte_map_thp(struct __test_me
- 	ASSERT_TRUE(flags & KPF_COMPOUND_HEAD);
- }
- 
-+static char *map_aligned_file(struct __test_metadata *_metadata, int fd,
-+			      size_t size, int flags)
-+{
-+	char *mapping = reserve_aligned(_metadata, size);
-+
-+	ASSERT_EQ(mmap(mapping, size, PROT_READ | PROT_WRITE, flags | MAP_FIXED,
-+		       fd, 0), mapping);
-+
-+	return mapping;
-+}
-+
-+/* Create a PMD-sized shmem file filled with 1s. */
-+static int create_shmem_file(struct __test_metadata *_metadata)
-+{
-+	char *shared;
-+	int fd;
-+
-+	fd = memfd_create("madv_cold_pageout", 0);
-+	ASSERT_GE(fd, 0);
-+	ASSERT_EQ(ftruncate(fd, pmd_size), 0);
-+	shared = map_aligned_file(_metadata, fd, pmd_size, MAP_SHARED);
-+	memset(shared, 1, pmd_size);
-+	ASSERT_EQ(munmap(shared, pmd_size), 0);
-+
-+	return fd;
-+}
-+
- static void assert_filled(struct __test_metadata *_metadata,
- 			  const char *mapping, size_t size)
+--- a/mm/kmemleak.c~mm-kmemleak-scan-modified-objects-as-soon-as-they-are-grayed
++++ a/mm/kmemleak.c
+@@ -1696,8 +1696,10 @@ static void scan_gray_list(void)
+  * Conditionally call resched() in an object iteration loop while making sure
+  * that the given object won't go away without RCU read lock by performing a
+  * get_object() if necessaary.
++ * If @scan_gray is set, also scan the gray list while the RCU lock is dropped.
+  */
+-static void kmemleak_cond_resched(struct kmemleak_object *object)
++static void __kmemleak_cond_resched(struct kmemleak_object *object,
++				    bool scan_gray)
  {
-@@ -792,6 +819,93 @@ TEST_F(madv_cold_pageout, pageout_privat
- 	ASSERT_EQ(munmap(mapping, 2 * page_size), 0);
+ 	if (!get_object(object))
+ 		return;	/* Try next object */
+@@ -1709,6 +1711,8 @@ static void kmemleak_cond_resched(struct
+ 	raw_spin_unlock_irq(&kmemleak_lock);
+ 
+ 	rcu_read_unlock();
++	if (scan_gray)
++		scan_gray_list();
+ 	cond_resched_tasks_rcu_qs();
+ 	rcu_read_lock();
+ 
+@@ -1721,6 +1725,26 @@ unlock_put:
+ 	put_object(object);
  }
  
-+/*
-+ * An unauthorized caller must leave a large file folio of a private mapping
-+ * alone, even when the advised range only partly covers it. Splitting the
-+ * folio would unmap all of it, so every page must stay mapped, which needs
-+ * no swap to check. See pageout_stays_within_range about other unmapping.
-+ */
-+TEST_F(madv_cold_pageout, pageout_private_file_skips_large_file_folio)
++static void kmemleak_cond_resched(struct kmemleak_object *object)
 +{
-+	char *mapping;
-+	size_t offset;
-+	int fd;
-+
-+	if (!pmd_size)
-+		SKIP(return, "PMD-sized THPs are not supported");
-+	if (geteuid())
-+		SKIP(return, "requires root to change credentials");
-+	fd = create_shmem_file(_metadata);
-+	mapping = map_aligned_file(_metadata, fd, pmd_size, MAP_PRIVATE);
-+	if (!collapse(mapping, pmd_size, check_huge_file))
-+		SKIP(return, "could not allocate a PMD-sized shmem THP");
-+	ASSERT_EQ(fchmod(fd, 0400), 0);
-+	if (!drop_privileges())
-+		SKIP(return, "could not drop privileges");
-+
-+	ASSERT_EQ(madvise(mapping, pmd_size / 2, MADV_PAGEOUT), 0);
-+	for (offset = 0; offset < pmd_size; offset += page_size) {
-+		ASSERT_TRUE(page_is_present(self->pagemap_fd,
-+					    mapping + offset))
-+			TH_LOG("page at offset %zu was unmapped", offset);
-+	}
-+	assert_filled(_metadata, mapping, pmd_size);
-+
-+	ASSERT_EQ(munmap(mapping, pmd_size), 0);
-+	close(fd);
++	__kmemleak_cond_resched(object, false);
 +}
 +
 +/*
-+ * The same holds for a large file folio that a private mapping maps with
-+ * PTEs: every page the mapping maps must stay mapped. See
-+ * pageout_stays_within_range about other unmapping.
++ * Scan newly grayed objects within a jiffy, not after the object_list walk:
++ * one may hold the only reference to another and be freed by then, like a
++ * maple tree node being replaced.
 + */
-+TEST_F(madv_cold_pageout, pageout_private_file_skips_pte_mapped_file_folio)
++static void kmemleak_resched_drain(struct kmemleak_object *object,
++				   unsigned long *last_drain)
 +{
-+	const size_t size = pmd_size / 2;
-+	char *mapping, *shared;
-+	unsigned long pfn;
-+	uint64_t flags;
-+	size_t offset;
-+	int fd;
-+
-+	if (!pmd_size)
-+		SKIP(return, "PMD-sized THPs are not supported");
-+	if (geteuid())
-+		SKIP(return, "requires root to change credentials");
-+	if (self->kpageflags_fd < 0)
-+		SKIP(return, "cannot read page flags");
-+	fd = create_shmem_file(_metadata);
-+	shared = map_aligned_file(_metadata, fd, pmd_size, MAP_SHARED);
-+	if (!collapse(shared, pmd_size, check_huge_file))
-+		SKIP(return, "could not allocate a PMD-sized shmem THP");
-+	ASSERT_EQ(munmap(shared, pmd_size), 0);
-+
-+	/* Mapping half of the folio leaves it mapped by PTEs. */
-+	mapping = mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_PRIVATE, fd, 0);
-+	ASSERT_NE(mapping, MAP_FAILED);
-+	assert_filled(_metadata, mapping, size);
-+	pfn = pagemap_get_pfn(self->pagemap_fd, mapping);
-+	ASSERT_NE(pfn, -1UL);
-+	ASSERT_EQ(pageflags_get(pfn, self->kpageflags_fd, &flags), 0);
-+	if (!(flags & KPF_COMPOUND_HEAD))
-+		SKIP(return, "the shmem THP was split");
-+	ASSERT_EQ(fchmod(fd, 0400), 0);
-+	if (!drop_privileges())
-+		SKIP(return, "could not drop privileges");
-+
-+	ASSERT_EQ(madvise(mapping, size / 2, MADV_PAGEOUT), 0);
-+	for (offset = 0; offset < size; offset += page_size) {
-+		ASSERT_TRUE(page_is_present(self->pagemap_fd,
-+					    mapping + offset))
-+			TH_LOG("page at offset %zu was unmapped", offset);
++	if (need_resched() ||
++	    (!list_empty(&gray_list) && time_after(jiffies, *last_drain))) {
++		__kmemleak_cond_resched(object, true);
++		*last_drain = jiffies;
 +	}
-+	assert_filled(_metadata, mapping, size);
-+
-+	ASSERT_EQ(munmap(mapping, size), 0);
-+	close(fd);
 +}
 +
- /* Swap out an anonymous page, to see whether swap works at all. */
- static bool probe_swap(int pagemap_fd)
+ /*
+  * Scan all task kernel stacks, rescheduling between tasks. Each task is looked
+  * up and pinned within its own RCU read-side section, so no lock is held across
+@@ -1909,6 +1933,7 @@ static int scan_zone_pages(struct zone *
+ static int __kmemleak_scan(bool full)
  {
+ 	struct kmemleak_object *object;
++	unsigned long last_drain;
+ 	struct zone *zone;
+ 	int __maybe_unused i;
+ 	int stop = 0;
+@@ -2003,10 +2028,10 @@ scan_gray:
+ 	 * Check for new or unreferenced objects modified since the previous
+ 	 * scan and color them gray until the next scan.
+ 	 */
++	last_drain = jiffies;
+ 	rcu_read_lock();
+ 	list_for_each_entry_rcu(object, &object_list, object_list) {
+-		if (need_resched())
+-			kmemleak_cond_resched(object);
++		kmemleak_resched_drain(object, &last_drain);
+ 
+ 		/*
+ 		 * This is racy but we can save the overhead of lock/unlock
 _
 
-Patches currently in -mm which might be from gourry@gourry.net are
+Patches currently in -mm which might be from leitao@debian.org are
 
-mm-hmm-reject-shadow-stack-mappings.patch
+mm-kmemleak-drop-kmemleak_lock-in-scan_block-when-it-is-contended.patch
+ratelimit-fix-data-race-on-burst-in-___ratelimit.patch
+stackdepot-dont-warn-when-the-depot-runs-out-of-pools.patch
+reboot-halt-when-power-off-fails.patch
 
