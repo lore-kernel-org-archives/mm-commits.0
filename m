@@ -1,47 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795094;
-	b=vXBq4K8limhBRGyOFIpK+hOpDXqqIT3/wtD6FuvwCdzTm/59i0Oz20rVmKsgTEH/i+02
-	 06byHBx6Km3wgD6+w0bNhZZr/IoFlAa/wxoEC9iq5kSTyKmZm8S533Xk4lOhthPOPbZqV
-	 Vjyk2CljcrdHrJ5eMrnw1wqwPcmkPQqyHDXSpxHSLYiZlgQDjsZAjHOd9oZTZ1z3zleH2
-	 gl31jUJuzHdMkd8c539k5u9x7h2UedH6adURTrIivwFA36QLumzRrItTRXFX+JWkHLA5K
-	 ArY4qe8GVqjHexbpTRkeeNlr99wk30rn2V+Dc35jLmGx5bAGMJ1ScpDS+zA4t+Xfo3Q==
+	t=1796795099;
+	b=sdApX8hHTo7lFL/0lpQWhSkfoy55Gya1xsGefxFuQGXs/XFDIrfXpfB/ypnFyQ403FWh
+	 Qt6zEDbiCZSfmBzg7ko8Sekjvv8hK/JJkfAEOCi1Zlu4RbH5bh/s3xai7VZ/vG4a2zM0+
+	 4xr6MReN8w75xKp/R7GcSwNVWQxIa5qLdunYvGkPXcW7mJ99+ggJ0L1h73iTvdmWd27IK
+	 6ATD/CtFNOqWam/+XuHeUTtd6v2uCSCj9ABNc3OFM+6eQnnNwn2557GUrZRkKHEbrUr25
+	 zgtMlBztcNaVSxjPIIK6jI58C3yv+ThsEPIgYkVWQqcxfHuyqMy2oiCC0oR8zZgZfng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795094;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=WHmhFL4ZWlTY9E75ejM4+/4qDLyAmvBzcdBWGHKVZsw=;
-	b=kOfWU3Rb7MMzb2DjjRV+d9Ee7j5NM83/x8cdit/+w5trLqFkoA+6gtG9AKPPF/SuJTqK
-	 HrAi9tMKSByCoJiZI2XCv8YI8g7lAs0DMRsmv1PJ01Is6z6iK6ROc7UhjUM/p4xQbaN5Y
-	 MEfT3rB9iM0eje7H4Poe61fAiaQNBNVicT0kUrBamjpohJHq/V2stjar/eaD0kaqYBea+
-	 ecHB4o9WpgX7+xmE/lSUB1NKam/xFdLm0XpvSg8HuqhLkV7HUCEWfi/zyVzfuxq/7TtER
-	 ZDyQ7qqM7/Z1W7q6U6oaMMFuy9hw0VX/jHJLm4Ucp1wiYTHH/jX4zCVVeF5zajm0QaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795099;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=rsQC5J61dYJY023FjOr9juZIsldQcojG1as1dN2/5i4=;
+	b=GdDYr2bdPGm3cgFM6feM3VHHAyYCR2MpsP8rD1kOlbxY6Jr36un4OKQ9fnh7nn+akdo/
+	 ccmZ+GbP4RPy9aGfYMh6gAgIEPuUTtCkByEvTvPtjGUynH07tKW91ucArRDwIf/YTqnbc
+	 jO9emk/gW57N2San29AKmVu4pPIMrNRMIcPzd9yoQHej3z5dWxY5OpupbIDpcUHY02Fb5
+	 YZYr9Hit4FWsWBAaKfTJ4FTJ+wYQFUrPq1gV+4WZTW0J1T8SO6K2Z3EZTynaTi9OQAfLI
+	 N/wOA9uxrZaaHluG6cymG9PWudfvEwy5dx9cGW3lVh6Yye249RLdp1J0GyEI+6STcRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="o0/NMFgr";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hCM30rxv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB15606A320;
-	Wed,  9 Dec 2026 05:44:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCE6606A333
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=o0/NMFgr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8300A1F0092B;
-	Wed,  9 Dec 2026 05:44:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hCM30rxv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9803F1F00936;
+	Wed,  9 Dec 2026 05:44:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795093;
-	bh=WHmhFL4ZWlTY9E75ejM4+/4qDLyAmvBzcdBWGHKVZsw=;
-	h=Date:To:From:Subject;
-	b=o0/NMFgrPJCBi72m1iBSE8Vshy6r6iGVnhh8ccuFM4rbjTplBDH7rH4BUwJkQ4jjF
-	 c4Wea5y3OfUW0yjTXgt8bAzVOQCILITka0Qw1oQlrjtc+12knasK3HmeST0ESFfKOp
-	 ruVn04Qh7Y34vIue9nY1fk9TschHtL77hkLUtjXo=
-Date: Tue, 08 Dec 2026 21:44:53 -0800
-To: mm-commits@vger.kernel.org,tj@kernel.org,stable@vger.kernel.org,
-	osalvador@suse.de,muchun.song@linux.dev,lihongfu@kylinos.cn,david@kernel.org,
-	4ncienth@gmail.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796795099;
+	bh=rsQC5J61dYJY023FjOr9juZIsldQcojG1as1dN2/5i4=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=hCM30rxvvA0NS8cWF4YvasV7wKkdoP2chq33ABTkHNjKY2ulqWSRYxNRCZfHRQv0O
+	 ly0mBWH4NG4vEl97QwQF+6FKojiSyUcvwV1DA/1e6KFSmmAf4FLkSnJhTmePdVR6v7
+	 BSk7i4rTh1nbUwbDV0+dK/WvWdROznogEOlqMyJg=
+Date: Tue, 08 Dec 2026 21:44:59 -0800
+To: mm-commits@vger.kernel.org,sshegde@linux.ibm.com,rppt@kernel.org,
+	ritesh.list@gmail.com,qi.zheng@linux.dev,osalvador@suse.de,
+	osalvador@kernel.org,npiggin@gmail.com,mpe@ellerman.id.au,
+	maddy@linux.ibm.com,lance.yang@linux.dev,kernel@xen0n.name,david@kernel.org,
+	chleroy@kernel.org,chenhuacai@kernel.org,songmuchun@bytedance.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-stable] mm-hugetlb_cgroup-prevent-use-after-free-during-cgroup-offlining.patch removed from -mm tree
-Message-Id: <20261209054453.8300A1F0092B@smtp.kernel.org>
+In-Reply-To: <20261107043122.25650-5-songmuchun@bytedance.com>
+References: <20261107043122.25650-5-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-sparse-vmemmap-drop-vmemmap_can_optimize.patch removed from -mm tree
+Message-Id: <20261209054459.9803F1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,144 +59,204 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb_cgroup: prevent use-after-free during cgroup offlining
+     Subject: mm/sparse-vmemmap: drop vmemmap_can_optimize()
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_cgroup-prevent-use-after-free-during-cgroup-offlining.patch
+     mm-sparse-vmemmap-drop-vmemmap_can_optimize.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Daehyeon Ko <4ncienth@gmail.com>
-Subject: mm/hugetlb_cgroup: prevent use-after-free during cgroup offlining
-Date: Thu, 22 Oct 2026 11:21:46 +0900
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: mm/sparse-vmemmap: drop vmemmap_can_optimize()
+Date: Sat, 07 Nov 2026 12:31:21 +0800
 
-A normal hugetlb charge obtains the current task's hugetlb cgroup with
-css_tryget(), charges its page counter, and drops the CSS reference before
-the folio is committed under hugetlb_lock.
+section_vmemmap_optimizable() can already decide whether a section uses
+vmemmap optimization based on the section compound order. The DAX-specific
+vmemmap_can_optimize() helper duplicates that policy, so remove it to
+simplify the code.
 
-The task can be migrated while the allocation is in progress.  If the old
-CSS is then offlined, its final active-folio scan can finish before the
-charge becomes visible.  The allocation can subsequently charge that dying
-CSS and commit its pointer to the folio.  Once the CSS is freed, uncharging
-the folio accesses the freed hugetlb_cgroup, including its page counter and
-per-node usage.
-
-Keep the reference acquired by the charge until commit or cancellation.  At
-commit time, while holding hugetlb_lock, move an uncommitted charge out of
-each dying CSS to the first live ancestor.  The hierarchical charge already
-includes every ancestor, so moving it only requires canceling each dying
-CSS's local count.
-
-This orders commit against the offline active-folio scan: either the scan
-runs after commit and reparents the folio, or commit observes the dying CSS
-after the scan and selects a live ancestor.  The retained reference also
-keeps the originally selected hugetlb_cgroup alive through this decision.
-Reservation charges retain their existing CSS lifetime and are not
-reparented.
-
-On an unmodified v7.3 kernel with a 128-page 2 MiB pool, a
-capability-free uid 1000 allocator racing administrator rmdir reproduced
-KASAN writes to a freed hugetlb_cgroup in three of three boots.  Controller
-disable reproduced the same fault.  With this change, 5,000 rmdir rounds
-with over 1 million successful faults and 2,000 controller-disable rounds
-with over 1.6 million successful faults completed without KASAN, LOCKDEP,
-page-counter, or refcount reports.
-
-AI-assisted source review was used to identify the race and to help draft
-the reproducer and fix.  The interleaving and the resulting allocation,
-free, and use-after-free stacks were verified with tracefs and KASAN.
-
-Link: https://lore.kernel.org/20261022022146.506005-1-4ncienth@gmail.com
-Link: https://lore.kernel.org/20261106060347.637480-1-4ncienth@gmail.com
-Fixes: da1def55919f ("hugetlb/cgroup: add support for cgroup removal")
-Signed-off-by: Daehyeon Ko <4ncienth@gmail.com>
+Link: https://patch.msgid.link/20261107043122.25650-5-songmuchun@bytedance.com
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
-Cc: Oscar Salvador <osalvador@suse.de>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: <stable@vger.kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: WANG Xuerui <kernel@xen0n.name>
 
- mm/hugetlb_cgroup.c |   34 ++++++++++++++++++++++++++--------
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ include/linux/mm.h                   |   37 -------------------------
+ include/linux/vmemmap-optimization.h |   25 +++++++++-------
+ mm/sparse-vmemmap.c                  |    6 ++--
+ 3 files changed, 18 insertions(+), 50 deletions(-)
 
---- a/mm/hugetlb_cgroup.c~mm-hugetlb_cgroup-prevent-use-after-free-during-cgroup-offlining
-+++ a/mm/hugetlb_cgroup.c
-@@ -310,11 +310,10 @@ again:
- 		css_put(&h_cg->css);
- 		goto done;
- 	}
--	/* Reservations take a reference to the css because they do not get
--	 * reparented.
-+	/*
-+	 * Hold the CSS reference until commit. Reservations keep it longer
-+	 * because they are not reparented.
- 	 */
--	if (!rsvd)
--		css_put(&h_cg->css);
- done:
- 	*ptr = h_cg;
- 	return ret;
-@@ -337,9 +336,26 @@ static void __hugetlb_cgroup_commit_char
- 					   struct hugetlb_cgroup *h_cg,
- 					   struct folio *folio, bool rsvd)
- {
-+	struct hugetlb_cgroup *charged_h_cg = h_cg;
-+
- 	if (hugetlb_cgroup_disabled() || !h_cg)
--		return;
-+		goto out;
- 	lockdep_assert_held(&hugetlb_lock);
-+
-+	/*
-+	 * A task can be migrated after selecting h_cg. Once offlining starts,
-+	 * redirect the uncommitted charge to a live ancestor. hugetlb_lock
-+	 * serializes this decision with the offline scan, which reparents
-+	 * earlier commits.
-+	 */
-+	if (!rsvd) {
-+		while (css_is_dying(&h_cg->css)) {
-+			page_counter_cancel(&h_cg->hugepage[idx], nr_pages);
-+			/* The root CSS never dies. */
-+			h_cg = parent_hugetlb_cgroup(h_cg);
-+		}
-+	}
-+
- 	__set_hugetlb_cgroup(folio, h_cg, rsvd);
- 	if (!rsvd) {
- 		unsigned long usage =
-@@ -352,6 +368,9 @@ static void __hugetlb_cgroup_commit_char
- 		WRITE_ONCE(h_cg->nodeinfo[folio_nid(folio)]->usage[idx],
- 			   usage + nr_pages);
- 	}
-+out:
-+	if (!rsvd && charged_h_cg)
-+		css_put(&charged_h_cg->css);
+--- a/include/linux/mm.h~mm-sparse-vmemmap-drop-vmemmap_can_optimize
++++ a/include/linux/mm.h
+@@ -38,7 +38,6 @@
+ #include <linux/bitops.h>
+ #include <linux/iommu-debug-pagealloc.h>
+ #include <linux/kcsan-checks.h>
+-#include <linux/vmemmap-optimization.h>
+ 
+ struct mempolicy;
+ struct anon_vma;
+@@ -5448,42 +5447,6 @@ static inline void vmem_altmap_free(stru
  }
+ #endif
  
- void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
-@@ -419,15 +438,14 @@ static void __hugetlb_cgroup_uncharge_cg
- 					     struct hugetlb_cgroup *h_cg,
- 					     bool rsvd)
+-#ifdef CONFIG_ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
+-static inline bool __vmemmap_can_optimize(struct vmem_altmap *altmap,
+-					  struct dev_pagemap *pgmap)
+-{
+-	unsigned long nr_pages;
+-	unsigned long nr_vmemmap_pages;
+-
+-	if (!IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION))
+-		return false;
+-
+-	if (!pgmap || !is_power_of_2(sizeof(struct page)))
+-		return false;
+-
+-	nr_pages = pgmap_vmemmap_nr(pgmap);
+-	nr_vmemmap_pages = ((nr_pages * sizeof(struct page)) >> PAGE_SHIFT);
+-	/*
+-	 * For vmemmap optimization with DAX we need minimum 2 vmemmap
+-	 * pages. See layout diagram in Documentation/mm/vmemmap_dedup.rst
+-	 */
+-	return !altmap && (nr_vmemmap_pages > VMEMMAP_OPTIMIZATION_PAGES);
+-}
+-/*
+- * If we don't have an architecture override, use the generic rule
+- */
+-#ifndef vmemmap_can_optimize
+-#define vmemmap_can_optimize __vmemmap_can_optimize
+-#endif
+-
+-#else
+-static inline bool vmemmap_can_optimize(struct vmem_altmap *altmap,
+-					   struct dev_pagemap *pgmap)
+-{
+-	return false;
+-}
+-#endif
+-
+ enum mf_flags {
+ 	MF_COUNT_INCREASED = 1 << 0,
+ 	MF_ACTION_REQUIRED = 1 << 1,
+--- a/include/linux/vmemmap-optimization.h~mm-sparse-vmemmap-drop-vmemmap_can_optimize
++++ a/include/linux/vmemmap-optimization.h
+@@ -31,6 +31,17 @@
+ #define VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES	(VMEMMAP_OPTIMIZATION_SIZE / sizeof(struct page))
+ #define VMEMMAP_OPTIMIZATION_MIN_ORDER		(ilog2(VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES) + 1)
+ 
++static inline bool vmemmap_optimizable_order(unsigned int order)
++{
++	if (!IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION))
++		return false;
++
++	if (!is_power_of_2(sizeof(struct page)))
++		return false;
++
++	return order >= VMEMMAP_OPTIMIZATION_MIN_ORDER;
++}
++
+ #ifdef CONFIG_VMEMMAP_OPTIMIZATION
+ static inline unsigned int section_compound_order(const struct mem_section *section)
  {
--	if (hugetlb_cgroup_disabled() || !h_cg)
-+	if (!h_cg)
- 		return;
+@@ -40,6 +51,9 @@ static inline unsigned int section_compo
+ static inline void section_set_compound_order(struct mem_section *section,
+ 					      unsigned int order)
+ {
++	if (order && !vmemmap_optimizable_order(order))
++		return;
++
+ 	VM_WARN_ON(section_compound_order(section) && order &&
+ 		   section_compound_order(section) != order);
+ 	section->compound_page_order = order;
+@@ -109,15 +123,4 @@ static inline bool vmemmap_optimizable_p
  
- 	page_counter_uncharge(__hugetlb_cgroup_counter_from_cgroup(h_cg, idx,
- 								   rsvd),
- 			      nr_pages);
- 
--	if (rsvd)
--		css_put(&h_cg->css);
-+	css_put(&h_cg->css);
+ 	return (pfn & (nr_pages - 1)) >= VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
  }
+-
+-static inline bool vmemmap_optimizable_order(unsigned int order)
+-{
+-	if (!IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION))
+-		return false;
+-
+-	if (!is_power_of_2(sizeof(struct page)))
+-		return false;
+-
+-	return order >= VMEMMAP_OPTIMIZATION_MIN_ORDER;
+-}
+ #endif /* _LINUX_VMEMMAP_OPTIMIZATION_H */
+--- a/mm/sparse-vmemmap.c~mm-sparse-vmemmap-drop-vmemmap_can_optimize
++++ a/mm/sparse-vmemmap.c
+@@ -490,6 +490,9 @@ struct page * __meminit __populate_secti
+ 		!IS_ALIGNED(nr_pages, PAGES_PER_SUBSECTION)))
+ 		return NULL;
  
- void hugetlb_cgroup_uncharge_cgroup(int idx, unsigned long nr_pages,
++	/* Altmap-backed vmemmap pages cannot be optimized. */
++	if (altmap)
++		section_vmemmap_optimization_disable(start, end);
+ 	r = vmemmap_populate(start, end, nid, altmap);
+ 	if (r < 0)
+ 		return NULL;
+@@ -717,10 +720,9 @@ static struct page * __meminit section_a
+ 	struct mem_section *ms = __pfn_to_section(pfn);
+ 	struct mem_section_usage *usage = NULL;
+ 	struct page *memmap;
+-	unsigned int order;
++	unsigned int order = pgmap ? pgmap->vmemmap_shift : 0;
+ 	int rc;
+ 
+-	order = vmemmap_can_optimize(altmap, pgmap) ? pgmap->vmemmap_shift : 0;
+ 	if (nr_pages < PAGES_PER_SECTION && section_compound_order(ms))
+ 		return ERR_PTR(-EOPNOTSUPP);
+ 
 _
 
-Patches currently in -mm which might be from 4ncienth@gmail.com are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
+mm-hugetlb_vmemmap-fix-hwpoison-state-races-during-optimization.patch
+mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race.patch
+mm-hugetlb_vmemmap-fix-deadlock-during-pmd-split.patch
+mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure.patch
+mm-mm_init-verify-zones-for-template-initialized-pages.patch
+mm-mm_init-factor-out-common-struct-page-initialization.patch
+mm-mm_init-simplify-zone-device-page-initialization.patch
+mm-mm_init-factor-out-compound-page-initialization.patch
+mm-hugetlb-drop-boot-time-hvo-handling-for-gigantic-folios.patch
+mm-hugetlb-initialize-all-struct-pages-for-bootmem-hugepages.patch
+mm-hugetlb-use-common-compound-page-initialization-helper.patch
+mm-mm_init-make-__init_single_page-static.patch
+mm-cma-centralize-cma-pageblock-initialization.patch
+mm-cma-localize-init_cma_pageblock-to-cmac.patch
+mm-mm_init-move-pageblock-migratetype-init-to-memmap-helpers.patch
+kmsan-encapsulate-per-page-metadata-access.patch
+mm-page_ext-fix-client-data-alignment.patch
+mm-page_ext-always-use-vmalloc-for-section-page-extensions.patch
+mm-page_ext-use-common-allocation-and-initialization-entry-points.patch
+mm-page_ext-allocate-page-extensions-early-for-sparsemem.patch
+mm-page_ext-inline-unchecked-page-extension-lookup.patch
+kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization.patch
+mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
+mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
+mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
+mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
+mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
+mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
+mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
+mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
+xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
+mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
+mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
 
