@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795006;
-	b=w0iX4IZbAZuM60AvvTa+QaawIFf6A5vLUhJm1Pj8aoyMkH0rdsGESCmK1MRHeZuskP2D
-	 DWPek3AhbXd1vdGJqXT2TJ9OfYsyScUq3+JRD4vXjmqEF8ETRYIa1+vgsIeNRTD8LMJHj
-	 QWrWrohvvj1S2WcpjNuA/dz4Ncvm4E0QciU+6M/ZOR+aE6j6bdMIABEbZyMq8aYXmg0cH
-	 PYPGEWFIbeQ3nTF3IfRKh4P117Yiru8fXfP7AADqb3H75dJkZDOJF9/NvNEACssTTyalR
-	 hDOH6zKmnsuS+9jE4POqJuQ2CjfrrGo152bywdjlsuoWjXcMC9tIah4ID1dKrsB4OPw==
+	t=1796795007;
+	b=j4ITYlUWs1L0n0b1BeocNGZ5LQ7yj4cmlt6J5FoqXwSHjyuOwNElZLcV8tlCOGvIpYm+
+	 QmnicPwCSnL2N7EakuNM9xX+74xWeX/xSGrKmmx41BII2V4lkfNt5OYRzzOeXQmMKIMO0
+	 aepuDFped8lV91LQwI+KKnszM709W7wk4lxgE+rSDFuUMCDQs1NQbJi1rg8Xlmyw2H/KK
+	 44RP1BuvvsipU+RBGYaXAW92BiX1+jsQIf9dQ2wS+3fhD/2k5E4XsYPybuPQxyCBO+oZO
+	 4d+706n40bITzxLyDnEvu05N6qmhDIBlctW04/R90pjSSuvG8win7M8I1b/ajUQ14fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795007;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=mgsms890GJv+8KF+tQ7QD/Sk4P+OAJuKDN+lTfHZCOI=;
-	b=hshL3WrhnvPpbqeQzvLNd3f/eIcdirCOU/SGHcQhit8/BSDXraYuQSAQAdSIie5LxEU/
-	 BOGmjrh3sa/naZIE1IusODPPdXdSjHYjIU9LdQkieTJSIj7rtRSClcWSBc+dXIYmE6ey4
-	 7pMwUw/EfBstvofN3G30dhNVFq0C2aCirE6CezV4+zgt48DYV26a5IFs1jkq5GLGPZmd+
-	 EjyZzDQE5uWu9wpklvcZjvxcuK6GigOj1mlaC7j9GgHyPQRhaB/gW4tnz4wduaHEnTsVt
-	 5CN3ZZqHWr1wZehJBZfnlzZR6I6cHJDC790zaJNVF/+kz/inpJ8R7aCBB+o8RSdt8Dw==
+	bh=0N3MN2yc27VxSSNXU/UWo8xn0FPyEZ7YhJRzcoBBOgI=;
+	b=zs7YMQh2IlwW/9z6TvoDZ/R131AX3CwOir5pIhM+tj0s1Nr28WGSvywA7cKJS2hx0e+l
+	 VHU/p1pDbanie98jY/7bcqU5dSfmNAuuK/ifbCYMFsPxhIj9f1njiUTk12ijN3JDMavMt
+	 hC1RHYJU6blSmqwuUgpj+AVtmAJohCkDGxfcjUK47eUGa9rpG69MjvX/GQwxw1XtNrXCv
+	 2NdbLalTFOHmn7rEE425lK71UpLR17JJgN383aA6Gzj199l2rZf742dsZkbOGCeQrY5dF
+	 wDy09HaXeXnwsrJdXFtDxTP56uSUikT7y02Jnlyis6weaIKN3F9mkJrL3ONAzI+fonQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UCSYCE1U;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=umdvklso;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D1C606A333
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C958606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UCSYCE1U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FF501F0092B;
-	Wed,  9 Dec 2026 05:43:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=umdvklso
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 563251F0092B;
+	Wed,  9 Dec 2026 05:43:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795006;
-	bh=mgsms890GJv+8KF+tQ7QD/Sk4P+OAJuKDN+lTfHZCOI=;
+	d=linux-foundation.org; s=korg; t=1796795007;
+	bh=0N3MN2yc27VxSSNXU/UWo8xn0FPyEZ7YhJRzcoBBOgI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=UCSYCE1UXlrX8Re6H+hqyK9xDknjoUtcUivFZH2aACtlh+qJNh11NYeY5smFPvKQ9
-	 CQQAL3XTFLIrzJVbvLpz3d77vLRdFQZbTHtD/h7CZ0pjhH/xlIhALJ/7/kI1e9um6N
-	 WZ1XYPwhZIG2blTjyUi5i07tLLEof//xZtyTsKaM=
-Date: Tue, 08 Dec 2026 21:43:25 -0800
+	b=umdvklsoL/QeZ+KppG8JXfA30cxWd3Hh1vQ2Ya1SVnvpI/ifO3Q40OvkSzdQHWEss
+	 9M28kVCSEfPLMoUOoozPQQDRJ5EvyAHoVXqmwHBiYdqYhGRXY3qXsR9ec4sHhftDlN
+	 +3TOqzZE8TwxTmTWbGjR/D0OMwNtPG48v0f2xuAY=
+Date: Tue, 08 Dec 2026 21:43:26 -0800
 To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,sj@kernel.org,
-	sh@gentwo.org,rdunlap@infradead.org,manuelebnerli@mailbox.org,
-	lienze@kylinos.cn,jm5905938@gmail.com,jaeyeon.lee.dev@gmail.com,
-	corbet@lwn.net,adrianhuang0701@gmail.com,ruanjinjie@huawei.com,
+	rdunlap@infradead.org,corbet@lwn.net,adrianhuang0701@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261102150757.93058-10-sj@kernel.org>
-References: <20261102150757.93058-10-sj@kernel.org>
-Subject: [merged mm-stable] docs-admin-guide-mm-damon-reclaim-document-how-to-disable-watermarks.patch removed from -mm tree
-Message-Id: <20261209054326.1FF501F0092B@smtp.kernel.org>
+In-Reply-To: <20261102152849.96057-2-sj@kernel.org>
+References: <20261102152849.96057-2-sj@kernel.org>
+Subject: [merged mm-stable] docs-admin-guide-mm-damon-fix-various-typos.patch removed from -mm tree
+Message-Id: <20261209054327.563251F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,58 +56,109 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Docs/admin-guide/mm/damon/reclaim: document how to disable watermarks
+     Subject: Docs/admin-guide/mm/damon: fix various typos
 has been removed from the -mm tree.  Its filename was
-     docs-admin-guide-mm-damon-reclaim-document-how-to-disable-watermarks.patch
+     docs-admin-guide-mm-damon-fix-various-typos.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-Subject: Docs/admin-guide/mm/damon/reclaim: document how to disable watermarks
-Date: Mon, 02 Nov 2026 07:07:56 -0800
+From: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
+Subject: Docs/admin-guide/mm/damon: fix various typos
+Date: Mon, 02 Nov 2026 07:28:45 -0800
 
-DAMON_RECLAIM runs its scheme only while the free memory rate is
-between `wmarks_low` and `wmarks_mid`.
+Patch series "Docs/admin-guide/mm/damon: minor fixes", v2.
 
-But some users want to reclaim cold pages even while the system has
-plenty of free memory, and it is not obvious that the existing
-watermarks parameters can already do that. So Document the setup.
+Docs/admin-guide/mm/damon: minor fixes
 
-Link: https://patch.msgid.link/20261102150757.93058-10-sj@kernel.org
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+This small patch series fixes various typos, copy-paste mistakes, and an
+incorrect command syntax in the DAMON documentation files.
+
+
+This patch (of 3):
+
+Fix several spelling mistakes found while reading the DAMON
+documentation:
+  * trusworthy -> trustworthy
+  * DAMON_RCLAIM -> DAMON_RECLAIM
+  * charget -> charge
+  * hetmap -> heatmap
+  * colun -> column
+  * evelenth -> eleventh
+  * idlee -> idle
+
+Link: https://lore.kernel.org/20261102152849.96057-1-sj@kernel.org
+Link: https://patch.msgid.link/20261102152849.96057-2-sj@kernel.org
+Signed-off-by: Adrian Huang (Lenovo) <adrianhuang0701@gmail.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: SJ Park <sj@kernel.org>
 Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Randy Dunlap <rdunlap@infradead.org>
 Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>
-Cc: Enze Li <lienze@kylinos.cn>
-Cc: Aveline Noir <jm5905938@gmail.com>
-Cc: Jaeyeon Lee <jaeyeon.lee.dev@gmail.com>
-Cc: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
-Cc: "Shubhang Kaushik (Ampere)" <sh@gentwo.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
 
- Documentation/admin-guide/mm/damon/reclaim.rst |    4 ++++
- 1 file changed, 4 insertions(+)
+ Documentation/admin-guide/mm/damon/reclaim.rst |    4 ++--
+ Documentation/admin-guide/mm/damon/start.rst   |    6 +++---
+ Documentation/admin-guide/mm/damon/stat.rst    |    2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
---- a/Documentation/admin-guide/mm/damon/reclaim.rst~docs-admin-guide-mm-damon-reclaim-document-how-to-disable-watermarks
+--- a/Documentation/admin-guide/mm/damon/reclaim.rst~docs-admin-guide-mm-damon-fix-various-typos
 +++ a/Documentation/admin-guide/mm/damon/reclaim.rst
-@@ -193,6 +193,10 @@ DAMON_RECLAIM becomes inactive, so it do
- watermarks.  In the case, the system falls back to the LRU-list based page
- granularity reclamation logic.
+@@ -55,7 +55,7 @@ enabled
  
-+To keep DAMON_RECLAIM always active regardless of the free memory rate, set
-+``wmarks_high``, ``wmarks_mid`` and ``wmarks_low`` to ``1000``, ``1000`` and
-+``0``, respectively.
-+
- sample_interval
- ---------------
+ Enable or disable DAMON_RECLAIM.
  
+-You can enable DAMON_RCLAIM by setting the value of this parameter as ``Y``.
++You can enable DAMON_RECLAIM by setting the value of this parameter as ``Y``.
+ Setting it as ``N`` disables DAMON_RECLAIM.  Note that DAMON_RECLAIM could do
+ no real monitoring and reclamation due to the watermarks-based activation
+ condition.  Refer to below descriptions for the watermarks parameter for this.
+@@ -125,7 +125,7 @@ quota_reset_interval_ms
+ 
+ The time/size quota charge reset interval in milliseconds.
+ 
+-The charget reset interval for the quota of time (quota_ms) and size
++The charge reset interval for the quota of time (quota_ms) and size
+ (quota_sz).  That is, DAMON_RECLAIM does not try reclamation for more than
+ quota_ms milliseconds or quota_sz bytes within quota_reset_interval_ms
+ milliseconds.
+--- a/Documentation/admin-guide/mm/damon/start.rst~docs-admin-guide-mm-damon-fix-various-typos
++++ a/Documentation/admin-guide/mm/damon/start.rst
+@@ -69,16 +69,16 @@ monitored access pattern of the process
+ human readable format.
+ 
+ The first line of the output shows the relative access temperature (hotness) of
+-the regions in a single row hetmap format.  Each column on the heatmap
++the regions in a single row heatmap format.  Each column on the heatmap
+ represents regions of same size on the monitored virtual address space.  The
+-position of the colun on the row and the number on the column represents the
++position of the column on the row and the number on the column represents the
+ relative location and access temperature of the region.  ``[...]`` means
+ unmapped huge regions on the virtual address spaces.  The second line shows
+ additional information for better understanding the heatmap.
+ 
+ Each line of the output from the third line shows which virtual address range
+ (``addr XX size XX``) of the process is how frequently (``access XX %``)
+-accessed for how long time (``age XX``).  For example, the evelenth region of
++accessed for how long time (``age XX``).  For example, the eleventh region of
+ ~9.5 MiB size is being most frequently accessed for last 3.7 seconds.  Finally,
+ the fourth command stops DAMON.
+ 
+--- a/Documentation/admin-guide/mm/damon/stat.rst~docs-admin-guide-mm-damon-fix-various-typos
++++ a/Documentation/admin-guide/mm/damon/stat.rst
+@@ -81,7 +81,7 @@ Per-byte idle time (milliseconds) percen
+ DAMON_STAT calculates how long each byte of the memory was not accessed until
+ now (idle time), based on the current DAMON results snapshot.  For regions
+ having access frequency (nr_accesses) larger than zero, how long the current
+-access frequency level was kept multiplied by ``-1`` becomes the idlee time of
++access frequency level was kept multiplied by ``-1`` becomes the idle time of
+ every byte of the region.  If a region has zero access frequency (nr_accesses),
+ how long the region was keeping the zero access frequency (age) becomes the
+ idle time of every byte of the region.  Then, DAMON_STAT exposes the
 _
 
-Patches currently in -mm which might be from ruanjinjie@huawei.com are
+Patches currently in -mm which might be from adrianhuang0701@gmail.com are
 
+fs-proc-task_mmu-avoid-spurious-seq_file-warning-on-interrupted-vma-lookup.patch
 
