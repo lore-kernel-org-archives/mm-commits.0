@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836959;
-	b=pkAR+hWb9TIAH5yuF4lNL3RORhhOGLcG9dopLcaKhnndG4bjc1vl8lVQsPyt0GOQQJiu
-	 o8qh/urQQ7kEhC9vLwnjehSwukWmQ/yivLj0VOQoulbDPZ4YrSM1CWHZOoKuq86WdbeiY
-	 OuM5ew4pinbEBOey1aoRnM3EitMnLfitNgFrumUIyTW5aZ2/qZaD4m48yLU9QYCwXqCBA
-	 esxE2ncvZoyXI4j9chwpywI7y4cSENxeTt1Qf7fsznYngALkLMQ/T7TgvuNf9RghlHSo/
-	 R9RelZYQ1nmVOzEr6s4ebkMISS6lHg+iIJg/jgdkYOKD+GOyhyl8XH5MteD0w3TYvjg==
+	t=1796836960;
+	b=p22dWL/3Jqv7eziEgxfHob44sZ9yeShvbkbRozCGAALfc6g9vaxbbCyNarm0VXn8trb/
+	 we+ExIi+C6vXn4re79DnQCyk1mJNakfcocA4yWoq6mz/z2gOkETQJC+jLzQfa1QXd4qIU
+	 94uHI6lEI7FTrYdOJg80+la74EE2Tz8j+OBsr/tArxSmk2xT74N0MeyY+5zWwQuq5oM34
+	 gYsaoXbezJOQp+sebntRKY7YKaLDSrjrrMEUSEriv29RJwgWbMQrl895fPwP9CmOqWbAb
+	 DEoOK5GaiEtRZBeR1Z5y/h52bILsQGDGi29uhRJ025M7/7QkDFSUiDTKUQBk9/1MgaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836960;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=LObtff26iLY6Sj4xS6rgEJwUMHyrh3mANaLv+hrLSpo=;
-	b=M8K8ZOYCejZyMvX4qb7tqryfOLN72nPHfQDeAXWK4X3d2ksIm0euU6NXY/cJsXxS0ASh
-	 2eSuxwWKffAFleonnswRwXdT9s26CU3M8qnVU64a66xG791DCZBYKCsPXK/SlejRw3S4+
-	 NeySwwNY1UGBh5uUw5IN+NZgTxH3LZ8q9X+ZQiL7zaTBa66IaZXiOI0MyoPzOUUEqT5R3
-	 NJBYwPJu0/TDvPqi9CP48Uv9ub09Ia+eeGHVSH5M9aujpdGr3iGXGbJKynTrq3hW+yB2q
-	 mmnRftf29qJahNq350J4c37ISAWnTyvf/yRoR0I4nkHJSxRrTkBrVqz34RRwcQsxVPA==
+	bh=mpDJoSclbKW+NsHyaAy3SVBPdX4yw49Y1LAH7aUx+kM=;
+	b=CNkmrXJiVOyhu+WUvCMTYBPlgV2VWxV0oABS4g1yk6b+CVQgDJDhGs3eFG4jn5o7l+bI
+	 MilJYsxmgtMDSiV/RdahifWNqGvkcuqdbyttlLsNcspuSG9gs97tQmblTU3y8mGBROOKN
+	 quMhdDsWkGNbxXoTF5GwxlPxZFS09w3r5bb3fpNO97g3y+UHOfXNq+qcuVDuk1l0bUOak
+	 fQn5joimT3u3rR4EVnHjdceWSdXc2shNZYXDwL9Zzpvgwkrhq3G/dD1ewoe05mwGfZec/
+	 iia3zW1T3kC/yUMdFN6VlgznpoeTlqmLQw/AVNgFmqfCs268nX16gfKk6acJcii6YOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pqyU33NQ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2ZN769nJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0186606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98CDF606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pqyU33NQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 137FF1F0092B;
-	Wed,  9 Dec 2026 17:22:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2ZN769nJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 606741F0092B;
+	Wed,  9 Dec 2026 17:22:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836959;
-	bh=LObtff26iLY6Sj4xS6rgEJwUMHyrh3mANaLv+hrLSpo=;
+	d=linux-foundation.org; s=korg; t=1796836960;
+	bh=mpDJoSclbKW+NsHyaAy3SVBPdX4yw49Y1LAH7aUx+kM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=pqyU33NQnZkNCBWeeF2djG5wAeWKcuE1ptRR1qY6qP17C2NhiMmu/Yq1DU7FO8xIU
-	 bXhK4AJ0HLgvntA2y+iNMXYuDaUtOuIUIexoMVFTEbO6CsbI+sQd2wa0nER2OHMHr1
-	 sik+iIBmrt+pNFpyMa4coHnRlwg5OwTzPRuxY458=
-Date: Wed, 09 Dec 2026 09:22:38 -0800
-To: mm-commits@vger.kernel.org,rafael@kernel.org,pavel@kernel.org,
-	lenb@kernel.org,glider@google.com,elver@google.com,dvyukov@google.com,
-	david@kernel.org,rppt@kernel.org,akpm@linux-foundation.org
+	b=2ZN769nJDR8dfqxSAJzQj8boBu9Z8l4dOR1ul9c3lAlPmnfgr9nGQV81GffTA4Qoi
+	 dKuTcvFXDr2JdZ41K6EzHULmA4G9FBCuelxw0xCkz7bLNB+TugQA3JMMZR4xIoPyLy
+	 jONJ0WUnDLzdFu4Cjwr6ShbN+04fkSD136exDnt4=
+Date: Wed, 09 Dec 2026 09:22:39 -0800
+To: mm-commits@vger.kernel.org,yang.yang29@zte.com.cn,xu.xin@linux.dev,
+	thomas.weissschuh@linutronix.de,fan.yu9@zte.com.cn,corbet@lwn.net,
+	wang.yaxin@zte.com.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20260926-hibernation-v2-5-235f69f3ab2a@kernel.org>
-References: <20260926-hibernation-v2-5-235f69f3ab2a@kernel.org>
-Subject: [merged mm-nonmm-stable] hibernation-make-hibernation-unavailable-when-debug_pagealloc-is-on.patch removed from -mm tree
-Message-Id: <20261209172239.137FF1F0092B@smtp.kernel.org>
+In-Reply-To: <202609232103177521ISAibnqneYbXXYDwURYL@zte.com.cn>
+References: <202609232103177521ISAibnqneYbXXYDwURYL@zte.com.cn>
+Subject: [merged mm-nonmm-stable] delaytop-add-delay-max-for-delaytop.patch removed from -mm tree
+Message-Id: <20261209172240.606741F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,187 +56,437 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: hibernation: make hibernation unavailable when debug_pagealloc is on
+     Subject: delaytop: add delay max for delaytop
 has been removed from the -mm tree.  Its filename was
-     hibernation-make-hibernation-unavailable-when-debug_pagealloc-is-on.patch
+     delaytop-add-delay-max-for-delaytop.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: hibernation: make hibernation unavailable when debug_pagealloc is on
-Date: Sat, 26 Sep 2026 12:26:34 +0300
+From: Wang Yaxin <wang.yaxin@zte.com.cn>
+Subject: delaytop: add delay max for delaytop
+Date: Wed, 23 Sep 2026 21:03:17 +0800
 
-Back in 2008 when commit 8a235efad548a ("Hibernation: Handle
-DEBUG_PAGEALLOC on x86") enabled coexistence of hibernation and
-DEBUG_PAGEALLOC, the world was simpler, the combination was only supported
-on x86 and a non-present page in the direct map meant that the page was
-free and debug_pagealloc removed its mapping.
+Patch series "delaytop: add delay max, timestamp and sorting for top
+latency analysis", v5.
 
-Nowadays there are more architectures with inconsistent views of how the
-direct map should be managed, there are more debug mechanisms in MM that
-can either drop a page from the direct map (e.g. KFENCE) or require that a
-page must be mapped immediately after resume (e.g. init_on_free).
+Add delay max, timestamp of delay max and max-delay sorting to delaytop,
+which can help quickly detect potential abnormal delays from a global
+perspective and locate the top-N processes with the highest latency
+spikes.
 
-The latter constraint is particularly nasty, because enabling
-debug_pagealloc and PAGE_POISON at the same time simply breaks resume:
+Problem
+=======
+Delay accounting can track the average delay of processes to show
+system workload.  delaytop provides a global view of average delays
+across all tasks, which differs from getdelays's single-task
+perspective.  However, when a process experiences a significant delay,
+maybe a delay spike, which adversely affects performance, delaytop can
+only display the average delay over a period of time.  Yet, average
+delay is unhelpful for diagnosing delay peak.  A brief but severe
+latency spike is averaged out and hidden by the average-only metric,
+and the top-N list sorted by average cannot identify the processes that
+actually contributed most to the delay peak, nor provide any time
+context to correlate the spike with other system events.
 
-  BUG: unable to handle page fault for address: ffff888000100000
-  #PF: supervisor write access in kernel mode
-  #PF: error_code(0x0002) - not-present page
-  PGD 4f0c067 P4D 4f0c067 PUD 4f0d067 PMD 4f0e067 PTE 800fffffffeff020
-  Oops: Oops: 0002 [#1] SMP DEBUG_PAGEALLOC NOPTI
-  CPU: 0 UID: 0 PID: 477 Comm: bash Not tainted 7.3.0-rc3-00090-g4a613f1d9124 #1 PREEMPT(full)
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
-  RIP: 0010:__kernel_poison_pages+0x45/0x70
-  Code: 89 fa 48 c1 e6 06 48 01 fe 48 89 d1 48 2b 0d 9a ed 87 01 48 83 c2 40 48 c1 f9 06 48 c1 e1 0c 48 03 0d 97 ed 87 01 48 8d 79 08 <48> 89 01 48 83 e7 f8 48 89 81 f8 0f 00 00 48 29 f9 81 c1 00 10 00
-  RSP: 0018:ffffc900017dfd78 EFLAGS: 00010086
-  RAX: aaaaaaaaaaaaaaaa RBX: 0000000000000000 RCX: ffff888000100000
-  RDX: ffffea0000004040 RSI: ffffea0000004040 RDI: ffff888000100008
-  RBP: 0000000000000000 R08: ffff888130fcada0 R09: 00000000723e0de4
-  R10: 0000000096ad9215 R11: 00000000db907bcf R12: 0000000000000005
-  R13: 0000000000000005 R14: 0000000000000000 R15: 0000000000000000
-  FS:  00007f8f2243e780(0000) GS:ffff8882e8e13000(0000) knlGS:0000000000000000
-  CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-  CR2: ffff888000100000 CR3: 0000000140679000 CR4: 0000000000750ef0
-  PKRU: 55555554
-  Call Trace:
-   <TASK>
-   clear_or_poison_free_pages+0xd1/0xe0
-   hibernation_snapshot+0x548/0x5a0
-   hibernate.cold+0xcb/0x321
-   state_store+0xc3/0xd0
-   kernfs_fop_write_iter+0x163/0x240
-   vfs_write+0x21f/0x550
-   ksys_write+0x70/0xf0
-   do_syscall_64+0xb1/0x590
-   ? __irq_exit_rcu+0x40/0x110
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-  RIP: 0033:0x7f8f224d0687
-  Code: 48 89 fa 4c 89 df e8 58 b3 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-  RSP: 002b:00007ffe7bbe0910 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-  RAX: ffffffffffffffda RBX: 00007f8f2243e780 RCX: 00007f8f224d0687
-  RDX: 0000000000000005 RSI: 000055e3e53135d0 RDI: 0000000000000001
-  RBP: 000055e3e53135d0 R08: 0000000000000000 R09: 0000000000000000
-  R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000005
-  R13: 00007f8f226295c0 R14: 00007f8f22626e80 R15: 0000000000000000
-   </TASK>
-  Modules linked in:
-  CR2: ffff888000100000
+Solution
+========
+Extend delaytop with the delay max, timestamp and sorting ability:
 
-It's possible to build a complex infrastructure involving a new page flag
-and/or page_type to allow robust hibernation and restore with
-debug_pagealloc enabled.
+1. delay_max fields track the maximum delay value for each delay type
+   (cpu, blkio, irq, swapin, freepages, thrashing, compact, wpcopy)
+   per task, recording every delay peak since task start.
 
-This infrastructure requires a proper detection whether it is safe to
-temporarily remap a page to include it in the hibernation snapshot because
-relying on kernel_page_present() is too permissive and may include pages
-that were deliberately removed from the direct map for security reasons.
+2. Record the timestamp when each maximum delay occurred, which is the
+   same capability as getdelays but provided from a global perspective.
 
-This complexity does not seem justified to deal with an esoteric use case
-of hibernating a system that runs with debug_pagealloc enabled.
+3. The -t/--type option displays only the specified delay type with
+   avg/max/timestamp side by side, and sorts tasks by the maximum delay
+   in descending order.  This highlights the top-N processes with the
+   highest delay spikes, so abnormal delays can be located from a
+   global perspective and root causes pinpointed by correlating the
+   timestamps with logs, traces or other metrics.
 
-Make hibernation unavailable when debug_pagealloc is enabled and simplify
-hibernate_{map,unmap}_page() that don't need to deal with debug_pagealloc
-anymore.
+Use case
+========
+bash# ./delaytop -t cpu
+System Pressure Information: (avg10/avg60/avg300/total)
+CPU some:       0.4%/   0.2%/   0.1%/     220(ms)
+CPU full:       0.0%/   0.0%/   0.0%/       0(ms)
+Memory full:    0.0%/   0.0%/   0.0%/       0(ms)
+Memory some:    0.0%/   0.0%/   0.0%/       0(ms)
+IO full:        0.0%/   0.0%/   0.0%/      12(ms)
+IO some:        0.0%/   0.0%/   0.0%/      13(ms)
+IRQ full:       0.0%/   0.0%/   0.0%/       0(ms)
+[q]quit
+Top 20 processes (sorted by cpu MAX delay, largest first):
+PID      TGID  COMMAND          AVG(ms)  MAX(ms)   MAX_TIMESTAMP
+ ----------------------------------------------------------------
+9         9   kworker/0:0-eve   0.59   16.87  2026-05-27T13:32:39
+30        30  kworker/2:0H-kb   2.87   11.36  2026-05-27T13:32:36
+27        27  migration/2       1.05    9.51  2026-05-27T13:32:37
+50        50  kworker/2:1-eve   0.50    9.13  2026-05-27T13:32:37
+15        15  rcu_preempt       0.11    8.98  2026-05-27T13:32:37
+1         1   init              0.17    7.12  2026-05-27T13:32:38
 
-Link: https://patch.msgid.link/20260926-hibernation-v2-5-235f69f3ab2a@kernel.org
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+
+This patch (of 3):
+
+Previously delaytop only showed average delays. Add delay_max fields to
+track the maximum delay value for each delay type (cpu, blkio, irq, swapin,
+freepages, thrashing, compact, wpcopy) per task.
+
+This provides a global view of all tasks' delay spikes, which is essential
+for identifying processes that experienced brief but significant latency
+events that would be hidden by average-only metrics.
+
+The -t/--type option displays only the specified delay type with avg/max
+values side by side, allowing focused analysis:
+  delaytop -t cpu    # Show only CPU delay with avg/max
+  delaytop -t wpcopy    # Show Copy-on-Write delay with avg/max
+
+Link: https://lore.kernel.org/20260923210149015t-X8AvGrXfHE4PDn9gZOM@zte.com.cn
+Link: https://patch.msgid.link/202609232103177521ISAibnqneYbXXYDwURYL@zte.com.cn
+Signed-off-by: Wang Yaxin <wang.yaxin@zte.com.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Rafael J. Wysocki <rafael@kernel.org>
-Cc: Alexander Potapenko <glider@google.com>
-Cc: Marco Elver <elver@google.com>
-Cc: Dmitry Vyukov <dvyukov@google.com>
-Cc: Len Brown <lenb@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>
+Cc: Fan Yu <fan.yu9@zte.com.cn>
+Cc: Yang Yang <yang.yang29@zte.com.cn>
+Cc: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Xu Xin <xu.xin@linux.dev>
 
- kernel/power/hibernate.c |    1 +
- kernel/power/snapshot.c  |   31 +++++--------------------------
- 2 files changed, 6 insertions(+), 26 deletions(-)
+ tools/accounting/delaytop.c |  165 ++++++++++++++++++++++++++--------
+ 1 file changed, 131 insertions(+), 34 deletions(-)
 
---- a/kernel/power/hibernate.c~hibernation-make-hibernation-unavailable-when-debug_pagealloc-is-on
-+++ a/kernel/power/hibernate.c
-@@ -116,6 +116,7 @@ bool hibernation_available(void)
- 	return nohibernate == 0 &&
- 		!security_locked_down(LOCKDOWN_HIBERNATION) &&
- 		!secretmem_active() && !cxl_mem_active() &&
-+		!debug_pagealloc_enabled() &&
- 		arch_hibernation_available();
+--- a/tools/accounting/delaytop.c~delaytop-add-delay-max-for-delaytop
++++ a/tools/accounting/delaytop.c
+@@ -75,13 +75,21 @@
+ 	{#name, #cmd, \
+ 	offsetof(struct task_info, name##_delay_total), \
+ 	offsetof(struct task_info, name##_count), \
++	offsetof(struct task_info, name##_delay_max), \
+ 	modes}
+-#define END_FIELD {NULL, 0, 0}
++#define SORT_FIELD_NO_MAX(name, cmd, modes) \
++	{#name, #cmd, \
++	offsetof(struct task_info, name##_delay_total), \
++	offsetof(struct task_info, name##_count), \
++	0, \
++	modes}
++#define END_FIELD {NULL, 0, 0, 0, 0, 0}
+ 
+ /* Display mode types */
+ #define MODE_TYPE_ALL	(0xFFFFFFFF)
+ #define MODE_DEFAULT	(1 << 0)
+ #define MODE_MEMVERBOSE	(1 << 1)
++#define MODE_TYPE	(1 << 2)	/* Display specific type with avg/max */
+ 
+ /* PSI statistics structure */
+ struct psi_stats {
+@@ -108,20 +116,28 @@ struct task_info {
+ 	char command[TASK_COMM_LEN];
+ 	unsigned long long cpu_count;
+ 	unsigned long long cpu_delay_total;
++	unsigned long long cpu_delay_max;
+ 	unsigned long long blkio_count;
+ 	unsigned long long blkio_delay_total;
++	unsigned long long blkio_delay_max;
+ 	unsigned long long swapin_count;
+ 	unsigned long long swapin_delay_total;
++	unsigned long long swapin_delay_max;
+ 	unsigned long long freepages_count;
+ 	unsigned long long freepages_delay_total;
++	unsigned long long freepages_delay_max;
+ 	unsigned long long thrashing_count;
+ 	unsigned long long thrashing_delay_total;
++	unsigned long long thrashing_delay_max;
+ 	unsigned long long compact_count;
+ 	unsigned long long compact_delay_total;
++	unsigned long long compact_delay_max;
+ 	unsigned long long wpcopy_count;
+ 	unsigned long long wpcopy_delay_total;
++	unsigned long long wpcopy_delay_max;
+ 	unsigned long long irq_count;
+ 	unsigned long long irq_delay_total;
++	unsigned long long irq_delay_max;
+ 	unsigned long long mem_count;
+ 	unsigned long long mem_delay_total;
+ };
+@@ -141,6 +157,7 @@ struct field_desc {
+ 	const char *cmd_char;	/* Interactive command */
+ 	unsigned long total_offset; /* Offset of total delay in task_info */
+ 	unsigned long count_offset; /* Offset of count in task_info */
++	unsigned long max_offset;  /* Offset of max delay in task_info */
+ 	size_t supported_modes; /* Supported display modes */
+ };
+ 
+@@ -153,6 +170,7 @@ struct config {
+ 	int monitor_pid;		/* Monitor specific PID */
+ 	char *container_path;	/* Path to container cgroup */
+ 	const struct field_desc *sort_field;	/* Current sort field */
++	const struct field_desc *type_field;	/* Type field for -t option */
+ 	size_t display_mode;	/* Current display mode */
+ };
+ 
+@@ -164,15 +182,15 @@ static int task_count;
+ static int running = 1;
+ static struct container_stats container_stats;
+ static const struct field_desc sort_fields[] = {
+-	SORT_FIELD(cpu,		c,	MODE_DEFAULT),
+-	SORT_FIELD(blkio,	i,	MODE_DEFAULT),
+-	SORT_FIELD(irq,		q,	MODE_DEFAULT),
+-	SORT_FIELD(mem,		m,	MODE_DEFAULT | MODE_MEMVERBOSE),
+-	SORT_FIELD(swapin,	s,	MODE_MEMVERBOSE),
+-	SORT_FIELD(freepages,	r,	MODE_MEMVERBOSE),
+-	SORT_FIELD(thrashing,	t,	MODE_MEMVERBOSE),
+-	SORT_FIELD(compact,	p,	MODE_MEMVERBOSE),
+-	SORT_FIELD(wpcopy,	w,	MODE_MEMVERBOSE),
++	SORT_FIELD(cpu,		c,	MODE_DEFAULT | MODE_TYPE),
++	SORT_FIELD(blkio,	i,	MODE_DEFAULT | MODE_TYPE),
++	SORT_FIELD(irq,		q,	MODE_DEFAULT | MODE_TYPE),
++	SORT_FIELD_NO_MAX(mem,	m,	MODE_DEFAULT | MODE_MEMVERBOSE),
++	SORT_FIELD(swapin,	s,	MODE_MEMVERBOSE | MODE_TYPE),
++	SORT_FIELD(freepages,	r,	MODE_MEMVERBOSE | MODE_TYPE),
++	SORT_FIELD(thrashing,	t,	MODE_MEMVERBOSE | MODE_TYPE),
++	SORT_FIELD(compact,	p,	MODE_MEMVERBOSE | MODE_TYPE),
++	SORT_FIELD(wpcopy,	w,	MODE_MEMVERBOSE | MODE_TYPE),
+ 	END_FIELD
+ };
+ static int sort_selected;
+@@ -265,6 +283,7 @@ static void usage(void)
+ 	"  -p, --pid=PID            Monitor only the specified PID\n"
+ 	"  -C, --container=PATH     Monitor the container at specified cgroup path\n"
+ 	"  -s, --sort=FIELD         Sort by delay field (default: cpu)\n"
++	"  -t, --type=FIELD         Display only specified delay type with avg/max\n"
+ 	"  -M, --memverbose         Display memory detailed information\n");
+ 	exit(0);
  }
+@@ -283,6 +302,7 @@ static void parse_args(int argc, char **
+ 		{"processes", required_argument, 0, 'P'},
+ 		{"sort", required_argument, 0, 's'},
+ 		{"container", required_argument, 0, 'C'},
++		{"type", required_argument, 0, 't'},
+ 		{"memverbose", no_argument, 0, 'M'},
+ 		{0, 0, 0, 0}
+ 	};
+@@ -292,6 +312,7 @@ static void parse_args(int argc, char **
+ 	cfg.iterations = 0;
+ 	cfg.max_processes = 20;
+ 	cfg.sort_field = &sort_fields[0];	/* Default sorted by CPU delay */
++	cfg.type_field = NULL;				/* No type field by default */
+ 	cfg.output_one_time = 0;
+ 	cfg.monitor_pid = 0;	/* 0 means monitor all PIDs */
+ 	cfg.container_path = NULL;
+@@ -300,7 +321,7 @@ static void parse_args(int argc, char **
+ 	while (1) {
+ 		int option_index = 0;
  
---- a/kernel/power/snapshot.c~hibernation-make-hibernation-unavailable-when-debug_pagealloc-is-on
-+++ a/kernel/power/snapshot.c
-@@ -85,12 +85,7 @@ static inline int hibernate_map_page(str
- 	if (is_kfence_address(page_address(page)))
- 		return kfence_force_mapping(page) ? 0 : -EFAULT;
+-		c = getopt_long(argc, argv, "hd:n:p:oP:C:s:M", long_options, &option_index);
++		c = getopt_long(argc, argv, "hd:n:p:oP:C:s:t:M", long_options, &option_index);
+ 		if (c == -1)
+ 			break;
  
--	if (IS_ENABLED(CONFIG_ARCH_HAS_SET_DIRECT_MAP)) {
--		return set_direct_map_default_noflush(page, 1);
--	} else {
--		debug_pagealloc_map_pages(page, 1);
--		return 0;
--	}
-+	return 0;
- }
+@@ -363,9 +384,32 @@ static void parse_args(int argc, char **
  
- static inline int hibernate_unmap_page(struct page *page)
-@@ -98,17 +93,6 @@ static inline int hibernate_unmap_page(s
- 	if (is_kfence_address(page_address(page)))
- 		return kfence_reset_mapping(page) ? 0 : -EFAULT;
+ 			cfg.sort_field = field;
+ 			break;
++		case 't':
++			if (strlen(optarg) == 0) {
++				fprintf(stderr, "Error: empty type field\n");
++				exit(1);
++			}
++
++			field = get_field_by_name(optarg);
++			/* Show available fields if invalid option provided */
++			if (!field || !(field->supported_modes & MODE_TYPE)) {
++				fprintf(stderr, "Error: invalid type field '%s'\n", optarg);
++				display_available_fields(MODE_TYPE);
++				exit(1);
++			}
++
++			cfg.type_field = field;
++			cfg.display_mode = MODE_TYPE;
++			break;
+ 		case 'M':
+ 			cfg.display_mode = MODE_MEMVERBOSE;
+-			cfg.sort_field = get_field_by_name("mem");
++			/* Find first field supporting MODE_MEMVERBOSE for sorting */
++			for (field = sort_fields; field->name != NULL; field++) {
++				if (field->supported_modes & MODE_MEMVERBOSE) {
++					cfg.sort_field = field;
++					break;
++				}
++			}
+ 			break;
+ 		default:
+ 			fprintf(stderr, "Try 'delaytop --help' for more information.\n");
+@@ -690,7 +734,12 @@ static void fetch_and_fill_task_info(int
+ 			nested_len = NLA_PAYLOAD(na->nla_len);
+ 			while (nested_len > 0) {
+ 				if (nested->nla_type == TASKSTATS_TYPE_STATS) {
+-					memcpy(&stats, NLA_DATA(nested), sizeof(stats));
++					size_t payload_len = NLA_PAYLOAD(nested->nla_len);
++
++					memset(&stats, 0, sizeof(stats));
++					if (payload_len > sizeof(stats))
++						payload_len = sizeof(stats);
++					memcpy(&stats, NLA_DATA(nested), payload_len);
+ 					if (task_count < MAX_TASKS) {
+ 						tasks[task_count].pid = pid;
+ 						tasks[task_count].tgid = pid;
+@@ -699,20 +748,28 @@ static void fetch_and_fill_task_info(int
+ 						tasks[task_count].command[TASK_COMM_LEN - 1] = '\0';
+ 						SET_TASK_STAT(task_count, cpu_count);
+ 						SET_TASK_STAT(task_count, cpu_delay_total);
++						SET_TASK_STAT(task_count, cpu_delay_max);
+ 						SET_TASK_STAT(task_count, blkio_count);
+ 						SET_TASK_STAT(task_count, blkio_delay_total);
++						SET_TASK_STAT(task_count, blkio_delay_max);
+ 						SET_TASK_STAT(task_count, swapin_count);
+ 						SET_TASK_STAT(task_count, swapin_delay_total);
++						SET_TASK_STAT(task_count, swapin_delay_max);
+ 						SET_TASK_STAT(task_count, freepages_count);
+ 						SET_TASK_STAT(task_count, freepages_delay_total);
++						SET_TASK_STAT(task_count, freepages_delay_max);
+ 						SET_TASK_STAT(task_count, thrashing_count);
+ 						SET_TASK_STAT(task_count, thrashing_delay_total);
++						SET_TASK_STAT(task_count, thrashing_delay_max);
+ 						SET_TASK_STAT(task_count, compact_count);
+ 						SET_TASK_STAT(task_count, compact_delay_total);
++						SET_TASK_STAT(task_count, compact_delay_max);
+ 						SET_TASK_STAT(task_count, wpcopy_count);
+ 						SET_TASK_STAT(task_count, wpcopy_delay_total);
++						SET_TASK_STAT(task_count, wpcopy_delay_max);
+ 						SET_TASK_STAT(task_count, irq_count);
+ 						SET_TASK_STAT(task_count, irq_delay_total);
++						SET_TASK_STAT(task_count, irq_delay_max);
+ 						set_mem_count(&tasks[task_count]);
+ 						set_mem_delay_total(&tasks[task_count]);
+ 						task_count++;
+@@ -777,14 +834,14 @@ static int compare_tasks(const void *a,
+ 	const struct task_info *t2 = (const struct task_info *)b;
+ 	unsigned long long total1;
+ 	unsigned long long total2;
+-	unsigned long count1;
+-	unsigned long count2;
++	unsigned long long count1;
++	unsigned long long count2;
+ 	double avg1, avg2;
  
--	if (IS_ENABLED(CONFIG_ARCH_HAS_SET_DIRECT_MAP)) {
--		unsigned long addr = (unsigned long)page_address(page);
--		int ret  = set_direct_map_invalid_noflush(page, 1);
--
--		if (ret)
--			return ret;
--
--		flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
--	} else {
--		debug_pagealloc_unmap_pages(page, 1);
--	}
+ 	total1 = *(unsigned long long *)((char *)t1 + cfg.sort_field->total_offset);
+ 	total2 = *(unsigned long long *)((char *)t2 + cfg.sort_field->total_offset);
+-	count1 = *(unsigned long *)((char *)t1 + cfg.sort_field->count_offset);
+-	count2 = *(unsigned long *)((char *)t2 + cfg.sort_field->count_offset);
++	count1 = *(unsigned long long *)((char *)t1 + cfg.sort_field->count_offset);
++	count2 = *(unsigned long long *)((char *)t2 + cfg.sort_field->count_offset);
+ 
+ 	avg1 = average_ms(total1, count1);
+ 	avg2 = average_ms(total2, count2);
+@@ -794,6 +851,26 @@ static int compare_tasks(const void *a,
  	return 0;
  }
  
-@@ -1446,10 +1430,10 @@ static inline bool do_copy_page(long *ds
- /*
-  * safe_copy_page - Copy a page in a safe way.
-  *
-- * Check if the page we are going to copy is marked as present in the kernel
-- * page tables. This always is the case if CONFIG_DEBUG_PAGEALLOC or
-- * CONFIG_ARCH_HAS_SET_DIRECT_MAP is not set. In that case kernel_page_present()
-- * always returns 'true'.
-+ * Page could be not present in the kernel page tables. Try to map it before
-+ * copiyng and unmap back as needed.
-+ * If the kernel page table update fails, bail out with an error.
-+ *
-  * Sets @zeros_only to true if the page was entirely composed of zeros.
-  *
-  * Returns 0 on success, a negative error code on failure.
-@@ -1458,11 +1442,6 @@ static int safe_copy_page(void *dst, str
++/* Get delay values for a specific field */
++static void get_field_delay_values(const struct task_info *task, const struct field_desc *field,
++				   double *avg_ms, double *max_ms)
++{
++	unsigned long long total, count, max;
++
++	if (!field || !field->max_offset) {
++		*avg_ms = 0;
++		*max_ms = 0;
++		return;
++	}
++
++	total = *(unsigned long long *)((char *)task + field->total_offset);
++	count = *(unsigned long long *)((char *)task + field->count_offset);
++	*avg_ms = average_ms(total, count);
++
++	max = *(unsigned long long *)((char *)task + field->max_offset);
++	*max_ms = (double)max / 1000000.0;  /* Convert nanoseconds to milliseconds */
++}
++
+ /* Sort tasks by selected field */
+ static void sort_tasks(void)
  {
- 	int err;
+@@ -847,7 +924,12 @@ static void get_container_stats(void)
+ 	while (nl_len > 0) {
+ 		if (na->nla_type == CGROUPSTATS_TYPE_CGROUP_STATS) {
+ 			/* Get the cgroupstats structure */
+-			memcpy(&stats, NLA_DATA(na), sizeof(stats));
++			size_t payload_len = NLA_PAYLOAD(na->nla_len);
++
++			memset(&stats, 0, sizeof(stats));
++			if (payload_len > sizeof(stats))
++				payload_len = sizeof(stats);
++			memcpy(&stats, NLA_DATA(na), payload_len);
  
--	if (kernel_page_present(s_page)) {
--		*zeros_only = do_copy_page(dst, page_address(s_page));
--		return 0;
--	}
--
- 	err = hibernate_map_page(s_page);
- 	if (err)
- 		return err;
+ 			/* Fill container stats */
+ 			container_stats.nr_sleeping = stats.nr_sleeping;
+@@ -950,29 +1032,44 @@ static void display_results(int psi_ret)
+ 	suc &= BOOL_FPRINT(out, "Top %d processes (sorted by %s delay):\n",
+ 			cfg.max_processes, get_name_by_field(cfg.sort_field));
+ 
+-	suc &= BOOL_FPRINT(out, "%8s  %8s  %-17s", "PID", "TGID", "COMMAND");
+-	if (cfg.display_mode == MODE_MEMVERBOSE) {
+-		suc &= BOOL_FPRINT(out, "%8s %8s %8s %8s %8s %8s\n",
+-			"MEM(ms)", "SWAP(ms)", "RCL(ms)",
+-			"THR(ms)", "CMP(ms)", "WP(ms)");
+-		suc &= BOOL_FPRINT(out, "-----------------------");
+-		suc &= BOOL_FPRINT(out, "-----------------------");
+-		suc &= BOOL_FPRINT(out, "-----------------------");
+-		suc &= BOOL_FPRINT(out, "---------------------\n");
++	if (cfg.display_mode == MODE_TYPE && cfg.type_field) {
++		/* Display mode for -t option: show only specified type with avg/max */
++		suc &= BOOL_FPRINT(out, "%8s  %8s  %-17s %12s %12s\n",
++			"PID", "TGID", "COMMAND",
++			"AVG(ms)", "MAX(ms)");
++		suc &= BOOL_FPRINT(out, "----------------------------------------------------\n");
+ 	} else {
+-		suc &= BOOL_FPRINT(out, "%8s %8s %8s %8s\n",
+-			"CPU(ms)", "IO(ms)", "IRQ(ms)", "MEM(ms)");
+-		suc &= BOOL_FPRINT(out, "-----------------------");
+-		suc &= BOOL_FPRINT(out, "-----------------------");
+-		suc &= BOOL_FPRINT(out, "--------------------------\n");
++		suc &= BOOL_FPRINT(out, "%8s  %8s  %-17s", "PID", "TGID", "COMMAND");
++		if (cfg.display_mode == MODE_MEMVERBOSE) {
++			suc &= BOOL_FPRINT(out, "%8s %8s %8s %8s %8s %8s\n",
++				"MEM(ms)", "SWAP(ms)", "RCL(ms)",
++				"THR(ms)", "CMP(ms)", "WP(ms)");
++			suc &= BOOL_FPRINT(out, "-----------------------");
++			suc &= BOOL_FPRINT(out, "-----------------------");
++			suc &= BOOL_FPRINT(out, "-----------------------");
++			suc &= BOOL_FPRINT(out, "---------------------\n");
++		} else {
++			suc &= BOOL_FPRINT(out, "%8s %8s %8s %8s\n",
++				"CPU(ms)", "IO(ms)", "IRQ(ms)", "MEM(ms)");
++			suc &= BOOL_FPRINT(out, "-----------------------");
++			suc &= BOOL_FPRINT(out, "-----------------------");
++			suc &= BOOL_FPRINT(out, "--------------------------\n");
++		}
+ 	}
+ 
+ 	count = task_count < cfg.max_processes ? task_count : cfg.max_processes;
+ 
+ 	for (i = 0; i < count; i++) {
+-		suc &= BOOL_FPRINT(out, "%8d  %8d  %-15s",
++		suc &= BOOL_FPRINT(out, "%8d  %8d  %-17s",
+ 			tasks[i].pid, tasks[i].tgid, tasks[i].command);
+-		if (cfg.display_mode == MODE_MEMVERBOSE) {
++		if (cfg.display_mode == MODE_TYPE && cfg.type_field) {
++			double avg_ms, max_ms;
++
++			get_field_delay_values(&tasks[i], cfg.type_field, &avg_ms, &max_ms);
++
++			suc &= BOOL_FPRINT(out, " %12.2f %12.2f\n",
++				avg_ms, max_ms);
++		} else if (cfg.display_mode == MODE_MEMVERBOSE) {
+ 			suc &= BOOL_FPRINT(out, DELAY_FMT_MEMVERBOSE,
+ 				TASK_AVG(tasks[i], mem),
+ 				TASK_AVG(tasks[i], swapin),
 _
 
-Patches currently in -mm which might be from rppt@kernel.org are
+Patches currently in -mm which might be from wang.yaxin@zte.com.cn are
 
-mm-cma-simplify-cma_declare_contiguous_multi.patch
-mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch
-mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch
-userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch
-userfaultfd-mark-zero-pages-moved-by-uffdio_move-soft-dirty.patch
-userfaultfd-mark-thps-moved-by-uffdio_move-soft-dirty.patch
-selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
-selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2.patch
 
