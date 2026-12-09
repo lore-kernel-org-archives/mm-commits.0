@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836950;
-	b=zCueiJ62Lpkylw7kMXfrZNfBFzF8DVJkQOjFZCGdC92Ltva4Qj9G2yNNthRJfgksgoSJ
-	 RPwJ9x1GcHaQwtBsccteECpT5TCQ3IS/ZVdYPYmrK3SEe79yglyc6DjiNld9QXOR3OV+x
-	 Y1vj5XwnFlk0O5sqERE/MFWsPl9/r4h79TIVKKXx3myE6tk9zP+R7l8BK4+acKk7YzQF6
-	 LeipBpU0az1X5RgIhTn/z3OKYtBb/Fmedz98Cw0w9fk2Mon4Xnkytoyq1P39U7T96IRbs
-	 U61wMJ+cxjhN0HScecXKVZz9bmpbE4ZUSnGJG7BZI5rNemPWVexvQbwSXcdleQOu1ng==
+	t=1796836951;
+	b=eX0xq96CED5hi+X10cmlMPH4Kk9Ey9n7OfHcVz5KJYARzNXV/sFMGvI5ISbx51NPCtq1
+	 5R1PVpLgfw4/6VN7GTbENUzyeoRdcVnhr5I970OPabINyqsbdZ0XiteWkg+sJjQFl5gP6
+	 7rNiByFDC94tSnQuEjk7lbss1xXn5aDlFETDnwq7r39wLRKryBiTGp0EA6Zb61hCdjUxn
+	 /53h3hqJU+nzAvw76Kr6tNTfm38CJzsoItL3JsKoMco2U3muFo3DmPPOXpAOyMWiAAfUB
+	 3UqXb0wMPmIJOZ2RgNBswB1+wmnktQt8/poFwlWpWLAAnj+ikAY+M6fXXoPIZ39tytQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836951;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=5+sMzWIEcFhrHLarR4R+P/ncCGSH4niR6y7XlJinWvM=;
-	b=XA32tNWgHNUkVGLbicuhxMjWY0QSrGdl9FzyBhCmbZ4UMlQtqbTC0qzRpQi4uHqyPRlL
-	 ym5XVsx+G3Kb494uqtffXbGriR3aWXNtiTR3u1iexOtimo+O9c4eCc/50CDFPNk50LZ8q
-	 yA2eR8bn5l4vPDqD6DRNGPgoWuiU98UaSqTWTByPnV/spdx8s+FcKYP2Buz/aYq9kk20U
-	 9WnjNmJeMOfw7cPyQ/30r60uPJLn7HvsrBuYhwnHEEQx9HgSHiZC/Em7ODegYxGzsq4vA
-	 myQF59+VZ/OtXl5fZWJdGOxFnZGSX5FSQEGw0MUh9aHg6tUDRanYh7CjIHDVrJZP95Q==
+	bh=kmnKvcChnO9wjycIcaw9w89mrgYNC3hRxP7cO1JMpGo=;
+	b=hU71CFAcqFRmN3vsZ2jmOlLe8sqvPAV+qCikKb4kjOsDNYb/GWbiaZrgo9f7gFgcYDCO
+	 vC4bdit+sxFNzw1XQDwx79OXNl5Y3iJuzA/WqhZaMIBLzGQPVeXQV0/PsCr+Hg9KkBI76
+	 C7bmtI1mq8hf9NKbC5GDsSX8LbIrGF/YTQXmUZ4r/nuZ3jc310OURCttLzlcvPVdDlZSo
+	 2IO3o++PCxbMFE+aWfiBMLBtrgZtfDm8kSoYVPIkkNGUDa7WRRIt3vKrLZ9VnJdp2QfUm
+	 49SE2LBmrY9loHnNZ8KQO5bEe9ojaRv0I9CPDJZNyty1mhuv37Y32NBNU0/3wUkG8Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="DEB/JmTQ";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qiyehKq5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62691606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74630606A31D;
+	Wed,  9 Dec 2026 17:22:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DEB/JmTQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11A81F00A14;
-	Wed,  9 Dec 2026 17:22:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qiyehKq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A351F00936;
+	Wed,  9 Dec 2026 17:22:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836950;
-	bh=5+sMzWIEcFhrHLarR4R+P/ncCGSH4niR6y7XlJinWvM=;
+	d=linux-foundation.org; s=korg; t=1796836951;
+	bh=kmnKvcChnO9wjycIcaw9w89mrgYNC3hRxP7cO1JMpGo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=DEB/JmTQEeOgjMbPK5CZtR4KNyK4BVnMJo7kfOf1nkrzO264Ye/smggvj75jhL6PJ
-	 q6aJZEOUBAB2+5TSxszV0tzq/EsSkJ/eNxTcb3QXVUb8DlPzP70hsoLRrsdxDbAum7
-	 cdplxTMp33xEdUh3lpiTisTozc4mGmR3YSonLAHA=
-Date: Wed, 09 Dec 2026 09:22:29 -0800
-To: mm-commits@vger.kernel.org,richard120310@gmail.com,
-	handyhandyman.adam@gmail.com,nickolai@csail.mit.edu,akpm@linux-foundation.org
+	b=qiyehKq55xCE78TgoYfgbyOAvk/hyevWEqHLTJadqo2pAnwCgHm5CsFjEQ2Q3QKVO
+	 0DRfJYPEiuREdnGcaoSnOkmRyyy12c9dNjeD8/ENIa9OQV54fd7/xrnOzERH4FML2Y
+	 r7+4HvmdIDJzp8phjgnbpFm3ab1QtMlpfVJ9A/Yo=
+Date: Wed, 09 Dec 2026 09:22:30 -0800
+To: mm-commits@vger.kernel.org,teel4res@gmail.com,stable@vger.kernel.org,
+	shubhang@os.amperecomputing.com,shuaibinglu@126.com,shuah@kernel.org,
+	manfred@colorfullife.com,jan.koester@tuxist.de,dave@stgolabs.net,
+	cl@gentwo.org,sh@gentwo.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261011115136.767838-1-nickolai@csail.mit.edu>
-References: <20261011115136.767838-1-nickolai@csail.mit.edu>
-Subject: [merged mm-nonmm-stable] lib-plist-add-a-plist_test-case-for-plist_requeue-on-the-last-priority-bucket.patch removed from -mm tree
-Message-Id: <20261209172229.E11A81F00A14@smtp.kernel.org>
+In-Reply-To: <20261029-ipc-msg-qbytes-v3-1-fc3f4307c85b@gentwo.org>
+References: <20261029-ipc-msg-qbytes-v3-1-fc3f4307c85b@gentwo.org>
+Subject: [merged mm-nonmm-stable] ipc-msg-fix-msg_qbytes-truncation-in-ipc_set.patch removed from -mm tree
+Message-Id: <20261209172231.36A351F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,92 +57,201 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: lib/plist: add a plist_test case for plist_requeue() on the last priority bucket
+     Subject: ipc/msg: fix msg_qbytes truncation in IPC_SET
 has been removed from the -mm tree.  Its filename was
-     lib-plist-add-a-plist_test-case-for-plist_requeue-on-the-last-priority-bucket.patch
+     ipc-msg-fix-msg_qbytes-truncation-in-ipc_set.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Subject: lib/plist: add a plist_test case for plist_requeue() on the last priority bucket
-Date: Sun, 11 Oct 2026 07:51:34 -0400
+From: "Shubhang Kaushik (Ampere)" <sh@gentwo.org>
+Subject: ipc/msg: fix msg_qbytes truncation in IPC_SET
+Date: Thu, 29 Oct 2026 12:35:50 -0700
 
-The plist_requeue() shortcut inserted the node at the head of the list
-when the node was the first of the last priority bucket and had a
-successor of the same priority, with an earlier bucket present (fixed by
-43c91b152243 "lib/plist: fix plist_requeue() corrupting order in the last
-bucket").
+The msg_qbytes field in the struct msqid64_ds userspace ABI is an unsigned
+long.  Commit 889b331724c82 ("ipc/msg.c: consolidate all xxxctl_down()
+functions") passes that value to msgctl_down() as an int.
 
-The CONFIG_DEBUG_PLIST self-test did not catch it: it only requeues nodes
-it has just added, which are always the last of their bucket, so
-plist_requeue() returned early every time.
+On ABIs where unsigned long is wider than unsigned int, this narrows
+msg_qbytes before validation and assignment.  For example, an unprivileged
+queue owner can request msg_qbytes = 0x100000000.  The conversion to int
+changes this value to zero, which passes the msg_ctlmnb check.  IPC_SET
+then succeeds and sets q_qbytes to zero instead of rejecting the requested
+value with EPERM.
 
-Add a deterministic case for the failing shape: A(1) B(2) C(2), requeue B.
-The expected result is A(1) C(2) B(2), with B at the end of the list; the
-broken shortcut produced B(2) A(1) C(2).  Check it with a WARN() rather
-than a BUG_ON(), and skip plist_test_check() when the warning fires, since
-its BUG_ON()s would stop the boot on the misordered list; the node_list
-and prio_list links of the result are still verified by plist_test_check()
-when the order is right.
+For callers with CAP_SYS_RESOURCE, values with bit 31 set are also
+incorrectly sign-extended when assigned to q_qbytes.  In particular,
+UINT_MAX becomes ULONG_MAX rather than the requested UINT_MAX.
 
-Boot-tested on QEMU virt with a riscv64 defconfig kernel plus
-CONFIG_DEBUG_PLIST=y, built with LLVM=1.  With the fix applied the test
-passes and the boot proceeds.  With the fix reverted the warning fires at
-boot and the boot proceeds:
+Keep msg_qbytes as unsigned long through validation and assignment.  Also
+preserve its type in ipcctl_obtain_check(), which passes it to the
+unsigned-long audit field.
 
-  [    0.864761] start plist test
-  [    0.871849] ------------[ cut here ]------------
-  [    0.871905] plist_requeue() put the node in front of the list
-  [    0.872921] WARNING: lib/plist.c:295 at plist_test+0x33a/0x342, CPU#0: swapper/0/1
-  ...
-  [    0.885968] ---[ end trace 0000000000000000 ]---
-  [    0.887060] end plist test
+Add a regression test which drops CAP_SYS_RESOURCE and verifies that
+IPC_SET with a value above UINT_MAX fails with EPERM where unsigned long
+is wider than unsigned int.  Skip the test when it is not, capabilities
+are unavailable, or System V message queues are unavailable.
 
-Link: https://patch.msgid.link/20261011115136.767838-1-nickolai@csail.mit.edu
-Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Link: https://patch.msgid.link/20261029-ipc-msg-qbytes-v3-1-fc3f4307c85b@gentwo.org
+Fixes: 889b331724c8 ("ipc/msg.c: consolidate all xxxctl_down() functions")
+Signed-off-by: Shubhang Kaushik (Ampere) <sh@gentwo.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Adam Harshbarger <handyhandyman.adam@gmail.com>
-Cc: I Hsin Cheng <richard120310@gmail.com>
+Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Lu Shuaibing <shuaibinglu@126.com>
+Cc: Shubhang Kaushik <shubhang@os.amperecomputing.com>
+Cc: Christopher Lameter (Ampere) <cl@gentwo.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Jan Koester <jan.koester@tuxist.de>
+Cc: Cheng Yongkang <teel4res@gmail.com>
+Cc: <stable@vger.kernel.org>
 
- lib/plist.c |   21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ ipc/msg.c                                   |    2 
+ ipc/util.c                                  |    3 
+ ipc/util.h                                  |    3 
+ tools/testing/selftests/ipc/Makefile        |    2 
+ tools/testing/selftests/ipc/msgctl_qbytes.c |   84 ++++++++++++++++++
+ 5 files changed, 90 insertions(+), 4 deletions(-)
 
---- a/lib/plist.c~lib-plist-add-a-plist_test-case-for-plist_requeue-on-the-last-priority-bucket
-+++ a/lib/plist.c
-@@ -283,6 +283,27 @@ static int  __init plist_test(void)
- 		plist_test_check(nr_expect);
- 	}
+--- a/ipc/msg.c~ipc-msg-fix-msg_qbytes-truncation-in-ipc_set
++++ a/ipc/msg.c
+@@ -402,7 +402,7 @@ copy_msqid_from_user(struct msqid64_ds *
+  * NOTE: no locks must be held, the rwsem is taken inside this function.
+  */
+ static int msgctl_down(struct ipc_namespace *ns, int msqid, int cmd,
+-			struct ipc64_perm *perm, int msg_qbytes)
++			struct ipc64_perm *perm, unsigned long msg_qbytes)
+ {
+ 	struct kern_ipc_perm *ipcp;
+ 	struct msg_queue *msq;
+--- a/ipc/util.c~ipc-msg-fix-msg_qbytes-truncation-in-ipc_set
++++ a/ipc/util.c
+@@ -718,7 +718,8 @@ int ipc_update_perm(struct ipc64_perm *i
+  */
+ struct kern_ipc_perm *ipcctl_obtain_check(struct ipc_namespace *ns,
+ 					struct ipc_ids *ids, int id, int cmd,
+-					struct ipc64_perm *perm, int extra_perm)
++					struct ipc64_perm *perm,
++					unsigned long extra_perm)
+ {
+ 	kuid_t euid;
+ 	int err = -EPERM;
+--- a/ipc/util.h~ipc-msg-fix-msg_qbytes-truncation-in-ipc_set
++++ a/ipc/util.h
+@@ -180,7 +180,8 @@ void ipc64_perm_to_ipc_perm(struct ipc64
+ int ipc_update_perm(struct ipc64_perm *in, struct kern_ipc_perm *out);
+ struct kern_ipc_perm *ipcctl_obtain_check(struct ipc_namespace *ns,
+ 					     struct ipc_ids *ids, int id, int cmd,
+-					     struct ipc64_perm *perm, int extra_perm);
++					     struct ipc64_perm *perm,
++					     unsigned long extra_perm);
  
-+	/*
-+	 * Requeue a node which is the first of the last priority run and has
-+	 * a successor of the same priority, with an earlier run present: the
-+	 * shortcut in plist_requeue() must append it at the end of the list,
-+	 * not in front of the first run.  The random test above never
-+	 * exercises this, since it only requeues nodes it has just added,
-+	 * which are always the last of their run.  On failure warn and skip
-+	 * plist_test_check(), which would BUG_ON() the misordered list.
-+	 */
-+	plist_head_init(&test_head);
-+	for (i = 0; i < 3; i++) {
-+		plist_node_init(test_node + i, i ? 2 : 1);
-+		plist_add(test_node + i, &test_head);
-+	}
-+	plist_test_requeue(test_node + 1);
-+	if (!WARN(plist_last(&test_head) != test_node + 1,
-+		  "plist_requeue() put the node in front of the list\n"))
-+		plist_test_check(3);
-+	for (i = 0; i < 3; i++)
-+		plist_del(test_node + i, &test_head);
+ static inline void ipc_update_pid(struct pid **pos, struct pid *pid)
+ {
+--- a/tools/testing/selftests/ipc/Makefile~ipc-msg-fix-msg_qbytes-truncation-in-ipc_set
++++ a/tools/testing/selftests/ipc/Makefile
+@@ -12,7 +12,7 @@ endif
+ 
+ CFLAGS += $(KHDR_INCLUDES)
+ 
+-TEST_GEN_PROGS := msgque
++TEST_GEN_PROGS := msgctl_qbytes msgque
+ 
+ include ../lib.mk
+ 
+diff --git a/tools/testing/selftests/ipc/msgctl_qbytes.c a/tools/testing/selftests/ipc/msgctl_qbytes.c
+new file mode 100644
+--- /dev/null
++++ a/tools/testing/selftests/ipc/msgctl_qbytes.c
+@@ -0,0 +1,84 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <errno.h>
++#include <limits.h>
++#include <linux/capability.h>
++#include <stdio.h>
++#include <sys/msg.h>
++#include <sys/syscall.h>
++#include <unistd.h>
 +
- 	printk(KERN_DEBUG "end plist test\n");
- 
- 	/* Worst case test for plist_add() */
++#include "kselftest.h"
++
++static int drop_cap_sys_resource(void)
++{
++	struct __user_cap_header_struct hdr = {
++		.version = _LINUX_CAPABILITY_VERSION_3,
++	};
++	struct __user_cap_data_struct data[_LINUX_CAPABILITY_U32S_3];
++	unsigned int index = CAP_SYS_RESOURCE / 32;
++	__u32 mask = 1U << (CAP_SYS_RESOURCE % 32);
++
++	if (syscall(SYS_capget, &hdr, data))
++		return -1;
++
++	data[index].effective &= ~mask;
++	data[index].permitted &= ~mask;
++
++	return syscall(SYS_capset, &hdr, data);
++}
++
++int main(void)
++{
++	struct msqid_ds ds;
++	int msqid;
++	int ret;
++
++	ksft_print_header();
++	ksft_set_plan(1);
++
++#if ULONG_MAX <= UINT_MAX
++	ksft_exit_skip("requires unsigned long wider than unsigned int\n");
++#endif
++
++	if (drop_cap_sys_resource()) {
++		if (errno == ENOSYS)
++			ksft_exit_skip("capabilities are unavailable\n");
++		ksft_exit_fail_perror("drop CAP_SYS_RESOURCE");
++	}
++
++	msqid = msgget(IPC_PRIVATE, 0600);
++	if (msqid == -1) {
++		if (errno == ENOSYS)
++			ksft_exit_skip("System V message queues are unavailable\n");
++		ksft_exit_fail_perror("msgget");
++	}
++
++	ret = msgctl(msqid, IPC_STAT, &ds);
++	if (ret == -1) {
++		ksft_perror("msgctl(IPC_STAT)");
++		goto out_fail;
++	}
++
++	/*
++	 * Without CAP_SYS_RESOURCE, a value above UINT_MAX must be rejected
++	 * rather than truncated to zero.
++	 */
++	ds.msg_qbytes = (unsigned long)UINT_MAX + 1;
++	errno = 0;
++	ret = msgctl(msqid, IPC_SET, &ds);
++	if (ret == -1 && errno == EPERM) {
++		ksft_test_result_pass("IPC_SET rejects oversized msg_qbytes\n");
++		msgctl(msqid, IPC_RMID, NULL);
++		ksft_exit_pass();
++	}
++
++	if (ret == -1)
++		ksft_perror("msgctl(IPC_SET)");
++	else
++		ksft_print_msg("msgctl(IPC_SET) unexpectedly succeeded\n");
++
++out_fail:
++	msgctl(msqid, IPC_RMID, NULL);
++	ksft_test_result_fail("IPC_SET accepted oversized msg_qbytes\n");
++	ksft_exit_fail();
++}
 _
 
-Patches currently in -mm which might be from nickolai@csail.mit.edu are
+Patches currently in -mm which might be from sh@gentwo.org are
 
-lib-test_xarray-check-the-offset-of-new-root-nodes.patch
-xarray-initialise-the-offset-of-a-new-root-node.patch
+mm-vmalloc-reject-overflowing-vm_map_ram-page-counts.patch
 
