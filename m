@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795091;
-	b=B8Z4Stv/AE054Evqqb6ZgUGcU+RxvnVidUGfYX8sSbeLIHQLRNEYpECpwY9RJWEEp9SA
-	 Rap2JzwdjkaGK6pfmQCbGGbyFRwOmWStNSy893XPrHtCkwTSg/XOKIUeu4R0eboSayGOO
-	 TI4zPNKGLGHcT5g42xE0zyfYOY29mBW1kg1K27p8PfVCy+0KLCjE+nwLIJmx/71r+PPY1
-	 EW5ZmVsiKoWp2J99L50mtm/nv3VMI/AvnJ8whiK8bkBaU+W+l8XNalDMoMD+WDbvL/s4H
-	 to828VKGxh5me/cn9n6yypFQZZqvLYj6VmlhG+wYwhhqMW2Wa31vAhqpu693dm+Ir5A==
+	t=1796795092;
+	b=YaqAFElyfmFVGYzF4rCkQq7egnFnHZyv/XSmrkpFnquVCV+uXu1ejjGmjB/09Flt0CJk
+	 vn8vRMVQl70QEq2ZickUU8sO9Ds+6jQnLfa4kSBcwi3lM3S3w/Uf8GXCABEgo7QF5RDao
+	 lmrtcd8qBzcSWOb89K0yE12j/ISi1aKvXTiN3sQym4/iuExdvlFUI7lK4UErKKBd7XSan
+	 +rPwjpU7P16yujza8ZGcMRVqTrGgIURz/FJmis+BenlxJPvgo9hNcK42y2CwOIIfv9vqE
+	 JpviTQn9rObPS6DX5ggjbZdguZ9Pd0bFaYyIt/PyINMOA06JJ6QPyL2HbsZQe0LBVSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795091;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795092;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=yG2N3wWVodKwthyNEwlXD6Y09FALqkXxL2L1GaUdpjc=;
-	b=fbZEe05+mvDiVPqm1uEYXR54v/uPJP5YJCgLQVWDLgkAd3KWkKxGwWX3o1Vn+Bz/WBSl
-	 PWqgWH2SkNmwgUbd9lJuFPppgZ2ysm6o7oVmUjqERpgzrN7SbZj32fWo7aLsh6OZTrR6l
-	 bv//5K8w9owPLj5Albc0gXTHNDYNi0zDMphOn7YILp/eeXOgLLNC6ybynVUiBCNHxoWXv
-	 XM2Tj95itJQwWhmwjBZqDCoF+xToJgg51Kj0/UrCDIT7sNMDk/VWlRokaBbw9lN9fS6Z/
-	 LiU8QsyaVfQxcKJfdH4X6EtkEyYKjUjTd1olBUViaPKNb93muXeTEoD/+vU6L8aDg5g==
+	bh=/fNWBEirlHHvIEwhfOi5NUHgJZpddJFHwm5ZsP2o32w=;
+	b=Lju9wINCtJRvnB7fZkGW+P2Zeh3G30qqWga0ahhsQCtLpZAj4Ixi5CgoCtWSF7TUCOae
+	 0Pw5XDauVOG33SuFKTt134KmDr2TCXsyLoJ9EBEUOkk3pJpoOiWuLauZ/Oo0Z639SwOLG
+	 Nk8ssGuXD2Y8w7bOH0wAbkAuOFTRQborQe/hnUk/fxkB7rJDSiLM7VcDOhvYcsjeG8cT2
+	 33eqcLXt13cyxy4pnz/nfkRN8R8VfYNyuqyz5vMHgxYw0UxhzSxt6Cq7nYTArECtCySQ4
+	 p5s5zvtVngg0oEYnh7Po6zjdDESS2YyBQ48Kb7oOxq+mbaSFAuwm+hrehZYxSMMrUOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=osMmewT5;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r8y3ATWd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B4F9606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C26606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=osMmewT5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1634F1F00A07;
-	Wed,  9 Dec 2026 05:44:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r8y3ATWd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8291F00A06;
+	Wed,  9 Dec 2026 05:44:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795091;
-	bh=yG2N3wWVodKwthyNEwlXD6Y09FALqkXxL2L1GaUdpjc=;
+	d=linux-foundation.org; s=korg; t=1796795092;
+	bh=/fNWBEirlHHvIEwhfOi5NUHgJZpddJFHwm5ZsP2o32w=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=osMmewT5ikVoowMx9kzagP1KrDcYAkqJQcvX8sSkFzitqI8JEgGIkZoAf3qBBAvMy
-	 1DhRxcrBt3THYEl32om4tiuN+wEMVFODuGPaiba9hVZozWQa2Ptt9X8e2b17Y5wDgo
-	 EFu9SBR8KP87m+AGaVoPthr+oEO2Tal1fn8rVjp4=
-Date: Tue, 08 Dec 2026 21:44:50 -0800
+	b=r8y3ATWdifsHr3TBaAaiA82SZdLDFRwVjCQ3T72Xnw3Bh9tjlLwKyYFkCLRDV7QoP
+	 l9vVHo3xbc/+sg+gJMa25mM3vZOU2MyzHMnVpXpKOmQ1V0aTlb50esGQcIYPwq0W86
+	 0nVg97J09DoWo7l6zR48YiUpdXrb/BydqIvkii2Y=
+Date: Tue, 08 Dec 2026 21:44:51 -0800
 To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,
 	rdunlap@infradead.org,jm5905938@gmail.com,corbet@lwn.net,sj@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261106020559.98352-4-sj@kernel.org>
-References: <20261106020559.98352-4-sj@kernel.org>
-Subject: [merged mm-stable] docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch removed from -mm tree
-Message-Id: <20261209054451.1634F1F00A07@smtp.kernel.org>
+In-Reply-To: <20261106020559.98352-5-sj@kernel.org>
+References: <20261106020559.98352-5-sj@kernel.org>
+Subject: [merged mm-stable] docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch removed from -mm tree
+Message-Id: <20261209054452.4E8291F00A06@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,22 +56,23 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Docs/mm/damon/design: update for age_ms damos core filter type
+     Subject: Docs/admin-guide/mm/damon/usage: update for age_ms damos core filter
 has been removed from the -mm tree.  Its filename was
-     docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
+     docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: Docs/mm/damon/design: update for age_ms damos core filter type
-Date: Thu, 05 Nov 2026 18:05:57 -0800
+Subject: Docs/admin-guide/mm/damon/usage: update for age_ms damos core filter
+Date: Thu, 05 Nov 2026 18:05:58 -0800
 
-Update DAMON design document for the newly added age_ms DAMOS core
-filter type.
+Update DAMON usage document for the newly added age_ms DAMOS core filter
+type.  Add an explanation of how the age range for the filter can be
+specified by the user.
 
-Link: https://patch.msgid.link/20261106020559.98352-4-sj@kernel.org
+Link: https://patch.msgid.link/20261106020559.98352-5-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
@@ -79,21 +80,21 @@ Cc: Jonathan Corbet <corbet@lwn.net>
 Cc: Randy Dunlap <rdunlap@infradead.org>
 Cc: Shuah Khan <skhan@linuxfoundation.org>
 
- Documentation/mm/damon/design.rst |    3 +++
+ Documentation/admin-guide/mm/damon/usage.rst |    3 +++
  1 file changed, 3 insertions(+)
 
---- a/Documentation/mm/damon/design.rst~docs-mm-damon-design-update-for-age_ms-damos-core-filter-type
-+++ a/Documentation/mm/damon/design.rst
-@@ -838,6 +838,9 @@ Below ``type`` of filters are currently
-     - probe_hits_wsum
-         - Matches to monitoring regions having a given range of :ref:`probe
-           hits weighted sum <damon_design_attrs_only_monitoring>` value.
-+    - age_ms
-+        - Matces to monitoring regions having a given range of :ref:`age
-+          <damon_design_age_tracking>` value in milliseconds.
- - Operations layer handled, supported by only ``paddr`` operations set.
-     - anon
-         - Applied to pages that contain data that are not stored in files.
+--- a/Documentation/admin-guide/mm/damon/usage.rst~docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter
++++ a/Documentation/admin-guide/mm/damon/usage.rst
+@@ -559,6 +559,9 @@ For ``probe_hits_wsum`` type, you can sp
+ hits weighted sum value for the filter to ``min`` and ``max`` files,
+ respectively.
+ 
++For ``age_ms`` type, you can specify the minimum and maximum age in
++milliseconds for the filter to ``min`` and ``max`` files, respectively.
++
+ For ``memcg`` type, you can specify the memory cgroup of the interest by
+ writing the path of the memory cgroup from the cgroups mount point to
+ ``memcg_path`` file.  For ``addr`` type, you can specify the start and end
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
