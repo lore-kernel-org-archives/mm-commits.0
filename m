@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836987;
-	b=f3PA9fHVLdJ2kd58MGgHrLBOHCDERKlyOg8BtcYhbIRcknpJ5ojBAyfQvdMP+AkE6rig
-	 lc0MHgWG1KcP/GpIazEP+/aIecSJ3sOmZvG1r80yXGuANPXyyMsZaA4g0+Nq3mTaOptee
-	 DLCLMVGQGFHCFbtz41fXeloVA7O4jKyVbDO5DLBRm9cKtGvU+dpvuVkElC4HI2R+e/RoV
-	 mWQmRpJUvM0/111tIGmEmRsYfyX8MfW6u1DpmQO5ZmGUz49hbTS99GgiflRUB43GixqW3
-	 f2Lufp20oRFDWaCGCTW/kZsX6q5f4LGtbM/sxMuYuL5ahhtnBaFFZnxRiryTSkrIGzg==
+	t=1796836989;
+	b=KdfiNwP3Vh9+q/zDzd2vcl2KEVHoeE1e5frDyglmgPXxmwcuspCIFSZx2oOM+HtvB8wG
+	 XiYeB3I3dlun3UyTApedvvrbalMV3/nqUkW/DMFir9n696sj+WbkVcULm5XB4nm8/K0s7
+	 uzVOczbTPby7QD1aU7G5EWrYMtNA1rBu1eU+Avl+GPbOKvjCTYorEOlZEio9TDDk55mCP
+	 K5fm7nfMyy50N9U+hkoqJcz21uhZLouKet5frN8D8qSWnyoXN6seq36eFGx+rppynsbu2
+	 5/kouJc5sgWA/QN+aDf7hVJ5Ax47c5TeZan4iGh3tQURnpvIyClCbTpEbQ7/dl3XmdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836989;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Eyqwa1fk7Sd+SJCmz1l7629xLQJiiL+bRTb11Tp+T+8=;
-	b=Ib3JlGhnpSS94CoVL43uCzmBdxZRGPtpvVJhzzMLWbtmfuMd/YEiAkwzb1jgR8zwaSlL
-	 L1kJlghX6UO9SkBPJ7IRNTIz8RFNYskPCa4dQa3+MTTYwegBmmInhKbG/IUShi6BaLi5z
-	 6dJ6NJAZZSnkHZX6B8rv0mqurH5YEIQedrb9IhROne+fJjgG6M6hnfe05TAZ6Zkm8/5Vu
-	 zfcXWK2as/Z7270rKWA53nkxg0imvm5CmG0N2l05KiM5zYzpG7GGt0dP5I88mF4STWSEa
-	 xg0UAzujcvWviewzzyihsvtenE3TpcYFoVpUs18Q4R82b7noX6t5j88CN/+eJUNzMqg==
+	bh=zsIfXqWBXa20Uc0Lq4uvJxoZPwi/NhCq13wtn4Elnz0=;
+	b=vUNbsZfuL85v3yvwp/3OADo2Ou3dmhdFYgdES2Yvf+tke+dXogJFDZ/fs02cTnjYQyXu
+	 Leyjax0RidTV3Sn1He6QRXsQ9E41LDwziAOibZ+UdEMG3vkYVux8fwNgn6BUMVKqC9+o2
+	 gHD1FEFw9GABsZbgHWFO/cJafTnm1jFL9EbYttNPRZulDg+hpDOP6c8+a0Vs9pCrbDdUj
+	 Hz3VDP59NqT0EqdvhFeAbfJYEoF754tQqy9K2jy3KfRhcdAncP/Udki5sDP88O13EYH/r
+	 qcP91zUBNgDhRP5DKqcmDwMnpurmG3g2bNxgY+MEifE1sL8BUQasabuTTXt85oW/0TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wANJGkuX;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RsSCkcGi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6952606A336
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D693606A338;
+	Wed,  9 Dec 2026 17:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wANJGkuX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90A911F0092B;
-	Wed,  9 Dec 2026 17:23:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RsSCkcGi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB0941F0092B;
+	Wed,  9 Dec 2026 17:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836987;
-	bh=Eyqwa1fk7Sd+SJCmz1l7629xLQJiiL+bRTb11Tp+T+8=;
+	d=linux-foundation.org; s=korg; t=1796836989;
+	bh=zsIfXqWBXa20Uc0Lq4uvJxoZPwi/NhCq13wtn4Elnz0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=wANJGkuXjCIZPeTSogqq0mCYoDRiTRhi07jjIxkwa9Tzpj3+O6EvcJoY6cMM00nzU
-	 1pmkfxYchwY/VLkle8y4OpuXkjz4/lDAkTkHjV0Qy6XrJSCbPG9E/o/dT+AwL2mZHP
-	 DYB0rHJZXlD6obfkSP3D7aVz0G6C/261WfUAFP3w=
-Date: Wed, 09 Dec 2026 09:23:07 -0800
-To: mm-commits@vger.kernel.org,tj@kernel.org,linux@rasmusvillemoes.dk,
-	arjan@linux.intel.com,teczm@foxmail.com,akpm@linux-foundation.org
+	b=RsSCkcGi6XZrOt5pXXYK7LK6XtErCnDeuKxArGUCqastHE+7l7lDfjwQooYYNB9f1
+	 DA/M605VwXvoXHtuTRTzm8CqrsPDThnehLxG8SqUEMQi8FsnoLpIW1WL1jH6yet0qu
+	 ZFHWdNRoig2L35o6kVMTnIOMuY1O0D4nqtbKMWWU=
+Date: Wed, 09 Dec 2026 09:23:08 -0800
+To: mm-commits@vger.kernel.org,tim.c.chen@linux.intel.com,
+	stable@vger.kernel.org,hughd@google.com,david@kernel.org,
+	baolin.wang@linux.alibaba.com,dennylin0707@gmail.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <tencent_58D610F93574D60C9AE734253AF69A528506@qq.com>
-References: <tencent_58D610F93574D60C9AE734253AF69A528506@qq.com>
-Subject: [merged mm-nonmm-stable] async-use-ktime_us_delta-for-debug-timings.patch removed from -mm tree
-Message-Id: <20261209172307.90A911F0092B@smtp.kernel.org>
+In-Reply-To: <20261028051826.23058-1-dennylin0707@gmail.com>
+References: <20261028051826.23058-1-dennylin0707@gmail.com>
+Subject: [merged mm-nonmm-stable] shmem-clamp-negative-used-block-samples-in-statfs.patch removed from -mm tree
+Message-Id: <20261209172308.DB0941F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,67 +57,59 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: async: use ktime_us_delta() for debug timings
+     Subject: shmem: clamp negative used-block samples in statfs
 has been removed from the -mm tree.  Its filename was
-     async-use-ktime_us_delta-for-debug-timings.patch
+     shmem-clamp-negative-used-block-samples-in-statfs.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: zhoumin <teczm@foxmail.com>
-Subject: async: use ktime_us_delta() for debug timings
-Date: Tue, 27 Oct 2026 20:01:12 +0800
+From: Hungyu Lin <dennylin0707@gmail.com>
+Subject: shmem: clamp negative used-block samples in statfs
+Date: Wed, 28 Oct 2026 05:18:26 +0000
 
-Replace microseconds_since() with ktime_us_delta() for accurate
-microsecond timings.
+percpu_counter_sum() holds the counter lock while scanning the per-CPU
+values, but local updates can still proceed. Concurrent allocation and
+freeing on different CPUs can therefore produce a negative sample even
+though the number of used tmpfs blocks cannot be negative.
 
-Link: https://patch.msgid.link/tencent_58D610F93574D60C9AE734253AF69A528506@qq.com
-Fixes: 22a9d645677f ("async: Asynchronous function calls to speed up kernel boot")
-Signed-off-by: zhoumin <teczm@foxmail.com>
+shmem_statfs() subtracts this sample from max_blocks, reporting more free
+blocks than the filesystem's total. With a one-page file being written
+and truncated on separate CPUs, GNU df reports negative used space, for
+example 67108864 total bytes, -28672 used and 67137536 available.
+
+Use percpu_counter_sum_positive() to clamp a negative sample to zero.
+This keeps the existing best-effort accounting in statfs and does not
+change allocation or limit enforcement.
+
+Link: https://patch.msgid.link/20261028051826.23058-1-dennylin0707@gmail.com
+Fixes: 7e496299d4d2 ("tmpfs: make tmpfs scalable with percpu_counter for used blocks")
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Arjan van de Ven <arjan@linux.intel.com>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Rasmus Villemoes <linux@rasmusvillemoes.dk>
+Reviewed-by: Tim Chen <tim.c.chen@linux.intel.com>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: <stable@vger.kernel.org>
 
- kernel/async.c |   10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ mm/shmem.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/kernel/async.c~async-use-ktime_us_delta-for-debug-timings
-+++ a/kernel/async.c
-@@ -80,12 +80,6 @@ static DECLARE_WAIT_QUEUE_HEAD(async_don
- 
- static atomic_t entry_count;
- 
--static long long microseconds_since(ktime_t start)
--{
--	ktime_t now = ktime_get();
--	return ktime_to_ns(ktime_sub(now, start)) >> 10;
--}
--
- static async_cookie_t lowest_in_progress(struct async_domain *domain)
- {
- 	struct async_entry *first = NULL;
-@@ -130,7 +124,7 @@ static void async_run_entry_fn(struct wo
- 
- 	pr_debug("initcall %lli_%pS returned after %lld usecs\n",
- 		 (long long)entry->cookie, entry->func,
--		 microseconds_since(calltime));
-+		 ktime_us_delta(ktime_get(), calltime));
- 
- 	/* 2) remove self from the pending queues */
- 	spin_lock_irqsave(&async_lock, flags);
-@@ -317,7 +311,7 @@ void async_synchronize_cookie_domain(asy
- 	wait_event(async_done, lowest_in_progress(domain) >= cookie);
- 
- 	pr_debug("async_continuing @ %i after %lli usec\n", task_pid_nr(current),
--		 microseconds_since(starttime));
-+		 ktime_us_delta(ktime_get(), starttime));
- }
- EXPORT_SYMBOL_GPL(async_synchronize_cookie_domain);
- 
+--- a/mm/shmem.c~shmem-clamp-negative-used-block-samples-in-statfs
++++ a/mm/shmem.c
+@@ -4083,7 +4083,7 @@ static int shmem_statfs(struct dentry *d
+ 		buf->f_blocks = sbinfo->max_blocks;
+ 		buf->f_bavail =
+ 		buf->f_bfree  = sbinfo->max_blocks -
+-				percpu_counter_sum(&sbinfo->used_blocks);
++				percpu_counter_sum_positive(&sbinfo->used_blocks);
+ 	}
+ 	if (sbinfo->max_inodes) {
+ 		buf->f_files = sbinfo->max_inodes;
 _
 
-Patches currently in -mm which might be from teczm@foxmail.com are
+Patches currently in -mm which might be from dennylin0707@gmail.com are
 
+hugetlbfs-report-inode-limits-without-a-memory-subpool.patch
 
