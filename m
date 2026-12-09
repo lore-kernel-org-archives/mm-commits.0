@@ -1,49 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795105;
-	b=21tHAT+09eiyBZLCdpTmYuKynfmeC+U8OTpX0JxYf7lvjPzF+z7hfijFe0ERuoEqHktX
-	 869jUT+FAXe0VaGQxV8OaL94IGM67XGRpsL7gLN+SlBZx9DA22veqSJmiMbozICFPcMy8
-	 nVwq+XAnO0xDF4HkiDrD97PUsYJVNHoXGjpoCutnym/awkU+XgEMpN/pjXwTiltxJQxcN
-	 mAWTOvlHNjF60HmwWFrf2ZgNpPiYW0bYwV5U/Gd4etHrrFiW4jdAWQzBzy683L85gkVUL
-	 TNBXdYWOdZ2yX7l/M9uFbcjj8bb+yI9yh/bXPolkWeBEpmwiNbh8VY4UdIKyEbx2FwQ==
+	t=1796795107;
+	b=29n2dxpG7Qv0zV9LUofDQNqHP1X8MthQlwUPYxhVntmC0VSXFu85u3o9OWalgUO6dPnu
+	 3XnUsQb9V3g0TjVhfYmXSqEnLBWsKribX/iaSGBErRa3v6z+iDeGiwEGGNh7TQnIHraVR
+	 I6NqipWp0AqlusYmU1hv+oPJ8mMXkCMuw0SFI1y3vY55WyZB8bropjDhpbRHe8kU+PzU9
+	 YND0WUp3i39HEU3b9h6MtjwjQ92KmP52t0Qme5g3oS8Rrt2I+hKWb4khT8a7j698nmI+H
+	 KfXIOpMHNbFCfka6mnTmsJK1SjmNh6SLFRf9nQDmPIMp1lGRNChcpzj3iIvUAxembsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795107;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=PF5dCJyr0Xu8szThRp5MWB39wCqblgG7G8biyF6gkGU=;
-	b=aUJbRRV41721oM7t/VMlN+HLlMFekW/qi87ev4NJ3bHv5EsRaUIWr3HS4NuV9ESWjY4x
-	 0JBOLzS3yegG8jEa+g5PDwyWRhWl2T8ccnsMDh0O1SdZiLP4lP7E4Co3w9tjdCfOmU1OB
-	 O8gqmSwp6WJi5OH92OMwi8Zt1umm4oA66Hu7b4AWJ1l4yolvbNadpLY+dEnhnc1F3dPJB
-	 SkF/bJaJUL33iv/qxmm8yd/rNM/Mfqkn2101ajxp3orKRHSG8nLdQJGGrWmJ0SHQr2EhX
-	 RDfDgE28BgSdu/oJltzh85iRDZESnYBb1l0gd7gLRfGqdIrQuBiFeCvwXb3pn5J+u8Q==
+	bh=T8dqfBqehNQ4GlfLb2lj+rdbvXNWAWr3IAvAjS06jHc=;
+	b=pFAX1ILewwc/+puH+KmNQiPI4EOh4wlUSTyloxxdmP1tovFR7y4D+2lMUm9MW5dIqCn8
+	 +CUjyPx6o3FU9QAA2v6Tc/8t+umwkhHKE6rF8V2/NNKLMZiKSP+wyDJU887MF8pzD+cO2
+	 TE7+IijtYxM1vAfpLpMRaM82rQDhcWmmZEJTcGHVWzPkG9FkZp+uFgkyyjoYC2poUqR2m
+	 uJccDBivrXYZwIf95v1p20paNSNZ317S8DRZFGx24vcHRhP7nUoyt7Mm8l0pT8BxCOi3Q
+	 VPXe/R2/nl7va9aRwUHm2JEDImkwbAucnbHaieGPuQxYu7pd2Cwff4/pv8tLQfT/22g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="J/w6e+3q";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uapzR5tG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDBF606A320
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 051EE606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J/w6e+3q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9835D1F0092B;
-	Wed,  9 Dec 2026 05:45:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uapzR5tG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C790A1F0092B;
+	Wed,  9 Dec 2026 05:45:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795105;
-	bh=PF5dCJyr0Xu8szThRp5MWB39wCqblgG7G8biyF6gkGU=;
+	d=linux-foundation.org; s=korg; t=1796795106;
+	bh=T8dqfBqehNQ4GlfLb2lj+rdbvXNWAWr3IAvAjS06jHc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=J/w6e+3qk+QmkI0TH5Y1kWBMBx0O3f5ULNGMs8+XvE3jgBgYQfH4oU2mt4VRmeyNx
-	 +/8ReFSWD2XQ6eb6C9qHzuc6ITgfCv5UARF30uXD6vvJrah8tHc4B+6YjEV5ozA7/M
-	 H/7scn1UZit2lNzQZQltLhGnNyxaTDkr1RGFnbqY=
-Date: Tue, 08 Dec 2026 21:45:05 -0800
-To: mm-commits@vger.kernel.org,surenb@google.com,shuah@kernel.org,
-	hao.ge@linux.dev,sashal@kernel.org,akpm@linux-foundation.org
+	b=uapzR5tGP/iwswVaBo1JMCRRphiaC+PB3aHwZm+CmyI/YwZQUQky2BDEVGZxlcMJr
+	 Bpb9AI/UygOlfnmUyYVr4acxSgiUodxQRxDA0poVE0xnca9UgKYcROgMoS3+vPQSWl
+	 0m6Pp5mqFfeHNSBQwWhjIjdV1ghjWmOKzHpTYDDw=
+Date: Tue, 08 Dec 2026 21:45:06 -0800
+To: mm-commits@vger.kernel.org,xueyuan.chen21@gmail.com,will@kernel.org,
+	urezki@gmail.com,ryan.roberts@arm.com,rppt@kernel.org,npiggin@gmail.com,
+	mpe@ellerman.id.au,maddy@linux.ibm.com,leo.yan@arm.com,
+	jiangwenxiaomi@gmail.com,dev.jain@arm.com,david@kernel.org,
+	chleroy@kernel.org,catalin.marinas@arm.com,baohua@kernel.org,
+	anshuman.khandual@arm.com,andrew+kernel@donnellan.id.au,jiangwen6@xiaomi.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261103155454.534649-1-sashal@kernel.org>
-References: <20261103155454.534649-1-sashal@kernel.org>
-Subject: [merged mm-stable] kselftest-alloc_tag-use-the-ll64-types-on-powerpc64.patch removed from -mm tree
-Message-Id: <20261209054505.9835D1F0092B@smtp.kernel.org>
+In-Reply-To: <20261107134953.748622-2-jiangwenxiaomi@gmail.com>
+References: <20261107134953.748622-2-jiangwenxiaomi@gmail.com>
+Subject: [merged mm-stable] arm64-mm-add-vmap_pte_set_huge-and-vmap_pte_clear_huge.patch removed from -mm tree
+Message-Id: <20261209054506.C790A1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,55 +60,192 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: kselftest: alloc_tag: use the ll64 types on powerpc64
+     Subject: arm64/mm: add vmap_pte_set_huge() and vmap_pte_clear_huge()
 has been removed from the -mm tree.  Its filename was
-     kselftest-alloc_tag-use-the-ll64-types-on-powerpc64.patch
+     arm64-mm-add-vmap_pte_set_huge-and-vmap_pte_clear_huge.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Sasha Levin <sashal@kernel.org>
-Subject: kselftest: alloc_tag: use the ll64 types on powerpc64
-Date: Tue, 03 Nov 2026 10:54:54 -0500
+From: Wen Jiang <jiangwen6@xiaomi.com>
+Subject: arm64/mm: add vmap_pte_set_huge() and vmap_pte_clear_huge()
+Date: Sat, 07 Nov 2026 21:49:44 +0800
 
-On powerpc64 __u64 is an unsigned long unless __SANE_USERSPACE_TYPES__ is
-defined, so printing and scanning the __u64 fields with %llu warns:
+Patch series "mm/vmalloc: Speed up ioremap, vmalloc and vmap with
+contiguous memory", v12.
 
-  allocinfo_ioctl_test.c:93:73: warning: format '%llu' expects argument of type 'long long unsigned int', but argument 2 has type '__u64' {aka 'long unsigned int'} [-Wformat=]
+This patchset accelerates ioremap, vmalloc, and vmap when the memory is
+physically fully or partially contiguous. Two techniques are used:
 
-Define __SANE_USERSPACE_TYPES__, as other selftests do.
+1. Avoid page table rewalk when setting PTEs/PMDs for multiple memory
+   segments
+2. Use batched mappings wherever possible in both vmalloc and ARM64
+   layers
 
-Link: https://patch.msgid.link/20261103155454.534649-1-sashal@kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Besides accelerating the mapping path, this also enables large
+mappings (PMD and cont-PTE) for vmap, which are currently not
+supported.
+
+Patches 1-4 decouple the PTE-level block mapping path from HugeTLB.
+Previously vmap_pte_range() installed cont-PTE mappings by reusing
+set_huge_pte_at() and huge_ptep_get_and_clear(), which are HugeTLB
+helpers gated by CONFIG_HUGETLB_PAGE. This made the feature silently
+unavailable on CONFIG_HUGETLB_PAGE=n kernels, and coupled mm/vmalloc.c
+to HugeTLB internals. Patches 1 and 2 add the arm64 and powerpc/8xx
+implementations of vmap_pte_set_huge()/vmap_pte_clear_huge().
+Patch 3 adds the generic fallbacks and converts mm/vmalloc.c over.
+Patch 4 then removes the now-dead init_mm special case from
+arm64's clear_flush().
+
+Patch 5 extends ARM64 arch_vmap_pte_range_map_size() to batch multiple
+CONT_PTE blocks in one call instead of one at a time.
+
+Patch 6 extracts a common helper vmap_set_ptes() that consolidates PTE
+mapping logic for the ioremap and vmalloc/vmap paths, handling both
+CONT_PTE and regular PTE mappings. This prepares for the next patch.
+
+Patch 7 extends the page table walk path to support page shifts other
+than PAGE_SHIFT and eliminates the page table rewalk for huge vmalloc
+mappings. The function is renamed from vmap_small_pages_range_noflush()
+to vmap_pages_range_noflush_walk().
+
+Patch 8 extracts vm_shift() to consolidate vmalloc mapping shift
+selection for reuse in the batching path.
+
+Patches 9-10 add huge vmap support for contiguous pages, including
+support for non-compound pages with pfn alignment verification.
+
+On the RK3588 8-core ARM64 SoC, with tasks pinned to a little core and
+the performance CPUfreq policy enabled, benchmark results:
+
+* ioremap(1 MB): 1.35x faster (3407 ns -> 2526 ns)
+* vmalloc(1 MB) mapping time (excluding allocation) with
+  VM_ALLOW_HUGE_VMAP: 1.42x faster (5.00 us -> 3.53 us)
+* vmap(100MB) with order-8 pages: 8.3x faster (1235 us -> 149 us)
+
+Many thanks to Xueyuan Chen for his testing efforts on RK3588 boards.
+
+Large vmap() mappings were also tested by Leo Yan with ARM trace buffer
+units, including TRBE and SPE. These units use the CPU page tables for
+address translation when writing trace data to DRAM, so using larger
+vmap() mapping granules can reduce TLB pressure on the trace writer.
+
+The TRBE test used a 1G CoreSight ETM AUX buffer. Across five runs on an
+isolated CPU, the average results were:
+
+* dtlb_walk:       68.4 -> 59.4 (-13.16%)
+* l1d_tlb_refill: 155.8 -> 119.6 (-23.23%)
+* l2d_tlb_refill: 161435.8 -> 495.0 (-99.69%)
+
+The SPE test used a 512M ARM SPE AUX buffer. Across five runs on an
+isolated CPU, the average results were:
+
+* dtlb_walk:       1710.4 -> 1315.6 (-23.08%)
+* l1d_tlb_refill: 16000.0 -> 15950.2 (-0.31%)
+* l2d_tlb_refill: 4796.0 -> 2931.2 (-38.88%)
+
+These results show that enabling larger vmap() mappings can materially
+reduce page table walks and TLB refills for large trace buffers.
+
+Many thanks to Leo Yan for his testing efforts on ARM trace buffers.
+
+
+This patch (of 10):
+
+vmap installs PTE-level block mappings (PTE_CONT on arm64) by reusing
+set_huge_pte_at() and huge_ptep_get_and_clear(), which are HugeTLB
+helpers gated by CONFIG_HUGETLB_PAGE. This makes the feature silently
+unavailable on CONFIG_HUGETLB_PAGE=n kernels and couples mm/vmalloc.c to
+HugeTLB internals it does not otherwise need.
+
+Add vmap_pte_set_huge()/vmap_pte_clear_huge() to arm64, joining the
+existing pmd_set_huge()/pud_set_huge() family in mm/mmu.c. They build on
+__set_ptes() and __get_and_clear_full_ptes() directly, so they do not
+depend on CONFIG_HUGETLB_PAGE.
+
+There is no caller yet: mm/vmalloc.c is converted later in this series,
+once the generic fallbacks are in place.
+
+Link: https://lore.kernel.org/20261107134953.748622-1-jiangwenxiaomi@gmail.com
+Link: https://patch.msgid.link/20261107134953.748622-2-jiangwenxiaomi@gmail.com
+Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Suren Baghdasaryan <surenb@google.com>
-Acked-by: Hao Ge <hao.ge@linux.dev>
-Cc: Shuah Khan <shuah@kernel.org>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Tested-by: Leo Yan <leo.yan@arm.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Anshuman Khandual <anshuman.khandual@arm.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Xueyuan Chen <xueyuan.chen21@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Andrew Donnellan <andrew+kernel@donnellan.id.au>
+Cc: Wen Jiang <jiangwenxiaomi@gmail.com>
 
- tools/testing/selftests/alloc_tag/allocinfo_ioctl_test.c |    1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/include/asm/pgtable.h |    6 ++++++
+ arch/arm64/mm/mmu.c              |   27 +++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
 
---- a/tools/testing/selftests/alloc_tag/allocinfo_ioctl_test.c~kselftest-alloc_tag-use-the-ll64-types-on-powerpc64
-+++ a/tools/testing/selftests/alloc_tag/allocinfo_ioctl_test.c
-@@ -1,4 +1,5 @@
- // SPDX-License-Identifier: GPL-2.0-only
-+#define __SANE_USERSPACE_TYPES__
+--- a/arch/arm64/include/asm/pgtable.h~arm64-mm-add-vmap_pte_set_huge-and-vmap_pte_clear_huge
++++ a/arch/arm64/include/asm/pgtable.h
+@@ -1927,6 +1927,12 @@ static inline void clear_young_dirty_pte
  
- /* kselftest for allocinfo ioctl
-  * allocinfo ioctl retrieves allocinfo data through ioctl
+ #endif /* CONFIG_ARM64_CONTPTE */
+ 
++#define __HAVE_ARCH_VMAP_PTE_SET_HUGE
++void vmap_pte_set_huge(pte_t *ptep, unsigned long addr, phys_addr_t phys,
++		       pgprot_t prot, unsigned long size);
++#define __HAVE_ARCH_VMAP_PTE_CLEAR_HUGE
++pte_t vmap_pte_clear_huge(pte_t *ptep, unsigned long addr, unsigned long size);
++
+ #endif /* !__ASSEMBLER__ */
+ 
+ #endif /* __ASM_PGTABLE_H */
+--- a/arch/arm64/mm/mmu.c~arm64-mm-add-vmap_pte_set_huge-and-vmap_pte_clear_huge
++++ a/arch/arm64/mm/mmu.c
+@@ -1911,6 +1911,33 @@ int pmd_clear_huge(pmd_t *pmdp)
+ 	return 1;
+ }
+ 
++void vmap_pte_set_huge(pte_t *ptep, unsigned long addr, phys_addr_t phys,
++		       pgprot_t prot, unsigned long size)
++{
++	unsigned long pfn = __phys_to_pfn(phys);
++	pte_t pte = pte_mkcont(pfn_pte(pfn, prot));
++	unsigned int nr = size >> PAGE_SHIFT;
++
++	VM_WARN_ON(!IS_ALIGNED(size, CONT_PTE_SIZE));
++	VM_WARN_ON(!IS_ALIGNED(addr, CONT_PTE_SIZE));
++	VM_WARN_ON(!IS_ALIGNED(pfn, CONT_PTES));
++
++	/* For vmap, there is no valid -> valid transition */
++	VM_WARN_ON(pte_valid(__ptep_get(ptep)));
++
++	__set_ptes(&init_mm, addr, ptep, pte, nr);
++}
++
++pte_t vmap_pte_clear_huge(pte_t *ptep, unsigned long addr, unsigned long size)
++{
++	/* Kernel mappings only */
++	VM_WARN_ON(!IS_ALIGNED(size, CONT_PTE_SIZE));
++	VM_WARN_ON(!IS_ALIGNED(addr, CONT_PTE_SIZE));
++
++	return __get_and_clear_full_ptes(&init_mm, addr, ptep,
++					 size >> PAGE_SHIFT, 0);
++}
++
+ int pmd_free_pte_page(pmd_t *pmdp, unsigned long addr)
+ {
+ 	pte_t *table;
 _
 
-Patches currently in -mm which might be from sashal@kernel.org are
+Patches currently in -mm which might be from jiangwen6@xiaomi.com are
 
-selftests-proc-search-the-kernel-headers-before-the-tools-copies.patch
-selftests-prctl-select-the-tests-by-arch-alone.patch
-selftests-prctl-skip-the-anonymous-vma-naming-test-when-unsupported.patch
-selftests-kexec-select-tests-using-the-target-compiler.patch
-selftests-size-use-nolibc-startup-and-syscall-wrappers.patch
-selftests-acct-make-the-busy-loop-sink-volatile.patch
-kallsyms-embed-source-file-line-info-in-kernel-stack-traces.patch
-kallsyms-extend-lineinfo-to-loadable-modules.patch
-kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction.patch
-kallsyms-add-kunit-tests-for-lineinfo-feature.patch
 
