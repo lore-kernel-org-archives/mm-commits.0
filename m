@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795077;
-	b=k3fENUljw+Ew/WraL8btatVvRvcxPSjHformn/dqM/QHvDmKitF2+9YPasHu8zPeIiZK
-	 Xr+OQp+aauHwjbHj7rivWFd8NKgfdFkY+41YROlbw0r3oFrTQn4656mFk3ZmtQ4R6ctMS
-	 mpCiPYKWkS1tQdIvzWtyDoynow1nCYBrIuak7N5cMCliwqGagGT7AtDUlil2uTkJnJT5m
-	 QGcapp7vW9iz37kQ38zI/6+Wkc0ocrCzRZorjHaQ/bhEGVqWXDMPIPquTzFW909XmXoaA
-	 rSpKqL8JPZ7KS3BjnDN8KFq7OtXwYue69fTfjBz3+m6+MYuKlDM9tJ3pc0WfOuzFatg==
+	t=1796795078;
+	b=1Y8K83yp5u0coez2bIxX4pBU6OPaWFnV9C3rIv87wxy6g1ZwxVJjyQO6xiDGqYSOxrRr
+	 0CrTojtr5hSqRXZTeqIOnsgrdeOCkbP94+FFj/5kvwcVF9IQxzbIE73hoDESFchInKS5p
+	 M2q1vZkEf/CbIdHpNjh113wnQevkQaZBndOahVroCq2gMrd2YOsO4P563G2tM5ImGzTSq
+	 MD3ESh9cjhFOfB+9qN8eAjEoUgfhGGoKwxprRyoedWPgru41YX2SjFSp9ZD2YcsTJUj/Y
+	 nR6cfKsSCqzgXjkfHoUKj48NJZK4ccO8+NRvfzSq5YbxqQzThxb7AHTgTYDEiWzjzkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795078;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=O4v9ZfHEM5I/1YyVVx+hUo1VNnDebTENBUzHrrtdfh4=;
-	b=dxHZChI9evgLzOMS9ZA/43aaoq9HUw7c2YGPu2F58Y4vBrAK7x7ipN5CPj8gmIRgwoOR
-	 rrb5YWeVaMd2dDDb6JUKGBIZ351NsQpxyW4R2G3LW/adksVmgKfGd+/9TF8BBT2tfHJhG
-	 CJmc4wYBFeiKOJHgPpuDYpjgh97o9ckqTG9i5SFShJNcbZpSu0KvC4jXZIxaZCq4geLMA
-	 6lnUWXAgcmgE7fB1ieGeDPRT5lTCVZpqrBpznqaLl1NIeu8Obpg2dYiSkDyzRjpzDQPPa
-	 QBIVaSON9s7SiQGpiX0vFe94x4aidLvxCHRZhbLIyMNTGrGQy2+1YnlvC7rF5VW5EFw==
+	bh=MWgWeUSpRmxdvxdSzAme89axa7neJ+DLoNT6d4R3pk4=;
+	b=fIkSSKnrh15dw5XOzOOS/De5r2T+vqMq1VsvlmzHSNSXvGLcqRU7wIk1sJnDX9LkI39Q
+	 9EbjxfFIEdJN24xZTFkV5XZV5vSsgljIU/NMg8cEWbmC+4uATuB/QS94j2qCd0RhHtF2S
+	 dZTSgY6S2b8Ft09u8IhJFx3VSTClISgQofpz/1Rc1JJFYxXEA9PIIDUs949HzEFW14aB+
+	 XL8ax6pDJPm8UxXbh6nWxpmVWR2Ih1eQPGJg7s0SUFT2mF0ww8yN00gHXQd3dC6Ska4v4
+	 jIkaVRE9tXz5LbIVh9bHpEV1czkJ/94pNuYJv6/pYICJIwToVvrVKjDzRp+euJzbn2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=twr0Zo9F;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0ul5HfBo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EAC8606A333
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB43B606A333
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=twr0Zo9F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695A81F0092B;
-	Wed,  9 Dec 2026 05:44:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0ul5HfBo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96E3F1F00936;
+	Wed,  9 Dec 2026 05:44:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795077;
-	bh=O4v9ZfHEM5I/1YyVVx+hUo1VNnDebTENBUzHrrtdfh4=;
+	d=linux-foundation.org; s=korg; t=1796795078;
+	bh=MWgWeUSpRmxdvxdSzAme89axa7neJ+DLoNT6d4R3pk4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=twr0Zo9FQlAmBhA2BszkfMh2Nu7LHiZIjRJaO7VZrRJRagJplXyUZF6NlTsSVFEim
-	 7vpumLBJDj7W2m/oIaQHuSjLJV03iMRvIm6Q8+q84VJCw/jfyK16JRSVi9hRBCrlul
-	 T6ekt3VH32keCUdBxqNZXaPjhrjsoh6PuGXfWkDA=
-Date: Tue, 08 Dec 2026 21:44:37 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,osalvador@suse.de,
-	kernel@xen0n.name,kas@kernel.org,david@kernel.org,chenhuacai@kernel.org,
-	akpm@linux-foundation.org,muchun.song@linux.dev
+	b=0ul5HfBo1RuRXAyuNfcq8TO7kUs/vjUsExiLsNMPuAjPWpx03F/QsBIvQj0vdxC6n
+	 b/jn0ZfyItwQHx1CjHWtnBXS6G4BDZbvWGvTQFZuZeswe5qXfFGPdQU6pxQbflGsBw
+	 5TLEqwrtrZ2KhXgM4xvIZTkY1Dn0yaAIG4e1dT80=
+Date: Tue, 08 Dec 2026 21:44:38 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	shuah@kernel.org,rppt@kernel.org,peterx@redhat.com,mhocko@suse.com,
+	ljs@kernel.org,liam@infradead.org,kas@kernel.org,david@kernel.org,
+	aarcange@redhat.com,donggeunyoo.kernel@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261104071858.757793-1-songmuchun@bytedance.com>
-References: <20261104071858.757793-1-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb-fix-validation-of-unsupported-hugetlb-orders.patch removed from -mm tree
-Message-Id: <20261209054437.695A81F0092B@smtp.kernel.org>
+In-Reply-To: <20261003103030.63380-3-donggeunyoo.kernel@gmail.com>
+References: <20261003103030.63380-3-donggeunyoo.kernel@gmail.com>
+Subject: [merged mm-stable] selftests-mm-add-tests-for-uffdio_move-of-a-uffd-protected-swap-entry.patch removed from -mm tree
+Message-Id: <20261209054438.96E3F1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,79 +57,143 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: fix validation of unsupported HugeTLB orders
+     Subject: selftests/mm: add tests for UFFDIO_MOVE of a uffd-protected swap entry
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-fix-validation-of-unsupported-hugetlb-orders.patch
+     selftests-mm-add-tests-for-uffdio_move-of-a-uffd-protected-swap-entry.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <muchun.song@linux.dev>
-Subject: mm/hugetlb: fix validation of unsupported HugeTLB orders
-Date: Wed,  4 Nov 2026 15:18:57 +0800
+From: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+Subject: selftests/mm: add tests for UFFDIO_MOVE of a uffd-protected swap entry
+Date: Sat,  3 Oct 2026 19:30:30 +0900
 
-Commit 7ce6048d3a7d ("loongarch: drop ranges for definition of
-ARCH_FORCE_MAX_ORDER") removed the ARCH_FORCE_MAX_ORDER ranges for
-LoongArch.  Besides dropping unreasonable upper limits, this allowed
-values below the architecture defaults.
+Move a swapped-out page out of a write-protected or RWP-protected area into
+a destination registered for missing faults only, and read pagemap bit 57
+at the destination.  The destination was never protected, so the bit must
+be clear.
 
-With 16KB pages, LoongArch defaults ARCH_FORCE_MAX_ORDER to 11, matching
-HUGETLB_PAGE_ORDER.  Forcing it to 10 while enabling HugeTLB permits
-order-11 HugeTLB folios even though MAX_FOLIO_ORDER is 10.  LoongArch does
-not select ARCH_HAS_GIGANTIC_PAGE, so this violates the generic MM
-assumption that folios cannot exceed MAX_PAGE_ORDER.
-
-This invalid configuration is accepted by Kconfig.  BUILD_BUG_ON_INVALID()
-does not reject it either because it only checks whether the expression is
-valid and never evaluates the comparison.  Detection is left to the
-runtime warning in hugetlb_add_hstate(), after earlier boot paths may
-already have used the invalid configuration.
-
-When an invalid HugeTLB order can be identified at build time, reject it
-there.  Otherwise, reject it at runtime before the mismatch propagates
-further.  Use MAYBE_BUILD_BUG_ON() so constant violations fail the build
-while dynamically determined orders are checked at runtime.
-
-Link: https://patch.msgid.link/20261104071858.757793-1-songmuchun@bytedance.com
-Fixes: 7ce6048d3a7d ("loongarch: drop ranges for definition of ARCH_FORCE_MAX_ORDER")
-Signed-off-by: Muchun Song <muchun.song@linux.dev>
+Link: https://patch.msgid.link/20261003103030.63380-3-donggeunyoo.kernel@gmail.com
+Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/sashiko-outbox-192874@kernel.org/
-Suggested-by: Huacai Chen <chenhuacai@kernel.org>
-Reviewed-by: Huacai Chen <chenhuacai@kernel.org>
-Acked-by: Oscar Salvador <osalvador@suse.de>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>
-Cc: WANG Xuerui <kernel@xen0n.name>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Kiryl Shutsemau <kas@kernel.org>
 
- mm/hugetlb.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ tools/testing/selftests/mm/uffd-unit-tests.c |   84 +++++++++++++++++
+ 1 file changed, 84 insertions(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-fix-validation-of-unsupported-hugetlb-orders
-+++ a/mm/hugetlb.c
-@@ -4222,7 +4222,6 @@ static int __init hugetlb_init(void)
+--- a/tools/testing/selftests/mm/uffd-unit-tests.c~selftests-mm-add-tests-for-uffdio_move-of-a-uffd-protected-swap-entry
++++ a/tools/testing/selftests/mm/uffd-unit-tests.c
+@@ -2140,6 +2140,75 @@ static void uffd_move_pmd_split_test(uff
+ 			      uffd_move_pmd_handle_fault);
+ }
  
- 	BUILD_BUG_ON(sizeof_field(struct page, private) * BITS_PER_BYTE <
- 			__NR_HPAGEFLAGS);
--	BUILD_BUG_ON_INVALID(HUGETLB_PAGE_ORDER > MAX_FOLIO_ORDER);
- 
- 	if (!hugepages_supported()) {
- 		if (hugetlb_max_hstate || default_hstate_max_huge_pages)
-@@ -4230,6 +4229,8 @@ static int __init hugetlb_init(void)
- 		return 0;
- 	}
- 
-+	MAYBE_BUILD_BUG_ON(HUGETLB_PAGE_ORDER > MAX_FOLIO_ORDER);
++/*
++ * Moving a swapped-out page out of a write-protected or RWP-protected area
++ * must not carry the uffd bit into a destination registered for missing
++ * faults only: such a bit is never cleared afterwards, so pagemap keeps
++ * reporting the page as uffd-tracked.
++ *
++ * Needs a swap device; skipped if MADV_PAGEOUT cannot evict the page.
++ */
++static void uffd_move_swap_test_common(uffd_global_test_opts_t *gopts,
++				       bool rwp)
++{
++	unsigned long page_size = gopts->page_size;
++	struct uffdio_move move = {
++		.dst = (unsigned long)gopts->area_dst,
++		.src = (unsigned long)gopts->area_src,
++		.len = page_size,
++	};
++	int pagemap_fd = pagemap_open();
 +
- 	/*
- 	 * Make sure HPAGE_SIZE (HUGETLB_PAGE_ORDER) hstate exists.  Some
- 	 * architectures depend on setup being done here.
++	if (rwp) {
++		if (uffd_register_rwp(gopts->uffd, gopts->area_src, page_size))
++			err("register src failure");
++		rwprotect_range(gopts->uffd, (unsigned long)gopts->area_src,
++				page_size, true);
++	} else {
++		if (uffd_register(gopts->uffd, gopts->area_src, page_size,
++				  false, true, false))
++			err("register src failure");
++		wp_range(gopts->uffd, (unsigned long)gopts->area_src,
++			 page_size, true);
++	}
++	if (uffd_register(gopts->uffd, gopts->area_dst, page_size,
++			  true, false, false))
++		err("register dst failure");
++
++	if (madvise(gopts->area_src, page_size, MADV_PAGEOUT))
++		err("MADV_PAGEOUT");
++	if (!pagemap_is_swapped(pagemap_fd, gopts->area_src)) {
++		uffd_test_skip("MADV_PAGEOUT did not swap the page; is swap enabled?");
++		goto out;
++	}
++
++	if (ioctl(gopts->uffd, UFFDIO_MOVE, &move)) {
++		uffd_test_fail("UFFDIO_MOVE failed: %s", strerror(errno));
++		goto out;
++	}
++
++	if (pagemap_get_entry(pagemap_fd, gopts->area_dst) & PM_UFFD_WP)
++		uffd_test_fail("uffd bit moved into an area registered for missing faults only");
++	else
++		uffd_test_pass();
++out:
++	close(pagemap_fd);
++	uffd_unregister(gopts->uffd, gopts->area_src, page_size);
++	uffd_unregister(gopts->uffd, gopts->area_dst, page_size);
++}
++
++static void uffd_move_swap_wp_test(uffd_global_test_opts_t *gopts,
++				   uffd_test_args_t *targs)
++{
++	uffd_move_swap_test_common(gopts, false);
++}
++
++static void uffd_move_swap_rwp_test(uffd_global_test_opts_t *gopts,
++				    uffd_test_args_t *targs)
++{
++	uffd_move_swap_test_common(gopts, true);
++}
++
+ static bool
+ uffdio_verify_results(const char *name, int ret, int error, long result)
+ {
+@@ -2463,6 +2532,21 @@ uffd_test_case_t uffd_tests[] = {
+ 		.test_case_ops = &uffd_move_test_pmd_case_ops,
+ 	},
+ 	{
++		.name = "move-swap-wp",
++		.uffd_fn = uffd_move_swap_wp_test,
++		.mem_targets = MEM_ANON,
++		.uffd_feature_required = UFFD_FEATURE_MOVE |
++		UFFD_FEATURE_PAGEFAULT_FLAG_WP,
++		.test_case_ops = &uffd_move_test_case_ops,
++	},
++	{
++		.name = "move-swap-rwp",
++		.uffd_fn = uffd_move_swap_rwp_test,
++		.mem_targets = MEM_ANON,
++		.uffd_feature_required = UFFD_FEATURE_MOVE | UFFD_FEATURE_RWP,
++		.test_case_ops = &uffd_move_test_case_ops,
++	},
++	{
+ 		.name = "wp-fork",
+ 		.uffd_fn = uffd_wp_fork_test,
+ 		.mem_targets = MEM_ALL,
 _
 
-Patches currently in -mm which might be from muchun.song@linux.dev are
+Patches currently in -mm which might be from donggeunyoo.kernel@gmail.com are
 
 
