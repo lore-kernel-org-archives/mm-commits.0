@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795041;
-	b=oxkk7KhsRIoZa3+O7C9ZhFABLfctGlu//mXsKf+ZoQe98x3o/9kf+SGJYRBqC9PTjx4Y
-	 K/iUJRYFw6zxFDR2P4bFrp6RrLVtbPo+lQaR+GNGzQdx+FB80BThSbfDOjV7OUyevGi8r
-	 gnIHOf4SJo4mRWNr2EQlB4TiFw2V5bG5oewYiAkZfHAmRMA/tK1YPaD91QZMA2gXrHrri
-	 ixoc0goaBKaQnrrqCVQQnjPZZAHdWBi7OmBq4Qa8urfLjeOqD72A9vzi5sb/1OXW70+kR
-	 m3DPnS6rv2FdMUx8ty8bbYtOQU+mC3qBG89ka9xGGwQ7jkH/ru7U7NmMzRl9Vfgr50A==
+	t=1796795043;
+	b=ia4H5815zz8GBbX7i96YqfQoZ1kxRv/+CJHMaVJlOCJtxESHVpbbTe2a65ijX1I79ouO
+	 e6UUyfwsZAhGh/bb+KtNKhm5gdvSk9Hu7575YTBFy7NksPyU0SxN68v0zOuSlqKoxRwpC
+	 zYZDtkT4Ralm36s8NrxH3dvcy4GOFrNxRlskxtlQBV27Fak3EfI9mRjpZirKl4HxzS5rW
+	 k0yXDoYPDIkxGpJBkiKTb5wSgNeO76fiJF6CtqwopsPz7fci9MV1LBEvrzGAaYjC+z4Fh
+	 17/2ZXMfDNouxxf63oV+zkxh4cFrTwpMmalcAnTz8y+qutO4W5Gwp1sZzviwrld1L1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795043;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=I+VqhxOqD3UrPh8MF+h0Yawoi81aNpA/c2dgzCdybhE=;
-	b=qgd5J+vnia6iUOi7fy8Cjxrmm40kS1KvBSOaMztBcCgoH8OxZYDhR1MW99Mm9yjgcx3E
-	 uj+iueHTGZ7fNfnmy5FxfCaPxilAjC65+6Bp+fldKgK+JRw0outu+ezDAJ6AHWWGTOLsk
-	 X7piZc21N203dPPj431ajxKSSYarQtEV0Almp8yVlZe//UQHzLXOgd2KEaENdWY+cfYSM
-	 WUb9k5tfwpSVK/HazljhVZ9NEIroIbirBkKSwty6Sa0MTcIExli3nstAN2Tu92nyOY5qj
-	 o81SMH8e4UoFrOZLtrkAsxigV2RBDPmRV+eNkjtylMeqX8X6bL0REYITsHx50BdFu/A==
+	bh=pavye9sxbS6ey7lQxVIV3kyVZjTzr+KIUuP2Fe9zn9w=;
+	b=VsTIzM8+6gw8xV0shh7yPx8dganiILKQXhFmOak02HIcb3OyzpgWgze8ikwSXpV8V/Az
+	 HPF8ioFsMPXqcyPIVnkcaxFLFMoDBkg7+oYhJ5IxOSuUOxoH1Lv2xxa2dQW8jyiMfBres
+	 F5lIuyfrRMcK4uzjIb8wHVqNPFErrSYmKz2OHSMOz3MgRbAx4NK9s9lJgAl0EwZl92Kqk
+	 1Kh7r9fJ9NMjW9Zr1kYCl2d9Wz0pGWpw7MmzWBx0yKd7H2gvl8n6WNiaQpX5H5bZOGdKg
+	 x5JEvDknGxE/CJMvMbkGCYj8TZ9tLIBTMIGCR7aRbBBJJZnQSQNcci+cwDfqwifDUdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W+kZ8A1w;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yKxZBeqN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE23D606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E9CD606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W+kZ8A1w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9815B1F0092B;
-	Wed,  9 Dec 2026 05:44:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yKxZBeqN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 280FA1F00936;
+	Wed,  9 Dec 2026 05:44:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795041;
-	bh=I+VqhxOqD3UrPh8MF+h0Yawoi81aNpA/c2dgzCdybhE=;
+	d=linux-foundation.org; s=korg; t=1796795043;
+	bh=pavye9sxbS6ey7lQxVIV3kyVZjTzr+KIUuP2Fe9zn9w=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=W+kZ8A1wRUk2b74ryaXfvY07xdsVpJ5amE+iMWlemh2gl/jcCIO2/ytRYclw8fuwd
-	 TgfsiBQMPtQfJantpgB/ODo9GrTOM/rOcJqoRoRNBdYVVKEXbT2tZy+G+bYE8uzAek
-	 OrFi/2oMYHBtp8bPEYsvOBKgJ3x8Zm/aRJms/sLg=
-Date: Tue, 08 Dec 2026 21:44:01 -0800
+	b=yKxZBeqN2+lXiIq4L8PH8gyCoM3gCyaLu8RcSGA5XfKl9zPbxDno6m/48bAUeXc3w
+	 ONGUYBK0e7SaN5yLd94Z5zjxdzx9DQjdpVf/YydUcnslVjn4yeLvJHYZI45LLJHieY
+	 LKJfLT2hwo5zASfNkF3GvT30VSCWjL/fMVI/MR70=
+Date: Tue, 08 Dec 2026 21:44:02 -0800
 To: mm-commits@vger.kernel.org,zhangyili01@baidu.com,rppt@kernel.org,
 	qi.zheng@linux.dev,osalvador@suse.de,osalvador@kernel.org,
 	lance.yang@linux.dev,kas@kernel.org,jthoughton@google.com,david@kernel.org,
 	chenhuacai@kernel.org,akpm@linux-foundation.org,muchun.song@linux.dev
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107022756.77731-3-songmuchun@bytedance.com>
-References: <20261107022756.77731-3-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb_vmemmap-remove-hugetlb-specific-vmemmap-optimization-macros.patch removed from -mm tree
-Message-Id: <20261209054401.9815B1F0092B@smtp.kernel.org>
+In-Reply-To: <20261107022756.77731-4-songmuchun@bytedance.com>
+References: <20261107022756.77731-4-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-hugetlb_vmemmap-unify-vmemmap_splitremap_no_tlb_flush.patch removed from -mm tree
+Message-Id: <20261209054403.280FA1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,31 +57,41 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: hugetlb_vmemmap: remove HugeTLB-specific vmemmap optimization macros
+     Subject: mm: hugetlb_vmemmap: unify VMEMMAP_{SPLIT,REMAP}_NO_TLB_FLUSH
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_vmemmap-remove-hugetlb-specific-vmemmap-optimization-macros.patch
+     mm-hugetlb_vmemmap-unify-vmemmap_splitremap_no_tlb_flush.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Muchun Song <muchun.song@linux.dev>
-Subject: mm: hugetlb_vmemmap: remove HugeTLB-specific vmemmap optimization macros
-Date: Sat, 07 Nov 2026 10:27:45 +0800
+Subject: mm: hugetlb_vmemmap: unify VMEMMAP_{SPLIT,REMAP}_NO_TLB_FLUSH
+Date: Sat, 07 Nov 2026 10:27:46 +0800
 
-Vmemmap optimization is no longer HugeTLB-specific, so the remaining
-HugeTLB-local reserve macros are redundant.
+VMEMMAP_SPLIT_NO_TLB_FLUSH and VMEMMAP_REMAP_NO_TLB_FLUSH do not
+describe fully independent choices. A split-only walk can defer the
+PMD-split flush to a later global flush, and a remap-only walk can
+defer the final remap flush. However, when a PMD split is followed
+by PTE remapping, the split flush must happen before the PTEs are
+changed, because stale large-page translations must not overlap with
+new small-page translations that map different physical pages.
 
-Replace them with the generic definitions to remove duplication and keep
-the HugeTLB vmemmap code aligned with the common optimization macros.
+Replace the two flags with a single VMEMMAP_DEFER_TLB_FLUSH flag. The
+new name reflects that only safely batchable flushes are deferred. Keep
+split-only walks able to defer the flush, but force the split flush
+whenever a remap_pte callback is present. Callers that batch HVO work
+can still defer the final remap flush and issue their own global flush.
 
-Link: https://patch.msgid.link/20261107022756.77731-3-songmuchun@bytedance.com
+Current callers keep the same flushing behavior.
+
+Link: https://patch.msgid.link/20261107022756.77731-4-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <muchun.song@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
 Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Reviewed-by: Oscar Salvador <osalvador@suse.de>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: James Houghton <jthoughton@google.com>
 Cc: David Hildenbrand <david@kernel.org>
@@ -90,93 +100,83 @@ Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
 Cc: Huacai Chen <chenhuacai@kernel.org>
 
- include/linux/vmemmap-optimization.h |    4 ++--
- mm/hugetlb.c                         |    4 ++--
- mm/hugetlb_vmemmap.c                 |    6 +++---
- mm/hugetlb_vmemmap.h                 |   10 ++--------
- 4 files changed, 9 insertions(+), 15 deletions(-)
+ mm/hugetlb_vmemmap.c |   23 +++++++++++++----------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
---- a/include/linux/vmemmap-optimization.h~mm-hugetlb_vmemmap-remove-hugetlb-specific-vmemmap-optimization-macros
-+++ a/include/linux/vmemmap-optimization.h
-@@ -27,8 +27,8 @@
- 
- /* The number of retained vmemmap pages with HVO enabled. */
- #define VMEMMAP_OPTIMIZATION_PAGES		1
--#define VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES	\
--	(VMEMMAP_OPTIMIZATION_PAGES * PAGE_SIZE / sizeof(struct page))
-+#define VMEMMAP_OPTIMIZATION_SIZE		(VMEMMAP_OPTIMIZATION_PAGES * PAGE_SIZE)
-+#define VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES	(VMEMMAP_OPTIMIZATION_SIZE / sizeof(struct page))
- #define VMEMMAP_OPTIMIZATION_MIN_ORDER		(ilog2(VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES) + 1)
- 
- #ifdef CONFIG_VMEMMAP_OPTIMIZATION
---- a/mm/hugetlb.c~mm-hugetlb_vmemmap-remove-hugetlb-specific-vmemmap-optimization-macros
-+++ a/mm/hugetlb.c
-@@ -3342,7 +3342,7 @@ static void __init prep_and_add_bootmem_
- 			 * be no contention.
- 			 */
- 			hugetlb_folio_init_tail_vmemmap(folio, h,
--					HUGETLB_VMEMMAP_RESERVE_PAGES,
-+					VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES,
- 					pages_per_huge_page(h));
- 		}
- 		hugetlb_bootmem_init_migratetype(folio, h);
-@@ -3382,7 +3382,7 @@ static void __init gather_bootmem_preall
- 		WARN_ON(folio_ref_count(folio) != 1);
- 
- 		hugetlb_folio_init_vmemmap(folio, h,
--					   HUGETLB_VMEMMAP_RESERVE_PAGES);
-+					   VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES);
- 		init_new_hugetlb_folio(folio);
- 
- 		if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-remove-hugetlb-specific-vmemmap-optimization-macros
+--- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-unify-vmemmap_splitremap_no_tlb_flush
 +++ a/mm/hugetlb_vmemmap.c
-@@ -408,7 +408,7 @@ static int __hugetlb_vmemmap_restore_fol
- 	vmemmap_start	= (unsigned long)&folio->page;
- 	vmemmap_end	= vmemmap_start + hugetlb_vmemmap_size(h);
+@@ -42,10 +42,8 @@ struct vmemmap_remap_walk {
+ 	struct list_head	*vmemmap_pages;
  
--	vmemmap_start	+= HUGETLB_VMEMMAP_RESERVE_SIZE;
-+	vmemmap_start	+= VMEMMAP_OPTIMIZATION_SIZE;
+ 
+-/* Skip the TLB flush when we split the PMD */
+-#define VMEMMAP_SPLIT_NO_TLB_FLUSH	BIT(0)
+-/* Skip the TLB flush when we remap the PTE */
+-#define VMEMMAP_REMAP_NO_TLB_FLUSH	BIT(1)
++/* Defer safely batchable TLB flushes to the caller. */
++#define VMEMMAP_DEFER_TLB_FLUSH	BIT(0)
+ 	unsigned long		flags;
+ };
+ 
+@@ -85,7 +83,12 @@ static int vmemmap_split_pmd(pmd_t *pmd,
+ 		/* Make pte visible before pmd. See comment in pmd_install(). */
+ 		smp_wmb();
+ 		pmd_populate_kernel(&init_mm, pmd, pgtable);
+-		if (!(walk->flags & VMEMMAP_SPLIT_NO_TLB_FLUSH))
++		/*
++		 * Modern MMUs allow overlapping TLB entries with different mapping
++		 * granularities only if they map the same physical address. So
++		 * remapping must not proceed without first flushing the TLB.
++		 */
++		if (walk->remap_pte || !(walk->flags & VMEMMAP_DEFER_TLB_FLUSH))
+ 			flush_tlb_kernel_range(start, start + PMD_SIZE);
+ 	} else {
+ 		pte_free_kernel(&init_mm, pgtable);
+@@ -166,7 +169,7 @@ static int vmemmap_remap_range(unsigned
+ 	if (ret)
+ 		return ret;
+ 
+-	if (walk->remap_pte && !(walk->flags & VMEMMAP_REMAP_NO_TLB_FLUSH))
++	if (walk->remap_pte && !(walk->flags & VMEMMAP_DEFER_TLB_FLUSH))
+ 		flush_tlb_kernel_range(start, end);
+ 
+ 	return 0;
+@@ -274,7 +277,7 @@ static int vmemmap_remap_split(unsigned
+ {
+ 	struct vmemmap_remap_walk walk = {
+ 		.remap_pte	= NULL,
+-		.flags		= VMEMMAP_SPLIT_NO_TLB_FLUSH,
++		.flags		= VMEMMAP_DEFER_TLB_FLUSH,
+ 	};
+ 
+ 	return vmemmap_remap_range(start, end, &walk);
+@@ -458,7 +461,7 @@ long hugetlb_vmemmap_restore_folios(cons
+ 	struct folio *folio, *t_folio;
+ 	long restored = 0;
+ 	long ret = 0;
+-	unsigned long flags = VMEMMAP_REMAP_NO_TLB_FLUSH;
++	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
+ 
+ 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
+ 		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
+@@ -517,7 +520,7 @@ static int __hugetlb_vmemmap_optimize_fo
  
  	/*
- 	 * The pages which the vmemmap virtual address range [@vmemmap_start,
-@@ -677,8 +677,8 @@ static int __init hugetlb_vmemmap_init(v
- {
- 	const struct hstate *h;
+ 	 * Very Subtle
+-	 * If VMEMMAP_REMAP_NO_TLB_FLUSH is set, TLB flushing is not performed
++	 * If VMEMMAP_DEFER_TLB_FLUSH is set, TLB flushing is not performed
+ 	 * immediately after remapping.  As a result, subsequent accesses
+ 	 * and modifications to struct pages associated with the hugetlb
+ 	 * page could be to the OLD struct pages.  Set the vmemmap optimized
+@@ -596,7 +599,7 @@ void hugetlb_vmemmap_optimize_folios(str
+ 	struct folio *folio;
+ 	unsigned long nr_to_optimize = 0;
+ 	LIST_HEAD(vmemmap_pages);
+-	unsigned long flags = VMEMMAP_REMAP_NO_TLB_FLUSH;
++	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
  
--	/* HUGETLB_VMEMMAP_RESERVE_SIZE should cover all used struct pages */
--	BUILD_BUG_ON(__NR_USED_SUBPAGE > HUGETLB_VMEMMAP_RESERVE_PAGES);
-+	/* VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES should cover all used struct pages */
-+	BUILD_BUG_ON(__NR_USED_SUBPAGE > VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES);
- 
- 	for_each_hstate(h) {
- 		if (hugetlb_vmemmap_optimizable(h)) {
---- a/mm/hugetlb_vmemmap.h~mm-hugetlb_vmemmap-remove-hugetlb-specific-vmemmap-optimization-macros
-+++ a/mm/hugetlb_vmemmap.h
-@@ -9,13 +9,7 @@
- #ifndef _LINUX_HUGETLB_VMEMMAP_H
- #define _LINUX_HUGETLB_VMEMMAP_H
- #include <linux/hugetlb.h>
--
--/*
-- * Reserve one vmemmap page, all vmemmap addresses are mapped to it. See
-- * Documentation/mm/vmemmap_dedup.rst.
-- */
--#define HUGETLB_VMEMMAP_RESERVE_SIZE	PAGE_SIZE
--#define HUGETLB_VMEMMAP_RESERVE_PAGES	(HUGETLB_VMEMMAP_RESERVE_SIZE / sizeof(struct page))
-+#include <linux/vmemmap-optimization.h>
- 
- #ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
- int hugetlb_vmemmap_restore_folio(const struct hstate *h, struct folio *folio);
-@@ -37,7 +31,7 @@ static inline unsigned int hugetlb_vmemm
-  */
- static inline unsigned int hugetlb_vmemmap_optimizable_size(const struct hstate *h)
- {
--	int size = hugetlb_vmemmap_size(h) - HUGETLB_VMEMMAP_RESERVE_SIZE;
-+	int size = hugetlb_vmemmap_size(h) - VMEMMAP_OPTIMIZATION_SIZE;
- 
- 	if (!is_power_of_2(sizeof(struct page)))
- 		return 0;
+ 	if (list_empty(folio_list))
+ 		return;
 _
 
 Patches currently in -mm which might be from muchun.song@linux.dev are
