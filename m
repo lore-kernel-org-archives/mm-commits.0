@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836986;
-	b=D7+6Vxf79kvTjPZIBDJcAh9JRQSQV5FQpxl28427NnT9IPc68BCHz2FtfIGuixMxacMb
-	 5fd+KfvLONhU/G7IFnDOFpHRfMTnUoYMN4ro4fqABFXJovu+lSnO+EjOwxq/nC7J88be8
-	 +m/Pabb5mDmYaQLqqGsaHwewXarSMUFd7FSFP4Z1UBceGt1uicd623eK7RoEVTwAuL/i1
-	 G9SgDxJy7W41kBfjpv/FVqZ1E3qQ7cy53Yz45VgzS3+CrzEoA5H2AABgDHXW1VvqhC0SS
-	 kxBEcC13u4WaTmMaWCLr8p22iLOXceScEWlm/enqw2giXBuWcnURNvYhAESJfLdurcg==
+	t=1796836987;
+	b=f3PA9fHVLdJ2kd58MGgHrLBOHCDERKlyOg8BtcYhbIRcknpJ5ojBAyfQvdMP+AkE6rig
+	 lc0MHgWG1KcP/GpIazEP+/aIecSJ3sOmZvG1r80yXGuANPXyyMsZaA4g0+Nq3mTaOptee
+	 DLCLMVGQGFHCFbtz41fXeloVA7O4jKyVbDO5DLBRm9cKtGvU+dpvuVkElC4HI2R+e/RoV
+	 mWQmRpJUvM0/111tIGmEmRsYfyX8MfW6u1DpmQO5ZmGUz49hbTS99GgiflRUB43GixqW3
+	 f2Lufp20oRFDWaCGCTW/kZsX6q5f4LGtbM/sxMuYuL5ahhtnBaFFZnxRiryTSkrIGzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836987;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=qnv1ikS0uP8/t1dnWI09DYPnlkLSuifF+PgdXCjupKA=;
-	b=RZyGlHOMcn6tunxsk+HEHYeQTzqRZ/ICXCOBEO4zvGEEoDcKyly5ExMn9ryvF8+gf6ZG
-	 PguGTF/fC9Z25zZsiwLO/aAw7ZzOJJ4+xmuWtXvAYqc73JkBX+OV6haSA6A5lyE3mcsgA
-	 PE3WfZqp3AcCVIh8H3ZcI6snc5brV0eQ30A5IwnVfusMnwsjayXFMaqr2/72s0Km1lavh
-	 KnSEnT8H2+84KkSEiIYEmP0RUS4PsKmmWyuQNoRfYG9jfr4Otw0TcZujNjrUd3UQz2PVF
-	 IiOqsyERQisf3waGqYBzaPYCB3+auK6Ioy0ySmBxPtuEUagYzZ1Lawo1G2xNq2PCAtQ==
+	bh=Eyqwa1fk7Sd+SJCmz1l7629xLQJiiL+bRTb11Tp+T+8=;
+	b=Ib3JlGhnpSS94CoVL43uCzmBdxZRGPtpvVJhzzMLWbtmfuMd/YEiAkwzb1jgR8zwaSlL
+	 L1kJlghX6UO9SkBPJ7IRNTIz8RFNYskPCa4dQa3+MTTYwegBmmInhKbG/IUShi6BaLi5z
+	 6dJ6NJAZZSnkHZX6B8rv0mqurH5YEIQedrb9IhROne+fJjgG6M6hnfe05TAZ6Zkm8/5Vu
+	 zfcXWK2as/Z7270rKWA53nkxg0imvm5CmG0N2l05KiM5zYzpG7GGt0dP5I88mF4STWSEa
+	 xg0UAzujcvWviewzzyihsvtenE3TpcYFoVpUs18Q4R82b7noX6t5j88CN/+eJUNzMqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VoPSd4bb;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wANJGkuX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802F7606A335
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6952606A336
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VoPSd4bb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C64B1F0092B;
-	Wed,  9 Dec 2026 17:23:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wANJGkuX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90A911F0092B;
+	Wed,  9 Dec 2026 17:23:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836986;
-	bh=qnv1ikS0uP8/t1dnWI09DYPnlkLSuifF+PgdXCjupKA=;
+	d=linux-foundation.org; s=korg; t=1796836987;
+	bh=Eyqwa1fk7Sd+SJCmz1l7629xLQJiiL+bRTb11Tp+T+8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=VoPSd4bbGf+RYFclUJpWP3suHMNUwK4NB8qrLBSAGfqv0DN3aCxBNE/iMKcFWNjZ1
-	 LlCteymROQn8/hK3cjQ79pU9EzMG3aBwhiGU9TKzr7U4GpSvthlWQS3xoyqndlHSwb
-	 efnquyhE59/XuljjaIxYMdHjabTi/wVt5/u+JSGg=
-Date: Wed, 09 Dec 2026 09:23:05 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,lukas.bulwahn@gmail.com,
-	joe@perches.com,dwaipayanray1@gmail.com,apw@canonical.com,
-	kolyshkin@gmail.com,akpm@linux-foundation.org
+	b=wANJGkuXjCIZPeTSogqq0mCYoDRiTRhi07jjIxkwa9Tzpj3+O6EvcJoY6cMM00nzU
+	 1pmkfxYchwY/VLkle8y4OpuXkjz4/lDAkTkHjV0Qy6XrJSCbPG9E/o/dT+AwL2mZHP
+	 DYB0rHJZXlD6obfkSP3D7aVz0G6C/261WfUAFP3w=
+Date: Wed, 09 Dec 2026 09:23:07 -0800
+To: mm-commits@vger.kernel.org,tj@kernel.org,linux@rasmusvillemoes.dk,
+	arjan@linux.intel.com,teczm@foxmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261022224426.2756960-5-kolyshkin@gmail.com>
-References: <20261022224426.2756960-5-kolyshkin@gmail.com>
-Subject: [merged mm-nonmm-stable] checkpatch-dont-suggest-kstrtotype-in-userspace-code.patch removed from -mm tree
-Message-Id: <20261209172306.4C64B1F0092B@smtp.kernel.org>
+In-Reply-To: <tencent_58D610F93574D60C9AE734253AF69A528506@qq.com>
+References: <tencent_58D610F93574D60C9AE734253AF69A528506@qq.com>
+Subject: [merged mm-nonmm-stable] async-use-ktime_us_delta-for-debug-timings.patch removed from -mm tree
+Message-Id: <20261209172307.90A911F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,52 +55,67 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: checkpatch: don't suggest kstrto<type> in userspace code
+     Subject: async: use ktime_us_delta() for debug timings
 has been removed from the -mm tree.  Its filename was
-     checkpatch-dont-suggest-kstrtotype-in-userspace-code.patch
+     async-use-ktime_us_delta-for-debug-timings.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Kir Kolyshkin <kolyshkin@gmail.com>
-Subject: checkpatch: don't suggest kstrto<type> in userspace code
-Date: Thu, 22 Oct 2026 15:44:23 -0700
+From: zhoumin <teczm@foxmail.com>
+Subject: async: use ktime_us_delta() for debug timings
+Date: Tue, 27 Oct 2026 20:01:12 +0800
 
-The SSCANF_TO_KSTRTO check suggests using kstrto<type> instead of a
-single-variable sscanf(). These helpers are kernel-only and are not
-available to userspace code under tools/, so the suggestion can not be
-followed there.
+Replace microseconds_since() with ktime_us_delta() for accurate
+microsecond timings.
 
-Use is_userspace() to skip the check for such files.
-
-Link: https://patch.msgid.link/20261022224426.2756960-5-kolyshkin@gmail.com
-Signed-off-by: Kir Kolyshkin <kolyshkin@gmail.com>
+Link: https://patch.msgid.link/tencent_58D610F93574D60C9AE734253AF69A528506@qq.com
+Fixes: 22a9d645677f ("async: Asynchronous function calls to speed up kernel boot")
+Signed-off-by: zhoumin <teczm@foxmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Joe Perches <joe@perches.com>
-Cc: Andy Whitcroft <apw@canonical.com>
-Cc: Dwaipayan Ray <dwaipayanray1@gmail.com>
-Cc: Lukas Bulwahn <lukas.bulwahn@gmail.com>
-Cc: Shuah Khan <shuah@kernel.org>
+Reviewed-by: Arjan van de Ven <arjan@linux.intel.com>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Rasmus Villemoes <linux@rasmusvillemoes.dk>
 
- scripts/checkpatch.pl |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/async.c |   10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
---- a/scripts/checkpatch.pl~checkpatch-dont-suggest-kstrtotype-in-userspace-code
-+++ a/scripts/checkpatch.pl
-@@ -7224,8 +7224,8 @@ sub process {
- 			     "unchecked sscanf return value\n" . "$here\n$stat_real\n");
- 		}
+--- a/kernel/async.c~async-use-ktime_us_delta-for-debug-timings
++++ a/kernel/async.c
+@@ -80,12 +80,6 @@ static DECLARE_WAIT_QUEUE_HEAD(async_don
  
--# check for simple sscanf that should be kstrto<foo>
--		if ($perl_version_ok &&
-+# check for simple sscanf that should be kstrto<foo> (not available in userspace)
-+		if ($perl_version_ok && !is_userspace($realfile) &&
- 		    defined $stat &&
- 		    $line =~ /\bsscanf\b/) {
- 			my $lc = $stat =~ tr@\n@@;
+ static atomic_t entry_count;
+ 
+-static long long microseconds_since(ktime_t start)
+-{
+-	ktime_t now = ktime_get();
+-	return ktime_to_ns(ktime_sub(now, start)) >> 10;
+-}
+-
+ static async_cookie_t lowest_in_progress(struct async_domain *domain)
+ {
+ 	struct async_entry *first = NULL;
+@@ -130,7 +124,7 @@ static void async_run_entry_fn(struct wo
+ 
+ 	pr_debug("initcall %lli_%pS returned after %lld usecs\n",
+ 		 (long long)entry->cookie, entry->func,
+-		 microseconds_since(calltime));
++		 ktime_us_delta(ktime_get(), calltime));
+ 
+ 	/* 2) remove self from the pending queues */
+ 	spin_lock_irqsave(&async_lock, flags);
+@@ -317,7 +311,7 @@ void async_synchronize_cookie_domain(asy
+ 	wait_event(async_done, lowest_in_progress(domain) >= cookie);
+ 
+ 	pr_debug("async_continuing @ %i after %lli usec\n", task_pid_nr(current),
+-		 microseconds_since(starttime));
++		 ktime_us_delta(ktime_get(), starttime));
+ }
+ EXPORT_SYMBOL_GPL(async_synchronize_cookie_domain);
+ 
 _
 
-Patches currently in -mm which might be from kolyshkin@gmail.com are
+Patches currently in -mm which might be from teczm@foxmail.com are
 
 
