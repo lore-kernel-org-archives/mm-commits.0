@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836938;
-	b=HFgIN7+Tbcp0ANzJ/omS7ygFZfJPqU6riDoSL/rfozKJNNecRIH/YKwllY7Nms9fmgwF
-	 H2FmkUtTQwQ7u3GUZFRmBYSJxRTZLDgr7fMd5GCfsp2MUhDXW0VkT8/p2CmGJZJZiznRb
-	 QMnAwAqpuKr/KRjka5WPAcHmLxMiIZhW8F596O4uE3j4LQMdT4Huc/cECgezdoDAk+4Cm
-	 DLqoLTB9xcuozRmv/HSMPZuacjWXjJFTzQsael0v2jAJdLo51PAfPDe6vBbCRcHCgxZcO
-	 V6QM2SAUpLKcVr/NpwKzIyn75sFzBkwLihgYjX0qoAGJqpPs3Zy9TjJgRVi0qrFH8Mw==
+	t=1796836939;
+	b=2PFYBL9cq1YAt0lDZKIMH2kPogd+fLp22ywY2G6lh7SYJdwdCZvWiyvjDQFXpMwJwDD9
+	 1LGn6X8JrqK2p5OEuqPey182/BOogsAWYIjMsH7w1hlts7cug/D/GPfC5SO45wZHVeP+w
+	 4Vp8KsdO+SmYZ2GJzauFXKWSZ+QFe48+ZdP30LOjzAYue5zzWhhG1QcjxGLx8y/tA8aUu
+	 jm7DX0yvzAtnOs4ouBCTMajJ7YzTMfPLevZ0fufbUO1WLDrPEMwkxHy0gbunJ/A6DwV4u
+	 Hy5biCbHujPhty+kAg4ioWu4hiz9QK10QTZFW67PdpuFyekBmlVHqS/WYDfpaHskGAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836939;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Rtc3Puc+P03avMOcy3Q/m+gj/O4hngn6F504isRBqyk=;
-	b=SiH/qYQ54qjDwEaatq839M3cHMn5hOcw2EkkzHAlAryusGLCHjW4QjeziDEx5ESPAALz
-	 GgYboBa9baqlYGEZ88UsRwAp5V3iIls5HnKydQua93C9pp68FHrL2Z1VIvdc7vU+L/eke
-	 gQhcajEMXcUqjooAMxQMS1QSM+X8u+Bvvj6NAqeaTUGdzx9gijweBcEuR90R9S2fFsbwH
-	 n6NYsHlJ0yFg+1FrpM4i9DmK3Z7wY8ZYDcksUMvX6IAday+AU3klY3H2+rBSuqX41z/UF
-	 lelf4NWdNUlO9jQMRngSFwF6ugUoU/OwA2bljkvZYwh3J+xHuvxey76gQVLRqJ598Aw==
+	bh=OeFLjLtwGL0ukIvevLGeyoqwDbqUXToSRoTW+en6LtE=;
+	b=M2JuYRYCcnFfoScg24hHwfJ1mah7WLz3EUvVShxSkTmllcJ6YPV/B7LRJwyB16QsoOzj
+	 ncqVYrIIcEKlHsd9WO7is6MKoBSfKFn1akAsXdchAFfHL3lgg05uJr26npynuYC3rcGj+
+	 m4iRPDXOD68L/E6clWxZfRiCKaOKBr4izNm3p3dkpIhNk41KBkQGWooaWk7ZNuipC3UJI
+	 vJ4OyYD9NFX8vZtAIkGDJqE5qN0x0fGBadbn5BphLt+KMq04gwoxmV4THI/gZNsCNWsla
+	 P2+SK1Zj0L+1uqFWeSpUhMZxCVF9puugKIZoXYr+sXSVeEbTnnCavvgE1sDS/FDGM6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DqxrkUxK;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0uhMV3Cl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ADBA606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE15606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DqxrkUxK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F160F1F00A04;
-	Wed,  9 Dec 2026 17:22:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0uhMV3Cl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54C091F0092B;
+	Wed,  9 Dec 2026 17:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836938;
-	bh=Rtc3Puc+P03avMOcy3Q/m+gj/O4hngn6F504isRBqyk=;
+	d=linux-foundation.org; s=korg; t=1796836939;
+	bh=OeFLjLtwGL0ukIvevLGeyoqwDbqUXToSRoTW+en6LtE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=DqxrkUxKhBTQjPTUYmbhL2zoAB3nmXKjys8zufr6WcKW+g6FuoGH1SGc1QjppRqXu
-	 GTZ0KLkAbaCa+/c8xzZaky57eDDNGeyYrnChJWmhBv52oNvPf+pwUy2hGVVXv7OVqv
-	 KTW39RrTbmvri91M3jWKvMQfanJV0QWElMe28mZk=
-Date: Wed, 09 Dec 2026 09:22:17 -0800
-To: mm-commits@vger.kernel.org,willy@infradead.org,tzimmermann@suse.de,
-	tursulin@ursulin.net,skhan@linuxfoundation.org,simona@ffwll.ch,
-	ryan_chen@aspeedtech.com,rodrigo.vivi@intel.com,rdunlap@infradead.org,
-	pavel@kernel.org,ojeda@kernel.org,mripard@kernel.org,
-	maarten.lankhorst@linux.intel.com,lee@kernel.org,kees@kernel.org,
-	joonas.lahtinen@linux.intel.com,joe@perches.com,joel@jms.id.au,
-	jani.nikula@linux.intel.com,corbet@lwn.net,christian.koenig@amd.com,
-	billy_tsai@aspeedtech.com,andy@kernel.org,andrew@codeconstruct.com.au,
-	andi.shyti@kernel.org,alexander.deucher@amd.com,airlied@gmail.com,
-	d@ilvokhin.com,akpm@linux-foundation.org
+	b=0uhMV3ClQpxPM3HsWesYttK9tojBJe/h1sUEr2U+9IW+AvxQxdsUxrrtyAV4faE7v
+	 WPO0UUV5UzjzH3jB8m86dAuB6VAiDiOOGvXmE4U4swPM5X/iH87H7sqFUQqwBatmU/
+	 oDp9OfEnxNQ99iOEobd+fiwCQoEzeNUkFEQ2/RLM=
+Date: Wed, 09 Dec 2026 09:22:18 -0800
+To: mm-commits@vger.kernel.org,hch@lst.de,david.laight.linux@gmail.com,
+	ebiggers@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <bc2cd702455e58feb777cdb230e3ba4f7e1db60f.1793027261.git.d@ilvokhin.com>
-References: <bc2cd702455e58feb777cdb230e3ba4f7e1db60f.1793027261.git.d@ilvokhin.com>
-Subject: [merged mm-nonmm-stable] checkpatch-suggest-nonnull-attribute-conversion.patch removed from -mm tree
-Message-Id: <20261209172217.F160F1F00A04@smtp.kernel.org>
+In-Reply-To: <20261025191207.86590-2-ebiggers@kernel.org>
+References: <20261025191207.86590-2-ebiggers@kernel.org>
+Subject: [merged mm-nonmm-stable] xor-remove-obsolete-mmx-optimized-code.patch removed from -mm tree
+Message-Id: <20261209172219.54C091F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -63,87 +55,618 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: checkpatch: suggest nonnull attribute conversion
+     Subject: xor: remove obsolete MMX optimized code
 has been removed from the -mm tree.  Its filename was
-     checkpatch-suggest-nonnull-attribute-conversion.patch
+     xor-remove-obsolete-mmx-optimized-code.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Dmitry Ilvokhin <d@ilvokhin.com>
-Subject: checkpatch: suggest nonnull attribute conversion
-Date: Wed, 28 Oct 2026 08:19:49 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+Subject: xor: remove obsolete MMX optimized code
+Date: Sun, 25 Oct 2026 12:12:05 -0700
 
-The kernel provides the __nonnull_args() macro as the preferred form for
-marking pointer arguments as non-NULL. Add a check suggesting the macro
-over the raw __attribute__((nonnull)) spelling, consistent with the
-existing attribute conversion suggestions.
+Patch series "raid: remove obsolete MMX optimized code", v1.
 
-Examples:
+This series retires 32-bit MMX optimizations for RAID.
 
-  WARNING: Prefer __nonnull_args(1, 2) over __attribute__((nonnull(1, 2)))
-  #11: FILE: drivers/soc/aspeed/aspeed-lpc-snoop.c:230:
-  +__attribute__((nonnull(1, 2)))
+Affected CPUs, such as the Pentium MMX and Pentium II, will just fall
+back to the existing well-tested scalar code instead.
 
-  WARNING: Prefer __nonnull_args() over __attribute__((nonnull))
-  #11: FILE: drivers/soc/aspeed/aspeed-lpc-snoop.c:283:
-  +__attribute__((nonnull))
+This was the only remaining MMX optimized code in the kernel.  MMX
+optimizations for the much more commonly called functions memcpy(),
+copy_page(), and clear_page() were already removed years ago by commit
+c6dbd3e5e69c ("x86/mmx_32: Remove X86_USE_3DNOW").  There are zero MMX
+optimizations for anything else, like crypto or CRC, which left the RAID
+code as an outlier.
 
-Link: https://patch.msgid.link/bc2cd702455e58feb777cdb230e3ba4f7e1db60f.1793027261.git.d@ilvokhin.com
-Signed-off-by: Dmitry Ilvokhin <d@ilvokhin.com>
+Patch 3 also cleans up the CPU feature checks in the RAID6 code.
+
+
+This patch (of 3):
+
+The MMX optimized XOR code is used only on 25-year old 32-bit CPUs that
+lack SSE support -- and only on systems that actually have a RAID array.
+Those CPUs already have well-tested scalar C fallbacks.
+
+Together with the RAID6 code, it's also the only remaining MMX optimized
+code in the kernel.  MMX optimizations for the much more commonly called
+functions memcpy(), copy_page(), and clear_page() were already removed
+years ago by commit c6dbd3e5e69c ("x86/mmx_32: Remove X86_USE_3DNOW").
+
+Remove the MMX optimized XOR code.
+
+Link: https://lore.kernel.org/20261025191207.86590-1-ebiggers@kernel.org
+Link: https://patch.msgid.link/20261025191207.86590-2-ebiggers@kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Cc: Christian König <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: Jani Nikula <jani.nikula@linux.intel.com>
-Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: Lee Jones <lee@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>
-Cc: Joel Stanley <joel@jms.id.au>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>
-Cc: Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Andy Shevchenko <andy@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Joe Perches <joe@perches.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Miguel Ojeda <ojeda@kernel.org>
-Cc: Andi Shyti <andi.shyti@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Cc: David Laight <david.laight.linux@gmail.com>
 
- scripts/checkpatch.pl |    3 +++
- 1 file changed, 3 insertions(+)
+ lib/raid/xor/Makefile       |    2 
+ lib/raid/xor/x86/xor-mmx.c  |  515 ----------------------------------
+ lib/raid/xor/x86/xor_arch.h |    5 
+ 3 files changed, 1 insertion(+), 521 deletions(-)
 
---- a/scripts/checkpatch.pl~checkpatch-suggest-nonnull-attribute-conversion
-+++ a/scripts/checkpatch.pl
-@@ -6884,6 +6884,7 @@ sub process {
- 				"no_caller_saved_registers"	=> "__no_caller_saved_registers",
- 				"noclone"			=> "__noclone",
- 				"noinline"			=> "noinline",
-+				"nonnull"			=> "__nonnull_args",
- 				"nonstring"			=> "__nonstring",
- 				"noreturn"			=> "__noreturn",
- 				"packed"			=> "__packed",
-@@ -6904,6 +6905,8 @@ sub process {
- 					if ($curr_attr eq "format" && $params) {
- 						$params =~ /^\s*\(\s*(\w+)\s*,\s*(.*)/;
- 						$new = "__$1\($2";
-+					} elsif ($curr_attr eq "nonnull" && $params eq "") {
-+						$new = "$new()";
- 					} else {
- 						$new = "$new$params";
- 					}
+--- a/lib/raid/xor/Makefile~xor-remove-obsolete-mmx-optimized-code
++++ a/lib/raid/xor/Makefile
+@@ -30,7 +30,7 @@ xor-$(CONFIG_RISCV_ISA_V)	+= riscv/xor.o
+ xor-$(CONFIG_SPARC32)		+= sparc/xor-sparc32.o
+ xor-$(CONFIG_SPARC64)		+= sparc/xor-sparc64.o sparc/xor-sparc64-glue.o
+ xor-$(CONFIG_S390)		+= s390/xor.o
+-xor-$(CONFIG_X86_32)		+= x86/xor-avx.o x86/xor-sse.o x86/xor-mmx.o
++xor-$(CONFIG_X86_32)		+= x86/xor-avx.o x86/xor-sse.o
+ xor-$(CONFIG_X86_64)		+= x86/xor-avx.o x86/xor-sse.o x86/xor-avx512.o
+ obj-y				+= tests/
+ 
+--- a/lib/raid/xor/x86/xor_arch.h~xor-remove-obsolete-mmx-optimized-code
++++ a/lib/raid/xor/x86/xor_arch.h
+@@ -1,8 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0-or-later */
+ #include <asm/cpufeature.h>
+ 
+-extern struct xor_block_template xor_block_pII_mmx;
+-extern struct xor_block_template xor_block_p5_mmx;
+ extern struct xor_block_template xor_block_sse;
+ extern struct xor_block_template xor_block_sse_pf64;
+ extern struct xor_block_template xor_block_avx;
+@@ -33,9 +31,6 @@ static __always_inline void __init arch_
+ 		 */
+ 		xor_register(&xor_block_sse);
+ 		xor_register(&xor_block_sse_pf64);
+-	} else if (boot_cpu_has(X86_FEATURE_MMX)) {
+-		xor_register(&xor_block_pII_mmx);
+-		xor_register(&xor_block_p5_mmx);
+ 	} else {
+ 		xor_register(&xor_block_8regs);
+ 		xor_register(&xor_block_8regs_p);
+diff --git a/lib/raid/xor/x86/xor-mmx.c a/lib/raid/xor/x86/xor-mmx.c
+deleted file mode 100644
+--- a/lib/raid/xor/x86/xor-mmx.c
++++ /dev/null
+@@ -1,515 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- * Optimized XOR parity functions for MMX.
+- *
+- * Copyright (C) 1998 Ingo Molnar.
+- */
+-#include <asm/fpu/api.h>
+-#include "xor_impl.h"
+-#include "xor_arch.h"
+-
+-#define LD(x, y)	"       movq   8*("#x")(%1), %%mm"#y"   ;\n"
+-#define ST(x, y)	"       movq %%mm"#y",   8*("#x")(%1)   ;\n"
+-#define XO1(x, y)	"       pxor   8*("#x")(%2), %%mm"#y"   ;\n"
+-#define XO2(x, y)	"       pxor   8*("#x")(%3), %%mm"#y"   ;\n"
+-#define XO3(x, y)	"       pxor   8*("#x")(%4), %%mm"#y"   ;\n"
+-#define XO4(x, y)	"       pxor   8*("#x")(%5), %%mm"#y"   ;\n"
+-
+-static void
+-xor_pII_mmx_2(unsigned long bytes, unsigned long * __restrict p1,
+-	      const unsigned long * __restrict p2)
+-{
+-	unsigned long lines = bytes >> 7;
+-
+-	asm volatile(
+-#undef BLOCK
+-#define BLOCK(i)				\
+-	LD(i, 0)				\
+-		LD(i + 1, 1)			\
+-			LD(i + 2, 2)		\
+-				LD(i + 3, 3)	\
+-	XO1(i, 0)				\
+-	ST(i, 0)				\
+-		XO1(i+1, 1)			\
+-		ST(i+1, 1)			\
+-			XO1(i + 2, 2)		\
+-			ST(i + 2, 2)		\
+-				XO1(i + 3, 3)	\
+-				ST(i + 3, 3)
+-
+-	" .align 32			;\n"
+-	" 1:                            ;\n"
+-
+-	BLOCK(0)
+-	BLOCK(4)
+-	BLOCK(8)
+-	BLOCK(12)
+-
+-	"       addl $128, %1         ;\n"
+-	"       addl $128, %2         ;\n"
+-	"       decl %0               ;\n"
+-	"       jnz 1b                ;\n"
+-	: "+r" (lines),
+-	  "+r" (p1), "+r" (p2)
+-	:
+-	: "memory");
+-}
+-
+-static void
+-xor_pII_mmx_3(unsigned long bytes, unsigned long * __restrict p1,
+-	      const unsigned long * __restrict p2,
+-	      const unsigned long * __restrict p3)
+-{
+-	unsigned long lines = bytes >> 7;
+-
+-	asm volatile(
+-#undef BLOCK
+-#define BLOCK(i)				\
+-	LD(i, 0)				\
+-		LD(i + 1, 1)			\
+-			LD(i + 2, 2)		\
+-				LD(i + 3, 3)	\
+-	XO1(i, 0)				\
+-		XO1(i + 1, 1)			\
+-			XO1(i + 2, 2)		\
+-				XO1(i + 3, 3)	\
+-	XO2(i, 0)				\
+-	ST(i, 0)				\
+-		XO2(i + 1, 1)			\
+-		ST(i + 1, 1)			\
+-			XO2(i + 2, 2)		\
+-			ST(i + 2, 2)		\
+-				XO2(i + 3, 3)	\
+-				ST(i + 3, 3)
+-
+-	" .align 32			;\n"
+-	" 1:                            ;\n"
+-
+-	BLOCK(0)
+-	BLOCK(4)
+-	BLOCK(8)
+-	BLOCK(12)
+-
+-	"       addl $128, %1         ;\n"
+-	"       addl $128, %2         ;\n"
+-	"       addl $128, %3         ;\n"
+-	"       decl %0               ;\n"
+-	"       jnz 1b                ;\n"
+-	: "+r" (lines),
+-	  "+r" (p1), "+r" (p2), "+r" (p3)
+-	:
+-	: "memory");
+-}
+-
+-static void
+-xor_pII_mmx_4(unsigned long bytes, unsigned long * __restrict p1,
+-	      const unsigned long * __restrict p2,
+-	      const unsigned long * __restrict p3,
+-	      const unsigned long * __restrict p4)
+-{
+-	unsigned long lines = bytes >> 7;
+-
+-	asm volatile(
+-#undef BLOCK
+-#define BLOCK(i)				\
+-	LD(i, 0)				\
+-		LD(i + 1, 1)			\
+-			LD(i + 2, 2)		\
+-				LD(i + 3, 3)	\
+-	XO1(i, 0)				\
+-		XO1(i + 1, 1)			\
+-			XO1(i + 2, 2)		\
+-				XO1(i + 3, 3)	\
+-	XO2(i, 0)				\
+-		XO2(i + 1, 1)			\
+-			XO2(i + 2, 2)		\
+-				XO2(i + 3, 3)	\
+-	XO3(i, 0)				\
+-	ST(i, 0)				\
+-		XO3(i + 1, 1)			\
+-		ST(i + 1, 1)			\
+-			XO3(i + 2, 2)		\
+-			ST(i + 2, 2)		\
+-				XO3(i + 3, 3)	\
+-				ST(i + 3, 3)
+-
+-	" .align 32			;\n"
+-	" 1:                            ;\n"
+-
+-	BLOCK(0)
+-	BLOCK(4)
+-	BLOCK(8)
+-	BLOCK(12)
+-
+-	"       addl $128, %1         ;\n"
+-	"       addl $128, %2         ;\n"
+-	"       addl $128, %3         ;\n"
+-	"       addl $128, %4         ;\n"
+-	"       decl %0               ;\n"
+-	"       jnz 1b                ;\n"
+-	: "+r" (lines),
+-	  "+r" (p1), "+r" (p2), "+r" (p3), "+r" (p4)
+-	:
+-	: "memory");
+-}
+-
+-
+-static void
+-xor_pII_mmx_5(unsigned long bytes, unsigned long * __restrict p1,
+-	      const unsigned long * __restrict p2,
+-	      const unsigned long * __restrict p3,
+-	      const unsigned long * __restrict p4,
+-	      const unsigned long * __restrict p5)
+-{
+-	unsigned long lines = bytes >> 7;
+-
+-	/* Make sure GCC forgets anything it knows about p4 or p5,
+-	   such that it won't pass to the asm volatile below a
+-	   register that is shared with any other variable.  That's
+-	   because we modify p4 and p5 there, but we can't mark them
+-	   as read/write, otherwise we'd overflow the 10-asm-operands
+-	   limit of GCC < 3.1.  */
+-	asm("" : "+r" (p4), "+r" (p5));
+-
+-	asm volatile(
+-#undef BLOCK
+-#define BLOCK(i)				\
+-	LD(i, 0)				\
+-		LD(i + 1, 1)			\
+-			LD(i + 2, 2)		\
+-				LD(i + 3, 3)	\
+-	XO1(i, 0)				\
+-		XO1(i + 1, 1)			\
+-			XO1(i + 2, 2)		\
+-				XO1(i + 3, 3)	\
+-	XO2(i, 0)				\
+-		XO2(i + 1, 1)			\
+-			XO2(i + 2, 2)		\
+-				XO2(i + 3, 3)	\
+-	XO3(i, 0)				\
+-		XO3(i + 1, 1)			\
+-			XO3(i + 2, 2)		\
+-				XO3(i + 3, 3)	\
+-	XO4(i, 0)				\
+-	ST(i, 0)				\
+-		XO4(i + 1, 1)			\
+-		ST(i + 1, 1)			\
+-			XO4(i + 2, 2)		\
+-			ST(i + 2, 2)		\
+-				XO4(i + 3, 3)	\
+-				ST(i + 3, 3)
+-
+-	" .align 32			;\n"
+-	" 1:                            ;\n"
+-
+-	BLOCK(0)
+-	BLOCK(4)
+-	BLOCK(8)
+-	BLOCK(12)
+-
+-	"       addl $128, %1         ;\n"
+-	"       addl $128, %2         ;\n"
+-	"       addl $128, %3         ;\n"
+-	"       addl $128, %4         ;\n"
+-	"       addl $128, %5         ;\n"
+-	"       decl %0               ;\n"
+-	"       jnz 1b                ;\n"
+-	: "+r" (lines),
+-	  "+r" (p1), "+r" (p2), "+r" (p3)
+-	: "r" (p4), "r" (p5)
+-	: "memory");
+-
+-	/* p4 and p5 were modified, and now the variables are dead.
+-	   Clobber them just to be sure nobody does something stupid
+-	   like assuming they have some legal value.  */
+-	asm("" : "=r" (p4), "=r" (p5));
+-}
+-
+-#undef LD
+-#undef XO1
+-#undef XO2
+-#undef XO3
+-#undef XO4
+-#undef ST
+-#undef BLOCK
+-
+-static void
+-xor_p5_mmx_2(unsigned long bytes, unsigned long * __restrict p1,
+-	     const unsigned long * __restrict p2)
+-{
+-	unsigned long lines = bytes >> 6;
+-
+-	asm volatile(
+-	" .align 32	             ;\n"
+-	" 1:                         ;\n"
+-	"       movq   (%1), %%mm0   ;\n"
+-	"       movq  8(%1), %%mm1   ;\n"
+-	"       pxor   (%2), %%mm0   ;\n"
+-	"       movq 16(%1), %%mm2   ;\n"
+-	"       movq %%mm0,   (%1)   ;\n"
+-	"       pxor  8(%2), %%mm1   ;\n"
+-	"       movq 24(%1), %%mm3   ;\n"
+-	"       movq %%mm1,  8(%1)   ;\n"
+-	"       pxor 16(%2), %%mm2   ;\n"
+-	"       movq 32(%1), %%mm4   ;\n"
+-	"       movq %%mm2, 16(%1)   ;\n"
+-	"       pxor 24(%2), %%mm3   ;\n"
+-	"       movq 40(%1), %%mm5   ;\n"
+-	"       movq %%mm3, 24(%1)   ;\n"
+-	"       pxor 32(%2), %%mm4   ;\n"
+-	"       movq 48(%1), %%mm6   ;\n"
+-	"       movq %%mm4, 32(%1)   ;\n"
+-	"       pxor 40(%2), %%mm5   ;\n"
+-	"       movq 56(%1), %%mm7   ;\n"
+-	"       movq %%mm5, 40(%1)   ;\n"
+-	"       pxor 48(%2), %%mm6   ;\n"
+-	"       pxor 56(%2), %%mm7   ;\n"
+-	"       movq %%mm6, 48(%1)   ;\n"
+-	"       movq %%mm7, 56(%1)   ;\n"
+-
+-	"       addl $64, %1         ;\n"
+-	"       addl $64, %2         ;\n"
+-	"       decl %0              ;\n"
+-	"       jnz 1b               ;\n"
+-	: "+r" (lines),
+-	  "+r" (p1), "+r" (p2)
+-	:
+-	: "memory");
+-}
+-
+-static void
+-xor_p5_mmx_3(unsigned long bytes, unsigned long * __restrict p1,
+-	     const unsigned long * __restrict p2,
+-	     const unsigned long * __restrict p3)
+-{
+-	unsigned long lines = bytes >> 6;
+-
+-	asm volatile(
+-	" .align 32,0x90             ;\n"
+-	" 1:                         ;\n"
+-	"       movq   (%1), %%mm0   ;\n"
+-	"       movq  8(%1), %%mm1   ;\n"
+-	"       pxor   (%2), %%mm0   ;\n"
+-	"       movq 16(%1), %%mm2   ;\n"
+-	"       pxor  8(%2), %%mm1   ;\n"
+-	"       pxor   (%3), %%mm0   ;\n"
+-	"       pxor 16(%2), %%mm2   ;\n"
+-	"       movq %%mm0,   (%1)   ;\n"
+-	"       pxor  8(%3), %%mm1   ;\n"
+-	"       pxor 16(%3), %%mm2   ;\n"
+-	"       movq 24(%1), %%mm3   ;\n"
+-	"       movq %%mm1,  8(%1)   ;\n"
+-	"       movq 32(%1), %%mm4   ;\n"
+-	"       movq 40(%1), %%mm5   ;\n"
+-	"       pxor 24(%2), %%mm3   ;\n"
+-	"       movq %%mm2, 16(%1)   ;\n"
+-	"       pxor 32(%2), %%mm4   ;\n"
+-	"       pxor 24(%3), %%mm3   ;\n"
+-	"       pxor 40(%2), %%mm5   ;\n"
+-	"       movq %%mm3, 24(%1)   ;\n"
+-	"       pxor 32(%3), %%mm4   ;\n"
+-	"       pxor 40(%3), %%mm5   ;\n"
+-	"       movq 48(%1), %%mm6   ;\n"
+-	"       movq %%mm4, 32(%1)   ;\n"
+-	"       movq 56(%1), %%mm7   ;\n"
+-	"       pxor 48(%2), %%mm6   ;\n"
+-	"       movq %%mm5, 40(%1)   ;\n"
+-	"       pxor 56(%2), %%mm7   ;\n"
+-	"       pxor 48(%3), %%mm6   ;\n"
+-	"       pxor 56(%3), %%mm7   ;\n"
+-	"       movq %%mm6, 48(%1)   ;\n"
+-	"       movq %%mm7, 56(%1)   ;\n"
+-
+-	"       addl $64, %1         ;\n"
+-	"       addl $64, %2         ;\n"
+-	"       addl $64, %3         ;\n"
+-	"       decl %0              ;\n"
+-	"       jnz 1b               ;\n"
+-	: "+r" (lines),
+-	  "+r" (p1), "+r" (p2), "+r" (p3)
+-	:
+-	: "memory" );
+-}
+-
+-static void
+-xor_p5_mmx_4(unsigned long bytes, unsigned long * __restrict p1,
+-	     const unsigned long * __restrict p2,
+-	     const unsigned long * __restrict p3,
+-	     const unsigned long * __restrict p4)
+-{
+-	unsigned long lines = bytes >> 6;
+-
+-	asm volatile(
+-	" .align 32,0x90             ;\n"
+-	" 1:                         ;\n"
+-	"       movq   (%1), %%mm0   ;\n"
+-	"       movq  8(%1), %%mm1   ;\n"
+-	"       pxor   (%2), %%mm0   ;\n"
+-	"       movq 16(%1), %%mm2   ;\n"
+-	"       pxor  8(%2), %%mm1   ;\n"
+-	"       pxor   (%3), %%mm0   ;\n"
+-	"       pxor 16(%2), %%mm2   ;\n"
+-	"       pxor  8(%3), %%mm1   ;\n"
+-	"       pxor   (%4), %%mm0   ;\n"
+-	"       movq 24(%1), %%mm3   ;\n"
+-	"       pxor 16(%3), %%mm2   ;\n"
+-	"       pxor  8(%4), %%mm1   ;\n"
+-	"       movq %%mm0,   (%1)   ;\n"
+-	"       movq 32(%1), %%mm4   ;\n"
+-	"       pxor 24(%2), %%mm3   ;\n"
+-	"       pxor 16(%4), %%mm2   ;\n"
+-	"       movq %%mm1,  8(%1)   ;\n"
+-	"       movq 40(%1), %%mm5   ;\n"
+-	"       pxor 32(%2), %%mm4   ;\n"
+-	"       pxor 24(%3), %%mm3   ;\n"
+-	"       movq %%mm2, 16(%1)   ;\n"
+-	"       pxor 40(%2), %%mm5   ;\n"
+-	"       pxor 32(%3), %%mm4   ;\n"
+-	"       pxor 24(%4), %%mm3   ;\n"
+-	"       movq %%mm3, 24(%1)   ;\n"
+-	"       movq 56(%1), %%mm7   ;\n"
+-	"       movq 48(%1), %%mm6   ;\n"
+-	"       pxor 40(%3), %%mm5   ;\n"
+-	"       pxor 32(%4), %%mm4   ;\n"
+-	"       pxor 48(%2), %%mm6   ;\n"
+-	"       movq %%mm4, 32(%1)   ;\n"
+-	"       pxor 56(%2), %%mm7   ;\n"
+-	"       pxor 40(%4), %%mm5   ;\n"
+-	"       pxor 48(%3), %%mm6   ;\n"
+-	"       pxor 56(%3), %%mm7   ;\n"
+-	"       movq %%mm5, 40(%1)   ;\n"
+-	"       pxor 48(%4), %%mm6   ;\n"
+-	"       pxor 56(%4), %%mm7   ;\n"
+-	"       movq %%mm6, 48(%1)   ;\n"
+-	"       movq %%mm7, 56(%1)   ;\n"
+-
+-	"       addl $64, %1         ;\n"
+-	"       addl $64, %2         ;\n"
+-	"       addl $64, %3         ;\n"
+-	"       addl $64, %4         ;\n"
+-	"       decl %0              ;\n"
+-	"       jnz 1b               ;\n"
+-	: "+r" (lines),
+-	  "+r" (p1), "+r" (p2), "+r" (p3), "+r" (p4)
+-	:
+-	: "memory");
+-}
+-
+-static void
+-xor_p5_mmx_5(unsigned long bytes, unsigned long * __restrict p1,
+-	     const unsigned long * __restrict p2,
+-	     const unsigned long * __restrict p3,
+-	     const unsigned long * __restrict p4,
+-	     const unsigned long * __restrict p5)
+-{
+-	unsigned long lines = bytes >> 6;
+-
+-	/* Make sure GCC forgets anything it knows about p4 or p5,
+-	   such that it won't pass to the asm volatile below a
+-	   register that is shared with any other variable.  That's
+-	   because we modify p4 and p5 there, but we can't mark them
+-	   as read/write, otherwise we'd overflow the 10-asm-operands
+-	   limit of GCC < 3.1.  */
+-	asm("" : "+r" (p4), "+r" (p5));
+-
+-	asm volatile(
+-	" .align 32,0x90             ;\n"
+-	" 1:                         ;\n"
+-	"       movq   (%1), %%mm0   ;\n"
+-	"       movq  8(%1), %%mm1   ;\n"
+-	"       pxor   (%2), %%mm0   ;\n"
+-	"       pxor  8(%2), %%mm1   ;\n"
+-	"       movq 16(%1), %%mm2   ;\n"
+-	"       pxor   (%3), %%mm0   ;\n"
+-	"       pxor  8(%3), %%mm1   ;\n"
+-	"       pxor 16(%2), %%mm2   ;\n"
+-	"       pxor   (%4), %%mm0   ;\n"
+-	"       pxor  8(%4), %%mm1   ;\n"
+-	"       pxor 16(%3), %%mm2   ;\n"
+-	"       movq 24(%1), %%mm3   ;\n"
+-	"       pxor   (%5), %%mm0   ;\n"
+-	"       pxor  8(%5), %%mm1   ;\n"
+-	"       movq %%mm0,   (%1)   ;\n"
+-	"       pxor 16(%4), %%mm2   ;\n"
+-	"       pxor 24(%2), %%mm3   ;\n"
+-	"       movq %%mm1,  8(%1)   ;\n"
+-	"       pxor 16(%5), %%mm2   ;\n"
+-	"       pxor 24(%3), %%mm3   ;\n"
+-	"       movq 32(%1), %%mm4   ;\n"
+-	"       movq %%mm2, 16(%1)   ;\n"
+-	"       pxor 24(%4), %%mm3   ;\n"
+-	"       pxor 32(%2), %%mm4   ;\n"
+-	"       movq 40(%1), %%mm5   ;\n"
+-	"       pxor 24(%5), %%mm3   ;\n"
+-	"       pxor 32(%3), %%mm4   ;\n"
+-	"       pxor 40(%2), %%mm5   ;\n"
+-	"       movq %%mm3, 24(%1)   ;\n"
+-	"       pxor 32(%4), %%mm4   ;\n"
+-	"       pxor 40(%3), %%mm5   ;\n"
+-	"       movq 48(%1), %%mm6   ;\n"
+-	"       movq 56(%1), %%mm7   ;\n"
+-	"       pxor 32(%5), %%mm4   ;\n"
+-	"       pxor 40(%4), %%mm5   ;\n"
+-	"       pxor 48(%2), %%mm6   ;\n"
+-	"       pxor 56(%2), %%mm7   ;\n"
+-	"       movq %%mm4, 32(%1)   ;\n"
+-	"       pxor 48(%3), %%mm6   ;\n"
+-	"       pxor 56(%3), %%mm7   ;\n"
+-	"       pxor 40(%5), %%mm5   ;\n"
+-	"       pxor 48(%4), %%mm6   ;\n"
+-	"       pxor 56(%4), %%mm7   ;\n"
+-	"       movq %%mm5, 40(%1)   ;\n"
+-	"       pxor 48(%5), %%mm6   ;\n"
+-	"       pxor 56(%5), %%mm7   ;\n"
+-	"       movq %%mm6, 48(%1)   ;\n"
+-	"       movq %%mm7, 56(%1)   ;\n"
+-
+-	"       addl $64, %1         ;\n"
+-	"       addl $64, %2         ;\n"
+-	"       addl $64, %3         ;\n"
+-	"       addl $64, %4         ;\n"
+-	"       addl $64, %5         ;\n"
+-	"       decl %0              ;\n"
+-	"       jnz 1b               ;\n"
+-	: "+r" (lines),
+-	  "+r" (p1), "+r" (p2), "+r" (p3)
+-	: "r" (p4), "r" (p5)
+-	: "memory");
+-
+-	/* p4 and p5 were modified, and now the variables are dead.
+-	   Clobber them just to be sure nobody does something stupid
+-	   like assuming they have some legal value.  */
+-	asm("" : "=r" (p4), "=r" (p5));
+-}
+-
+-DO_XOR_BLOCKS(pII_mmx_inner, xor_pII_mmx_2, xor_pII_mmx_3, xor_pII_mmx_4,
+-		xor_pII_mmx_5);
+-
+-static void xor_gen_pII_mmx(void *dest, void **srcs, unsigned int src_cnt,
+-		unsigned int bytes)
+-{
+-	kernel_fpu_begin();
+-	xor_gen_pII_mmx_inner(dest, srcs, src_cnt, bytes);
+-	kernel_fpu_end();
+-}
+-
+-struct xor_block_template xor_block_pII_mmx = {
+-	.name		= "pII_mmx",
+-	.xor_gen	= xor_gen_pII_mmx,
+-};
+-
+-DO_XOR_BLOCKS(p5_mmx_inner, xor_p5_mmx_2, xor_p5_mmx_3, xor_p5_mmx_4,
+-		xor_p5_mmx_5);
+-
+-static void xor_gen_p5_mmx(void *dest, void **srcs, unsigned int src_cnt,
+-		unsigned int bytes)
+-{
+-	kernel_fpu_begin();
+-	xor_gen_p5_mmx_inner(dest, srcs, src_cnt, bytes);
+-	kernel_fpu_end();
+-}
+-
+-struct xor_block_template xor_block_p5_mmx = {
+-	.name		= "p5_mmx",
+-	.xor_gen	= xor_gen_p5_mmx,
+-};
 _
 
-Patches currently in -mm which might be from d@ilvokhin.com are
+Patches currently in -mm which might be from ebiggers@kernel.org are
 
+um-define-kernel_fpu_begin_mask.patch
+xor-opt-out-of-initializing-mxcsr-and-387-state.patch
+raid6-opt-out-of-initializing-mxcsr-and-387-state.patch
+lib-integrity-move-digsigc-into-security-integrity.patch
 
