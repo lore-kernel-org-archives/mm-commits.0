@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836981;
-	b=eeKV/nlQ7E3nNYdE9o/H8msSKiBwbA/DWgn3NJUag1nJEp0LcMNEMDRzd31m3XMRSh7R
-	 TXPmET6nkt8BY4dA88OmMBqd8YEaG4UHLu9PV7sDP+tdLNkDdpmZS1FvmQz/s/R+f4DVC
-	 PH8xj1nYc/s6Q+x3Jk4B1ns4Oy52+VuAQHkYMLWv4++O5aquNZzAFmT0dmZ8FP6I9ufMq
-	 sF/GbDr4HKQs1V7c9FSJp4QTqSaRaXVgeKcnXvJ21yT/Q3PyOLsCscvBngGr74EGPsBbF
-	 iU0Fx2Btl0DfdF6Yah8rSbrUKPtQ9Rnen+dJspbnNcgstk1ImZsit6j0g8Wroavb5kA==
+	t=1796836982;
+	b=IBLnDW/lOkEAKiR8aRuPOhXyASZ+6rSLu6sud6m/4tz6bJTgQYrh2eucdQHDmTeKPmfi
+	 CKUfRuFofALW9ZBCPHbCWgyCIulj3Au5ChpYiPsN43qSpDtFpTM6NjelmY76BXLsWVE/U
+	 v2hqNdax2o4dgHMRz6oKvE1yptdx4IpUNrVs4mD3z1TR7U8xJrXbcbKhv950x08NTXq8s
+	 xxbLSy0x7uc5MQdtuUIrRNTQW4ZNxmU9DiV6dEbCjCqMCjq96WPTajk5H99CPzkyuRbiu
+	 S3TtrzOh2ArxfFXOBAW//u+p+RU7sxhA1FO8vBBw8UUjB0Eu13Xc+sQR45v2Sab02Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836982;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=5K1trESlUFpR3lSkRmaOADUOnKsgRJbia/oPYluzxFw=;
-	b=B/DAma9xFeIE5a1HFtAV+D+IW02nevxUWroPov5WNvG4WiVQWp69Zg2v7FGDHFfdpY3V
-	 41ZRoS+t5EcHakzsy9CK5VEGCO+jQb2HTOpd/PgwucRtWmIfyMbkTiGyxw0LN1iToSgSB
-	 mnNYNK3FrWz1nHbfY0vIq+Ud3d/oYgpmWtDfsewN+OJvkf/4KzOIUYPwhg4kIHdVKXRwG
-	 Gj9SeSlZG9PZuIzboXYL+mbiL/4eVXcFWId3FaguoG6JUYC7zBPnFm+MTAN8gSt5MfRiy
-	 ujL3bchVeq1wZkiZYLig3qBChqNJGBrSuy424SavHgCpE/z4amrUME1706+U71sDNyg==
+	bh=ZuH+bfP2XoZgOPv3NQH5WNn+AwnLTMwOjcAryMuDH1A=;
+	b=pOfOACkLekAa6ym6mNqGO0MvbzDUi4SfJsWSMK04ZhqRVV/yazSnS3WHeXwxllMrsFFg
+	 j8ZAudTs666MrtPJ2mOBTEa5+mobhs+lahagiaEQXvz4yl5YLgiWc1PQyvr2Ma3qmW2R6
+	 +mwJyfbTFwib1LKMXMFHvW2SygqLaCunlmDE6jep+GyZjVzRBwhusEtZ8QPDL9Yv2yP3K
+	 N5BI3EjYzExOmY/U2PjFNiqaMjcVUpPBK1SnCkCYyWr1egEyZfhbb6qquezgfkNV5e8yT
+	 JW1VgdKNMAucwObry8QvZrNb4xpGAqYBU117bQJRp7Wqda8uk0Cq+IMFEdHmIAl5XLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dtwDT5Zs;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="XFl6oxr/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9197C606A334
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2095606A330
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dtwDT5Zs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D61D1F0092B;
-	Wed,  9 Dec 2026 17:23:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XFl6oxr/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 710721F00A04;
+	Wed,  9 Dec 2026 17:23:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836981;
-	bh=5K1trESlUFpR3lSkRmaOADUOnKsgRJbia/oPYluzxFw=;
+	d=linux-foundation.org; s=korg; t=1796836982;
+	bh=ZuH+bfP2XoZgOPv3NQH5WNn+AwnLTMwOjcAryMuDH1A=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=dtwDT5ZseEH7zQHKLA89bgkWSRLiLKNBOzLdt/cs3UK5zoSy6aqRnfBJGyHmaL/CO
-	 JFMmX0P9hcWU5obb9iXK2bId95THDQ6vty7gNVz0UgOGeX5ciONDhTX8VyHbmpDlEK
-	 vMttPTw0QNYSHbmdr7rmWiX7pH5KE1dOg5hJ0688=
-Date: Wed, 09 Dec 2026 09:23:00 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,adobriyan@gmail.com,
-	drifabdelmalekmohamedsaid@gmail.com,akpm@linux-foundation.org
+	b=XFl6oxr/PSVut7mPUowjr72mA6HxDp9L6cteeRC/muuIDSzoV9dGidgqjlpO/TYAS
+	 Atlq3Nue4HXqZUlHXxtUcZeiwLg1AgIN+xxzd4+QuXn/XGima4NSOCztPU+0yclhcg
+	 B5bcXu2iZEX9wmpzZneprUSaDM3GO1gIWXV6tBzk=
+Date: Wed, 09 Dec 2026 09:23:01 -0800
+To: mm-commits@vger.kernel.org,shuah@kernel.org,lukas.bulwahn@gmail.com,
+	joe@perches.com,dwaipayanray1@gmail.com,apw@canonical.com,
+	kolyshkin@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261023183434.9109-1-drifabdelmalekmohamedsaid@gmail.com>
-References: <20261023183434.9109-1-drifabdelmalekmohamedsaid@gmail.com>
-Subject: [merged mm-nonmm-stable] selftests-proc-proc-empty-vm-wait-for-childs-sigsegv-instead-of-sleep1.patch removed from -mm tree
-Message-Id: <20261209172301.1D61D1F0092B@smtp.kernel.org>
+In-Reply-To: <20261022224426.2756960-2-kolyshkin@gmail.com>
+References: <20261022224426.2756960-2-kolyshkin@gmail.com>
+Subject: [merged mm-nonmm-stable] checkpatch-is_userspace-exclude-kernel-code-under-tools.patch removed from -mm tree
+Message-Id: <20261209172302.710721F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,89 +56,83 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/proc: proc-empty-vm: wait for child's SIGSEGV instead of sleep(1)
+     Subject: checkpatch: is_userspace: exclude kernel code under tools/
 has been removed from the -mm tree.  Its filename was
-     selftests-proc-proc-empty-vm-wait-for-childs-sigsegv-instead-of-sleep1.patch
+     checkpatch-is_userspace-exclude-kernel-code-under-tools.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
-Subject: selftests/proc: proc-empty-vm: wait for child's SIGSEGV instead of sleep(1)
-Date: Fri, 23 Oct 2026 19:34:33 +0100
+From: Kir Kolyshkin <kolyshkin@gmail.com>
+Subject: checkpatch: is_userspace: exclude kernel code under tools/
+Date: Thu, 22 Oct 2026 15:44:20 -0700
 
-The test had a TODO asking for a reliable way to know when the child's
-munmap() has finished, and used sleep(1) in the meantime.
+Patch series "checkpatch: skip more kernel-only checks for userspace code".
 
-Unmapping the whole address space leaves the child with no code to run, so
-it segfaults.  Since it is traced, the SIGSEGV stop is reported to the
-parent through waitpid(), which is exactly the signal the TODO wanted. 
-Wait for it there and drop the sleep and the TODO.
+Commit 99b70ece33d8 ("checkpatch: suppress strscpy warnings for
+userspace tools") added is_userspace() to skip checks which only make
+sense for the kernel. This series extends that to a few more checks
+which produce false positives for userspace code under tools/:
 
-The stop is now consumed up front, so SIGKILL the child before the final
-reap.
+ - ENOSYS: the "ENOSYS means invalid syscall nr" rule is about the
+   kernel ABI; in userspace, errno == ENOSYS is the standard way to
+   detect a missing syscall (e.g. to skip a selftest on older kernels);
+ - AVOID_BUG: "Do not crash the kernel" does not apply to userspace,
+   where BUG()/BUG_ON() are assert-like shims;
+ - SSCANF_TO_KSTRTO: kstrto<type> is not available in userspace.
 
-Link: https://patch.msgid.link/20261023183434.9109-1-drifabdelmalekmohamedsaid@gmail.com
-Fixes: 5bc73bb3451b ("proc: test how it holds up with mapping'less process")
-Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+Running "checkpatch.pl -f" (with --strict for AVOID_BUG, which is
+a CHECK in file mode) on the files under tools/ that use ENOSYS, BUG()
+or sscanf() gives 699 such warnings before this series (ENOSYS: 188,
+AVOID_BUG: 491, SSCANF_TO_KSTRTO: 20), and none after.
+
+Since tools/ also contains some kernel code (test modules, Kbuild-built
+mocks, rvgen templates), patch 1 makes is_userspace() return false for
+those locations, so they are still subject to all the kernel checks
+(this also applies to the existing strcpy/strlcpy/strncpy checks).
+
+
+This patch (of 4):
+
+is_userspace() treats everything under tools/ as userspace code, and is
+used to skip checks that only make sense for the kernel. However, tools/
+also contains some kernel code: test modules, Kbuild-built mocks, and
+templates and golden outputs of the runtime verification monitor
+generator. Such code should be subject to the same checks as the rest
+of the kernel.
+
+Explicitly exclude the known locations of kernel code under tools/.
+
+Link: https://lore.kernel.org/20261022224426.2756960-1-kolyshkin@gmail.com
+Link: https://patch.msgid.link/20261022224426.2756960-2-kolyshkin@gmail.com
+Signed-off-by: Kir Kolyshkin <kolyshkin@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Alexey Dobriyan <adobriyan@gmail.com>
+Cc: Joe Perches <joe@perches.com>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Dwaipayan Ray <dwaipayanray1@gmail.com>
+Cc: Lukas Bulwahn <lukas.bulwahn@gmail.com>
 Cc: Shuah Khan <shuah@kernel.org>
 
- tools/testing/selftests/proc/proc-empty-vm.c |   24 +++++++++--------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ scripts/checkpatch.pl |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/tools/testing/selftests/proc/proc-empty-vm.c~selftests-proc-proc-empty-vm-wait-for-childs-sigsegv-instead-of-sleep1
-+++ a/tools/testing/selftests/proc/proc-empty-vm.c
-@@ -41,6 +41,7 @@
- #include <sys/types.h>
- #include <sys/wait.h>
- #include <unistd.h>
-+#include <signal.h>
+--- a/scripts/checkpatch.pl~checkpatch-is_userspace-exclude-kernel-code-under-tools
++++ a/scripts/checkpatch.pl
+@@ -2670,6 +2670,11 @@ sub exclude_global_initialisers {
+ sub is_userspace {
+     my ($realfile) = @_;
  
- #ifdef __amd64__
- #define TEST_VSYSCALL
-@@ -500,13 +501,18 @@ int main(void)
- #endif
- 		return EXIT_FAILURE;
- 	} else {
--		/*
--		 * TODO find reliable way to signal parent that munmap(2) completed.
--		 * Child can't do it directly because it effectively doesn't exist
--		 * anymore. Looking at child's VM files isn't 100% reliable either:
--		 * due to a bug they may not become empty or empty-like.
--		 */
--		sleep(1);
-+		int wstatus;
-+		pid_t p;
++    # Kernel code under tools/: test modules, mocks, code generator templates.
++    return 0 if ($realfile =~ m@^tools/testing/(?:cxl|nvdimm|crypto)/@ ||
++             $realfile =~ m@^tools/testing/selftests/(?:bpf/test_kmods|livepatch/test_modules|mm/page_frag|net/bench/page_pool)/@ ||
++             $realfile =~ m@^tools/(?:power/cpupower/debug/kernel|virtio/vhost_test|verification/rvgen)/@);
 +
-+		for (;;) {
-+			p = waitpid(pid, &wstatus, 0);
-+			if (p == -1 && errno == EINTR)
-+				continue;
-+			break;
-+		}
-+		assert(p == pid);
-+		assert(WIFSTOPPED(wstatus));
-+		assert(WSTOPSIG(wstatus) == SIGSEGV);
+     return $userspace if (defined $userspace);
  
- 		if (rv == EXIT_SUCCESS) {
- 			rv = test_proc_pid_maps(pid);
-@@ -525,10 +531,8 @@ int main(void)
- 		}
- 
- 		/* Cut the rope. */
--		int wstatus;
-+		kill(pid, SIGKILL);
- 		waitpid(pid, &wstatus, 0);
--		assert(WIFSTOPPED(wstatus));
--		assert(WSTOPSIG(wstatus) == SIGSEGV);
- 	}
- 
- 	return rv;
+     return ($realfile =~ m@^tools/@ ||
 _
 
-Patches currently in -mm which might be from drifabdelmalekmohamedsaid@gmail.com are
+Patches currently in -mm which might be from kolyshkin@gmail.com are
 
 
