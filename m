@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795160;
-	b=gDUV6OJJhyVGu+Gllx5SJtlDSVnCmewRk7R2CRcI+nZb+n9CIKrHusDMeTOh+njhRkF7
-	 14bjcJ3cVPpB7Cli9S7P6IxQsWH9rfTYvadQR7LivsLyff5p1a6q+b0p/Z+UnDvJU9TZE
-	 YcqmyMYEGiYuqs4eoxVBx1HChBuFZfFRcAUYNY6f5T6TKl9W8vWJobz5YCXiML1D+YVIG
-	 wHXODziZFBi7L19k9zUFrwdp7DxXQlIO4W51JzK9nayjE/rD9QKSKXR7Phl32EBIpa1NE
-	 SejWKo58cpb18bwrOdZjLH5v6GnFdjC++EZFL3sI6ZURmzXhCJbaCl/nWrI+GtDGjRw==
+	t=1796795161;
+	b=WnAJE1L+UZFj5C81EelXfocSeKGOJTV+WuHvAgd5u6oQFuS3X6leHot6MnaA0cPKSD0w
+	 t6nj96KyZDXAK3PXLbl8BDRvrGk6UcYADb3OZAM8mCfbOjNU0RcFgKVwLe+gBpjytMY2U
+	 x5ldH0/aJpnVOkvL/gfywXR/uBPfd7Ou0WeSj9AJ4hQWU0oruDSAf0o3eqGNbbrhVgRwy
+	 DcoBF+jgKQU1kSWUDSfMSR4g39ocF88CegET5rsaT75vXKd7Lg8RYm5OxE2hiuhg2O9Kw
+	 69iwe1W7dHRstDYQXjye6875JWjFxlgpVEtoVCoKzm0D+day4ofPnVDEBGrSyNR8Buw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795161;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ZJmIDFfYC6gZTvLOdSToRyJ03AJmqJhjSmhlEEKsgM4=;
-	b=KG7wN41zdT78OZ/M8vCfYjCc5Y3vG3QvUfPI2gwiX/QUcJ95X/YGIT6xZ0KbqQi1xkS+
-	 f7FhElEv1TfNPc3JtYwvMpL3NOFtQMWNqR/lp77R+peCfytA/Y7Vr2GJBvmNo1gU8Jhuc
-	 Yt2612NoSWA8/yqQzAN62+YuiA8gBS5eu4Qa5UHSEjd+pqFFSbxuHs3zeFiO5XuZp1v7h
-	 JoZe/fd90gX0iLw3uP+8rLXi/dWeb+mvS2ssgyIGcnK8CQ9ozqavwU868DMP0h3YUmfvJ
-	 7MrDgkLJMFHpkp4QQSZOYUEyNy3mpOEDMgK94dsl13LNvdEQ2zSGvYKTHo/jXI55o3w==
+	bh=ssco/wZYga9Tl5fUGp1tI2Q146bz+3YFUVdrm1ZAlp4=;
+	b=oRPZ0IKSSus4gA95QOwjziljoNDzj2iAgsZzmRJZqzb7RTRJwlUBJh9eVmC2sj0qZIR/
+	 EkyX4nR7qhws/K18J0zwdtAE3iZwHQNWhsk0EeVbRP4OHLsbKdrQE7dDGGoVk16kFZbJW
+	 oTB+pj8z2uDEil6DWougo8KyDiKh0FcLYuSU5FfvHX/PXImRam2H5nVs8hPXrD2ugpgz7
+	 Sg53U2eDXbEggL8/R2FTuL8azea0W8nxkLsI5M03fm4Emia0NF36FvtxpbWcAL4AYWjh3
+	 2wGuE72Zo7th4aZHi1R7kj2XgTPhVCjhoHRsxD0wHJo5SOSD2JA9A6HrlUQ00j2SpKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oYiFvs5G;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NweBIUd2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91983606A320
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:46:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13F6606A32F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oYiFvs5G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CE741F00936;
-	Wed,  9 Dec 2026 05:46:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NweBIUd2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90DF71F0092B;
+	Wed,  9 Dec 2026 05:46:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795160;
-	bh=ZJmIDFfYC6gZTvLOdSToRyJ03AJmqJhjSmhlEEKsgM4=;
+	d=linux-foundation.org; s=korg; t=1796795161;
+	bh=ssco/wZYga9Tl5fUGp1tI2Q146bz+3YFUVdrm1ZAlp4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=oYiFvs5GymIpgKL665+QGtukh9dLeg0zlQP89IExVctKDdJ8TUnicDbeMWsCpYNKv
-	 dS7zapbxT4BxvtxtwTTwJ7F8ujffZGSKlg9OvFvi/VJl+oiYQ16QIIcGafNMST51r1
-	 Qyy0nRWAaubDZQF2mOEObPLMDkmb2yHN7j5QQubw=
-Date: Tue, 08 Dec 2026 21:45:59 -0800
-To: mm-commits@vger.kernel.org,senozhatsky@chromium.org,richardycc@google.com,
-	minchan@kernel.org,bgeffon@google.com,axboe@kernel.dk,josef@toxicpanda.com,
-	akpm@linux-foundation.org
+	b=NweBIUd2jH+GVB4l//FW2qfJdZlUxs3sDDXLmvQpa5rjbJhZuOcMME+7luFhJvMZO
+	 cJtTTDYmZICOhrWVl5LKxJLCXT4RKQy271pDXLe7HovRXqi9H8afVUOLbAI9CqTiec
+	 ipbzgdPsat1xAn5rodR1MuHO7d6qFxEGWHe7E7x8=
+Date: Tue, 08 Dec 2026 21:46:01 -0800
+To: mm-commits@vger.kernel.org,zhen.ni@easystack.cn,zenghui.yu@linux.dev,
+	sj@kernel.org,ljs@kernel.org,sarthak.sharma@arm.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <f2ac22a731e507e90217a5e9cf29c987ec24e2b0.1793333729.git.senozhatsky@chromium.org>
-References: <f2ac22a731e507e90217a5e9cf29c987ec24e2b0.1793333729.git.senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-lz4-lz4hc-accept-dictionaries-of-more-than-64-kib.patch removed from -mm tree
-Message-Id: <20261209054600.5CE741F00936@smtp.kernel.org>
+In-Reply-To: <20261109110139.216653-1-sarthak.sharma@arm.com>
+References: <20261109110139.216653-1-sarthak.sharma@arm.com>
+Subject: [merged mm-stable] tools-mm-add-page_owner_filter-to-gitignore.patch removed from -mm tree
+Message-Id: <20261209054601.90DF71F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,78 +55,43 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: lz4/lz4hc: accept dictionaries of more than 64 KiB
+     Subject: tools/mm: add page_owner_filter to .gitignore
 has been removed from the -mm tree.  Its filename was
-     zram-lz4-lz4hc-accept-dictionaries-of-more-than-64-kib.patch
+     tools-mm-add-page_owner_filter-to-gitignore.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Josef Bacik <josef@toxicpanda.com>
-Subject: zram: lz4/lz4hc: accept dictionaries of more than 64 KiB
-Date: Fri, 30 Oct 2026 13:16:50 +0900
+From: Sarthak Sharma <sarthak.sharma@arm.com>
+Subject: tools/mm: add page_owner_filter to .gitignore
+Date: Mon,  9 Nov 2026 16:31:39 +0530
 
-LZ4_loadDict() and LZ4_loadDictHC() only use the last 64KiB of a
-dictionary and return how much they used, which the zram backends take for
-an error.  Expect that instead.
+Add the missing page_owner_filter to .gitignore in tools/mm.
 
-Link: https://patch.msgid.link/f2ac22a731e507e90217a5e9cf29c987ec24e2b0.1793333729.git.senozhatsky@chromium.org
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+Link: https://patch.msgid.link/20261109110139.216653-1-sarthak.sharma@arm.com
+Signed-off-by: Sarthak Sharma <sarthak.sharma@arm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: Brian Geffon <bgeffon@google.com>
-Cc: Minchan Kim <minchan@kernel.org>
-Cc: Richard Chang <richardycc@google.com>
+Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
+Cc: Zhen Ni <zhen.ni@easystack.cn>
 
- drivers/block/zram/backend_lz4.c   |    4 +++-
- drivers/block/zram/backend_lz4hc.c |    4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ tools/mm/.gitignore |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/block/zram/backend_lz4.c~zram-lz4-lz4hc-accept-dictionaries-of-more-than-64-kib
-+++ a/drivers/block/zram/backend_lz4.c
-@@ -4,6 +4,7 @@
- 
- #include <linux/kernel.h>
- #include <linux/lz4.h>
-+#include <linux/sizes.h>
- #include <linux/vmalloc.h>
- 
- #include "backend_lz4.h"
-@@ -39,7 +40,8 @@ static int lz4_setup_params(struct zcomp
- 		return -ENOMEM;
- 
- 	ret = LZ4_loadDict(dict_stream, params->dict, params->dict_sz);
--	if (ret != params->dict_sz) {
-+	/* Only the last 64 KiB of a dictionary are of use */
-+	if (ret != min_t(size_t, params->dict_sz, SZ_64K)) {
- 		vfree(dict_stream);
- 		return -EINVAL;
- 	}
---- a/drivers/block/zram/backend_lz4hc.c~zram-lz4-lz4hc-accept-dictionaries-of-more-than-64-kib
-+++ a/drivers/block/zram/backend_lz4hc.c
-@@ -4,6 +4,7 @@
- 
- #include <linux/kernel.h>
- #include <linux/lz4.h>
-+#include <linux/sizes.h>
- #include <linux/vmalloc.h>
- 
- #include "backend_lz4hc.h"
-@@ -46,7 +47,8 @@ static int lz4hc_setup_params(struct zco
- 
- 	LZ4_resetStreamHC(dict_stream, params->level);
- 	ret = LZ4_loadDictHC(dict_stream, params->dict, params->dict_sz);
--	if (ret != params->dict_sz) {
-+	/* Only the last 64 KiB of a dictionary are of use */
-+	if (ret != min_t(size_t, params->dict_sz, SZ_64K)) {
- 		vfree(dict_stream);
- 		return -EINVAL;
- 	}
+--- a/tools/mm/.gitignore~tools-mm-add-page_owner_filter-to-gitignore
++++ a/tools/mm/.gitignore
+@@ -2,6 +2,7 @@
+ slabinfo
+ page-types
+ page_owner_sort
++page_owner_filter
+ thp_swap_allocator_test
+ gup_bench
+ memory-failure/hwpoison-panic
 _
 
-Patches currently in -mm which might be from josef@toxicpanda.com are
+Patches currently in -mm which might be from sarthak.sharma@arm.com are
 
-mm-hugetlb-keep-surplus-folios-when-the-pool-shrinks.patch
 
