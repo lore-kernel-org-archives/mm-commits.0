@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795132;
-	b=lwKESPuMrOPTlwQIDQaLLH3lwH6oVFBmbfH4xoW0EjMnnTTzgTCVPQQj7ExGFIejQSgk
-	 NRnzL2YqcezZx50aOFJKYAkXlR7iWMQNt9UiobZ3ISDkOFe3oZogsC5vh24lEFPgs7Izq
-	 lVhTXrDD1P5h3KP9gmstDyMINoeD9oqD8cbGrjdpjDb+GHmyPZu6yT/dUpAKZGqiKKTsX
-	 nydqm2GxYrjp2TlBo/Ga4XBx8Lc8BDfIp1Jh7ms/MclgjSU2Z2cAAXOwOnoKX/n8iGICh
-	 SmPqozS0idQIp4W1AgBbH/gCtkCWggTKZ6kyE5Tm+Y0WvpyV/6bXRP9hVS84mGAeZ3A==
+	t=1796795134;
+	b=Spd8eEho1Ff6/v/7h3DJosvRMwrNsmB55ZRnvS124q+jThHp/2VFqwvV/MFVM9uAKi4x
+	 11V+ii5jxU7oI+GQ8C525343pV/dGSAhpv8SJzmG3o8zOOCLmGMD1Bw3XFJv+pqRTv7vb
+	 KWkLBwdey0EM0jJDz+LLrDgd55ol7BWBRfQOe+qWFgcYA2CdIQ8P5l/BBd3uEzonMme42
+	 jsGxQVS6noeKLojh8Y22+GNrFlb4oSIPMolz6hY58kok2IiwRvZmm+g9BqFg9ykzoNYTq
+	 zWXwFknpfd84/kY5qWuNs0d+FTH5Wof3/Fy2MyJavKuGJOiXBwGWxoTKs8hcIcB/LQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795134;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=5UDubkXP/NPl35YkSvhGz1xF8UpoA2xMyDTvmxORQoQ=;
-	b=GlGeOzVX8MU7+d9gMg09s10Z+hFfbyXjWSvM870whiJ+/RYN8yw4xO5g9aqgiNKM2mTd
-	 s0zzfY/9fgDNv3hKX5kSjPxl78LJhTRm9VBbdMIO8EYQlLBG5dR/yPBMAq/4Yns3PVF2s
-	 XuJ8td8A0izH6kRJdv7ss9uISr/EFg9Tg7v8xTIfrte7yFUupqaAtH0Wf0uRJ3E65D/R2
-	 KouMRadjOEcz8FiVgJBuZ+0K6QJjDskM7rs5/n8OV1JHq8X71kwCXR1j+LkciOUh7NdBD
-	 hjt0xXTukl4CQAPuEP4YR/0LTc9Eej3mUpJIg7BLbrpizch99u0ZgpCVw9EbiLM5lZg==
+	bh=mDT5xGyJUoznTDFit1aXfFiWmZhHcKv7c3yxQHlVGBk=;
+	b=twjQxs6+7I7CWOIDZFH8j601ItPPbsiJvOHLnRPD7nZ65Rdq+m3an/pOUaGQwp1jj1sA
+	 fsLTWCdyx5PqjSzZtumyZiQd2iEes/yOAPfXmzv2o2ztaCQ2nEs5JI+DfZ3wdEAWfmwwc
+	 Bgu1Bh4bY6lJ2HiLsL7Pry5WyGxwreElnwfbeGEMTu8ED5MGXvN+TmOT7gePAYK8p7/BS
+	 kuVbVVv2zkswH79iO4O4B7QpoJJUVanrXiCX7lP7+YolmzOLMPBKRCeZfhuSHM0AnRCeP
+	 0en1pg5q7dXPj1QpkMB4VhhyDqJLn9bBMcAKE11takgd50UnAi9yZTF3u432buYCWFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MaI45njI;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JeptOHUn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C40606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5233E606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MaI45njI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F3601F0092B;
-	Wed,  9 Dec 2026 05:45:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JeptOHUn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8031F0092B;
+	Wed,  9 Dec 2026 05:45:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795132;
-	bh=5UDubkXP/NPl35YkSvhGz1xF8UpoA2xMyDTvmxORQoQ=;
+	d=linux-foundation.org; s=korg; t=1796795133;
+	bh=mDT5xGyJUoznTDFit1aXfFiWmZhHcKv7c3yxQHlVGBk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=MaI45njIPxAcrrboQbgKZoCi9FIz9ZIE+0Ky5XvyA9xEUvlq/zr93SxcYP3BN5vnK
-	 jqQKNY8Qv8eyS2VMRxaMiWzzhsy40drEbF3UcCOlrHFJ8aSBbAcIgTx78CoXf6MaHE
-	 U19HiP4dUx41+nXReml70T0Pvt0S6/698Smisoic=
-Date: Tue, 08 Dec 2026 21:45:32 -0800
+	b=JeptOHUn/p9R777/0XaIjsnEVlaGipRVMDd9aRFU/3caR4rUdYbmHUOGAPJP+9jOX
+	 e/4iS+fOiVgdCeKVYBtVOWzDb/OpyVM4tQ1r5P6oTLYkxqg8aQhrhdirMjM6uvNQcF
+	 sWCXizvMujYsQ8B1xJm0M17U+Pg7mJbvZaxh3sJY=
+Date: Tue, 08 Dec 2026 21:45:33 -0800
 To: mm-commits@vger.kernel.org,zhangbo56@xiaomi.com,richardycc@google.com,
 	minchan@kernel.org,hdanton@sina.com,bgeffon@google.com,baohua@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261025021839.1542805-6-senozhatsky@chromium.org>
-References: <20261025021839.1542805-6-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-remove-stale-warn_on-from-zram_read_page.patch removed from -mm tree
-Message-Id: <20261209054532.8F3601F0092B@smtp.kernel.org>
+In-Reply-To: <20261025021839.1542805-7-senozhatsky@chromium.org>
+References: <20261025021839.1542805-7-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-zstd-do-not-allocate-empty-c-d-dictionaries.patch removed from -mm tree
+Message-Id: <20261209054533.BE8031F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,23 +56,24 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: remove stale WARN_ON() from zram_read_page()
+     Subject: zram: zstd: do not allocate empty C/D-dictionaries
 has been removed from the -mm tree.  Its filename was
-     zram-remove-stale-warn_on-from-zram_read_page.patch
+     zram-zstd-do-not-allocate-empty-c-d-dictionaries.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: remove stale WARN_ON() from zram_read_page()
-Date: Sun, 25 Oct 2026 11:18:21 +0900
+Subject: zram: zstd: do not allocate empty C/D-dictionaries
+Date: Sun, 25 Oct 2026 11:18:22 +0900
 
-The zram_read_page() WARN_ON() is not accurate anymore, because, in
-theory, async read from bdev can return -EIO or -ENOMEM.  We report
-errors to upper layers via bi_status, so upper layers printk errors.
+Do not zstd_create_cdict_byreference() / zstd_create_ddict_byreference()
+C/D dictionaries when no dictionary was provided in the first place,
+because zstd still allocates internal memory for such calls (~96 KB at
+default level 3, and ~160 KB at levels 9+ on x86_64).
 
-Link: https://patch.msgid.link/20261025021839.1542805-6-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261025021839.1542805-7-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Brian Geffon <bgeffon@google.com>
@@ -82,22 +83,21 @@ Cc: Richard Chang <richardycc@google.com>
 Cc: Bo Zhang <zhangbo56@xiaomi.com>
 Cc: Hillf Danton <hdanton@sina.com>
 
- drivers/block/zram/zram_drv.c |    4 ----
- 1 file changed, 4 deletions(-)
+ drivers/block/zram/backend_zstd.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/block/zram/zram_drv.c~zram-remove-stale-warn_on-from-zram_read_page
-+++ a/drivers/block/zram/zram_drv.c
-@@ -2204,10 +2204,6 @@ static int zram_read_page(struct zram *z
- 		ret = read_from_bdev(zram, page, index, blk_idx, parent);
- 	}
+--- a/drivers/block/zram/backend_zstd.c~zram-zstd-do-not-allocate-empty-c-d-dictionaries
++++ a/drivers/block/zram/backend_zstd.c
+@@ -76,6 +76,9 @@ static int zstd_setup_params(struct zcom
+ 	prm = zstd_get_cparams(params->level, PAGE_SIZE,
+ 			       params->dict_sz);
  
--	/* Should NEVER happen. Return bio error if it does. */
--	if (WARN_ON(ret < 0))
--		pr_err("Decompression failed! err=%d, page=%lu\n", ret, index);
--
- 	return ret;
- }
- 
++	if (!params->dict || !params->dict_sz)
++		return 0;
++
+ 	zp->cdict = zstd_create_cdict_byreference(params->dict,
+ 						  params->dict_sz,
+ 						  prm,
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
