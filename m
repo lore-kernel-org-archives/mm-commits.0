@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795025;
-	b=noXP8VlYSkekNJ0G79qdevQn+hV1/3HQASJRzWTIxTFxXh5fcXngwVy/SDQTBLp1BnLz
-	 FC1BFKF3Z+AtR+2teWBIPQ1KKYPdArvh24gP5xDIrIJ2U7UYYtoEofnIZCLt39vXrbZo2
-	 B0zbQGYHE/VwLh83+UolhsswFTOHHITrWFSxtEXpdvfj9NnO6sf6xpa+a9TiU5evPpaZm
-	 DgE15Kd3XqHgpxpneoIf4Qmmm/HKrUyDdBYIc5X9HeSNBog10rPIne+GSXxJ1hlqeMYOB
-	 9pqWSpjw9jWHROIMj9oh5IUY0qyb61rB415mMNHHxNrcfIJaQeOuYjGRBk3L6kOWyzA==
+	t=1796795026;
+	b=MInnjb5wopZAPnetC0opr09LK6bTMxxKQKqty6p/B/z6I2dhphC+hmCKmj0MkF6ZVEc+
+	 I+xxdaBrYWNUXJW6qWrtGi9qC8vP6R/NrTLIeOcBakUp16XQBaF2Mh4Oo2BL0C2s/xpNf
+	 XssFK/6SLzWlLjNxcfzS1zbEPinRTVcs45/ZEZmEMDUxPVxishdzkCFITSxSIqK+/kDo1
+	 Me3pHiSbGKVxGr6b8PSuWffMAxxVjZY5ypnQN0Fh+vAdza6qgL8gjcOJWMLnHOohF1zCs
+	 g2RgZ1X/Tm3o+hIe93eLR4nyuNL14AOE85hOozQUuHKB+AXutyYYhanJTYNj35SngJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795026;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Ey28mUAFRJkN2G3Y8UHGSfqGycsqgdX5YNFXkshqW0A=;
-	b=xdW4AAb5mUH0aAD7KY9H8nivs6NR79CUDUNdKefpUFjNwrjHhzvAD0HXs7VkTdhvgpKU
-	 lAJ/r7mhGmA2jSyCfRoslj8E6hH6IkGquAwMLZs4cHibTGQcVB5b5Ro2IURKpc7PXo58p
-	 Vlidjpi+tyV79NBU51/K5vQtFE0L3UacMhT13nrTLgbQQzjK6MyEd9q4Q4qadC3iqDfj9
-	 s435TWLNb7wwalP2E151/hz8DrbvuiP900+9bh+57CLw9UzB0jy4TiB/fnEtDPvDc1U+L
-	 odpZkcUiCzURdp3WYlCDNAO4T/K922pueZfPeOOMyTHbPgKuWbGJN2Z+10OL9+z3A8g==
+	bh=+qm2DJWkz1JmSSvu8ULmJNWcaM0HhikwOsy12J4vZBY=;
+	b=Q7Q8EYkfIGvJRg3c8FqSP2Q/E431ISqE9uH82kpQmrfN0dBwWOodHK5JbTyO3bpibE24
+	 l82Eh7uCUiyIddpPa9oj6xrlcZGKCQ8EuEFsED3ByALZF9j0382AarFqTYstbmh34/2NZ
+	 8I2RRimHblBNmyMProv6fl9N4URMMLVhTSH0Jc408K6PFQ+kz647wj1uqIgQkzJbGR1Vk
+	 AwNkMF8Punyq0BYHH/xtfvii8sG+71weEn/K4M+0SvCFhy1qjmHFK+4wR/dJrdJTIOq/h
+	 338TN+JnPI5otPVhXXioh5djsZynWPeEmyXoWt4U5/EnmkjGGzwbfSnktmtbfufMnBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qrxOOiFr;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OR9qwMJt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 010E5606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0DC606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qrxOOiFr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7C81F0092B;
-	Wed,  9 Dec 2026 05:43:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OR9qwMJt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECA4B1F0092B;
+	Wed,  9 Dec 2026 05:43:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795024;
-	bh=Ey28mUAFRJkN2G3Y8UHGSfqGycsqgdX5YNFXkshqW0A=;
+	d=linux-foundation.org; s=korg; t=1796795026;
+	bh=+qm2DJWkz1JmSSvu8ULmJNWcaM0HhikwOsy12J4vZBY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=qrxOOiFrJ6dpIK2XNgo0QCdxipHA/LngjYvAISG6g3I0kQUI+Yk8CnEy8llGwQnpX
-	 7oNy88+sehZdcCerxb8P7YAQ8AQGGpAPfvUO6+/0F4ppC1PXmDPYwWg7s3aThr5aHu
-	 Hy7b9V18SRimGFmpMboYXXZQxeiiTeQfVevmdUio=
-Date: Tue, 08 Dec 2026 21:43:44 -0800
+	b=OR9qwMJtLXSJCPwgQnvfjZw4RincwseRaEaCJviAik6N3IRvOrm7hpv3PExeltHC2
+	 G5sCvf5NdnGW4dUKqVos58YoKAJWeomDfp6fFL4ydCDFyapiI0LGhEsYnI6VQdtapS
+	 GzN97pC1kI+ZiSKeqYg2km0uzKesEHgN200cHdnE=
+Date: Tue, 08 Dec 2026 21:43:45 -0800
 To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,sj@kernel.org,
 	rdunlap@infradead.org,manuelebnerli@mailbox.org,corbet@lwn.net,
 	jm5905938@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261103005940.91432-4-sj@kernel.org>
-References: <20261103005940.91432-4-sj@kernel.org>
-Subject: [merged mm-stable] docs-admin-guide-mm-damon-usage-fix-grammar.patch removed from -mm tree
-Message-Id: <20261209054344.BE7C81F0092B@smtp.kernel.org>
+In-Reply-To: <20261103005940.91432-5-sj@kernel.org>
+References: <20261103005940.91432-5-sj@kernel.org>
+Subject: [merged mm-stable] docs-admin-guide-mm-damon-lru_sort-fix-remaining-grammar.patch removed from -mm tree
+Message-Id: <20261209054345.ECA4B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,137 +56,168 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Docs/admin-guide/mm/damon/usage: fix grammar
+     Subject: Docs/admin-guide/mm/damon/lru_sort: fix remaining grammar
 has been removed from the -mm tree.  Its filename was
-     docs-admin-guide-mm-damon-usage-fix-grammar.patch
+     docs-admin-guide-mm-damon-lru_sort-fix-remaining-grammar.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Aveline Noir <jm5905938@gmail.com>
-Subject: Docs/admin-guide/mm/damon/usage: fix grammar
-Date: Mon, 02 Nov 2026 16:59:33 -0800
+Subject: Docs/admin-guide/mm/damon/lru_sort: fix remaining grammar
+Date: Mon, 02 Nov 2026 16:59:34 -0800
 
-Fix a handful of grammar mistakes in the usage doc, mostly
-subject-verb agreement and a missing or extra "be".  Also turn "Below
-commands applies" into "The commands below apply", which I think reads
-better.  Rewrap where the lines got too long.
+Manuel's recent grammar fix for this file, now in damon/next, covered a
+good part of it.  This should take care of the few mistakes that are
+left, like "should automatically activated" and "Make DAMON_LRU_SORT
+reads".  Rewrap where the lines got too long.
 
-Link: https://patch.msgid.link/20261103005940.91432-4-sj@kernel.org
+Link: https://patch.msgid.link/20261103005940.91432-5-sj@kernel.org
 Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Reviewed-by: Manuel Ebner <manuelebnerli@mailbox.org>
 Reviewed-by: SJ Park <sj@kernel.org>
 Cc: Jonathan Corbet <corbet@lwn.net>
 Cc: Shuah Khan <skhan@linuxfoundation.org>
 Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Manuel Ebner <manuelebnerli@mailbox.org>
 
- Documentation/admin-guide/mm/damon/usage.rst |   31 ++++++++---------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+ Documentation/admin-guide/mm/damon/lru_sort.rst |   45 +++++++-------
+ 1 file changed, 23 insertions(+), 22 deletions(-)
 
---- a/Documentation/admin-guide/mm/damon/usage.rst~docs-admin-guide-mm-damon-usage-fix-grammar
-+++ a/Documentation/admin-guide/mm/damon/usage.rst
-@@ -23,7 +23,7 @@ DAMON provides below interfaces for diff
-   want more optimized use of DAMON.  Using this, users can use DAMON’s major
-   features by reading from and writing to special sysfs files.  Therefore,
-   you can write and use your personalized DAMON sysfs wrapper programs that
--  reads/writes the sysfs files instead of you.  The `DAMON user space tool
-+  read/write the sysfs files instead of you.  The `DAMON user space tool
-   <https://github.com/damonitor/damo>`_ is one example of such programs.
- - *Kernel Space Programming Interface.*
-   :doc:`This </mm/damon/api>` is for kernel space programmers.  Using this,
-@@ -155,7 +155,7 @@ Users can write below commands for the k
- - ``on``: Start running.
- - ``off``: Stop running.
- - ``commit``: Read the user inputs in the sysfs files except ``state`` file
--  again.  Monitoring :ref:`target region <sysfs_regions>` inputs are also be
-+  again.  Monitoring :ref:`target region <sysfs_regions>` inputs are also
-   ignored if no target region is specified.
- - ``update_tuned_intervals``: Update the contents of ``sample_us`` and
-   ``aggr_us`` files of the kdamond with the auto-tuning applied ``sampling
-@@ -250,7 +250,7 @@ writing to and reading from the files.
+--- a/Documentation/admin-guide/mm/damon/lru_sort.rst~docs-admin-guide-mm-damon-lru_sort-fix-remaining-grammar
++++ a/Documentation/admin-guide/mm/damon/lru_sort.rst
+@@ -35,7 +35,7 @@ deprioritizing cold pages on their LRU-l
+ CPU for the prioritizations, a CPU time usage limit can be configured.  Under
+ the limit, it prioritizes and deprioritizes more hot and cold pages first,
+ respectively.  System administrators can also configure under what situation
+-this scheme should automatically activated and deactivated with three memory
++this scheme should be automatically activated and deactivated with three memory
+ pressure watermarks.
  
- Under ``nr_regions`` directory, two files for the lower-bound and upper-bound
- of DAMON's monitoring regions (``min`` and ``max``, respectively), which
--controls the monitoring overhead, exist.  You can set and get the values by
-+control the monitoring overhead, exist.  You can set and get the values by
- writing to and reading from the files.
+ Its default parameters for hotness/coldness thresholds and CPU quota limit are
+@@ -55,7 +55,7 @@ DAMON_LRU_SORT utilizes module parameter
+ ``damon_lru_sort.<parameter>=<value>`` on the kernel boot command line or write
+ proper values to ``/sys/module/damon_lru_sort/parameters/<parameter>`` files.
  
- For more details about the intervals and monitoring regions range, please refer
-@@ -268,7 +268,7 @@ Under the directory, four files for the
- Please refer to  the :ref:`design document of the feature
- <damon_design_monitoring_intervals_autotuning>` for the internal of the tuning
- mechanism.  Reading and writing the four files under ``intervals_goal``
--directory shows and updates the tuning parameters that described in the
-+directory shows and updates the tuning parameters that are described in the
- :ref:`design doc <damon_design_monitoring_intervals_autotuning>` with the same
- names.  The tuning starts with the user-set ``sample_us`` and ``aggr_us``.  The
- tuning-applied current values of the two intervals can be read from the
-@@ -496,8 +496,8 @@ Among the multiple feedback, the best on
- Each goal directory contains six files, namely ``target_metric``,
- ``complement``, ``target_value``, ``current_value``, ``nid``, and ``path``.
- Users can set and get the six parameters for the quota auto-tuning goals that
--specified on the :ref:`design doc <damon_design_damos_quotas_auto_tuning>` by
--writing to and reading from each of the files.  Because the kernel does not
-+are specified on the :ref:`design doc <damon_design_damos_quotas_auto_tuning>`
-+by writing to and reading from each of the files.  Because the kernel does not
- update ``current_value``, reading it only makes sense when ``target_metric`` is
- ``user_input``.  Note that users should further write
- ``commit_schemes_quota_goals`` to the ``state`` file of the :ref:`kdamond
-@@ -535,8 +535,9 @@ DAMON-based operation scheme.
- ``core_filters`` and ``ops_filters`` directories are for the filters handled by
- the DAMON core layer and operations set layer, respectively.  ``filters``
- directory can be used for installing filters regardless of their handled
--layers.  Filters that requested by ``core_filters`` and ``ops_filters`` will be
--installed before those of ``filters``.  All three directories have same files.
-+layers.  Filters that are requested by ``core_filters`` and ``ops_filters`` will
-+be installed before those of ``filters``.  All three directories have same
-+files.
+-Below are the description of each parameter.
++Below are the descriptions of each parameter.
  
- Use of ``filters`` directory can make filters evaluation orders confusing to
- expect.  For this reason, ``filters`` directory is deprecated.  It is still
-@@ -612,16 +613,16 @@ Users can write and read the identifier
- For ``DAMOS_MIGRATE_{HOT,COLD}`` actions, the migrate destination node's node
- id should be written to ``id`` file.  Users can write and read the weight of
- the destination among the given destinations to the ``weight`` file.  The
--weight can be an arbitrary integer.  When DAMOS apply the action to each entity
--of the memory region, it will select the destination of the action based on the
--relative weights of the destinations.
-+weight can be an arbitrary integer.  When DAMOS applies the action to each
-+entity of the memory region, it will select the destination of the action based
-+on the relative weights of the destinations.
+ enabled
+ -------
+@@ -70,12 +70,12 @@ condition.  Refer to below descriptions
+ commit_inputs
+ -------------
  
- .. _sysfs_schemes_stats:
+-Make DAMON_LRU_SORT reads the input parameters again, except ``enabled``.
++Make DAMON_LRU_SORT read the input parameters again, except ``enabled``.
  
- schemes/<N>/stats/
- ------------------
+-Input parameters that updated while DAMON_LRU_SORT is running are not applied
+-by default.  Once this parameter is set to ``Y``, DAMON_LRU_SORT reads values
+-of parameters except ``enabled`` again.  Once the re-reading is done, this
+-parameter is set to ``N``.  If invalid parameters are found while the
++Input parameters that are updated while DAMON_LRU_SORT is running are not
++applied by default.  Once this parameter is set to ``Y``, DAMON_LRU_SORT reads
++values of parameters except ``enabled`` again.  Once the re-reading is done,
++this parameter is set to ``N``.  If invalid parameters are found while the
+ re-reading, DAMON_LRU_SORT will be disabled.
  
--DAMON counts statistics for each scheme.  This statistics can be used for
-+DAMON counts statistics for each scheme.  These statistics can be used for
- online analysis or tuning of the schemes.  Refer to :ref:`design doc
- <damon_design_damos_stat>` for more details about the stats.
+ Once ``Y`` is written to this parameter, the user must not write to any
+@@ -87,10 +87,11 @@ active_mem_bp
  
-@@ -680,15 +681,15 @@ tried_regions/<N>/probes/
- -------------------------
+ Desired active to (in)active memory ratio in bp (1/10,000).
  
- In each region directory, one directory (``probes``) also exists.  In the
--directory, subdirectories named ``0`` to ``N-1`` exists.  ``N`` is the number
--of installed probes.  In each number-named directory, a file (``hits``) exist.
-+directory, subdirectories named ``0`` to ``N-1`` exist.  ``N`` is the number
-+of installed probes.  In each number-named directory, a file (``hits``) exists.
- Reading the file shows the number of data attributes monitoring probe-hit
- positive samples of the region.
+-While keeping the caps that set by other quotas, DAMON_LRU_SORT automatically
+-increases and decreases the effective level of the quota aiming the LRU
+-(de)prioritizations of the hot and cold memory resulting in this active to
+-(in)active memory ratio.  Value zero means disabling this auto-tuning feature.
++While keeping the caps that are set by other quotas, DAMON_LRU_SORT
++automatically increases and decreases the effective level of the quota aiming
++the LRU (de)prioritizations of the hot and cold memory resulting in this active
++to (in)active memory ratio.  Value zero means disabling this auto-tuning
++feature.
+ 
+ Disabled by default.
+ 
+@@ -112,8 +113,8 @@ Filter (non-)young pages accordingly for
+ 
+ If this is set, check page level access (youngness) once again before each
+ LRU (de)prioritization operation.  LRU prioritization operation is skipped
+-if the page has not accessed since the last check (not young).  LRU
+-deprioritization operation is skipped if the page has accessed since the
++if the page has not been accessed since the last check (not young).  LRU
++deprioritization operation is skipped if the page has been accessed since the
+ last check (young).  The feature is enabled or disabled if this parameter is
+ set to ``Y`` or ``N``, respectively.
+ 
+@@ -125,7 +126,7 @@ hot_thres_access_freq
+ Access frequency threshold for hot memory regions identification in permil.
+ 
+ If a memory region is accessed in frequency of this or higher, DAMON_LRU_SORT
+-identifies the region as hot, and mark it as accessed on the LRU list, so that
++identifies the region as hot, and marks it as accessed on the LRU list, so that
+ it could not be reclaimed under memory pressure.  50% by default.
+ 
+ cold_min_age
+@@ -134,7 +135,7 @@ cold_min_age
+ Time threshold for cold memory regions identification in microseconds.
+ 
+ If a memory region is not accessed for this or longer time, DAMON_LRU_SORT
+-identifies the region as cold, and mark it as unaccessed on the LRU list, so
++identifies the region as cold, and marks it as unaccessed on the LRU list, so
+ that it could be reclaimed first under memory pressure.  120 seconds by
+ default.
+ 
+@@ -237,7 +238,7 @@ The maximum number of monitoring regions
+ monitoring.  This can be used to set the upper-bound of the monitoring overhead.
+ However, setting this too low could result in bad monitoring quality.  Please
+ refer to the DAMON documentation (:doc:`usage`) for more detail.  1000 by
+-defaults.
++default.
+ 
+ monitor_region_start
+ --------------------
+@@ -310,7 +311,7 @@ Total bytes of hot memory regions that w
+ nr_hot_quota_exceeds
+ --------------------
+ 
+-Number of times that the time quota limit for hot regions have exceeded.
++Number of times that the time quota limit for hot regions has been exceeded.
+ 
+ nr_lru_sort_tried_cold_regions
+ ------------------------------
+@@ -325,24 +326,24 @@ Total bytes of cold memory regions that
+ nr_lru_sorted_cold_regions
+ --------------------------
+ 
+-Number of cold memory regions that successfully be LRU-sorted.
++Number of cold memory regions that were successfully LRU-sorted.
+ 
+ bytes_lru_sorted_cold_regions
+ -----------------------------
+ 
+-Total bytes of cold memory regions that successfully be LRU-sorted.
++Total bytes of cold memory regions that were successfully LRU-sorted.
+ 
+ nr_cold_quota_exceeds
+ ---------------------
+ 
+-Number of times that the time quota limit for cold regions have exceeded.
++Number of times that the time quota limit for cold regions has been exceeded.
  
  Example
- ~~~~~~~
+ =======
  
--Below commands applies a scheme saying "If a memory region of size in [4KiB,
-+The commands below apply a scheme saying "If a memory region of size in [4KiB,
- 8KiB] is showing accesses per aggregate interval in [0, 5] for aggregate
- interval in [10, 20], page out the region.  For the paging out, use only up to
- 10ms per second, and also don't page out more than 1GiB per second.  Under the
+-Below runtime example commands make DAMON_LRU_SORT to find memory regions
++Below runtime example commands make DAMON_LRU_SORT find memory regions
+ having >=50% access frequency and LRU-prioritize while LRU-deprioritizing
+-memory regions that not accessed for 120 seconds.  The prioritization and
++memory regions that are not accessed for 120 seconds.  The prioritization and
+ deprioritization is limited to be done using only up to 1% CPU time to avoid
+ DAMON_LRU_SORT consuming too much CPU time for the (de)prioritization.  It also
+ asks DAMON_LRU_SORT to do nothing if the system's free memory rate is more than
 _
 
 Patches currently in -mm which might be from jm5905938@gmail.com are
