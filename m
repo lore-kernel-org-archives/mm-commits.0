@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795015;
-	b=HglwZY732j0eCw/bfYMyPfmgx1Daqr7YL41FNrdHUEE6eBDX5Q9590dzhOrDHK92YSAi
-	 4/9XxXcU0t5WIwl+pWN/MGbOEpffArRN0hdknt6/icLHQZlIgPnV0HzPsIAQLX3QUXqa3
-	 QwpPTP+fv7nNHoOWwGcZ4W3khcBgGWmyPpnTGu47iiPeb9jknt5t6YUegBfPB2gr0r9B+
-	 dZSAqVdU+fhpOdyXu21HwzuskkmAIwhM/3eYtOH35X4h41i/8o9G4beYYht2tHAkKvT0S
-	 5aaOsi+YTOOaTtmdV6gt0yfLJXTYRZwAz+RlH/c/gG4NnwNOVq5BzrLUOg9FPD59CPg==
+	t=1796795017;
+	b=VvdnLrcmb+cSb2HFphi/B2ZfzfQ5X6Nx45jHkivOInE0Ww4wCSIBIaWpIkQmPPh65uPa
+	 hxL0wElCgVYE1csWCz/7cSjlC6pDtlGNeqGuRcQro7rGpRRzgfQENEMdNXXJL/06O2cD5
+	 6G74zgsjbxS1TJgfR2OR6EUKS0lhyG7luJFkzqUpabXnKv46uhBJrvZXr9psJjPYqLnHg
+	 r8usSMWR+gXY+EsUmP0zMgCwY4HOitXm9vlBM+BC6+SXZzj5400+6OSkZdsEz9ygPzsyV
+	 QfppyWWYCYtA+mZ3+wo13LlJDw2TX/megEjYUhsegud+VnkwuMmdw0j+7tCBD2XfTrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795017;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=XkzaeqWH1r/6WcSPCCIUYrI028O2VbChmk8AmmxTh4A=;
-	b=Q75uhHWqDh3BzvJxio6NoU4kpshYSfeUbNhxr+ZBPw/TcA6G6vQlY/XlMrWXP7scsbLD
-	 pIWgnEyRu5dPcmqlzZJ2Y7EvOsTHlJvormUD5PyvkLPkWikQAAxrZSgmGj8+lZAyAYGqq
-	 Sy/o5eBBcP419xdwNQ5gB9dO280i69Kn7snAa2qqQg0UCBxsPSVUhStWrJJ/p7krxXaA1
-	 xoq8Je874vtWXGtn8V6INGOgd16LwfY1chg1qBfzU+AgpwYRe7TdsTTdg1nh+nSF3tPD+
-	 waMEQy9b7dRkkcfR8dNbQGx3FqQwg2shTwOHGUfUHzzkGeTopNH+AzvYcz4H9sXkvYw==
+	bh=nQ6svNVs+0AIaKYD94N+XAc6QumDMID+FJIG5M8XckA=;
+	b=hJOIEq+laRrCMShF7tnAh+mzv2rJxX3t4qmZtyQx6UtNrXRyds1iqrMdUs1IjPVjr3Iz
+	 U/LkKaJJQeLnQnjj+F/cA8ZuGlaVAFsj59GKHFGNbLUqu3kOU10RU9qy0pmnyNkArGzTt
+	 K3l/vdTbqaHdSG+xDDuIzACXqkdfCxp/rVN3v4TfFcXa2xyAO+4fY9bXCjrCTca1TPwtL
+	 5hwallmpjb18CMc1vprbUQbeFJYucjD5FCoHoTYyP6m5/exGO0E+kaW1EO18DlEnhlj50
+	 CGc+WKBXuWNZMNS80LF8wZrU33twmis8fnX/AQf4dA9D9E0Uuk/ZtxIE9f8TLhUjzzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0wG5RZGm;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JiPf6avu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCF0606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6732A606A31D;
+	Wed,  9 Dec 2026 05:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0wG5RZGm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FBB11F0092B;
-	Wed,  9 Dec 2026 05:43:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JiPf6avu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 383F61F0092B;
+	Wed,  9 Dec 2026 05:43:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795015;
-	bh=XkzaeqWH1r/6WcSPCCIUYrI028O2VbChmk8AmmxTh4A=;
+	d=linux-foundation.org; s=korg; t=1796795017;
+	bh=nQ6svNVs+0AIaKYD94N+XAc6QumDMID+FJIG5M8XckA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=0wG5RZGmc5I+jpvKcqImEa/j8kxLxWurcSh0ndTdR/aQQ4mTKF/EXDci4MQfIYsVW
-	 +rDjbQo9VS48p7JPMuwVXWJHgjphqycdRhba7nYZI7GR02mJenbbHRct+08VniPbqu
-	 raRTRl0kD5rPlCwNM8uJQWTQgYY8I/GQku7mEnME=
-Date: Tue, 08 Dec 2026 21:43:35 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,shakeel.butt@linux.dev,
-	rppt@kernel.org,roman.gushchin@linux.dev,qi.zheng@linux.dev,
-	osalvador@suse.de,osalvador@kernel.org,nao.horiguchi@gmail.com,
+	b=JiPf6avuG6WMXwCD7st5E7LvAUR9PbQJ/cLoMl5A9B3/JC2cDvZ13mKOaHcSaKbh/
+	 Vt3u5stnKf5K707Y3tgf9ftZdx/07i0R/4YgQymMmmLfPrZtJChJdkYmqmt7nYJ4KL
+	 eLVdomE0L1IiqkK7rwqVuXs70vMhnb8JQ2EkQqe0=
+Date: Tue, 08 Dec 2026 21:43:36 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,stable@vger.kernel.org,
+	shakeel.butt@linux.dev,rppt@kernel.org,roman.gushchin@linux.dev,
+	qi.zheng@linux.dev,osalvador@suse.de,nao.horiguchi@gmail.com,
 	muchun.song@linux.dev,mt4022@columbia.edu,mhocko@kernel.org,
 	linmiaohe@huawei.com,joshua.hahnjy@gmail.com,hannes@cmpxchg.org,
 	fvdl@google.com,david@kernel.org,chris@chrisdown.name,
 	baolin.wang@linux.alibaba.com,chengkaitao@kylinos.cn,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261106100521.30099-2-kaitao.cheng@linux.dev>
-References: <20261106100521.30099-2-kaitao.cheng@linux.dev>
-Subject: [merged mm-stable] mm-hugetlb_cma-fix-incorrect-hugetlb_cma_size-assignment-on-malformed-input.patch removed from -mm tree
-Message-Id: <20261209054335.9FBB11F0092B@smtp.kernel.org>
+In-Reply-To: <20261106100521.30099-3-kaitao.cheng@linux.dev>
+References: <20261106100521.30099-3-kaitao.cheng@linux.dev>
+Subject: [merged mm-stable] mm-hugetlb-preserve-persistent-flags-when-returning-folios-to-the-pool.patch removed from -mm tree
+Message-Id: <20261209054337.383F61F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,96 +61,104 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb_cma: fix incorrect hugetlb_cma_size assignment on malformed input
+     Subject: mm/hugetlb: preserve persistent flags when returning folios to the pool
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_cma-fix-incorrect-hugetlb_cma_size-assignment-on-malformed-input.patch
+     mm-hugetlb-preserve-persistent-flags-when-returning-folios-to-the-pool.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Kaitao Cheng <chengkaitao@kylinos.cn>
-Subject: mm/hugetlb_cma: fix incorrect hugetlb_cma_size assignment on malformed input
-Date: Fri, 06 Nov 2026 18:05:18 +0800
+Subject: mm/hugetlb: preserve persistent flags when returning folios to the pool
+Date: Fri, 06 Nov 2026 18:05:19 +0800
 
-Patch series "mm/hugetlb: Fix CMA parsing, flags and usage accounting",
-v3.
+add_hugetlb_folio() returns a folio to the HugeTLB pool when vmemmap
+restoration fails. It clears folio->private and restores only
+HPG_vmemmap_optimized, losing other flags that must survive the rollback.
 
-This series fixes three independent HugeTLB issues reported by Sashiko
-and includes a follow-up cleanup of NR_HUGETLB accounting.
+Clearing HPG_cma causes a later free to bypass the CMA release path,
+leaving the CMA allocation bitmap set. Clearing HPG_raw_hwp_unreliable
+loses the indication that the locations of poisoned subpages are unknown,
+undermining the checks that prevent freeing or unpoisoning such folios.
 
-Patch 1 rejects a global hugetlb_cma size following node-specific entries.
-This prevents malformed input from overwriting valid per-node reservations
-with an incorrectly parsed global size.
+Preserve the existing flags instead of resetting folio->private. Callers
+already clear HPG_restore_reserve, HPG_migratable and HPG_freed before
+returning a folio to the pool. Clear HPG_temporary in free_huge_folio()
+before attempting to free a temporary folio, so a failed vmemmap restore
+does not leave that flag set on a folio returned as surplus.
 
-Patch 2 preserves persistent folio flags when a failed vmemmap restore
-returns a folio to the pool. This retains CMA allocation tracking and
-raw hardware poison information, while ensuring transient flags are
-cleared before returning the folio.
+Add a VM_WARN_ON_ONCE_FOLIO() check for flags other than
+HPG_vmemmap_optimized, HPG_raw_hwp_unreliable and HPG_cma to detect
+incomplete transient flag cleanup.
 
-Patch 3 retains the minimal NR_HUGETLB accounting fix, as suggested by
-Muchun Song, to keep it straightforward to backport. It balances the
-counter before freeing unused surplus folios during reservation
-gathering or after a failed overcommit recheck.
+akpm: add cc:stable to this because the later "mm/hugetlb: clear the
+hugetlb flag before leaking a hwpoisoned folio" series requires these
+changes.
 
-Patch 4 moves NR_HUGETLB node accounting to the underlying folio state
-transitions and separates it from memcg statistics. This cleans up
-the accounting in the allocation and surplus cleanup paths.
-
-
-This patch (of 4):
-
-When hugetlb_cma contains a global size after node-specific entries,
-cmdline_parse_hugetlb_cma() enters the global branch and reparses the
-original parameter string. For hugetlb_cma=1:2G,4G, this interprets the
-initial node ID as a one-byte global size and clears the 2 GiB reservation
-recorded for node 1.
-
-Global and node-specific formats cannot be mixed. Return -EINVAL when a
-global entry follows a node-specific entry, before updating any settings.
-This preserves the valid prefix, so the example retains node 1's 2 GiB
-reservation and reports the malformed option.
-
-Link: https://lore.kernel.org/20261106100521.30099-1-kaitao.cheng@linux.dev
-Link: https://lore.kernel.org/20261106100521.30099-2-kaitao.cheng@linux.dev
-Fixes: 38e719ab2673 ("hugetlb: support node specified when using cma for gigantic hugepages")
+Link: https://patch.msgid.link/20261106100521.30099-3-kaitao.cheng@linux.dev
+Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
+Fixes: d2d786714080 ("mm/hugetlb: enable bootmem allocation from CMA areas")
 Signed-off-by: Kaitao Cheng <chengkaitao@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-10f40d3e-3feb-4622-9da8-1fedecb2d0e2
+Closes: https://sashiko.dev/#/bug/linux-5363eb09-9c3c-4f8b-9f3c-a998a8c4b258
+Suggested-by: David Hildenbrand <david@kernel.org>
+Suggested-by: Muchun Song <muchun.song@linux.dev>
+Suggested-by: Zi Yan <ziy@nvidia.com>
 Acked-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Mani Tofigh <mt4022@columbia.edu>
-Cc: Zi Yan <ziy@nvidia.com>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Miaohe Lin <linmiaohe@huawei.com>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
 Cc: Frank van der Linden <fvdl@google.com>
 Cc: Chris Down <chris@chrisdown.name>
 Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
+Cc: <stable@vger.kernel.org>
 
- mm/hugetlb_cma.c |    3 +++
- 1 file changed, 3 insertions(+)
+ mm/hugetlb.c |   10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
---- a/mm/hugetlb_cma.c~mm-hugetlb_cma-fix-incorrect-hugetlb_cma_size-assignment-on-malformed-input
-+++ a/mm/hugetlb_cma.c
-@@ -165,6 +165,9 @@ static int __init cmdline_parse_hugetlb_
- 		} else {
- 			char *next;
+--- a/mm/hugetlb.c~mm-hugetlb-preserve-persistent-flags-when-returning-folios-to-the-pool
++++ a/mm/hugetlb.c
+@@ -1450,6 +1450,12 @@ void add_hugetlb_folio(struct hstate *h,
  
-+			if (s != p)
-+				return -EINVAL;
+ 	lockdep_assert_held(&hugetlb_lock);
+ 
++	/* Callers must clear transient flags before returning to the pool. */
++	VM_WARN_ON_ONCE_FOLIO((unsigned long)folio->private &
++			      ~(BIT(HPG_vmemmap_optimized) |
++				BIT(HPG_raw_hwp_unreliable) |
++				BIT(HPG_cma)), folio);
 +
- 			tmp = memparse(p, &next);
- 			if (*next == '%') {
- 				if (tmp > 100) {
+ 	INIT_LIST_HEAD(&folio->lru);
+ 	h->nr_huge_pages++;
+ 	h->nr_huge_pages_node[nid]++;
+@@ -1460,9 +1466,6 @@ void add_hugetlb_folio(struct hstate *h,
+ 	}
+ 
+ 	__folio_set_hugetlb(folio);
+-	/* Clear all folio->private flags except hugetlb_vmemmap_optimized. */
+-	folio->private = NULL;
+-	folio_set_hugetlb_vmemmap_optimized(folio);
+ 
+ 	arch_clear_hugetlb_flags(folio);
+ 	enqueue_hugetlb_folio(h, folio);
+@@ -1750,6 +1753,7 @@ void free_huge_folio(struct folio *folio
+ 		h->resv_huge_pages++;
+ 
+ 	if (folio_test_hugetlb_temporary(folio)) {
++		folio_clear_hugetlb_temporary(folio);
+ 		remove_hugetlb_folio(h, folio, false);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
 _
 
 Patches currently in -mm which might be from chengkaitao@kylinos.cn are
