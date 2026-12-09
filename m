@@ -1,46 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796790672;
-	b=ampuGh2KrW9Q/sEx4LR6tzCwbK17tOI7lvhPzX8juNcMWMctFLka0v9CpPaqpMvB3Xf9
-	 Y8V8vgh9nM4U12NnRbZfH3IFJwaKl2lzxM/hOwJdBcSm8Ekyt3bnJV2Ortcij8ANeAP05
-	 TB6zI8D8wFOqJlbyqoKuVCBGW4EkAzi9bfYXGpmKDyG5M3bVs0UvMnM18S52mu25z2Ez/
-	 yvXYvCz0WKHQBESmjB+0lzH+Ls7ynX0Mz3+AO3jpFmc+l/KW4O5e2QPvgnfjJrpPC+BWh
-	 GOgmtVNJ9tVsbUBWknKKV1qM5zIhB5S+ha0F3bH8nCoG/ZKbGxocbEA516RsKHKG/hA==
+	t=1796791549;
+	b=uEwRAvHib7AmQn6R35+q3uev6+VzXz1MdqhMyNIbY2o+T337/EVottk9oWL5cnvgMxA5
+	 546mq/iYmkO593vkQlwkumGsdhFVjii8suaOj9ei1Nu/58CTpfLI37nZxYlsrBuMC6N70
+	 jpdAx9gUAgJq7hiETPiRpyGjTyp7ELso1gXTL4g0OKOIsss1YzxJJrRpQ4BIFEU4sF87n
+	 ylnFWfMP0ShMHGC8Z+3sY4Akua9FwKJBmvdGIIJshpRWNgHRV+Gh/tsmNs2UG7x4+hBr4
+	 6CsDuXScHLw05pDCh5zQCIDSRtUtsprQRz4/KWZogjwheHtp0/FyXkUQaAwr4ATIsCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790672;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=rkvKNS2oKvQi3dXaFda1IgZIOiBkU2q3NcPksUdvfBQ=;
-	b=LxcWbSUGl9iicPQ7citcMw3Q/lEhMEBn9PI4gKNbdm8uTfaqC2eGOxHy6YtcnBAvzV9I
-	 hzuOVkJBIPQaf6HGV9HubPGElFWkUsIkQ8TzxjOQIKPxldXE8WixUdcdOJfPKun7Jgzzy
-	 TlAtio/QFeL3b9us2QkfO0E9iCrJ+4Qs97klnSL1w7vyAsjdHIoiaeyhEsyBts7mlU+Xy
-	 gV6sNkKDCzPnjrTW7SeNQiTe+M23kJbWf/BZqHcaPpT82gGFFo3q7B4TVVY0Ri23I5h8M
-	 BPpLI/WiLhAfiGx0OjXeN5BjJclkD9zZmZmzMxeU0cxtu2tfbVvKSbQI7cIWomJoPdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791549;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=icFCqo8Nye2hHEQHL16P3AuLVzVCsXbNlC2FTn2V1fA=;
+	b=u/Kqj8IEd4jZWVfKJhn59v1nbSUhkrjd78TAKmyTuxfIMe2rcA7RrZQZFD0wSAcCsFH4
+	 QkCVYGMDOLWLcefHUQ3Aevipq0yYWqHW17j6dXbzxPy1vTpVdEvehct+l+AgIttPB9zz7
+	 0KE0c7AgYWTuxxsLVJxhvj32tVgSCQ1zfHhTfZ+8dtmun5Yxqg+YwO3I0pe8n/3Wo5u5W
+	 MEKvKoKQbPe9DVIqbU0bfu6PjeXdMKfjpYnJ6HwV78PK2LacWOmo19W7CdM2IOQJa/Nun
+	 FNEaaK6SsHByRgyi5RZKwoNWm8jBCNYYtKzy413sqbCgzT/htbRCOxL+LHDgUDf70vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PYtu4lmY;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wIvhvli2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92239606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 04:31:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DE5606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 04:45:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PYtu4lmY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1945E1F0092B;
-	Wed,  9 Dec 2026 04:31:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wIvhvli2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA931F00A07;
+	Wed,  9 Dec 2026 04:45:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796790672;
-	bh=rkvKNS2oKvQi3dXaFda1IgZIOiBkU2q3NcPksUdvfBQ=;
-	h=Date:To:From:Subject;
-	b=PYtu4lmYLhMn+zMY4Dy/j447QWt1PZLeLWAXsFnUA/S8pqsDJ90C8IMaYL/97SeG8
-	 bmisDo3mwYyl0jkmeBWkV8JlY1l3A7/MGAGZ3V/eJZ2JvGeLgJd1tS41bDpJUMgNXx
-	 3drzhEE5I9qCQibO89T19DRiNX68TbMSt2IYAOVo=
-Date: Tue, 08 Dec 2026 20:31:11 -0800
-To: mm-commits@vger.kernel.org,wuqiang.matt@bytedance.com,mhiramat@kernel.org,
-	jain.sm@gmail.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796791548;
+	bh=icFCqo8Nye2hHEQHL16P3AuLVzVCsXbNlC2FTn2V1fA=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=wIvhvli2mPVRdiok8J8JpU2wI23Od73/K7AQc7VrQYXt/NDSw4jH+oO7RqHBlyxGO
+	 w0RzBAqb5H1zwLYm162MzJjVyiw5q+T4XSevnQF9R//qBCnHa+7CmxoV9q6Nun2MRS
+	 vkTHrJcJOfuEtWjVuiwDjC+VP1FUGFLaF55lyyb0=
+Date: Tue, 08 Dec 2026 20:45:48 -0800
+To: mm-commits@vger.kernel.org,thehajime@gmail.com,shuah@kernel.org,
+	rbm@suse.com,liuhangbin@kylinos.cn,dsahern@kernel.org,david@kernel.org,
+	davem@davemloft.net,broonie@kernel.org,wangyan01@kylinos.cn,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch removed from -mm tree
-Message-Id: <20261209043112.1945E1F0092B@smtp.kernel.org>
+In-Reply-To: <20261209022949.45494-1-wangyan01@kylinos.cn>
+References: <20261209022949.45494-1-wangyan01@kylinos.cn>
+Subject: + selftests-kselftest-runnersh-return-early-when-netns-creation-fails.patch added to mm-nonmm-unstable branch
+Message-Id: <20261209044548.CBA931F00A07@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -51,186 +56,70 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The quilt patch titled
-     Subject: lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
-has been removed from the -mm tree.  Its filename was
-     lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
+The patch titled
+     Subject: selftests: kselftest/runner.sh: return early when netns creation fails
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     selftests-kselftest-runnersh-return-early-when-netns-creation-fails.patch
 
-This patch was dropped because it was folded into lib-tests-add-kunit-test-for-nested-objpool-pushes.patch
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-kselftest-runnersh-return-early-when-netns-creation-fails.patch
+
+This patch will later appear in the mm-nonmm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
-Date: Tue, 08 Dec 2026 17:21:03 -0800
+From: Wang Yan <wangyan01@kylinos.cn>
+Subject: selftests: kselftest/runner.sh: return early when netns creation fails
+Date: Wed,  9 Dec 2026 10:29:49 +0800
 
-use kthread_complete_and_exit(), free the pool in a cleanup action
+run_in_netns() calls ktap_test_fail() when 'ip netns add' fails, but does
+not return, so execution continues into in_netns() and the trailing
+'return $rc' reports success.  run_many() then counts the failed test as
+PASS, leaving a 'not ok' line in the output but a pass=1 fail=0 summary. 
+Add 'return $KSFT_FAIL' right after the ktap_test_fail() call so the
+failure propagates.
 
-Sashiko found three problems in this test [1]:
-
-- An assertion which fails after objpool_init() skips objpool_fini().  If
-  it is the one after the popper's kthread_create(), the pusher thread is
-  left behind as well.
-
-- The threads say that they are done and then return, so the module can
-  be unloaded while a thread is still running its code.
-
-- The popper sets its done flag with WRITE_ONCE(), so the counters can be
-  read before the popper's last updates to them are visible.
-
-Drop the objects and the pool in a KUnit cleanup action, which also runs
-when an assertion fails.  Stop the pusher thread if the popper cannot be
-created.  Make popper_done a completion, and leave both threads with
-kthread_complete_and_exit() so that they run no module code after they
-have said that they are done.
-
-Link: https://lore.kernel.org/20260928085435.6D9E61F00893@smtp.kernel.org [1]
+Link: https://patch.msgid.link/20261209022949.45494-1-wangyan01@kylinos.cn
+Fixes: 9d0b4ad82d61 ("kselftest/runner.sh: add netns support")
+Signed-off-by: Wang Yan <wangyan01@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shashank Mohan Jain <jain.sm@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Matt Wu <wuqiang.matt@bytedance.com>
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Mark Brown <broonie@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Hajime Tazaki <thehajime@gmail.com>
+Cc: Ricardo B . Marlière <rbm@suse.com>
+Cc: David S. Miller <davem@davemloft.net>
+Cc: David Ahern <dsahern@kernel.org>
 
- lib/tests/objpool_kunit.c |   31 ++++++++++++++++++++-----------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+ tools/testing/selftests/kselftest/runner.sh |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/lib/tests/objpool_kunit.c~lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
-+++ a/lib/tests/objpool_kunit.c
-@@ -49,7 +49,6 @@ struct op_ctx {
- 	int cpu;
- 	bool remote_pop;
- 	bool stop;
--	bool popper_done;
+--- a/tools/testing/selftests/kselftest/runner.sh~selftests-kselftest-runnersh-return-early-when-netns-creation-fails
++++ a/tools/testing/selftests/kselftest/runner.sh
+@@ -183,6 +183,7 @@ run_in_netns()
+ 	if [ $? -ne 0 ]; then
+ 		ktap_print_msg "Warning: Create namespace failed for $BASENAME_TEST"
+ 		ktap_test_fail "selftests: $DIR: $BASENAME_TEST # Create NS failed"
++		return $KSFT_FAIL
+ 	fi
+ 	ip -n $netns link set lo up
  
- 	bool in_push;		/* the task is inside __objpool_try_add_slot() */
- 
-@@ -57,7 +56,7 @@ struct op_ctx {
- 	unsigned long nested;	/* timer pushes that interrupted a task push */
- 	unsigned long hidden;	/* last != tail after the task's push returned */
- 	unsigned long doubles;	/* pop returned an object that is not in the pool */
--	struct completion done;
-+	struct completion done, popper_done;
- };
- 
- static struct op_obj *op_take(struct op_ctx *ctx, int stock)
-@@ -169,7 +168,7 @@ static int op_task_fn(void *data)
- 	 * A remote pop may be spinning because 'last' went backwards; any
- 	 * later push to the slot releases it.  Use the reserve for that.
- 	 */
--	while (ctx->remote_pop && !READ_ONCE(ctx->popper_done)) {
-+	while (ctx->remote_pop && !completion_done(&ctx->popper_done)) {
- 		/* keep one reserve object for the teardown */
- 		if (ctx->nreserve > 1) {
- 			obj = ctx->reserve[--ctx->nreserve];
-@@ -181,8 +180,7 @@ static int op_task_fn(void *data)
- 		schedule_timeout_uninterruptible(1);
- 	}
- 
--	complete(&ctx->done);
--	return 0;
-+	kthread_complete_and_exit(&ctx->done, 0);
- }
- 
- static int op_popper_fn(void *data)
-@@ -196,8 +194,7 @@ static int op_popper_fn(void *data)
- 			op_popped(ctx, obj);
- 		cond_resched();
- 	}
--	WRITE_ONCE(ctx->popper_done, true);
--	return 0;
-+	kthread_complete_and_exit(&ctx->popper_done, 0);
- }
- 
- static int op_objinit(void *obj, void *context)
-@@ -206,6 +203,17 @@ static int op_objinit(void *obj, void *c
- 	return 0;
- }
- 
-+/* Runs when the case ends, also when an assertion aborted it. */
-+static void op_fini(void *data)
-+{
-+	struct op_ctx *ctx = data;
-+	int i;
-+
-+	for (i = 0; i < OP_NR_OBJS; i++)
-+		objpool_drop(ctx->objs[i], &ctx->pool);
-+	objpool_fini(&ctx->pool);
-+}
-+
- static void op_run(struct kunit *test, bool remote_pop)
- {
- 	struct task_struct *task, *popper = NULL;
-@@ -223,12 +231,14 @@ static void op_run(struct kunit *test, b
- 	ctx->remote_pop = remote_pop;
- 	raw_spin_lock_init(&ctx->lock);
- 	init_completion(&ctx->done);
-+	init_completion(&ctx->popper_done);
- 	hrtimer_setup(&ctx->timer, op_timer_fn, CLOCK_MONOTONIC,
- 		      HRTIMER_MODE_REL_PINNED_HARD);
- 
- 	KUNIT_ASSERT_EQ(test, 0, objpool_init(&ctx->pool, OP_NR_OBJS,
- 					      sizeof(struct op_obj), GFP_KERNEL,
- 					      NULL, op_objinit, NULL));
-+	KUNIT_ASSERT_EQ(test, 0, kunit_add_action_or_reset(test, op_fini, ctx));
- 
- 	/* take every object out of the pool; hand them to the stocks */
- 	while (n < OP_NR_OBJS && (obj = objpool_pop(&ctx->pool)))
-@@ -256,6 +266,8 @@ static void op_run(struct kunit *test, b
- 	kthread_bind(task, cpu);
- 	if (remote_pop) {
- 		popper = kthread_create(op_popper_fn, ctx, "objpool_kunit_pop");
-+		if (IS_ERR(popper))
-+			kthread_stop(task);
- 		KUNIT_ASSERT_FALSE(test, IS_ERR(popper));
- 		kthread_bind(popper, pcpu);
- 		wake_up_process(popper);
-@@ -284,7 +296,7 @@ static void op_run(struct kunit *test, b
- 
- 	/*
- 	 * Tear down: republish the slot (a push sets 'last' past 'head'),
--	 * drain it, then drop every object and the pool.
-+	 * and drain it.  op_fini() then drops every object and the pool.
- 	 */
- 	if (ctx->nreserve) {
- 		obj = ctx->reserve[--ctx->nreserve];
-@@ -297,9 +309,6 @@ static void op_run(struct kunit *test, b
- 		while (objpool_pop(&ctx->pool))
- 			;
- 	}
--	for (i = 0; i < OP_NR_OBJS; i++)
--		objpool_drop(ctx->objs[i], &ctx->pool);
--	objpool_fini(&ctx->pool);
- }
- 
- static void objpool_test_nested_push(struct kunit *test)
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from wangyan01@kylinos.cn are
 
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
-selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
-selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
-selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
-selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
-selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
-selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
-selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
-selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
-lib-test_hmm-serialize-chunk-removal-with-migration.patch
-mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
-mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix.patch
-ipc-msg-clamp-negative-msg_info-usage-counts.patch
-squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails-fix.patch
-ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
-selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
-lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
-nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
-percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
-lib-tests-add-kunit-test-for-nested-objpool-pushes.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+selftests-kselftest-runnersh-return-early-when-netns-creation-fails.patch
 
