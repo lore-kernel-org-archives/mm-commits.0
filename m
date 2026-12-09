@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794958;
-	b=R2RWKeMGHHnAR8Hq58MupanshjFeCvPwD3BFE9AV5HxHJeJB1WG/14zEDbJ/403j1K/e
-	 4EczPzAOQIL7oAI9Kbi9XGDPidUKzFjJBzVtrTMtwf73fKK8Ef7y14xCWsEYCefga4AC2
-	 U9brYzTOY2P+EarURc13i21zqX9uLU0UT8ZYnbRYeU9kZKpSV5+0XkeHdm9nkdeiPRWSO
-	 nnmUEFNEbS6eKHJ7TlA9vf7KzzQ72R+uq/zAmk92d5Wx0yTZZmA9vMQFj8nI3h7ns/W+R
-	 MAMqIxW4k6XXl9UjkiEOW21WdtgUtOMvRxpPdM702mO7rBk7cCvK1hS2VJgVkyZbR+A==
+	t=1796794959;
+	b=m8K6ZJOkJja24Su8sBhBf9imZ28GWpDAmmFJT/gp/HaJhwHSO5/kibl78zGm+lLHQiv3
+	 rM9mBEl3k+/g9+VkD3zhpX9f8SgRBJCoMLSFCn4FOX+IxwgT06qDHK6Fzoof7Ltjpo186
+	 IVN3YsaXY5JIl9zbj6XsiXPseBZHjUhljOTX4gBDvkpCIaSK47OrX3oV5Zh5yen6aJD6+
+	 1NJ2D6/yc0Yd1rxI96j1v0XxRHlgE8HdVfzDC1P6+ReCYaRNIr/pv2hnLE2qDLmG24gx0
+	 O82PbxRExuV33jGFhDSkvnh4X7Y9GP4t6YLkIP0QjjpRcMg3qDo9Ni5M2ee/9OwsatA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794959;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=h1NkF9iWI8FmHOXvv1vyKi6yxCZi7Sso0cF7UhnFfOw=;
-	b=hPS7/qglGz1PV8e+izow97TmbtpkWBeTgwPSiaBd2fmD3+TyOiKXiBqeB6rkjo1drXHP
-	 5c9yj5EHeSsez8en5Y+NAIq+AEcs1Zb3T6loVqY6dscvBfti8moYaR/oIKiUd75ctCN8R
-	 59j0Wtm/TuSwodQKP08fcpRDe4BML7PNM/36hvjjImSUyIjc2v0DHkd3OINJYmFRdfqPG
-	 tV3ua6IVjUFF4uxCwqCZIrwrLI/fcs4o26tC7Gjt/wPVH8NJ3Jd5KjsmavjkG8QZoJkkW
-	 KESfsoBQFg3WpUzAfCwCfGoYERvHTws9SAwSajnbGWN3yaQJS7NeGsEeDfk25T2yoNw==
+	bh=UqCuD5tWZPPRNEyYdqhrdPGu3w/BSPRzNgWxh7LEIhQ=;
+	b=aqEVPsHOPXzJX1lnfPtM7RqswXZoDu4/5DxOb666Bu8bnq26RoAOdlPw6qyZPwNZgPVU
+	 NSP2AcoYEPfCODhmD2E+mYD1bZDk/sdsyBKgEkuuvy+tD0WXi+cYUF8BpfYGC2iQ9yZZb
+	 YWE8+XmgAYE1WONoWb9OLUg8sP93EihRKc5fe3cKJW8s2VDPn0HCgu8ek+l+t8zdTF18N
+	 BafAqR+Ka/pqxd9LvJfvmUAwUju17vg4P2/wTtlpHsNmpMhWbsmulCOO/2HjRCXuT/E8c
+	 SiZO0ymv0oDqzFII1/g32Po5e16jPEkvu7ys8s8u3tt/di/IziSuNRJTu1jb1VubKNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2nFYeIjs;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="DDMMAd/8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0067606A32F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49600606A32F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2nFYeIjs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEAED1F0092B;
-	Wed,  9 Dec 2026 05:42:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DDMMAd/8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DA891F0092B;
+	Wed,  9 Dec 2026 05:42:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794957;
-	bh=h1NkF9iWI8FmHOXvv1vyKi6yxCZi7Sso0cF7UhnFfOw=;
+	d=linux-foundation.org; s=korg; t=1796794959;
+	bh=UqCuD5tWZPPRNEyYdqhrdPGu3w/BSPRzNgWxh7LEIhQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2nFYeIjsPFD9jloNq8URGWs9DKULMElpuB4n7/AUZKqEPQ+42mk3FRSfnC86k8rJS
-	 dRsYntMQoRlya5eZC+fb1Vw0IFpfn4yuG+K95el/2WOjRCUULFzF4u4godCVcVngKe
-	 DD0iEqXI212gcUJdXCeVGfVYutXcJj2tofKpX1Uo=
-Date: Tue, 08 Dec 2026 21:42:37 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
-	usama.arif@linux.dev,surenb@google.com,shuah@kernel.org,
-	sarthak.sharma@arm.com,ryan.roberts@arm.com,rppt@kernel.org,
-	peterx@redhat.com,nico.pache@linux.dev,mhocko@suse.com,ljs@kernel.org,
-	liam@infradead.org,leon@kernel.org,lance.yang@linux.dev,kas@kernel.org,
-	jgg@ziepe.ca,dev.jain@arm.com,david@kernel.org,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,yeoreum.yun@arm.com,akpm@linux-foundation.org
+	b=DDMMAd/844eXMT4OY2jHFq+envEc8JFdDX87ChWrggDfskmt8lrW3eDn414McXFaB
+	 NnkWVUdKtou5YzdsAsurgBrW9MMJDtpp1c1rsN5fCS2C56F1ZJTiYj6MpEAsujaEm8
+	 uBZ7zavMaxCefWufsEwBRQAHagd6Q54eTns+rTJs=
+Date: Tue, 08 Dec 2026 21:42:38 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	shuah@kernel.org,sarthak.sharma@arm.com,rppt@kernel.org,mhocko@suse.com,
+	ljs@kernel.org,liam@infradead.org,david@kernel.org,gourry@gourry.net,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261013-fix_hpage_macro-v7-3-3d77129e0557@arm.com>
-References: <20261013-fix_hpage_macro-v7-3-3d77129e0557@arm.com>
-Subject: [merged mm-stable] kselftest-mm-introduce-size_to_shift-helper.patch removed from -mm tree
-Message-Id: <20261209054237.BEAED1F0092B@smtp.kernel.org>
+In-Reply-To: <20261019171206.3331374-2-gourry@gourry.net>
+References: <20261019171206.3331374-2-gourry@gourry.net>
+Subject: [merged mm-stable] selftests-mm-add-madv_cold-and-madv_pageout-contract-tests.patch removed from -mm tree
+Message-Id: <20261209054239.0DA891F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,85 +57,370 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: kselftest: mm: introduce size_to_shift() helper
+     Subject: selftests/mm: add MADV_COLD and MADV_PAGEOUT contract tests
 has been removed from the -mm tree.  Its filename was
-     kselftest-mm-introduce-size_to_shift-helper.patch
+     selftests-mm-add-madv_cold-and-madv_pageout-contract-tests.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Subject: kselftest: mm: introduce size_to_shift() helper
-Date: Tue, 13 Oct 2026 11:37:05 +0100
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+Subject: selftests/mm: add MADV_COLD and MADV_PAGEOUT contract tests
+Date: Mon, 19 Oct 2026 13:12:00 -0400
 
-Introduce size_to_shift() for future users that need to
-obtain shift of a huge-page which is other than pmd_psize().
+Patch series "selftests/mm: add MADV_COLD and MADV_PAGEOUT contract tests",
+v3.
 
-Link: https://patch.msgid.link/20261013-fix_hpage_macro-v7-3-3d77129e0557@arm.com
-Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
+MADV_COLD and MADV_PAGEOUT share a page-table walker in mm/madvise.c
+that handles ordinary PTEs, PTE-mapped large folios and huge PMDs.
+Existing selftests cover little of its range, folio and permission
+handling.
+
+The walker has needed several fixes recently, and it's clear we need
+to refactor this walker to make it maintainable.  Ahead of that, let's
+add some selftests to at least cover contractual behaviors.
+
+This series adds tools/testing/selftests/mm/madv_cold_pageout.c to test
+only behaviors userspace can rely on, so that it stays valid across
+changes to the walker's implementation.
+
+Each patch adds one group of tests, simplest first:
+
+  1. neither hint populates a hole, faults a swapped page back in, or
+     accepts a locked VMA
+  2. a zero-length range succeeds, an unaligned start fails, and a gap
+     fails with ENOMEM after both sides are advised
+  3. neither hint accepts a hugetlb VMA
+  4. both hints preserve shared memory, and MADV_PAGEOUT leaves a
+     SHM_LOCK'd page mapped
+  5. paging out all or half of a THP reclaims only the advised pages,
+     and MADV_COLD on half a THP leaves it intact
+  6. only a caller that owns or can write a file may page out its pages;
+     anyone else only gets their private COW pages paged out
+  7. nor may anyone else split a large file folio, whether a PMD or PTEs
+     map it
+
+We check whether MADV_PAGEOUT can swap/evict pages at all and skip
+relevant tests that would fail if it can't.  We do expect that the
+swap/eviction will happen within 1 second with retries, but this has
+been reliable on a reasonably unloaded system. We may need to increase
+that timeout if it becomes an issue.
+
+Tests that need root, THP, or hugetlbs skip accordingly as well.
+
+All 24 tests pass over three consecutive runs, with no skips and no
+warnings in dmesg, as root in a virtme-ng guest with 4 CPUs, two NUMA
+nodes, a 2G swap disk, THP set to always, CONFIG_DEBUG_VM and
+CONFIG_PROVE_LOCKING.
+
+In the same guest:
+  - unprivileged: 18 pass, 6 skip (5 need root, 1 needs hugetlb pages)
+  - root without CAP_SYS_ADMIN: 22 pass, 2 skip (need page flags)
+  - no swap: 16 pass, 8 skip (need swap)
+
+
+This patch (of 7):
+
+MADV_COLD and MADV_PAGEOUT share a page-table walker covering ordinary
+PTEs, PTE-mapped large folios and huge PMDs. Existing selftests use
+MADV_PAGEOUT mostly to swap memory out for other tests, and check only
+special mappings (PFNMAP, guard regions, droppable memory), not the
+walker's range, folio and permission handling.
+
+Add a kselftest harness test for both hints, starting with the most basic
+behavior userspace relies on: neither hint populates a PTE hole or faults
+a swapped page back in, and neither may be applied to a locked VMA.
+
+Before running the tests, pin the process to the CPU it starts on,
+so that the LRU batch MADV_COLD and MADV_PAGEOUT drain holds the
+folios a test faulted in.
+
+Link: https://lore.kernel.org/20261019171206.3331374-1-gourry@gourry.net
+Link: https://lore.kernel.org/20261019171206.3331374-2-gourry@gourry.net
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
-Tested-by: Sarthak Sharma <sarthak.sharma@arm.com>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Reviewed-by: Sarthak Sharma <sarthak.sharma@arm.com>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Michal Hocko <mhocko@suse.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
 Cc: Shuah Khan <shuah@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Leon Romanovsky <leon@kernel.org>
 
- tools/testing/selftests/mm/vm_util.c |    2 +-
- tools/testing/selftests/mm/vm_util.h |   12 ++++++++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ tools/testing/selftests/mm/Makefile                  |    2 
+ tools/testing/selftests/mm/ksft_madv_cold_pageout.sh |    4 
+ tools/testing/selftests/mm/madv_cold_pageout.c       |  209 ++++++++++
+ tools/testing/selftests/mm/run_vmtests.sh            |    5 
+ 4 files changed, 220 insertions(+)
 
---- a/tools/testing/selftests/mm/vm_util.c~kselftest-mm-introduce-size_to_shift-helper
-+++ a/tools/testing/selftests/mm/vm_util.c
-@@ -194,7 +194,7 @@ uint64_t pmd_pshift(void)
- 	if (__pmd_psize == -1ull)
- 		__pmd_psize = pmd_psize();
- 
--	__pmd_pshift = (__pmd_psize > 0) ? ffsl(__pmd_psize) - 1 : 0;
-+	__pmd_pshift = size_to_shift(__pmd_psize);
- 
- 	return __pmd_pshift;
- }
---- a/tools/testing/selftests/mm/vm_util.h~kselftest-mm-introduce-size_to_shift-helper
-+++ a/tools/testing/selftests/mm/vm_util.h
-@@ -161,6 +161,18 @@ static inline int sz2ord(size_t size, si
- 	return __builtin_ctzll(size / pagesize);
- }
- 
-+static inline uint64_t size_to_shift(uint64_t size)
-+{
-+	/*
-+	 * The function returns the corresponding shift only when the size
-+	 * is a power of two; otherwise, it returns 0.
-+	 */
-+	if (!size || (size & (size - 1)))
-+		return 0;
+diff --git a/tools/testing/selftests/mm/ksft_madv_cold_pageout.sh a/tools/testing/selftests/mm/ksft_madv_cold_pageout.sh
+new file mode 100755
+--- /dev/null
++++ a/tools/testing/selftests/mm/ksft_madv_cold_pageout.sh
+@@ -0,0 +1,4 @@
++#!/bin/sh -e
++# SPDX-License-Identifier: GPL-2.0
 +
-+	return ffsl(size) - 1;
++./run_vmtests.sh -t madv_cold_pageout
+diff --git a/tools/testing/selftests/mm/madv_cold_pageout.c a/tools/testing/selftests/mm/madv_cold_pageout.c
+new file mode 100644
+--- /dev/null
++++ a/tools/testing/selftests/mm/madv_cold_pageout.c
+@@ -0,0 +1,209 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * MADV_COLD and MADV_PAGEOUT tests.
++ */
++#define _GNU_SOURCE
++#include <errno.h>
++#include <fcntl.h>
++#include <sched.h>
++#include <stdbool.h>
++#include <sys/mman.h>
++#include <unistd.h>
++
++#include "kselftest_harness.h"
++#include "vm_util.h"
++
++/* Reclaim can fail transiently, so retry for up to a second. */
++#define PAGEOUT_RETRIES 100
++
++static size_t page_size;
++/* Whether MADV_PAGEOUT can swap out anonymous memory, see main(). */
++static bool can_swap;
++
++/*
++ * Keep this task on one CPU, so that draining that CPU's LRU batches drains
++ * the folios this task faulted in.
++ */
++static void pin_to_current_cpu(void)
++{
++	int cpu = sched_getcpu();
++	cpu_set_t *mask;
++	size_t size;
++
++	if (cpu < 0)
++		ksft_exit_fail_perror("sched_getcpu");
++	/* CPU numbers can exceed CPU_SETSIZE, so size the mask to fit. */
++	mask = CPU_ALLOC(cpu + 1);
++	if (!mask)
++		ksft_exit_fail_perror("CPU_ALLOC");
++	size = CPU_ALLOC_SIZE(cpu + 1);
++	CPU_ZERO_S(size, mask);
++	CPU_SET_S(cpu, size, mask);
++	if (sched_setaffinity(0, size, mask))
++		ksft_exit_fail_perror("sched_setaffinity");
++	CPU_FREE(mask);
 +}
 +
- void *sys_mremap(void *old_address, unsigned long old_size,
- 		 unsigned long new_size, int flags, void *new_address);
++FIXTURE(madv_cold_pageout)
++{
++	int pagemap_fd;
++};
++
++FIXTURE_SETUP(madv_cold_pageout)
++{
++	self->pagemap_fd = open("/proc/self/pagemap", O_RDONLY);
++	ASSERT_GE(self->pagemap_fd, 0);
++}
++
++FIXTURE_TEARDOWN(madv_cold_pageout)
++{
++	close(self->pagemap_fd);
++}
++
++/* Page out the range until its first page is swapped, or madvise() fails. */
++static bool pageout_until_swapped(char *mapping, size_t size, int pagemap_fd)
++{
++	int retry;
++
++	for (retry = 0; retry < PAGEOUT_RETRIES; retry++) {
++		if (madvise(mapping, size, MADV_PAGEOUT))
++			return false;
++		if (pagemap_is_swapped(pagemap_fd, mapping))
++			return true;
++		usleep(10000);
++	}
++
++	return false;
++}
++
++/*
++ * Both hints are best effort, so these tests check what userspace can rely
++ * on: which mappings are accepted, which pages must never be reclaimed, and
++ * that neither hint changes memory contents or populates the range. main()
++ * checks once whether reclaim works at all. A test that needs a page to be
++ * reclaimed skips if it does not, and fails if the page is then not reclaimed.
++ */
++
++/* Neither hint may populate a hole between two populated pages. */
++static void check_skips_pte_hole(struct __test_metadata *_metadata,
++				 int pagemap_fd, int advice)
++{
++	char *mapping;
++
++	mapping = mmap(NULL, 3 * page_size, PROT_READ | PROT_WRITE,
++		       MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(mapping, MAP_FAILED);
++	/*
++	 * Keep a large folio from covering the hole. Without THP there are no
++	 * large anonymous folios, and this fails harmlessly.
++	 */
++	madvise(mapping, 3 * page_size, MADV_NOHUGEPAGE);
++	mapping[0] = 1;
++	mapping[2 * page_size] = 1;
++	ASSERT_FALSE(pagemap_is_populated(pagemap_fd, mapping + page_size));
++
++	ASSERT_EQ(madvise(mapping, 3 * page_size, advice), 0);
++	ASSERT_FALSE(pagemap_is_populated(pagemap_fd, mapping + page_size));
++	ASSERT_EQ(mapping[0], 1);
++	ASSERT_EQ(mapping[2 * page_size], 1);
++
++	ASSERT_EQ(munmap(mapping, 3 * page_size), 0);
++}
++
++TEST_F(madv_cold_pageout, cold_skips_pte_hole)
++{
++	check_skips_pte_hole(_metadata, self->pagemap_fd, MADV_COLD);
++}
++
++TEST_F(madv_cold_pageout, pageout_skips_pte_hole)
++{
++	check_skips_pte_hole(_metadata, self->pagemap_fd, MADV_PAGEOUT);
++}
++
++/* Neither hint may be applied to locked memory. */
++TEST_F(madv_cold_pageout, locked_vma_is_rejected)
++{
++	char *mapping;
++
++	mapping = mmap(NULL, page_size, PROT_READ | PROT_WRITE,
++		       MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(mapping, MAP_FAILED);
++	mapping[0] = 1;
++	if (mlock(mapping, page_size))
++		SKIP(return, "could not lock a page");
++
++	ASSERT_EQ(madvise(mapping, page_size, MADV_COLD), -1);
++	ASSERT_EQ(errno, EINVAL);
++	ASSERT_EQ(madvise(mapping, page_size, MADV_PAGEOUT), -1);
++	ASSERT_EQ(errno, EINVAL);
++	ASSERT_EQ(mapping[0], 1);
++
++	ASSERT_EQ(munmap(mapping, page_size), 0);
++}
++
++/* Neither hint may fault a swapped page back in. */
++static void check_skips_swapped_pte(struct __test_metadata *_metadata,
++				    int pagemap_fd, int advice)
++{
++	char *mapping;
++
++	if (!can_swap)
++		SKIP(return, "MADV_PAGEOUT cannot swap");
++	mapping = mmap(NULL, page_size, PROT_READ | PROT_WRITE,
++		       MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	ASSERT_NE(mapping, MAP_FAILED);
++	mapping[0] = 1;
++	ASSERT_TRUE(pageout_until_swapped(mapping, page_size, pagemap_fd));
++
++	ASSERT_EQ(madvise(mapping, page_size, advice), 0);
++	ASSERT_TRUE(pagemap_is_swapped(pagemap_fd, mapping));
++	ASSERT_EQ(mapping[0], 1);
++
++	ASSERT_EQ(munmap(mapping, page_size), 0);
++}
++
++TEST_F(madv_cold_pageout, cold_skips_swapped_pte)
++{
++	check_skips_swapped_pte(_metadata, self->pagemap_fd, MADV_COLD);
++}
++
++TEST_F(madv_cold_pageout, pageout_skips_swapped_pte)
++{
++	check_skips_swapped_pte(_metadata, self->pagemap_fd, MADV_PAGEOUT);
++}
++
++/* Swap out an anonymous page, to see whether swap works at all. */
++static bool probe_swap(int pagemap_fd)
++{
++	bool swapped;
++	char *page;
++
++	page = mmap(NULL, page_size, PROT_READ | PROT_WRITE,
++		    MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++	if (page == MAP_FAILED)
++		ksft_exit_fail_perror("mmap");
++	page[0] = 1;
++	swapped = pageout_until_swapped(page, page_size, pagemap_fd);
++	munmap(page, page_size);
++
++	return swapped;
++}
++
++int main(int argc, char **argv)
++{
++	int pagemap_fd;
++
++	page_size = getpagesize();
++	/* The harness forks each test, which inherits this. */
++	pin_to_current_cpu();
++
++	pagemap_fd = open("/proc/self/pagemap", O_RDONLY);
++	if (pagemap_fd < 0)
++		ksft_exit_fail_perror("open /proc/self/pagemap");
++	can_swap = probe_swap(pagemap_fd);
++	if (!can_swap)
++		ksft_print_msg("MADV_PAGEOUT cannot swap\n");
++	close(pagemap_fd);
++
++	return test_harness_run(argc, argv);
++}
+--- a/tools/testing/selftests/mm/Makefile~selftests-mm-add-madv_cold-and-madv_pageout-contract-tests
++++ a/tools/testing/selftests/mm/Makefile
+@@ -68,6 +68,7 @@ TEST_GEN_FILES += hugetlb-read-hwpoison
+ TEST_GEN_FILES += hugetlb-shm
+ TEST_GEN_FILES += hugetlb-soft-offline
+ TEST_GEN_FILES += khugepaged
++TEST_GEN_FILES += madv_cold_pageout
+ TEST_GEN_FILES += madv_populate
+ TEST_GEN_FILES += map_fixed_noreplace
+ TEST_GEN_FILES += map_populate
+@@ -154,6 +155,7 @@ TEST_PROGS += ksft_kmemleak_confirm.sh
+ TEST_PROGS += ksft_kmemleak_dedup.sh
+ TEST_PROGS += ksft_ksm.sh
+ TEST_PROGS += ksft_ksm_numa.sh
++TEST_PROGS += ksft_madv_cold_pageout.sh
+ TEST_PROGS += ksft_madv_guard.sh
+ TEST_PROGS += ksft_madv_populate.sh
+ TEST_PROGS += ksft_memfd_secret.sh
+--- a/tools/testing/selftests/mm/run_vmtests.sh~selftests-mm-add-madv_cold-and-madv_pageout-contract-tests
++++ a/tools/testing/selftests/mm/run_vmtests.sh
+@@ -53,6 +53,8 @@ separated by spaces:
+ 	test madvise(2) MADV_GUARD_INSTALL and MADV_GUARD_REMOVE options
+ - madv_populate
+ 	test memadvise(2) MADV_POPULATE_{READ,WRITE} options
++- madv_cold_pageout
++	test madvise(2) MADV_COLD and MADV_PAGEOUT
+ - memfd_secret
+ 	test memfd_secret(2)
+ - process_mrelease
+@@ -343,6 +345,9 @@ CATEGORY="madv_guard" run_test ./guard-r
+ # MADV_POPULATE_READ and MADV_POPULATE_WRITE tests
+ CATEGORY="madv_populate" run_test ./madv_populate
+ 
++# MADV_COLD and MADV_PAGEOUT tests
++CATEGORY="madv_cold_pageout" run_test ./madv_cold_pageout
++
+ # PROCESS_MADV test
+ CATEGORY="process_madv" run_test ./process_madv
  
 _
 
-Patches currently in -mm which might be from yeoreum.yun@arm.com are
+Patches currently in -mm which might be from gourry@gourry.net are
 
+mm-hmm-reject-shadow-stack-mappings.patch
 
