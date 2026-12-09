@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837031;
-	b=FYU7OcSlyjVJKcIq4nw89g5tBdlfpVx5Vin9xhS6xmmJUGqpJnpV26u4SnnQXbJ+tEml
-	 7wPM3JmY5hGOoHPqX0dv5JqxBpKVsC6aBE9FHVg/a4e20rN3WFtw3emCmyuARD2hX3HdL
-	 U15kzKEpteFfQ/KwKLJfISdzxo6V2KcD84UgnZyLJhHOQc8ZaHWQfYRM5to2yKgPRM1v4
-	 rKFM92kO2me9OmNwmHuY08NgkXUNsNBH8SIobQtOgxMZcVv6u9Z23VH4iDmN68/2bNuHh
-	 B9LJgs1344TWTTFqIDTW5UyCNachF/NREXsxDirIof7y4hcGdDaSrXaxQuwUgwOuDEA==
+	t=1796837033;
+	b=SIoQ3SuGxVLpwNqJ19XuvVng0T8ELmbBGU9CxR1F1M8iNZKCwb4HpUHRflolzWAnE9Ux
+	 mz0XBqBqN9Azo22WHXg3LTYYbjX6VEt0o29qWyuIx0jM22zvP3afhMBndW+8UqGr7rV/l
+	 mytjlYtjqFeCepJQm+LXYci4zXyE/u8MnHuGNm9U+Rqxq3S18VNSlGoup9dIdFkLZ/rGc
+	 5ocuqXD1HTsVO0Q08rFaRBtaXma+C0oFc/0t9ulxL608zGprwPgzYQl3eWArdb+dNIorK
+	 ZReXxcBNo79zLD35uUSc3Lz9qIyYKEbruQ/kwb7x/ykqF8DOu2NJpSaw8LLUxbJmGZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837033;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=GJGY/9WZ9Q6TYDEDHIzvKovM854xKmb0ymlzoerPSr0=;
-	b=zBN54ZTTt8RIUEVFRZ+51UL7tiu7l7TWxax+R3gE4w7JUKo32N16Jd1K/TvJEnhN1N8p
-	 oktFKLXuNR8UsMgVRSUAWe52jeVOTkoqOE3G9NtRry3wV0bEuSJfwlQY5sUcHr/Db4xIj
-	 R/NmbJ6lnaSKvSa63TV0YQNkeEdKAYTFGLRvVhQc2ryG9B1kIWAMZmxjwpxhNmuJqXnIK
-	 XAxC5ZoLewp5dTjBImH9qzUTZidWvKThFMIfJb+5ilB8O0MxvAM1t8AxxZY4JrBupOtP5
-	 c6RQJeu+KuzJiVs5h8gvDntCE+7KR6/sSz+GSeJcRy2xuj4GPiUWw5hUkYgm3/mgIOw==
+	bh=xMcEcxWbSIObVPv/CQZVD2vcsnloMz9zwMMMpNHW3P0=;
+	b=rhktx0gYQvWPfajiKsH/TpT5CYPahe5R8mVIoES+9Ldm8u7m47CJUCT6ncbfVSGjIEVH
+	 Yp+R/eTsgd4Cr7g6IHEVSc76P8ftO2IEhI2CjZevPwXvX7QtHP4Lv49IEHa+WNhetXHoX
+	 /if6H2fA2uuuMb9LGFZse/3gUQMx9YzYARIHTjNRrnmLl9Bw6/3cuF7nQlBc9oSzxzr6m
+	 Ab5vKNl883Gy9oVSNmXmpI/dSLW4289YiuuDBnXGw98fQoC3+CWiTn4hBbGX8wJ9tviLm
+	 EuGOQNU8TWJa3PYJ8jAOeoRt/5T+YaOmrN5wvbvp7b3pUqvnyYfT5U7F6QOSI3nMpaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="pptB/0aI";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qFFlJ7RY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5EF8606A330
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC00606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pptB/0aI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 905AD1F0092B;
-	Wed,  9 Dec 2026 17:23:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qFFlJ7RY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1DD1F0092B;
+	Wed,  9 Dec 2026 17:23:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796837031;
-	bh=GJGY/9WZ9Q6TYDEDHIzvKovM854xKmb0ymlzoerPSr0=;
+	d=linux-foundation.org; s=korg; t=1796837033;
+	bh=xMcEcxWbSIObVPv/CQZVD2vcsnloMz9zwMMMpNHW3P0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=pptB/0aIqpJh+4YXeeR5tbiciJedXiqBWS0YxA+R41L5F7EOcKHrtHJ1g+8bzoWZI
-	 lYBo7mgUNPNDeJU69v6y9VhYyK1dufd80Ktn9YH2eWq4yRNJB4hDeXqp1mkQD0/3rl
-	 f1VIIiZ9rKUnc443EIUBPQtBq5Qc/z40maYisVNk=
-Date: Wed, 09 Dec 2026 09:23:51 -0800
+	b=qFFlJ7RYNLDJP38FhogfaDFMIW/4yTmgEeahSl/CaTsWdSmAEHR9DP251g5FqRNQf
+	 2Ckg0ormOFuxFk29Sz7mp1L4mlBwNTRw3aE+r+dsx2SBVcfArz0KqZpwVF0QwX6aDg
+	 ABdauqy5Yw8AS28Og7chrJInMih2M/reQOVQRPy8=
+Date: Wed, 09 Dec 2026 09:23:52 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,jlbec@evilplan.org,
 	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261109122121.21473-21-joseph.qi@linux.alibaba.com>
-References: <20261109122121.21473-21-joseph.qi@linux.alibaba.com>
-Subject: [merged mm-nonmm-stable] ocfs2-abstract-the-oversized-extent-list-count-check.patch removed from -mm tree
-Message-Id: <20261209172351.905AD1F0092B@smtp.kernel.org>
+In-Reply-To: <20261109122121.21473-22-joseph.qi@linux.alibaba.com>
+References: <20261109122121.21473-22-joseph.qi@linux.alibaba.com>
+Subject: [merged mm-nonmm-stable] ocfs2-abstract-the-extent-list-next-free-record-check.patch removed from -mm tree
+Message-Id: <20261209172352.DC1DD1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,74 +55,75 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: abstract the oversized extent list count check
+     Subject: ocfs2: abstract the extent list next free record check
 has been removed from the -mm tree.  Its filename was
-     ocfs2-abstract-the-oversized-extent-list-count-check.patch
+     ocfs2-abstract-the-extent-list-next-free-record-check.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: abstract the oversized extent list count check
-Date: Mon, 09 Nov 2026 20:21:10 +0800
+Subject: ocfs2: abstract the extent list next free record check
+Date: Mon, 09 Nov 2026 20:21:11 +0800
 
-Fold the l_count against ocfs2_extent_recs_per_inode() test into a
-predicate.
+Fold the l_next_free_rec against l_count test into a predicate and use it
+in both ocfs2_validate_inode_block() and
+ocfs2_filecheck_repair_inode_block(), which open-coded the same
+comparison.  Repair keeps its ocfs2_dinode_has_extents() guard, which
+selects the id2.i_list union arm.
 
-Move the rationale for using the no-xattr maximum into the predicate,
-next to the bound it explains, rather than leaving it at the call site
-where the bound is no longer computed.
+This completes the split of ocfs2_validate_inode_block()'s open-coded
+conditions into ocfs2_dinode_has_*() predicates.  Every return code and
+log message stayed at its call site, so the normal validator still
+escalates through ocfs2_error() while filecheck reports its own
+OCFS2_FILECHECK_ERR_* codes without touching the error handling state.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261109122121.21473-21-joseph.qi@linux.alibaba.com
+Link: https://patch.msgid.link/20261109122121.21473-22-joseph.qi@linux.alibaba.com
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 
- fs/ocfs2/inode.c |   21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ fs/ocfs2/inode.c |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
---- a/fs/ocfs2/inode.c~ocfs2-abstract-the-oversized-extent-list-count-check
+--- a/fs/ocfs2/inode.c~ocfs2-abstract-the-extent-list-next-free-record-check
 +++ a/fs/ocfs2/inode.c
-@@ -265,6 +265,19 @@ static bool ocfs2_dinode_has_zero_extent
- 	return le16_to_cpu(di->id2.i_list.l_count) == 0;
+@@ -278,6 +278,12 @@ static bool ocfs2_dinode_has_oversized_e
+ 		ocfs2_extent_recs_per_inode(sb);
  }
  
-+static bool ocfs2_dinode_has_oversized_extent_count(struct super_block *sb,
-+						    struct ocfs2_dinode *di)
++static bool ocfs2_dinode_has_bad_extent_next_free(struct ocfs2_dinode *di)
 +{
-+	/*
-+	 * The exact capacity depends on i_xattr_inline_size, another
-+	 * unvalidated on-disk field. Inline xattrs only shrink the list, so
-+	 * the no-xattr maximum is a safe upper bound that a valid l_count
-+	 * never exceeds.
-+	 */
-+	return le16_to_cpu(di->id2.i_list.l_count) >
-+		ocfs2_extent_recs_per_inode(sb);
++	return le16_to_cpu(di->id2.i_list.l_next_free_rec) >
++		le16_to_cpu(di->id2.i_list.l_count);
 +}
 +
  void ocfs2_set_inode_flags(struct inode *inode)
  {
  	unsigned int flags = OCFS2_I(inode)->ip_attr;
-@@ -1919,13 +1932,7 @@ int ocfs2_validate_inode_block(struct su
- 					 (unsigned long long)bh->b_blocknr);
+@@ -1939,7 +1945,7 @@ int ocfs2_validate_inode_block(struct su
+ 					 ocfs2_extent_recs_per_inode(sb));
  			goto bail;
  		}
--		/*
--		 * The exact capacity depends on i_xattr_inline_size, another
--		 * unvalidated on-disk field. Inline xattrs only shrink the
--		 * list, so the no-xattr maximum is a safe upper bound that a
--		 * valid l_count never exceeds.
--		 */
--		if (count > ocfs2_extent_recs_per_inode(sb)) {
-+		if (ocfs2_dinode_has_oversized_extent_count(sb, di)) {
+-		if (next_free > count) {
++		if (ocfs2_dinode_has_bad_extent_next_free(di)) {
  			rc = ocfs2_error(sb,
- 					 "Invalid dinode %llu: extent list l_count %u exceeds max %u\n",
- 					 (unsigned long long)bh->b_blocknr, count,
+ 					 "Invalid dinode %llu: extent list l_next_free_rec %u exceeds l_count %u\n",
+ 					 (unsigned long long)bh->b_blocknr, next_free, count);
+@@ -2110,7 +2116,7 @@ static int ocfs2_filecheck_repair_inode_
+ 	}
+ 
+ 	if (ocfs2_dinode_has_extents(di) &&
+-	    le16_to_cpu(di->id2.i_list.l_next_free_rec) > le16_to_cpu(di->id2.i_list.l_count)) {
++	    ocfs2_dinode_has_bad_extent_next_free(di)) {
+ 		di->id2.i_list.l_next_free_rec = di->id2.i_list.l_count;
+ 		changed = 1;
+ 		mlog(ML_ERROR,
 _
 
 Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
