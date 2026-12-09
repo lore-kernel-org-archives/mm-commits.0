@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837042;
-	b=vJREl8i7zWvFzduX02sWymZbVMflK/WqhDFjCzAo6neQoG/Ao1B8dWlsme75A+dO0Dru
-	 ZuTlePMIEfzZ3eVf65MAo1M1UGeQe8FCzBgHFuUzUSgNgvQnfxBLA0NJjvChFd/lIew2E
-	 fWtNTz/RFLGRQZypaYiMCQ8VGYoLZkmt8PDaZ/URYCKqVccwXKlOeu0DvfUhXrHuDLN+G
-	 oqkHIj3sEtUokaAvXs55e7OZel+v7w34k6ir2fzcPAzUqzGzwzEWVvwHSKrywkwTpJbgg
-	 zbzrhBlyK0b125WzZwqb+QRjHMgAt1ArPnQ6oSFfNz79ygdY/RJ/LwaUinPzRGgWs7Q==
+	t=1796837043;
+	b=jd4suqlcfOEdG+fapq9lGkwiQYjAsrDCs337+ZZiWSwBLDMZD9xt724E3ma0YLI7Be3U
+	 0BousbwXDxiBqYLYDZgjQI1gYUzHbDS52CTM41uwxnr/sCWHAmLWFSSJScdFegIwecex3
+	 E6SLO0UWsfcObSF8RtoDYyvFPNPgL8Y/Qy4qMvgQbPy87jmZVLMflHmgLGaJTqdRyGaM2
+	 KQkPIFlgsxxw80Y4gc4kPFVnI7QF7gGyrhWX0MFQk89Hfzx2LDa5yFWcR3cTx55en9IzR
+	 6oRFTT/pnVBtWKriij7hRRsk1UKE/16ltXLRSbqePsC6CioMB7KcwkaA4YuLgbGrxSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837043;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=MWul9gzxnUBhYvN6uKutG2UADHWSKkjKG7Yob7keGlI=;
-	b=K+GPOqXMCu3KZgIO8jmch85hChe3uWWK3VbcXYwnOpCcXe2oqm1Sc3fsnMUsxV4rDz5m
-	 2Ej1m+jNSojQsEi0yLS/z/bI/6lvK/C7UI7xaXikh5SJwI8mY+Pg/U3CH2jXqzQlU06YT
-	 EXGbR7istctFrPYM9VHGW63KaGvYK7H1lxHQ8V229FG9kRNvS1ur+IyjP6Z1Eox1sta27
-	 KbqUenVHa103xkBKf+V22XA+/4wh/VzsWiXIHBwfJ5RdFU/gaGTp+11ay7uujghxvcwZq
-	 p7/y5uvlSS4Pd1z7HU4VLhx63SZIWVxPZ07s/eawhDv2mrfPyD/S7Tyn3Gs3cWHzqNQ==
+	bh=g/x90hhuwheofepIILlEN3j3zRWVVJpo3hfIp6PCeaQ=;
+	b=uDTVX6yNNRn5xOfiT+eoviH4jIeH90T+/K0QU/uA8cL+sNtVn19VpUc1v7lUHaLRYYD4
+	 Lz4svdMxvPH7N24h9OmUggiA6gbZLnCN5XBjyCruySLND0u/aXHozd1P9NFNoTxNocyUn
+	 hSWCylR9pOzBder+uzXBep8Ej8sE6EOVP2PzaBNFJSeXb82otUWfhhE7nFsZlKS98b47O
+	 MgndhraXC0HiMWT7+rvoNk55G91LfcwMXIOJTfaHrdeCgWtLG65uDxltJ4wrsog+VJDWP
+	 6AM5UhYH0dzaNUNxCHpCyJUAVP6Gya0wOvBwMn28kuXcg/G16EXQpK9gl9/LggbwZjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kiqdRK4Q;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RN70XK+j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347BA606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:24:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC34606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:24:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kiqdRK4Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00F871F0092B;
-	Wed,  9 Dec 2026 17:24:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RN70XK+j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 491A41F00936;
+	Wed,  9 Dec 2026 17:24:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796837042;
-	bh=MWul9gzxnUBhYvN6uKutG2UADHWSKkjKG7Yob7keGlI=;
+	d=linux-foundation.org; s=korg; t=1796837043;
+	bh=g/x90hhuwheofepIILlEN3j3zRWVVJpo3hfIp6PCeaQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=kiqdRK4QlIUHe3PN/Tkmb2Qn7Ns34yBocB5muS7BsN4NkijGYOsNSyU4CjsVXrEki
-	 iHG7jtPvErCtEgoqRpERszYC9EtU7NdgpQlkWhE7rnUwkP3ZUp+L2XQMr2Js8r/162
-	 DzYf/kGsmMYIWMkgm9YiNEPcm42Chc8OesjbZdls=
-Date: Wed, 09 Dec 2026 09:24:01 -0800
+	b=RN70XK+jr6Wcyto5NVeXHDGq/NXpKjKg4kgPYDFaNKqeWTOLsYpdhCuU5AnVxp1+g
+	 h9KvXHSMjXTIfp+bK5okntjWBPJ5RjQTBi8UQS2y63P3jp6NqjsS03LVUud10T0bk8
+	 KTKUADVamkw/haIwwUE38RRX4USvPyFPUOZX6xk4=
+Date: Wed, 09 Dec 2026 09:24:02 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,jlbec@evilplan.org,
 	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261109122121.21473-29-joseph.qi@linux.alibaba.com>
-References: <20261109122121.21473-29-joseph.qi@linux.alibaba.com>
-Subject: [merged mm-nonmm-stable] ocfs2-check-fast-symlink-dinodes-in-online-filecheck.patch removed from -mm tree
-Message-Id: <20261209172402.00F871F0092B@smtp.kernel.org>
+In-Reply-To: <20261109122121.21473-30-joseph.qi@linux.alibaba.com>
+References: <20261109122121.21473-30-joseph.qi@linux.alibaba.com>
+Subject: [merged mm-nonmm-stable] ocfs2-check-chain-list-dinodes-in-online-filecheck.patch removed from -mm tree
+Message-Id: <20261209172403.491A41F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,61 +55,68 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: check fast symlink dinodes in online filecheck
+     Subject: ocfs2: check chain list dinodes in online filecheck
 has been removed from the -mm tree.  Its filename was
-     ocfs2-check-fast-symlink-dinodes-in-online-filecheck.patch
+     ocfs2-check-chain-list-dinodes-in-online-filecheck.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: check fast symlink dinodes in online filecheck
-Date: Mon, 09 Nov 2026 20:21:18 +0800
+Subject: ocfs2: check chain list dinodes in online filecheck
+Date: Mon, 09 Nov 2026 20:21:19 +0800
 
-Wire the fast symlink guard and its two sub-checks into the filecheck
-validator: an i_size beyond the space available for id2.i_symlink, and a
-target that is not NUL-terminated at i_size.
+Wire the chain-list guard and its three sub-checks into the filecheck
+validator: cl_count against ocfs2_chain_recs_per_inode(),
+cl_next_free_rec against cl_count, and cl_bpc against the cluster to
+block size ratio.
 
-ocfs2_dinode_has_unterminated_fast_symlink() bounds its own strnlen()
-against ocfs2_fast_symlink_chars(), so this caller does not have to rely
-on the size check having run first to stay inside the inode block.
+The bits-per-cluster predicate keeps the two bitmap_blkno conditions, so
+the global bitmap inode itself remains exempt.
 
-Link: https://patch.msgid.link/20261109122121.21473-29-joseph.qi@linux.alibaba.com
+Link: https://patch.msgid.link/20261109122121.21473-30-joseph.qi@linux.alibaba.com
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 
- fs/ocfs2/inode.c |   24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ fs/ocfs2/inode.c |   31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
---- a/fs/ocfs2/inode.c~ocfs2-check-fast-symlink-dinodes-in-online-filecheck
+--- a/fs/ocfs2/inode.c~ocfs2-check-chain-list-dinodes-in-online-filecheck
 +++ a/fs/ocfs2/inode.c
-@@ -2141,6 +2141,30 @@ static int ocfs2_filecheck_validate_inod
+@@ -2165,6 +2165,37 @@ static int ocfs2_filecheck_validate_inod
  		}
  	}
  
-+	if (ocfs2_dinode_is_fast_symlink(di)) {
-+		int max_inline = ocfs2_fast_symlink_chars(sb);
-+		u64 i_size = le64_to_cpu(di->i_size);
++	if (ocfs2_dinode_has_chain_list(di)) {
++		struct ocfs2_chain_list *cl = &di->id2.i_chain;
 +
-+		if (ocfs2_dinode_has_oversized_fast_symlink(sb, di)) {
++		if (ocfs2_dinode_has_bad_chain_count(sb, di)) {
 +			mlog(ML_ERROR,
-+			     "Filecheck: invalid dinode #%llu: fast symlink i_size %llu exceeds max %d\n",
++			     "Filecheck: invalid dinode #%llu: chain list count %u\n",
 +			     (unsigned long long)bh->b_blocknr,
-+			     (unsigned long long)i_size,
-+			     max_inline - 1);
++			     le16_to_cpu(cl->cl_count));
 +			rc = -OCFS2_FILECHECK_ERR_INVALIDINO;
 +			goto bail;
 +		}
 +
-+		if (ocfs2_dinode_has_unterminated_fast_symlink(sb, di)) {
++		if (ocfs2_dinode_has_bad_chain_next_free(di)) {
 +			mlog(ML_ERROR,
-+			     "Filecheck: invalid dinode #%llu: fast symlink is not NUL-terminated at i_size %llu\n",
++			     "Filecheck: invalid dinode #%llu: chain list index %u\n",
 +			     (unsigned long long)bh->b_blocknr,
-+			     (unsigned long long)i_size);
++			     le16_to_cpu(cl->cl_next_free_rec));
++			rc = -OCFS2_FILECHECK_ERR_INVALIDINO;
++			goto bail;
++		}
++
++		if (ocfs2_dinode_has_bad_chain_bpc(sb, di)) {
++			mlog(ML_ERROR,
++			     "Filecheck: invalid dinode #%llu: bits per cluster %u\n",
++			     (unsigned long long)bh->b_blocknr,
++			     le16_to_cpu(cl->cl_bpc));
 +			rc = -OCFS2_FILECHECK_ERR_INVALIDINO;
 +			goto bail;
 +		}
