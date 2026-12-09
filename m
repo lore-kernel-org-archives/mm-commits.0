@@ -1,48 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794998;
-	b=fzi5CoIi7QJHz1meY0WU3oysasEieCBD4a+f83t8Kry56iYpmzCMSnf0Sn+6UQ84/qyZ
-	 PWe1p/ynDnh0KDj6HEYsIZ96roew/qdqqf/NC1P6xPJAn5QT+tbxiAk4lwcfEZQeqZ/1y
-	 i7BUY44uxOmg+Hmch8w/H4VsxJ3rV+6bltH4smFj9qS5lzF3G36PENXFw6CPHiGy/b7jV
-	 9+mlk21k4SX9aFJqvfKVMUN5D7MP2FR98uNgHWQyAQrIZpM5Bnq6J+1Gou++fZyXhxw2q
-	 0gJcf3P2AhgbPJM298p2+rgzKB4AmxSH6TIGSeHOM0Xx1dOgNi8wOC50IMsUbOmpPbw==
+	t=1796794999;
+	b=3nblZUu+EYLXjASe+VvlWJdGTUVl89fwYvQKIQ1yXqmklNDO4hRybUk564yKv59F0qmk
+	 NxW7GZ9QRnvqxxb+Uf6ppr7v79R1n3ja7kf8PGPnWKVxptF8JvkdrC/bKUuSnK3ZBD+cu
+	 hiOoJLMSVvRxdkJvboJbvwgaYPCY0sSXphhBjJVHnBkQuNuZtX3swwOiADl5q+XZWgO+4
+	 2hwYLUCN8b/tT7FgDbqySlCwgmVQrwu/W1dg6cK1aNLB7VH7iulP+DYnve4qStjBzdI37
+	 x2t/IQ1rRytShyIwotYz6G738+T359RW23YnMXTwm4QAVKQBMzuJROKeyFDHZAW+PQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794998;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=hEv4+eTaKdSRkcxRfWP8bDnXvXAfXQNvS58BghdoLHs=;
-	b=OorwzsRfvw43RHYLCfszmbELstJTC7vGqPxp4MUqZ1UtxPCMFCQGnxxaSejmzZeKX64z
-	 V6+LTpfIaCnqF9TURruX/EmqE1ELTLyYJ3ODJaJilKfxNPYg6KNXlDv9YNaI1uUgZrbxd
-	 uGeDYrZ/+KFPM54rl/YnEAwgPEWqyCqkj94yiAHmlhpInf2nxmkX3aYh0IU4nvaMiK8CB
-	 QBXgPPJndaCJB4//RFbI+3W5qYfxEkSfO1f1yaECc52l7uIYQyuBU4avL5/xjfqQDzEpl
-	 Ytm/sWqSgiAtWJrzU/cBmPTiW2Ygv511P4XAPaBfF1322kp5AzuqnthlrnaGF6ttxHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794999;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=TiuAyC4CtNVD+ak/g+YpdY0cvjH3cxd8/iltMV4wB5s=;
+	b=Ik+aZMIo4rkZ5DXAVMqB16MoqBUXISfZFzEWM4nspYOVHahXmdeZOWd3RIygtT61DwG3
+	 p8wgNjW7quahdn9KAQi5n0KRvXqLW28ariceIYi7Dx8NZYZq+JGnLUWXgRUd14dJX1k9q
+	 i/7zq4/nT+76Bvodv9GcyZDEo9Nd7f+Y5gX9+ARdPs7un7j3ucphUY7+p9wjCe3yCAt9u
+	 BczG0D7nyGLuwXcRADcG6NuNytxV0qxbNBN+6QFL1Zy5gVLPA/QT2mauKvGJQK+TxHesU
+	 BRQoNQRSgmwCnlwcCLwntQWRRptkOEWI+BWWUMDBjFswf+p2FUB9LNZaBK7eXge250A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wst5ISeW;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vXl+SgEi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60639606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A456E606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wst5ISeW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A9E61F00936;
-	Wed,  9 Dec 2026 05:43:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vXl+SgEi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F66F1F0092B;
+	Wed,  9 Dec 2026 05:43:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794998;
-	bh=hEv4+eTaKdSRkcxRfWP8bDnXvXAfXQNvS58BghdoLHs=;
-	h=Date:To:From:Subject;
-	b=wst5ISeWaQ3VkKkOw2K7CrmTLdFzvIC8yR/kbc3Y3cdvmxtCNIyE5bCY5WoBkgQPE
-	 QQYzeKGKVbvS+VTU23y6pwst1zFiBrFchMWIg+ju3pTcrqUm+UJuL1+cozxfhiGKf5
-	 h1jjDSdjPSBUNHsj9D8GPTDGBW8M1HZ1ippUNd9o=
-Date: Tue, 08 Dec 2026 21:43:17 -0800
+	d=linux-foundation.org; s=korg; t=1796794999;
+	bh=TiuAyC4CtNVD+ak/g+YpdY0cvjH3cxd8/iltMV4wB5s=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=vXl+SgEi4qq89EpP6QT2vIdaiHllLTGPZ4PAT9fbKCsHv1UxqZzlI7PWJvMkDBKKB
+	 EEhtRdKlEisNs7JfTHIrAViQSxYkoWmHrGjkt94CTxVZ7e+xvVudbQ4loS54aLWQb0
+	 YHReMC8zziKvZs2VNSV5pxaThpw9IlNlmI9X8U5o=
+Date: Tue, 08 Dec 2026 21:43:19 -0800
 To: mm-commits@vger.kernel.org,sj@kernel.org,sh@gentwo.org,
 	ruanjinjie@huawei.com,manuelebnerli@mailbox.org,lienze@kylinos.cn,
-	jaeyeon.lee.dev@gmail.com,adrianhuang0701@gmail.com,jm5905938@gmail.com,
-	akpm@linux-foundation.org
+	jaeyeon.lee.dev@gmail.com,bijan311@gmail.com,adrianhuang0701@gmail.com,
+	jm5905938@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-stable] mm-damon-stat-avoid-32-bit-overflow-in-idle-percentiles.patch removed from -mm tree
-Message-Id: <20261209054318.2A9E61F00936@smtp.kernel.org>
+In-Reply-To: <20261102150757.93058-6-sj@kernel.org>
+References: <20261102150757.93058-6-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-pvaddr-skip-folios-already-on-the-migration-target-node.patch removed from -mm tree
+Message-Id: <20261209054319.6F66F1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,35 +57,37 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/stat: avoid 32-bit overflow in idle percentiles
+     Subject: mm/damon/{p,v}addr: skip folios already on the migration target node
 has been removed from the -mm tree.  Its filename was
-     mm-damon-stat-avoid-32-bit-overflow-in-idle-percentiles.patch
+     mm-damon-pvaddr-skip-folios-already-on-the-migration-target-node.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Aveline Noir <jm5905938@gmail.com>
-Subject: mm/damon/stat: avoid 32-bit overflow in idle percentiles
-Date: Mon, 02 Nov 2026 07:07:51 -0800
+Subject: mm/damon/{p,v}addr: skip folios already on the migration target node
+Date: Mon, 02 Nov 2026 07:07:52 -0800
 
-On 32-bit, accounted_bytes * 100 can wrap before division by total_sz.
-Some entries in memory_idle_ms_percentiles then keep their old values
-instead of being updated.
+While measuring DAMOS migration overhead, I found that the target_nid
+path isolates folios already on the target node, then puts them back on
+the LRU without migrating them.
 
-For example, a 256 MiB i386 QEMU guest reported p0=19200 ms, but p50 and
-p100 were both zero.  The issue was also shared with another mail [1].
+Skip them before isolation in vaddr and paddr, as the vaddr explicit
+destinations path already does.
 
-Cast accounted_bytes to u64 before multiplying and use div64_ul() for
-the division. Compute the percentage once per region.
+In a synthetic same-node fvaddr test on a two-node x86-64 KVM guest (8
+interleaved runs per kernel), guest-kernel cycles fell by about 29% with
+4 KiB regions and 90% with 16 MiB regions. Median kdamond CPU time fell
+by about 76% with 16 MiB regions, with no clear change with 4 KiB
+regions.
 
-Link: https://lore.kernel.org/20261102150757.93058-5-sj@kernel.org
-Link: https://lore.kernel.org/r/CANOyQmHad1vamnZT12M5yPrJ69==Pt1U0+MGw6u0MuNtr-DRCw@mail.gmail.com [1]
-Link: https://lore.kernel.org/179207592479.3.11595453180868898703@gmail.com
+Link: https://patch.msgid.link/20261102150757.93058-6-sj@kernel.org
 Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: SJ Park <sj@kernel.org>
+Cc: Bijan Tabatabai <bijan311@gmail.com>
 Cc: Manuel Ebner <manuelebnerli@mailbox.org>
 Cc: Enze Li <lienze@kylinos.cn>
 Cc: Jaeyeon Lee <jaeyeon.lee.dev@gmail.com>
@@ -90,30 +95,93 @@ Cc: Jinjie Ruan <ruanjinjie@huawei.com>
 Cc: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
 Cc: "Shubhang Kaushik (Ampere)" <sh@gentwo.org>
 
- mm/damon/stat.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ mm/damon/paddr.c |    2 ++
+ mm/damon/vaddr.c |   18 ++++++++++--------
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 
---- a/mm/damon/stat.c~mm-damon-stat-avoid-32-bit-overflow-in-idle-percentiles
-+++ a/mm/damon/stat.c
-@@ -117,7 +117,7 @@ static void damon_stat_set_idletime_perc
- {
- 	struct damon_region **sorted_regions, *region;
- 	int nr_regions;
--	unsigned long total_sz, accounted_bytes = 0;
-+	unsigned long total_sz, accounted_bytes = 0, percentile;
- 	int err, i, next_percentile = 0;
+--- a/mm/damon/paddr.c~mm-damon-pvaddr-skip-folios-already-on-the-migration-target-node
++++ a/mm/damon/paddr.c
+@@ -368,6 +368,8 @@ static unsigned long damon_pa_migrate(st
+ 		else
+ 			*sz_filter_passed += folio_size(folio) / addr_unit;
  
- 	err = damon_stat_sort_regions(c, &sorted_regions, &nr_regions,
-@@ -127,7 +127,8 @@ static void damon_stat_set_idletime_perc
- 	for (i = 0; i < nr_regions; i++) {
- 		region = sorted_regions[i];
- 		accounted_bytes += region->ar.end - region->ar.start;
--		while (next_percentile <= accounted_bytes * 100 / total_sz)
-+		percentile = div64_ul((u64)accounted_bytes * 100, total_sz);
-+		while (next_percentile <= percentile)
- 			memory_idle_ms_percentiles[next_percentile++] =
- 				div_s64((s64)damon_stat_idletime(region) *
- 				c->attrs.aggr_interval, USEC_PER_MSEC);
++		if (folio_nid(folio) == s->target_nid)
++			goto put_folio;
+ 		if (!folio_isolate_lru(folio))
+ 			goto put_folio;
+ 		node_stat_add_folio(folio, NR_ISOLATED_ANON +
+--- a/mm/damon/vaddr.c~mm-damon-pvaddr-skip-folios-already-on-the-migration-target-node
++++ a/mm/damon/vaddr.c
+@@ -786,14 +786,15 @@ struct damos_va_migrate_private {
+  */
+ static void damos_va_migrate_dests_add(struct folio *folio,
+ 		struct vm_area_struct *vma, unsigned long addr,
+-		struct damos_migrate_dests *dests,
++		struct damos *s,
+ 		struct list_head *migration_lists)
+ {
++	struct damos_migrate_dests *dests = &s->migrate_dests;
+ 	pgoff_t ilx;
+ 	int order;
+ 	unsigned int target;
+ 	unsigned int weight_total = 0;
+-	int i;
++	int i, nid;
+ 
+ 	/*
+ 	 * If dests is empty, there is only one migration list corresponding
+@@ -801,7 +802,8 @@ static void damos_va_migrate_dests_add(s
+ 	 */
+ 	if (!dests->nr_dests) {
+ 		i = 0;
+-		goto isolate;
++		nid = s->target_nid;
++		goto check_nid;
+ 	}
+ 
+ 	order = folio_order(folio);
+@@ -821,12 +823,13 @@ static void damos_va_migrate_dests_add(s
+ 			break;
+ 		target -= dests->weight_arr[i];
+ 	}
++	nid = dests->node_id_arr[i];
+ 
++check_nid:
+ 	/* If the folio is already in the right node, don't do anything */
+-	if (folio_nid(folio) == dests->node_id_arr[i])
++	if (folio_nid(folio) == nid)
+ 		return;
+ 
+-isolate:
+ 	if (!folio_isolate_lru(folio))
+ 		return;
+ 	node_stat_add_folio(folio, NR_ISOLATED_ANON +
+@@ -840,7 +843,6 @@ static int damos_va_migrate_pmd_entry(pm
+ 	struct damos_va_migrate_private *priv = walk->private;
+ 	struct list_head *migration_lists = priv->migration_lists;
+ 	struct damos *s = priv->scheme;
+-	struct damos_migrate_dests *dests = &s->migrate_dests;
+ 	struct folio *folio;
+ 	spinlock_t *ptl;
+ 	pte_t *start_pte, *pte, ptent;
+@@ -858,7 +860,7 @@ static int damos_va_migrate_pmd_entry(pm
+ 			goto huge_out;
+ 		if (damos_va_filter_out(s, folio, walk->vma, addr, NULL, pmd))
+ 			goto huge_out;
+-		damos_va_migrate_dests_add(folio, walk->vma, addr, dests,
++		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
+ 				migration_lists);
+ huge_out:
+ 		spin_unlock(ptl);
+@@ -883,7 +885,7 @@ huge_out:
+ 			continue;
+ 		if (damos_va_filter_out(s, folio, walk->vma, addr, pte, NULL))
+ 			continue;
+-		damos_va_migrate_dests_add(folio, walk->vma, addr, dests,
++		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
+ 				migration_lists);
+ 		page_idx = folio_page_idx(folio, pte_page(ptent));
+ 		nr = folio_nr_pages(folio) - page_idx;
 _
 
 Patches currently in -mm which might be from jm5905938@gmail.com are
