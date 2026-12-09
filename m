@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836974;
-	b=BIevawSzxB2Owq4iDbW1BwEG3YncnFIZwT9mGzDM4tnfq31MWv/ovaET0u9iUjYmUCk+
-	 fZ7vlYTA4SL1PfJ8Xuv0M3l4KysGbPpXqUirVdhUz2tjutpPf83zCBwRT/Rw2NCD0eInF
-	 sL81mEQRtMdxdSrSltNnTqQsSECBlEsUfLIoC5CLkQEYCPbnCx9LplrgZp8+zh26SbT0x
-	 6Ly37CDaKL7JSKgtkzDKhNlcvzrt+yZzfsFzTQ8s8bAwcBKNcVtoiNotu9Sge629EIVbY
-	 c79meOz7XXQwuf5XPCTc6MZ+gBeSvLHOp2SJ5tytnq/RHmeJXUMdH4nokv3OXNk69IQ==
+	t=1796836970;
+	b=ddMcwePyPwbyDLmHh4Cz/5oBuzxwt56JhLxjreDjZYhygJbV6aCSp+fEINcKN2CdsOFJ
+	 9s5TA0/YqYZobtS1qmB07uURKPbQTnNZC6X1BV9KP9hQ+hSJsrE1/xG5jGwwfX1+QuS3n
+	 VI2INP2ixMvWxA2AOGE7QSpRGtbNnAXJdMY+Wzfsh71qWghgjAxRtV3ZEvlriew+a6PiM
+	 BHKADDo2tb3eTeuyppgRYAtatHlIkvEBUFSTHAT8NbVYbVSXA62kPW9BibDbfEJ48hY40
+	 oEm8lAfm58nQhOLNBAr7gvXGvP4uDZeMmkbU5BEdDH3dcPA1MPm+iPIx0mj8wfKuVog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836970;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=0Rfp0N4Jw0YOZW83lvttLmxnE7yAP4iCu+HxNVzjpEM=;
-	b=qiAfzrbF8HwOGk6yfqwWc6d77Jug5Odk52UFryt+lxkAD1BuSr73vWHoWo8TPI7WjdCJ
-	 maUrXkvMT2BEjjYmJTGDXZ2pFfNJytR8Hbmg6Za9yBOAxFaflSw3gjwWTtslniOvatHr6
-	 hvaWdoUuBp6GOuUZkmcXeoxjSwIw8Pz99nWg5j7oOgC3E/+UPEWZ3g1GcsptulCQawkb0
-	 5wNUnDUCLv2ojbZ1Ml0DIRRNaGd4t8KC8kNiln66fpRkBWSuuuVRC0rw8dAiCYEj3WglR
-	 z4lYXkk1wa9xGP5J/5vbgiy6FHA20hnEOitvcfquREvTaGT0olLRhIPYN7lBRqzopUg==
+	bh=0q2mf4cbzAtq64WQzaNoUq86NHx9ckVYnozjYulM1FE=;
+	b=fiBdhUVXxuRwLQprpq9Eyj/0lBgHFnupUerX6+kYrj9kBQfyuC74aLhNJA3+laJ97FbU
+	 yzMVdgtPO7H78K0+PkAwr7PeW1wpC6lL0ZOROy7wJmZCveKn6CFUA+TzY4h9qVVak426D
+	 U5HIjAkLw9VUs39c5xyHL86f7FYDLSjR6eilCMumT1eDzwQuAUVo1kID5SPwWRGKini/4
+	 4yvvWWOVQITkFguy98B7tXLjExI2gTrVSJGldqZq1y2VtyJny7S0f0XyKeDnESgj2Zs00
+	 qLHoSh/lcY06c41wQInfaxrl0fltk91WqUz/Hb7XKZlOjUh23595pXnIszX58xr8ANA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NiaJShqD;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=soQCFz9I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBA38606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B801606A335;
+	Wed,  9 Dec 2026 17:22:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NiaJShqD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23991F00A07;
-	Wed,  9 Dec 2026 17:22:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=soQCFz9I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 695631F0092B;
+	Wed,  9 Dec 2026 17:22:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836974;
-	bh=0Rfp0N4Jw0YOZW83lvttLmxnE7yAP4iCu+HxNVzjpEM=;
+	d=linux-foundation.org; s=korg; t=1796836969;
+	bh=0q2mf4cbzAtq64WQzaNoUq86NHx9ckVYnozjYulM1FE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=NiaJShqDbzWBXZVgZwL8UQNvHZ+N5pqW5y8J5mrrUm3HmhJEWEmdwGSm67wYnnWlB
-	 TtuzlNdY4tWGRtj3DOQQYdWDX+oWWeNHaI+/F+0tjVFbmMw3bBWQbBHXOm9KtqXhji
-	 ac4PVp1FOl8cUhVOgGUJlwZLMTjmVeqWrm/UttDM=
-Date: Wed, 09 Dec 2026 09:22:54 -0800
-To: mm-commits@vger.kernel.org,bp@alien8.de,joe@perches.com,
+	b=soQCFz9Ihqcz1YU1x68odM+cbD68I20JKUsuVw50IFAkqYNp/DqExBg2oyAogmvTS
+	 4iHIh7kKOxP/5pl7k/d5JLcnaYWjLMBZ+ZW/xZgkmgim+cAV29mbuAQ/Qt+6d0Xb22
+	 L1okTdhLaBAL36jDatCwGdhJ064iv6F6wAfE4Yfk=
+Date: Wed, 09 Dec 2026 09:22:48 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
+	manfred@colorfullife.com,dave@stgolabs.net,1075151112@qq.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <9d9626b16393901994012fa59824a63e96acd6ab.camel@perches.com>
-References: <9d9626b16393901994012fa59824a63e96acd6ab.camel@perches.com>
-Subject: [merged mm-nonmm-stable] get_maintainerpl-fix-inexact-file-pattern-matching.patch removed from -mm tree
-Message-Id: <20261209172254.A23991F00A07@smtp.kernel.org>
+In-Reply-To: <tencent_0D48FFD2E604EA5FED532748CCAAD5139905@qq.com>
+References: <tencent_0D48FFD2E604EA5FED532748CCAAD5139905@qq.com>
+Subject: [merged mm-nonmm-stable] ipc-mqueue-reject-negative-queues_max-values.patch removed from -mm tree
+Message-Id: <20261209172249.695631F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,64 +56,62 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: get_maintainer.pl: fix inexact file pattern matching
+     Subject: ipc: mqueue: reject negative queues_max values
 has been removed from the -mm tree.  Its filename was
-     get_maintainerpl-fix-inexact-file-pattern-matching.patch
+     ipc-mqueue-reject-negative-queues_max-values.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Joe Perches <joe@perches.com>
-Subject: get_maintainer.pl: fix inexact file pattern matching
-Date: Sun, 01 Nov 2026 10:36:27 -0800
+From: Yingjie Wang <1075151112@qq.com>
+Subject: ipc: mqueue: reject negative queues_max values
+Date: Wed, 26 Aug 2026 14:10:40 +0800
 
-The intent of file pattern matches is to exactly specify a file pattern
-with or without wildcard **, *, or ?  expansion.
+fs.mqueue.queues_max is documented as the maximum number of POSIX message
+queues.  Its sysctl entry uses proc_dointvec, but its backing field,
+ipc_namespace::mq_queues_max, is unsigned int.
 
-The pattern match code failed to include a trailing $ to match the end of
-the pattern.
+Consequently, writing -1 is accepted and reads back as -1, while the
+stored bit pattern is UINT_MAX.  The admission check in do_mq_open() then
+permits an effectively unbounded number of queues for callers without
+CAP_SYS_RESOURCE, rather than enforcing the configured maximum.
 
-A pattern like:
+Use proc_dointvec_minmax with a zero lower bound.  This rejects negative
+input while retaining the previously accepted nonnegative signed-int
+range, including zero.
 
-F:	include/drm/drm
+The issue was reproduced on 6.12.80 and 6.12.105.  With queues_max=1, an
+unprivileged workload could create one of three requested queues and the
+rest failed with ENOSPC.  With queues_max=-1, all three creations
+succeeded.  After this change, writing -1 fails with EINVAL, and the
+finite and zero-value controls retain their prior behavior.
 
-would match files like include/drm/drm_<foo>
-
-Fix it and the self-test code too.
-
-Link: https://patch.msgid.link/9d9626b16393901994012fa59824a63e96acd6ab.camel@perches.com
-Signed-off-by: Joe Perches <joe@perches.com>
+Link: https://patch.msgid.link/tencent_0D48FFD2E604EA5FED532748CCAAD5139905@qq.com
+Fixes: bdc8e5f85f9a ("namespaces: mqueue namespace: adapt sysctl")
+Signed-off-by: Yingjie Wang <1075151112@qq.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Borislav Petkov <bp@alien8.de>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: <stable@vger.kernel.org>
 
- scripts/get_maintainer.pl |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ ipc/mq_sysctl.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/scripts/get_maintainer.pl~get_maintainerpl-fix-inexact-file-pattern-matching
-+++ a/scripts/get_maintainer.pl
-@@ -768,6 +768,10 @@ sub self_test {
- 	    if ((-d $value)) {
- 		$value =~ s@([^/])$@$1/@;
- 	    }
-+	    if (substr($value, -1) ne "/") {
-+		$value .= '$';
-+	    }
-+
- 	    if (!grep(m@^$value@, @lsfiles)) {
- 		print("$x->{file}:$x->{linenr}: warning: no file matches\t$x->{line}\n");
- 	    }
-@@ -1071,7 +1075,7 @@ sub file_match_pattern {
- 	    return 1;
- 	}
-     } else {
--	if ($file =~ m@^$pattern@) {
-+	if ($file =~ m@^$pattern$@) {
- 	    my $s1 = ($file =~ tr@/@@);
- 	    my $s2 = ($pattern =~ tr@/@@);
- 	    if ($s1 == $s2 || $pattern =~ /\(\?:/) {
+--- a/ipc/mq_sysctl.c~ipc-mqueue-reject-negative-queues_max-values
++++ a/ipc/mq_sysctl.c
+@@ -26,7 +26,8 @@ static const struct ctl_table mq_sysctls
+ 		.data		= &init_ipc_ns.mq_queues_max,
+ 		.maxlen		= sizeof(int),
+ 		.mode		= 0644,
+-		.proc_handler	= proc_dointvec,
++		.proc_handler	= proc_dointvec_minmax,
++		.extra1		= SYSCTL_ZERO,
+ 	},
+ 	{
+ 		.procname	= "msg_max",
 _
 
-Patches currently in -mm which might be from joe@perches.com are
+Patches currently in -mm which might be from 1075151112@qq.com are
 
 
