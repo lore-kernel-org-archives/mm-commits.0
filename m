@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798414;
-	b=JLIVI+xlcp2lQBtVzCY7wtP5VRax71UQL7axVpwFxAJZe63e05WRFL8LSs9EjY3SPmpr
-	 g5sH5sNYsPaNI4UjXPLg5RpiFU3nKhF9EykKDSsdKSgGEVhPMa+Ssbcwce+OrDNL0jHdP
-	 +zWoOu2pMnx0EUCFxQwtoiErV5z62aYsdtr3L1LwtHqeOxvB7/9aZ0qrX0Ht8HtjLi4iJ
-	 x4SPciOF23W1ZrhD6C2NOEkfIfIquOTR2uelTWYVqzsbAeUR6ucXaaRLtYJJaIKywiP+3
-	 V/VXD2THzdVnNr77DuQ2Bk17Eumllvbk3viSLV6JE/yHLGKNTrydF/JpHiSGPrnAIfQ==
+	t=1796798416;
+	b=YWQF1Poxhty+aunUIgJOr1kOUld/5XIlEHIvuwAYEOOZ7fuKSovHW4YqkEA5Faf7MU0P
+	 N/4pf+3SAUWuLtF0BrpP8lk6+MR0U5MaY1Z9xu+m9I7+P65bFjZNz9tgm7UTM7IhYpega
+	 iYaw2uhAizY94AoVO67YLjuWrrwji1NM8kqa36cnMU2DD2yEHdDKwEEpELc45ugM1Z+qL
+	 Gew1CaGgqBLUJq1n32uYbpkO2P1x9SJRVOmfL1XSQuqygl9xRvedhHY1AAUxvSt3nX5D5
+	 fMX7iazp3PwhXcht8+QveZFFUN+29MayvawbAJ3U+nGGcueCHKZmxninFYPSrl0StIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798416;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7etb7PVQMFFwaSPXnqcDtQacEIFOD1r2fP0+RODJJVQ=;
-	b=Cm/XNbYLU6H/jQYKFTPEzf60qHB15j/vx0evnbzUY0KMiXS8dU94X12v8WCFEGE3/ueu
-	 10b2cLcpVQPrhRvahnSaSJcSBmwY02Sb3+cIH29Tol916z8h0+dNBk8GQGvO0oHRx+Yqf
-	 z/kTK1S3W9LnqKKotjhij7Bc8D8qGC/5S3cY6MRE4XsyV1qDVgZGTYhH0siN4Ib+KU9fD
-	 89iPzyaN069QlKLl9mdockaOyzXeXAUNgbpkX18a0wYSR6NXK+CPmtYU+nS956ADx4fWp
-	 o9omAZjKJXgg1Qf6RwBLJ5eFGv46DU1cZqJDzdwRLxkWc8AgOx10uR6OJm8wZf1wFPA==
+	bh=cNzpnBCPiQ3wCneISdOINhlCZPL0xOyFgqgYrR6Tf1E=;
+	b=RR0ubu2IgIMcjmcTqEAn0/IRsjjESK0US/9QJOHZeLX/uwK1j4g/Oq0ylzTUp/T3Ofu6
+	 s73BmNyjGu+3BOU+snE+089eXhErvhSaN+xlDvCNcmvScUQ/L3ok0NHNdwiaH347zfwld
+	 upjQlZq+8H/MbHP7bVrnRYX9VfK8F/iVrm0VGb3N64TCtb9usZeeO57GMsOIOubJHDGs5
+	 Z+QaK3pXcM16EQXWp9WmrSaPvQ8Z4Utml28ceYSbmsDzi3Q6h95ou7ROcEsup2vnKkUg4
+	 jAEqjZHqH/lXkeEWFGXqKysVq0SiOajo8QyTsr9BbocOmKEZgBzz8csi8Ki6JQMqJGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DRTb0LDH;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rN0cKJPh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6261F606A68C
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 06:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F25606A338
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 06:40:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DRTb0LDH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7541F0092B;
-	Wed,  9 Dec 2026 06:40:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rN0cKJPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BAB91F0092B;
+	Wed,  9 Dec 2026 06:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796798414;
-	bh=7etb7PVQMFFwaSPXnqcDtQacEIFOD1r2fP0+RODJJVQ=;
+	d=linux-foundation.org; s=korg; t=1796798416;
+	bh=cNzpnBCPiQ3wCneISdOINhlCZPL0xOyFgqgYrR6Tf1E=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=DRTb0LDH4KhuBZeE/PRyvuE/nXTWLbVGV2yAn0oVJ30z42cQ0D+xua1IHzAbSks+R
-	 S9T5ueJ2+hNB9YV7BCVivH2f0P7SuoT0iOMGXVNa+3AEVmXq5boB/QeeFagkgQoyOo
-	 Rn7LR+Hi0+byGxyAJU86ceyPSUNHpSrHZ28EMy2w=
-Date: Tue, 08 Dec 2026 22:40:13 -0800
+	b=rN0cKJPhePv4HX1wFoOFOLmoRhX4o/q2fcyam2A2tC6JRfcNL++VYjRVlegAaY/IL
+	 uV38GBjjxO0I04B6dkjMNEv+cnZxv0Kz6i+5lLZ4xaK00Xc8qdFV/p1ZVHYO11COI3
+	 RG5qdws/g467tEb78MwqjBtk9yiiJo655jDG/uvM=
+Date: Tue, 08 Dec 2026 22:40:15 -0800
 To: mm-commits@vger.kernel.org,rppt@kernel.org,ritesh.list@gmail.com,
 	qi.zheng@linux.dev,pavrampu@linux.ibm.com,mpe@ellerman.id.au,
 	maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
 	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205032627.4745-6-songmuchun@bytedance.com>
-References: <20261205032627.4745-6-songmuchun@bytedance.com>
-Subject: + powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch added to mm-unstable branch
-Message-Id: <20261209064014.1D7541F0092B@smtp.kernel.org>
+In-Reply-To: <20261205050238.35554-1-songmuchun@bytedance.com>
+References: <20261205050238.35554-1-songmuchun@bytedance.com>
+Subject: + powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch added to mm-unstable branch
+Message-Id: <20261209064016.5BAB91F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: powerpc/mm: remove radix-specific vmemmap PMD overrides
+     Subject: powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
 has been added to the -mm mm-unstable branch.  Its filename is
-     powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
+     powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -82,25 +82,19 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: powerpc/mm: remove radix-specific vmemmap PMD overrides
-Date: Sat, 05 Dec 2026 11:26:25 +0800
+Subject: powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
+Date: Sat,  5 Dec 2026 13:02:38 +0800
 
-PowerPC radix vmemmap population has private implementations of
-vmemmap_set_pmd() and vmemmap_check_pmd() that duplicate the generic
-helpers in mm/sparse-vmemmap.c.
+Removing the PowerPC radix override makes vmemmap_set_pmd() use
+virt_to_phys().  With CONFIG_DEBUG_VIRTUAL, that checks pfn_valid() before
+sparsemem has necessarily published the backing section's memmap and can
+emit repeated warnings during early population.
 
-Remove the radix-specific overrides so the common helpers are used
-instead, along with the per-PTE ptesync in
-radix__vmemmap_pte_populate(). Since commit 4edd70ee6a7d
-("mm/sparse-vmemmap: flush_cache_vmap() after hotplugging vmemmap"),
-the generic sparse vmemmap code calls flush_cache_vmap() after vmemmap
-population. On PowerPC, that provides the necessary ptesync.
+Use __pa(), matching vmemmap_pte_populate() and the removed override.
 
-Link: https://patch.msgid.link/20261205032627.4745-6-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261205050238.35554-1-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: David Hildenbrand <david@kernel.org>
@@ -108,53 +102,24 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>
 Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
 Cc: Pavithra <pavrampu@linux.ibm.com>
+Cc: Lance Yang <lance.yang@linux.dev>
 Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Chris Down <chris@chrisdown.name>
 
- arch/powerpc/mm/book3s64/radix_pgtable.c |   26 ---------------------
- 1 file changed, 26 deletions(-)
+ mm/sparse-vmemmap.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides
-+++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
-@@ -978,31 +978,6 @@ int __meminit radix__vmemmap_create_mapp
- 	return 0;
+--- a/mm/sparse-vmemmap.c~powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
++++ a/mm/sparse-vmemmap.c
+@@ -440,7 +440,7 @@ int __meminit vmemmap_populate_basepages
+ void __weak __meminit vmemmap_set_pmd(pmd_t *pmd, void *p, int node,
+ 				      unsigned long addr, unsigned long next)
+ {
+-	WARN_ON_ONCE(!pmd_set_huge(pmd, virt_to_phys(p), PAGE_KERNEL));
++	WARN_ON_ONCE(!pmd_set_huge(pmd, __pa(p), PAGE_KERNEL));
  }
  
--int __meminit vmemmap_check_pmd(pmd_t *pmdp, int node,
--				unsigned long addr, unsigned long next)
--{
--	int large = pmd_leaf(*pmdp);
--
--	if (large)
--		vmemmap_verify(pmdp_ptep(pmdp), node, addr, next);
--
--	return large;
--}
--
--void __meminit vmemmap_set_pmd(pmd_t *pmdp, void *p, int node,
--			       unsigned long addr, unsigned long next)
--{
--	pte_t entry;
--	pte_t *ptep = pmdp_ptep(pmdp);
--
--	VM_BUG_ON(!IS_ALIGNED(addr, PMD_SIZE));
--	entry = pfn_pte(__pa(p) >> PAGE_SHIFT, PAGE_KERNEL);
--	set_pte_at(&init_mm, addr, ptep, entry);
--	asm volatile("ptesync": : :"memory");
--
--	vmemmap_verify(ptep, node, addr, next);
--}
--
- static pte_t * __meminit radix__vmemmap_pte_populate(pmd_t *pmdp, unsigned long addr,
- 						     int node,
- 						     struct vmem_altmap *altmap,
-@@ -1053,7 +1028,6 @@ static pte_t * __meminit radix__vmemmap_
- 		if (reuse)
- 			entry = pte_wrprotect(entry);
- 		set_pte_at(&init_mm, addr, pte, entry);
--		asm volatile("ptesync": : :"memory");
- 	}
- 	return pte;
- }
+ int __weak __meminit vmemmap_check_pmd(pmd_t *pmd, int node,
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
