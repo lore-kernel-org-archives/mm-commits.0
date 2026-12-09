@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794943;
-	b=M3ZKhtngxmdk3HtxmXQVcRBh7mGLGJGVWrLeBNmCMHtW8Yy0bvS6f0ZJNY0XtQJNd888
-	 NjrXVlAqkoDlDcPsAyCcVQTaKlVglUvRy2+ZQXiCXnPlN72EeJKQ+OVoTsPEPRJvKTfHO
-	 G6ibDui+OnYQM+Dd8iKfjuA4jk2yJPayCFbeygKbeyMgttZwo/sxWc4VH6QtXlorWHKJF
-	 lrhFQZuV5YT65U3WmFV3zik64TgUJDkhTVqPtA9caoGt/GUD7iGK9yAdl9oShwMIEPNBy
-	 qg1qn7LMHnk1MQy2ei8jV88Z8Kx8FLdG6on2jFdypcUIO8DWjU3+/2VC7tNDv0jS8Ww==
+	t=1796794945;
+	b=WC1zLzuEkG2BQ/Dq3P3ZdgDBbyCMLAbhKpp/f7pCeT0cbu/mTMz8ZR4UJTJbBbQvgnwK
+	 ybyqpZXsRnyjaKfQSkvsPo/0Vz2s6bY5hmTdu1mc+Olggs6OyiMO683+K97AFlQfUZvBC
+	 umA5ddHC90rtOTOe86GFcqcG0BnqpwawlHfP1EGRfeorirQyVrivpthgMxXrcKsz6oZ3q
+	 Gf3AxUQHKBW2/wLeIjunVVxpmxN4mMOYkBdlYhhp3mVAOtip1k58d8acAcTPvZEvRR8Sa
+	 9M9Q6ye+HtjL3M4GwpRbIclwpXH08MuLrd9Wng08jN8zXhijFSpPr2JRVPP5ShQ21iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794945;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=TUjits2dfb1XnDKOHQBQkwOZPXxfy838t52khknaGYY=;
-	b=pBfMgBLYxF2AjOgx+TKvkLli0YPTiv0HS4LmF17CTOXvjL5DYfhs9wVsy9GfsBN1phjk
-	 sVLrSoXYncq4vshRylAcnu9vaQss36juXM1PjB+DE4LqGqeMMoFDGdessRIjriR1htHEY
-	 vyMeB8EFXY9NQL4pdvWOWgx9JQsf+0dFN9AcJp7xmrBJ2dQOlwAoZwn06jo69N6tbUjJB
-	 5XJSrY26MtUuP+6b01jaZuQvBhnCf03rGu5tSlhMn1H7DrOmH6ohx3LAkSMnY9Unlxd4z
-	 JbCOeFLYKe2G71FKEEe0QZ3zRge5DRc4mvQgTejRx599hm5Pa3frzuGVqDVFUkFUrDQ==
+	bh=f96SukIseO8jSQQKvp1nKwTTUvdKwey2AD/lad9xTv4=;
+	b=qWty4woid2MPyv8F9OoxLir9lk8/EeweHO0u4nYPKHnQu86EFp1NAIVl07wQJiSp7gGf
+	 FFXrwtLhMW4zbvxCUcbMJ4Ws01NeXdvcw7P7pWApZnFNMM4Sm8Pry4HNQYhYb/uNqz+BE
+	 4Fz2pWAbIAJ1saY7O6wuJtbBn7W7L+gWmpumeWe0Qxr3htoA6mmMlIvYowt+c9C0Jdtf/
+	 kPTpzxEzJrRsctAq1yeZF7CLeKrCdgvJtgyGgIB+E01Nc4HQG/i6uBpApDk0arb1bLLwh
+	 pEvVCghPD4cdXFKc461ijMBcf4oA/BYPdr4tkATnl5h3ZJnPGzN5DIXLOylmEMX51CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=T+MjgvpL;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zKq8NzFo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84FA606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A5A606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=T+MjgvpL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 725A11F0092B;
-	Wed,  9 Dec 2026 05:42:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zKq8NzFo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9231F0092B;
+	Wed,  9 Dec 2026 05:42:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794943;
-	bh=TUjits2dfb1XnDKOHQBQkwOZPXxfy838t52khknaGYY=;
+	d=linux-foundation.org; s=korg; t=1796794944;
+	bh=f96SukIseO8jSQQKvp1nKwTTUvdKwey2AD/lad9xTv4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=T+MjgvpLKU+u67OHNBjMqAtYU/zFMUaeIWqL2XRz4yp4rr9nJJg2OOdFMvk5aDfXv
-	 z/76Y7icDLkZSwjlbkqwYhs/KOGvgb1uIq8JjyHs4fH7NSn5EYWu4eXYLg7ryWIh42
-	 HwMRz5LlURV3z3vC6h2Vh6Bk4SaAP0DeCVkjlTEc=
-Date: Tue, 08 Dec 2026 21:42:23 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,osalvador@suse.de,
-	david@kernel.org,chihsheng@google.com,akpm@linux-foundation.org
+	b=zKq8NzFo21ssK1cHMsju8+zU+QrlQWLD7saytUNUOxitndWhdGyw4/A4kA4uDpoTS
+	 cjlriQFxLPaNEYaOh0Do8rSuOgdJMn4p95B1iJNWZ3PHrjDRvx0nS2B7FvyVsBiYLk
+	 X7aqeiOSal/4ScYZFE5YZfDR66HoxloXgcWqC+1s=
+Date: Tue, 08 Dec 2026 21:42:24 -0800
+To: mm-commits@vger.kernel.org,vishal.moola@gmail.com,osalvador@suse.de,
+	muchun.song@linux.dev,gourry@gourry.net,david@kernel.org,lienze@kylinos.cn,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261022052245.1138709-2-chihsheng@google.com>
-References: <20261022052245.1138709-2-chihsheng@google.com>
-Subject: [merged mm-stable] selftests-memory-hotplug-use-id-u-instead-of-uid-for-root-check.patch removed from -mm tree
-Message-Id: <20261209054223.725A11F0092B@smtp.kernel.org>
+In-Reply-To: <20261021061901.376104-1-lienze@kylinos.cn>
+References: <20261021061901.376104-1-lienze@kylinos.cn>
+Subject: [merged mm-stable] mm-hugetlb-drop-unused-mm-parameter-from-unmap_ref_private.patch removed from -mm tree
+Message-Id: <20261209054224.BB9231F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,49 +56,62 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/memory-hotplug: use $(id -u) instead of $UID for root check
+     Subject: mm/hugetlb: drop unused mm parameter from unmap_ref_private()
 has been removed from the -mm tree.  Its filename was
-     selftests-memory-hotplug-use-id-u-instead-of-uid-for-root-check.patch
+     mm-hugetlb-drop-unused-mm-parameter-from-unmap_ref_private.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Darren Chang <chihsheng@google.com>
-Subject: selftests/memory-hotplug: use $(id -u) instead of $UID for root check
-Date: Thu, 22 Oct 2026 05:22:45 +0000
+From: Enze Li <lienze@kylinos.cn>
+Subject: mm/hugetlb: drop unused mm parameter from unmap_ref_private()
+Date: Wed, 21 Oct 2026 14:19:01 +0800
 
-$UID is a bash-specific variable and is not defined in other shells such
-as Android's /system/bin/sh (mksh) or POSIX sh. When running this test
-on environments without bash (e.g. Android), $UID is unset and
-'[ $UID != 0 ]' expands to '[ != 0 ]', causing a syntax error.
+The mm parameter has never been used since the helper was introduced in
+commit 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process
+that called mmap(MAP_PRIVATE) on hugetlbfs will succeed").  Remove it and
+drop it at the sole call site.
 
-Replace $UID with "$(id -u)" so the root privilege check works across
-different shells.
-
-Link: https://patch.msgid.link/20261022052245.1138709-2-chihsheng@google.com
-Signed-off-by: Darren Chang <chihsheng@google.com>
+Link: https://patch.msgid.link/20261021061901.376104-1-lienze@kylinos.cn
+Signed-off-by: Enze Li <lienze@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
+Reviewed-by: Muchun Song <muchun.song@linux.dev>
+Reviewed-by: Vishal Moola (Fractile) <vishal.moola@gmail.com>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
 
- tools/testing/selftests/memory-hotplug/mem-on-off-test.sh |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/hugetlb.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/tools/testing/selftests/memory-hotplug/mem-on-off-test.sh~selftests-memory-hotplug-use-id-u-instead-of-uid-for-root-check
-+++ a/tools/testing/selftests/memory-hotplug/mem-on-off-test.sh
-@@ -10,7 +10,7 @@ prerequisite()
+--- a/mm/hugetlb.c~mm-hugetlb-drop-unused-mm-parameter-from-unmap_ref_private
++++ a/mm/hugetlb.c
+@@ -5555,8 +5555,8 @@ void unmap_hugepage_range(struct vm_area
+  * from other VMAs and let the children be SIGKILLed if they are faulting the
+  * same region.
+  */
+-static void unmap_ref_private(struct mm_struct *mm, struct vm_area_struct *vma,
+-			      struct folio *folio, unsigned long address)
++static void unmap_ref_private(struct vm_area_struct *vma, struct folio *folio,
++			      unsigned long address)
  {
- 	msg="skip all tests:"
+ 	struct hstate *h = hstate_vma(vma);
+ 	struct vm_area_struct *iter_vma;
+@@ -5732,7 +5732,7 @@ retry_avoidcopy:
+ 			hugetlb_vma_unlock_read(vma);
+ 			mutex_unlock(&hugetlb_fault_mutex_table[hash]);
  
--	if [ $UID != 0 ]; then
-+	if [ "$(id -u)" -ne 0 ]; then
- 		echo $msg must be run as root >&2
- 		exit $ksft_skip
- 	fi
+-			unmap_ref_private(mm, vma, old_folio, vmf->address);
++			unmap_ref_private(vma, old_folio, vmf->address);
+ 
+ 			mutex_lock(&hugetlb_fault_mutex_table[hash]);
+ 			hugetlb_vma_lock_read(vma);
 _
 
-Patches currently in -mm which might be from chihsheng@google.com are
+Patches currently in -mm which might be from lienze@kylinos.cn are
 
+docs-mm-damon-design-replace-same-to-with-same-as.patch
+selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
+mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch
 
