@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836991;
-	b=ggYGKDdcuAWbOtCHqnG1W5Vw9XmbajEguqzi3TU0Zli2gREIxXZjkYWokaEOvz4T/5QT
-	 29S3Mi6kbbnMbhD99NMSagRIqi6KDWcVG3GHHJE9ZHpfUlJvPYJnRhyeqCGf0Fvp8D26n
-	 wDkkWQdXisUKybRH4Ju1AhT7HempCupzaH5OPZk6PPAR1haTYBYZ9yM6iDWyqn9zj0maT
-	 9e8jZ6NlYi1ujcY75SlMj2GfBivnDOwb3qvPAlIdnkE5dIqJJQJAerZAnipb8BKYpCxta
-	 k4CSVXQs6g2iaddR3UnBRFGs37RtMkhH4W1xlbuTsRDJ3OAidpAZTcypsjcDlAJfuAQ==
+	t=1796836993;
+	b=VSks0QyanedgjCsOI7i96kjLKtF65pMlkvgo82czCjUW4OccfeJu1jUu0wxpj1W8CBH5
+	 zqmyD17b81d1HSURuKtQvWfHWjFeKY0orc6VYWH4pAvBl/qofPDWCHIWRedFjwIOoxMH+
+	 fulh65UIUCw8xakhIGwpM+ElPRBJpJ49UYwN5U6d9R52ufcpUiHWrL4EdvR4K8grISvGM
+	 PprOWSFjg59zZ/h6VmnBuTShVCMChW+3pR19DMwwWDywV7BlYzmeaK5ENWUb1igvhxNaM
+	 WS04NFVWQ+0muD/zfDJCdqLjuZHnKlSCZo37I0AJnxM+TmlD8xQQF7Nuzl3L4I30DVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836993;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=B77G+7zSpUb8CZ04byzkGH/GN0x69hHGEgQB3glBDug=;
-	b=Y5W/OB6+aa/Ftf3nGhNvhuW2YesbV2bLZHDfcO1ZBrr4kTtVVi40p5BwmNsYskStCmps
-	 Ex4kPfsQd1hOQ5u9xjPkFcK6usVh0AFAWaG4h/m+86jgDsgU52N+vOTiwEDNTqdY1IeJ8
-	 awlC7xWxk3A9tu6FZ5if69CwT4L2rJOsaJDd82DPzkoXLuGj0SiDYPWhTbobpgFOQSJYk
-	 ZSHxIPsI9BKaRBABi4UtQlfGB+MKynP1IueeJXLejg3Vp6ycrQZRlaIPbj1Zb+TLqg5SB
-	 REVeQJYGvDRQMBk/xGl9zKpcw5j4HOT+CCzwf2DumUA4jjX4WGFZNfS9c+N/Dco2tVA==
+	bh=Zp48GtRhDoP8Ne5K1rAWpquWxgVWOP9vljtbfpL3K/w=;
+	b=DmKxbFmSDU1B+rJVEivmva2U6EyizRrts+SpWpJKQHP8qIpp2xKYccKVmL93glCOD4t1
+	 g2M+ogrm2X0PbpwSixbeyEOhhIIUm+LWxitOwaiEJSO/GmVrnqB7JyhsYNlYPuXDe9NJv
+	 k8OPY/i0uo/GOvEr92ZQiwP88HEG/wMiHrBwDbTSXDV9hoHEB/hC0DIFTNZGF+VYd01fE
+	 Ec8uwYGpqtCl38gmjnrXJPgJJNlirDT5QLai2MHJPROTWlt9REbrOgAYBi49f8K8U85HA
+	 71eETFYPLLbLKK6L8uI2KPuNwzQiDoYmOEHBN6Vb5xmyeTEsKMMfIUifvgCdxeLX4UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=B+j5Rlqx;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jYsMmHfD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6130606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429FE606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=B+j5Rlqx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7115D1F0092B;
-	Wed,  9 Dec 2026 17:23:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jYsMmHfD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50A31F0092B;
+	Wed,  9 Dec 2026 17:23:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836991;
-	bh=B77G+7zSpUb8CZ04byzkGH/GN0x69hHGEgQB3glBDug=;
+	d=linux-foundation.org; s=korg; t=1796836992;
+	bh=Zp48GtRhDoP8Ne5K1rAWpquWxgVWOP9vljtbfpL3K/w=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=B+j5RlqxXGhEjS4BeibJWPFc/kTuARg8E5HcXnlrwJNHD7diVAbtyiOkElbrGTXs/
-	 6xuxET5A0ndQenz8AqWTeLQu86zzmbN2CZXlerDAD2ltYBKik/Mk4zxYgcXl/wejil
-	 fYNS3Q+wejIwWOb+z4imZjVNBVAij6GtokmaJJIg=
-Date: Wed, 09 Dec 2026 09:23:11 -0800
-To: mm-commits@vger.kernel.org,rdunlap@infradead.org,
-	akpm@linux-foundation.org,gubin@cmss.chinamobile.com
+	b=jYsMmHfDCo/7NqNpYsgOqTCvAmNBrzqnYKVA6AJPHADbW3SjYBOOnBC25PQkBtkfZ
+	 a97PRcsG1TKt3H6o3HvPNaGiISfcO78AO70pgHPXmIm8GlmW699vTdGFmSyrbd8owm
+	 zNHd9NwPK7ToJv9S66AJZeO+E1KNJjWGvdHnpwLs=
+Date: Wed, 09 Dec 2026 09:23:12 -0800
+To: mm-commits@vger.kernel.org,mporter@kernel.crashing.org,
+	james010kim@gmail.com,error27@gmail.com,alex.bou9@gmail.com,
+	akpm@linux-foundation.org,Frank.Li@nxp.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261104064839.1790-1-gubin@cmss.chinamobile.com>
-References: <20261104064839.1790-1-gubin@cmss.chinamobile.com>
-Subject: [merged mm-nonmm-stable] tools-laptop-dslm-fix-inverted-open-error-check.patch removed from -mm tree
-Message-Id: <20261209172311.7115D1F0092B@smtp.kernel.org>
+In-Reply-To: <20261103143759.1168880-1-Frank.Li@oss.nxp.com>
+References: <20261103143759.1168880-1-Frank.Li@oss.nxp.com>
+Subject: [merged mm-nonmm-stable] rapidio-use-dmaengine_desc_set_callback.patch removed from -mm tree
+Message-Id: <20261209172312.C50A31F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,60 +56,51 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: tools/laptop/dslm: fix inverted open() error check
+     Subject: rapidio: use dmaengine_desc_set_callback()
 has been removed from the -mm tree.  Its filename was
-     tools-laptop-dslm-fix-inverted-open-error-check.patch
+     rapidio-use-dmaengine_desc_set_callback.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Gu Bin <gubin@cmss.chinamobile.com>
-Subject: tools/laptop/dslm: fix inverted open() error check
-Date: Wed,  4 Nov 2026 14:48:37 +0800
+From: Frank Li <Frank.Li@nxp.com>
+Subject: rapidio: use dmaengine_desc_set_callback()
+Date: Tue,  3 Nov 2026 09:37:56 -0500
 
-open() returns -1 on failure and a non-negative fd on success, but the
-check
+Replace open-coded assignments to callback and callback_param fields of
+struct dma_async_tx_descriptor with calls to the
+dmaengine_desc_set_callback() helper in rio_mport_cdev driver.
 
-	if (!(fd = open(disk, O_RDONLY|O_NONBLOCK)))
+No functional change intended. Prepare to make struct
+dma_async_tx_descriptor private to the DMA engine.
 
-treats only fd == 0 as an error, which is wrong in both directions:
-
-  - on a real failure (fd == -1) the condition is false, so the
-    program continues with fd = -1: measure() runs check_powermode()
-    on the invalid fd, ioctl() fails with EBADF, and the tool reports
-    the drive state as "unknown" instead of printing the intended
-    "Can't open" message.
-  - when open() succeeds and returns fd 0 (e.g. stdin was closed, so
-    the lowest free descriptor is 0), the condition is true and the
-    tool wrongly prints "Can't open" and exits.
-
-Test with fd < 0 instead, which handles both cases correctly.
-
-Link: https://patch.msgid.link/20261104064839.1790-1-gubin@cmss.chinamobile.com
-Fixes: d49129accc21 ("Documentation/laptop/: split txt and source files")
-Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261103143759.1168880-1-Frank.Li@oss.nxp.com
+Signed-off-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Matt Porter <mporter@kernel.crashing.org>
+Cc: Alexandre Bounine <alex.bou9@gmail.com>
+Cc: James Kim <james010kim@gmail.com>
+Cc: Dan Carpenter <error27@gmail.com>
 
- tools/laptop/dslm/dslm.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/rapidio/devices/rio_mport_cdev.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/tools/laptop/dslm/dslm.c~tools-laptop-dslm-fix-inverted-open-error-check
-+++ a/tools/laptop/dslm/dslm.c
-@@ -144,7 +144,8 @@ int main(int argc, char **argv)
-     } else
- 	usage();
+--- a/drivers/rapidio/devices/rio_mport_cdev.c~rapidio-use-dmaengine_desc_set_callback
++++ a/drivers/rapidio/devices/rio_mport_cdev.c
+@@ -717,8 +717,7 @@ static int do_dma_request(struct mport_d
+ 		goto err_out;
+ 	}
  
--    if (!(fd = open(disk, O_RDONLY|O_NONBLOCK))) {
-+    fd = open(disk, O_RDONLY|O_NONBLOCK);
-+    if (fd < 0) {
- 	printf("Can't open %s, because: %s\n", disk, strerror(errno));
- 	exit(-1);
-     }
+-	tx->callback = dma_xfer_callback;
+-	tx->callback_param = req;
++	dmaengine_desc_set_callback(tx, dma_xfer_callback, NULL, req);
+ 
+ 	req->status = DMA_IN_PROGRESS;
+ 	kref_get(&req->refcount);
 _
 
-Patches currently in -mm which might be from gubin@cmss.chinamobile.com are
+Patches currently in -mm which might be from Frank.Li@nxp.com are
 
 
