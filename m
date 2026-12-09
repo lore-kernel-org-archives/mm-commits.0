@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795095;
-	b=kJoZW+kNXcmW/G7N8y9XS2Xj7/hZLqT6nDq4gt6Bw/r9Th3CQnYwrB9i97ibGvYARbDV
-	 JpQrROVjHYDB8uegJm0GRzGREX0izVjc2fS0nwDXfKT1pIAMFznfF2fPZLl8y1McWKcnS
-	 m+YIGad8k/GCQlVhnXLW9xlegzVHHyhxd1yNZbkbPUjyDOzNX5LY9lycIhjwhTDpEAo4w
-	 EpWo0GgzzLdME/LFKdE7YrZ9qR1yoZ2WtIxBJ4TrRPBoztVGe34dNzR2s3dAFkJFmrsR3
-	 ZRXvMECTS0vaqGvKDnj5qm8ovh8I9iERCeS/oGoUqrlej0ZmS9JFABrMr0qEcMZpo5Q==
+	t=1796795097;
+	b=tsS1Q3ZuEWAVUbdzaEL/Jy0ar+/hV6Yd1qc3LrLq5y2KC1zZPnQ+amNCVdet4BVL9149
+	 HQjqYyiqz+m+j5pnfxvbWYUL0tVhqa21cwgdOFgczkJKVSaJBNPfiocWSNnH34qPDDf5A
+	 koOPJhmI3umSXZxncSbv5xrMcXeOjVkW4/kwUR+57V+LzdEHdcavF6bQvMQ+AZy6HaGTK
+	 9wzfKC8R5tsJAGp24VWlT/wJd3JfY3ft0+KNzP2WM22eU7LMw/qIqYZK/xYWIqNVpst4H
+	 An9rncHCX5LiNJAs+hN04ErfF74Vg/Wkx5w7I9lhc7mzL5OhKjqHUr+adv+jgHuNWKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795097;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7zSH7D5JybPj1YdPRdnTIjIDfD/ah6Yy8EICT1nUEl8=;
-	b=ABXVEIzoF2KdGdZ27B8Z6G1cPahr5NBHj2wg+qVAHesBvhUM/P7YaC28SevxTE1/1jE0
-	 UQwGI934Eb7/i2w8xjkWOkGRSZK6lr50j3kNtdju1Caw9qyLE0Bge4xPqizQSMT6d7Pf7
-	 8HNWyiBQnc2UX6oEeinCl8TOq6jakK4dRe4I2cBndwKLqxvLYCBwe3g9ZUfQY9byLiSYe
-	 PYun/xCL0075sJfEot0M2bXAwn+2wSSSu+4DlYRAXcetGHnojQGK1NgRLNRYsygSJn136
-	 micu2eAyjaymeU+meLby9K27HkT8aTobnGoi6gTVRE5xB470lwIoy9W1dSPIET4LG2A==
+	bh=dtsSBLdw5xOsP6LQPpERBM0Xa/OYEeUdMaFARmd/1hQ=;
+	b=xQd/NRRZ7yhKF3+7FzS5owzvL91DzMtw9x7CSryTjggmdW0olDo5VY2sKK0lXxBfVXO1
+	 2xcJQ08FlZ5KemVhdvJZMIIAhmkcItdpDVK8XGlpve0kdjbnGWrrLsOaPYbJZIee99gUM
+	 SGA+OPaD4QVHLZyTpjxEr32klppgehHs3ATGARRR9XTP/zmzCuwGf9Z3kPJRRcnP5vptV
+	 MUl+y7VStkQEDFX+MyVVB5sD9UBe3zmDwxNyacjAHVGyV724Ab0o1EWqE4x5nx/kA/iNt
+	 WATkWx3xSBiA0uk/f9NgS78d5T36g/mSpBs6j6G+Q3CFuPVDmnexzOD/+Jy5n/tLe0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=K2oYb9rG;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MwMrrIjI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FB9606A334
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B31606A33B
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=K2oYb9rG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF06B1F0092B;
-	Wed,  9 Dec 2026 05:44:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MwMrrIjI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E1B1F00936;
+	Wed,  9 Dec 2026 05:44:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795094;
-	bh=7zSH7D5JybPj1YdPRdnTIjIDfD/ah6Yy8EICT1nUEl8=;
+	d=linux-foundation.org; s=korg; t=1796795097;
+	bh=dtsSBLdw5xOsP6LQPpERBM0Xa/OYEeUdMaFARmd/1hQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=K2oYb9rGcVTOqDI6cHWkuCKvacBjrwRcLtLRLvpJ4RJp93h1fAvkYh66ZqHWHUWNH
-	 cgymaRHNefA3XVq+3xZ5GFbAxUbBZzL1it2D/cxAXOZpx3h7xJiLG3N/b5fJnN/iT1
-	 J7OdoUkT3MLUtSYI6HdFboNnkHA4g1uoJ9OTM60o=
-Date: Tue, 08 Dec 2026 21:44:54 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,usama.anjum@arm.com,
-	tglx@kernel.org,surenb@google.com,shuah@kernel.org,rppt@kernel.org,
-	mhocko@suse.com,ljs@kernel.org,lihongfu@kylinos.cn,liam@infradead.org,
-	kevin.brodsky@arm.com,joey.gouly@arm.com,david@kernel.org,
-	dave.hansen@linux.intel.com,clopez@suse.de,akpm@linux-foundation.org
+	b=MwMrrIjIfArNXhIF6dWYl/LznRVivpOcnPwjNLhD+XFpzi2aLs06l5amlzSTIF/8g
+	 3XDK33AGxSfDkDhjhDiBEMykNyehOVZAGOxJvJLJJrPTipameSAQS8VEgIh5Nrbgeg
+	 zt4WljTrMw5g3TTw/E6c+n+Gzq7S3l3fH9R+rHng=
+Date: Tue, 08 Dec 2026 21:44:56 -0800
+To: mm-commits@vger.kernel.org,sshegde@linux.ibm.com,rppt@kernel.org,
+	ritesh.list@gmail.com,qi.zheng@linux.dev,osalvador@suse.de,
+	osalvador@kernel.org,npiggin@gmail.com,mpe@ellerman.id.au,
+	maddy@linux.ibm.com,lance.yang@linux.dev,kernel@xen0n.name,david@kernel.org,
+	chleroy@kernel.org,chenhuacai@kernel.org,songmuchun@bytedance.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261106164639.2959195-1-clopez@suse.de>
-References: <20261106164639.2959195-1-clopez@suse.de>
-Subject: [merged mm-stable] selftests-mm-pkeys-wait-for-the-child-in-become_child.patch removed from -mm tree
-Message-Id: <20261209054454.BF06B1F0092B@smtp.kernel.org>
+In-Reply-To: <20261107043122.25650-3-songmuchun@bytedance.com>
+References: <20261107043122.25650-3-songmuchun@bytedance.com>
+Subject: [merged mm-stable] powerpc-mm-drop-powerpc-vmemmap_can_optimize.patch removed from -mm tree
+Message-Id: <20261209054457.31E1B1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,99 +59,185 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: pkeys: wait for the child in become_child()
+     Subject: powerpc/mm: drop powerpc vmemmap_can_optimize()
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-pkeys-wait-for-the-child-in-become_child.patch
+     powerpc-mm-drop-powerpc-vmemmap_can_optimize.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Carlos López <clopez@suse.de>
-Subject: selftests/mm: pkeys: wait for the child in become_child()
-Date: Fri,  6 Nov 2026 17:46:39 +0100
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: powerpc/mm: drop powerpc vmemmap_can_optimize()
+Date: Sat, 07 Nov 2026 12:31:19 +0800
 
-become_child() forks during test_pkey_alloc_exhaust() and has the parent
-exit, so that the remaining tests run in the child.  However, the test
-runner only waits for the original process, so it sees the test finish
-early with a success status while the remaining tests keep running in the
-background.  Failures after the first fork are thus not reported in the
-exit status, and the remaining tests overlap with the next selftest.
+Whether the optimized mapping can be used is now decided in the
+architecture-specific vmemmap_populate() path. When PowerPC has to fall
+back, such as on Hash MMU, it can disable optimization for the populated
+vmemmap range there.
 
-Fix this by waiting for the child in the parent and exiting with its
-status.  A previous fix avoided waiting, arguing that the parents would
-keep holding their resources [1].  Particularly, the parent keeps the
-hugetlb reservation of its test memory, so the child runs out of hugetlb
-pages after a few iterations.  Avoid this by freeing the test memory
-before waiting.
+Add section_vmemmap_optimization_disable() to centralize this fallback,
+use it in the Hash MMU path, and drop the radix-specific
+vmemmap_can_optimize() override.
 
-Link: https://patch.msgid.link/20261106164639.2959195-1-clopez@suse.de
-Link: https://lore.kernel.org/all/20240419115027.3848958-1-usama.anjum@collabora.com [1]
-Fixes: e1812933b17b ("x86/selftests/pkeys: Fork() to check for state being preserved")
-Signed-off-by: Carlos López <clopez@suse.de>
+Link: https://patch.msgid.link/20261107043122.25650-3-songmuchun@bytedance.com
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
-Tested-by: Hongfu Li <lihongfu@kylinos.cn>
-Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
-Cc: Muhammad Usama Anjum <usama.anjum@arm.com>
-Cc: Joey Gouly <joey.gouly@arm.com>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: WANG Xuerui <kernel@xen0n.name>
 
- tools/testing/selftests/mm/protection_keys.c |   16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ arch/powerpc/include/asm/book3s/64/radix.h |    5 -----
+ arch/powerpc/mm/book3s64/radix_pgtable.c   |   10 ----------
+ arch/powerpc/mm/init_64.c                  |    2 ++
+ include/linux/vmemmap-optimization.h       |    6 ++++++
+ mm/sparse-vmemmap.c                        |   17 +++++++++++++++++
+ 5 files changed, 25 insertions(+), 15 deletions(-)
 
---- a/tools/testing/selftests/mm/protection_keys.c~selftests-mm-pkeys-wait-for-the-child-in-become_child
-+++ a/tools/testing/selftests/mm/protection_keys.c
-@@ -1009,9 +1009,10 @@ static void test_pkey_syscalls_bad_args(
- 	pkey_assert(err);
+--- a/arch/powerpc/include/asm/book3s/64/radix.h~powerpc-mm-drop-powerpc-vmemmap_can_optimize
++++ a/arch/powerpc/include/asm/book3s/64/radix.h
+@@ -351,10 +351,5 @@ int radix__create_section_mapping(unsign
+ 				  int nid, pgprot_t prot);
+ int radix__remove_section_mapping(unsigned long start, unsigned long end);
+ #endif /* CONFIG_MEMORY_HOTPLUG */
+-
+-#ifdef CONFIG_ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
+-#define vmemmap_can_optimize vmemmap_can_optimize
+-bool vmemmap_can_optimize(struct vmem_altmap *altmap, struct dev_pagemap *pgmap);
+-#endif
+ #endif /* __ASSEMBLER__ */
+ #endif
+--- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-drop-powerpc-vmemmap_can_optimize
++++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
+@@ -978,16 +978,6 @@ int __meminit radix__vmemmap_create_mapp
+ 	return 0;
  }
  
--static void become_child(void)
-+static void become_child(int *ptr)
+-#ifdef CONFIG_ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
+-bool vmemmap_can_optimize(struct vmem_altmap *altmap, struct dev_pagemap *pgmap)
+-{
+-	if (radix_enabled())
+-		return __vmemmap_can_optimize(altmap, pgmap);
+-
+-	return false;
+-}
+-#endif
+-
+ int __meminit vmemmap_check_pmd(pmd_t *pmdp, int node,
+ 				unsigned long addr, unsigned long next)
  {
- 	pid_t forkret;
-+	int status;
+--- a/arch/powerpc/mm/init_64.c~powerpc-mm-drop-powerpc-vmemmap_can_optimize
++++ a/arch/powerpc/mm/init_64.c
+@@ -24,6 +24,7 @@
+ #include <linux/types.h>
+ #include <linux/mman.h>
+ #include <linux/mm.h>
++#include <linux/vmemmap-optimization.h>
+ #include <linux/swap.h>
+ #include <linux/stddef.h>
+ #include <linux/vmalloc.h>
+@@ -281,6 +282,7 @@ int __meminit vmemmap_populate(unsigned
+ 	if (radix_enabled())
+ 		return radix__vmemmap_populate(start, end, node, altmap);
+ #endif
++	section_vmemmap_optimization_disable(start, end);
  
- 	forkret = fork();
- 	pkey_assert(forkret >= 0);
-@@ -1021,7 +1022,16 @@ static void become_child(void)
- 		/* in the child */
- 		return;
- 	}
--	_exit(0);
-+
-+	/*
-+	 * Wait for the child to finish the tests and pass on its result.
-+	 * Free the test memory first, as it may reserve pages from the
-+	 * small hugetlb pool that the child needs.
-+	 */
-+	free_pkey_malloc(ptr);
-+	if (waitpid(forkret, &status, 0) != forkret || !WIFEXITED(status))
-+		_exit(KSFT_FAIL);
-+	_exit(WEXITSTATUS(status));
+ 	return __vmemmap_populate(start, end, node, altmap);
+ }
+--- a/include/linux/vmemmap-optimization.h~powerpc-mm-drop-powerpc-vmemmap_can_optimize
++++ a/include/linux/vmemmap-optimization.h
+@@ -63,6 +63,7 @@ static inline unsigned int pfn_to_sectio
  }
  
- /* Assumes that all pkeys other than 'pkey' are unallocated */
-@@ -1060,7 +1070,7 @@ static void test_pkey_alloc_exhaust(int
- 		 * preserved across fork().
- 		 */
- 		if (i == NR_PKEYS*2)
--			become_child();
-+			become_child(ptr);
- 	}
+ struct page *vmemmap_shared_tail_page(unsigned int order, struct zone *zone);
++void section_vmemmap_optimization_disable(unsigned long start, unsigned long end);
+ #else
+ static inline unsigned int section_compound_order(const struct mem_section *section)
+ {
+@@ -79,6 +80,11 @@ static inline void section_set_compound_
+ {
+ }
  
- 	dprintf3("%s()::%d\n", __func__, __LINE__);
++static inline void section_vmemmap_optimization_disable(unsigned long start,
++		unsigned long end)
++{
++}
++
+ static inline unsigned int pfn_to_section_compound_order(unsigned long pfn)
+ {
+ 	return 0;
+--- a/mm/sparse-vmemmap.c~powerpc-mm-drop-powerpc-vmemmap_can_optimize
++++ a/mm/sparse-vmemmap.c
+@@ -232,6 +232,23 @@ struct page __ref *vmemmap_shared_tail_p
+ 
+ 	return page;
+ }
++
++void __meminit section_vmemmap_optimization_disable(unsigned long start,
++		unsigned long end)
++{
++	unsigned long pfn = page_to_pfn((struct page *)start);
++	unsigned long nr_pages = (end - start) / sizeof(struct page);
++	struct mem_section *section = __pfn_to_section(pfn);
++
++	if (nr_pages < PAGES_PER_SECTION) {
++		VM_WARN_ON_ONCE(section_vmemmap_optimizable(section));
++		return;
++	}
++
++	VM_WARN_ON_ONCE(!IS_ALIGNED(pfn, PAGES_PER_SECTION));
++	VM_WARN_ON_ONCE(nr_pages != PAGES_PER_SECTION);
++	section_set_compound_order(section, 0);
++}
+ #endif
+ 
+ static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
 _
 
-Patches currently in -mm which might be from clopez@suse.de are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
+mm-hugetlb_vmemmap-fix-hwpoison-state-races-during-optimization.patch
+mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race.patch
+mm-hugetlb_vmemmap-fix-deadlock-during-pmd-split.patch
+mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure.patch
+mm-mm_init-verify-zones-for-template-initialized-pages.patch
+mm-mm_init-factor-out-common-struct-page-initialization.patch
+mm-mm_init-simplify-zone-device-page-initialization.patch
+mm-mm_init-factor-out-compound-page-initialization.patch
+mm-hugetlb-drop-boot-time-hvo-handling-for-gigantic-folios.patch
+mm-hugetlb-initialize-all-struct-pages-for-bootmem-hugepages.patch
+mm-hugetlb-use-common-compound-page-initialization-helper.patch
+mm-mm_init-make-__init_single_page-static.patch
+mm-cma-centralize-cma-pageblock-initialization.patch
+mm-cma-localize-init_cma_pageblock-to-cmac.patch
+mm-mm_init-move-pageblock-migratetype-init-to-memmap-helpers.patch
+kmsan-encapsulate-per-page-metadata-access.patch
+mm-page_ext-fix-client-data-alignment.patch
+mm-page_ext-always-use-vmalloc-for-section-page-extensions.patch
+mm-page_ext-use-common-allocation-and-initialization-entry-points.patch
+mm-page_ext-allocate-page-extensions-early-for-sparsemem.patch
+mm-page_ext-inline-unchecked-page-extension-lookup.patch
+kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization.patch
+mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
+mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
+mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
+mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
+mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
+mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
+mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
+mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
+xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
+mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
+mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
 
