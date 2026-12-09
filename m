@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795013;
-	b=hy/T1/OfwDX98ac5AtxXvQ5SBnVvbJG9qUCAtX38487+Rb8IvgmEh24WlohiyXtORoZn
-	 hvmOiYSvvqk5yKGUrxv7CRWtq5lE2FmxUcoNQVwSZNzFEa95pbTQ+WDyU2PBMAnJkbwxK
-	 g27RZ5TvqdpO4ixOuZaryXCFZoMqXUuYG4Hm5ys1X2WBu6mMWhnmdY1oNsosh6zFs0dIe
-	 WzvXZMs4YJehmBtBiVEQZaDyHr7vTX7PD28PqIagzUZtqXfb0RwCtJ00OxAthYXg9TXQn
-	 MYMX2ncRu9ShixcdgTTmX7idrSRJnH+WId6PrYvLuOSDKG0+MwYrBtLzzNqczohIukA==
+	t=1796795014;
+	b=hCn3J22BIhD7K2Ex3yQ0I0lI0QJAMhkFJOYKMWd6zX7fYvEgJQmFiQceGLnmugApUTY4
+	 HETQ4OTjQzldLubIPLSURzVTodb3CNMpPiiJ+x5Al0SpwGmf6Thgk2lDNA6ejdYhzF6Ao
+	 Dsmn+Y0faq+qfny5kHF0jNIaoA6JSfgP4azoVyL5veJtB6cxTzYKDsfXtJqYMEwOL9E/R
+	 WgVSIhC284igxkt0WDQaFG1xBan29+lfldzvcSf3eB+AeO7K0Nd7yfQjHiNZwNom9Ugl+
+	 yaCHaXl/KMNPyiSVjlDFXZiLADG+Y4uCCEPGi366kj6P4Fod3iV8aZ/VZGsKuOOhfNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795014;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=KJ7d6fadJcgmVwy7kwT5aJ5IBO+EKTquCUD0/cS4cMo=;
-	b=cQ5hG9K+S0uUgokYBB6WiVoQtsSmA0CHBoSAxtsRy7V3OLsN9pmYl/AeoO+wwcU6PGDF
-	 TviSbJ7lQMvrdOb1Slq+LbhMUS6b1nr7SEC/31UR991HeNQY9KjQ+VsuU83WQSNF0yNC1
-	 JCnSsCckrsPfAD6P2HzbLcnqmOVRES9uh/jpi+U3bpAwYgjLHzwguBoIfgd2K2pUjyqHR
-	 pmA6fa94Hp9dPxwiF04w/zm3xA7IzMQaOWmp9dnAgxO1QsWEt+u2rvWF6wu94GECz7ySw
-	 xZVE53GvLOQSqUpXHGdjV8enMsrsDetpVUbHoroNuFnJYF/yTy48VsMZorcwYf5xbpQ==
+	bh=3zacg9VN37UP0XBSRDfXxARo5eWPOZL8KkIpp5GJcbI=;
+	b=xKu/Fadperz8P0PHNL3M1+pi70KC0OGTnPPh5knYjH662qKhQ84zexpOjY74l9VWZ9Qe
+	 c0+7qo9LqAkzy0fPNSMRiSBQMCb8PfF+O5tsC7HoHRMgSJWFXHrBQD8GqyVHYmaLZpyDn
+	 NxpBGF8ZB40KoNP1S3nXoy+EiObrqA3sknjSXlOaELCe45i2/kDRtPdWI1ykkjpZyKcVr
+	 z8WqKVTDlmN4QRat6eYjtHIiLteERZ8WoTkubVwz6cr1vypj6WjBZCwAnPnpuLfbilITl
+	 L/tDwl81yHAHLG8HUdYXaKCpguw4zWBMolB2vnxTRU651V352rcDxVgHP7dq4HpOIDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NQZTtAAz;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EANcz41O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A39606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30EA606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NQZTtAAz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AB91F0092B;
-	Wed,  9 Dec 2026 05:43:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EANcz41O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A8DC1F0092B;
+	Wed,  9 Dec 2026 05:43:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795013;
-	bh=KJ7d6fadJcgmVwy7kwT5aJ5IBO+EKTquCUD0/cS4cMo=;
+	d=linux-foundation.org; s=korg; t=1796795014;
+	bh=3zacg9VN37UP0XBSRDfXxARo5eWPOZL8KkIpp5GJcbI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=NQZTtAAz2kqY5HMzsBQJIt1UuAmQ4cAa5ic+lVt/8u2iAnNYOiElz/8YdwJhU0uIP
-	 ZHJlfBGJVn13fl/n5Lx+Bvlhv0jhr+8fzy0QLVTnYUfYMoMi5JiR9RywDbwMegLFI0
-	 Q3R3Bc7qPmRtrSpG+q5nTevLniNhgbM3zljJjfXQ=
-Date: Tue, 08 Dec 2026 21:43:32 -0800
+	b=EANcz41OUodjL5cbCRLh5+O313s0znZVcZ2Sxe2vz/ntNtNovBD3z4fxkGATm7qwo
+	 c8fHn1lN4sZx7j4ZcLgv4YCQDHnqvAoRNC8Nqs0I3q8qPFWNc14gBfv6wRLe+NRtox
+	 QTgBycUIYqAGwtKr7i495vzjRz/9n3NdYU9z//uk=
+Date: Tue, 08 Dec 2026 21:43:34 -0800
 To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
-	vbabka@kernel.org,surenb@google.com,shakeel.butt@linux.dev,ryncsn@gmail.com,
-	rppt@kernel.org,roman.gushchin@linux.dev,qi.zheng@linux.dev,
+	vbabka@kernel.org,surenb@google.com,skhan@linuxfoundation.org,
+	shakeel.butt@linux.dev,ryncsn@gmail.com,rppt@kernel.org,
+	roman.gushchin@linux.dev,rdunlap@infradead.org,qi.zheng@linux.dev,
 	muchun.song@linux.dev,mhocko@suse.com,ljs@kernel.org,liam@infradead.org,
-	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,baohua@kernel.org,balbirs@nvidia.com,
-	axelrasmussen@google.com,tjmercier@google.com,akpm@linux-foundation.org
+	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,corbet@lwn.net,
+	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
+	balbirs@nvidia.com,axelrasmussen@google.com,tjmercier@google.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261028010611.3929937-2-tjmercier@google.com>
-References: <20261028010611.3929937-2-tjmercier@google.com>
-Subject: [merged mm-stable] mm-vmscan-remove-redundant-mem_cgroup_online-checks.patch removed from -mm tree
-Message-Id: <20261209054333.45AB91F0092B@smtp.kernel.org>
+In-Reply-To: <20261028010611.3929937-3-tjmercier@google.com>
+References: <20261028010611.3929937-3-tjmercier@google.com>
+Subject: [merged mm-stable] mm-mglru-stop-rotating-offlined-memcgs-to-the-old-generation.patch removed from -mm tree
+Message-Id: <20261209054334.6A8DC1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,71 +62,48 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmscan: remove redundant !mem_cgroup_online() checks
+     Subject: mm/mglru: stop rotating offlined memcgs to the old generation
 has been removed from the -mm tree.  Its filename was
-     mm-vmscan-remove-redundant-mem_cgroup_online-checks.patch
+     mm-mglru-stop-rotating-offlined-memcgs-to-the-old-generation.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "T.J. Mercier" <tjmercier@google.com>
-Subject: mm/vmscan: remove redundant !mem_cgroup_online() checks
-Date: Tue, 27 Oct 2026 18:06:05 -0700
+Subject: mm/mglru: stop rotating offlined memcgs to the old generation
+Date: Tue, 27 Oct 2026 18:06:06 -0700
 
-Patch series "mm/vmscan: remove obsolete offlined memcg reclaim handling".
-
-Since commit f1cf8d2f36dc ("mm: memcontrol: eliminate the problem of
-dying memory cgroup for LRU folios") and commit 0e0ac326c511 ("memcg:
-move LRU size accounting on reparenting instead of copying it"), LRU
-folios and their size accounting are reparented to the parent memcg
-before a memcg is offlined, leaving the offlined memcg's lruvec
-permanently empty.
-
-This series removes the remaining reclaim special-casing for offlined
-memcgs that assumed they could still hold LRU folios:
-    1. Remove redundant !mem_cgroup_online() checks in vmscan.c
-    2. Stop rotating offlined memcgs to the head of the old generation
-       (MEMCG_LRU_OLD) in MGLRU.
-
-
-This patch (of 2):
+lru_gen_offline_memcg() moves an offlining memcg to the head of the old
+generation of the memcg LRU (MEMCG_LRU_OLD), so that global reclaim
+visits it first and evicts the folios it left behind.
 
 Since commit f1cf8d2f36dc ("mm: memcontrol: eliminate the problem of
-dying memory cgroup for LRU folios") and commit 0e0ac326c511 ("memcg:
-move LRU size accounting on reparenting instead of copying it"),
-mem_cgroup_css_offline() reparents all LRU folios to the parent memcg
-and zeroes the child's lrugen->nr_pages and lru_zone_size before the
-memcg is offlined. Nothing can repopulate the offlined memcg's lruvec
-afterwards. A folio that is off the LRU during reparenting looks up its
-lruvec through its objcg, which now points to the parent so it is put
-back on the parent's LRU.
+dying memory cgroup for LRU folios"), those folios are reparented to the
+parent before lru_gen_offline_memcg() runs, and nothing can be added
+back to the offlined memcg's lruvec afterwards. Putting an empty
+offlined memcg at the head of the old generation no longer serves any
+purpose and only delays reclaim from the memcgs that still have memory
+due to additional shrink_many() iteration.
 
-As a result, lruvec_lru_size() and lruvec_evictable_size() are always 0
-when !mem_cgroup_online(memcg) is true, making the offlined memcg special
-cases in get_scan_count(), lruvec_is_sizable(), and shrink_one() dead
-code. Remove them.
+Remove lru_gen_offline_memcg(), so that an offlined memcg is rotated
+like any other memcg below the reclaimable size threshold until
+lru_gen_release_memcg() takes it off the memcg LRU. MEMCG_LRU_OLD has no
+other user, so remove the op and update the memcg LRU comment as well.
 
-With the get_nr_to_scan() special case removed, an offlined memcg that
-still has stale effective protection now has
-apply_proportional_protection() applied like get_scan_count() does, so
-the MGLRU and traditional LRU behavior is now the same.
-
-Link: https://lore.kernel.org/20261028010611.3929937-1-tjmercier@google.com
-Link: https://patch.msgid.link/20261028010611.3929937-2-tjmercier@google.com
+Link: https://patch.msgid.link/20261028010611.3929937-3-tjmercier@google.com
 Signed-off-by: T.J. Mercier <tjmercier@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Barry Song <baohua@kernel.org>
 Reviewed-by: Kairui Song <kasong@tencent.com>
 Acked-by: Balbir Singh <balbirs@nvidia.com>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Axel Rasmussen <axelrasmussen@google.com>
 Cc: Yuanchu Xie <yuanchu@google.com>
 Cc: Wei Xu <weixugc@google.com>
 Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
@@ -132,105 +111,139 @@ Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Michal Hocko <mhocko@suse.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Kairui Song <ryncsn@gmail.com>
 
- include/linux/mmzone.h |    8 ++++----
- mm/vmscan.c            |   28 +++++-----------------------
- 2 files changed, 9 insertions(+), 27 deletions(-)
+ Documentation/mm/multigen_lru.rst |    4 +---
+ include/linux/mmzone.h            |   14 +++-----------
+ mm/memcontrol.c                   |    1 -
+ mm/vmscan.c                       |   20 +-------------------
+ 4 files changed, 5 insertions(+), 34 deletions(-)
 
---- a/include/linux/mmzone.h~mm-vmscan-remove-redundant-mem_cgroup_online-checks
+--- a/Documentation/mm/multigen_lru.rst~mm-mglru-stop-rotating-offlined-memcgs-to-the-old-generation
++++ a/Documentation/mm/multigen_lru.rst
+@@ -234,9 +234,7 @@ the active/inactive LRU (of folios):
+ 1. It has the young and the old (generations), i.e., the counterparts
+    to the active and the inactive;
+ 2. The increment of ``max_seq`` triggers promotion, i.e., the
+-   counterpart to activation;
+-3. Other events trigger similar operations, e.g., offlining an memcg
+-   triggers demotion, i.e., the counterpart to deactivation.
++   counterpart to activation.
+ 
+ In terms of global reclaim, it has two distinct features:
+ 
+--- a/include/linux/mmzone.h~mm-mglru-stop-rotating-offlined-memcgs-to-the-old-generation
 +++ a/include/linux/mmzone.h
-@@ -638,10 +638,10 @@ struct lru_gen_mm_walk {
-  * The events that trigger the above operations are:
-  * 1. The first attempt to reclaim a memcg below low, which triggers
-  *    MEMCG_LRU_TAIL;
-- * 2. The first attempt to reclaim a memcg offlined or below reclaimable size
-- *    threshold, which triggers MEMCG_LRU_TAIL;
-- * 3. The second attempt to reclaim a memcg offlined or below reclaimable size
-- *    threshold, which triggers MEMCG_LRU_YOUNG;
-+ * 2. The first attempt to reclaim a memcg below reclaimable size threshold,
-+ *    which triggers MEMCG_LRU_TAIL;
-+ * 3. The second attempt to reclaim a memcg below reclaimable size threshold,
-+ *    which triggers MEMCG_LRU_YOUNG;
+@@ -626,12 +626,10 @@ struct lru_gen_mm_walk {
+  * per-node memcg generation counter, whose reminder (mod MEMCG_NR_GENS) indexes
+  * the old generation, is incremented when all its bins become empty.
+  *
+- * There are three operations:
++ * There are two operations:
+  * 1. MEMCG_LRU_TAIL, which moves a memcg to the tail of a random bin in its
+  *    current generation (old or young) and updates its "seg" to "tail";
+- * 2. MEMCG_LRU_OLD, which moves a memcg to the head of a random bin in the old
+- *    generation, updates its "gen" to "old" and resets its "seg" to "default";
+- * 3. MEMCG_LRU_YOUNG, which moves a memcg to the tail of a random bin in the
++ * 2. MEMCG_LRU_YOUNG, which moves a memcg to the tail of a random bin in the
+  *    young generation, updates its "gen" to "young" and resets its "seg" to
+  *    "default".
+  *
+@@ -643,8 +641,7 @@ struct lru_gen_mm_walk {
+  * 3. The second attempt to reclaim a memcg below reclaimable size threshold,
+  *    which triggers MEMCG_LRU_YOUNG;
   * 4. Attempting to reclaim a memcg below min, which triggers MEMCG_LRU_YOUNG;
-  * 5. Finishing the aging on the eviction path, which triggers MEMCG_LRU_YOUNG;
-  * 6. Offlining a memcg, which triggers MEMCG_LRU_OLD.
---- a/mm/vmscan.c~mm-vmscan-remove-redundant-mem_cgroup_online-checks
-+++ a/mm/vmscan.c
-@@ -2755,13 +2755,6 @@ out:
- 		scan = apply_proportional_protection(memcg, sc, lruvec_size);
- 		scan >>= sc->priority;
- 
--		/*
--		 * If the cgroup's already been deleted, make sure to
--		 * scrape out the remaining cache.
--		 */
--		if (!scan && !mem_cgroup_online(memcg))
--			scan = min(lruvec_size, SWAP_CLUSTER_MAX);
--
- 		switch (scan_balance) {
- 		case SCAN_EQUAL:
- 			/* Scan lists relative to size */
-@@ -2770,14 +2763,8 @@ out:
- 			/*
- 			 * Scan types proportional to swappiness and
- 			 * their relative recent reclaim efficiency.
--			 * Make sure we don't miss the last page on
--			 * the offlined memory cgroups because of a
--			 * round-off error.
- 			 */
--			scan = mem_cgroup_online(memcg) ?
--			       div64_u64(scan * fraction[file], denominator) :
--			       DIV64_U64_ROUND_UP(scan * fraction[file],
--						  denominator);
-+			scan = div64_u64(scan * fraction[file], denominator);
- 			break;
- 		case SCAN_FILE:
- 		case SCAN_ANON:
-@@ -4336,12 +4323,11 @@ static bool lruvec_is_sizable(struct lru
+- * 5. Finishing the aging on the eviction path, which triggers MEMCG_LRU_YOUNG;
+- * 6. Offlining a memcg, which triggers MEMCG_LRU_OLD.
++ * 5. Finishing the aging on the eviction path, which triggers MEMCG_LRU_YOUNG.
+  *
+  * Notes:
+  * 1. Memcg LRU only applies to global reclaim, and the round-robin incrementing
+@@ -675,7 +672,6 @@ bool lru_gen_look_around(struct page_vma
+ void lru_gen_init_memcg(struct mem_cgroup *memcg);
+ void lru_gen_exit_memcg(struct mem_cgroup *memcg);
+ void lru_gen_online_memcg(struct mem_cgroup *memcg);
+-void lru_gen_offline_memcg(struct mem_cgroup *memcg);
+ void lru_gen_release_memcg(struct mem_cgroup *memcg);
+ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
+ bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
+@@ -709,10 +705,6 @@ static inline void lru_gen_online_memcg(
  {
- 	unsigned long total;
- 	int swappiness = get_swappiness(lruvec, sc);
--	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
- 
- 	total = lruvec_evictable_size(lruvec, swappiness);
- 
- 	/* whether the size is big enough to be helpful */
--	return mem_cgroup_online(memcg) ? (total >> sc->priority) : total;
-+	return total >> sc->priority;
  }
  
- static bool lruvec_is_reclaimable(struct lruvec *lruvec, struct scan_control *sc,
-@@ -5186,10 +5172,6 @@ static long get_nr_to_scan(struct lruvec
- 
- 	evictable = lruvec_evictable_size(lruvec, swappiness);
- 
--	/* try to scrape all its memory if this memcg was deleted */
--	if (!mem_cgroup_online(memcg))
--		return evictable;
+-static inline void lru_gen_offline_memcg(struct mem_cgroup *memcg)
+-{
+-}
 -
- 	nr_to_scan = apply_proportional_protection(memcg, sc, evictable);
- 	nr_to_scan >>= sc->priority;
- 
-@@ -5312,13 +5294,13 @@ static int shrink_one(struct lruvec *lru
- 
- 	flush_reclaim_state(sc);
- 
--	if (need_rotate && mem_cgroup_online(memcg))
-+	if (need_rotate)
- 		return MEMCG_LRU_YOUNG;
- 
--	if (!need_rotate && lruvec_is_sizable(lruvec, sc))
-+	if (lruvec_is_sizable(lruvec, sc))
- 		return 0;
- 
--	/* one retry if offlined or too small */
-+	/* one retry if too small */
- 	return READ_ONCE(lruvec->lrugen.seg) != MEMCG_LRU_TAIL ?
- 	       MEMCG_LRU_TAIL : MEMCG_LRU_YOUNG;
+ static inline void lru_gen_release_memcg(struct mem_cgroup *memcg)
+ {
  }
+--- a/mm/memcontrol.c~mm-mglru-stop-rotating-offlined-memcgs-to-the-old-generation
++++ a/mm/memcontrol.c
+@@ -4511,7 +4511,6 @@ static void mem_cgroup_css_offline(struc
+ 	memcg_reparent_objcgs(memcg);
+ 	reparent_shrinker_deferred(memcg);
+ 	wb_memcg_offline(memcg);
+-	lru_gen_offline_memcg(memcg);
+ 
+ 	drain_all_stock(memcg);
+ 
+--- a/mm/vmscan.c~mm-mglru-stop-rotating-offlined-memcgs-to-the-old-generation
++++ a/mm/vmscan.c
+@@ -4519,7 +4519,6 @@ bool lru_gen_look_around(struct page_vma
+ enum {
+ 	MEMCG_LRU_NOP,
+ 	MEMCG_LRU_TAIL,
+-	MEMCG_LRU_OLD,
+ 	MEMCG_LRU_YOUNG,
+ };
+ 
+@@ -4541,8 +4540,6 @@ static void lru_gen_rotate_memcg(struct
+ 	/* see the comment on MEMCG_NR_GENS */
+ 	if (op == MEMCG_LRU_TAIL)
+ 		seg = MEMCG_LRU_TAIL;
+-	else if (op == MEMCG_LRU_OLD)
+-		new = get_memcg_gen(pgdat->memcg_lru.seq);
+ 	else if (op == MEMCG_LRU_YOUNG)
+ 		new = get_memcg_gen(pgdat->memcg_lru.seq + 1);
+ 	else
+@@ -4552,11 +4549,7 @@ static void lru_gen_rotate_memcg(struct
+ 	WRITE_ONCE(lruvec->lrugen.gen, new);
+ 
+ 	hlist_nulls_del_rcu(&lruvec->lrugen.list);
+-
+-	if (op == MEMCG_LRU_OLD)
+-		hlist_nulls_add_head_rcu(&lruvec->lrugen.list, &pgdat->memcg_lru.fifo[new][bin]);
+-	else
+-		hlist_nulls_add_tail_rcu(&lruvec->lrugen.list, &pgdat->memcg_lru.fifo[new][bin]);
++	hlist_nulls_add_tail_rcu(&lruvec->lrugen.list, &pgdat->memcg_lru.fifo[new][bin]);
+ 
+ 	pgdat->memcg_lru.nr_memcgs[old]--;
+ 	pgdat->memcg_lru.nr_memcgs[new]++;
+@@ -4594,17 +4587,6 @@ void lru_gen_online_memcg(struct mem_cgr
+ 	}
+ }
+ 
+-void lru_gen_offline_memcg(struct mem_cgroup *memcg)
+-{
+-	int nid;
+-
+-	for_each_node(nid) {
+-		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+-
+-		lru_gen_rotate_memcg(lruvec, MEMCG_LRU_OLD);
+-	}
+-}
+-
+ void lru_gen_release_memcg(struct mem_cgroup *memcg)
+ {
+ 	int gen;
 _
 
 Patches currently in -mm which might be from tjmercier@google.com are
