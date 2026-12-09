@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794920;
-	b=QOCo1tbMWKv9Zj0k3GmNb/qvPMm7EvN418nA/AxssERTdRPnYvaJuabdvOYlZU055f1B
-	 0zGDdUb5wUDlPV33MR77zSYm8SzEIzK4I8hzHBn0ud0clQ2A05FQBQy1RYoQG83OAh/c4
-	 zc2PyFPAAYlSyUrX0sWGySXxMtrxjmOsaZ7qg2hovjc1q9Y0erO4c2+Tp1joIL4o7ap2G
-	 PWfYW8EAD0w7quBVpLwb67R0hzWAm7zDdRKEVz/QuHTxCrp51jWIJh9nIw9sh+14qlfOM
-	 VSp7rODTpPDyLhJ6cTwjQw1omiaH0XhHs1aWcWtvwvNjUnkIqowWVG+Yz1g5IA0/XuA==
+	t=1796794921;
+	b=ubL9SjxxdCIRB1yJI1IQ5HAf7mJXCQ0Dd0CgwN2PYDCyMyVyIZpA8FZrV3DYjGD2nr5y
+	 i/rzrbJQyRa1gbjOLRlT9AhfR/wIQaEthfDFDJzboz3G0nYkYCqOro2jsmt4woI2F0Ixm
+	 YIvF8tke+UhrQAkPV8KYElh618YkEoBGrUXVBan0VNjnHgh/+Q18npoqSTNxfARHofCYG
+	 zHFrhUXBeXY5TB7367n5Uv7SmuXcAwLywDxFD7Z9DPqX8IkJIXxQOFyc9VTMZB70VIPRu
+	 YSSB8nQwHQC2hPOG0tGPEP38vEw9d0T7HvAEjMOwWw/DCXFRSpxLtPoGq/s6o3Tv0cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794921;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=4Wp7EBXt9sArO/iP2sC/N56spJ1QEoF1QDbmsGR9MoE=;
-	b=neXxPaGUzOHLcz5a/wdPVO6EwTs/sBU+vhsaMPdk/6LJJJWgL4P4v1ZW6MmTUyU6q3Mu
-	 f/I0mOf+oOLySRDsvcfCD7Hc/nVgpXfnwsdXGrfqs+9FZR1ylaso4tBJZ1DbKvbcNuI0r
-	 M8SygvIbuoYEdaTFXJx3ePedh0GWuqVlrS87mKcRSrSJOFg8C460V80tGw0cIZtiU7ShN
-	 +LgH1QUZTPSCUrt7lsIauy6ZhjRQDyTRDNFv38K/gJ4e/SS3Zdrj62G4NX7YI9ozXQ6Jb
-	 kb1T83hBoorMOeDF3MQ6mHSHa1la9q92FwtgD606ihSdxzA/rAvDMjDsL3iANm0c70g==
+	bh=KHyrG1GOkYyz6DV0AQDtFpG0zo1MsrIWIe67L4kKF7o=;
+	b=G2Zt8cZxwL1VCl+5v8pIf3HmBZVe11AFrZYgriQAur2qqnJjrLzhf8ABre9LVKEpJ+RV
+	 X6dukWH1WDImsNL7mzukXh3YKl0qDsnWerhqzsD6Za83sIEZX7dNmqWxusnmuLT5aiGdt
+	 g1qSsyq7buBRze23psVuF4ehDxDpcL/nxkFIm+TMhedilWb4FMA0ToNHWugDq6AiErBRd
+	 xspazm65LokHCyzYHraX7WFiOruSKM5SgaDG0F5kCZwFTZzv08I/yz5nc7K1O9aEJ2U7L
+	 jJk0cuGLMjhu+gYM1taP8QL4HjGmcLaEAO0E3hDRHBp4vnwAdlMBcatAvzGoZxRGQog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=T7a368du;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=n4iCbNR8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76192606A320
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C69A1606A333
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=T7a368du
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0144F1F0092B;
-	Wed,  9 Dec 2026 05:41:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=n4iCbNR8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57BCC1F0092B;
+	Wed,  9 Dec 2026 05:42:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794920;
-	bh=4Wp7EBXt9sArO/iP2sC/N56spJ1QEoF1QDbmsGR9MoE=;
+	d=linux-foundation.org; s=korg; t=1796794921;
+	bh=KHyrG1GOkYyz6DV0AQDtFpG0zo1MsrIWIe67L4kKF7o=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=T7a368duvpuP+5Yuis6zy2x+d3q0o9jqAwO3JWVCWmDm/ulUwQZgJSQjnhJ+ctT1h
-	 aJ3yfPvumXOMlO8YNr+8GCBxZS2ZudD60aT+0yqeTwuUJljUsm1+cKdTQCyQKonP8s
-	 nyeDzmIvBQgRBfCTO9nw8yQHjV4VASlNS0qk4/Vs=
-Date: Tue, 08 Dec 2026 21:41:59 -0800
+	b=n4iCbNR8EdSpvX24rpzmPCwdVTWNzpenDlgHQJ0dm7VxXwZx2meS+ZjxEaSGfWCMW
+	 o+USsycVz6hfQH3gmGTlffS4jSvYeXbAcqao7BnEI8YH9eF9hP4j0PKSLn/D14QKbS
+	 g9WtEmMNkuuesVdouypVn8w/O9pL3/HkIb3+HlgE=
+Date: Tue, 08 Dec 2026 21:42:00 -0800
 To: mm-commits@vger.kernel.org,shakeel.butt@linux.dev,
 	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
 	hannes@cmpxchg.org,kuniyu@google.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261029194452.3189365-3-kuniyu@google.com>
-References: <20261029194452.3189365-3-kuniyu@google.com>
-Subject: [merged mm-stable] memcg-reduce-nesting-in-consume_stock-and-refill_stock.patch removed from -mm tree
-Message-Id: <20261209054200.0144F1F0092B@smtp.kernel.org>
+In-Reply-To: <20261029194452.3189365-4-kuniyu@google.com>
+References: <20261029194452.3189365-4-kuniyu@google.com>
+Subject: [merged mm-stable] memcg-annotate-slow-paths-in-consume_stock-and-refill_stock.patch removed from -mm tree
+Message-Id: <20261209054201.57BCC1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,24 +56,90 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: memcg: reduce nesting in consume_stock() and refill_stock()
+     Subject: memcg: annotate slow paths in consume_stock() and refill_stock()
 has been removed from the -mm tree.  Its filename was
-     memcg-reduce-nesting-in-consume_stock-and-refill_stock.patch
+     memcg-annotate-slow-paths-in-consume_stock-and-refill_stock.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Kuniyuki Iwashima <kuniyu@google.com>
-Subject: memcg: reduce nesting in consume_stock() and refill_stock()
-Date: Thu, 29 Oct 2026 19:44:13 +0000
+Subject: memcg: annotate slow paths in consume_stock() and refill_stock()
+Date: Thu, 29 Oct 2026 19:44:14 +0000
 
-A later patch adds more code to the most nested block in
-consume_stock() and refill_stock().
+In consume_stock() and refill_stock(), each per-CPU stock slot
+holds up to MEMCG_STOCK_HIGH (64) pages, so depleting a slot in
+consume_stock() (!stock_pages) or trimming a slot in refill_stock()
+(stock_pages > MEMCG_STOCK_HIGH) happens at most once per batch.
 
-Let's reduce the nesting to make the later change cleaner.
+Similarly, requests larger than MEMCG_CHARGE_BATCH, local_trylock()
+failure, and insufficient cached pages (stock_pages < nr_pages)
+are all slow paths.
 
-Link: https://patch.msgid.link/20261029194452.3189365-3-kuniyu@google.com
+Without unlikely() annotations (when building without FDO, or
+when an FDO profile does not cover a caller), Clang 23 treats
+these branches as likely and inlines css_put() in consume_stock()
+and memcg_uncharge() in refill_stock() right into the middle of
+the hot path.
+
+Consequently, the fast path has to jump over the inlined slow
+path and jump again to the function epilogue after local_unlock().
+
+Let's annotate the slow paths in consume_stock() and refill_stock()
+with unlikely() so that the compiler keeps css_put() and
+memcg_uncharge() out-of-line at the cold tail and lets local_unlock()
+and the function epilogue fall through on the fast path:
+
+Before (refill_stock):
+
+  stock_pages = stock->nr_pages[i] + nr_pages;
+   7ab2: 43 0f b6 44 26 01       movzbl  0x1(%r14,%r12), %eax
+   7ab8: 01 c6                   addl    %eax, %esi
+  if (stock_pages > MEMCG_STOCK_HIGH) {
+   7aba: 83 fe 41                cmpl    $0x41, %esi
+   7abd: 72 1d                   jb      0x7adc <refill_stock+0x21c>
+  memcg_uncharge(memcg, stock_pages - MEMCG_STOCK_LOW);   # inlined
+   7abf: 41 89 f7                movl    %esi, %r15d
+   7ac2: 41 83 c7 e0             addl    $-0x20, %r15d
+   7ac6: 48 8d bb 00 01 00 00    leaq    0x100(%rbx), %rdi
+   7acd: 4c 89 fe                movq    %r15, %rsi
+   7ad0: e8 00 00 00 00          callq   <page_counter_uncharge>
+   7ad5: be 20 00 00 00          movl    $0x20, %esi
+   7ada: eb 41                   jmp     0x7b1d <refill_stock+0x25d>
+  WRITE_ONCE(stock->nr_pages[i], stock_pages);
+   7adc: 43 88 74 26 01          movb    %sil, 0x1(%r14,%r12)
+  local_unlock(&memcg_stock.lock);
+   7ae1: 65 48 8b 05 00 00 00 00 movq    %gs:(%rip), %rax
+   7ae9: c6 80 00 00 00 00 00    movb    $0x0, (%rax)
+   7af0: e9 03 fe ff ff          jmp     0x78f8 <refill_stock+0x38>
+
+After (refill_stock):
+
+  stock_pages = stock->nr_pages[i] + nr_pages;
+   7b76: 42 0f b6 44 33 01       movzbl  0x1(%rbx,%r14), %eax
+   7b7c: 01 c6                   addl    %eax, %esi
+  if (unlikely(stock_pages > MEMCG_STOCK_HIGH)) {
+   7b7e: 83 fe 41                cmpl    $0x41, %esi
+   7b81: 73 20                   jae     0x7ba3 <refill_stock+0x233>
+  WRITE_ONCE(stock->nr_pages[i], stock_pages);
+   7b83: 42 88 74 33 01          movb    %sil, 0x1(%rbx,%r14)
+  local_unlock(&memcg_stock.lock);
+   7b88: 65 48 8b 05 00 00 00 00 movq    %gs:(%rip), %rax
+   7b90: c6 80 00 00 00 00 00    movb    $0x0, (%rax)
+  }
+   7b97: 5b                      popq    %rbx
+   7b98: 41 5e                   popq    %r14
+   7b9a: 41 5f                   popq    %r15
+   7b9c: 5d                      popq    %rbp
+   7b9d: 2e e9 00 00 00 00       jmp     <__x86_return_thunk>
+  memcg_uncharge(memcg, stock_pages - MEMCG_STOCK_LOW);
+   7ba3: 83 c6 e0                addl    $-0x20, %esi
+   7ba6: e8 15 f2 ff ff          callq   0x6dc0 <memcg_uncharge>
+   7bab: be 20 00 00 00          movl    $0x20, %esi
+   7bb0: eb d1                   jmp     0x7b83 <refill_stock+0x213>
+
+Link: https://patch.msgid.link/20261029194452.3189365-4-kuniyu@google.com
 Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
@@ -82,102 +148,57 @@ Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
 Cc: Muchun Song <muchun.song@linux.dev>
 
- mm/memcontrol.c |   64 ++++++++++++++++++++++++----------------------
- 1 file changed, 34 insertions(+), 30 deletions(-)
+ mm/memcontrol.c |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
---- a/mm/memcontrol.c~memcg-reduce-nesting-in-consume_stock-and-refill_stock
+--- a/mm/memcontrol.c~memcg-annotate-slow-paths-in-consume_stock-and-refill_stock
 +++ a/mm/memcontrol.c
-@@ -2174,15 +2174,17 @@ static bool consume_stock(struct mem_cgr
+@@ -2163,8 +2163,8 @@ static bool consume_stock(struct mem_cgr
+ 	bool ret = false;
+ 	int i;
+ 
+-	if (nr_pages > MEMCG_CHARGE_BATCH ||
+-	    !local_trylock(&memcg_stock.lock))
++	if (unlikely(nr_pages > MEMCG_CHARGE_BATCH ||
++		     !local_trylock(&memcg_stock.lock)))
+ 		return ret;
+ 
+ 	stock = this_cpu_ptr(&memcg_stock);
+@@ -2174,12 +2174,12 @@ static bool consume_stock(struct mem_cgr
  			continue;
  
  		stock_pages = stock->nr_pages[i];
--		if (stock_pages >= nr_pages) {
--			stock_pages -= nr_pages;
--			WRITE_ONCE(stock->nr_pages[i], stock_pages);
--			if (!stock_pages) {
--				WRITE_ONCE(stock->cached[i], NULL);
--				css_put(&memcg->css);
--			}
--			ret = true;
-+		if (stock_pages < nr_pages)
-+			break;
-+
-+		stock_pages -= nr_pages;
-+		WRITE_ONCE(stock->nr_pages[i], stock_pages);
-+		if (!stock_pages) {
-+			WRITE_ONCE(stock->cached[i], NULL);
-+			css_put(&memcg->css);
+-		if (stock_pages < nr_pages)
++		if (unlikely(stock_pages < nr_pages))
+ 			break;
+ 
+ 		stock_pages -= nr_pages;
+ 		WRITE_ONCE(stock->nr_pages[i], stock_pages);
+-		if (!stock_pages) {
++		if (unlikely(!stock_pages)) {
+ 			WRITE_ONCE(stock->cached[i], NULL);
+ 			css_put(&memcg->css);
  		}
-+
-+		ret = true;
- 		break;
- 	}
+@@ -2279,8 +2279,8 @@ static void refill_stock(struct mem_cgro
  
-@@ -2264,7 +2266,6 @@ static void refill_stock(struct mem_cgro
- 	struct memcg_stock_pcp *stock;
- 	struct mem_cgroup *cached;
- 	unsigned int stock_pages;
--	bool success = false;
- 	int empty_slot = -1;
- 	int i;
+ 	VM_WARN_ON_ONCE(mem_cgroup_is_root(memcg));
  
-@@ -2293,32 +2294,35 @@ static void refill_stock(struct mem_cgro
- 		cached = stock->cached[i];
- 		if (!cached && empty_slot == -1)
- 			empty_slot = i;
--		if (memcg == stock->cached[i]) {
--			stock_pages = stock->nr_pages[i] + nr_pages;
--			if (stock_pages > MEMCG_STOCK_HIGH) {
--				memcg_uncharge(memcg,
--					       stock_pages - MEMCG_STOCK_LOW);
--				stock_pages = MEMCG_STOCK_LOW;
--			}
--			WRITE_ONCE(stock->nr_pages[i], stock_pages);
--			success = true;
--			break;
-+
-+		if (memcg != cached)
-+			continue;
-+
-+		stock_pages = stock->nr_pages[i] + nr_pages;
-+		if (stock_pages > MEMCG_STOCK_HIGH) {
-+			memcg_uncharge(memcg,
-+				       stock_pages - MEMCG_STOCK_LOW);
-+			stock_pages = MEMCG_STOCK_LOW;
- 		}
-+
-+		WRITE_ONCE(stock->nr_pages[i], stock_pages);
-+
-+		local_unlock(&memcg_stock.lock);
-+		return;
- 	}
+-	if (nr_pages > MEMCG_CHARGE_BATCH ||
+-	    !local_trylock(&memcg_stock.lock)) {
++	if (unlikely(nr_pages > MEMCG_CHARGE_BATCH ||
++		     !local_trylock(&memcg_stock.lock))) {
+ 		/*
+ 		 * In case of larger than batch refill or unlikely failure to
+ 		 * lock the percpu memcg_stock.lock, uncharge memcg directly.
+@@ -2299,7 +2299,7 @@ static void refill_stock(struct mem_cgro
+ 			continue;
  
--	if (!success) {
--		i = empty_slot;
--		if (i == -1) {
--			i = stock->drain_idx++;
--			if (stock->drain_idx == NR_MEMCG_STOCK)
--				stock->drain_idx = 0;
--			drain_stock(stock, i);
--		}
--		css_get(&memcg->css);
--		WRITE_ONCE(stock->cached[i], memcg);
--		WRITE_ONCE(stock->nr_pages[i], nr_pages);
-+	i = empty_slot;
-+	if (i == -1) {
-+		i = stock->drain_idx++;
-+		if (stock->drain_idx == NR_MEMCG_STOCK)
-+			stock->drain_idx = 0;
-+		drain_stock(stock, i);
- 	}
- 
-+	css_get(&memcg->css);
-+	WRITE_ONCE(stock->cached[i], memcg);
-+	WRITE_ONCE(stock->nr_pages[i], nr_pages);
-+
- 	local_unlock(&memcg_stock.lock);
- }
- 
+ 		stock_pages = stock->nr_pages[i] + nr_pages;
+-		if (stock_pages > MEMCG_STOCK_HIGH) {
++		if (unlikely(stock_pages > MEMCG_STOCK_HIGH)) {
+ 			memcg_uncharge(memcg,
+ 				       stock_pages - MEMCG_STOCK_LOW);
+ 			stock_pages = MEMCG_STOCK_LOW;
 _
 
 Patches currently in -mm which might be from kuniyu@google.com are
