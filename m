@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798409;
-	b=e57EBjO7JHDvfr1KEyDEZpw2/qIjOdmsw95PA4oT3Lv72DAoKsuAM7l5YOGoWoMHGBzg
-	 oBQ1wACCg4RRfiO/rDLnsJqiIOnOqxQkJxP+5q26M+eVe/hbj6QtRFaxDAjfKeevLMVEA
-	 mfGam1gsAsnjHO1kb4Rxvynxkv8USsOUIi8PxCRznvTYV1GQEhOO7wPsWFQPj12+DAmoD
-	 WX5z4A5mQd2o5AwzT8AGS4R3UNGNfxQdWispB2wLX9yXUcDLSSPLQSMsxYPD7j24XlJR4
-	 lGJjn4Eey67T9ZVGlByp8SdNuqSjX/ia6Lrhf1djrnouy5Fs0dQevH7zY/Aso8PomOQ==
+	t=1796798412;
+	b=yTulauUQP07qGyrGdVi/KmmuZtXIcInRK53xfipnHqVmnSxB97826imHmQjJx/ZacQKP
+	 bL58/PHvMEGdM3tx/Pr16SwgSaTdwdCfj0i2GysL14ITV4YT1XMSFttsZdGXh7Y4sJU9Z
+	 OtK6kEMOcSpMuxdbF9Y3Prz9WD8LZ4XPqOOw3uOiWvZpBjtjtchgNsr+Hgs4PQnjSWbnP
+	 MohpGC3V31oXhDzxdkLjNqXZbn2lmErNb4RoE3JU4czxb5oEulod3rlGyJqqNK/fz5TcS
+	 ghLucULimhb/Od6D3gfYy4U7yX2uDUx3YVkKZUqGXUJ7yyi1wZYXo/NeGytzJQ+Y6xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798412;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=m3FSiKBD0KPMK0xl2xQmFPf/yQfG0+jfl2V94Xu6TYU=;
-	b=yNAr1ofjs12cRlIZohsqx70pjLhyezrP0dZsJw6TACCg8xSGGeAyce5hfa0BJCuT0BGi
-	 5Boka3pHiS4Vk8i/2a3SAroFGgBR9O+xKdIeLnSLq+zOuOZ4UCIDWJ1zfjRHqHMosDSkd
-	 MELzZxsxxSWsfwL7ds8wjoTutOM/OgcJJsoQ3yj179nkfk9ajw/Tt7S30fiVMkTuuF59n
-	 tK/+Yop4tqOMSKi0StjjzCCaBAECn77yd+PgOk948Z5J/aICvY92vEALQU9A82oToodlt
-	 myrcPDlQcpFpnVbD0Wf9sgqKMNoZgFuk1bdmljRUQvji15WPMKqqNgFeOu13cTnKRRg==
+	bh=RQJeBJ1YU2wfJPllgBbaaCsvQWtrdVB4rUvK5pDi3XI=;
+	b=n1qtIujyQZo57ZHgJUuZdYTaoHtafXsOlWVekmzbJqrWHrmj+EGsE9WuST04YIUbdILH
+	 R13Sbx0xgMplSgVsTKIrucuF5PYHgVZKlRXqlFsx9ZOibT3NHI7SsXT915opfv60e1ZUL
+	 56oE6uJhyaCYQjNCd9hmi3xNZq9zp3J/BbydxWZP+1iwKf8PnB/zx4nIiUhHuMuSD1flI
+	 t/jAV+k7SKI288P/QzjkDIb1YXPrxdbfWZR5ND4kLjD1YdUrqu0CLx378wBySH4x45hzm
+	 lNSmz6Wt2qoreU3G8k0+y2LQjnc0CFTuopz3ZTS+6XadYNkUHLkccrr3BG9v24Elkuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RcyuW+Ee;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nVzsPxl9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C003A606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 06:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F758606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 06:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RcyuW+Ee
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C24E1F00936;
-	Wed,  9 Dec 2026 06:40:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nVzsPxl9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE62E1F00936;
+	Wed,  9 Dec 2026 06:40:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796798409;
-	bh=m3FSiKBD0KPMK0xl2xQmFPf/yQfG0+jfl2V94Xu6TYU=;
+	d=linux-foundation.org; s=korg; t=1796798411;
+	bh=RQJeBJ1YU2wfJPllgBbaaCsvQWtrdVB4rUvK5pDi3XI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=RcyuW+EedbWbgll7h9lDI5gLbKiT2+PQKjxgKU9R9KjX0BCh1+AsD8rF4pZ3wKrbP
-	 LvUCU7uvRdcLuLF5s3USSNRE8CMn9rZKDxuLdbNbocL4RCIeVWocRIvLX/sj4JsMGd
-	 e8XeLITstf2fSEUUPT2yS96ii3hXLlEgmYbLBMXc=
-Date: Tue, 08 Dec 2026 22:40:09 -0800
+	b=nVzsPxl9xNNImblBOKp1M00dvseze3otKCCfrTn1QPWVeATF/EwS+zxqjbuxW0RAL
+	 TXNI66XTfXeLiX5cSkriRfjpcF6GbGRpD79440GXeb+0Rt71MF1U1W9DZbtj+G9vt/
+	 gJRdUQDXGwPtsZ8MohfJrmaZ3jXRoqRs57miLy+8=
+Date: Tue, 08 Dec 2026 22:40:11 -0800
 To: mm-commits@vger.kernel.org,rppt@kernel.org,ritesh.list@gmail.com,
 	qi.zheng@linux.dev,pavrampu@linux.ibm.com,mpe@ellerman.id.au,
 	maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
 	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205032627.4745-4-songmuchun@bytedance.com>
-References: <20261205032627.4745-4-songmuchun@bytedance.com>
-Subject: + mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch added to mm-unstable branch
-Message-Id: <20261209064009.7C24E1F00936@smtp.kernel.org>
+In-Reply-To: <20261205032627.4745-5-songmuchun@bytedance.com>
+References: <20261205032627.4745-5-songmuchun@bytedance.com>
+Subject: + mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch added to mm-unstable branch
+Message-Id: <20261209064011.CE62E1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/sparse-vmemmap: introduce vmemmap_optimizable_pte_populate
+     Subject: mm/sparse-vmemmap: support PMD mappings spanning sections
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
+     mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -82,29 +82,28 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/sparse-vmemmap: introduce vmemmap_optimizable_pte_populate
-Date: Sat, 05 Dec 2026 11:26:23 +0800
+Subject: mm/sparse-vmemmap: support PMD mappings spanning sections
+Date: Sat, 05 Dec 2026 11:26:24 +0800
 
-Generic vmemmap population rejects existing PTEs in optimized tail
-ranges, even when they already map the expected shared tail page.
-On PowerPC with 64 KiB pages, multiple sparsemem sections can share
-one vmemmap PTE, so successive section population may encounter an
-existing shared tail mapping.
+Some architectures can use a PMD-sized vmemmap mapping that covers the
+vmemmap space for more than one sparsemem section.  When such a mapping
+is created for one section, a later HVO-capable section covered by the
+same PMD can find the PMD mapping already populated.
 
-Allow an existing optimized PTE to be reused only when it maps the
-expected shared tail page, without acquiring another reference.
-This is needed before PowerPC radix can switch to the generic HVO
-vmemmap population path.
+That PMD entry is ordinary vmemmap backing, not an HVO-specific mapping
+for this section.  So mark the section as not HVO-enabled.
 
-Factor this handling into a separate helper to ease a later move of
-the generic vmemmap optimization code into a dedicated source file.
+An existing PMD mapping can be reused only if it came from ordinary
+vmemmap population for a neighboring section in the same PMD-sized
+vmemmap range.  If the naturally aligned HVO-capable compound page spans
+that whole range, the mapping must have been left behind by an earlier
+removal path, so warn and fail instead.
 
-Link: https://patch.msgid.link/20261205032627.4745-4-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261205032627.4745-5-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Chris Down <chris@chrisdown.name>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Tested-by: Chris Down <chris@chrisdown.name>
 Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
@@ -114,96 +113,45 @@ Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
 Cc: Pavithra <pavrampu@linux.ibm.com>
 
- mm/sparse-vmemmap.c |   52 +++++++++++++++++++++++-------------------
- 1 file changed, 29 insertions(+), 23 deletions(-)
+ mm/sparse-vmemmap.c |   19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
---- a/mm/sparse-vmemmap.c~mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate
+--- a/mm/sparse-vmemmap.c~mm-sparse-vmemmap-support-pmd-mappings-spanning-sections
 +++ a/mm/sparse-vmemmap.c
-@@ -241,15 +241,14 @@ void __meminit section_vmemmap_optimizat
- }
- #endif
+@@ -465,7 +465,7 @@ int __meminit vmemmap_populate_hugepages
  
--static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
--		struct vmem_altmap *altmap)
-+static int __meminit vmemmap_optimizable_pte_populate(pte_t *pte,
-+		unsigned long addr, int node)
- {
-+	const unsigned long pfn = page_to_pfn((struct page *)addr);
-+	const unsigned int order = pfn_to_section_compound_order(pfn);
-+	pte_t entry = ptep_get(pte);
- 	struct zone *zone;
- 	struct page *page;
--	const unsigned int order = pfn_to_section_compound_order(pfn);
--
--	if (!vmemmap_optimizable_pfn(pfn, order))
--		return vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
+ 	for (addr = start; addr < end; addr = next) {
+ 		unsigned long pfn = page_to_pfn((struct page *)addr);
+-		const struct mem_section *ms = __pfn_to_section(pfn);
++		struct mem_section *ms = __pfn_to_section(pfn);
  
- 	/*
- 	 * Before slab is available, vmemmap optimization is used for early
-@@ -263,7 +262,10 @@ static __meminit void *vmemmap_alloc_pte
- 	zone = slab_is_available() ? device_zone(node) : pfn_to_zone(pfn, node);
- 	page = vmemmap_shared_tail_page(order, zone);
- 	if (!page)
--		return NULL;
-+		return -ENOMEM;
+ 		pgd = pgd_offset_k(addr);
+ 		p4d = vmemmap_pgd_populate(pgd, addr, node);
+@@ -498,8 +498,23 @@ int __meminit vmemmap_populate_hugepages
+ 				return -ENOMEM;
+ 			}
+ 		} else if (vmemmap_check_pmd(pmd, node, addr, next)) {
+-			if (WARN_ON_ONCE(section_vmemmap_optimizable(ms)))
++			unsigned long nr_pages = 1UL << section_compound_order(ms);
 +
-+	if (!pte_none(entry))
-+		return WARN_ON_ONCE(pte_page(entry) != page) ? -EOPNOTSUPP : 0;
- 
- 	/*
- 	 * During early vmemmap population, the shared tail vmemmap backing
-@@ -283,31 +285,35 @@ static __meminit void *vmemmap_alloc_pte
- 	 * vmemmap if another reference cannot be acquired.
- 	 */
- 	if (slab_is_available() && !try_get_page(page))
--		return NULL;
-+		return -EOVERFLOW;
- 
--	return page_address(page);
-+	/* Map the shared tail page as read-only to catch illegal writes. */
-+	entry = pfn_pte(page_to_pfn(page), PAGE_KERNEL_RO);
-+	set_pte_at(&init_mm, addr, pte, entry);
++			/*
++			 * A naturally aligned HVO compound page covering a full
++			 * PMD-sized vmemmap range cannot share that range with
++			 * a neighboring section. An existing PMD mapping is
++			 * therefore unexpected.
++			 */
++			if (WARN_ON_ONCE(nr_pages >= PMD_SIZE / sizeof(struct page)))
+ 				return -EOPNOTSUPP;
 +
-+	return 0;
- }
- 
- static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
- 		int node, struct vmem_altmap *altmap)
- {
--	unsigned long pfn = page_to_pfn((struct page *)addr);
-+	const unsigned long pfn = page_to_pfn((struct page *)addr);
- 	const unsigned int order = pfn_to_section_compound_order(pfn);
-+	pte_t entry;
-+	void *vaddr;
-+
-+	if (vmemmap_optimizable_pfn(pfn, order))
-+		return vmemmap_optimizable_pte_populate(pte, addr, node);
- 
--	if (pte_none(ptep_get(pte))) {
--		pte_t entry;
--		void *p = vmemmap_alloc_pte(pfn, node, altmap);
--
--		if (!p)
--			return -ENOMEM;
--
--		entry = pfn_pte(PHYS_PFN(__pa(p)), PAGE_KERNEL);
--		/* Map the shared tail page as read-only to catch illegal writes. */
--		if (vmemmap_optimizable_pfn(pfn, order))
--			entry = pte_wrprotect(entry);
--		set_pte_at(&init_mm, addr, pte, entry);
--	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn, order)))
-+	if (!pte_none(ptep_get(pte)))
-+		return 0;
-+
-+	vaddr = vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
-+	if (!vaddr)
- 		return -ENOMEM;
-+	entry = pfn_pte(PHYS_PFN(__pa(vaddr)), PAGE_KERNEL);
-+	set_pte_at(&init_mm, addr, pte, entry);
-+
- 	return 0;
- }
- 
++			/*
++			 * A PMD mapping from a neighboring section may also cover
++			 * this section. Reuse its ordinary vmemmap backing and
++			 * disable HVO.
++			 */
++			section_set_compound_order(ms, 0);
+ 			continue;
+ 		}
+ 		if (vmemmap_populate_basepages(addr, next, node, altmap))
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
