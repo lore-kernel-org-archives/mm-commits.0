@@ -1,51 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794937;
-	b=uZwAKANit1D1eN/nPWE/vjHaug0H6nz6lZcqaAzVjq6p6ViD06P+6HmirPfkOd3pS26p
-	 W+QjZ2EK63v3luitYNPqA57OgTErBEQhirtXFh1y1YHDeEsbOV3qCLaeRubcJWgldJBU3
-	 18A40ced+9VpBn5h/lVrCXExxUtmz6td3QOFjHBrQUyaXOAeOtSGw4UeQsnMMHBH9527r
-	 ohq175G0CksEEGkKsepfIuqIyCjg/vud+xDnNr1nh+It/YPIc4WKd8Q916OTjL6gFPiiO
-	 XTzcMo2wGl/i2BZCq+2VhjP/eod4Lc9A0VllUzqe5szdAy3OHD5wZzM02jlXZ0H1XxA==
+	t=1796794938;
+	b=3Eguwno96eBqlywfTg3ogzmSywcNLjzKev7p68LTIJQ9pBF6qNU3sql8MC0vTL2PfYwQ
+	 yFIUPTRHKVa7988w6G74B2CBDpl6NZt9pfgIsW6lAgQvRYqc+agxFiwer3EtwIffGGwQ4
+	 r8wfqF72zU+jwASmUr7UDqpkSIjcBO9VzPBwIuksLJeIMg59efxrEIJnHynj/Njj0U/7A
+	 q0kFXsZ8/9092+pDNVeyPOgBA9ShtCRlclkJUMqdEmnsL8OZXxqHEjch5GJG2JRVm3+iU
+	 q639/2YR4svp4jAOtAH/UkiljMqVLNaLac8I+esKKJMKBifZFQatWjfTe+nVbWHh/ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794937;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794938;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=NWkxmEKFt+yCvUyxGjxrO/yTxXLkGUS3ti3dBRyhRQo=;
-	b=md8QuL2J9z2uR+XgVhuOYhL9CZ9MD3SiF7++nvM186/k2N/RRpOC51ka1kvMmA8Ch8eK
-	 6/fjB93Pth85NuIcYxMrC7cwXfM5Myo0KMWtCTMUgjQjTOnW9CrsqSIvRYPwK/uTGfdlP
-	 Q3vaVouoBKfVFEfsrAOUpDqOIXfGve3JC6cOByYpbiMytiD8ksEpdcJDowYa24AN8VLvj
-	 as3ZQKK3O8XQjxHX0rBXBO4+RlYTfBVkk/H/532JZFhcgU3pEXw79gBss8yp8Gc6uWBqL
-	 hFzDusL31l3VNhHxqrg65pPH4vM2YGmjVZVFKofzRgn+sWwACHUXX24uWIWl71bRX4Q==
+	bh=Rc06WwEtjXFIwY6f4TTKm2tZGBEO5mHimLcolSHaFgs=;
+	b=PqJtIs/0r4u315lH6HPhtsI5/zuyaIVnPoX49wPJyxYDXmRkA8WQx2v5SlFH2Zdk/8os
+	 tGdJq4id0LsnJtZAyAkpiieksEG58N+TEUOA/fuJ2lcy2kzKoSZFjD9XRYA8GEA3TJbyi
+	 UkwScN93AH4YbYiEAl9R98k0B9lMJmjnf5P9oX+1HRbUBKZnE1pwoW4k5TdQI9aaM9U0H
+	 ialHUKSxgmUWsoAUXJm0ZutdQ7yzh4J09VSzln+ey7uA0t+AYsZwm76vSkiKNiTitwP2p
+	 oPepOC7HsyeQlp/+TAxnlSgkI4yUIriM3YXtOFuuLtKA7OTm4WLALKCG/osYzDtGftQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ma7S+Xir;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qDW4boL2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 366BF606A333
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78005606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ma7S+Xir
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00F551F00936;
-	Wed,  9 Dec 2026 05:42:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qDW4boL2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446EB1F00936;
+	Wed,  9 Dec 2026 05:42:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794937;
-	bh=NWkxmEKFt+yCvUyxGjxrO/yTxXLkGUS3ti3dBRyhRQo=;
+	d=linux-foundation.org; s=korg; t=1796794938;
+	bh=Rc06WwEtjXFIwY6f4TTKm2tZGBEO5mHimLcolSHaFgs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ma7S+Xir5E6F7OzZ8k/fZd7NzaLLV1w72Dt5wyFJFlyg6oVKD12yWmVIt8djqNhc+
-	 uo2g2rsbcx/zKBCRZkpuAGSfhulorQrmF2vCD9yVZsQmsxhNUrWGjJUo3k7z2NL4vU
-	 GPS2iGkD2YXyG1IXcpEBmmCiEpkhLPvX4xXJE9kM=
-Date: Tue, 08 Dec 2026 21:42:16 -0800
-To: mm-commits@vger.kernel.org,yosry@kernel.org,shakeel.butt@linux.dev,
-	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@suse.com,
-	mhocko@kernel.org,hannes@cmpxchg.org,joannelkoong@gmail.com,
-	akpm@linux-foundation.org
+	b=qDW4boL2EGAyldN413L5n8DeB5miPZ6ZQGsBMl0x13L3o6wW50svgxm1ENwVZg+9A
+	 hltIcc0PifoXlYVJm9SCHfSAeIkYnnPY07TJtcK9f4n19o5xtyFDDxIInqI7HlFszs
+	 F3c3X6HG93MiPQN0QmL+flR2dBld1KWh3l1/5szI=
+Date: Tue, 08 Dec 2026 21:42:17 -0800
+To: mm-commits@vger.kernel.org,will@kernel.org,vincenzo.frascino@arm.com,
+	tglx@kernel.org,svens@linux.ibm.com,sshegde@linux.ibm.com,shuah@kernel.org,
+	ryabinin.a.a@gmail.com,ritesh.list@gmail.com,pjw@kernel.org,peter@pcc.me.uk,
+	palmer@dabbelt.com,npiggin@gmail.com,mpe@ellerman.id.au,mingo@redhat.com,
+	mark.rutland@arm.com,maddy@linux.ibm.com,linux@armlinux.org.uk,
+	kees@kernel.org,hpa@zytor.com,hca@linux.ibm.com,gor@linux.ibm.com,
+	glider@google.com,elver@google.com,dvyukov@google.com,
+	dave.hansen@linux.intel.com,chleroy@kernel.org,catalin.marinas@arm.com,
+	bp@alien8.de,borntraeger@linux.ibm.com,aou@eecs.berkeley.edu,
+	andreyknvl@gmail.com,alex@ghiti.fr,agordeev@linux.ibm.com,
+	odys.yuan@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261023195417.1391216-3-joannelkoong@gmail.com>
-References: <20261023195417.1391216-3-joannelkoong@gmail.com>
-Subject: [merged mm-stable] memcg-dont-go-through-the-lruvec-for-folio-and-kmem-lruvec-stat-updates.patch removed from -mm tree
-Message-Id: <20261209054217.00F551F00936@smtp.kernel.org>
+In-Reply-To: <20261023-bug-word-at-a-time-zeropad-kasan-v2-1-be0ecfbae847@gmail.com>
+References: <20261023-bug-word-at-a-time-zeropad-kasan-v2-1-be0ecfbae847@gmail.com>
+Subject: [merged mm-stable] word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad.patch removed from -mm tree
+Message-Id: <20261209054218.446EB1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,184 +64,236 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: memcg: don't go through the lruvec for folio and kmem lruvec stat updates
+     Subject: word-at-a-time: check the first byte in load_unaligned_zeropad()
 has been removed from the -mm tree.  Its filename was
-     memcg-dont-go-through-the-lruvec-for-folio-and-kmem-lruvec-stat-updates.patch
+     word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Joanne Koong <joannelkoong@gmail.com>
-Subject: memcg: don't go through the lruvec for folio and kmem lruvec stat updates
-Date: Fri, 23 Oct 2026 12:54:17 -0700
+From: Qiliang Yuan <odys.yuan@gmail.com>
+Subject: word-at-a-time: check the first byte in load_unaligned_zeropad()
+Date: Fri, 23 Oct 2026 09:49:48 +0800
 
-lruvec_stat_mod_folio() and mod_lruvec_kmem_state() already know the memcg
-and the node, but look up the lruvec with mem_cgroup_lruvec() and update
-the stats through mod_lruvec_state(), which reads lruvec->pgdat and
-mem_cgroup_per_node->memcg to get them back. lruvec->pgdat shares a
-128-byte cacheline pair with lines that the lru_lock holder writes
-constantly (lru_lock or lru_zone_size[], depending on the alignment of
-struct mem_cgroup_per_node), so on CPUs that do spatial prefetching
-these per-folio stat updates contend with the lru_lock holder.
+Patch series "word-at-a-time: let KASAN see load_unaligned_zeropad()", v2.
 
-Pass the memcg and node they already know to mod_memcg_node_state()
-instead.
+load_unaligned_zeropad() is inline assembly, so KASAN and KCSAN never see
+the word loads that sized_strscpy(), the dcache name compare, path name
+hashing and x86 csum_partial() do through it.  While reviewing a strscpy()
+KASAN fix, Peter Collingbourne suggested checking the first byte inside
+load_unaligned_zeropad() itself, as read_word_at_a_time() does [1].
 
-On top of the mem_cgroup_per_node rearrangement, on a 2-socket Skylake
-(80 CPUs) with threads faulting in and freeing shmem in a single memcg,
-this improves throughput by about 3% at 20 threads (5.59M -> 5.77M
-pages/sec) and 2% at 80 threads (8.66M -> 8.82M).
+Patch 1 adds that check on the six architectures that implement
+load_unaligned_zeropad(). Patch 2 adds a KASAN KUnit case for it.
 
-Link: https://patch.msgid.link/20261023195417.1391216-3-joannelkoong@gmail.com
-Signed-off-by: Joanne Koong <joannelkoong@gmail.com>
+
+This patch (of 2):
+
+load_unaligned_zeropad() reads a word that may run into an unmapped page
+and recovers through an exception fixup.  It does the word loads of
+sized_strscpy() and of the name compare in dentry_string_cmp(), path
+components in hash_name() and hashlen_string(), and the trailing bytes in
+x86's csum_partial().
+
+It is inline assembly on every architecture that implements it, so KASAN
+and KCSAN never see these loads, while read_word_at_a_time() at least
+checks the first byte of each word.  A use-after-free or out-of-bounds
+read of a name handed to path lookup goes unreported, and so does
+strscpy() reading from a bad source, which the kasan_strings KUnit case
+expects to be reported.  On x86_64 with generic KASAN:
+
+  KASAN and string KUnit suites      failures
+                                  before    after
+  CONFIG_FORTIFY_SOURCE=n              1        0
+  CONFIG_FORTIFY_SOURCE=y              1        0
+
+Check the first byte with instrument_read() at the start of
+load_unaligned_zeropad() on every architecture, as read_word_at_a_time()
+does.  All callers only load a word whose first byte belongs to the string
+or buffer they read, so the check does not flag their intended reads past
+the end.  Add a no-op instrument_read() for the powerpc selftest that
+builds the header in user space.
+
+Link: https://lore.kernel.org/r/CAPQLkRhXZwozmfhNd_PEx1ihwdH1_5qthP6PANYJ_m-v9vfQTw@mail.gmail.com [1]
+Link: https://lore.kernel.org/20261023-bug-word-at-a-time-zeropad-kasan-v2-0-be0ecfbae847@gmail.com
+Link: https://patch.msgid.link/20261023-bug-word-at-a-time-zeropad-kasan-v2-1-be0ecfbae847@gmail.com
+Signed-off-by: Qiliang Yuan <odys.yuan@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Acked-by: Michal Hocko <mhocko@suse.com>
-Cc: Yosry Ahmed <yosry@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
+Suggested-by: Peter Collingbourne <peter@pcc.me.uk>
+Reviewed-by: Marco Elver <elver@google.com>
+Reviewed-by: Andrey Ryabinin <ryabinin.a.a@gmail.com>
+Cc: Russell King <linux@armlinux.org.uk>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: AlexandreGhiti <alex@ghiti.fr>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: H. Peter Anvin <hpa@zytor.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Alexander Potapenko <glider@google.com>
+Cc: Andrey Konovalov <andreyknvl@gmail.com>
+Cc: Dmitry Vyukov <dvyukov@google.com>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: Kees Cook <kees@kernel.org>
 
- mm/memcontrol.c |   71 ++++++++++++++++++----------------------------
- 1 file changed, 29 insertions(+), 42 deletions(-)
+ arch/arm/include/asm/word-at-a-time.h                           |    5 +++++
+ arch/arm64/include/asm/word-at-a-time.h                         |    4 ++++
+ arch/powerpc/include/asm/word-at-a-time.h                       |    4 ++++
+ arch/riscv/include/asm/word-at-a-time.h                         |    4 ++++
+ arch/s390/include/asm/word-at-a-time.h                          |    4 ++++
+ arch/x86/include/asm/word-at-a-time.h                           |    4 ++++
+ tools/testing/selftests/powerpc/primitives/linux/instrumented.h |    3 +++
+ 7 files changed, 28 insertions(+)
 
---- a/mm/memcontrol.c~memcg-dont-go-through-the-lruvec-for-folio-and-kmem-lruvec-stat-updates
-+++ a/mm/memcontrol.c
-@@ -587,7 +587,7 @@ unsigned long lruvec_page_state_local(co
- 	return x;
- }
+--- a/arch/arm64/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
++++ a/arch/arm64/include/asm/word-at-a-time.h
+@@ -8,6 +8,7 @@
+ #include <linux/uaccess.h>
  
--static void __mod_memcg_lruvec_state(struct mem_cgroup_per_node *pn,
-+static void __mod_memcg_lruvec_state(struct mem_cgroup *memcg, int nid,
- 				     enum node_stat_item idx, long val);
+ #include <linux/bitops.h>
++#include <linux/instrumented.h>
+ #include <linux/wordpart.h>
  
- void reparent_memcg_lruvec_state_local(struct mem_cgroup *memcg,
-@@ -596,16 +596,11 @@ void reparent_memcg_lruvec_state_local(s
- 	int nid;
+ struct word_at_a_time {
+@@ -45,6 +46,9 @@ static inline unsigned long load_unalign
+ {
+ 	unsigned long ret;
  
- 	for_each_node(nid) {
--		struct lruvec *child_lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
--		struct lruvec *parent_lruvec = mem_cgroup_lruvec(parent, NODE_DATA(nid));
--		unsigned long value = lruvec_page_state_local(child_lruvec, idx);
--		struct mem_cgroup_per_node *child_pn, *parent_pn;
-+		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
-+		unsigned long value = lruvec_page_state_local(lruvec, idx);
++	/* Check only the first byte, the rest may lie past the object */
++	instrument_read(addr, 1);
++
+ 	__mte_enable_tco_async();
  
--		child_pn = container_of(child_lruvec, struct mem_cgroup_per_node, lruvec);
--		parent_pn = container_of(parent_lruvec, struct mem_cgroup_per_node, lruvec);
--
--		__mod_memcg_lruvec_state(child_pn, idx, -value);
--		__mod_memcg_lruvec_state(parent_pn, idx, value);
-+		__mod_memcg_lruvec_state(memcg, nid, idx, -value);
-+		__mod_memcg_lruvec_state(parent, nid, idx, value);
- 	}
- }
- 
-@@ -990,10 +985,10 @@ void reparent_memcg_state_local(struct m
- }
+ 	/* Load word from unaligned pointer addr */
+--- a/arch/arm/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
++++ a/arch/arm/include/asm/word-at-a-time.h
+@@ -56,6 +56,8 @@ static inline unsigned long find_zero(un
+ #include <asm-generic/word-at-a-time.h>
  #endif
  
--static void __mod_memcg_lruvec_state(struct mem_cgroup_per_node *pn,
-+static void __mod_memcg_lruvec_state(struct mem_cgroup *memcg, int nid,
- 				     enum node_stat_item idx, long val)
- {
--	struct mem_cgroup *memcg = pn->memcg;
-+	struct mem_cgroup_per_node *pn = memcg->nodeinfo[nid];
- 	int i = memcg_stats_index(idx);
- 	int cpu;
- 
-@@ -1015,21 +1010,23 @@ static void __mod_memcg_lruvec_state(str
- 	put_cpu();
- }
- 
-+static void mod_memcg_node_state(struct mem_cgroup *memcg, int nid,
-+				 enum node_stat_item idx, int val)
-+{
-+	bool rcu_locked = false;
++#include <linux/instrumented.h>
 +
-+	memcg = get_non_dying_memcg_start(memcg, &rcu_locked);
-+	__mod_memcg_lruvec_state(memcg, nid, idx, val);
-+	get_non_dying_memcg_end(rcu_locked);
-+}
-+
- void mod_memcg_lruvec_state(struct lruvec *lruvec,
- 			    enum node_stat_item idx, int val)
+ #ifdef CONFIG_DCACHE_WORD_ACCESS
+ 
+ /*
+@@ -69,6 +71,9 @@ static inline unsigned long load_unalign
  {
--	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
- 	struct mem_cgroup_per_node *pn;
--	struct mem_cgroup *memcg;
--	bool rcu_locked = false;
+ 	unsigned long ret, tmp;
  
- 	pn = container_of(lruvec, struct mem_cgroup_per_node, lruvec);
--	memcg = get_non_dying_memcg_start(pn->memcg, &rcu_locked);
--	pn = memcg->nodeinfo[pgdat->node_id];
--
--	__mod_memcg_lruvec_state(pn, idx, val);
--
--	get_non_dying_memcg_end(rcu_locked);
-+	mod_memcg_node_state(pn->memcg, lruvec_pgdat(lruvec)->node_id, idx, val);
- }
- 
- /**
-@@ -1058,19 +1055,13 @@ void lruvec_stat_mod_folio(struct folio
- {
- 	struct mem_cgroup *memcg;
- 	pg_data_t *pgdat = folio_pgdat(folio);
--	struct lruvec *lruvec;
++	/* Check only the first byte, the rest may lie past the object */
++	instrument_read(addr, 1);
 +
-+	mod_node_page_state(pgdat, idx, val);
- 
- 	rcu_read_lock();
- 	memcg = folio_memcg(folio);
--	/* Untracked pages have no memcg, no lruvec. Update only the node */
--	if (!memcg) {
--		rcu_read_unlock();
--		mod_node_page_state(pgdat, idx, val);
--		return;
--	}
--
--	lruvec = mem_cgroup_lruvec(memcg, pgdat);
--	mod_lruvec_state(lruvec, idx, val);
-+	if (memcg)
-+		mod_memcg_node_state(memcg, pgdat->node_id, idx, val);
- 	rcu_read_unlock();
- }
- EXPORT_SYMBOL(lruvec_stat_mod_folio);
-@@ -1079,23 +1070,19 @@ void mod_lruvec_kmem_state(void *p, enum
+ 	/* Load word from unaligned pointer addr */
+ 	asm(
+ 	"1:	ldr	%0, [%2]\n"
+--- a/arch/powerpc/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
++++ a/arch/powerpc/include/asm/word-at-a-time.h
+@@ -5,6 +5,7 @@
+  * Word-at-a-time interfaces for PowerPC.
+  */
+ #include <linux/bitops.h>
++#include <linux/instrumented.h>
+ #include <linux/wordpart.h>
+ #include <asm/asm-compat.h>
+ #include <asm/extable.h>
+@@ -168,6 +169,9 @@ static inline unsigned long load_unalign
  {
- 	pg_data_t *pgdat = page_pgdat(virt_to_page(p));
- 	struct mem_cgroup *memcg;
--	struct lruvec *lruvec;
+ 	unsigned long ret, offset, tmp;
+ 
++	/* Check only the first byte, the rest may lie past the object */
++	instrument_read(addr, 1);
 +
-+	mod_node_page_state(pgdat, idx, val);
+ 	asm(
+ 	"1:	" PPC_LL "%[ret], 0(%[addr])\n"
+ 	"2:\n"
+--- a/arch/riscv/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
++++ a/arch/riscv/include/asm/word-at-a-time.h
+@@ -11,6 +11,7 @@
  
- 	rcu_read_lock();
- 	memcg = mem_cgroup_from_virt(p);
+ #include <asm/asm-extable.h>
+ #include <linux/bitops.h>
++#include <linux/instrumented.h>
+ #include <linux/wordpart.h>
  
- 	/*
--	 * Untracked pages have no memcg, no lruvec. Update only the
--	 * node. If we reparent the slab objects to the root memcg,
--	 * when we free the slab object, we need to update the per-memcg
--	 * vmstats to keep it correct for the root memcg.
-+	 * If we reparent the slab objects to the root memcg, when we free the
-+	 * slab object, we need to update the per-memcg vmstats to keep it
-+	 * correct for the root memcg.
- 	 */
--	if (!memcg) {
--		mod_node_page_state(pgdat, idx, val);
--	} else {
--		lruvec = mem_cgroup_lruvec(memcg, pgdat);
--		mod_lruvec_state(lruvec, idx, val);
--	}
-+	if (memcg)
-+		mod_memcg_node_state(memcg, pgdat->node_id, idx, val);
- 	rcu_read_unlock();
- }
+ struct word_at_a_time {
+@@ -60,6 +61,9 @@ static inline unsigned long load_unalign
+ {
+ 	unsigned long ret;
  
++	/* Check only the first byte, the rest may lie past the object */
++	instrument_read(addr, 1);
++
+ 	/* Load word from unaligned pointer addr */
+ 	asm(
+ 	"1:	" REG_L " %0, %2\n"
+--- a/arch/s390/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
++++ a/arch/s390/include/asm/word-at-a-time.h
+@@ -3,6 +3,7 @@
+ #define _ASM_WORD_AT_A_TIME_H
+ 
+ #include <linux/bitops.h>
++#include <linux/instrumented.h>
+ #include <linux/wordpart.h>
+ #include <asm/asm-extable.h>
+ #include <asm/bitsperlong.h>
+@@ -52,6 +53,9 @@ static inline unsigned long load_unalign
+ {
+ 	unsigned long data;
+ 
++	/* Check only the first byte, the rest may lie past the object */
++	instrument_read(addr, 1);
++
+ 	asm_inline volatile(
+ 		"0:	lg	%[data],0(%[addr])\n"
+ 		"1:\n"
+--- a/arch/x86/include/asm/word-at-a-time.h~word-at-a-time-check-the-first-byte-in-load_unaligned_zeropad
++++ a/arch/x86/include/asm/word-at-a-time.h
+@@ -3,6 +3,7 @@
+ #define _ASM_WORD_AT_A_TIME_H
+ 
+ #include <linux/bitops.h>
++#include <linux/instrumented.h>
+ #include <linux/wordpart.h>
+ 
+ struct word_at_a_time {
+@@ -71,6 +72,9 @@ static inline unsigned long load_unalign
+ {
+ 	unsigned long ret;
+ 
++	/* Check only the first byte, the rest may lie past the object */
++	instrument_read(addr, 1);
++
+ 	asm volatile(
+ 		"1:	mov %[mem], %[ret]\n"
+ 		"2:\n"
+diff --git a/tools/testing/selftests/powerpc/primitives/linux/instrumented.h a/tools/testing/selftests/powerpc/primitives/linux/instrumented.h
+new file mode 100644
+--- /dev/null
++++ a/tools/testing/selftests/powerpc/primitives/linux/instrumented.h
+@@ -0,0 +1,3 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* There is nothing for KASAN or KCSAN to check in user space. */
++#define instrument_read(p, size)	((void)(p), (void)(size))
 _
 
-Patches currently in -mm which might be from joannelkoong@gmail.com are
+Patches currently in -mm which might be from odys.yuan@gmail.com are
 
 
