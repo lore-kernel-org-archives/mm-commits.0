@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794912;
-	b=kmL69ehDWUD/QAxUFC1cVr6aNM/IZugHNmnt2LzrkpWFU11VKCZeFvRwo5s+Kxq2+MmC
-	 zsfQAJ0UJ9r4KiGC9YTz9qwP5sJbJiR+gLWCB9lDrE1eu21z1AiokLsw5uQvgTZVU7Daj
-	 kmXrzCJeDM2V+XLtXCa7iJUWcS6j5TWd5VM2J1i9cZdleLmjcE71ctV2agpETSq9qRpOc
-	 xUxoNRFjLrVdUOuOclVoiLAB7rI24dA3kBDW0A+hcwSpIqrh9jVV99GcadFm1LxviJt2s
-	 CeuB2JkSn6ZKT3gV81SmjuABtx+lyQNReyw62+vzQHAGHX8J+JI2g3vxjQ3+i2W8B+g==
+	t=1796794913;
+	b=n53c6qG2DQj2ZV+acD6hg5ZmBBivPygDbz58VBBVZq3RmFnAIjkL5qJjBpKU0Pzpg2Cs
+	 O9M3S6Ca/TznCOCnnfphbbVdNJYcZJLFStK9+nj1sDQJDYq01uMgVZdbrHJLUWsPbuwLu
+	 zVJ6mKZMX0eigiRibXpscF0NEe0hxWEib7VddAunACxeUZ7zKtFBGla7UCBBDKPioZMo1
+	 FGW2qdOvH2kT2nSNCTLWilZWGLizk0RHk7LXOv4BIc8AorayyoHqS6jKV2KvbmeSwAe2p
+	 jwim7H5I20ZvQX1koEuqyKQ2l5p5t5G8vpHnbkFOm7B6++/7rJtw0DQBk84BbL2TYqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794913;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=qLscRIyYilmvdNrPI4WUrdiCftIgjJSV6nFlQ1kCjlI=;
-	b=oVKbM/Qsp1CAgR0IvfVy300i9bi+YemHRqyOot6fANXVV6XmxekS+Aw90h+qgyLEZGWa
-	 348pQ/ZL4xvfgLUz1MtdLowIgv6SVdtXXT1Bt+b5NagZbFCZwB7oJ31NuFIfznnf/S4qg
-	 fqr5d7I7twxqJoNNMi2bpC5PO9fzt7WIqR0zzUnNfNIAKDj0zwxrc0yd9PGFltjandqzS
-	 bAAaSYF+tjeWV9jaFEG51xkNVNPpzklItmdZVALt9kiw7KUGZjK4tiHgrWmHOiXBWzUxx
-	 Y8qM5GMN7MEzk1o1qsywCFUMiXFx9PYVG0JelQKOCxFTDX7GX/iqZNa0hUaBpvtaWPw==
+	bh=Wf5jdvhEhg1UqgJ286m0V677Vi2TaRBgpeX/JT4otS4=;
+	b=Bzjp3e7COzjy9uUOk8Q/4eaoP7ybTyKDovDiEOVNCDRFAIr3iOol3vEVUUbop2mLV0dA
+	 GMAuKOhGb7B34WSuDcYv3wNujQHwm0adsFUgIkxpYERa/7y4t6kVWy7l0r5ypcdTwvXGP
+	 JoVR0hS5y9zpY2TdzoKaAqcx0pSY/6Y/trVeijuZQ0lo3Bi/p5nv4BDEdzdo3lD4Hd9Pv
+	 PmfDgWo9HvwxigPc2eFzYGW1r1qMebyuFDjVF23anR3mXFerNjl2E7pp07/bmgq3LFLrK
+	 5yB69/jW7tmXt6W3VtTClBKEEPO0fgQ+rBPrw9Gh6doubTn/Y8sjncGL1LBRqCuD7KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=E1xmxmx1;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mJ2PeJiR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A0D8606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:41:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8F3606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:41:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=E1xmxmx1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B88881F0092B;
-	Wed,  9 Dec 2026 05:41:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mJ2PeJiR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F4A31F00936;
+	Wed,  9 Dec 2026 05:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794911;
-	bh=qLscRIyYilmvdNrPI4WUrdiCftIgjJSV6nFlQ1kCjlI=;
+	d=linux-foundation.org; s=korg; t=1796794913;
+	bh=Wf5jdvhEhg1UqgJ286m0V677Vi2TaRBgpeX/JT4otS4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=E1xmxmx13gIPJzBym0DKcaVMYj0DxBEDbZOqSzrpP0i5PvFGDIzvsBS1+LfX7aP6u
-	 jNj+wPVRwAGmFxdJS6ZDqOOBMaWkEaGyUchm6/hlkFfGPufCBDk2WKcMk5HD4OnAhA
-	 2n74K4JZrjRomqwEKxgJzioUPr9isWLVbwSZKnsc=
-Date: Tue, 08 Dec 2026 21:41:51 -0800
-To: mm-commits@vger.kernel.org,yosry@kernel.org,terrelln@fb.com,
-	shakeel.butt@linux.dev,senozhatsky@chromium.org,riel@surriel.com,
-	nphamcs@gmail.com,herbert@gondor.apana.org.au,hannes@cmpxchg.org,
-	dsterba@suse.com,davem@davemloft.net,chengming.zhou@linux.dev,alex@ghiti.fr,
-	usama.arif@linux.dev,akpm@linux-foundation.org
+	b=mJ2PeJiRoB/tkI+q/K9zfNQ5PbDS+PdiWjMUoZ0P5ktL60FHqlSEcl6FFPCgUDIYT
+	 QoSrPQXrzFgiSOQkUw0EVdVRpFIY6YNwFrxGu+KBCCiXXjxY1tgAPY5KY3V277oTdl
+	 OVFBQsvP2zfaRZPBktuI3CJ6aq0u98jar6ejlJYw=
+Date: Tue, 08 Dec 2026 21:41:53 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
+	usama.arif@linux.dev,surenb@google.com,ryan.roberts@arm.com,rppt@kernel.org,
+	nico.pache@linux.dev,mhocko@suse.com,ljs@kernel.org,liam@infradead.org,
+	lance.yang@linux.dev,kas@kernel.org,dev.jain@arm.com,david@kernel.org,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,zenghui.yu@linux.dev,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261017160918.2738626-4-usama.arif@linux.dev>
-References: <20261017160918.2738626-4-usama.arif@linux.dev>
-Subject: [merged mm-stable] mm-zswap-use-stack-requests-for-synchronous-decompression.patch removed from -mm tree
-Message-Id: <20261209054151.B88881F0092B@smtp.kernel.org>
+In-Reply-To: <20261028100119.11340-1-zenghui.yu@linux.dev>
+References: <20261028100119.11340-1-zenghui.yu@linux.dev>
+Subject: [merged mm-stable] selftests-mm-skip-collapse_compound_extreme-on-thp-allocation-failure.patch removed from -mm tree
+Message-Id: <20261209054153.6F4A31F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,207 +59,101 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: zswap: use stack requests for synchronous decompression
+     Subject: selftests/mm: skip collapse_compound_extreme() on THP allocation failure
 has been removed from the -mm tree.  Its filename was
-     mm-zswap-use-stack-requests-for-synchronous-decompression.patch
+     selftests-mm-skip-collapse_compound_extreme-on-thp-allocation-failure.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Usama Arif <usama.arif@linux.dev>
-Subject: mm: zswap: use stack requests for synchronous decompression
-Date: Sat, 17 Oct 2026 09:08:55 -0700
+From: "Zenghui Yu (Huawei)" <zenghui.yu@linux.dev>
+Subject: selftests/mm: skip collapse_compound_extreme() on THP allocation failure
+Date: Wed, 28 Oct 2026 18:01:19 +0800
 
-With separate requests for compression and decompression, loads still
-serialize on the per-CPU decompression mutex. A low-priority load that
-is preempted after the codec drops its stream lock keeps holding the mutex
-and stalls every other load on that CPU, including higher-priority ones.
+collapse_compound_extreme() needs hpage_pmd_nr PMD-order allocations in a
+row, and it kills the whole test binary via ksft_exit_fail_msg() as soon
+as one of them fails.
 
-Synchronous algorithms can use an on-stack request, so decompress with
-one and take no zswap lock. All in-tree software compressors qualify.
-The Crypto API enforces MAX_SYNC_COMP_REQSIZE during initialization,
-so checking acomp_is_async() is sufficient. Asynchronous algorithms
-keep the per-CPU request and mutex, which is still taken before the
-zsmalloc read lock.
+Gating the case by PMD size (commit b36bec6a01b1) -- the current
+workaround for arm64 with 64K base pages, where a 512M PMD makes every
+construction step an order-13 allocation -- is not enough: the case still
+dies below the cutoff, e.g.  on an arm64 VM with 16K base pages and 8G of
+RAM, where the construction would need ~64G worth of PMD-order
+allocations.
 
-Reading the per-CPU context without the mutex is safe. Since
-commit ef3c0f6cb798e ("mm: zswap: tie per-CPU acomp_ctx lifetime to the
-pool"), it is set up before its CPU comes online and is not torn down
-until the pool is destroyed. The codecs keep their own stream locks, and
-crypto_acomp_decompress() rejects on-stack requests only for
-asynchronous transforms, which never take this path.
+Remove the PMD-size gating and treat a failure to allocate a huge page
+during the construction as a skip: whether the allocator can hand out that
+many PMD-order folios in a row depends on the memory available on the
+machine, not on the kernel.
 
-For software compressors this drops the heap request added for
-decompression. The on-stack request and wait take 216 bytes, which
-makes the load path about 270 bytes deeper on x86-64. Asynchronous
-algorithms pay this too.
-
-Link: https://patch.msgid.link/20261017160918.2738626-4-usama.arif@linux.dev
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
+Link: https://patch.msgid.link/20261028100119.11340-1-zenghui.yu@linux.dev
+Signed-off-by: Zenghui Yu (Huawei) <zenghui.yu@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Nhat Pham <nphamcs@gmail.com>
-Acked-by: Yosry Ahmed <yosry@kernel.org>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: <chengming.zhou@linux.dev>
-Cc: David Sterba <dsterba@suse.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Nick Terrell <terrelln@fb.com>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: <alex@ghiti.fr>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: David S. Miller <davem@davemloft.net>
+Suggested-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Link: https://lore.kernel.org/all/atiQmWnz8zx2AKI7@thinkstation
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Nico Pache <nico.pache@linux.dev>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
 
- mm/zswap.c |   82 ++++++++++++++++++++++++++++++++++-----------------
- 1 file changed, 56 insertions(+), 26 deletions(-)
+ tools/testing/selftests/mm/khugepaged.c |   26 +++++++++++-----------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
---- a/mm/zswap.c~mm-zswap-use-stack-requests-for-synchronous-decompression
-+++ a/mm/zswap.c
-@@ -153,7 +153,7 @@ struct zswap_comp_ctx {
- struct crypto_acomp_ctx {
- 	struct crypto_acomp *acomp;
- 	struct zswap_comp_ctx comp;
--	struct zswap_acomp_req decomp;
-+	struct zswap_acomp_req decomp;	/* unused with on-stack requests */
- };
+--- a/tools/testing/selftests/mm/khugepaged.c~selftests-mm-skip-collapse_compound_extreme-on-thp-allocation-failure
++++ a/tools/testing/selftests/mm/khugepaged.c
+@@ -953,23 +953,25 @@ static void collapse_compound_extreme(st
+ 	void *p;
+ 	int i;
  
- /*
-@@ -803,6 +803,18 @@ static void zswap_entry_free(struct zswa
- /*********************************
- * compressed storage functions
- **********************************/
-+static void zswap_set_acomp_req_callback(struct acomp_req *req,
-+					 struct crypto_wait *wait)
-+{
-+	/*
-+	 * if the backend of acomp is async zip, crypto_req_done() will wakeup
-+	 * crypto_wait_req(); if the backend of acomp is scomp, the callback
-+	 * won't be called, crypto_wait_req() will return without blocking.
-+	 */
-+	acomp_request_set_callback(req, CRYPTO_TFM_REQ_MAY_BACKLOG,
-+				   crypto_req_done, wait);
-+}
-+
- static int zswap_acomp_req_init(struct zswap_acomp_req *areq,
- 				struct crypto_acomp *acomp)
- {
-@@ -812,14 +824,7 @@ static int zswap_acomp_req_init(struct z
- 		return -ENOMEM;
- 
- 	crypto_init_wait(&areq->wait);
--
 -	/*
--	 * if the backend of acomp is async zip, crypto_req_done() will wakeup
--	 * crypto_wait_req(); if the backend of acomp is scomp, the callback
--	 * won't be called, crypto_wait_req() will return without blocking.
+-	 * This needs hpage_pmd_nr PMD-order allocations in a row, which the
+-	 * allocator will not supply if the PMD is very large.
 -	 */
--	acomp_request_set_callback(areq->req, CRYPTO_TFM_REQ_MAY_BACKLOG,
--				   crypto_req_done, &areq->wait);
-+	zswap_set_acomp_req_callback(areq->req, &areq->wait);
- 
- 	mutex_init(&areq->mutex);
- 	return 0;
-@@ -860,9 +865,12 @@ static int zswap_cpu_comp_prepare(unsign
- 	if (ret)
- 		goto req_fail;
- 
--	ret = zswap_acomp_req_init(&acomp_ctx->decomp, acomp_ctx->acomp);
--	if (ret)
--		goto req_fail;
-+	/* Skip the per-CPU request when decompression can use the stack. */
-+	if (acomp_is_async(acomp_ctx->acomp)) {
-+		ret = zswap_acomp_req_init(&acomp_ctx->decomp, acomp_ctx->acomp);
-+		if (ret)
-+			goto req_fail;
-+	}
- 
- 	return 0;
- 
-@@ -959,19 +967,14 @@ unlock:
- 	return comp_ret == 0 && alloc_ret == 0;
- }
- 
--static bool zswap_decompress(struct zswap_entry *entry, struct folio *folio)
-+static bool __zswap_decompress(struct zswap_entry *entry,
-+			       struct zswap_pool *pool, struct acomp_req *req,
-+			       struct crypto_wait *wait, struct folio *folio)
- {
--	struct zswap_pool *pool = zswap_entry_pool(entry);
- 	struct scatterlist input[2]; /* zsmalloc returns an SG list 1-2 entries */
- 	struct scatterlist output;
--	struct crypto_acomp_ctx *acomp_ctx;
- 	int ret = 0, dlen;
- 
--	if (WARN_ON_ONCE(!pool))
--		return false;
+-	if (hpage_pmd_size > (32UL << 20)) {
+-		ksft_test_result_skip("%s: PMD too large for fault-time THP construction\n",
+-				      __func__);
+-		return;
+-	}
 -
--	acomp_ctx = raw_cpu_ptr(pool->acomp_ctx);
--	mutex_lock(&acomp_ctx->decomp.mutex);
- 	zs_obj_read_sg_begin(pool->zs_pool, entry->handle, input, entry->length);
+ 	p = ops->setup_area(1);
+ 	ksft_print_msg("Construct PTE page table full of different PTE-mapped compound pages\n");
+ 	for (i = 0; i < hpage_pmd_nr; i++) {
+ 		madvise(BASE_ADDR, hpage_pmd_size, MADV_HUGEPAGE);
+ 		ops->fault(BASE_ADDR, 0, hpage_pmd_size);
+-		if (!ops->check_huge(BASE_ADDR, hpage_pmd_size, 1, hpage_pmd_size))
+-			ksft_exit_fail_msg("Failed to allocate huge page\n");
++		if (!ops->check_huge(BASE_ADDR, hpage_pmd_size, 1, hpage_pmd_size)) {
++			/*
++			 * Constructing the PTE table requires hpage_pmd_nr
++			 * PMD-order allocations in a row.  Whether the
++			 * allocator can supply them depends on the memory
++			 * available on the machine, not on the kernel: skip
++			 * instead of failing the test run.
++			 */
++			ops->cleanup_area(BASE_ADDR - i * page_size,
++					  i * page_size + hpage_pmd_size);
++			ksft_test_result_skip("%s: Failed to allocate huge page\n",
++					      __func__);
++			return;
++		}
+ 		madvise(BASE_ADDR, hpage_pmd_size, MADV_NOHUGEPAGE);
  
- 	/* zswap entries of length PAGE_SIZE are not compressed. */
-@@ -988,15 +991,13 @@ static bool zswap_decompress(struct zswa
- 	} else {
- 		sg_init_table(&output, 1);
- 		sg_set_folio(&output, folio, PAGE_SIZE, 0);
--		acomp_request_set_params(acomp_ctx->decomp.req, input, &output,
--					 entry->length, PAGE_SIZE);
--		ret = crypto_acomp_decompress(acomp_ctx->decomp.req);
--		ret = crypto_wait_req(ret, &acomp_ctx->decomp.wait);
--		dlen = acomp_ctx->decomp.req->dlen;
-+		acomp_request_set_params(req, input, &output, entry->length, PAGE_SIZE);
-+		ret = crypto_acomp_decompress(req);
-+		ret = crypto_wait_req(ret, wait);
-+		dlen = req->dlen;
- 	}
- 
- 	zs_obj_read_sg_end(pool->zs_pool, entry->handle);
--	mutex_unlock(&acomp_ctx->decomp.mutex);
- 
- 	if (!ret && dlen == PAGE_SIZE)
- 		return true;
-@@ -1010,6 +1011,35 @@ static bool zswap_decompress(struct zswa
- 	return false;
- }
- 
-+static bool zswap_decompress(struct zswap_entry *entry, struct folio *folio)
-+{
-+	struct zswap_pool *pool = zswap_entry_pool(entry);
-+	struct crypto_acomp_ctx *acomp_ctx;
-+	bool ret;
-+
-+	if (WARN_ON_ONCE(!pool))
-+		return false;
-+
-+	acomp_ctx = raw_cpu_ptr(pool->acomp_ctx);
-+	/*
-+	 * Use a private on-stack request when the transform supports it.
-+	 * Otherwise serialize decompression on the shared per-CPU request.
-+	 */
-+	if (!acomp_ctx->decomp.req) {
-+		ACOMP_REQUEST_ON_STACK(req, acomp_ctx->acomp);
-+		DECLARE_CRYPTO_WAIT(wait);
-+
-+		zswap_set_acomp_req_callback(req, &wait);
-+		return __zswap_decompress(entry, pool, req, &wait, folio);
-+	}
-+
-+	mutex_lock(&acomp_ctx->decomp.mutex);
-+	ret = __zswap_decompress(entry, pool, acomp_ctx->decomp.req,
-+				 &acomp_ctx->decomp.wait, folio);
-+	mutex_unlock(&acomp_ctx->decomp.mutex);
-+	return ret;
-+}
-+
- /*********************************
- * writeback code
- **********************************/
+ 		p = mremap(BASE_ADDR - i * page_size,
 _
 
-Patches currently in -mm which might be from usama.arif@linux.dev are
+Patches currently in -mm which might be from zenghui.yu@linux.dev are
 
-fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch
-fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps.patch
-fs-proc-task_mmu-account-device-private-pmds-as-present-in-smaps.patch
 
