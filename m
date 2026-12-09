@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837022;
-	b=ygsh3olmVpEG6rJkAdTqDtdl330+8xw8HJ8Cd8Oq3RsG9cllkQxsXv+gQEgsJLd5H8AK
-	 YpgiZGg36TaucPSPgZRxdPeDcZ5+p6TLHq3+XH/lu5yXz3jtfxkTblsEfLtCXIQqHTKaO
-	 Dyv5yCQWMzTzOu9LG+o6wKZBE6LBX94ProfgROFq2UolCVAB6PpYYRV/oAvMuvlReN/uj
-	 lhgWJYv9GvYxQnKYFmnHBwXd8xiqyxgT5Ek7xWBA/aDtfhhGxn29T9n8o9/Ocib1yiqqD
-	 XwFJzqk4AiPgleYjsA7xq0Pg8YkxMSCAxUI4D0hxsFDM8lCNhyq6A2O46aI0/A1PnfQ==
+	t=1796837024;
+	b=fwEAMNG9ahNLXeAuGFE++iKRtsIEPfhoMu5pQQ3oL7d0iROTXVjZb6DOYrWABXGs4Zfz
+	 4iHQwS7N5NrpEA1iQ/7qrP+4fps5GBD9n9NJ6QcxNf8EoIdhB5WaU6cW4CzcweM/j52sc
+	 9udlL/cxgCloIOo300w2sRb6Qahg5xPVsMq4uTuSu1JpSqTHXX0SyEU9TZywcP/Q/tnjZ
+	 DO1kCQ9UB3MX4YG1yv6qaZI1yPCs6S4efK3LkHp0PSspvDCULmv3ZGSSEakjupBbB69Ro
+	 +f90wGcybTliB+o4ENHpleYN13s5hxgrVmNCdieQTXfnkFPuBhIKSyGjIb1tFqkSBqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837024;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=e6kUuTBm78ZdxH7TIJPdmqsB3wtjoJSyp8ySjG1DSHc=;
-	b=dpHK6C6tYvY9l/hyovikfSa5CiuPFFNNJufgMTfA8WnQVLHStNruGd73uFrXWKxI0gFx
-	 DFcjShqKt66x7A4WIgNdyqIpYJ/TdWtHK7YweFTgphlKe4AYVlP55+A13jnEqkCYxZfVo
-	 nwwPnsMWuZZUUHTkukr1vwHZvozK9m/5s6W4Bc3dYTwnlsz+q8sjihId9MWoEISLSvv9e
-	 YYQ+NYMi07O594Hdx+4So/DCfbmOiqvp8C5GresIj13ngRzDEHAtGnrMsAXFKvBGww+bl
-	 dGEptFNE9cDp0+FC8bDobp5jnojgCyD9AvPwqSEKBYjcwLiK8xjuCxiR78GbFg/YMZQ==
+	bh=WROl23z+ru787hQUaOXbQH3R+t6OM1w1fyhbs3cLWks=;
+	b=B6KwAHgSizExjNT2tAkeVHwjS0TRiBkr1Maxp11OrisGSVNs79atZN9CUbd9UIeBGneo
+	 iKZs2zE9uPjma9jGiC6Amf1niVEyEL4CJYOBhtz/9d8TO7fl+xZaq7p4iSsqirD/f556q
+	 22wXVx4646UECf2S8evwplT8R7y3wMm115/cx+9jrTtP4pGQraZA9t7aVawfgWngUe4K6
+	 l5bnpr4UrOiDzKmtfLwWj+OVd6+iTKQWamFGfH3ml9NsZqCeLlJGWUrGN9gppCBnMtSd/
+	 pPQAv31vW8EQdzK8wjY53leZSQp3NqSuNc7HDvpfkgoCnagXAHOgVyqho45Ahnce2iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IjmRFQMk;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=13y5l51h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0ABD606A336
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F77606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IjmRFQMk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69EA81F0092B;
-	Wed,  9 Dec 2026 17:23:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=13y5l51h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF30B1F0092B;
+	Wed,  9 Dec 2026 17:23:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796837022;
-	bh=e6kUuTBm78ZdxH7TIJPdmqsB3wtjoJSyp8ySjG1DSHc=;
+	d=linux-foundation.org; s=korg; t=1796837023;
+	bh=WROl23z+ru787hQUaOXbQH3R+t6OM1w1fyhbs3cLWks=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=IjmRFQMklG+lyBA/+ebfCDYWQobz7nn0m+D+xVFsu9sh5J0rMopAZUYBsvExuc7nK
-	 R8l9MlwtCywXEi09ThMwWQoMVHoo4qfyuqFF1OHiCjou4IcsfYCY0+o35Q9BohVexf
-	 9NV3P5XhVjpU0KBC2tO98TfzXZwGEz04F3In2aa8=
-Date: Wed, 09 Dec 2026 09:23:42 -0800
+	b=13y5l51h6GMKAAIc+p4zOOQJIFPkk+10745AEPJ4AdUt3EkqZqTeeGHSsR4dYMNhk
+	 LhR+QuGm+sC7k4RQBRe8d5B+VFXFw3fqJFxKO12eGcFAVcIU9vlQEsKprgMA5k/qgm
+	 tS0K+mB5FMAmlHXf8BoXQuoZMzmzjrP63uNFc4os=
+Date: Wed, 09 Dec 2026 09:23:43 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,jlbec@evilplan.org,
 	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261109122121.21473-14-joseph.qi@linux.alibaba.com>
-References: <20261109122121.21473-14-joseph.qi@linux.alibaba.com>
-Subject: [merged mm-nonmm-stable] ocfs2-abstract-the-fast-symlink-dinode-guard-and-size-check.patch removed from -mm tree
-Message-Id: <20261209172342.69EA81F0092B@smtp.kernel.org>
+In-Reply-To: <20261109122121.21473-15-joseph.qi@linux.alibaba.com>
+References: <20261109122121.21473-15-joseph.qi@linux.alibaba.com>
+Subject: [merged mm-nonmm-stable] ocfs2-abstract-the-fast-symlink-nul-termination-check.patch removed from -mm tree
+Message-Id: <20261209172343.AF30B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,78 +55,81 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: abstract the fast symlink dinode guard and size check
+     Subject: ocfs2: abstract the fast symlink NUL-termination check
 has been removed from the -mm tree.  Its filename was
-     ocfs2-abstract-the-fast-symlink-dinode-guard-and-size-check.patch
+     ocfs2-abstract-the-fast-symlink-nul-termination-check.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: abstract the fast symlink dinode guard and size check
-Date: Mon, 09 Nov 2026 20:21:03 +0800
+Subject: ocfs2: abstract the fast symlink NUL-termination check
+Date: Mon, 09 Nov 2026 20:21:04 +0800
 
-Introduce ocfs2_dinode_is_fast_symlink() for the S_ISLNK with no
-allocated clusters test that selects the id2.i_symlink union arm, and
-ocfs2_dinode_has_oversized_fast_symlink() for the i_size bound.
+Fold the strnlen() test into a predicate that bounds the read itself
+against ocfs2_fast_symlink_chars(), which is exactly the space available
+for id2.i_symlink in the inode block.
 
-The guard is deliberately not shared with the similar test inside
-ocfs2_dinode_has_extents(), which additionally requires a non-zero
-i_size.  A zero-length, zero-cluster symlink currently falls through to
-the extent list checks, and reusing one predicate for both would change
-that.
+The open-coded version was only safe because the preceding i_size check
+had already bailed: i_size comes from disk, so an unbounded strnlen() on
+i_size + 1 bytes can run past the end of the buffer.  Keeping that
+ordering dependency implicit in a helper would be fragile, especially
+once the filecheck variant starts calling it, so the predicate returns
+false for an oversized i_size and leaves that case to
+ocfs2_dinode_has_oversized_fast_symlink().
+
+At the existing call site the size check still runs first, so behaviour
+is unchanged.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261109122121.21473-14-joseph.qi@linux.alibaba.com
+Link: https://patch.msgid.link/20261109122121.21473-15-joseph.qi@linux.alibaba.com
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 
- fs/ocfs2/inode.c |   20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ fs/ocfs2/inode.c |   21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
---- a/fs/ocfs2/inode.c~ocfs2-abstract-the-fast-symlink-dinode-guard-and-size-check
+--- a/fs/ocfs2/inode.c~ocfs2-abstract-the-fast-symlink-nul-termination-check
 +++ a/fs/ocfs2/inode.c
-@@ -192,6 +192,21 @@ static bool ocfs2_dinode_has_inline_size
- 	return le64_to_cpu(di->i_size) > le16_to_cpu(di->id2.i_data.id_count);
+@@ -207,6 +207,25 @@ static bool ocfs2_dinode_has_oversized_f
+ 	return le64_to_cpu(di->i_size) >= ocfs2_fast_symlink_chars(sb);
  }
  
-+/*
-+ * Unlike the similar test in ocfs2_dinode_has_extents(), this does not require
-+ * a non-zero i_size: a zero-length fast symlink is still validated here.
-+ */
-+static bool ocfs2_dinode_is_fast_symlink(struct ocfs2_dinode *di)
++static bool ocfs2_dinode_has_unterminated_fast_symlink(struct super_block *sb,
++						       struct ocfs2_dinode *di)
 +{
-+	return S_ISLNK(le16_to_cpu(di->i_mode)) && !le32_to_cpu(di->i_clusters);
-+}
++	u64 i_size = le64_to_cpu(di->i_size);
 +
-+static bool ocfs2_dinode_has_oversized_fast_symlink(struct super_block *sb,
-+						    struct ocfs2_dinode *di)
-+{
-+	return le64_to_cpu(di->i_size) >= ocfs2_fast_symlink_chars(sb);
++	/*
++	 * Bound the strnlen() here rather than relying on the caller having
++	 * rejected an oversized i_size first.  i_size comes from disk, and
++	 * ocfs2_fast_symlink_chars() is exactly the space available in the
++	 * inode block, so without this bound the read can run past it.
++	 * An oversized i_size is reported by
++	 * ocfs2_dinode_has_oversized_fast_symlink() instead.
++	 */
++	if (i_size >= ocfs2_fast_symlink_chars(sb))
++		return false;
++
++	return strnlen((char *)di->id2.i_symlink, i_size + 1) != i_size;
 +}
 +
  void ocfs2_set_inode_flags(struct inode *inode)
  {
  	unsigned int flags = OCFS2_I(inode)->ip_attr;
-@@ -1784,12 +1799,11 @@ int ocfs2_validate_inode_block(struct su
+@@ -1812,7 +1831,7 @@ int ocfs2_validate_inode_block(struct su
+ 			goto bail;
  		}
- 	}
  
--	if (S_ISLNK(le16_to_cpu(di->i_mode)) &&
--	    !le32_to_cpu(di->i_clusters)) {
-+	if (ocfs2_dinode_is_fast_symlink(di)) {
- 		int max_inline = ocfs2_fast_symlink_chars(sb);
- 		u64 i_size = le64_to_cpu(di->i_size);
- 
--		if (i_size >= max_inline) {
-+		if (ocfs2_dinode_has_oversized_fast_symlink(sb, di)) {
+-		if (strnlen((char *)di->id2.i_symlink, i_size + 1) != i_size) {
++		if (ocfs2_dinode_has_unterminated_fast_symlink(sb, di)) {
  			rc = ocfs2_error(sb,
- 					 "Invalid dinode #%llu: fast symlink i_size %llu exceeds max %d\n",
+ 					 "Invalid dinode #%llu: fast symlink is not NUL-terminated at i_size %llu\n",
  					 (unsigned long long)bh->b_blocknr,
 _
 
