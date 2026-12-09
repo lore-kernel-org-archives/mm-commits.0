@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795057;
-	b=i50DaS0wW+vmOo7Su23mnNxLztXntr5nm47bkmOhzttrY2YxUpCJ7Y1MpaUMFg9+LY+T
-	 Q0j4AHegJ2rJJMh9v+DmZ6xH8esE0aNkX88OwshzD2KkkM9SXTZCoetzS8u95mfrgJWGW
-	 QeTAj77Oa+xY0rI/illNvqE9qlDs8G33yE/RSB9PIc8sW4N26zGPIy1x+TI1p0qgVGtfj
-	 zC46VxJTvfnvhOitsmjC0yXXx1dZuJNOkh4ft9f/ILvSY3rbrz5rx/gBLiK3hqVk75awT
-	 FGlyIyaqZkjBOeJpm1uLMI0/dIC3WWDGs0S6HiMDurRM4GQ5FZsk7SCvObjIYxnh+Kw==
+	t=1796795059;
+	b=jkeTkD+6e2GmycX5aEDmtwIVXUqVODSktfQNVMISwRzL6zUeb4IchyAMTSRf1ln+1bCe
+	 +8jxhoJ0FS6wdQs27USE5ien7Hfm2F7oDvdQ1Eki2C+NK/1Dh3pzH4n5JI6Aq8J47byK6
+	 NZWK8cTDLRUTvnE8PMH+B1b/Dlgl8EcYrPOswtOC+AlmnI2saVwX/iSJQp0gTbdU4mJld
+	 ah4kQS6js4Z3mw7WF6142oCnT+YNvahOS4wWRzrG/V3Z9z4Bp7J4Myy9LyUvzW91J70kF
+	 zMpxVxuPOqfOgwkt2Gpt5Dr891QN5ta0X89WdQK+oJfZsAVMElIYtSzdXPLx+VkAC4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795059;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=5QDuyN5lIu7cOXSGHBEzUWvPWX+soymknCiNm8Sgiu8=;
-	b=x5tpnDVDvwLxQzlxTSyHGYtagHat54kWAgQsT/80MAcrDERsqmm494AfbsjjDolaSo9e
-	 9veEtA0wRUVuHnbrCbdTWjV0EPIufzkHgDsrShRkVEYCEInrhFmVG0siKPtCn1gXLAWUP
-	 1moO+WnkL3GgwhizTQdfxVGnUqboh18m3QXtbY3JmO8agD/6evlmKwzjevV/qVGXlnZgb
-	 ytSNEsQf8zSYXyCLXqtMYcg2hmYVc05QQOOglLWp9pVT7jxBb60P6cxdk9sqJJyr3aYjk
-	 IsDmebJicZBvPaZfBbLtFoOYzIaryUa0o/GKxb0/tu0EAY6Avum8BTizVf2iZMzyw/g==
+	bh=V33Liv54RgSaXNe353Pp5xEQbv1buNzZkpEZe98rpEM=;
+	b=D2qK3wmDX96DwCiVJj3SQq84VICshAqm5W/Lx8TSy7OkVL18WN2dRdL/0c2Cavn3Eysq
+	 1Jj3SH2m4ED5izD6iPfA4Yyz7ihapWJ7K5bL/3XUS3DEYTMNikJDbyn4ysZs0G0wEZorR
+	 8ZRvMU6q3cpX2SWXjv8I7L0ZK5IKcmJGP3Eqh2eP1o4bn8UUxU75jQoI4U3BHibL9RKxH
+	 LbrhzM24WNmNS/5F/f+sQZTYQsQY+EvQM490oxKBUrk7ofAZNmSVj/4+A6qxv5GewZo6w
+	 AhugrhtY11Po0D1wwxhkQWjiGee++F20beXP2MU3X6NpFK8H8fVVX1cefqkTZTMxO9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=b7HGI7b4;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XWG3jw1w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD40606A33C
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79871606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=b7HGI7b4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B061F00A15;
-	Wed,  9 Dec 2026 05:44:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XWG3jw1w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3D91F00936;
+	Wed,  9 Dec 2026 05:44:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795057;
-	bh=5QDuyN5lIu7cOXSGHBEzUWvPWX+soymknCiNm8Sgiu8=;
+	d=linux-foundation.org; s=korg; t=1796795059;
+	bh=V33Liv54RgSaXNe353Pp5xEQbv1buNzZkpEZe98rpEM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=b7HGI7b4MC2dRnXR82ImZSli9JqdBTB6urdwHvgKXO3iS6dpVonhyiLusNDmsVTG8
-	 dC8oSoPd0ucqDRxNwb68Ezl+/zYqGVEiITPFH9mNwpO0uvm3hlk9bb+1EX8z7SjMcT
-	 eXq1+FLD9B3HPrzSYRzC1zhRDNn2W/mG2EOsX7ps=
-Date: Tue, 08 Dec 2026 21:44:17 -0800
+	b=XWG3jw1wCV9S4gRzS7AveIeTXRpBPnIiOPx066nb90NZcjAwEM+fwEmwxUKjxnI8T
+	 tDmK3he90N7vWCbCmJ3wjAKTsdGpa90w/BJMCVdnKYy4oFOZVwD6W+qITDcpWAOosR
+	 9eRG0iNotCrBhuH0hPok6zNfLkTeJ4A1k0BJD7Uw=
+Date: Tue, 08 Dec 2026 21:44:18 -0800
 To: mm-commits@vger.kernel.org,zhangyili01@baidu.com,rppt@kernel.org,
 	qi.zheng@linux.dev,osalvador@suse.de,osalvador@kernel.org,
 	lance.yang@linux.dev,kas@kernel.org,jthoughton@google.com,david@kernel.org,
 	chenhuacai@kernel.org,akpm@linux-foundation.org,muchun.song@linux.dev
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107022756.77731-13-songmuchun@bytedance.com>
-References: <20261107022756.77731-13-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb_vmemmap-unify-vmemmap-range-restoration.patch removed from -mm tree
-Message-Id: <20261209054417.99B061F00A15@smtp.kernel.org>
+In-Reply-To: <20261107022756.77731-14-songmuchun@bytedance.com>
+References: <20261107022756.77731-14-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-hugetlb_vmemmap-make-vmemmap-pte-conversion-folio-oriented.patch removed from -mm tree
+Message-Id: <20261209054419.3F3D91F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,28 +57,30 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: hugetlb_vmemmap: unify vmemmap range restoration
+     Subject: mm: hugetlb_vmemmap: make vmemmap PTE conversion folio-oriented
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_vmemmap-unify-vmemmap-range-restoration.patch
+     mm-hugetlb_vmemmap-make-vmemmap-pte-conversion-folio-oriented.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Muchun Song <muchun.song@linux.dev>
-Subject: mm: hugetlb_vmemmap: unify vmemmap range restoration
-Date: Sat, 07 Nov 2026 10:27:55 +0800
+Subject: mm: hugetlb_vmemmap: make vmemmap PTE conversion folio-oriented
+Date: Sat, 07 Nov 2026 10:27:56 +0800
 
-Restoring an optimized folio and rolling back a partial optimization
-both restore a vmemmap range, but the operation is currently implemented
-separately in each path.
+Converting a folio's vmemmap mappings from PMDs to PTEs is a per-folio
+operation, but the current interface exposes a raw address range and
+hardcodes deferred TLB flushing.  This splits the common mechanism
+across layers and couples it to the HugeTLB batching policy.
 
-Use a single range-restoration path for both cases, making rollback an
-explicit bounded form of normal restoration.
+Make the folio the unit of PTE conversion and let callers select the TLB
+flush policy through the folio-oriented interface.  This keeps
+HugeTLB-specific eligibility and batching outside the common operation.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261107022756.77731-13-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261107022756.77731-14-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <muchun.song@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
@@ -93,72 +95,77 @@ Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
 Cc: Huacai Chen <chenhuacai@kernel.org>
 
- mm/hugetlb_vmemmap.c |   33 ++++++++++++++-------------------
- 1 file changed, 14 insertions(+), 19 deletions(-)
+ mm/hugetlb_vmemmap.c |   37 ++++++++++++++++---------------------
+ 1 file changed, 16 insertions(+), 21 deletions(-)
 
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-unify-vmemmap-range-restoration
+--- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-make-vmemmap-pte-conversion-folio-oriented
 +++ a/mm/hugetlb_vmemmap.c
-@@ -287,6 +287,18 @@ static int vmemmap_restore_pte(pte_t *pt
- 	return 0;
+@@ -300,19 +300,22 @@ static inline int vmemmap_restore_range(
  }
  
-+static inline int vmemmap_restore_range(unsigned long start, unsigned long end,
-+		struct list_head *vmemmap_pages, unsigned long flags)
-+{
-+	struct vmemmap_remap_walk walk = {
-+		.remap_pte	= vmemmap_restore_pte,
-+		.vmemmap_pages	= vmemmap_pages,
-+		.flags		= flags,
-+	};
-+
-+	return vmemmap_remap_range(start, end, &walk);
-+}
-+
  /**
-  * vmemmap_remap_split - split the vmemmap virtual address range [@start, @end)
-  *                      backing PMDs of the directmap into PTEs
-@@ -348,19 +360,7 @@ static int vmemmap_optimize_folio(const
- 		return ret;
+- * vmemmap_remap_split - split the vmemmap virtual address range [@start, @end)
+- *                      backing PMDs of the directmap into PTEs
+- * @start:     start address of the vmemmap virtual address range that we want
+- *             to remap.
+- * @end:       end address of the vmemmap virtual address range that we want to
+- *             remap.
++ * vmemmap_pteify_folio - convert the vmemmap backing of a folio to PTE mappings
++ * @folio:	folio whose vmemmap range should be converted to PTE mappings.
++ * @flags:	vmemmap remap control flags passed to vmemmap_remap_walk.
++ *
++ * Convert mappings covering @folio's vmemmap into PTE mappings. If TLB flushing
++ * is skipped, the caller must flush TLBs after all pteify operations are complete
++ * before remapping the folio's vmemmap pages.
++ *
+  * Return: %0 on success, negative error code otherwise.
+  */
+-static int vmemmap_remap_split(unsigned long start, unsigned long end)
++static int vmemmap_pteify_folio(const struct folio *folio, unsigned long flags)
+ {
++	unsigned long start = (unsigned long)folio_page(folio, 0);
++	unsigned long end = start + folio_vmemmap_size(folio);
+ 	struct vmemmap_remap_walk walk = {
+-		.remap_pte	= NULL,
+-		.flags		= VMEMMAP_DEFER_TLB_FLUSH,
++		.flags		= flags,
+ 	};
  
- 	end = start + walk.nr_walked * PAGE_SIZE;
+ 	return vmemmap_remap_range(start, end, &walk);
+@@ -537,21 +540,13 @@ void hugetlb_vmemmap_optimize_folio(cons
+ 	free_vmemmap_page_list(&vmemmap_pages);
+ }
+ 
+-static int hugetlb_vmemmap_split_folio(const struct hstate *h, struct folio *folio)
++static int hugetlb_vmemmap_pteify_folio(const struct hstate *h, struct folio *folio,
++		unsigned long flags)
+ {
+-	unsigned long vmemmap_start, vmemmap_end;
+-
+ 	if (!vmemmap_should_optimize_folio(h, folio))
+ 		return 0;
+ 
+-	vmemmap_start	= (unsigned long)&folio->page;
+-	vmemmap_end	= vmemmap_start + hugetlb_vmemmap_size(h);
 -
 -	/*
--	 * vmemmap_pages contains pages from the previous vmemmap_remap_range()
--	 * call which failed.  These are pages which were removed from
--	 * the vmemmap. They will be restored in the following call.
+-	 * Split PMDs on the vmemmap virtual address range [@vmemmap_start,
+-	 * @vmemmap_end]
 -	 */
--	walk = (struct vmemmap_remap_walk) {
--		.remap_pte	= vmemmap_restore_pte,
--		.vmemmap_pages	= vmemmap_pages,
--		.flags		= 0,
--	};
--
--	vmemmap_remap_range(start, end, &walk);
-+	vmemmap_restore_range(start, end, vmemmap_pages, 0);
- 
- 	return ret;
- }
-@@ -382,11 +382,6 @@ static int vmemmap_restore_folio(const s
- 	unsigned long end = start + folio_vmemmap_size(folio);
- 	int ret, nid = folio_nid(folio);
- 	LIST_HEAD(vmemmap_pages);
--	struct vmemmap_remap_walk walk = {
--		.remap_pte	= vmemmap_restore_pte,
--		.vmemmap_pages	= &vmemmap_pages,
--		.flags		= flags,
--	};
- 
- 	start += VMEMMAP_OPTIMIZATION_SIZE;
- 	ret = alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / PAGE_SIZE,
-@@ -394,7 +389,7 @@ static int vmemmap_restore_folio(const s
- 	if (ret)
- 		return ret;
- 
--	return vmemmap_remap_range(start, end, &walk);
-+	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
+-	return vmemmap_remap_split(vmemmap_start, vmemmap_end);
++	return vmemmap_pteify_folio(folio, flags);
  }
  
- static bool vmemmap_optimize_enabled = IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON);
+ void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head *folio_list)
+@@ -576,7 +571,7 @@ void hugetlb_vmemmap_optimize_folios(str
+ 
+ 		nr_to_optimize++;
+ 
+-		ret = hugetlb_vmemmap_split_folio(h, folio);
++		ret = hugetlb_vmemmap_pteify_folio(h, folio, flags);
+ 
+ 		/*
+ 		 * Splitting the PMD requires allocating a page, thus let's fail
 _
 
 Patches currently in -mm which might be from muchun.song@linux.dev are
