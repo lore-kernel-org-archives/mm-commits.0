@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836990;
-	b=FhKxHx+8mxvUWBjGrSTAQIYtJYlZUuXCqqP4My+QlHhm94LwCRV8ZI5kb8xPZadW3c1F
-	 yU+die50mwCDCSmHRPfGKKL8gp23Uhpb00paZnUBiruVD1vO6MtccxsLI0mgXL7yGUQrj
-	 24TD5VbXnXnENi+ilMtjX/muFATesYGilNVAkcmQbZzTz/5z6n8l9WgziQjR928vx2IP0
-	 xERfpa/8hsF18LSMAjY8EBlvrtjX3N/9Dy13JGGfgwD4YOkch2l6nw3SjI/kGiGdkx/y/
-	 TcBLdTFznHR/cRqE3xR0C5pG5g751VHEC18snM2rn3xKnoHmDFQHbIXAFTHZpZs4hBw==
+	t=1796836991;
+	b=ggYGKDdcuAWbOtCHqnG1W5Vw9XmbajEguqzi3TU0Zli2gREIxXZjkYWokaEOvz4T/5QT
+	 29S3Mi6kbbnMbhD99NMSagRIqi6KDWcVG3GHHJE9ZHpfUlJvPYJnRhyeqCGf0Fvp8D26n
+	 wDkkWQdXisUKybRH4Ju1AhT7HempCupzaH5OPZk6PPAR1haTYBYZ9yM6iDWyqn9zj0maT
+	 9e8jZ6NlYi1ujcY75SlMj2GfBivnDOwb3qvPAlIdnkE5dIqJJQJAerZAnipb8BKYpCxta
+	 k4CSVXQs6g2iaddR3UnBRFGs37RtMkhH4W1xlbuTsRDJ3OAidpAZTcypsjcDlAJfuAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836991;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=eBuM+Q1+9sLSBRK2L7YAD7xB4vuoJj6vhcvQYfrDgxU=;
-	b=Jt7GzkZlaRLz4KNLSSwGeTwhd16cIyZYb8X8GU7a1QlgjuY14h+ATAyZiI0d6j8yC7Ki
-	 7ExxCtJQb3JeqaBLnWbIJ/bTvr+d8rAALLDRkbpN89pJRlJ98VxXeaImJ/YrdneppqV04
-	 uqBXZGxGISSdpu88DSL4KfTOetzcovjoU84Q/dCOlXnTqRzmwllqiwxBkblE8UBNoeSxH
-	 3ia9FFA0ATGTj/3uxGgAbcsmuyqChOkfa4gZWdMkwPjJiwnFM7YGWG8R+F5b3ic1/9EA1
-	 ByMvx8dTTzYI5h/3eJeoLqq9rsGraIPW5XPqMtYSBE54Hh0chmkeEVnqb5/j/qeyBaQ==
+	bh=B77G+7zSpUb8CZ04byzkGH/GN0x69hHGEgQB3glBDug=;
+	b=Y5W/OB6+aa/Ftf3nGhNvhuW2YesbV2bLZHDfcO1ZBrr4kTtVVi40p5BwmNsYskStCmps
+	 Ex4kPfsQd1hOQ5u9xjPkFcK6usVh0AFAWaG4h/m+86jgDsgU52N+vOTiwEDNTqdY1IeJ8
+	 awlC7xWxk3A9tu6FZ5if69CwT4L2rJOsaJDd82DPzkoXLuGj0SiDYPWhTbobpgFOQSJYk
+	 ZSHxIPsI9BKaRBABi4UtQlfGB+MKynP1IueeJXLejg3Vp6ycrQZRlaIPbj1Zb+TLqg5SB
+	 REVeQJYGvDRQMBk/xGl9zKpcw5j4HOT+CCzwf2DumUA4jjX4WGFZNfS9c+N/Dco2tVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y+zVzmdN;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=B+j5Rlqx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F15F606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6130606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y+zVzmdN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A9FD1F0092B;
-	Wed,  9 Dec 2026 17:23:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=B+j5Rlqx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7115D1F0092B;
+	Wed,  9 Dec 2026 17:23:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836990;
-	bh=eBuM+Q1+9sLSBRK2L7YAD7xB4vuoJj6vhcvQYfrDgxU=;
+	d=linux-foundation.org; s=korg; t=1796836991;
+	bh=B77G+7zSpUb8CZ04byzkGH/GN0x69hHGEgQB3glBDug=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=y+zVzmdNzfAtd9msUKJ1ni8rIzRk4SuY0/EvJtpdm7NxUkcXu3rmd+qmYp+215Xbt
-	 8tpE5RR+YB6WU5/2wdowMmW7BCE1P2Zb4KaBubSDkrJQjz4XUta2cyPLj1f5qJkn7Q
-	 hLkdunlKdJIHULptGmU+oH2ji8psWmsRuhVQXZWk=
-Date: Wed, 09 Dec 2026 09:23:09 -0800
-To: mm-commits@vger.kernel.org,sashal@kernel.org,hamdy.aea@protonmail.com,
-	akpm@linux-foundation.org
+	b=B+j5RlqxXGhEjS4BeibJWPFc/kTuARg8E5HcXnlrwJNHD7diVAbtyiOkElbrGTXs/
+	 6xuxET5A0ndQenz8AqWTeLQu86zzmbN2CZXlerDAD2ltYBKik/Mk4zxYgcXl/wejil
+	 fYNS3Q+wejIwWOb+z4imZjVNBVAij6GtokmaJJIg=
+Date: Wed, 09 Dec 2026 09:23:11 -0800
+To: mm-commits@vger.kernel.org,rdunlap@infradead.org,
+	akpm@linux-foundation.org,gubin@cmss.chinamobile.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261103164203.129660-1-info@daylightlinux.ch>
-References: <20261103164203.129660-1-info@daylightlinux.ch>
-Subject: [merged mm-nonmm-stable] scripts-decode_stacktrace-preserve-input-while-reading-lines.patch removed from -mm tree
-Message-Id: <20261209172310.2A9FD1F0092B@smtp.kernel.org>
+In-Reply-To: <20261104064839.1790-1-gubin@cmss.chinamobile.com>
+References: <20261104064839.1790-1-gubin@cmss.chinamobile.com>
+Subject: [merged mm-nonmm-stable] tools-laptop-dslm-fix-inverted-open-error-check.patch removed from -mm tree
+Message-Id: <20261209172311.7115D1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,54 +55,60 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: scripts: decode_stacktrace: preserve input while reading lines
+     Subject: tools/laptop/dslm: fix inverted open() error check
 has been removed from the -mm tree.  Its filename was
-     scripts-decode_stacktrace-preserve-input-while-reading-lines.patch
+     tools-laptop-dslm-fix-inverted-open-error-check.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Hamdy Abou El Anein <hamdy.aea@protonmail.com>
-Subject: scripts: decode_stacktrace: preserve input while reading lines
-Date: Tue, 03 Nov 2026 17:42:03 +0100
+From: Gu Bin <gubin@cmss.chinamobile.com>
+Subject: tools/laptop/dslm: fix inverted open() error check
+Date: Wed,  4 Nov 2026 14:48:37 +0800
 
-Plain read strips leading and trailing whitespace and interprets
-backslashes before the decoder sees a line.  It also drops a final line
-without a newline.  This loses log text and defeats the alignment
-preservation in handle_line().
+open() returns -1 on failure and a non-negative fd on success, but the
+check
 
-Read with an empty IFS and -r, and process a nonempty final fragment.
+	if (!(fd = open(disk, O_RDONLY|O_NONBLOCK)))
 
-Tested passthrough text with indentation, backslashes and trailing spaces,
-plus a real debug-enabled object and stack entries terminated by LF, CRLF
-or EOF.  All three stack entries decode with their original indentation.
+treats only fd == 0 as an error, which is wrong in both directions:
 
-AI assistance: ChatGPT/Codex identified the issue and prepared the
-change, commit message and executable regression tests.
+  - on a real failure (fd == -1) the condition is false, so the
+    program continues with fd = -1: measure() runs check_powermode()
+    on the invalid fd, ioctl() fails with EBADF, and the tool reports
+    the drive state as "unknown" instead of printing the intended
+    "Can't open" message.
+  - when open() succeeds and returns fd 0 (e.g. stdin was closed, so
+    the lowest free descriptor is 0), the condition is true and the
+    tool wrongly prints "Can't open" and exits.
 
-Link: https://patch.msgid.link/20261103164203.129660-1-info@daylightlinux.ch
-Fixes: dbd1abb20971 ("decode_stacktrace: make stack dump output useful again")
-Signed-off-by: Hamdy Abou El Anein <hamdy.aea@protonmail.com>
+Test with fd < 0 instead, which handles both cases correctly.
+
+Link: https://patch.msgid.link/20261104064839.1790-1-gubin@cmss.chinamobile.com
+Fixes: d49129accc21 ("Documentation/laptop/: split txt and source files")
+Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Sasha Levin <sashal@kernel.org>
+Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
 
- scripts/decode_stacktrace.sh |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/laptop/dslm/dslm.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/scripts/decode_stacktrace.sh~scripts-decode_stacktrace-preserve-input-while-reading-lines
-+++ a/scripts/decode_stacktrace.sh
-@@ -346,7 +346,7 @@ handle_line() {
- 	echo "${spaces[$last]}${symbol}${module:+ ${module}}${info_str:+ ${info_str}}"
- }
+--- a/tools/laptop/dslm/dslm.c~tools-laptop-dslm-fix-inverted-open-error-check
++++ a/tools/laptop/dslm/dslm.c
+@@ -144,7 +144,8 @@ int main(int argc, char **argv)
+     } else
+ 	usage();
  
--while read line; do
-+while IFS= read -r line || [[ -n $line ]]; do
- 	# Strip unexpected carriage return at end of line
- 	line=${line%$'\r'}
- 
+-    if (!(fd = open(disk, O_RDONLY|O_NONBLOCK))) {
++    fd = open(disk, O_RDONLY|O_NONBLOCK);
++    if (fd < 0) {
+ 	printf("Can't open %s, because: %s\n", disk, strerror(errno));
+ 	exit(-1);
+     }
 _
 
-Patches currently in -mm which might be from hamdy.aea@protonmail.com are
+Patches currently in -mm which might be from gubin@cmss.chinamobile.com are
 
 
