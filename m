@@ -1,50 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795080;
-	b=kDFX7Ol3QipnwqlZMxW3+366/SfPFNSbUOYKpdxt/tLWEa+Q9hSVKnwll7rhPIUnuXcg
-	 ipL923pgOP3oUUN7X0bJbNUOX0N38EKUb95hkzOw2ZDZSHIgGxbV7wpJRR2tRYK7muZtg
-	 Zo838uytO9V7nhyXZfaR5fLTQ8hZZ9HVoDC1uy6fBLXRMhnpLpxWt34zonYHIIoTNe6OM
-	 CzryyiUZaJf+uuHvQ/RfsJEMUyCi0+bWdCzhqxWLmMaIBPD7Z+yxoyIFMmrNiIP83c39h
-	 rRky8EanBr2VF9rOzvy1GYuUHjsmmfFNg2tGh10zBgGsFqHWaB6uFpq9jP6FpdtsW5A==
+	t=1796795081;
+	b=5U0t1cUkhEiOfJOq1e7FW+wCK/h6lvnOhIOuwhmxT3nZgkv7Q6nv1vTEzaUOpzJUnhXn
+	 BVkX2mmywJsOJPSyh1s2nd6urWt1LzfmV1TnzICSjtEE0azh0KZbxy8OeepSDXbZntM4f
+	 Q43bIvnf0/brIue8Ro8BLDiuX7iHTjhatgjnKuP5D1zU6X1OIkYqddD2ZFBidwVKljAet
+	 Sm8YeluBQCQbbFqrVCaziqPP59vg9sTbiF0Yc+y71unUlPeOLZC/JSB7V3mAIbVfY+zUT
+	 5K9LSoEWd/yGn6zxLVU1sd5jTEHZQZeYZ9rUKA4Sl4+gQxU8kijzzhRqgBhHCYBXrTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795080;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=4Am5QoSijo4CL2r35/WsiU2gOa5pNAgXnqccF1+EEFw=;
-	b=EO2IYFsvAH/TF5c7S5sJDUOUoI9CNPiBw3t1YRr3bUZfMQLDmn0WsrqzBMVJTEEm/faw
-	 +xhgaQSziEQ8eVIJ3GG/q6xICZbrX7FomQjiVGuHRbWKNvpueC3SO2m6qnlmcS135bNXh
-	 ThYI9Rr9SpVyi4K+HBgXbbanAncqh4Nye4MoQAN5tjQiO3xJZ5wtF5vtgKOJw2sG4z0zt
-	 eX2prtxbZRpLQrAeHVk8F2e+zAaM74Cj4hWY8bJE9EjpXjjbr3ixfgCZ4Spgklz47YQs4
-	 BlwgHQXdDp+YtHayN5M7NkxTobkoXGHQG9yn/a8aldmwTx/GuekrbJ79+w6fywdyvLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795081;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=3i4+d6msX0bOC6n/id+fkszkhv8Vtw3f5vsKJjUzjmk=;
+	b=Usjc4/mpb3diVi+Bdr6uTOEtMZj1RsiJmmZKVrJy+i3DFZIxdcWDs05YsKYXsk7iUFkS
+	 pPbYrOfwhpAIQfFqewiBdCVWB/0DhuqYkIYsjV19l3rFt6+bm132qzfbRE+sVZ6zEeSuH
+	 wGFbnJzLVKdt/uGF+DK/m4qXZ2tOxfBGeXA11aUjNgas0eIUzS1emybLu3rjICBzxmuGL
+	 q2Ab7aLKKVjhJUyaqsVHh3EST+Vz9b/scvSEbayN2VisIY6xKA+AgFU1qgBVTNr7udiIJ
+	 roEfhwOthnlZX45ph2mH6+2aiR47AUxfJd2ZFrIm4TfleSQLzCVTQLGr15w00AUMzvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TuBfOunW;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EqxR6cMz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA097606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA206606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TuBfOunW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A5D1F0092B;
-	Wed,  9 Dec 2026 05:44:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EqxR6cMz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72E921F0092B;
+	Wed,  9 Dec 2026 05:44:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795080;
-	bh=4Am5QoSijo4CL2r35/WsiU2gOa5pNAgXnqccF1+EEFw=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TuBfOunWv3Bs2+RZ0LQlYaHZbL+hJr4ZLgcAlwDIR3A6uWWqLXDWz0X2h2OXhCJzz
-	 ae+FldUt3qO3nmpYU++z1IhqbjVvn4caXNEZV1bEmfP9OsaoxoRJabGtw0ICv/TpiK
-	 vUcNYjTnX6B9J6DU1n47hd8JpJyVWbVCU30vKXEM=
-Date: Tue, 08 Dec 2026 21:44:39 -0800
-To: mm-commits@vger.kernel.org,yosry@kernel.org,sj@kernel.org,
-	shivankg@amd.com,nphamcs@gmail.com,hannes@cmpxchg.org,
-	chengming.zhou@linux.dev,suseendranb@google.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796795081;
+	bh=3i4+d6msX0bOC6n/id+fkszkhv8Vtw3f5vsKJjUzjmk=;
+	h=Date:To:From:Subject;
+	b=EqxR6cMz25ovj9+nk0UXaIgrdIlpRqZH7Mmhbq6FoPQoMF0AYTk9TsFKKvwLivbPb
+	 WWfO7b9hug5/Iz3WEbsbta9qMcacxrtuFExJ6DwnNe1jhZpKrroUatJp2HTpe5V2Iz
+	 se0kLQADsQhAgstRmuebRqz9z8uQxkblF+d1m9gc=
+Date: Tue, 08 Dec 2026 21:44:41 -0800
+To: mm-commits@vger.kernel.org,shivankg@amd.com,mhocko@suse.com,
+	ljs@kernel.org,liam@infradead.org,BouziguesAlexis@JohnDeere.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261022232734.496064-1-suseendranb@google.com>
-References: <20261022232734.496064-1-suseendranb@google.com>
-Subject: [merged mm-stable] mm-zswap-validate-dlen-and-normalize-comp_ret-on-compression-success.patch removed from -mm tree
-Message-Id: <20261209054440.36A5D1F0092B@smtp.kernel.org>
+Subject: [merged mm-stable] mm-nommu-set-mmf_oom_skip-in-exit_mmap.patch removed from -mm tree
+Message-Id: <20261209054441.72E921F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,78 +53,73 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/zswap: validate dlen and normalize comp_ret on compression success
+     Subject: mm: nommu: set MMF_OOM_SKIP in exit_mmap()
 has been removed from the -mm tree.  Its filename was
-     mm-zswap-validate-dlen-and-normalize-comp_ret-on-compression-success.patch
+     mm-nommu-set-mmf_oom_skip-in-exit_mmap.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Suseendran Bhaskaran <suseendranb@google.com>
-Subject: mm/zswap: validate dlen and normalize comp_ret on compression success
-Date: Thu, 22 Oct 2026 23:27:33 +0000
+From: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
+Subject: mm: nommu: set MMF_OOM_SKIP in exit_mmap()
+Date: Tue, 13 Oct 2026 17:56:19 -0500
 
-In zswap_compress(), dlen is only meaningful when compression succeeds
-(!comp_ret), as compressors do not consistently set req->dlen on error
-(e.g. zstd, 842, and qat set dlen = 0; lz4, lz4hc, lzo, lzo-rle,
-deflate, and iaa leave dlen at PAGE_SIZE; hisi_zip sets dlen to the
-hardware-reported produced bytes).
+On NOMMU, continued memory pressure can leave a parent livelocked in an
+allocation after its child has been OOM-killed and has exited.  The child
+has already freed its mappings, but until the parent collects it with
+waitpid(), it remains visible to the OOM killer as an existing victim. 
+The OOM killer consequently defers selecting another victim, and the
+allocator keeps retrying without making progress.  A parent allocating
+before waiting for its child can therefore prevent the very waitpid()
+needed to end the retry loop.
 
-When !comp_ret and dlen == PAGE_SIZE with zswap writeback disabled,
-zswap_compress() sets comp_ret to -EINVAL instead of -ENOSPC,
-miscounting the page under reject_compress_fail instead of
-reject_compress_poor.
+This was encountered while running a benchmark to measure memory
+reductions and reproduced with a small /init program on v7.3-rc7 under
+qemu-system-arm.  It has only been observed in benchmarks, not reported in
+a deployed application.  The relevant sequence is a parent allocating
+before collecting an exited child while memory pressure persists; freeing
+the child's memory alone need not relieve that pressure.
 
-When !comp_ret, set comp_ret = -ENOSPC if dlen == PAGE_SIZE, or
-comp_ret = -EINVAL if WARN_ON_ONCE(!dlen || dlen > PAGE_SIZE). This
-allows simplifying the failure check to 'if (comp_ret)' and dropping
-the ternary assignment in the writeback-disabled path.
+Commit 212925802454 ("mm: oom: let oom_reap_task and exit_mmap run
+concurrently") moved setting MMF_OOM_SKIP from the shared __mmput() into
+the MMU-only exit_mmap().  Losing the flag on NOMMU was a side effect: the
+problem is that an exited OOM victim is no longer hidden from the OOM
+killer, not coordination with the OOM reaper.  The OOM reaper is not built
+on NOMMU.  Here, collecting the child means waitpid().
 
-Link: https://patch.msgid.link/20261022232734.496064-1-suseendranb@google.com
-Fixes: dca4437a5861 ("mm/zswap: store <PAGE_SIZE compression failed page as-is")
-Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
+Set MMF_OOM_SKIP in the NOMMU exit_mmap() after the last delete_vma(),
+when the mappings have been freed.  This restores the previous NOMMU
+behavior and allows the OOM killer to consider another victim instead of
+waiting for an exited one.  It does not provide a general forward progress
+guarantee for the inherently fragile NOMMU OOM handling.
+
+[akpm@linux-foundation.org: chagelog updates per Michel]
+Link: https://lore.kernel.org/20261013-fix-nommu-exit-mmap-oom-skip-v1-1-cb957cdbfcc3@JohnDeere.com
+Link: https://lore.kernel.org/BY3PR05MB82607AF910C023253C48CD26A09D2@BY3PR05MB8260.namprd05.prod.outlook.com
+Fixes: 212925802454 ("mm: oom: let oom_reap_task and exit_mmap run concurrently")
+Signed-off-by: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Yosry Ahmed <yosry@kernel.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Acked-by: Michal Hocko <mhocko@suse.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: "Garg, Shivank" <shivankg@amd.com>
 
- mm/zswap.c |    9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ mm/nommu.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/zswap.c~mm-zswap-validate-dlen-and-normalize-comp_ret-on-compression-success
-+++ a/mm/zswap.c
-@@ -921,6 +921,12 @@ static bool zswap_compress(struct folio
- 	comp_ret = crypto_wait_req(crypto_acomp_compress(comp_ctx->areq.req),
- 				   &comp_ctx->areq.wait);
- 	dlen = comp_ctx->areq.req->dlen;
-+	if (!comp_ret) {
-+		if (dlen == PAGE_SIZE)
-+			comp_ret = -ENOSPC;
-+		else if (WARN_ON_ONCE(!dlen || dlen > PAGE_SIZE))
-+			comp_ret = -EINVAL;
-+	}
- 
- 	/*
- 	 * If a page cannot be compressed into a size smaller than PAGE_SIZE,
-@@ -929,11 +935,10 @@ static bool zswap_compress(struct folio
- 	 * only adds metadata overhead.  swap_writeout() will put the page back
- 	 * to the active LRU list in the case.
- 	 */
--	if (comp_ret || !dlen || dlen >= PAGE_SIZE) {
-+	if (comp_ret) {
- 		rcu_read_lock();
- 		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
- 			rcu_read_unlock();
--			comp_ret = comp_ret ? comp_ret : -EINVAL;
- 			goto unlock;
- 		}
- 		rcu_read_unlock();
+--- a/mm/nommu.c~mm-nommu-set-mmf_oom_skip-in-exit_mmap
++++ a/mm/nommu.c
+@@ -1555,6 +1555,7 @@ void exit_mmap(struct mm_struct *mm)
+ 		delete_vma(mm, vma);
+ 		cond_resched();
+ 	}
++	mm_flags_set(MMF_OOM_SKIP, mm);
+ 	__mt_destroy(&mm->mm_mt);
+ 	mmap_write_unlock(mm);
+ }
 _
 
-Patches currently in -mm which might be from suseendranb@google.com are
+Patches currently in -mm which might be from BouziguesAlexis@JohnDeere.com are
 
 
