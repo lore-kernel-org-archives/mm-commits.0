@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794929;
-	b=NleJIUPRfKnq+NOIaYDG854tMkVcR37wqwAD80E0flTpaZ+KZwPc5XUYZt+TDkneRh9k
-	 1DWgHEKrc6DiHGzXodjbhci2zMG06sbj0QVljCoooTL0kLYDy4DlzOj9MpKE9M7zD9bV6
-	 viZWyOd1Vqm73otdBpDA7oQ20Uw24pDGqcWhzN2aUXlmNL1v7Qsqtn7Zfm9JY934NA7ko
-	 71Oh75Bbf5ilFN0jiW3ar/X5eKQKlIvgs5JOc1c9Pf6UxqkcnBIg4xL4nJN4RqNSIgyXU
-	 D5ZW7sHWtPs0U+2oMz10irieucwJdyoT0tZSgYBWtnofDoz1FaZYecTsJGqCci0afAw==
+	t=1796794930;
+	b=lFVnIu6ItBUHXec5rVu1+XXv8F3MASoIUlmFAdys5oF2811s2NITihFZ4TYK/kj+GODi
+	 sJ40i7jIZKYMPKymG72Hk1VGFZg8+MWQIYcy6ZDNK/zIf78jHJVnHUl+LXAw2LJaRQ38l
+	 s9eTY0QMt+GP8DibsxEDAXo8Drg/8kyDF9CrbI4jGERN4VJ3wWUH3fKDiFH62+Hn5m7sL
+	 x5pLrryOz5hNDragGsW1QI0oKknZZw7GgEPtlYN1F2heJIm7L5yN0ZeYjArl1Bl9ZtxWm
+	 nlGXbuTbXc4ityxwb0c71Dtq6hSmTxRDAj+xAqCC2ebSVEi59h2FZvhSqcUEE91LPdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794930;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=iDGqIVeWtRJxYw5KAyhnfme6S2Z0gqjz0xLi+E+fdt0=;
-	b=rIF/GgDAzfFW+2S17jwDPkJHadXG/CpAOQZAC4RnkplC40YO/JFM+CLYQ/nVOjBwdEQp
-	 vWvYZ2fZRQB6tebkJdikVpfJq51t/PAVgut3SdP5F4vi8sImgSh0s0hWnoO6ItwLvJhVR
-	 BOwhAe3JGx+WNqFF0mFty41AygsNwE8evEKDE1YpweaGcKDaRhkp36i+tS1l26Tutkbw7
-	 P07IrYNsggptcCJPp9fjuimucGkcCoB6x6Kr0SCy81M47KVVl2n2LuU/jRw5kw5S9yLah
-	 3Hqcjc4Eeu1+56leE/I5X8iS1gNTXnAq4crJK8M4Zvefmhcu4h3m/+OQ+Q10TTtZOdw==
+	bh=NXNe4jjEXth/DGvSToNKxuC2wiYFCIEoR95lnRYHZOg=;
+	b=jjeq7mvPD6OsYtp9ITp366jgeUpDnqOShiGiiddtoeQIZmlyYW6SldNTqPPmoxAi6l3N
+	 bonXVQZPvcoJWYMBUK0tEDj4z0JU7yLiCSJERDAmaOt9h/LCU8RMy84xes7ttdTysdkZd
+	 W09BN690/k98H2sly1BL7k+dE4IRHes06v9c2zPC69dhSPQq/DzbyoM8tUPYT7IWE1Ipy
+	 fVQ7ZqZi2bs6vl14+kTCbsulJXRzEERNMKzC4tSAXkvXcaIANl/GFWmJ4mMQhu3HinYtl
+	 unwUcZSZz86lMxK1v/5jSskg7uPNPPj59ZWdpjfvUTa0h4qPIZ2aqBF9iHzpiPrYNSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gkjZECPx;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1JoDIQF9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93216606A320
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF46606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gkjZECPx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C5B1F0092B;
-	Wed,  9 Dec 2026 05:42:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1JoDIQF9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C6FA1F0092B;
+	Wed,  9 Dec 2026 05:42:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794929;
-	bh=iDGqIVeWtRJxYw5KAyhnfme6S2Z0gqjz0xLi+E+fdt0=;
+	d=linux-foundation.org; s=korg; t=1796794930;
+	bh=NXNe4jjEXth/DGvSToNKxuC2wiYFCIEoR95lnRYHZOg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=gkjZECPx+N1rxGaGcgna3YNVConi2XCDu9OxLmGqlq93u6GBwlc+FEkVhRiXwRN3Y
-	 7xpYpQBScs/R2OVgc+xotCv7SjPOKK5+TRD4j5tflJqWjVBtEzgVdPZD3gzhRZD6ZN
-	 sGOP4irjLxhQZynpEyBPvZLz40KjpfBCJHwQNuk0=
-Date: Tue, 08 Dec 2026 21:42:08 -0800
+	b=1JoDIQF9qiN/hEJkwlLhXG+Tjl7ZZPwu/eGIQf7I4Dao/5nw9QToVj9x1F6Gkia2H
+	 KPSTp9VjqsFIWwxK6yWF9eCOR0Y4bid9Oe0H8PkFlEYQ1lwVbV/OHSqiRCUpAoSIPd
+	 iEzEzMZsts0l75c71kfJpz3Gw+j0x8om8MlYFL+g=
+Date: Tue, 08 Dec 2026 21:42:10 -0800
 To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
 	weixugc@google.com,shakeel.butt@linux.dev,rlmenge@gmail.com,
 	qi.zheng@linux.dev,mhocko@kernel.org,ljs@kernel.org,kasong@tencent.com,
@@ -45,10 +45,10 @@ To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
 	axelrasmussen@google.com,apais@microsoft.com,sidchintamaneni@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261026202313.63122-2-sidchintamaneni@gmail.com>
-References: <20261026202313.63122-2-sidchintamaneni@gmail.com>
-Subject: [merged mm-stable] mm-multi-gen-lru-use-mem_cgroup_lruvec-in-get_lruvec.patch removed from -mm tree
-Message-Id: <20261209054209.32C5B1F0092B@smtp.kernel.org>
+In-Reply-To: <20261026202313.63122-3-sidchintamaneni@gmail.com>
+References: <20261026202313.63122-3-sidchintamaneni@gmail.com>
+Subject: [merged mm-stable] mm-multi-gen-lru-remove-get_lruvec.patch removed from -mm tree
+Message-Id: <20261209054210.7C6FA1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,58 +60,34 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: multi-gen LRU: use mem_cgroup_lruvec() in get_lruvec()
+     Subject: mm: multi-gen LRU: remove get_lruvec()
 has been removed from the -mm tree.  Its filename was
-     mm-multi-gen-lru-use-mem_cgroup_lruvec-in-get_lruvec.patch
+     mm-multi-gen-lru-remove-get_lruvec.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Subject: mm: multi-gen LRU: use mem_cgroup_lruvec() in get_lruvec()
-Date: Mon, 26 Oct 2026 20:23:12 +0000
+Subject: mm: multi-gen LRU: remove get_lruvec()
+Date: Mon, 26 Oct 2026 20:23:13 +0000
 
-Patch series "mm: multi-gen LRU: replace get_lruvec() with
-mem_cgroup_lruvec()", v2.
+get_lruvec() was originally introduced in commit ec1c86b25f4b ("mm:
+multi-gen LRU: groundwork") to guard against NULL NODE_DATA(nid) on
+uninitialized NUMA nodes (`return pgdat ? &pgdat->__lruvec : NULL;`).
+After commit 09f49dca570a ("mm: handle uninitialized numa nodes
+gracefully") and commit 931b6a8b36a2 ("mm: multi-gen LRU: remove NULL
+checks on NODE_DATA()"), that NULL check was removed, leaving
+get_lruvec() as a thin wrapper around mem_cgroup_lruvec().
 
-This series cleans up MGLRU's get_lruvec() helper in mm/vmscan.c.
+Remove get_lruvec() and call mem_cgroup_lruvec() directly at all call
+sites.
 
-Patch 1 updates get_lruvec() to delegate to mem_cgroup_lruvec() rather
-than returning &pgdat->__lruvec directly when memcg is disabled on the
-kernel command line.
-
-Patch 2 removes get_lruvec() completely and replaces all 15 call sites
-with mem_cgroup_lruvec().
-
-
-This patch (of 2):
-
-The patch was initially developed to address a possible NULL reference
-[1].
-
-Andrew Morton reported that get_lruvec() has the same problem as
-lru_gen_shrink_node(): when memcg is disabled on the command line
-(cgroup_disable=memory), it returns &pgdat->__lruvec directly and so
-bypasses the initialization of lruvec->pgdat.  The MGLRU debugfs interface
-calls get_lruvec(), then dereferences the pgdat pointer in
-lru_gen_seq_show() and other paths, so these can hit the same NULL
-dereference.
-
-In practice, we found that this cannot happen, as all callers of
-get_lruvec() run after kswapd_init() has initialized pgdat->__lruvec.pgdat
-on every N_MEMORY node.  Therefore, this is not a runtime bug.
-
-However, it would still be good to clean up get_lruvec() by removing the
-MGLRU-specific code and having it delegate directly to
-mem_cgroup_lruvec().
-
-Link: https://lore.kernel.org/20261026202313.63122-1-sidchintamaneni@gmail.com
-Link: https://patch.msgid.link/20261026202313.63122-2-sidchintamaneni@gmail.com
-Link: https://lore.kernel.org/linux-mm/20261017050928.128582-2-sidchintamaneni@gmail.com/ [1]
+Link: https://patch.msgid.link/20261026202313.63122-3-sidchintamaneni@gmail.com
 Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: Barry Song <baohua@kernel.org>
 Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Reviewed-by: Barry Song <baohua@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
@@ -129,34 +105,146 @@ Cc: Yu Zhao <yuzhao@google.com>
 Cc: <apais@microsoft.com>
 Cc: <rlmenge@gmail.com>
 
- mm/vmscan.c |   15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+ mm/vmscan.c |   37 ++++++++++++++-----------------------
+ 1 file changed, 14 insertions(+), 23 deletions(-)
 
---- a/mm/vmscan.c~mm-multi-gen-lru-use-mem_cgroup_lruvec-in-get_lruvec
+--- a/mm/vmscan.c~mm-multi-gen-lru-remove-get_lruvec
 +++ a/mm/vmscan.c
-@@ -2866,20 +2866,9 @@ static struct lruvec *get_lruvec(struct
+@@ -2862,15 +2862,6 @@ static bool should_clear_pmd_young(void)
+ #define get_memcg_gen(seq)	((seq) % MEMCG_NR_GENS)
+ #define get_memcg_bin(bin)	((bin) % MEMCG_NR_BINS)
+ 
+-static struct lruvec *get_lruvec(struct mem_cgroup *memcg, int nid)
+-{
+-	struct pglist_data *pgdat = NODE_DATA(nid);
+-
+-	VM_WARN_ON_ONCE(!memcg && !mem_cgroup_disabled());
+-
+-	return mem_cgroup_lruvec(memcg, pgdat);
+-}
+-
+ static int get_swappiness(struct lruvec *lruvec, struct scan_control *sc)
  {
- 	struct pglist_data *pgdat = NODE_DATA(nid);
+ 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
+@@ -3063,7 +3054,7 @@ void lru_gen_add_mm(struct mm_struct *mm
+ 	spin_lock(&mm_list->lock);
  
--#ifdef CONFIG_MEMCG
--	if (memcg) {
--		struct lruvec *lruvec = &memcg->nodeinfo[nid]->lruvec;
-+	VM_WARN_ON_ONCE(!memcg && !mem_cgroup_disabled());
+ 	for_each_node_state(nid, N_MEMORY) {
+-		struct lruvec *lruvec = get_lruvec(memcg, nid);
++		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+ 		struct lru_gen_mm_state *mm_state = get_mm_state(lruvec);
  
--		/* see the comment in mem_cgroup_lruvec() */
--		if (!lruvec->pgdat)
--			lruvec->pgdat = pgdat;
--
--		return lruvec;
--	}
--#endif
--	VM_WARN_ON_ONCE(!mem_cgroup_disabled());
--
--	return &pgdat->__lruvec;
-+	return mem_cgroup_lruvec(memcg, pgdat);
+ 		/* the first addition since the last iteration */
+@@ -3093,7 +3084,7 @@ void lru_gen_del_mm(struct mm_struct *mm
+ 	spin_lock(&mm_list->lock);
+ 
+ 	for_each_node(nid) {
+-		struct lruvec *lruvec = get_lruvec(memcg, nid);
++		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+ 		struct lru_gen_mm_state *mm_state = get_mm_state(lruvec);
+ 
+ 		/* where the current iteration continues after */
+@@ -4600,7 +4591,7 @@ void lru_gen_online_memcg(struct mem_cgr
+ 
+ 	for_each_node(nid) {
+ 		struct pglist_data *pgdat = NODE_DATA(nid);
+-		struct lruvec *lruvec = get_lruvec(memcg, nid);
++		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, pgdat);
+ 
+ 		spin_lock_irq(&pgdat->memcg_lru.lock);
+ 
+@@ -4622,7 +4613,7 @@ void lru_gen_offline_memcg(struct mem_cg
+ 	int nid;
+ 
+ 	for_each_node(nid) {
+-		struct lruvec *lruvec = get_lruvec(memcg, nid);
++		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+ 
+ 		lru_gen_rotate_memcg(lruvec, MEMCG_LRU_OLD);
+ 	}
+@@ -4635,7 +4626,7 @@ void lru_gen_release_memcg(struct mem_cg
+ 
+ 	for_each_node(nid) {
+ 		struct pglist_data *pgdat = NODE_DATA(nid);
+-		struct lruvec *lruvec = get_lruvec(memcg, nid);
++		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, pgdat);
+ 
+ 		spin_lock_irq(&pgdat->memcg_lru.lock);
+ 
+@@ -4656,7 +4647,7 @@ unlock:
+ 
+ bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
+ {
+-	struct lruvec *lruvec = get_lruvec(memcg, nid);
++	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+ 	int type;
+ 
+ 	for (type = 0; type < ANON_AND_FILE; type++) {
+@@ -4703,7 +4694,7 @@ static void try_to_inc_max_seq_nowalk(st
+  */
+ void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+ {
+-	struct lruvec *lruvec = get_lruvec(memcg, nid);
++	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+ 	int type;
+ 
+ 	for (type = 0; type < ANON_AND_FILE; type++) {
+@@ -4786,8 +4777,8 @@ void lru_gen_reparent_memcg(struct mem_c
+ 	struct zone *zone;
+ 	enum lru_list lru;
+ 
+-	child_lruvec = get_lruvec(memcg, nid);
+-	parent_lruvec = get_lruvec(parent, nid);
++	child_lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
++	parent_lruvec = mem_cgroup_lruvec(parent, NODE_DATA(nid));
+ 
+ 	for_each_managed_zone_pgdat(zone, NODE_DATA(nid), zid, MAX_NR_ZONES - 1)
+ 		for (type = 0; type < ANON_AND_FILE; type++)
+@@ -5592,7 +5583,7 @@ static void lru_gen_change_state(bool en
+ 		int nid;
+ 
+ 		for_each_node(nid) {
+-			struct lruvec *lruvec = get_lruvec(memcg, nid);
++			struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+ 
+ 			lruvec_lock_irq(lruvec);
+ 
+@@ -5723,7 +5714,7 @@ static void *lru_gen_seq_start(struct se
+ 
+ 		for_each_node_state(nid, N_MEMORY) {
+ 			if (!nr_to_skip--)
+-				return get_lruvec(memcg, nid);
++				return mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+ 		}
+ 	} while ((memcg = mem_cgroup_iter(NULL, memcg, NULL)));
+ 
+@@ -5755,7 +5746,7 @@ static void *lru_gen_seq_next(struct seq
+ 		nid = first_memory_node;
+ 	}
+ 
+-	return get_lruvec(memcg, nid);
++	return mem_cgroup_lruvec(memcg, NODE_DATA(nid));
  }
  
- static int get_swappiness(struct lruvec *lruvec, struct scan_control *sc)
+ static void lru_gen_seq_show_full(struct seq_file *m, struct lruvec *lruvec,
+@@ -5940,7 +5931,7 @@ static int run_cmd(char cmd, u64 memcg_i
+ 		goto done;
+ 
+ 	sc->target_mem_cgroup = memcg;
+-	lruvec = get_lruvec(memcg, nid);
++	lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+ 
+ 	if (swappiness < MIN_SWAPPINESS)
+ 		swappiness = get_swappiness(lruvec, sc);
+@@ -6124,7 +6115,7 @@ void lru_gen_exit_memcg(struct mem_cgrou
+ 	VM_WARN_ON_ONCE(mm_list && !list_empty(&mm_list->fifo));
+ 
+ 	for_each_node(nid) {
+-		struct lruvec *lruvec = get_lruvec(memcg, nid);
++		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+ 		struct lru_gen_mm_state *mm_state = get_mm_state(lruvec);
+ 
+ 		VM_WARN_ON_ONCE(memchr_inv(lruvec->lrugen.nr_pages, 0,
 _
 
 Patches currently in -mm which might be from sidchintamaneni@gmail.com are
