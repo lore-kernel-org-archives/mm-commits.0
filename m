@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795153;
-	b=t/+CH6Fz1XO3GeqX4vBu0DHNBWnOo5zyQm/RzU7h8+CALfFom2J3xJE0OJT7ktRgP4p3
-	 46sCRDo4Q1T/VjrddfbdbEcCXbylb4ynclxL4YL4b9QmBIxdDpnqxCFgs+4HSJMkR2QU1
-	 W6MDU7l2lhySxXrCfE0sO0GCWHcWtN9kH53+vE1A4FrraylGd/+vdbCc1HTs670lyaNJs
-	 a5ssmX6ZTTUodSO97lyu5h9BQtATWQfNoHC0KN8kNVo1MP8io5EpHbJAtmibYzSlNEBbO
-	 tlq9AWrFcG1aNAFbErocTIZlitmQ/tuaNzQCv66zJoz6Akl4AcQmQSFRonIYw5tcpMQ==
+	t=1796795154;
+	b=r3bhUAH7MccePjM9UghdErFzdbKtsNbkz01H621QXwBHKa4Mqtg2jsSGa4ec032NmYVm
+	 qMxxyIr+DyKmuUvsKqfMSYaxz7Am91qYks4CUccke/07wZ+2ouN0n4X/VKZoEDfyuY3ww
+	 rqOD/L4PydaY0dnuf/XWsVpXgWJ5I0uWFbOdb5gCnn9cEsOsJNP+Ur1vUnqNkVsHTFhB5
+	 d4rpF33vTm6rQqP7bIQE/rO7yrjVCs5gAgEjJv1D18zVNMqKyguAsHp7KHl2E5wsdJagz
+	 mMClypDF4YoAF2YD/9KGEkUUpsw0mkyd+6UFYgLfNQzBMSszU5Wo0qsepnK5bUg5P5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795154;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=y8lauUc1OkdM0fCCQgrWIziKBVeDbAxcPwIXbHm5E6c=;
-	b=CpvCx9qH5xCl1z5m1UqtGvA89p6jM0j1NX31RrqPPgtjM0vhRv/FvJbzN479W9SitiRX
-	 QfeqaCPlp24lNyVbj9Wy81VjkfnqxrmXlAIZyLUJaJuAOAKvn4Kg2Vl+2N/qrygjHFS0T
-	 2RGUnXvrrEXTdKzeULtmmAKu44mjarZ4sRRLaV2rvc6+Uybh0t/iwsE8FBOcNpfMvvMLW
-	 U3pYvWKURbbqRFMkBSsMjupPX95QconIzXYVZMasMeKjjAR3AZOyFB4pMYKWfAbDFAvd7
-	 Xeh8aERyauMiTnJ0VZJLJrO62auQmZj8b6s79MtN/FapymHsS7kDvB7dafOkBYHSuvQ==
+	bh=aayzOW+2NhQUCOCQD/NmMemjsPQu47Q/nIo6U4jMk2k=;
+	b=ldZitlV5pNJf8e6wLSDoO1q/8HsgwW+6jYwqOCxWx4+uE7cnMALqSDVXMDCohaIr/9er
+	 E9XAO0LelzHCQ++S/5xFIIBx47/ezEZ5WBYj1+UM5o6/BFLtc3hzpRMlJ8/QgGNrPz25i
+	 tEOdUilXhM/SLr7mU1KMOZNCZ7tvfQ7tXldmmNjqy4ErjA+hgTrYO1dY809WM4/IRxvHb
+	 UwsfrAq8UKRFsRKS/PbebNs3Tb0aNavgpt2y26GZmxqwEIsp9z+ZovSkJ0UEvxzHPJp8J
+	 r9vSWxiIaDdlcCAAXAYXpf32dRzRcVnnmsj3btDNPp0KDEDb5IJvdCD73igCJxUU4/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=heCCoV01;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BnCwHorF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C064606A32F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D1F6606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=heCCoV01
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4C21F0092B;
-	Wed,  9 Dec 2026 05:45:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BnCwHorF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 174651F00936;
+	Wed,  9 Dec 2026 05:45:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795153;
-	bh=y8lauUc1OkdM0fCCQgrWIziKBVeDbAxcPwIXbHm5E6c=;
+	d=linux-foundation.org; s=korg; t=1796795154;
+	bh=aayzOW+2NhQUCOCQD/NmMemjsPQu47Q/nIo6U4jMk2k=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=heCCoV018knnbTEZmwV9MLDbQwFSKnA1l6/SWTBUmiZ71+OBoIVrVQDe3WmCZAenp
-	 T6ZdIKTa3n0xaffOq3/n0Q3+RJ/zz/hyl131jYLTSXwEsVKkj6em6VBm12uW6Bz9+X
-	 X/uhcQY9gEJ4ET0KY202lc6wxCqTvVBwOBd7GYmg=
-Date: Tue, 08 Dec 2026 21:45:52 -0800
+	b=BnCwHorF8xWojp0yhKWcwApz1Gk4ewI52O3wgHxbf9zBfsFotyLKhJJybPb/JWVyE
+	 3qtGOMtqZAkbwS9hO8T/8y3uen2h0Va1+f95OtRvHOse2ZTFDz8qBev8IGX3R7KqpN
+	 dJbNjesvjA3iCwBUYTG7/JXMqDJungyk9Em0kSgY=
+Date: Tue, 08 Dec 2026 21:45:53 -0800
 To: mm-commits@vger.kernel.org,yosry@kernel.org,richardycc@google.com,
 	nphamcs@gmail.com,minchan@kernel.org,hannes@cmpxchg.org,bgeffon@google.com,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261111064707.2568433-8-senozhatsky@chromium.org>
-References: <20261111064707.2568433-8-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zswap-do-not-free-the-entry-if-its-pool-is-null.patch removed from -mm tree
-Message-Id: <20261209054552.DA4C21F0092B@smtp.kernel.org>
+In-Reply-To: <20261111064707.2568433-9-senozhatsky@chromium.org>
+References: <20261111064707.2568433-9-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zsmalloc-encode-1-based-obj_idx-so-valid-obj-is-never-0.patch removed from -mm tree
+Message-Id: <20261209054554.174651F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,57 +56,101 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zswap: do not free the entry if its pool is NULL
+     Subject: zsmalloc: encode 1-based obj_idx so valid obj is never 0
 has been removed from the -mm tree.  Its filename was
-     zswap-do-not-free-the-entry-if-its-pool-is-null.patch
+     zsmalloc-encode-1-based-obj_idx-so-valid-obj-is-never-0.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zswap: do not free the entry if its pool is NULL
-Date: Wed, 11 Nov 2026 15:46:30 +0900
+Subject: zsmalloc: encode 1-based obj_idx so valid obj is never 0
+Date: Wed, 11 Nov 2026 15:46:31 +0900
 
-zswap_entry_free() warns if the entry has no pool (which should never
-happen), skips zs_free() and then frees the entry.  A subsequent patch
-embeds zsmalloc handle into zswap_entry, so zsmalloc object will point to
-the entry, and we cannot free the entry while the object is still there.
+The next patch embeds struct zs_handle into zram and zswap entries, and a
+handle is considered allocated when its obj is not 0.  But obj can be 0:
+object 0 of a zspage whose first page is PFN 0 encodes to 0, and some
+platforms do give PFN 0 to the page allocator.
 
-Bail out early and leak the entry, its cgroup charge and stats instead.
+Store obj_idx + 1 in obj, so that a valid obj is never 0, and adjust
+ZS_MIN_ALLOC_SIZE so that the largest index still fits.  Unlike a separate
+tag bit, this doesn't take any bits from obj.  zsmalloc did the same
+before handles moved to handle_cachep, see commit 67296874eb1c ("staging:
+zsmalloc: Ensure handle is never 0 on success").
 
-Link: https://patch.msgid.link/20261111064707.2568433-8-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261111064707.2568433-9-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Yosry Ahmed <yosry@kernel.org>
-Acked-by: Yosry Ahmed <yosry@kernel.org>
-Acked-by: Nhat Pham <nphamcs@gmail.com>
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Cc: Yosry Ahmed <yosry@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Brian Geffon <bgeffon@google.com>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 
- mm/zswap.c |    9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ mm/zsmalloc.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
---- a/mm/zswap.c~zswap-do-not-free-the-entry-if-its-pool-is-null
-+++ a/mm/zswap.c
-@@ -787,10 +787,11 @@ static void zswap_entry_free(struct zswa
- 	struct zswap_pool *pool = zswap_entry_pool(entry);
+--- a/mm/zsmalloc.c~zsmalloc-encode-1-based-obj_idx-so-valid-obj-is-never-0
++++ a/mm/zsmalloc.c
+@@ -61,7 +61,8 @@
+  * Object location (<PFN>, <obj_idx>) is encoded as
+  * a single (unsigned long) handle value.
+  *
+- * Note that object index <obj_idx> starts from 0.
++ * Note that object index <obj_idx> starts from 0, and is encoded as
++ * <obj_idx> + 1 so that a valid encoded obj value is never 0.
+  *
+  * This is made more complicated by various memory models and PAE.
+  */
+@@ -169,9 +170,6 @@
+ static_assert(ZS_OBJ_IDX_BITS >= ZS_PAGES_PER_ZSPAGE_BITS,
+ 	      "zsmalloc: ZS_MIN_ALLOC_SIZE would exceed ZS_MAX_ALLOC_SIZE");
  
- 	zswap_lru_del(entry);
--	if (!WARN_ON_ONCE(!pool)) {
--		zs_free(pool->zs_pool, entry->handle);
--		zswap_pool_put(pool);
--	}
-+	if (WARN_ON_ONCE(!pool))
-+		return;
+-/* ZS_MIN_ALLOC_SIZE must be multiple of ZS_ALIGN */
+-#define ZS_MIN_ALLOC_SIZE \
+-	MAX(32, (ZS_MAX_PAGES_PER_ZSPAGE << PAGE_SHIFT >> ZS_OBJ_IDX_BITS))
+ /* each chunk includes extra space to keep handle */
+ #define ZS_MAX_ALLOC_SIZE	PAGE_SIZE
+ 
+@@ -189,6 +187,11 @@ static_assert(ZS_OBJ_IDX_BITS >= ZS_PAGE
+  *  (reason above)
+  */
+ #define ZS_SIZE_CLASS_DELTA	(PAGE_SIZE >> CLASS_BITS)
++#define _ZS_MIN_ALLOC_RAW \
++	DIV_ROUND_UP(ZS_MAX_PAGES_PER_ZSPAGE << PAGE_SHIFT, ZS_OBJ_IDX_MASK)
++#define ZS_MIN_ALLOC_SIZE \
++	MIN(ZS_MAX_ALLOC_SIZE, \
++	    MAX(32UL, ALIGN(_ZS_MIN_ALLOC_RAW, ZS_ALIGN)))
+ #define ZS_SIZE_CLASSES	(DIV_ROUND_UP(ZS_MAX_ALLOC_SIZE - ZS_MIN_ALLOC_SIZE, \
+ 				      ZS_SIZE_CLASS_DELTA) + 1)
+ 
+@@ -794,8 +797,10 @@ static struct zpdesc *get_next_zpdesc(st
+ static void obj_to_location(unsigned long obj, struct zpdesc **zpdesc,
+ 				unsigned int *obj_idx)
+ {
++	VM_WARN_ON_ONCE(!(obj & ZS_OBJ_IDX_MASK));
 +
-+	zs_free(pool->zs_pool, entry->handle);
-+	zswap_pool_put(pool);
- 	if (entry->objcg) {
- 		obj_cgroup_uncharge_zswap(entry->objcg, entry->length);
- 		obj_cgroup_put(entry->objcg);
+ 	*zpdesc = pfn_zpdesc(obj >> ZS_OBJ_PFN_SHIFT);
+-	*obj_idx = (obj & ZS_OBJ_IDX_MASK);
++	*obj_idx = (obj & ZS_OBJ_IDX_MASK) - 1;
+ }
+ 
+ static void obj_to_zpdesc(unsigned long obj, struct zpdesc **zpdesc)
+@@ -814,9 +819,11 @@ static unsigned long location_to_obj(str
+ {
+ 	unsigned long obj;
+ 
++	VM_WARN_ON_ONCE(obj_idx + 1 > ZS_OBJ_IDX_MASK);
++
+ 	obj  = zpdesc_pfn(zpdesc) << ZS_OBJ_PFN_SHIFT;
+ 	obj |= (unsigned long)(class_idx & ZS_OBJ_CLASS_MASK) << ZS_OBJ_IDX_BITS;
+-	obj |= obj_idx & ZS_OBJ_IDX_MASK;
++	obj |= (obj_idx + 1) & ZS_OBJ_IDX_MASK;
+ 
+ 	return obj;
+ }
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
