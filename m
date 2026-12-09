@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795144;
-	b=QLyIbjsk/ztZO9WnB0obcBIB01QKkofOBg5CzvTqCJSh/fSb1uvJ0VrCM8B3vhetoAoY
-	 hnDITWwfLYgtZhoW2ohW9zIZTOG3uk5fXs8ItgeY9GUBaZ2YFmnTMKxBMatKs03yOVHRX
-	 Y7fJASvj1t0zvWMAn+d7WiNWG41cpsqfSw6HZxhXkq5m9hcLLXpyKewZlO+Hya2XrCqLm
-	 eXFeMuMbVrcEjBwsoybB3kNhY6wcNVKbLZ4iegkurtpqP7ir9xwpeeGjmWNegGmqg7g4o
-	 oGhw+duA5GX9umrfagQ1uPcFQovLy92eGhF9P/5hA/KlKmT7J/X9/uKbsKRxKwrJl8g==
+	t=1796795146;
+	b=lzfO7m5sGiKIF8NNQKMUOUQwnzt4QxLvYEYnpmeqY0SvX4M4hRWr3ASEvgxQaKR4Qj36
+	 gSYkzGnxyg/JBOeIqOCO0uAIHVQnQEIeDXx7EvZ5UPlMRK2/y5CTTiQVJBsonYmppMwY2
+	 7RJOV0ZGsqreLbauS9rwzF1+Wc0kUcYOOjI0eiPlTFnQ+FVs773UshV/lby4i05SorCAa
+	 +UaOI5bV9m5uZo3nABCfecvptsynAOSmttxu7B6U2aaiEe78tx2SEnSykxzGK3hQ1VqY7
+	 EPQbbJgUQJsnUtOPKb8k/gMUdoKlivNYd2V/ObiWztqXE0VtDf7nx91cHZc6DvgiV3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795146;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=P5/8M3iav3++UaYMXHnJMTr5eYZwcK0GYl1HgVoGMmU=;
-	b=UAtoeJpsN1fkmu+UwXLvdiOPDKrlLwLR3sKhAXbpm9rwtcw/S2q5BlTwwWZ03fN1M6cH
-	 KeZQAQo27yqelpR5GA3Ae1qRH1qikIxsP/ye/n1fL08B20FTxtCsSIhX4X5l71I3XC3s4
-	 nCDL78YyKFFBz+f2ohghbk7iDUE7eGr57TU4Ew6PImbfyOOFIhXJzO4b5ZV+sLKrlHLN5
-	 hei+6pBV1ublbNbk55n+6jpHeJx9ZUFbz/Tlnwdooi1d6q7yIkvlMySVFekzjC5LiBoYU
-	 hBJLQnA0rIT3RgRXmhP95JFxqe9N8gzikTZ6OaP6PB8jfgLrFWPIj259T22hnLipBaA==
+	bh=c4ojlnq9nWTCDkNOx5MXdr+QnXfoVGgzANv3izmSPs0=;
+	b=TRoQayu4TreY6zEGc+eAKqhIU6eOzZnj09ouhCiP+uxb8mo1Fe7j5TxdQXRYFQMhb99g
+	 wQfSPGcvwM6kfTLLBS2oiRnY100cqwDHQpRnEU5WTbkx/z4+9pIJf9mkDJf7Zs1rCMD7F
+	 +CV0wPSKhH1CVRh7sRobUCGpQgSB4o5YhuhDVcD68+Gp2EF6XSu2AIw3mMjCMMQB2NQ9t
+	 cSvy+MKy1Bes9jnAJAXZJKGpx+nxZY52akWsj5pAhPsATTCWnBeLPHcNItujPobbnpLBg
+	 nxZ5R7kFpfzvKhltpWlq1NzAtnfYKSsz8vwzTfxO13UpkVQHFuBhkmRagvljOtni8TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mSb4aUqu;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SXHn0pLj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29F0606A330
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2208606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mSb4aUqu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6AB1F0092B;
-	Wed,  9 Dec 2026 05:45:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SXHn0pLj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABFCD1F0092B;
+	Wed,  9 Dec 2026 05:45:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795144;
-	bh=P5/8M3iav3++UaYMXHnJMTr5eYZwcK0GYl1HgVoGMmU=;
+	d=linux-foundation.org; s=korg; t=1796795145;
+	bh=c4ojlnq9nWTCDkNOx5MXdr+QnXfoVGgzANv3izmSPs0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=mSb4aUqu4cn8U12eOnITGizHP43LshNz/tTe1yA56pDN1eYxuEBEo/ZRtRKMMVL8q
-	 r0oYzcg2Z2UJ2JQfoATsG651pur9cC8tFont7Yb7oVt7ao8Bot4IuHp4dvGpu7hz5+
-	 RD2/Ya6JuZqHUIKZ0t0BG5tv8Q4/JBjfTOTOoPgk=
-Date: Tue, 08 Dec 2026 21:45:44 -0800
-To: mm-commits@vger.kernel.org,zhangbo56@xiaomi.com,richardycc@google.com,
-	minchan@kernel.org,hdanton@sina.com,bgeffon@google.com,baohua@kernel.org,
+	b=SXHn0pLjCuoYrvYLFx9bn7e5/Ub1phpwi7DKpQx4//J17sIpXtHQR8M2bfIQ4l5lH
+	 KX/rlG6GXTJH0cuRQ1W3ARef42ck22tA/hDHB9yDvypyJGS4y3ryhIHxEBfQ7AALnB
+	 x5ju8dt3uLYZlbDsdTHfq29WGjBwDaH7BwCwJWq0=
+Date: Tue, 08 Dec 2026 21:45:45 -0800
+To: mm-commits@vger.kernel.org,yosry@kernel.org,richardycc@google.com,
+	nphamcs@gmail.com,minchan@kernel.org,hannes@cmpxchg.org,bgeffon@google.com,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261025021839.1542805-16-senozhatsky@chromium.org>
-References: <20261025021839.1542805-16-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-use-a-singleton-compression-context-for-recompression.patch removed from -mm tree
-Message-Id: <20261209054544.7D6AB1F0092B@smtp.kernel.org>
+In-Reply-To: <20261111064707.2568433-2-senozhatsky@chromium.org>
+References: <20261111064707.2568433-2-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-drop-stale-comment-in-write_incompressible_page.patch removed from -mm tree
+Message-Id: <20261209054545.ABFCD1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,262 +56,70 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: use a singleton compression context for recompression
+     Subject: zram: drop stale comment in write_incompressible_page()
 has been removed from the -mm tree.  Its filename was
-     zram-use-a-singleton-compression-context-for-recompression.patch
+     zram-drop-stale-comment-in-write_incompressible_page.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: use a singleton compression context for recompression
-Date: Sun, 25 Oct 2026 11:18:31 +0900
+Subject: zram: drop stale comment in write_incompressible_page()
+Date: Wed, 11 Nov 2026 15:46:24 +0900
 
-Secondary compressors are only used by recompress_store(), which is
-serialized under zram->dev_lock, so we only ever use one secondary
-compressor at a time, yet we still allocate them on each CPU, which is
-just a plain memory wastage.  However, we do need per-CPU decompressors
-in order to support concurrent reads.
+Patch series "zsmalloc: redesign object alloc API", v3.
 
-Now that Read and Write contexts are split, we can allocate just a
-single compression stream (recomp_cstream) for secondary algorithms
-instead of per-CPU streams, avoiding unused per-CPU compression
-contexts and 2 * PAGE_SIZE buffers.
+Both zram and zswap already have per-entry structures that store zsmalloc
+handles, so allocating a separate handle_cachep object per stored page is
+redundant.  This series embeds struct zs_handle directly into zram and
+zswap entries and drops handle_cachep, saving 8 bytes and a slab
+alloc/free per stored object (2MB per 1GB of swapped out 4K pages).
 
-For example, on an 8-CPU x86_64 system (4K PAGE_SIZE), this saves:
-- zstd (level 3, default):        ~700 KB (~100 KB/CPU)
-- zstd (levels 12-22, no dict):   ~1.91 MB (~280 KB/CPU)
-- zstd (levels 14-22, 110K dict): ~5.33 MB (~780 KB/CPU, lazy)
-- deflate (winbits=-11, default): ~1.04 MB (~152 KB/CPU)
-- deflate (winbits=15):           ~1.86 MB (~272 KB/CPU)
-- lz4hc:                          ~1.84 MB (~269 KB/CPU)
+It also folds zs_malloc() and zs_obj_write() into zs_store() so we don't
+take pool->lock and look up object location again right after allocation.
 
-Link: https://patch.msgid.link/20261025021839.1542805-16-senozhatsky@chromium.org
+A simple zram test on a 24-vCPU VM
+==================================
+165 fewer kernel instructions and 0.7-1.8% fewer kernel cycles per write;
+lz4 single writer +2.3% IOPS / -2.6% average latency;
+24 writers +0.9-+1.0% IOPS; no regressions.
+Memory: 8 bytes less per stored page.
+
+
+This patch (of 11):
+
+zram doesn't do fast/slow-path handle allocation anymore, so
+the comment in write_incompressible_page() is stale.  Drop it.
+
+Link: https://lore.kernel.org/20261111064707.2568433-1-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261111064707.2568433-2-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Yosry Ahmed <yosry@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Brian Geffon <bgeffon@google.com>
-Cc: Barry Song <baohua@kernel.org>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
-Cc: Bo Zhang <zhangbo56@xiaomi.com>
-Cc: Hillf Danton <hdanton@sina.com>
 
- drivers/block/zram/zcomp.c    |   75 +++++++++++++++++++++++---------
- drivers/block/zram/zcomp.h    |    9 ++-
- drivers/block/zram/zram_drv.c |    5 +-
- 3 files changed, 65 insertions(+), 24 deletions(-)
+ drivers/block/zram/zram_drv.c |    5 -----
+ 1 file changed, 5 deletions(-)
 
---- a/drivers/block/zram/zcomp.c~zram-use-a-singleton-compression-context-for-recompression
-+++ a/drivers/block/zram/zcomp.c
-@@ -151,6 +151,11 @@ ssize_t zcomp_available_show(const char
- 
- struct zcomp_cstrm *zcomp_cstrm_get(struct zcomp *comp)
- {
-+	if (comp->recomp_cstream) {
-+		mutex_lock(&comp->recomp_cstream->lock);
-+		return comp->recomp_cstream;
-+	}
-+
- 	for (;;) {
- 		struct zcomp_cstrm *zstrm = raw_cpu_ptr(comp->cstream);
- 
-@@ -326,22 +331,25 @@ int zcomp_decompress(struct zcomp *comp,
- int zcomp_cpu_up_prepare(unsigned int cpu, struct hlist_node *node)
- {
- 	struct zcomp *comp = hlist_entry(node, struct zcomp, node);
--	struct zcomp_cstrm *cstrm;
-+	struct zcomp_cstrm *cstrm = NULL;
- 	struct zcomp_dstrm *dstrm;
- 	int ret;
- 
--	cstrm = per_cpu_ptr(comp->cstream, cpu);
--	ret = zcomp_cstrm_init(comp, cstrm);
--	if (ret) {
--		pr_err("Can't allocate a compression stream\n");
--		return ret;
-+	if (comp->cstream) {
-+		cstrm = per_cpu_ptr(comp->cstream, cpu);
-+		ret = zcomp_cstrm_init(comp, cstrm);
-+		if (ret) {
-+			pr_err("Can't allocate a compression stream\n");
-+			return ret;
-+		}
- 	}
- 
- 	dstrm = per_cpu_ptr(comp->dstream, cpu);
- 	ret = zcomp_dstrm_init(comp, dstrm);
- 	if (ret) {
- 		pr_err("Can't allocate a decompression stream\n");
--		zcomp_cstrm_free(comp, cstrm);
-+		if (cstrm)
-+			zcomp_cstrm_free(comp, cstrm);
- 		return ret;
- 	}
- 
-@@ -354,10 +362,12 @@ int zcomp_cpu_dead(unsigned int cpu, str
- 	struct zcomp_cstrm *cstrm;
- 	struct zcomp_dstrm *dstrm;
- 
--	cstrm = per_cpu_ptr(comp->cstream, cpu);
--	mutex_lock(&cstrm->lock);
--	zcomp_cstrm_free(comp, cstrm);
--	mutex_unlock(&cstrm->lock);
-+	if (comp->cstream) {
-+		cstrm = per_cpu_ptr(comp->cstream, cpu);
-+		mutex_lock(&cstrm->lock);
-+		zcomp_cstrm_free(comp, cstrm);
-+		mutex_unlock(&cstrm->lock);
-+	}
- 
- 	dstrm = per_cpu_ptr(comp->dstream, cpu);
- 	down_write(&dstrm->lock);
-@@ -367,7 +377,8 @@ int zcomp_cpu_dead(unsigned int cpu, str
- 	return 0;
- }
- 
--static int zcomp_init(struct zcomp *comp, struct zcomp_params *params)
-+static int zcomp_init(struct zcomp *comp, struct zcomp_params *params,
-+		      bool recomp)
- {
- 	int ret, cpu;
- 
-@@ -376,10 +387,28 @@ static int zcomp_init(struct zcomp *comp
- 	if (ret)
- 		goto cleanup;
- 
--	comp->cstream = alloc_percpu(struct zcomp_cstrm);
--	if (!comp->cstream) {
--		ret = -ENOMEM;
--		goto cleanup;
-+	if (recomp) {
-+		comp->recomp_cstream = kzalloc_obj(*comp->recomp_cstream);
-+		if (!comp->recomp_cstream) {
-+			ret = -ENOMEM;
-+			goto cleanup;
-+		}
-+		mutex_init(&comp->recomp_cstream->lock);
-+		ret = zcomp_cstrm_init(comp, comp->recomp_cstream);
-+		if (ret) {
-+			/* zcomp_cstrm_init() cleans up after itself */
-+			kfree(comp->recomp_cstream);
-+			comp->recomp_cstream = NULL;
-+			goto cleanup;
-+		}
-+	} else {
-+		comp->cstream = alloc_percpu(struct zcomp_cstrm);
-+		if (!comp->cstream) {
-+			ret = -ENOMEM;
-+			goto cleanup;
-+		}
-+		for_each_possible_cpu(cpu)
-+			mutex_init(&per_cpu_ptr(comp->cstream, cpu)->lock);
- 	}
- 
- 	comp->dstream = alloc_percpu(struct zcomp_dstrm);
-@@ -393,7 +422,6 @@ static int zcomp_init(struct zcomp *comp
- 	for_each_possible_cpu(cpu) {
- 		struct zcomp_dstrm *zstrm = per_cpu_ptr(comp->dstream, cpu);
- 
--		mutex_init(&per_cpu_ptr(comp->cstream, cpu)->lock);
- 		init_rwsem(&zstrm->lock);
- 		mutex_init(&zstrm->excl_lock);
- 	}
-@@ -405,6 +433,10 @@ static int zcomp_init(struct zcomp *comp
- 	return 0;
- 
- cleanup:
-+	if (comp->recomp_cstream) {
-+		zcomp_cstrm_free(comp, comp->recomp_cstream);
-+		kfree(comp->recomp_cstream);
-+	}
- 	comp->ops->release_params(comp->params);
- 	free_percpu(comp->dstream);
- 	free_percpu(comp->cstream);
-@@ -414,13 +446,18 @@ cleanup:
- void zcomp_destroy(struct zcomp *comp)
- {
- 	cpuhp_state_remove_instance(CPUHP_ZCOMP_PREPARE, &comp->node);
-+	if (comp->recomp_cstream) {
-+		zcomp_cstrm_free(comp, comp->recomp_cstream);
-+		kfree(comp->recomp_cstream);
-+	}
- 	comp->ops->release_params(comp->params);
- 	free_percpu(comp->dstream);
- 	free_percpu(comp->cstream);
- 	kfree(comp);
- }
- 
--struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params)
-+struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params,
-+			   bool recomp)
- {
- 	struct zcomp *comp;
- 	int error;
-@@ -443,7 +480,7 @@ struct zcomp *zcomp_create(const char *a
- 		return ERR_PTR(-EINVAL);
- 	}
- 
--	error = zcomp_init(comp, params);
-+	error = zcomp_init(comp, params, recomp);
- 	if (error) {
- 		kfree(comp);
- 		return ERR_PTR(error);
---- a/drivers/block/zram/zcomp.h~zram-use-a-singleton-compression-context-for-recompression
-+++ a/drivers/block/zram/zcomp.h
-@@ -40,7 +40,8 @@ struct zcomp_params {
- /*
-  * Run-time driver context - scratch buffers, etc. It is modified during
-  * request execution (compression/decompression), cannot be shared, so
-- * it's in per-CPU area.
-+ * it's in per-CPU area (except for recompression, which uses a single
-+ * per-device compression stream).
-  */
- struct zcomp_ctx {
- 	void *context;
-@@ -95,9 +96,10 @@ struct zcomp_ops {
- 
- /* dynamic per-device compression frontend */
- struct zcomp {
--	struct zcomp_cstrm __percpu *cstream;
- 	struct zcomp_dstrm __percpu *dstream;
- 	wait_queue_head_t dstrm_waitq;
-+	struct zcomp_cstrm __percpu *cstream;
-+	struct zcomp_cstrm *recomp_cstream;
- 	const struct zcomp_ops *ops;
- 	struct zcomp_params *params;
- 	struct hlist_node node;
-@@ -108,7 +110,8 @@ int zcomp_cpu_dead(unsigned int cpu, str
- ssize_t zcomp_available_show(const char *comp, char *buf, ssize_t at);
- const char *zcomp_lookup_backend_name(const char *comp);
- 
--struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params);
-+struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params,
-+			   bool recomp);
- void zcomp_destroy(struct zcomp *comp);
- 
- struct zcomp_cstrm *zcomp_cstrm_get(struct zcomp *comp);
---- a/drivers/block/zram/zram_drv.c~zram-use-a-singleton-compression-context-for-recompression
+--- a/drivers/block/zram/zram_drv.c~zram-drop-stale-comment-in-write_incompressible_page
 +++ a/drivers/block/zram/zram_drv.c
-@@ -2526,7 +2526,7 @@ static int recompress_slot(struct zram *
- 	}
+@@ -2260,11 +2260,6 @@ static int write_incompressible_page(str
+ 	unsigned long handle;
+ 	void *src;
  
- 	/*
--	 * We are holding per-CPU stream mutex and entry lock so better
-+	 * We are holding compression stream mutex and entry lock so better
- 	 * avoid direct reclaim.  Allocation error is not fatal since
- 	 * we still have the old object in the mem_pool.
- 	 *
-@@ -2920,7 +2920,8 @@ static ssize_t disksize_store(struct dev
- 			continue;
- 
- 		comp = zcomp_create(zram->comp_algs[prio],
--				    &zram->params[prio]);
-+				    &zram->params[prio],
-+				    prio != ZRAM_PRIMARY_COMP);
- 		if (IS_ERR(comp)) {
- 			pr_err("Cannot initialise %s compressing backend\n",
- 			       zram->comp_algs[prio]);
+-	/*
+-	 * This function is called from preemptible context so we don't need
+-	 * to do optimistic and fallback to pessimistic handle allocation,
+-	 * like we do for compressible pages.
+-	 */
+ 	handle = zs_malloc(zram->mem_pool, PAGE_SIZE,
+ 			   GFP_NOIO | __GFP_NOWARN |
+ 			   __GFP_HIGHMEM | __GFP_MOVABLE, page_to_nid(page));
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
