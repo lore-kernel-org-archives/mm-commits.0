@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795020;
-	b=UN4eIsiF8+fGdiaBP91jebHdnNiPIePOVMetlrt7HYiPq4AWY8YZY29r5oIsniV56rzv
-	 wxZWcTb4hqXCHjYdZgDqem3ZO5dr8HukXMmIUW3g6AsgqJ8CpXn8XhxIWTkeXHHjRxaN6
-	 mYP4ICBToqKn5iZdKiO6tzeYi/9FR97Yb2q7igBscnk/kzVCWLa9DTDbVW/saft6D8t1E
-	 waVQMqXPIg4ZM0bP4ApKZUQANoJAwqldLSxhvzD6/C+5+hxhhkrSWZ0j/2YrcD+WMqY5X
-	 PSBk83dXnhcrh4gMbgguNUPaW+89DAWuyu6Bcbu1fD29463AtzgmHUi0qXC/cFVsCsg==
+	t=1796795021;
+	b=lXrIp1H0yBUvGYV8vXO+a2pWurPDmqAb/T8Lvg3Ut/8HvXGhrUI4NDOqTAndDiuVyIg/
+	 Arfm6z8pvHmRNOu88BTeaguynIJgzP2Wbvq9XjcD4VSwvMVqpmlsJuYV+L/b4lN1yBJbO
+	 aJN6yg1R9XrpQ7QAT4DwkHkAxJfmVpLoa5QdFmGUygVACYmCvMKIqQCPZ61JC0zIeaxMe
+	 Cto7avUh9NM+gsAzp6FE+vx8GRwj29g6xSR6tWTo+wa4ejxxAcQh8+uiNDmh8MGqPQiLS
+	 87QL2hPfZBNJ1DNLjEiMT9Jacj4fmd8l/Hx13Mhd0fY/6pk6iPvM9iOzyEWyOW5MwnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795021;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=IfRfyW1OrIfnaoxiD8ciPixUwiDrtzQtwBZI2y5TLLg=;
-	b=w4OHH2G6WsVIqdDhr4pqeQ1GhRkz3cKVUxFXmXJQ8AXNQSDDkfa8R+2glFexRzecAaJ/
-	 pCNb4j8//54EgddHOdoDVUrfsifzvXRHSJpEt4UOq+Swiy6/tB89VQ1W8EcVpgzoJ0iBx
-	 mzitKLvb9ePgsydK/6ylGwdbSWf0PTikVPRNTPdzkgUyeZXPPoKEPnpaPC2IuJwo8sSGt
-	 y8V1Q7s/LVvNoqs5Iv6Kuaweq9CClvDfptLorR9x7Csqzf9ZQH9GIYQgxFAPY3QpxjhHj
-	 usqs+caulqFX2a78e9HE5aZ/Q/jnwIfzws5/D7jQxJ4KENPhIJKYPdOtXt4nC6IeVLw==
+	bh=IdfWJLSWRvNHeFbfN7K31k92i76T6qnP5H24uhXI4j0=;
+	b=bgOqYfsFbXmoLMdWpXdvvzPSjUNf8JrjwAIsBvs+6Yp3R5BbBz71bpzH6eLbxMirpKvU
+	 xXRl5xdPZ7T9A63r6EELf6gzSIImDCeaXxbHpyJOoMH2X7tT3CxdZcIvFWEn9mIm6DVAW
+	 giCaOnmp708oQhwgB58egboizrQvnfngj0IRpdLIlkFi4T3VnbKYpQWGkjBbx/Xw90xdH
+	 kBFS+bvV5xdS8zRRfgaycTKKyupzNPD3Xb/zG55eaO8wlM9N4uohB6GO68gRELvSExOnA
+	 5tCkdb4/zpAnfSJYeNVDl8c0KEeHRKyKpkSgMuPMOHVm5fI9Gtdbt5wrfkVT/XGYCQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ABKgmiyZ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ktAK43P5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BEAE606A330
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8E1606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ABKgmiyZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5601F0092B;
-	Wed,  9 Dec 2026 05:43:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ktAK43P5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26F041F0092B;
+	Wed,  9 Dec 2026 05:43:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795020;
-	bh=IfRfyW1OrIfnaoxiD8ciPixUwiDrtzQtwBZI2y5TLLg=;
+	d=linux-foundation.org; s=korg; t=1796795021;
+	bh=IdfWJLSWRvNHeFbfN7K31k92i76T6qnP5H24uhXI4j0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ABKgmiyZrTx6oO/P5Ppn+1iCby0fiY1n6Ips1S9DgkY7h7lAt9kt6sEwCLa3NM6ux
-	 RPylfq84DPZfKiX+VmwX/6EKoSZupHtti6ggcLZWsBrd2MAMVF/oP0IMKlkIsVKhJu
-	 edfOn9sXijMdseIf/+iHtVKA6PvAOZ8Fu2/zDB6w=
-Date: Tue, 08 Dec 2026 21:43:39 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,shakeel.butt@linux.dev,
-	rppt@kernel.org,roman.gushchin@linux.dev,qi.zheng@linux.dev,
-	osalvador@suse.de,osalvador@kernel.org,nao.horiguchi@gmail.com,
-	muchun.song@linux.dev,mt4022@columbia.edu,mhocko@kernel.org,
-	linmiaohe@huawei.com,joshua.hahnjy@gmail.com,hannes@cmpxchg.org,
-	fvdl@google.com,david@kernel.org,chris@chrisdown.name,
-	baolin.wang@linux.alibaba.com,chengkaitao@kylinos.cn,
-	akpm@linux-foundation.org
+	b=ktAK43P5I63uO4FPMBdEXag3V0NBwXvMLg1spx9lS9esLumf27uJ8fGl115wGD/pE
+	 Fpeq1CCc+mqUk+scVYOt8FkLXedhmMh5klqPh40vOR2yDlFpmjWnXfz6C4hZCBFltA
+	 kPyU8CWSQJka7d9Ws0k/k+DY+ax7wQhhNe4G2WlY=
+Date: Tue, 08 Dec 2026 21:43:40 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,jack@suse.cz,
+	odys.yuan@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261106100521.30099-5-kaitao.cheng@linux.dev>
-References: <20261106100521.30099-5-kaitao.cheng@linux.dev>
-Subject: [merged mm-stable] mm-hugetlb-account-nr_hugetlb-at-folio-state-transitions.patch removed from -mm tree
-Message-Id: <20261209054339.EE5601F0092B@smtp.kernel.org>
+In-Reply-To: <20261102-bug-mm-filemap-init-marks-once-v2-1-985753b11173@gmail.com>
+References: <20261102-bug-mm-filemap-init-marks-once-v2-1-985753b11173@gmail.com>
+Subject: [merged mm-stable] mm-filemap-clear-page-cache-marks-once-when-removing-a-folio.patch removed from -mm tree
+Message-Id: <20261209054341.26F041F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,228 +55,58 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: account NR_HUGETLB at folio state transitions
+     Subject: mm/filemap: clear page cache marks once when removing a folio
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-account-nr_hugetlb-at-folio-state-transitions.patch
+     mm-filemap-clear-page-cache-marks-once-when-removing-a-folio.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Kaitao Cheng <chengkaitao@kylinos.cn>
-Subject: mm/hugetlb: account NR_HUGETLB at folio state transitions
-Date: Fri, 06 Nov 2026 18:05:21 +0800
+From: Qiliang Yuan <odys.yuan@gmail.com>
+Subject: mm/filemap: clear page cache marks once when removing a folio
+Date: Mon, 02 Nov 2026 19:43:37 -0500
 
-NR_HUGETLB updates are spread across allocation entry points and freeing
-paths, mixing node accounting with memcg statistics.  This makes the
-accounting harder to follow and requires compensating updates when freeing
-unused surplus folios.
+xas_store() clears the marks of an entry before it replaces the entry with
+NULL.
 
-Consolidate node accounting around folio state transitions.  Increment
-NR_HUGETLB when taking a folio from the free pool or allocating a fresh
-surplus or migration folio, and decrement it when returning the folio to
-the pool or removing it from use.
+page_cache_delete() calls xas_init_marks() after xas_store() whether it
+stored a shadow entry or NULL, so a folio removed without a shadow, as
+POSIX_FADV_DONTNEED and drop_caches do, has its marks cleared twice.  With
+4K folios that is about 6% of the time it takes to drop clean page cache.
 
-Separate memcg statistics into mod_hugetlb_memcg_state(), updating them
-after a successful charge and before uncharging.  This keeps node
-accounting independent of memcg charging and removes redundant updates
-from the allocation entry points and surplus cleanup paths.
+Call xas_init_marks() only after storing a shadow entry, whose marks
+xas_store() leaves alone.  Dropping 8 GiB of 4K folios, median of five
+runs, averaged over two boots of each kernel, in a 32 vCPU VM:
 
-Link: https://patch.msgid.link/20261106100521.30099-5-kaitao.cheng@linux.dev
-Signed-off-by: Kaitao Cheng <chengkaitao@kylinos.cn>
+                          before    after
+  POSIX_FADV_DONTNEED    1517 ms  1423 ms
+  drop_caches            1515 ms  1422 ms
+
+Link: https://patch.msgid.link/20261102-bug-mm-filemap-init-marks-once-v2-1-985753b11173@gmail.com
+Signed-off-by: Qiliang Yuan <odys.yuan@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Muchun Song <muchun.song@linux.dev>
-Suggested-by: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Mani Tofigh <mt4022@columbia.edu>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Frank van der Linden <fvdl@google.com>
-Cc: Chris Down <chris@chrisdown.name>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 
- mm/hugetlb.c    |   50 +++++++++++++++++++++++++---------------------
- mm/memcontrol.c |    6 -----
- 2 files changed, 29 insertions(+), 27 deletions(-)
+ mm/filemap.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-account-nr_hugetlb-at-folio-state-transitions
-+++ a/mm/hugetlb.c
-@@ -1288,6 +1288,8 @@ static struct folio *dequeue_hugetlb_fol
- 		folio_clear_hugetlb_freed(folio);
- 		h->free_huge_pages--;
- 		h->free_huge_pages_node[nid]--;
-+		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
-+				    pages_per_huge_page(h));
- 		return folio;
- 	}
+--- a/mm/filemap.c~mm-filemap-clear-page-cache-marks-once-when-removing-a-folio
++++ a/mm/filemap.c
+@@ -140,7 +140,9 @@ static void page_cache_delete(struct add
+ 	VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
  
-@@ -1423,6 +1425,9 @@ void remove_hugetlb_folio(struct hstate
- 		folio_clear_hugetlb_freed(folio);
- 		h->free_huge_pages--;
- 		h->free_huge_pages_node[nid]--;
-+	} else {
-+		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
-+				    -(long)pages_per_huge_page(h));
- 	}
- 	if (adjust_surplus) {
- 		h->surplus_huge_pages--;
-@@ -1700,6 +1705,17 @@ struct hstate *size_to_hstate(unsigned l
- 	return NULL;
- }
+ 	xas_store(&xas, shadow);
+-	xas_init_marks(&xas);
++	/* If xas_store() didn't clear marks, do it now */
++	if (shadow)
++		xas_init_marks(&xas);
  
-+static void mod_hugetlb_memcg_state(struct folio *folio, int nr_pages)
-+{
-+	struct mem_cgroup *memcg;
-+
-+	guard(rcu)();
-+	memcg = folio_memcg(folio);
-+	if (memcg)
-+		mod_memcg_lruvec_state(mem_cgroup_lruvec(memcg, folio_pgdat(folio)),
-+				       NR_HUGETLB, nr_pages);
-+}
-+
- void free_huge_folio(struct folio *folio)
- {
- 	/*
-@@ -1747,7 +1763,7 @@ void free_huge_folio(struct folio *folio
- 				     pages_per_huge_page(h), folio);
- 	hugetlb_cgroup_uncharge_folio_rsvd(hstate_index(h),
- 					  pages_per_huge_page(h), folio);
--	lruvec_stat_mod_folio(folio, NR_HUGETLB, -pages_per_huge_page(h));
-+	mod_hugetlb_memcg_state(folio, -pages_per_huge_page(h));
- 	mem_cgroup_uncharge(folio);
- 	if (restore_reserve)
- 		h->resv_huge_pages++;
-@@ -1763,6 +1779,8 @@ void free_huge_folio(struct folio *folio
- 		spin_unlock_irqrestore(&hugetlb_lock, flags);
- 		update_and_free_hugetlb_folio(h, folio, true);
- 	} else {
-+		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
-+				    -(long)pages_per_huge_page(h));
- 		arch_clear_hugetlb_flags(folio);
- 		enqueue_hugetlb_folio(h, folio);
- 		spin_unlock_irqrestore(&hugetlb_lock, flags);
-@@ -2130,6 +2148,9 @@ static struct folio *alloc_surplus_huget
- 	 */
- 	account_new_hugetlb_folio(h, folio);
- 
-+	/* The overcommit recheck below can free this folio. */
-+	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB, pages_per_huge_page(h));
-+
- 	/*
- 	 * We could have raced with the pool size change.
- 	 * Double check that and simply deallocate the new page
-@@ -2140,8 +2161,6 @@ static struct folio *alloc_surplus_huget
- 	if (h->surplus_huge_pages >= h->nr_overcommit_huge_pages) {
- 		folio_set_hugetlb_temporary(folio);
- 		spin_unlock_irq(&hugetlb_lock);
--		/* Balance the NR_HUGETLB decrement in free_huge_folio(). */
--		lruvec_stat_mod_folio(folio, NR_HUGETLB, pages_per_huge_page(h));
- 		free_huge_folio(folio);
- 		return NULL;
- 	}
-@@ -2169,6 +2188,7 @@ static struct folio *alloc_migrate_huget
- 
- 	spin_lock_irq(&hugetlb_lock);
- 	account_new_hugetlb_folio(h, folio);
-+	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB, pages_per_huge_page(h));
- 	spin_unlock_irq(&hugetlb_lock);
- 
- 	/* fresh huge pages are frozen */
-@@ -2227,10 +2247,6 @@ struct folio *alloc_hugetlb_folio_reserv
- 
- 	spin_unlock_irq(&hugetlb_lock);
- 
--	if (folio)
--		lruvec_stat_mod_folio(folio, NR_HUGETLB,
--				      folio_nr_pages(folio));
--
- 	return folio;
- }
- 
-@@ -2258,9 +2274,6 @@ struct folio *alloc_hugetlb_folio_nodema
- 						    nmask);
- 	}
- 
--	if (folio)
--		lruvec_stat_mod_folio(folio, NR_HUGETLB, folio_nr_pages(folio));
--
- 	return folio;
- }
- 
-@@ -2378,6 +2391,8 @@ retry:
- 		if ((--needed) < 0)
- 			break;
- 		/* Add the page to the hugetlb allocator */
-+		mod_node_page_state(folio_pgdat(folio), NR_HUGETLB,
-+				    -(long)pages_per_huge_page(h));
- 		enqueue_hugetlb_folio(h, folio);
- 	}
- free:
-@@ -2386,13 +2401,9 @@ free:
- 	/*
- 	 * Free unnecessary surplus pages to the buddy allocator.
- 	 * Pages have no ref count, call free_huge_folio directly.
--	 * These pages were not accounted in NR_HUGETLB, so balance the
--	 * decrement in free_huge_folio().
- 	 */
--	list_for_each_entry_safe(folio, tmp, &surplus_list, lru) {
--		lruvec_stat_mod_folio(folio, NR_HUGETLB, pages_per_huge_page(h));
-+	list_for_each_entry_safe(folio, tmp, &surplus_list, lru)
- 		free_huge_folio(folio);
--	}
- 	spin_lock_irq(&hugetlb_lock);
- 
- 	return ret;
-@@ -2957,13 +2968,6 @@ struct folio *hugetlb_alloc_folio(struct
- 
- 	ret = mem_cgroup_charge_hugetlb(folio, mm,
- 					gfp | __GFP_RETRY_MAYFAIL);
--	/*
--	 * Unconditionally increment NR_HUGETLB here because if
--	 * mem_cgroup_charge_hugetlb failed, freeing the page will
--	 * decrement NR_HUGETLB.
--	 */
--	lruvec_stat_mod_folio(folio, NR_HUGETLB, nr_pages);
--
- 	if (ret == -ENOMEM) {
- 		folio_put(folio);
- 		/*
-@@ -2978,6 +2982,8 @@ struct folio *hugetlb_alloc_folio(struct
- 		return ERR_PTR(-ENOSPC);
- 	}
- 
-+	mod_hugetlb_memcg_state(folio, nr_pages);
-+
- 	return folio;
- 
-  err_uncharge_hugetlb_cgroup:
---- a/mm/memcontrol.c~mm-hugetlb-account-nr_hugetlb-at-folio-state-transitions
-+++ a/mm/memcontrol.c
-@@ -5454,11 +5454,7 @@ int mem_cgroup_charge_hugetlb(struct fol
- 	struct mem_cgroup *memcg = get_mem_cgroup_from_mm(mm);
- 	int ret = 0;
- 
--	/*
--	 * Even memcg does not account for hugetlb, we still want to update
--	 * system-level stats via lruvec_stat_mod_folio. Return 0, and skip
--	 * charging the memcg.
--	 */
-+	/* Skip charging unless hugetlb accounting is enabled for cgroup v2. */
- 	if (mem_cgroup_disabled() || !memcg_accounts_hugetlb() ||
- 		!memcg || !cgroup_subsys_on_dfl(memory_cgrp_subsys))
- 		goto out;
+ 	folio->mapping = NULL;
+ 	/* Leave folio->index set: truncation lookup relies upon it */
 _
 
-Patches currently in -mm which might be from chengkaitao@kylinos.cn are
+Patches currently in -mm which might be from odys.yuan@gmail.com are
 
 
