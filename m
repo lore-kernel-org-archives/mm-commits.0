@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795101;
-	b=Tbqt1qufunTPeC+7LXgc3jRqc3gZxcVA6scDVWGT7xywoNWiCw5Zb/DxgRHV4C9RWXpS
-	 sgqwDkHiu3EfzP1Q5S6qYN/eRJZtlwq5Vn9jXuTqw3RLN7SZqVAeFYu0MUi58tzilnN7Q
-	 ipK1jTjgfIaTNNotfGmkvY/4MJIjxvv47QTgishD/wQRKzSOswDqYxMKgt2qK9cpUGlw5
-	 0XA2YN66FakGN3wd7xl8EcmTof8X9IyooLKg5x0MLMXiRoPgJFuuLBX5H94xahNxPTxlm
-	 tyX1KKC4RUW87YY8MvmgiXcnOU+1o8ixdY/UQ32Uhzl6AB4xaBX37MPLvWCH6DEyaVg==
+	t=1796795096;
+	b=Bmr+YXoK6p73wH1/bb/aJ084569W/pA8lEO2LZIBMzIWoMQenZDPMe5DH9Nu7hq5QXeq
+	 t3QBstEjx6FTatVByWQcCMyWnQrguHumgSGwU0C3JIYAD4P/F7lyfu/AHnTnKF3fHDWpg
+	 RS6Tmy9qABb0yynaVqTMguKnR1hg1Y3qCT/Yd6PTz0iPPJhkCTIg31R0vd9kHI2SBPAWk
+	 N9oR0zLzjOQuk55rCUDNdyysygKFy+/93CvMLmyV9gp+VlKOXiRdgdXCllIbMwCUobIlo
+	 P/PJBRLd/PF8f07VXbfQ4wvbPIY46RA6M8yZmYqN6mL2QMHdRL64SPkS86EOo2p/qoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795096;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=+72VUN7Og8FHclZ/g3oiNZmqJKtA/wVYtn9IyUXwr/Q=;
-	b=kokLsrtr8zvxninIYTW/Fd911Cwhhj8ftv4mnBS6nk6T4yn6ZT+4l0LH/n4qeZx51eGA
-	 nAs7q6XG9nymUSh1Z8UOZqY127ER5rwR5tz1z2rwJ8pPJXOGFNgZLaZTpNUvkaYi4WQPy
-	 ErJZapjVk5ySkchOVTDEQU7lmKVf8N+Iy2BC17ZB1x0voBDVUsOKXTNYRPIWw2TG8si2/
-	 7Gy0urUmjfnxSoEymN9qhQaMjnNQF0u0FXNFRvzkE+ThOZwPEnxbwfBJIfDGn98AU0tOk
-	 d6P11D6/9hgyq9wfyYYTUCXCtDk3Xy0dWPu5xkO9jrthBo+nXpM4DXNpo8dxDVa7X8A==
+	bh=+ZKFP4VkryDqlqO6KM/MtWsjGBEb5xsOdRIJFq/IYA0=;
+	b=yG8NE8duagoq/J8wqEIxXnbMbgv1XvPPh1eXupPK91sMypw+xNHKo80c2Kh4LO+ifp/1
+	 qCzweYRoEk6grLRtwMYKCIJQuDG3NuqLI0nrZQFhc091q9Eq/eVVYGB8ON/3+/VaDI1qv
+	 apT//4//Kj5/E+eURt+iU/nbFskk7bDCI57WFi5K7YqtiwOGLCgzu83YYY2A1VJgyEORm
+	 oKcuWvPY1lxGiMkjYcrZqL3CqLMLpi8PjnWP/EiXzOb1rtyYnTWZNVkwQ6IDUHsLqeRdC
+	 aKgXH+ariD3qqlK6w2DsslcrRuiTu+sXI5Hb9G2zEe334qlEr8mdq8E+lvWLGskwvOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="TP/XuGRb";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mNpazaEH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12332606A320
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D41606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TP/XuGRb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C86B91F0092B;
-	Wed,  9 Dec 2026 05:45:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mNpazaEH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009421F0092B;
+	Wed,  9 Dec 2026 05:44:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795100;
-	bh=+72VUN7Og8FHclZ/g3oiNZmqJKtA/wVYtn9IyUXwr/Q=;
+	d=linux-foundation.org; s=korg; t=1796795096;
+	bh=+ZKFP4VkryDqlqO6KM/MtWsjGBEb5xsOdRIJFq/IYA0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TP/XuGRbAb3jcdf7tzpoBm9IWTX22vSKHUTUR6UZtuApDopSOzDVD7WOGjSoN1L2+
-	 7t+aGymnLB0LUzzyBfjto2uTc/D1U75e3FOE8GVo6YbFC1AW17pIygDOqEfr/q+jh6
-	 vMwZ/DG/g2PbtRgKCiGj9U/jYWEcp9TXCtoLE/BE=
-Date: Tue, 08 Dec 2026 21:45:00 -0800
+	b=mNpazaEH5Tw885B3Etzumwwt0bdXqG4yIkTtSD0zCQYIqeT1CBpJ0ZD/pDEiqj+Z+
+	 RNp4UYmmfGgM3993xAIjAaJL/d0Q7mE3KbprxrneO9S5CkuVhEt6Pa/oXKRTjs4ToU
+	 iMQMstDibulezQzRiBbQLzdjTj31UoVXtuf3zyt0=
+Date: Tue, 08 Dec 2026 21:44:55 -0800
 To: mm-commits@vger.kernel.org,sshegde@linux.ibm.com,rppt@kernel.org,
 	ritesh.list@gmail.com,qi.zheng@linux.dev,osalvador@suse.de,
 	osalvador@kernel.org,npiggin@gmail.com,mpe@ellerman.id.au,
@@ -44,10 +44,10 @@ To: mm-commits@vger.kernel.org,sshegde@linux.ibm.com,rppt@kernel.org,
 	chleroy@kernel.org,chenhuacai@kernel.org,songmuchun@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107043122.25650-6-songmuchun@bytedance.com>
-References: <20261107043122.25650-6-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis.patch removed from -mm tree
-Message-Id: <20261209054500.C86B91F0092B@smtp.kernel.org>
+In-Reply-To: <20261107043122.25650-2-songmuchun@bytedance.com>
+References: <20261107043122.25650-2-songmuchun@bytedance.com>
+Subject: [merged mm-stable] powerpc-mm-make-vmemmap_populate_compound_pages-static.patch removed from -mm tree
+Message-Id: <20261209054456.009421F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,30 +59,62 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/sparse-vmemmap: drop @pgmap from vmemmap population APIs
+     Subject: powerpc/mm: make vmemmap_populate_compound_pages() static
 has been removed from the -mm tree.  Its filename was
-     mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis.patch
+     powerpc-mm-make-vmemmap_populate_compound_pages-static.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/sparse-vmemmap: drop @pgmap from vmemmap population APIs
-Date: Sat, 07 Nov 2026 12:31:22 +0800
+Subject: powerpc/mm: make vmemmap_populate_compound_pages() static
+Date: Sat, 07 Nov 2026 12:31:18 +0800
 
-The vmemmap population and memory hotplug paths no longer need @pgmap
-to decide whether a mapping can be optimized. That state is now carried
-in mem_section, and the architecture-specific population code can make
-the remaining decisions internally.
+Patch series "mm: Simplify device DAX vmemmap optimization plumbing", v3.
 
-Drop the @pgmap parameter from the vmemmap population helpers and the
-related memory hotplug interfaces, and remove the remaining
-dev_pagemap-specific coupling from those call chains.
+This series is split out from the earlier, larger series "mm: Generalize
+HVO for HugeTLB and device DAX" [1]. While the parent series generalizes
+vmemmap optimization across HugeTLB and device DAX, this subset addresses
+a single, self-contained step: simplifying the device DAX vmemmap
+optimization plumbing.
 
-Link: https://patch.msgid.link/20261107043122.25650-6-songmuchun@bytedance.com
+After device DAX was converted to section-based vmemmap optimization,
+whether a mapping can be optimized is carried in mem_section, and the
+architecture-specific population path can handle any remaining fallback.
+The code still retains the DAX-specific vmemmap_can_optimize() helper, a
+PowerPC override, and @pgmap arguments threaded through lower-level
+vmemmap population and memory-removal interfaces. These duplicate the
+section-order policy and keep otherwise generic paths coupled to
+dev_pagemap.
+
+This series removes that obsolete plumbing by consolidating the
+optimization policy around memory-section metadata and simplifying the
+generic and architecture-specific population paths. This also eliminates
+dependencies that are no longer needed once the optimization state is
+carried by the memory section.
+
+This leaves the section compound order as the single source of truth for
+vmemmap optimization and decouples the generic sparse-vmemmap and
+memory-hotplug paths from device DAX.
+
+This is another smaller step toward the broader HVO generalization.
+
+
+This patch (of 5):
+
+vmemmap_populate_compound_pages() is no longer used outside
+radix_pgtable.c.
+
+Make it static and drop the unused dev_pagemap argument from
+its only remaining caller to simplify the code.
+
+Link: https://lore.kernel.org/20261107043122.25650-1-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261107043122.25650-2-songmuchun@bytedance.com
+Link: https://lore.kernel.org/20260513130542.35604-1-songmuchun@bytedance.com/ [1]
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
 Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
@@ -94,369 +126,63 @@ Cc: Christophe Leroy <chleroy@kernel.org>
 Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
 Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: Huacai Chen <chenhuacai@kernel.org>
 Cc: WANG Xuerui <kernel@xen0n.name>
 
- arch/arm64/mm/mmu.c                        |    5 +---
- arch/loongarch/mm/init.c                   |    5 +---
- arch/powerpc/include/asm/book3s/64/radix.h |    1 
- arch/powerpc/mm/mem.c                      |    5 +---
- arch/riscv/mm/init.c                       |    5 +---
- arch/s390/mm/init.c                        |    5 +---
- arch/x86/mm/init_64.c                      |    5 +---
- include/linux/memory_hotplug.h             |    8 ++----
- include/linux/mm.h                         |    3 --
- mm/memory_hotplug.c                        |   16 +++++--------
- mm/memremap.c                              |    4 +--
- mm/sparse-vmemmap.c                        |   23 ++++++++-----------
- mm/sparse.c                                |    6 +---
- 13 files changed, 37 insertions(+), 54 deletions(-)
+ arch/powerpc/include/asm/book3s/64/radix.h |    6 ------
+ arch/powerpc/mm/book3s64/radix_pgtable.c   |   13 +++++++------
+ 2 files changed, 7 insertions(+), 12 deletions(-)
 
---- a/arch/arm64/mm/mmu.c~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/arch/arm64/mm/mmu.c
-@@ -2038,13 +2038,12 @@ err:
- 	return ret;
- }
- 
--void arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap,
--			struct dev_pagemap *pgmap)
-+void arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap)
- {
- 	unsigned long start_pfn = start >> PAGE_SHIFT;
- 	unsigned long nr_pages = size >> PAGE_SHIFT;
- 
--	__remove_pages(start_pfn, nr_pages, altmap, pgmap);
-+	__remove_pages(start_pfn, nr_pages, altmap);
- 	__remove_pgd_mapping(swapper_pg_dir, __phys_to_virt(start), size);
- }
- 
---- a/arch/loongarch/mm/init.c~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/arch/loongarch/mm/init.c
-@@ -120,13 +120,12 @@ int arch_add_memory(int nid, u64 start,
- 	return ret;
- }
- 
--void arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap,
--			struct dev_pagemap *pgmap)
-+void arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap)
- {
- 	unsigned long start_pfn = start >> PAGE_SHIFT;
- 	unsigned long nr_pages = size >> PAGE_SHIFT;
- 
--	__remove_pages(start_pfn, nr_pages, altmap, pgmap);
-+	__remove_pages(start_pfn, nr_pages, altmap);
- }
- #endif
- 
---- a/arch/powerpc/include/asm/book3s/64/radix.h~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
+--- a/arch/powerpc/include/asm/book3s/64/radix.h~powerpc-mm-make-vmemmap_populate_compound_pages-static
 +++ a/arch/powerpc/include/asm/book3s/64/radix.h
-@@ -316,7 +316,6 @@ static inline int radix__has_transparent
+@@ -356,11 +356,5 @@ int radix__remove_section_mapping(unsign
+ #define vmemmap_can_optimize vmemmap_can_optimize
+ bool vmemmap_can_optimize(struct vmem_altmap *altmap, struct dev_pagemap *pgmap);
  #endif
- 
- struct vmem_altmap;
--struct dev_pagemap;
- extern int __meminit radix__vmemmap_create_mapping(unsigned long start,
- 					     unsigned long page_size,
- 					     unsigned long phys);
---- a/arch/powerpc/mm/mem.c~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/arch/powerpc/mm/mem.c
-@@ -158,13 +158,12 @@ int __ref arch_add_memory(int nid, u64 s
- 	return rc;
- }
- 
--void __ref arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap,
--			      struct dev_pagemap *pgmap)
-+void __ref arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap)
- {
- 	unsigned long start_pfn = start >> PAGE_SHIFT;
- 	unsigned long nr_pages = size >> PAGE_SHIFT;
- 
--	__remove_pages(start_pfn, nr_pages, altmap, pgmap);
-+	__remove_pages(start_pfn, nr_pages, altmap);
- 	arch_remove_linear_mapping(start, size);
- }
+-
+-#define vmemmap_populate_compound_pages vmemmap_populate_compound_pages
+-int __meminit vmemmap_populate_compound_pages(unsigned long start_pfn,
+-					      unsigned long start,
+-					      unsigned long end, int node,
+-					      struct dev_pagemap *pgmap);
+ #endif /* __ASSEMBLER__ */
  #endif
---- a/arch/riscv/mm/init.c~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/arch/riscv/mm/init.c
-@@ -1749,10 +1749,9 @@ int __ref arch_add_memory(int nid, u64 s
- 	return ret;
+--- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-make-vmemmap_populate_compound_pages-static
++++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
+@@ -1117,7 +1117,9 @@ static inline pte_t *vmemmap_pte_alloc(p
+ 	return pte_offset_kernel(pmdp, address);
  }
  
--void __ref arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap,
--			      struct dev_pagemap *pgmap)
-+void __ref arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap)
+-
++static int __meminit vmemmap_populate_compound_pages(unsigned long start_pfn,
++						     unsigned long start,
++						     unsigned long end, int node);
+ 
+ int __meminit radix__vmemmap_populate(unsigned long start, unsigned long end, int node,
+ 				      struct vmem_altmap *altmap)
+@@ -1132,7 +1134,7 @@ int __meminit radix__vmemmap_populate(un
+ 	unsigned long pfn = page_to_pfn((struct page *)start);
+ 
+ 	if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
+-		return vmemmap_populate_compound_pages(pfn, start, end, node, NULL);
++		return vmemmap_populate_compound_pages(pfn, start, end, node);
+ 	/*
+ 	 * If altmap is present, Make sure we align the start vmemmap addr
+ 	 * to PAGE_SIZE so that we calculate the correct start_pfn in
+@@ -1228,10 +1230,9 @@ base_mapping:
+ 	return 0;
+ }
+ 
+-int __meminit vmemmap_populate_compound_pages(unsigned long start_pfn,
+-					      unsigned long start,
+-					      unsigned long end, int node,
+-					      struct dev_pagemap *pgmap)
++static int __meminit vmemmap_populate_compound_pages(unsigned long start_pfn,
++						     unsigned long start,
++						     unsigned long end, int node)
  {
--	__remove_pages(start >> PAGE_SHIFT, size >> PAGE_SHIFT, altmap, pgmap);
-+	__remove_pages(start >> PAGE_SHIFT, size >> PAGE_SHIFT, altmap);
- 	remove_linear_mapping(start, size);
- 	flush_tlb_all();
- }
---- a/arch/s390/mm/init.c~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/arch/s390/mm/init.c
-@@ -293,13 +293,12 @@ int arch_add_memory(int nid, u64 start,
- 	return rc;
- }
- 
--void arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap,
--			struct dev_pagemap *pgmap)
-+void arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap)
- {
- 	unsigned long start_pfn = start >> PAGE_SHIFT;
- 	unsigned long nr_pages = size >> PAGE_SHIFT;
- 
--	__remove_pages(start_pfn, nr_pages, altmap, pgmap);
-+	__remove_pages(start_pfn, nr_pages, altmap);
- 	vmem_remove_mapping(start, size);
- }
- #endif /* CONFIG_MEMORY_HOTPLUG */
---- a/arch/x86/mm/init_64.c~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/arch/x86/mm/init_64.c
-@@ -1273,13 +1273,12 @@ kernel_physical_mapping_remove(unsigned
- 	remove_pagetable(start, end, true, NULL);
- }
- 
--void __ref arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap,
--			      struct dev_pagemap *pgmap)
-+void __ref arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap)
- {
- 	unsigned long start_pfn = start >> PAGE_SHIFT;
- 	unsigned long nr_pages = size >> PAGE_SHIFT;
- 
--	__remove_pages(start_pfn, nr_pages, altmap, pgmap);
-+	__remove_pages(start_pfn, nr_pages, altmap);
- 	kernel_physical_mapping_remove(start, start + size);
- }
- #endif /* CONFIG_MEMORY_HOTPLUG */
---- a/include/linux/memory_hotplug.h~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/include/linux/memory_hotplug.h
-@@ -136,10 +136,9 @@ static inline bool movable_node_is_enabl
- 	return movable_node_enabled;
- }
- 
--extern void arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap,
--			       struct dev_pagemap *pgmap);
-+extern void arch_remove_memory(u64 start, u64 size, struct vmem_altmap *altmap);
- extern void __remove_pages(unsigned long start_pfn, unsigned long nr_pages,
--			   struct vmem_altmap *altmap, struct dev_pagemap *pgmap);
-+			   struct vmem_altmap *altmap);
- 
- /* reasonably generic interface to expand the physical pages */
- extern int __add_pages(int nid, unsigned long start_pfn, unsigned long nr_pages,
-@@ -320,8 +319,7 @@ extern int sparse_add_section(int nid, u
- 		unsigned long nr_pages, struct vmem_altmap *altmap,
- 		struct dev_pagemap *pgmap);
- extern void sparse_remove_section(unsigned long pfn, unsigned long nr_pages,
--				  struct vmem_altmap *altmap,
--				  struct dev_pagemap *pgmap);
-+				  struct vmem_altmap *altmap);
- extern struct zone *zone_for_pfn_range(enum mmop online_type,
- 		int nid, struct memory_group *group, unsigned long start_pfn,
- 		unsigned long nr_pages);
---- a/include/linux/mm.h~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/include/linux/mm.h
-@@ -5398,8 +5398,7 @@ static inline void print_vma_addr(char *
- #endif
- 
- struct page * __populate_section_memmap(unsigned long pfn,
--		unsigned long nr_pages, int nid, struct vmem_altmap *altmap,
--		struct dev_pagemap *pgmap);
-+		unsigned long nr_pages, int nid, struct vmem_altmap *altmap);
- void *vmemmap_alloc_block(unsigned long size, int node);
- struct vmem_altmap;
- void *vmemmap_alloc_block_buf(unsigned long size, int node,
---- a/mm/memory_hotplug.c~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/mm/memory_hotplug.c
-@@ -416,8 +416,7 @@ int __add_pages(int nid, unsigned long p
- 		err = sparse_add_section(nid, pfn, cur_nr_pages, altmap,
- 					 params->pgmap);
- 		if (err) {
--			__remove_pages(start_pfn, pfn - start_pfn, altmap,
--				       params->pgmap);
-+			__remove_pages(start_pfn, pfn - start_pfn, altmap);
- 			break;
- 		}
- 		cond_resched();
-@@ -577,7 +576,6 @@ void remove_pfn_range_from_zone(struct z
-  * @pfn: starting pageframe (must be aligned to start of a section)
-  * @nr_pages: number of pages to remove (must be multiple of section size)
-  * @altmap: alternative device page map or %NULL if default memmap is used
-- * @pgmap: device page map or %NULL if not ZONE_DEVICE
-  *
-  * Generic helper function to remove section mappings and sysfs entries
-  * for the section of the memory we are removing. Caller needs to make
-@@ -585,7 +583,7 @@ void remove_pfn_range_from_zone(struct z
-  * calling offline_pages().
-  */
- void __remove_pages(unsigned long pfn, unsigned long nr_pages,
--		    struct vmem_altmap *altmap, struct dev_pagemap *pgmap)
-+		    struct vmem_altmap *altmap)
- {
- 	const unsigned long end_pfn = pfn + nr_pages;
- 	unsigned long cur_nr_pages;
-@@ -600,7 +598,7 @@ void __remove_pages(unsigned long pfn, u
- 		/* Select all remaining pages up to the next section boundary */
- 		cur_nr_pages = min(end_pfn - pfn,
- 				   SECTION_ALIGN_UP(pfn + 1) - pfn);
--		sparse_remove_section(pfn, cur_nr_pages, altmap, pgmap);
-+		sparse_remove_section(pfn, cur_nr_pages, altmap);
- 	}
- }
- 
-@@ -1433,7 +1431,7 @@ static void remove_memory_blocks_and_alt
- 		memory_block_put(mem);
- 
- 		remove_memory_block_devices(cur_start, memblock_size);
--		arch_remove_memory(cur_start, memblock_size, altmap, NULL);
-+		arch_remove_memory(cur_start, memblock_size, altmap);
- 		altmap_free(altmap);
- 	}
- }
-@@ -1473,7 +1471,7 @@ static int create_altmaps_and_memory_blo
- 		ret = create_memory_block_devices(cur_start, memblock_size, nid,
- 						  params.altmap, group);
- 		if (ret) {
--			arch_remove_memory(cur_start, memblock_size, params.altmap, NULL);
-+			arch_remove_memory(cur_start, memblock_size, params.altmap);
- 			altmap_free(params.altmap);
- 			goto out;
- 		}
-@@ -1560,7 +1558,7 @@ static int __add_memory_resource(int nid
- 		/* create memory block devices after memory was added */
- 		ret = create_memory_block_devices(start, size, nid, NULL, group);
- 		if (ret) {
--			arch_remove_memory(start, size, params.altmap, NULL);
-+			arch_remove_memory(start, size, params.altmap);
- 			goto error;
- 		}
- 	}
-@@ -2328,7 +2326,7 @@ static int try_remove_memory(u64 start,
- 		 * No altmaps present, do the removal directly
- 		 */
- 		remove_memory_block_devices(start, size);
--		arch_remove_memory(start, size, NULL, NULL);
-+		arch_remove_memory(start, size, NULL);
- 	} else {
- 		/* all memblocks in the range have altmaps */
- 		remove_memory_blocks_and_altmaps(start, size);
---- a/mm/memremap.c~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/mm/memremap.c
-@@ -97,10 +97,10 @@ static void pageunmap_range(struct dev_p
- 				   PHYS_PFN(range_len(range)));
- 	if (pgmap->type == MEMORY_DEVICE_PRIVATE) {
- 		__remove_pages(PHYS_PFN(range->start),
--			       PHYS_PFN(range_len(range)), NULL, pgmap);
-+			       PHYS_PFN(range_len(range)), NULL);
- 	} else {
- 		arch_remove_memory(range->start, range_len(range),
--				pgmap_altmap(pgmap), pgmap);
-+				pgmap_altmap(pgmap));
- 		kasan_remove_zero_shadow(__va(range->start), range_len(range));
- 	}
- 	mem_hotplug_done();
---- a/mm/sparse.c~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/mm/sparse.c
-@@ -204,8 +204,7 @@ void __init sparse_sections_init(void)
- }
- #ifndef CONFIG_SPARSEMEM_VMEMMAP
- struct page __init *__populate_section_memmap(unsigned long pfn,
--		unsigned long nr_pages, int nid, struct vmem_altmap *altmap,
--		struct dev_pagemap *pgmap)
-+		unsigned long nr_pages, int nid, struct vmem_altmap *altmap)
- {
- 	const unsigned long size = PAGE_ALIGN(sizeof(struct page) * PAGES_PER_SECTION);
- 
-@@ -236,8 +235,7 @@ static void __init sparse_metadata_init_
- 		if (section_nr >= end_section_nr)
- 			break;
- 
--		mem_map = __populate_section_memmap(pfn, PAGES_PER_SECTION, nid,
--						    NULL, NULL);
-+		mem_map = __populate_section_memmap(pfn, PAGES_PER_SECTION, nid, NULL);
- 		if (!mem_map)
- 			panic("Failed to allocate memmap for section %lu\n",
- 			      section_nr);
---- a/mm/sparse-vmemmap.c~mm-sparse-vmemmap-drop-pgmap-from-vmemmap-population-apis
-+++ a/mm/sparse-vmemmap.c
-@@ -479,8 +479,7 @@ int __meminit vmemmap_populate_hugepages
- }
- 
- struct page * __meminit __populate_section_memmap(unsigned long pfn,
--		unsigned long nr_pages, int nid, struct vmem_altmap *altmap,
--		struct dev_pagemap *pgmap)
-+		unsigned long nr_pages, int nid, struct vmem_altmap *altmap)
- {
- 	unsigned long start = (unsigned long) pfn_to_page(pfn);
- 	unsigned long end = start + nr_pages * sizeof(struct page);
-@@ -572,11 +571,9 @@ void offline_mem_sections(unsigned long
- }
- 
- static struct page * __meminit populate_section_memmap(unsigned long pfn,
--		unsigned long nr_pages, int nid, struct vmem_altmap *altmap,
--		struct dev_pagemap *pgmap)
-+		unsigned long nr_pages, int nid, struct vmem_altmap *altmap)
- {
--	struct page *page = __populate_section_memmap(pfn, nr_pages, nid, altmap,
--						      pgmap);
-+	struct page *page = __populate_section_memmap(pfn, nr_pages, nid, altmap);
- 
- 	memmap_pages_add(section_nr_vmemmap_pages(pfn, nr_pages));
- 
-@@ -584,7 +581,7 @@ static struct page * __meminit populate_
- }
- 
- static void depopulate_section_memmap(unsigned long pfn, unsigned long nr_pages,
--		struct vmem_altmap *altmap, struct dev_pagemap *pgmap)
-+		struct vmem_altmap *altmap)
- {
- 	unsigned long start = (unsigned long) pfn_to_page(pfn);
- 	unsigned long end = start + nr_pages * sizeof(struct page);
-@@ -665,7 +662,7 @@ static int fill_subsection_map(unsigned
-  * usage map, but still need to free the vmemmap range.
-  */
- static void section_deactivate(unsigned long pfn, unsigned long nr_pages,
--		struct vmem_altmap *altmap, struct dev_pagemap *pgmap)
-+		struct vmem_altmap *altmap)
- {
- 	struct mem_section *ms = __pfn_to_section(pfn);
- 	bool section_is_early = early_section(ms);
-@@ -703,7 +700,7 @@ static void section_deactivate(unsigned
- 	 * section_activate() and pfn_valid() .
- 	 */
- 	if (!section_is_early)
--		depopulate_section_memmap(pfn, nr_pages, altmap, pgmap);
-+		depopulate_section_memmap(pfn, nr_pages, altmap);
- 	else if (memmap)
- 		free_map_bootmem(memmap);
- 
-@@ -752,9 +749,9 @@ static struct page * __meminit section_a
- 		return pfn_to_page(pfn);
- 
- 	section_set_compound_order_range(pfn, nr_pages, order);
--	memmap = populate_section_memmap(pfn, nr_pages, nid, altmap, pgmap);
-+	memmap = populate_section_memmap(pfn, nr_pages, nid, altmap);
- 	if (!memmap) {
--		section_deactivate(pfn, nr_pages, altmap, pgmap);
-+		section_deactivate(pfn, nr_pages, altmap);
- 		return ERR_PTR(-ENOMEM);
- 	}
- 
-@@ -818,13 +815,13 @@ int __meminit sparse_add_section(int nid
- }
- 
- void sparse_remove_section(unsigned long pfn, unsigned long nr_pages,
--		struct vmem_altmap *altmap, struct dev_pagemap *pgmap)
-+		struct vmem_altmap *altmap)
- {
- 	struct mem_section *ms = __pfn_to_section(pfn);
- 
- 	if (WARN_ON_ONCE(!valid_section(ms)))
- 		return;
- 
--	section_deactivate(pfn, nr_pages, altmap, pgmap);
-+	section_deactivate(pfn, nr_pages, altmap);
- }
- #endif /* CONFIG_MEMORY_HOTPLUG */
+ 	/*
+ 	 * we want to map things as base page size mapping so that
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
