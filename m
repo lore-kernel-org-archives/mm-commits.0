@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837027;
-	b=BPPuHWCCIWPD0TdXDraVwzPmtiFkdKRdKE4BBHj9NqSq3GoGAuSkZ+z3dhabhvTB5/g4
-	 1VpyeaeL6Jrzy3teTzfEN2tuXhGi5YRuVrOJzes8Nkm2Pxr2beVu27L8YUY33XoZ5L+cp
-	 Qd26459DL4+P3C92GCyzeIjsKGpCpC2nir8lZiUpjyv9SecWXYtIAJ23GZR79QHDt0glY
-	 J8qW81weSE7ZW9DVXD9D8rVys8pXxO0rCuco94NbVb36J+s1F7A8kHZoUEQGJyksbCvL6
-	 5zz9YcOG9ABC28RErwMVQJiTXc0EAW9M6bAKwPgo9GSrYm+2Ff+cDbZRymNHPTn9suw==
+	t=1796837029;
+	b=DQ/a3T3ZVQjcsNwp64Drp5S77IqmzuCyFlYJ9+5+dXyVZx/LH3UTZUG/frfGuhTeye1q
+	 CNOGWaLhK3I8UJZzfcQj3B83jbj3V9poNkgxsgF72XHhtfX9799EKMF7Ag52sdrNS06cy
+	 BH31KCsy70ndHvCSNj1gHVzDVqT3S4KHxYq3E93nHOvhazNa9PwKCFHF9UUDgd37OEmvh
+	 JU/bUjHHmtEHUCWAVupOsTRq1EWeftGdVk8hg+1db2SPAKvOOK/JhYepSH9pnzZhQODum
+	 GrTyrV1bDVjmBA28H2ZNz3+tEy+KOTo0hyFb6M8AXyyStvmTh/dCigAGWw+FqpatJ/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837029;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=rUQecqOlFSDhdjb5XgVvZnETe8Q5OERAkkIqavbts1Y=;
-	b=J5MlBZrpBeqLs2Jt6b0xURzEaINIlBwucOxIkU2qloaAyG/4IV6sLD/Wrobm+lL3AFwn
-	 BkKEJrW/w+GGgtQcnCRMKKtDz4qT8Y9MQYR9yTj7NVaWF1euTwT4NdN27X20mnezivmte
-	 rPF75/b3Phz3uOw853B1u8fgBn4YHUEPS3b0nMKOswXbtf/ZEgFfpI8ItJafz7eaq7Jen
-	 CzICbc9QPmtlguyuf8R/BdFDpwF/twaBGSA/5h51zpVaWrnt8rFUwSekwZH2CEa0tXmmq
-	 dA3yhTAJIJnKF+LUqBPE9a64lBFmYuuIjhwpVTjvjfVEqG7OjJnoH0t4w8fwPYOjN+A==
+	bh=MotzT5aW0ydepIQc6fcHecGKXIayQWRw856cvfXhmAg=;
+	b=MalD4pEj57Map2Dr0gLA5hz/VdBRzu+drY0khbdE7K4mGJw6iYQUiWRR+cQmUyDCAs5c
+	 CCe+3sh51BcKfaLXCZz8PEGz+WQOlvA7hi50oZhUVi8ysPPdUtzPptQdFkYFCcYBge+KH
+	 gHYb+PanRuCFJ7qSBV3eeEtC740QzH7RbWmgPajv9/NntqFiBR3SXBioG288Q9qvibKM8
+	 D7Uo+/W0sLkOPgZpkGPOHEMGNzDXLJxoEEHMQLIhz72CySJMwpWbkJYLwshB4ii9jD7Hq
+	 1EvyT1mdqRWTxPxP4B+xcJielNoqR6RX3fyA1uWDefbk9JNPHRzHBr+w14d7L22/z9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jCiJ5Kuw;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BYfCBGi8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD3B606A336
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3386D606A32F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jCiJ5Kuw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7F2F1F0092B;
-	Wed,  9 Dec 2026 17:23:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BYfCBGi8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F23081F00936;
+	Wed,  9 Dec 2026 17:23:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796837027;
-	bh=rUQecqOlFSDhdjb5XgVvZnETe8Q5OERAkkIqavbts1Y=;
+	d=linux-foundation.org; s=korg; t=1796837029;
+	bh=MotzT5aW0ydepIQc6fcHecGKXIayQWRw856cvfXhmAg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=jCiJ5Kuw7LYEicYm9j2jV/X+z+U5Ijt46msgqYBBUgv1w1Cbg0qCEl9DwutC7jz6A
-	 XZHU3FimZsiUb2RvnjF4iI/Q3bCmKZMiOzeSLFPBRKuc0ZMgVJ82T/2LCXvOr5Jr/6
-	 nEyj0M07+vdIbhgsrk82iKUBLRUhw+MJPio2psBU=
-Date: Wed, 09 Dec 2026 09:23:47 -0800
+	b=BYfCBGi8LOlUh1HrQAk+/Cs9gXasRZpqeYxrPhkdDqqMgKuHpws0dlMMCM0s7FvNm
+	 qzwqKKZMz9E9LyeOPn6Jo7n26r6dXI2BA4zhfuHcPJlW70fZTUP+JfG37wQCeKYSFt
+	 zN+6Zt3SPVJ241qnXWrpNwq5XNL5N4ttVLOT60Ts=
+Date: Wed, 09 Dec 2026 09:23:48 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,jlbec@evilplan.org,
 	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261109122121.21473-18-joseph.qi@linux.alibaba.com>
-References: <20261109122121.21473-18-joseph.qi@linux.alibaba.com>
-Subject: [merged mm-nonmm-stable] ocfs2-abstract-the-chain-list-bits-per-cluster-check.patch removed from -mm tree
-Message-Id: <20261209172347.A7F2F1F0092B@smtp.kernel.org>
+In-Reply-To: <20261109122121.21473-19-joseph.qi@linux.alibaba.com>
+References: <20261109122121.21473-19-joseph.qi@linux.alibaba.com>
+Subject: [merged mm-nonmm-stable] ocfs2-abstract-the-dinode-refcount-location-check.patch removed from -mm tree
+Message-Id: <20261209172348.F23081F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,77 +55,59 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: abstract the chain list bits per cluster check
+     Subject: ocfs2: abstract the dinode refcount location check
 has been removed from the -mm tree.  Its filename was
-     ocfs2-abstract-the-chain-list-bits-per-cluster-check.patch
+     ocfs2-abstract-the-dinode-refcount-location-check.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: abstract the chain list bits per cluster check
-Date: Mon, 09 Nov 2026 20:21:07 +0800
+Subject: ocfs2: abstract the dinode refcount location check
+Date: Mon, 09 Nov 2026 20:21:08 +0800
 
-Fold the cl_bpc test into a predicate that computes the expected bits per
-cluster itself, and drop the u16 bpc local from
-ocfs2_validate_inode_block().  No log message prints it, so keeping it at
-the call site would leave an unused variable.
-
-The two bitmap_blkno conditions are preserved: the global bitmap inode
-itself is exempt from the bits-per-cluster check.
+Fold the OCFS2_HAS_REFCOUNT_FL without i_refcount_loc test into a
+predicate.  The flag test stays inside it, since i_refcount_loc is only
+meaningful for a reflink-capable inode.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261109122121.21473-18-joseph.qi@linux.alibaba.com
+Link: https://patch.msgid.link/20261109122121.21473-19-joseph.qi@linux.alibaba.com
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 
- fs/ocfs2/inode.c |   16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ fs/ocfs2/inode.c |    9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
---- a/fs/ocfs2/inode.c~ocfs2-abstract-the-chain-list-bits-per-cluster-check
+--- a/fs/ocfs2/inode.c~ocfs2-abstract-the-dinode-refcount-location-check
 +++ a/fs/ocfs2/inode.c
-@@ -244,6 +244,16 @@ static bool ocfs2_dinode_has_bad_chain_n
- 		le16_to_cpu(di->id2.i_chain.cl_count);
+@@ -254,6 +254,12 @@ static bool ocfs2_dinode_has_bad_chain_b
+ 		le16_to_cpu(di->id2.i_chain.cl_bpc) != bpc;
  }
  
-+static bool ocfs2_dinode_has_bad_chain_bpc(struct super_block *sb,
-+					   struct ocfs2_dinode *di)
++static bool ocfs2_dinode_has_refcount_without_loc(struct ocfs2_dinode *di)
 +{
-+	u16 bpc = 1 << (OCFS2_SB(sb)->s_clustersize_bits - sb->s_blocksize_bits);
-+
-+	return OCFS2_SB(sb)->bitmap_blkno &&
-+		OCFS2_SB(sb)->bitmap_blkno != le64_to_cpu(di->i_blkno) &&
-+		le16_to_cpu(di->id2.i_chain.cl_bpc) != bpc;
++	return (le16_to_cpu(di->i_dyn_features) & OCFS2_HAS_REFCOUNT_FL) &&
++		!di->i_refcount_loc;
 +}
 +
  void ocfs2_set_inode_flags(struct inode *inode)
  {
  	unsigned int flags = OCFS2_I(inode)->ip_attr;
-@@ -1860,8 +1870,6 @@ int ocfs2_validate_inode_block(struct su
- 
- 	if (ocfs2_dinode_has_chain_list(di)) {
- 		struct ocfs2_chain_list *cl = &di->id2.i_chain;
--		u16 bpc = 1 << (OCFS2_SB(sb)->s_clustersize_bits -
--				sb->s_blocksize_bits);
- 
- 		if (ocfs2_dinode_has_bad_chain_count(sb, di)) {
- 			rc = ocfs2_error(sb, "Invalid dinode %llu: chain list count %u\n",
-@@ -1875,9 +1883,7 @@ int ocfs2_validate_inode_block(struct su
- 					 le16_to_cpu(cl->cl_next_free_rec));
- 			goto bail;
+@@ -1891,8 +1897,7 @@ int ocfs2_validate_inode_block(struct su
  		}
--		if (OCFS2_SB(sb)->bitmap_blkno &&
--		    OCFS2_SB(sb)->bitmap_blkno != le64_to_cpu(di->i_blkno) &&
--		    le16_to_cpu(cl->cl_bpc) != bpc) {
-+		if (ocfs2_dinode_has_bad_chain_bpc(sb, di)) {
- 			rc = ocfs2_error(sb, "Invalid dinode %llu: bits per cluster %u\n",
- 					 (unsigned long long)bh->b_blocknr,
- 					 le16_to_cpu(cl->cl_bpc));
+ 	}
+ 
+-	if ((le16_to_cpu(di->i_dyn_features) & OCFS2_HAS_REFCOUNT_FL) &&
+-	    !di->i_refcount_loc) {
++	if (ocfs2_dinode_has_refcount_without_loc(di)) {
+ 		rc = ocfs2_error(sb, "Inode #%llu has refcount flag but no i_refcount_loc\n",
+ 				(unsigned long long)bh->b_blocknr);
+ 		goto bail;
 _
 
 Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
