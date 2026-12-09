@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836926;
-	b=QmeV3I+FQqSUm29EG5UpJwMGhURszBMcT7MCwcDH60g4Ayp0f7JWLaiq1J0Pf5NvIO7D
-	 OJlayAkLvTtx9hau4x3Y3p/42/qLdipXoABX8NiWrieDTttP0qA1EET+MU2w9EPR+Mi+v
-	 14rHvaO6UeaMOAnCIK+v7UU3tyoYcAQUko1BsyU36ehN10fdoSorbWLXVromPpmW4nXZJ
-	 1Aq1mu5HEylNehSEwG62sKW+K5nw0rih0czkOIXgtTqJymZjz6e3/mP8vnt8xWgvJQCHh
-	 Q02yjVDYkambMWDFfnENUZdzmI/2o91Kly/Z5VUcJoyVanjR0ssC2iaR92GrOizKyPQ==
+	t=1796836927;
+	b=ccwzpE2IHW+SljvHx42RangVrzwbkv8y7UQdCZzNEv4qyidWaJEHfuVCkXOTMbkKefEV
+	 OYgbOBusg3nHPjhr4jac77x4WM2TqeDe2qNzb/aG75cSBZjczGtmlZNstCB9hIojDTlbH
+	 8oNgmLZGfM8GHMkUquSYK9BfkrkWcKfDnIhyE9kVyMjSVlNo/dNatDbFiu+b8PrMCQtEk
+	 U2wcKub82WD19fTCYi6bw6gmAIVmfbyD6jKzxCsa8Jhh/u3am/HX4vWq3gjoOI8Pkb3/o
+	 IWQt4NeWtnoaIa9pc+HfmIBQ75ajye6CZMyjF1SU3oL3u/J0dK0NG/RyC6M7fIQwWhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836926;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=TuPNNVpIskWwYe7eHinoyQ0wldAW8Mqs5XHS5K9ukqs=;
-	b=JKp6Il+y/7T0yqpaJ/wBp0PBXXFMHzP3KOoIilXltxqX48aTUduTtZmbyaDQCt9I8D1H
-	 cVeDB6YpjW4ThHtH0sUwM4sKp+p5zpH3tqI3USqTKJv0OYSdAbs/UaM4Yv6FR354j0KPX
-	 fz8Wm58+V/yt/FjAH+ab+JSnOOYELep1IKzWpiZwwVY4fJtuDj4gbtN0OTckH/l28DFhN
-	 s0gQXaiWYzg1GUyP62ftutnMAOZ6Lf4E74ihtpI5O80XWsXEEcOXiNBmegYfr7vMLdIl6
-	 5Ea+iEz41m4ZqMf0rlEXYfVU3dnggv/+b8dM6vS0Ra62Xe9vzZIFNQ7PSUTMtJi4rGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836927;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=32QIgZzb4M1kKmZQti+A1xvhIXLXRvfeloioZpv62TA=;
+	b=pcApjumkb6Kf/4IP3n9IOPLweEx1rHwCXVi4q2edUQKftRh2t41ZDdDn0W0CSIHBV558
+	 pK3VeG3gn19HpK1iMaTKY2Rls+3j1LwqemaOesxWxqUWs2qlaglO7X2G5xonQQnErgZga
+	 DcnwmkU57S/zfMc4l3WewkdqXayYs2HU0iVhiy17xTmWQ6zfk53OXolkSqLc0G+W4sVNy
+	 RnTwJ/NhKftJlA7lffka0Al3huDp9xRmOtP4wY9N0XDOeOyc9LHfFLRpynqy0rBCnBM85
+	 BW9Pb0go95TM3LlztlcuWG/14E0IS9veM/B1nVkJa87a7uaFWR/FufPg1VSUDEWDzSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mTTJTR1G;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XfZ2RMV1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988BE606A682;
-	Wed,  9 Dec 2026 17:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE3B9606A330
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mTTJTR1G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310A31F0092B;
-	Wed,  9 Dec 2026 17:22:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XfZ2RMV1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74B4E1F00936;
+	Wed,  9 Dec 2026 17:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836926;
-	bh=TuPNNVpIskWwYe7eHinoyQ0wldAW8Mqs5XHS5K9ukqs=;
-	h=Date:To:From:Subject;
-	b=mTTJTR1Gg4kh2Iy9hUko01xb0+0b28zujf4xzFEpgzRQkTmpqkmX4dMH1GQhg5eA9
-	 qq5vvI/Zgs1SqNWjpQdb+uw0E3E5PEkOW6WmKdXyhsKhV2zGaAYyopKYa0IwbHfIfB
-	 2rxPo5QcCd9ge6X/HRXS/vYdR9dEiysUC3pZ0OOo=
-Date: Wed, 09 Dec 2026 09:22:05 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
-	manfred@colorfullife.com,david.laight.linux@gmail.com,dave@stgolabs.net,
-	akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796836927;
+	bh=32QIgZzb4M1kKmZQti+A1xvhIXLXRvfeloioZpv62TA=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=XfZ2RMV1Mf0CdZaqrt/cPq919n5WNsr4UqXdEv41fwFL58cXiR64VKIUJr03yAFvp
+	 pPjdKRx6I/Ca1+/AUxkmawW8tq5EOhZnNLFyh0k3o6bsV2aBS6YnunVHz1q4J19Bxk
+	 SoE3WXBuReyKIYg8/UR45PV2kuVSjTLqVjq3jWuw=
+Date: Wed, 09 Dec 2026 09:22:07 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,tzimmermann@suse.de,
+	tursulin@ursulin.net,skhan@linuxfoundation.org,simona@ffwll.ch,
+	ryan_chen@aspeedtech.com,rodrigo.vivi@intel.com,rdunlap@infradead.org,
+	pavel@kernel.org,ojeda@kernel.org,mripard@kernel.org,
+	maarten.lankhorst@linux.intel.com,lee@kernel.org,kees@kernel.org,
+	joonas.lahtinen@linux.intel.com,joe@perches.com,joel@jms.id.au,
+	jani.nikula@linux.intel.com,corbet@lwn.net,christian.koenig@amd.com,
+	billy_tsai@aspeedtech.com,andy@kernel.org,andrew@codeconstruct.com.au,
+	andi.shyti@kernel.org,alexander.deucher@amd.com,airlied@gmail.com,
+	d@ilvokhin.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-nonmm-stable] ipc-msg-clamp-negative-msg_info-usage-counts.patch removed from -mm tree
-Message-Id: <20261209172206.310A31F0092B@smtp.kernel.org>
+In-Reply-To: <fd33c32bb1f1cf80721887b6e9bfa49749e03d20.1793027261.git.d@ilvokhin.com>
+References: <fd33c32bb1f1cf80721887b6e9bfa49749e03d20.1793027261.git.d@ilvokhin.com>
+Subject: [merged mm-nonmm-stable] docs-xforms_lists-support-__nonnull_args.patch removed from -mm tree
+Message-Id: <20261209172207.74B4E1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,83 +63,100 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ipc/msg: clamp negative MSG_INFO usage counts
+     Subject: docs: xforms_lists: support __nonnull_args()
 has been removed from the -mm tree.  Its filename was
-     ipc-msg-clamp-negative-msg_info-usage-counts.patch
+     docs-xforms_lists-support-__nonnull_args.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: ipc/msg: clamp negative MSG_INFO usage counts
-Date: Thu, 29 Oct 2026 01:43:24 +0000
+From: Dmitry Ilvokhin <d@ilvokhin.com>
+Subject: docs: xforms_lists: support __nonnull_args()
+Date: Wed, 28 Oct 2026 08:19:40 +0000
 
-MSG_INFO can report negative usage during ordinary queue traffic.  For
-example, ipcs -q -u prints negative header counts and converts negative
-byte counts into enormous unsigned used-space values.
+Patch series "treewide: switch to __nonnull_args() macro", v1.
 
-percpu_counter_sum() can sample the sending CPU before an enqueue and the
-receiving CPU after the matching dequeue, yielding a negative total. 
-Clamp both counts to [0, INT_MAX] before converting to int.  The
-statistics remain an approximate, non-atomic snapshot.
+Commit 22302af28d3f ("cleanup: Annotate guard constructors with
+nonnull") added the __nonnull_args() macro to wrap the raw compiler
+attribute, keeping the attribute's quirks in one place rather than
+open-coded at every call site.
 
-Fixes: 72d1e611082e ("ipc/msg: mitigate the lock contention with percpu counter")
+This series replaces the remaining open-coded __attribute__((nonnull))
+users with __nonnull_args() to standardize nonnull attribute usage
+across the tree.
+
+Each patch can be applied separately by the respective maintainers. The
+only dependency is kernel-doc: the string and lib/list_sort patches need
+patch 1 ("docs: xforms_lists: support __nonnull_args()") in the same
+release, otherwise strends() and list_sort() drop out of the generated
+documentation.
+
+Latest Sparse release could not properly parse __nonnull_args() without
+arguments. Fix was proposed [1] and merged, but until updated version of
+Sparse will reach wide masses it might trip on __nonnull_args() without
+arguments.
+
+There are few more instances of __attribute__((nonnull)) usages left in
+the tools subdirectory, they are perf related copied files and can
+(should?) be updated separately after this patchset lands.
+
+
+This patch (of 10):
+
+Avoid kernel-doc warnings by supporting __nonnull_args()
+as a function transform.
+
+This is a preparatory change for the treewide migration from
+__attribute__((nonnull)) to __nonnull_args() macro.
+
+Link: https://lore.kernel.org/cover.1793027261.git.d@ilvokhin.com
+Link: https://patch.msgid.link/fd33c32bb1f1cf80721887b6e9bfa49749e03d20.1793027261.git.d@ilvokhin.com
+Link: https://lore.kernel.org/all/20261019175633.415493-19-bvanassche@acm.org/ [1]
+Signed-off-by: Dmitry Ilvokhin <d@ilvokhin.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Laight <david.laight.linux@gmail.com>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Manfred Spraul <manfred@colorfullife.com>
-Cc: <stable@vger.kernel.org>
+Cc: Alex Deucher <alexander.deucher@amd.com>
+Cc: Christian König <christian.koenig@amd.com>
+Cc: David Airlie <airlied@gmail.com>
+Cc: Simona Vetter <simona@ffwll.ch>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>
+Cc: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Lee Jones <lee@kernel.org>
+Cc: Pavel Machek <pavel@kernel.org>
+Cc: Joel Stanley <joel@jms.id.au>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: Kees Cook <kees@kernel.org>
+Cc: Andy Shevchenko <andy@kernel.org>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Joe Perches <joe@perches.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Miguel Ojeda <ojeda@kernel.org>
+Cc: Andi Shyti <andi.shyti@kernel.org>
 
- ipc/msg.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ tools/lib/python/kdoc/xforms_lists.py |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/ipc/msg.c~ipc-msg-clamp-negative-msg_info-usage-counts
-+++ a/ipc/msg.c
-@@ -504,10 +504,10 @@ static int msgctl_info(struct ipc_namesp
- 	max_idx = ipc_get_maxidx(&msg_ids(ns));
- 	up_read(&msg_ids(ns).rwsem);
- 	if (cmd == MSG_INFO) {
--		msginfo->msgmap = min(percpu_counter_sum(&ns->percpu_msg_hdrs),
--				     INT_MAX);
--		msginfo->msgtql = min(percpu_counter_sum(&ns->percpu_msg_bytes),
--				     INT_MAX);
-+		msginfo->msgmap = clamp(percpu_counter_sum(&ns->percpu_msg_hdrs),
-+					0, INT_MAX);
-+		msginfo->msgtql = clamp(percpu_counter_sum(&ns->percpu_msg_bytes),
-+					0, INT_MAX);
- 	} else {
- 		msginfo->msgmap = MSGMAP;
- 		msginfo->msgpool = MSGPOOL;
+--- a/tools/lib/python/kdoc/xforms_lists.py~docs-xforms_lists-support-__nonnull_args
++++ a/tools/lib/python/kdoc/xforms_lists.py
+@@ -109,6 +109,7 @@ class CTransforms:
+         (CMatch("__attribute__"), ""),
+         (CMatch("STATIC_IFN_KUNIT"), ""),
+         (CMatch("INLINE_IFN_KUNIT"), ""),
++        (CMatch("__nonnull_args"), ""),
+ 
+         #
+         # HACK: this is similar to process_export() hack. It is meant to
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from d@ilvokhin.com are
 
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
-selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
-selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
-selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
-selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
-selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
-selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
-selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
-selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
-lib-test_hmm-serialize-chunk-removal-with-migration.patch
-mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
-mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix.patch
-ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
-selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
-lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
-nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
-percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
-lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-kernfs-fix-a-race-on-the-count-of-mmapped-files.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
