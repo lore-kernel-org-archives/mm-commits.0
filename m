@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794994;
-	b=PNSom9vySaasKtrWMlpexeFnOJnIOMzcwbh0rY5a5iXPhPD9zQlKYTo13YBWDNvyzr5n
-	 1oVFQoIwFz+HG7hDiD3YGaODLP4ywCd8tUdEQEQHGETdnY8t13ShM/Nfi3+/mqKHD9MAp
-	 a6mPUcl31Tmt4aFS48If0Kd50/BKxzkt5/+GWaddAI4YhE9JGBS22ZxO0DOxFj1ucS6vx
-	 hY0F3RwwLBwg1gYs9pi8Ta+JPIHZ6XJ/oC/BjZ74bHhJXU4x6YPC8T6bMHKaGdkLogl1e
-	 skepYesh06dgyjauFm0b97XXL5DdWXmcHTiPK1YxffhBqaiJ1RNNpb+nxSlTY6qUc9g==
+	t=1796794995;
+	b=UzdevzHVAWgHcxXeZzE/UYlVp264++ttqFnBDdiC2FMVIhIj0pElOMD7qqzp8TA8f+ew
+	 ZDMp3/8VVujmVajQqb8ttvQxgXx13gK/3GIKX1KUnJ858xljNDPYQUuUFW+iygvJ1wUj6
+	 zTevlBNoDIOH5a9Sn6tgVdx7JDVpBo9ipPtx5qTo6OlOfMhQZPQ+eJRdFbz5sKP2Y1fAZ
+	 dj6UEzxAXsGwmHzSQLoSMZff0ZYWJ3ebbe0TENDyYXNoS+tc0FMB7MtO/mqm4OpauHOug
+	 CXCLQ1Q5XA7VZeBaHlt/zmyC/HIPXjV4rqJXS0oaaa70/MONVR9gNO5PbFohphbGeEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794995;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=WFUiAtzYGLjzUU5MSAt7EKYTW3CDvwBjFGCHhNOLG+o=;
-	b=am9w2GvVcCFEJD2vlAwUkxWwNU5c5L/+mBGdJaxBTUclbbW16ub91LL91A2QCs7R0MMr
-	 5qn4SpF7jKyQfaFbD/pPzfzkLcxHli7Tk0X2zx1vCqzItfHAKF0XqAhqv6RZBlkiEWdZO
-	 JX35HQGlkDYERFcEsnS9SBndOff8Ta6haiiBsxrhiy0fA0gGsK+5+wOn5773tJ/8LfYp9
-	 m7i52uP7M+TCmmrh7qbG+JIuJ87A8pgXZdWnbsnb5DTYkaWYD44AoQnz4lnGCBKJkoGXH
-	 3AsnEfdtZnmE3G43F9voKLpPdCiMP469pzTiV7Vo93vemM/DDgs/lgJRHlwta85V5ow==
+	bh=ap9koyBAmVSUAZ+p4dyuTdp6Nr3gFcit6kRcL9jMTvw=;
+	b=yWt9hI1h1tIwHqnCbePE2Hq0DUED29g6RQMmRwSXFrvnO1in8krTyI9NsihY6kVRbmvt
+	 Xgg0Yn0HNBwZ9zxp9aQrKIIsft8AJJUdlyzz/g32SJDku8QXGxbmBkBPjMFcZMPrkIMM0
+	 UFVe4PgwSc/3ZTrWpkppxvQzJO0yRcjaACbmbDxoaO9PFRuvwkfzPF3x5foSL4n2Bde/t
+	 FOeC2YN5fZ5B9BC370V3JYOX8srUvXMO+tK7BaJHwmPNuTxVNroaf4Sl52WtMRWzcxfZh
+	 YkgMgPYOjB/np33bFvo//unqvGpTVa5lILolvUrU3TWjwwTNGiPttQ178EMfHD1+84A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="j8b4nlq/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KMy26h1r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8072D606A33A
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CABFA606A33F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j8b4nlq/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49AF51F00936;
-	Wed,  9 Dec 2026 05:43:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KMy26h1r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9059D1F00A04;
+	Wed,  9 Dec 2026 05:43:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794994;
-	bh=WFUiAtzYGLjzUU5MSAt7EKYTW3CDvwBjFGCHhNOLG+o=;
+	d=linux-foundation.org; s=korg; t=1796794995;
+	bh=ap9koyBAmVSUAZ+p4dyuTdp6Nr3gFcit6kRcL9jMTvw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=j8b4nlq//8S4vY4juLggpiNwvptPcePZGiuJ2r31AR/gqDx+/q9+GI0y0EuYcrUUy
-	 r6zN0hjRvOww//eMXtku7WJfrR8mX5+cQ/jHiYN9OC0/PJnpjM4mR+vYMrvxCxMWwk
-	 QqAzQ8T29Uz45VKt38GmuG+jklD/q4B74cpGIAPg=
-Date: Tue, 08 Dec 2026 21:43:13 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,sh@gentwo.org,
-	ruanjinjie@huawei.com,manuelebnerli@mailbox.org,lienze@kylinos.cn,
-	jm5905938@gmail.com,jaeyeon.lee.dev@gmail.com,adrianhuang0701@gmail.com,
-	akpm@linux-foundation.org
+	b=KMy26h1rYm/zBJTs30y1hTcVWZM1vVq3szLJ98dAZ9CXzIleIRj4ijQxwjIczpVrP
+	 JLe+UoDul2g3A7g//o+TPdo7EahkpZ37xtnuy6aF0yhfsefV9fUpH1KRZ2N5WZHrkc
+	 rknNCNfwSm2iick3llIwUV/HPKc/PO9FGQFKGk04=
+Date: Tue, 08 Dec 2026 21:43:15 -0800
+To: mm-commits@vger.kernel.org,sjpark@amazon.de,sj@kernel.org,
+	sieberf@amazon.com,shakeel.butt@linux.dev,ruanjinjie@huawei.com,
+	manuelebnerli@mailbox.org,lienze@kylinos.cn,jm5905938@gmail.com,
+	jaeyeon.lee.dev@gmail.com,foersleo@amazon.de,adrianhuang0701@gmail.com,
+	sh@gentwo.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261102150757.93058-2-sj@kernel.org>
-References: <20261102150757.93058-2-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-core-remove-unnecessary-zero-initialization-in-damon_new_ctx.patch removed from -mm tree
-Message-Id: <20261209054314.49AF51F00936@smtp.kernel.org>
+In-Reply-To: <20261102150757.93058-3-sj@kernel.org>
+References: <20261102150757.93058-3-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-ops-common-align-mmu-notifier-range-when-clearing-pte-young-bit.patch removed from -mm tree
+Message-Id: <20261209054315.9059D1F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,84 +58,76 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/core: remove unnecessary zero-initialization in damon_new_ctx()
+     Subject: mm/damon/ops-common: align MMU notifier range when clearing PTE young bit
 has been removed from the -mm tree.  Its filename was
-     mm-damon-core-remove-unnecessary-zero-initialization-in-damon_new_ctx.patch
+     mm-damon-ops-common-align-mmu-notifier-range-when-clearing-pte-young-bit.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
-Subject: mm/damon/core: remove unnecessary zero-initialization in damon_new_ctx()
-Date: Mon, 02 Nov 2026 07:07:48 -0800
+From: "Shubhang Kaushik (Ampere)" <sh@gentwo.org>
+Subject: mm/damon/ops-common: align MMU notifier range when clearing PTE young bit
+Date: Mon, 02 Nov 2026 07:07:49 -0800
 
-Patch series "mm/damon: various fixes and cleanup of code, test, and docs".
+DAMON selects a byte-granular sampling address.  damon_ptep_mkold()
+clears the young bit of the PTE covering that address, but passes the
+unaligned range [addr, addr + PAGE_SIZE) to MMU notifiers.
 
-Fix and cleanup various parts of DAMON including its code, test, and
-documentation.
+For an unaligned address, that range extends into the following page.
+KVM ages every guest page intersecting the notifier range, so it can age
+a secondary mapping for the following page although DAMON cleared only
+the sampled page's primary PTE.
 
-Optimize the efficiency and monitoring accuracy of DAMON code with the
-first five patches.  Remove unnecessary initializations in
-damon_new_ctx() with patch 1 from Adrian Huang (Lenovo).  Align MMU
-notifier ranges when clearing PTE/PMD young bits with patches 2 and 3
-from Shubhang Kaushik (Ampere) and Aveline Noir.  Avoid DAMON_STAT idle
-time percentile overflow on 32-bit architectures, and optimize out
-unnecessary folio LRU isolation from DAMOS_MIGRATE action, with
-patches 4 and 5 from Aveline Noir, respectively.
+Align the address before both the primary PTE operation and the
+MMU notifier call so that they cover the same page.
 
-Fix and cleanup tests and documents with remaining four patches.  Let
-sysfs.py test does not hang when it is executed under interactive
-terminal with patch 6 from Jaeyeong Lee.  Fix typos, grammatical errors
-and styles in DAMON_RECLAIM comments and DAMON_LRU_SORT user documents
-with patches 7 and 8 from Manuel.  Finally, document how to disable
-watermarks of DAMON_RECLAIM with patch 9 from Jinjie Ruan.
-
-
-This patch (of 9):
-
-damon_new_ctx() allocates the context structure using kzalloc(),
-which already initializes all fields to zero.
-
-The explicit initialization of passed_sample_intervals,
-next_aggregation_sis, and next_ops_update_sis is therefore redundant.
-In addition, they are later initialized by kdamond_init_ctx() before use.
-
-Remove the unnecessary assignments to simplify the code.
-
-Link: https://lore.kernel.org/20261102150757.93058-1-sj@kernel.org
-Link: https://patch.msgid.link/20261102150757.93058-2-sj@kernel.org
-Signed-off-by: Adrian Huang (Lenovo) <adrianhuang0701@gmail.com>
+Link: https://patch.msgid.link/20261102150757.93058-3-sj@kernel.org
+Fixes: 3f49584b262c ("mm/damon: implement primitives for the virtual memory address spaces")
+Signed-off-by: Shubhang Kaushik (Ampere) <sh@gentwo.org>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Tested-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: SJ Park <sj@kernel.org>
+Cc: Fernand Sieber <sieberf@amazon.com>
+Cc: Leonard Foerster <foersleo@amazon.de>
+Cc: SeongJae Park <sjpark@amazon.de>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Manuel Ebner <manuelebnerli@mailbox.org>
 Cc: Enze Li <lienze@kylinos.cn>
-Cc: Aveline Noir <jm5905938@gmail.com>
 Cc: Jaeyeon Lee <jaeyeon.lee.dev@gmail.com>
 Cc: Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: "Shubhang Kaushik (Ampere)" <sh@gentwo.org>
+Cc: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
 
- mm/damon/core.c |    5 -----
- 1 file changed, 5 deletions(-)
+ mm/damon/ops-common.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/mm/damon/core.c~mm-damon-core-remove-unnecessary-zero-initialization-in-damon_new_ctx
-+++ a/mm/damon/core.c
-@@ -919,11 +919,6 @@ struct damon_ctx *damon_new_ctx(void)
- 	ctx->attrs.aggr_interval = 100 * 1000;
- 	ctx->attrs.ops_update_interval = 60 * 1000 * 1000;
+--- a/mm/damon/ops-common.c~mm-damon-ops-common-align-mmu-notifier-range-when-clearing-pte-young-bit
++++ a/mm/damon/ops-common.c
+@@ -64,6 +64,8 @@ void damon_ptep_mkold(pte_t *pte, struct
+ 	bool young = false;
+ 	unsigned long pfn;
  
--	ctx->passed_sample_intervals = 0;
--	/* These will be set from kdamond_init_ctx() */
--	ctx->next_aggregation_sis = 0;
--	ctx->next_ops_update_sis = 0;
--
- 	mutex_init(&ctx->kdamond_lock);
- 	INIT_LIST_HEAD(&ctx->call_controls);
- 	mutex_init(&ctx->call_controls_lock);
++	addr = PAGE_ALIGN_DOWN(addr);
++
+ 	if (likely(pte_present(pteval)))
+ 		pfn = pte_pfn(pteval);
+ 	else
+@@ -83,8 +85,7 @@ void damon_ptep_mkold(pte_t *pte, struct
+ 		 * Arch implementation of ptep_test_and_clear_young() may
+ 		 * require aligned @addr
+ 		 */
+-		young |= ptep_test_and_clear_young(vma, PAGE_ALIGN_DOWN(addr),
+-				pte);
++		young |= ptep_test_and_clear_young(vma, addr, pte);
+ 	young |= mmu_notifier_clear_young(vma->vm_mm, addr, addr + PAGE_SIZE);
+ 	if (young)
+ 		folio_set_young(folio);
 _
 
-Patches currently in -mm which might be from adrianhuang0701@gmail.com are
+Patches currently in -mm which might be from sh@gentwo.org are
 
-fs-proc-task_mmu-avoid-spurious-seq_file-warning-on-interrupted-vma-lookup.patch
+mm-vmalloc-reject-overflowing-vm_map_ram-page-counts.patch
+ipc-msg-fix-msg_qbytes-truncation-in-ipc_set.patch
 
