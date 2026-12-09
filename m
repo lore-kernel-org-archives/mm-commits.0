@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836977;
-	b=2i1uJYQhA69beKIVjTOSHzHSMkGcNVnUsfDDUBgJlQjiYRech7K5cvHA9aWB2NZL5+tP
-	 ebVyX/WcaUCFbm/oa0napNviIRs15eEh4buzhtO4ja1BFtb6oxOU8qmu1x4aNRQTJ1zhy
-	 Iq+GbD22VY3TVRsbHWq/0DsD5a1YrqTjQ8gw9DacwFn0QRrLT4dR/WY1LgOMBZ8vCKrwd
-	 ao2wAUgvRWT/3X3pIQd8xlFfQmKH4NEJXBq55vPoccHuw9Usc0V8F8mLzKF8Q0b3ImjQF
-	 qTps5gu+EGD85ewar6nOh7tDMLeGEQ0uMgZKEZzVb63XN4Xmh/LpWWlwQI8Z0fG5cKg==
+	t=1796836978;
+	b=xSwNMQqS5XbNRNDxJaAZ7NRBkTT2XxZOyTeqC00N9pxm0yNVaQR4jOzJljiTIR8jFgqG
+	 sJJNr5ZQQ6rlBwCjnyAr0E1Qrr2e6/tOM3+NMd+xoFZ1V+Z+9zOxN3DIEp7BqVj+Tzh3Y
+	 VRMyHqlz0IevqIRLmbWk7Pkm6Pc7omFLZnupV8MDMk1ARFB+svFiY/+OiYx7zuW8UlPl+
+	 BT7GDaHd89Rvsqt764OrCEVgKXkKPs14oD3Vx/6JVc+F5RnrrWyslJ2OjGdd11JwVoZm9
+	 Oe2FekLZs+Ebq+yRXUM10zuIO/7yzEYzYyFAILq93oKFwmLu732m/pvxQcHlqzsO1ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836978;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=M6YJZkmrAdvONd2HIBLk54MnR+OA5afOhDtnL1qU98c=;
-	b=wMjC5QmaKWYPiTsU6Inh9Bgkf835jbzpVdS3H9wzKJEMW0F60yWxFvKSamZ3IYDuKXBj
-	 FH5QLScLJYs4j0RIf8Ttci13flBY3XsT0dD6O9G8Ywqrr3gqNPx44qE77AKzn4fzP+YjK
-	 mrnjcfvdtWarZ/2UNN0b9W/Mey83CTlBP6mzvdR2yHwDUKUFqgQ2UVbb3WVGIKlxm66VH
-	 IGjLcnIV1o8d5bos6hTE8nu2QZQvcgOubOBwvvCvxrSauNyceCxTl7Zmk7odnS+mI1gJ1
-	 R8Sw5nwyg5StpEG2LpY45PhBAtVN4XBMtUlWTX+BWKUX+W5buVNKYB1bGYaaGSqDX/A==
+	bh=MbSKoO/qY6DWVz8ZGv5F3yhO6CzIOL+/tGv33IrD/Kw=;
+	b=XiO6ChugLb0QSRqDq/7epj8iDvJobLAFVEqAFLXg8VlMM7rouNwJU+vHWzGuirbF42oC
+	 F3jAnbfZxG1raCU664QA8Q4rprd9/3hC5v72Wu0trtUKnEjrYUxikbW+noTgaHZZpXNWj
+	 x5zL01CK5dXqKz0icRDqz2ljb/uJtbZ0HS8q23cxvbmaQ4qU0spVgpxRzT0lxOc44IMo8
+	 bTE2dpWHFSF4jb/ekgAwrJ8MFFcyORsLBAZ2s/wK4Na6e4WHcOiur5J3HEgIRoM/GgxlN
+	 tTAdtKrRCnaD213uiYAjJpIeO6wOkMMuPWIoVlhwPJe+wtIX/AlwwSMJzvfxvugi8Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r7OVmpAd;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gJtQe4Ku;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 711AB606A32F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DE2606A32F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r7OVmpAd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C3BD1F00936;
-	Wed,  9 Dec 2026 17:22:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gJtQe4Ku
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 814B51F00936;
+	Wed,  9 Dec 2026 17:22:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836977;
-	bh=M6YJZkmrAdvONd2HIBLk54MnR+OA5afOhDtnL1qU98c=;
+	d=linux-foundation.org; s=korg; t=1796836978;
+	bh=MbSKoO/qY6DWVz8ZGv5F3yhO6CzIOL+/tGv33IrD/Kw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=r7OVmpAdHFO4/02u1rOt3I6jGOZwwys/haRGqAAIf0uUd3JNYVbzmnW/hFkCnZ4lR
-	 U4mAWnHeGKVyFRXO3Qs434svO1VYi4FpxOPZfwgX3zp3PAvZNNwJ6iGcIGJWjmU81e
-	 bs09Bcl0ZzY6c4U9wZLmctIzImGvskKu7a/5/iQI=
-Date: Wed, 09 Dec 2026 09:22:56 -0800
+	b=gJtQe4KurCQwvZKymck2142USdjmP7x3b++t6qNshuptos/fbk9vrlu6UNLO5Us1B
+	 bPrpRBKcDQ9r9eUp2OwOxfD0RtL10LR9ZeWwwOhMx+R705uYSCJtPCurs8M84AgON7
+	 Lsu1e5xBKRr6T+labHC70Q5eGy/4Kvo1/4Mxgubw=
+Date: Wed, 09 Dec 2026 09:22:58 -0800
 To: mm-commits@vger.kernel.org,balbirs@nvidia.com,brads@mainlining.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261101005743.3022780-2-brads@mainlining.org>
-References: <20261101005743.3022780-2-brads@mainlining.org>
-Subject: [merged mm-nonmm-stable] taskstats-take-the-inode-once-in-exe_add_tsk.patch removed from -mm tree
-Message-Id: <20261209172257.3C3BD1F00936@smtp.kernel.org>
+In-Reply-To: <20261101005743.3022780-3-brads@mainlining.org>
+References: <20261101005743.3022780-3-brads@mainlining.org>
+Subject: [merged mm-nonmm-stable] taskstats-reuse-na-in-cgroupstats_user_cmd.patch removed from -mm tree
+Message-Id: <20261209172258.814B51F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,48 +55,43 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: taskstats: take the inode once in exe_add_tsk()
+     Subject: taskstats: reuse na in cgroupstats_user_cmd()
 has been removed from the -mm tree.  Its filename was
-     taskstats-take-the-inode-once-in-exe_add_tsk.patch
+     taskstats-reuse-na-in-cgroupstats_user_cmd.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Bradley Morgan <brads@mainlining.org>
-Subject: taskstats: take the inode once in exe_add_tsk()
-Date: Sun, 01 Nov 2026 00:57:41 +0000
+Subject: taskstats: reuse na in cgroupstats_user_cmd()
+Date: Sun, 01 Nov 2026 00:57:42 +0000
 
-exe_add_tsk() walks exe_file->f_inode twice, once for the superblock
-device and once for the inode number.  file_inode() is the accessor for
-that field, and hoisting the inode out of the two assignments also gets
-stats->ac_exe_dev onto one line instead of a split continuation.
+cgroupstats_user_cmd() already pulled CGROUPSTATS_CMD_ATTR_FD into na to
+check that the user sent it, then indexes info->attrs[] a second time to
+read the value out of the very same attribute.  Read it from na.
 
-Link: https://patch.msgid.link/20261101005743.3022780-2-brads@mainlining.org
+No functional change.
+
+Link: https://patch.msgid.link/20261101005743.3022780-3-brads@mainlining.org
 Signed-off-by: Bradley Morgan <brads@mainlining.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Balbir Singh <balbirs@nvidia.com>
 
- kernel/taskstats.c |    7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ kernel/taskstats.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/kernel/taskstats.c~taskstats-take-the-inode-once-in-exe_add_tsk
+--- a/kernel/taskstats.c~taskstats-reuse-na-in-cgroupstats_user_cmd
 +++ a/kernel/taskstats.c
-@@ -159,10 +159,11 @@ static void exe_add_tsk(struct taskstats
- 	struct file *exe_file = get_task_exe_file(tsk);
+@@ -417,7 +417,7 @@ static int cgroupstats_user_cmd(struct s
+ 	if (!na)
+ 		return -EINVAL;
  
- 	if (exe_file) {
-+		struct inode *inode = file_inode(exe_file);
-+
- 		/* Following cp_new_stat64() in stat.c . */
--		stats->ac_exe_dev =
--			huge_encode_dev(exe_file->f_inode->i_sb->s_dev);
--		stats->ac_exe_inode = exe_file->f_inode->i_ino;
-+		stats->ac_exe_dev = huge_encode_dev(inode->i_sb->s_dev);
-+		stats->ac_exe_inode = inode->i_ino;
- 		fput(exe_file);
- 	} else {
- 		stats->ac_exe_dev = 0;
+-	fd = nla_get_u32(info->attrs[CGROUPSTATS_CMD_ATTR_FD]);
++	fd = nla_get_u32(na);
+ 	CLASS(fd, f)(fd);
+ 	if (fd_empty(f))
+ 		return -EBADF;
 _
 
 Patches currently in -mm which might be from brads@mainlining.org are
