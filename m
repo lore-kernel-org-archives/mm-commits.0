@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794974;
-	b=umvlkD5VF0ajSSVfHyqQofPfhxM7gu6M1THbQ1NppilqYMWoi1FAko+Mf+ZJIy6064YA
-	 E3cGz22dOHnQeYlFWM7t2t3iNfi9IznjHAh81hyvWC50gNthDbPfUfyMmmt79RS8F0oJu
-	 4RZsWIBkZiZQSWYeN9ewO7VPn4yVtv4tqBqVX/08BHCZJHUqlrac4B1WoEGpBgGJfS+ig
-	 koGUML8to4b/rj/7P4+WLce3aZATf5aeyK9+D94K3g5sSwvQ52Tf3pDqezibmXIgzEJbI
-	 jWuF2nZI3EL5kdRD/I8i6ogOcdpVU3xNLkE2ioplj2vsKY4+4V86I3Wlh+hPDktsk/A==
+	t=1796794976;
+	b=DVssk6n5x7Pa9Pp9vG+S8M/H7C1M5HsC+CJqZZOCZ+aAtqs4S9umod4u01/nVYiR0W06
+	 MK6YO5Qyv3Ltma7jpes+yG5BfcVTQHBT6HOTGQqkSl2WTg7GVmxgAEVm5TxNbDRxF6Z7X
+	 /GOMwRW6/e+DJOXfqLi36FXNdeJSM+w0GVh9GH6DxRg4b3USkdfw3yj4ZeDGwAkYhQgUp
+	 XvnhnAfNPiPFePzgjGCNnXzFN2koBQancMLljAPTUWkn+eJ8EEDH/gAfmaCul4d/AZhrk
+	 Q4Xnfg6AUCJrdt8zftPs13IBNbUHMB7++R//4ikNmhhBMMfCzyTzVPEfRkxfQh6Bwiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794976;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Md81lrzZP8Vu/BKNeOz79UH+m89hZRiSNoRP3FVjSKk=;
-	b=ypQWcAPEyVNjnMxzcVXqEqgiEEAKBoRI4lvF7BXqdtVPcxW1Utuf9Gv0yj+8pXKrmD/g
-	 R6675maG3QPPur8F4ZtMsKWzLaoTSSkPngeHwjoJHT8YQ6RVDwVBHPnsvRgmU0VFJ/rgd
-	 w/pfz8UhU52V/FF7vB/tYYmjofzDAp6QcUrmCF8YxjE5mVATrWRy4iJLyFIdHR6erDQ9a
-	 4JmS3m7pdobqks4SPoT4o9MvrQXPtg6AgTE+lCb6MV/DXy4A0vNxixUcZxM7a7xToaVa3
-	 L8ZfSQArbsi0L/4FRq6E5LSlY2lZGS8AaCHYPF97rEYjDq0MibXHATB6DDTFnXh7okw==
+	bh=qpb/RXTfZwmCyjCs/PWmoJIduQsNraxErvOVJlsR0EE=;
+	b=krcHojvfcVs9FUifH1NASop4XLYeSJrLZTVy587nPLVqkFu9Sq8J0BEqCEj6n3mZV7TK
+	 xm9a9+5n7Zl2kL0k8zpcVNUOetYNh0rP5peeFfJjIPq2Iukc3/Wv6doJkh/kgPtWbtzh2
+	 rcolnMCZR48WBIenS0Li0EPLLDRjccxRCO/29Y34rZAwc7BCjOh4C6tithG5eyPJsYaFk
+	 EnylRnPsdLHqeKjLYhxGHcOtSc/VbajG53zFmt3chBLJ+1drIguhHlgnVq1QKAc1iLvTj
+	 PNQT8eV82Rp8+2yy+JoWBDUaxo97rtiWR8qQBVdno7QulJEPTMARSYcEwBpov89C5yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cU39u255;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eYbD76ND;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB72E606A338
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333A8606A32F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cU39u255
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A441F0092B;
-	Wed,  9 Dec 2026 05:42:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eYbD76ND
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F12051F0092B;
+	Wed,  9 Dec 2026 05:42:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794974;
-	bh=Md81lrzZP8Vu/BKNeOz79UH+m89hZRiSNoRP3FVjSKk=;
+	d=linux-foundation.org; s=korg; t=1796794976;
+	bh=qpb/RXTfZwmCyjCs/PWmoJIduQsNraxErvOVJlsR0EE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=cU39u255d1DSI6h2YHDDisjdUOMPpsZoi0eZP0OxfGMXH520WnFWGEjRQUt2nV4xK
-	 0+KbKfHFTnVMD5264rfnqxb/3e4tcKB0qxiaVxtSNgmLa8R1Q67En+WpEM5xyMwN6O
-	 awK+SVo8m8S1tGxGLGk3sGOmJyo2SXEPm19I5n2E=
-Date: Tue, 08 Dec 2026 21:42:54 -0800
-To: mm-commits@vger.kernel.org,yosry@kernel.org,nphamcs@gmail.com,
-	kasong@tencent.com,hch@lst.de,hannes@cmpxchg.org,chrisl@kernel.org,
-	chengming.zhou@linux.dev,alex@ghiti.fr,akpm@linux-foundation.org
+	b=eYbD76NDvNIdfGrSkfvdyLDzDQa4nDMGPZ4CZq8U7uiC3fzZ9X62DKjYq3b83T7yT
+	 5fJW8zhrZX0LnqB2rSirdO1S0ePIzKYSMZkpXRgRXaqWNrxsROX9lruGE06EDgr0cQ
+	 7/4xhItOE9597qmj3afupMcgH+9JUz9gDnPeP7MA=
+Date: Tue, 08 Dec 2026 21:42:55 -0800
+To: mm-commits@vger.kernel.org,rppt@kernel.org,peterx@redhat.com,
+	david@kernel.org,corbet@lwn.net,akpm@linux-foundation.org,
+	kmehltretter@gmail.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261007153507.50715-3-alex@ghiti.fr>
-References: <20261007153507.50715-3-alex@ghiti.fr>
-Subject: [merged mm-stable] mm-zswap-plug-the-writeback-io-of-an-lru-walk.patch removed from -mm tree
-Message-Id: <20261209054254.A4A441F0092B@smtp.kernel.org>
+In-Reply-To: <20261003110137.88619-1-kmehltretter@gmail.com>
+References: <20261003110137.88619-1-kmehltretter@gmail.com>
+Subject: [merged mm-stable] userfaultfd-docs-fix-an-error-code-two-names-and-the-pollerr-cause.patch removed from -mm tree
+Message-Id: <20261209054255.F12051F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,122 +56,98 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/zswap: plug the writeback IO of an LRU walk
+     Subject: userfaultfd: docs: fix an error code, two names and the POLLERR cause
 has been removed from the -mm tree.  Its filename was
-     mm-zswap-plug-the-writeback-io-of-an-lru-walk.patch
+     userfaultfd-docs-fix-an-error-code-two-names-and-the-pollerr-cause.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Alexandre Ghiti <alex@ghiti.fr>
-Subject: mm/zswap: plug the writeback IO of an LRU walk
-Date: Wed, 07 Oct 2026 17:34:44 +0200
+From: Karl Mehltretter <kmehltretter@gmail.com>
+Subject: userfaultfd: docs: fix an error code, two names and the POLLERR cause
+Date: Sat,  3 Oct 2026 13:01:37 +0200
 
-zswap writeback only appends an entry to the pending bio when its slot
-directly follows the previous one, and submits the pending bio
-otherwise.
+Four statements in userfaultfd.rst do not match the code:
 
-Plug the LRU walk so that the block layer can merge what the batch
-cannot.
+- UFFDIO_COPY is said to return -ENOSPC when the monitored process
+  exits at the time of the copy. That error is -ESRCH since
+  commit e86b298bebf7 ("userfaultfd: replace ENOSPC with ESRCH in case
+  mm has gone during copy/zeropage"), and userfaultfd_copy() still
+  returns -ESRCH when mmget_not_zero() fails.
+- the postcopy example says that UFFDIO_ZEROCOPY is used for zero pages.
+  The ioctl is UFFDIO_ZEROPAGE, as the same sentence says a line
+  earlier.
+- the write protect section says to clear UFFDIO_WRITEPROTECT_MODE_WP in
+  pagefault.mode. struct uffd_msg's pagefault has no mode field. The
+  flag goes in the mode field of struct uffdio_writeprotect, as the
+  paragraph says when it sets the flag.
+- poll() is said to report POLLERR "when ranges supplied were
+  incorrect". userfaultfd_poll() never looks at ranges, and an ioctl
+  with a bad range fails on its own. It returns EPOLLERR when the
+  UFFDIO_API handshake has not been done yet and when the file does not
+  have O_NONBLOCK set, and it did so when the sentence was written.
 
-Kernel build (defconfig, -j4) in a 600M memory.max cgroup with the zswap
-shrinker enabled, swapping to an NVMe partition with iocost enabled. It
-runs alone, and next to a sibling fio random writer with 10 times its
-io.weight so that iocost throttles it. Mean +- stddev, counters from the
-build's cgroup:
+Say -ESRCH, UFFDIO_ZEROPAGE and mode, and name the two POLLERR cases.
 
-Alone:
-
-                                unplugged       plugged
-  build time (s)                1061 +- 2     1057 +- 2   -0.4%
-  write requests (k)            622 +- 34     579 +- 21   -6.8%
-  pages per write request    1.30 +- 0.02  1.36 +- 0.05   +4.9%
-  iocost debt (s)             14.0 +- 2.5   11.0 +- 1.7   -21.6%
-  iocost wait (s)              7.7 +- 1.8    7.1 +- 1.1   -7.9%
-  IO full pressure (s)        18.3 +- 1.4   17.5 +- 1.3   -4.5%
-
-Next to the writer:
-
-                                unplugged       plugged
-  build time (s)               2188 +- 45    2104 +- 75   -3.8%
-  write requests (k)            594 +- 21     567 +- 24   -4.6%
-  pages per write request    1.30 +- 0.01  1.35 +- 0.02   +3.6%
-  iocost debt (s)               648 +- 22     645 +- 29   -0.5%
-  iocost wait (s)               624 +- 23     633 +- 29   +1.5%
-  IO full pressure (s)          615 +- 31     550 +- 44   -10.6%
-
-Link: https://patch.msgid.link/20261007153507.50715-3-alex@ghiti.fr
-Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
+Link: https://patch.msgid.link/20261003110137.88619-1-kmehltretter@gmail.com
+Fixes: e86b298bebf7 ("userfaultfd: replace ENOSPC with ESRCH in case mm has gone during copy/zeropage")
+Fixes: 25edd8bffd0f ("userfaultfd: linux/Documentation/vm/userfaultfd.txt")
+Fixes: 57e5d4f278b9 ("userfaultfd: wp: UFFDIO_REGISTER_MODE_WP documentation update")
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Nhat Pham <nphamcs@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Yosry Ahmed <yosry@kernel.org>
-Cc: Chengming Zhou <chengming.zhou@linux.dev>
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: Chris Li <chrisl@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
+Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>
 
- mm/zswap.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ Documentation/admin-guide/mm/userfaultfd.rst |   11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
---- a/mm/zswap.c~mm-zswap-plug-the-writeback-io-of-an-lru-walk
-+++ a/mm/zswap.c
-@@ -20,6 +20,7 @@
- #include <linux/spinlock.h>
- #include <linux/types.h>
- #include <linux/atomic.h>
-+#include <linux/blkdev.h>
- #include <linux/swap_ops.h>
- #include <linux/crypto.h>
- #include <linux/scatterlist.h>
-@@ -1278,6 +1279,7 @@ static unsigned long zswap_shrinker_scan
- 		.encountered_page_in_swapcache = &encountered_page_in_swapcache,
- 	};
- 	unsigned long shrink_ret;
-+	struct blk_plug plug;
+--- a/Documentation/admin-guide/mm/userfaultfd.rst~userfaultfd-docs-fix-an-error-code-two-names-and-the-pollerr-cause
++++ a/Documentation/admin-guide/mm/userfaultfd.rst
+@@ -199,8 +199,9 @@ Notes:
+   those IOCTLs wakes up the faulting thread.
  
- 	if (!zswap_shrinker_enabled ||
- 			!mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
-@@ -1285,10 +1287,12 @@ static unsigned long zswap_shrinker_scan
- 		return SHRINK_STOP;
- 	}
+ - Be sure to test for all errors including
+-  (``pollfd[0].revents & POLLERR``).  This can happen, e.g. when ranges
+-  supplied were incorrect.
++  (``pollfd[0].revents & POLLERR``).  This happens if the userfaultfd
++  does not have ``O_NONBLOCK`` set, or if it is polled before the
++  ``UFFDIO_API`` handshake.
  
-+	blk_start_plug(&plug);
- 	shrink_ret = list_lru_shrink_walk(&zswap_list_lru, sc, &shrink_memcg_cb,
- 		&ctl);
+ Write Protect Notifications
+ ---------------------------
+@@ -218,7 +219,7 @@ protect as many ranges as you like (insi
+ Then, in the thread reading from uffd the struct will have
+ ``msg.arg.pagefault.flags & UFFD_PAGEFAULT_FLAG_WP`` set. Now you send
+ ``ioctl(uffd, UFFDIO_WRITEPROTECT, struct *uffdio_writeprotect)``
+-again while ``pagefault.mode`` does not have ``UFFDIO_WRITEPROTECT_MODE_WP``
++again while ``mode`` does not have ``UFFDIO_WRITEPROTECT_MODE_WP``
+ set. This wakes up the thread which will continue to run with writes. This
+ allows you to do the bookkeeping about the write in the uffd reading
+ thread before the ioctl.
+@@ -584,7 +585,7 @@ The QEMU in the source node writes all p
+ in the destination node, into the socket, and the migration thread of
+ the QEMU running in the destination node runs ``UFFDIO_COPY|ZEROPAGE``
+ ioctls on the ``userfaultfd`` in order to map the received pages into the
+-guest (``UFFDIO_ZEROCOPY`` is used if the source page was a zero page).
++guest (``UFFDIO_ZEROPAGE`` is used if the source page was a zero page).
  
- 	swap_write_submit(&ctl.io_ctx);
-+	blk_finish_plug(&plug);
- 
- 	if (encountered_page_in_swapcache)
- 		return SHRINK_STOP;
-@@ -1396,6 +1400,7 @@ static int shrink_memcg(struct mem_cgrou
- {
- 	struct zswap_shrink_ctl ctl = {};
- 	int nid, shrunk = 0, scanned = 0;
-+	struct blk_plug plug;
- 
- 	if (!mem_cgroup_zswap_writeback_enabled(memcg))
- 		return -ENOENT;
-@@ -1407,6 +1412,7 @@ static int shrink_memcg(struct mem_cgrou
- 	if (memcg && !mem_cgroup_online(memcg))
- 		return -ENOENT;
- 
-+	blk_start_plug(&plug);
- 	for_each_node_state(nid, N_NORMAL_MEMORY) {
- 		unsigned long nr_to_walk = SWAP_CLUSTER_MAX;
- 
-@@ -1416,6 +1422,7 @@ static int shrink_memcg(struct mem_cgrou
- 	}
- 
- 	swap_write_submit(&ctl.io_ctx);
-+	blk_finish_plug(&plug);
- 
- 	/* Nothing was scanned: every LRU under @memcg was empty. */
- 	if (!scanned)
+ A different postcopy thread in the destination node listens with
+ poll() to the ``userfaultfd`` in parallel. When a ``POLLIN`` event is
+@@ -672,7 +673,7 @@ asynchronously and the non-cooperative p
+ soon as manager executes read(). The ``userfaultfd`` manager should
+ carefully synchronize calls to ``UFFDIO_COPY`` with the events
+ processing. To aid the synchronization, the ``UFFDIO_COPY`` ioctl will
+-return ``-ENOSPC`` when the monitored process exits at the time of
++return ``-ESRCH`` when the monitored process exits at the time of
+ ``UFFDIO_COPY``, and ``-ENOENT``, when the non-cooperative process has changed
+ its virtual memory layout simultaneously with outstanding ``UFFDIO_COPY``
+ operation.
 _
 
-Patches currently in -mm which might be from alex@ghiti.fr are
+Patches currently in -mm which might be from kmehltretter@gmail.com are
 
 
