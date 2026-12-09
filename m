@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794985;
-	b=4e0EuBsPhelpoJSiZqr/DY736l5rL3XQk9bhGDX7jpScPJAz1amDzqQEUFzmlRiK4Q8a
-	 Sw+2GVXanrKb5Q3N4nUi2wOxVM3FOzCuTPTLrUCApqslQggQg1PAW6abOh6Gf5vQ19WPs
-	 YL/uWW7smHQshbRo4MSr7iid2Ypghp1rqmfKfOS8edhY4r2YDHT3hlgaS03saznVrS/Ew
-	 uKkeIX0tHPeHYkUnY+/Dbh/YYaNCEmbyrKFKZHH6O0XgzQd8IIMUrzpwHBEClmpMC1DUe
-	 U/tuus4uDyw8tTEgMnbcZ4A8ROCY3RMpILpg9rM8wCvGlOLVW7UtBJe8xEMFqDYo/Zw==
+	t=1796794986;
+	b=GOlDzPx+urqpfN/e8qtraN2rPB1jzyhfvi4jJgezMkq59tqixpJvRfBhl2QNNFr5K1mm
+	 EcZeo8tf7M3v+jMQxtiNRbjH0VUhs5ICx5MypWwq3beFl4auNp1rFt6Lv7vBQOBcU0kaP
+	 +inI67FsQw6/hJvw0y3OR7GDcb4X/3G7rCvVjwNNklgUdiN0X1pIv/juAjiBYlFgQPL2E
+	 iOAnDxJ/J8f1jDujP5wPg3bt0VMKzd+umSd2cX2a/fO6sYaOI6/c8/XxGUoTYR5M8rsZm
+	 Rs1YfZtmnirWNQY3wEhu6B6QrAg5kkBW3wQuHYfIoVy6P+xYbiZnAcFpod0GECyd6Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794986;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=epKm9UunMXXvyXEUPJ17T6FNdxAQkV1ZEy7fYlUOn3s=;
-	b=YHrmRl6Xoni7EBov1gEyvWxO+DyTRakaGUaBOsLc8YrqzjRoxc31nAK3yKv3u1Pdvh5v
-	 1XjBXdD6M5Ae0IgXq0X5a50kbd8PlnURhVjufENM2pDbeYGn0GlBjGsd44NCV8D9wzkSL
-	 uv27tzY+fs2DK8OhtIsx+fG6wXLldIK4B/EbX/XtxN4xbvaBp1tWSHeEdJ4QVL9YEZTFx
-	 +EbrN25RoIFxsoOGID5tpToJhqegV40ISfmaam2mfJC5jWWlZ0GHP0rHl/+cZl1d2nNDW
-	 MslYBKYtdvmMwXgxwiDZKhIYTADeRZzLxcssBNlODuptHxQhM3EWZ0ZAZwDHlIONrtg==
+	bh=AD5olN1Ky085uTz1x8a4CnIgbZqthU7lVXxuPapd1XU=;
+	b=4zett35vfKeNL2lMJhdxMz27/UiOKxkcmUlr7ZQFV5ICoMJFL3kAopPfd/r6KDwXnDJQ
+	 DN2y+9Hm9ZuntiFvyvnoNBI8jj7vdek74XjkREpo2xHMxIwbupvEAw/KMArCUZBlntGm8
+	 1PxZIua+qCbxUlpMaHuKarRVmx3gkozXuqq53TanOMRKTmETvrvS6O6kEnvZE3gfW5lIc
+	 Q0TZJ/9tjs5/mdwFheg+1Nb7BIYpI8V6eOIFR+HLaXbcfEmiirTenQwO/5fRHfAjjitkD
+	 QO2V28/S/N8yUJTD6xS6Nb8KX1fohGv3r8oxjxvq4+XDz2McITG0zzzeicBT1l0evIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=a40kHT69;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=droFexh6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682E4606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7B1606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=a40kHT69
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FD421F0092B;
-	Wed,  9 Dec 2026 05:43:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=droFexh6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 794921F0092B;
+	Wed,  9 Dec 2026 05:43:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794985;
-	bh=epKm9UunMXXvyXEUPJ17T6FNdxAQkV1ZEy7fYlUOn3s=;
+	d=linux-foundation.org; s=korg; t=1796794986;
+	bh=AD5olN1Ky085uTz1x8a4CnIgbZqthU7lVXxuPapd1XU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=a40kHT69DO9DtaKPy3yFvFXncJR8krnYLsI6UJ10D+5L+dlm85gF3dJA7bZmFXqU0
-	 HYqRBqKzlCNmCOIHmV9SJnHM8WqMxb7m64rPf8OfDaSLTvgv9qaq0Q8hZGkp1JVN2V
-	 Qr2SNO76a2SdPWjEUUAU/V+NTPVc53wGKpnQiVNA=
-Date: Tue, 08 Dec 2026 21:43:04 -0800
-To: mm-commits@vger.kernel.org,med08elkadiri@gmail.com,hughd@google.com,
-	danielzgtg.opensource@gmail.com,baolin.wang@linux.alibaba.com,
-	krisman@suse.de,akpm@linux-foundation.org
+	b=droFexh6ScVDHGSpJ0ic2sxmAStLfeXoAxT0/YoYavOA45PVYjc2p13hDcM38Hl/p
+	 Lbt6a3SvtDzSIE5eC2kExvFvDYJ2EF0IfJIyRHWdLJF5IFJcC8kpdeIvclqsdIzpqe
+	 lAzcwStwbKNI+5hHoFFkkWGxumXsi+XLuxu/y+x8=
+Date: Tue, 08 Dec 2026 21:43:06 -0800
+To: mm-commits@vger.kernel.org,ryan.roberts@arm.com,david@kernel.org,
+	baolin.wang@linux.alibaba.com,tongweilin@linux.alibaba.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261020035917.693478-1-krisman@suse.de>
-References: <20261020035917.693478-1-krisman@suse.de>
-Subject: [merged mm-stable] shmem-report-casefold-setting-in-mount-options.patch removed from -mm tree
-Message-Id: <20261209054305.2FD421F0092B@smtp.kernel.org>
+In-Reply-To: <20261027074904.3328878-2-tongweilin@linux.alibaba.com>
+References: <20261027074904.3328878-2-tongweilin@linux.alibaba.com>
+Subject: [merged mm-stable] tools-mm-thpmaps-fix-partial-thp-anon-file-accounting.patch removed from -mm tree
+Message-Id: <20261209054306.794921F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,57 +56,65 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: shmem: report casefold setting in mount options
+     Subject: tools/mm/thpmaps: fix partial THP anon/file accounting
 has been removed from the -mm tree.  Its filename was
-     shmem-report-casefold-setting-in-mount-options.patch
+     tools-mm-thpmaps-fix-partial-thp-anon-file-accounting.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Gabriel Krisman Bertazi <krisman@suse.de>
-Subject: shmem: report casefold setting in mount options
-Date: Mon, 19 Oct 2026 23:59:17 -0400
+From: Weilin Tong <tongweilin@linux.alibaba.com>
+Subject: tools/mm/thpmaps: fix partial THP anon/file accounting
+Date: Tue, 27 Oct 2026 15:49:02 +0800
 
-For shmem, casefolding is a mount option.  Report the current encoding and
-casefolding flags in /proc/mounts, so userspace can easily check if
-casefolding is supported withour relying on parsing dmesg or trying to set
-+F.
+Patch series "tools/mm/thpmaps: fix THP statistics and mapping names".
 
-Link: https://patch.msgid.link/20261020035917.693478-1-krisman@suse.de
-Signed-off-by: Gabriel Krisman Bertazi <krisman@suse.de>
+This series fixes three issues in thpmaps.
+
+Patch 1 corrects anon/file accounting for trailing partial THPs.
+Patch 2 includes order-1 file THPs in the per-size statistics.
+Patch 3 preserves mapping names containing whitespace, including
+paths with a (deleted) suffix.
+
+The three fixes are independent.
+
+
+This patch (of 3):
+
+thp_parse() reduces index_end before looking up the type of the
+trailing partially mapped THP. The lookup then uses the preceding
+page, or anons[-1] if the THP starts at index zero, so its pages can
+be charged to the wrong anon/file counter.
+
+Account the partial THP before reducing index_end.
+
+Link: https://lore.kernel.org/20261027074904.3328878-1-tongweilin@linux.alibaba.com
+Link: https://patch.msgid.link/20261027074904.3328878-2-tongweilin@linux.alibaba.com
+Fixes: 2444172cfde4 ("tools/mm: add thpmaps script to dump THP usage info")
+Signed-off-by: Weilin Tong <tongweilin@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Daniel Tang <danielzgtg.opensource@gmail.com>
-Closes: https://lore.kernel.org/linux-fsdevel/5193732.31r3eYUQgx@daniel-desktop3/#R
-Tested-by: Mohammed EL Kadiri <med08elkadiri@gmail.com>
-Cc: Hugh Dickins <hughd@google.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 
- mm/shmem.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ tools/mm/thpmaps |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/shmem.c~shmem-report-casefold-setting-in-mount-options
-+++ a/mm/shmem.c
-@@ -5202,6 +5202,17 @@ static int shmem_show_options(struct seq
- 		seq_printf(seq, ",grpquota_inode_hardlimit=%lld",
- 			   sbinfo->qlimits.grpquota_ihardlimit);
- #endif
-+#if IS_ENABLED(CONFIG_UNICODE)
-+	if (root->d_sb->s_encoding) {
-+		unsigned int version = root->d_sb->s_encoding->version;
-+
-+		seq_printf(seq, ",casefold=utf8-%u.%u.%u",
-+			   unicode_major(version), unicode_minor(version),
-+			   unicode_rev(version));
-+		if (sb_has_strict_encoding(root->d_sb))
-+			seq_puts(seq, ",strict_encoding");
-+	}
-+#endif
- 	return 0;
- }
+--- a/tools/mm/thpmaps~tools-mm-thpmaps-fix-partial-thp-anon-file-accounting
++++ a/tools/mm/thpmaps
+@@ -263,8 +263,8 @@ def thp_parse(vma, kpageflags, ranges, i
+             if flags & KPF_COMPOUND_TAIL:
+                 nr = index_end - int(folios[-1])
+                 folios = folios[:-1]
+-                index_end -= nr
+                 stats['anon' if anons[index_end - 1] else 'file']['partial'] += nr
++                index_end -= nr
  
+         # Account fully mapped THPs in the middle of the range.
+         if len(folios):
 _
 
-Patches currently in -mm which might be from krisman@suse.de are
+Patches currently in -mm which might be from tongweilin@linux.alibaba.com are
 
 
