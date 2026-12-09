@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795158;
-	b=Bb/43G7b2LVWxQVSKsnql/BaPEbACYkzwerQ6SyXddFqPNLd+kCyQeNnZcEn7z7Qmha/
-	 8ol7NWOUIgIIcry+IgfLCOycyDn4m4nCc2PAWblDuC6w+KiSBcZsEqFZy2uKaCAK3cI+3
-	 x4syAOeGTJBnXOjpCNH1ZLjDDyxrwJUqgL7raGcge95HHBnsRUqPcqFTrlL873uV6L+q/
-	 nc0AQO6jYQSXUtFC0ey0qUUngytn4tFYJDGUP7DV3QZr8Ycpe5XFiqGPTNOpm0FIdzKjR
-	 ms8Oe2tPKzyMfFtv0DffzlL1OZaM84XH0bpg4kWOpNnJ6XDBKmsyWgUOeXz8QZNkeBw==
+	t=1796795159;
+	b=xlUnJ7spnkR/SkE0uxeaP6uL834Im/+l5Xt6NRJ08Nk1yaF8E415NBzsc1HKtOrLOXte
+	 5nhQQU3IoNzpIeB1m2p5kvg2Iozx3djm0JfAei0X+O4ckwXyX79iz6NUQyY9zLr2V3K4q
+	 qv4tCOqWPiD7tNigu6CczBtMdsqFeuAuul398Z9TDdcwIeVC4dAikuGPIh7LejCx6RuF/
+	 jKKpTQmnIGIjsNlOdILdF7x/8sWQm5lt4Wkj7FvhRrc0RiY4fAmTpJlUWnrOglKIi6mho
+	 8pnX9vM58bf9iVeXhEKaNllBKmM4LywP3Vgff7Q9eGjLVoBtz7nTBC1gCQBAWBdbYbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795159;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=4Ew7QtoBZ1nNQdqXL24xnVRExxo6vQgITUHH90+EnrA=;
-	b=UWVynpn7gwvnHZuRDFWUBkavvuS8YzfiUMuVf0c7DdnXxvjdFwDIBksW2JUayrAtizMy
-	 rCN/I0yoNdCHkOB0ptImnk01GefdG4QJQHnNA43VA55CIrq9RpS5m4iM4kr4+uG9DTcCU
-	 uosfHRuBQ65sL/PO5plL/iRLUUT+bZTRnHoz6dzaxkmp+pDUEvXMWp8Sc2KVnwBRUUELr
-	 EIzRsEp/TEasv6EDJaTFGmTx6Q5SSGT2jKfKMeb0gpangwyUTQoz1W/2MEnNUSrONU96B
-	 Nd9ioGuaPH5YCM03AhTNuRVzFY3Q0QcCU8ltGreHmc5ZY/eW2NxY8Cl01wSjdIehGdQ==
+	bh=JM/EI00ZV91B3S8+mOxVezgrWxjx2MJnuLVRTC8jurM=;
+	b=F/GACfcjEkLFpXtcBQHBdMpT6AWHBAXO5PW2PL6SX6XSv7QptfXmesh8lQjar+SXTXw2
+	 Sx2oYB1lq46IQ5WEzoTmUp3DUiM8bNCKCs28SgzWaIHw2e1K2wvorOQ1Y/+at9K7pSFaV
+	 F4djFByMvFRwwcpuh9sdVvL0WFh6R5AiQOnyDZjM7+fR0q1eG4xtN/qXhB1QM0opIPCt2
+	 8Su1jb2uSDenHlAF++Ytq/x15yeeWd+liWGOJuVUAp5r5ZJW1Ouxabw+CICAW71u54r7q
+	 5PwYkF1VQBtkCzMGwatYy6joX4yOT/5QQTVrSHlzbLpkcHVqkpZxs2kv622IJn5dtSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xoMmMACo;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hGyAwCt2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B00B606A333
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCD9606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xoMmMACo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9F8E1F0092B;
-	Wed,  9 Dec 2026 05:45:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hGyAwCt2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25E5B1F00936;
+	Wed,  9 Dec 2026 05:45:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795158;
-	bh=4Ew7QtoBZ1nNQdqXL24xnVRExxo6vQgITUHH90+EnrA=;
+	d=linux-foundation.org; s=korg; t=1796795159;
+	bh=JM/EI00ZV91B3S8+mOxVezgrWxjx2MJnuLVRTC8jurM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=xoMmMACouZLVlB/P6casK01yYYnw58nVKZEGB8JBIn8MWY5YG8xqzVO8ol7mmBsOS
-	 Ml4cyXiLpgbtkqGE76GSSrOXiNVUFaGgGhaEh+ISE+akYu9uNVw3S8xkzmu8v+OeM7
-	 4MJKqtXjfv2eiZB0bEEKiMmtMiwODBkNbYaW9Zvg=
-Date: Tue, 08 Dec 2026 21:45:57 -0800
-To: mm-commits@vger.kernel.org,yosry@kernel.org,xueyuan.chen21@gmail.com,
-	richardycc@google.com,nphamcs@gmail.com,minchan@kernel.org,
-	hannes@cmpxchg.org,bgeffon@google.com,senozhatsky@chromium.org,
+	b=hGyAwCt2EFwBOWpYh0y/bCkf/qEFDpz0oK253AWc+4arr+PGVpl1fhJjh3HaDHUYO
+	 DGgfzRuawQp4XHwX1BJLlJzr4oSylhvKJNB2aPeWnB8GKxjTAUT8d9hbEm9CHhr1o/
+	 ojaYzz8/HAihHVUpPYRPpqhfnYuEQyRflUxYGdq4=
+Date: Tue, 08 Dec 2026 21:45:58 -0800
+To: mm-commits@vger.kernel.org,richardycc@google.com,minchan@kernel.org,
+	josef@toxicpanda.com,bgeffon@google.com,senozhatsky@chromium.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261111064707.2568433-12-senozhatsky@chromium.org>
-References: <20261111064707.2568433-12-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zsmalloc-populate-new-zspage-outside-class-lock-in-zs_store.patch removed from -mm tree
-Message-Id: <20261209054557.E9F8E1F0092B@smtp.kernel.org>
+In-Reply-To: <20da9e9a5ffefd1e6875e311d3740b9f3c1061f3.1793333729.git.senozhatsky@chromium.org>
+References: <20da9e9a5ffefd1e6875e311d3740b9f3c1061f3.1793333729.git.senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-fix-quadratic-writeback-bitmap-search.patch removed from -mm tree
+Message-Id: <20261209054559.25E5B1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,89 +56,86 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zsmalloc: populate new zspage outside class->lock in zs_store()
+     Subject: zram: fix quadratic writeback bitmap search
 has been removed from the -mm tree.  Its filename was
-     zsmalloc-populate-new-zspage-outside-class-lock-in-zs_store.patch
+     zram-fix-quadratic-writeback-bitmap-search.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zsmalloc: populate new zspage outside class->lock in zs_store()
-Date: Wed, 11 Nov 2026 15:46:34 +0900
+Subject: zram: fix quadratic writeback bitmap search
+Date: Fri, 30 Oct 2026 13:16:49 +0900
 
-A new zspage is not on class fullness lists and is not movable until
-zs_store() calls insert_zspage() and SetZsPageMovable(), so neither other
-zs_store() callers nor compaction and page migration can see it.  Nobody
-else has the handle yet either.
+zram_reserve_bdev_block() always scans writeback's bitmap from offset 0,
+which results in quadratic complexity.  Introduce per-device bitmap cursor
+member that is set to next to most recently allocated bit, so next time
+the bitmap scan starts from that offset.
 
-So for a new zspage allocate the object and copy the data before we take
-class->lock, and don't take zspage read lock.  This makes class->lock
-critical section shorter and saves a zspage lock/unlock.
-
-Link: https://patch.msgid.link/20261111064707.2568433-12-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20da9e9a5ffefd1e6875e311d3740b9f3c1061f3.1793333729.git.senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Yosry Ahmed <yosry@kernel.org>
-Reviewed-by: Yosry Ahmed <yosry@kernel.org>
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-Reviewed-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Brian Geffon <bgeffon@google.com>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
+Cc: Josef Bacik <josef@toxicpanda.com>
 
- mm/zsmalloc.c |   20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ drivers/block/zram/zram_drv.c |   17 ++++++++++++++---
+ drivers/block/zram/zram_drv.h |    1 +
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
---- a/mm/zsmalloc.c~zsmalloc-populate-new-zspage-outside-class-lock-in-zs_store
-+++ a/mm/zsmalloc.c
-@@ -1323,8 +1323,12 @@ int zs_store(struct zs_pool *pool, struc
- 		/* Now move the zspage to another fullness group, if required */
- 		fix_fullness_group(class, zspage);
- 		class_stat_add(class, ZS_OBJS_INUSE, 1);
-+		zspage_read_lock(zspage);
-+		spin_unlock(&class->lock);
- 
--		goto out;
-+		obj_write(class, zspage, obj, src, size);
-+		zspage_read_unlock(zspage);
-+		return 0;
- 	}
- 
- 	spin_unlock(&class->lock);
-@@ -1333,8 +1337,15 @@ int zs_store(struct zs_pool *pool, struc
- 	if (!zspage)
- 		return -ENOMEM;
- 
--	spin_lock(&class->lock);
-+	/*
-+	 * New zspage is not in class->fullness_list or movable yet, so we
-+	 * can allocate the object and copy data before taking class->lock
-+	 * and without zspage_read_lock().
-+	 */
- 	obj = obj_malloc(pool, zspage, handle);
-+	obj_write(class, zspage, obj, src, size);
-+
-+	spin_lock(&class->lock);
- 	newfg = get_fullness_group(class, zspage);
- 	insert_zspage(class, zspage, newfg);
- 	atomic_long_add(class->pages_per_zspage, &pool->pages_allocated);
-@@ -1343,13 +1354,8 @@ int zs_store(struct zs_pool *pool, struc
- 
- 	/* We completely set up zspage so mark them as movable */
- 	SetZsPageMovable(pool, zspage);
--out:
--	zspage_read_lock(zspage);
- 	spin_unlock(&class->lock);
- 
--	obj_write(class, zspage, obj, src, size);
--	zspage_read_unlock(zspage);
--
- 	return 0;
+--- a/drivers/block/zram/zram_drv.c~zram-fix-quadratic-writeback-bitmap-search
++++ a/drivers/block/zram/zram_drv.c
+@@ -684,6 +684,7 @@ static void reset_bdev(struct zram *zram
+ 	zram->disk->fops = &zram_devops;
+ 	kvfree(zram->bitmap);
+ 	zram->bitmap = NULL;
++	zram->bitmap_cursor = 0;
+ 	zram->nr_pages = 0;
  }
- EXPORT_SYMBOL_GPL(zs_store);
+ 
+@@ -776,6 +777,7 @@ static ssize_t backing_dev_store(struct
+ 	zram->bdev = I_BDEV(inode);
+ 	zram->backing_dev = backing_dev;
+ 	zram->bitmap = bitmap;
++	zram->bitmap_cursor = 0;
+ 	zram->nr_pages = nr_pages;
+ 
+ 	pr_info("setup backing device %s\n", file_name);
+@@ -797,10 +799,19 @@ static unsigned long zram_reserve_bdev_b
+ {
+ 	unsigned long blk_idx;
+ 
+-	blk_idx = find_next_zero_bit(zram->bitmap, zram->nr_pages, 0);
+-	if (blk_idx == zram->nr_pages)
+-		return INVALID_BDEV_BLOCK;
++	/* continue after the last allocated block */
++	blk_idx = find_next_zero_bit(zram->bitmap, zram->nr_pages,
++				     zram->bitmap_cursor);
++	/* wrap */
++	if (blk_idx == zram->nr_pages) {
++		blk_idx = find_next_zero_bit(zram->bitmap, zram->bitmap_cursor,
++					     0);
++		/* bitmap is full */
++		if (blk_idx == zram->bitmap_cursor)
++			return INVALID_BDEV_BLOCK;
++	}
+ 
++	zram->bitmap_cursor = blk_idx + 1;
+ 	set_bit(blk_idx, zram->bitmap);
+ 	atomic64_inc(&zram->stats.bd_count);
+ 	return blk_idx;
+--- a/drivers/block/zram/zram_drv.h~zram-fix-quadratic-writeback-bitmap-search
++++ a/drivers/block/zram/zram_drv.h
+@@ -156,6 +156,7 @@ struct zram {
+ 	u64 bd_wb_limit;
+ 	struct block_device *bdev;
+ 	unsigned long *bitmap;
++	unsigned long bitmap_cursor;
+ 	unsigned long nr_pages;
+ #endif
+ #ifdef CONFIG_ZRAM_MULTI_COMP
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
