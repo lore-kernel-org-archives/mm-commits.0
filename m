@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836968;
-	b=nl5f17LWxl/f+F0pG5uNaxeGOmPaerU5Og3U9ZZJa8l2n7CS1NRUcOeiaAcILkjqJkjU
-	 ox82dIoQwBTOWDBT6UXV4FiqIRecHXBZT1jqGf+uvhjvyK6VPtzNoTSkrQTvvmhsaRV81
-	 fCP+SP3LbCfMHo0QZ6EOQ+kPd7aH2cbSNVqctwqLXqlGFbZNYuhhFNAxkG8UJg0bUlpm2
-	 ZtXJkQq3jeOodATOpNqkhqy9QJtHXpr3fbhCBirHBZVR2QCK88qudO9GYTAbu+v/wd+xr
-	 X7e9hEyTQA+ot9cuxzEyR+WQAN+EQ6/jiQuJMlUE8eQSFxuK8Nynj4g2bdAnNY6Xv7Q==
+	t=1796836971;
+	b=ZYHcPmzjVBQPxeZADbU06YIlWQoDT3/Yg2Ozb6y4zNZsIFq8KcE1iwYqZsWJSXNnjE/4
+	 8Y7T8z81KNR+QFkiyKJtHeUxPMsSPWZXA3+U25lxzGLuPKL6mLSCh7kzaDXsZF9y3M0iE
+	 XuwR5c3AS4xEdIuMGS89jAY4eyVJlRDFvVGj3V0wsuS2sMSImbxmvCdXQ5dAGDQCryX2o
+	 blPr7c4AEZBCkSbxIb8p1CpEJgW3EtOnVlveAHz6S8OLFPzA27L2wECrqtCBSpeLyX0lZ
+	 RF7Go+cGZWqa7xMq2xeiJr5QcOkX+70qsf/P6rlQOEWbPlSnZ5MNzHUALYD++Glc4fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836971;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Wxlz3L2yRlSHbwK46DoNo3HakBEInfn9xr+IGShLlgs=;
-	b=41zmIoyEAkMW7O0sA/bs/4p+s25EWMG8bTut05zBDhV1jiapUjqzpxloUtHg9CHyF4TK
-	 hrWxI4I78xeUIKtnbW7LQkKY1Rv3s9AhWJ2G1LkviS8BbdkUdqfxxSlbj7cxzjESBUZir
-	 JvYm1CrSbPVORC2hZKmqA5WUasil7wFe2AEWsaftR4hhk36ob+8lA6hEPmD/WMjwWy8ef
-	 6bXYFpz3YyayONoDOAqwI4pNnkNng9nR659EbAGR26GCbvrI8O4r8cBNYzP0035z8kh5j
-	 g51KH8FpOrwZ+aUtLJvKIBBRzu7pr8ZkFZnMQNmrG+ToK96X8qAuuR219SFVT+PQKpw==
+	bh=PszW0Ok4+pL9Mmt6x1z5+D1bOCGTT30MTCkRrH5aa7s=;
+	b=HPGKCXuv9vnOCOliS3P2UpczR/ypJ1xfrFc6Yd9XUcAVXA24AwbJnh0aSF222qMyKKie
+	 l9Ozg7ONizT/JY1o4gktKAe+Nn5vXo997mNjQpQZ5hXgVZDXIiEi1S2qgkzr8qyScNi3j
+	 VLKnEv4dyHrbxl01FYe5raea1jd5s0VcC9iRxXOs9tV80Z4C/2TIRMbHalMjBmbFOU/sX
+	 3BuUF8ACNX909+DdDwUI7Is+PpU4FQEXt6RB3k7+yUYgGgYf8m8YV2jQdlQ7Ie2izuzRT
+	 lGOJdO3ayt4ejgtgrGS4tNAzrMYcwIzjlOTZaNl8fNMUzUgGZPscz+czm8Nu91JFs2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ENoAJyHj;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gDMASajR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C411606A32F;
-	Wed,  9 Dec 2026 17:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373A0606A33F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ENoAJyHj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15FC41F0092B;
-	Wed,  9 Dec 2026 17:22:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gDMASajR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52A51F0092B;
+	Wed,  9 Dec 2026 17:22:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836968;
-	bh=Wxlz3L2yRlSHbwK46DoNo3HakBEInfn9xr+IGShLlgs=;
+	d=linux-foundation.org; s=korg; t=1796836970;
+	bh=PszW0Ok4+pL9Mmt6x1z5+D1bOCGTT30MTCkRrH5aa7s=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ENoAJyHjiS4Mq5HkHbpeGdZQ26L2XHQN0HKI5sEH7dAAcXSMrQWqJrOMkqhxy4m7C
-	 wWojwffQ7va88MfQ6Sp+CxgRrtc8/F4r+ocTDakiOoT9TslYCUzfRd7p5Qg7txU5Wo
-	 qjgF9EHL4ZZFmJJq3MVu05NElDk0OOr348VhPEvo=
-Date: Wed, 09 Dec 2026 09:22:47 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
-	shyamsaini@linux.microsoft.com,samitolvanen@google.com,petr.pavlu@suse.com,
-	kees@kernel.org,gregkh@linuxfoundation.org,xujiakai24@mails.ucas.ac.cn,
+	b=gDMASajRvvzTiB5rFfrY0fpCWpeml8Y9wnSY4fTkxZRGVmHhtNTXw6l7dsotgP/mi
+	 Ji7KWGVa1smXy4DHVnQ/1c6cHR2D5jshq0YktwG5C5JlCRac1Mzwh1GMUHTpShVh4S
+	 soBCxADdsbH07ZNMjiub74UkIsjRpMvGR9VDc9o4=
+Date: Wed, 09 Dec 2026 09:22:50 -0800
+To: mm-commits@vger.kernel.org,shuah@kernel.org,richard.weiyang@gmail.com,
+	reddybalavignesh9979@gmail.com,christian.gellermann@codasip.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20260918100712.3124994-1-xujiakai24@mails.ucas.ac.cn>
-References: <20260918100712.3124994-1-xujiakai24@mails.ucas.ac.cn>
-Subject: [merged mm-nonmm-stable] params-serialize-lookup_or_create_module_kobject.patch removed from -mm tree
-Message-Id: <20261209172248.15FC41F0092B@smtp.kernel.org>
+In-Reply-To: <20260902085030.1378789-1-christian.gellermann@codasip.com>
+References: <20260902085030.1378789-1-christian.gellermann@codasip.com>
+Subject: [merged mm-nonmm-stable] selftests-uevent-gracefully-handle-receive-buffer-overrun.patch removed from -mm tree
+Message-Id: <20261209172250.B52A51F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,112 +56,91 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: params: serialize lookup_or_create_module_kobject()
+     Subject: selftests/uevent: gracefully handle receive buffer overrun
 has been removed from the -mm tree.  Its filename was
-     params-serialize-lookup_or_create_module_kobject.patch
+     selftests-uevent-gracefully-handle-receive-buffer-overrun.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Jiakai Xu <xujiakai24@mails.ucas.ac.cn>
-Subject: params: serialize lookup_or_create_module_kobject()
-Date: Fri, 18 Sep 2026 10:07:12 +0000
+From: Chris Gellermann <christian.gellermann@codasip.com>
+Subject: selftests/uevent: gracefully handle receive buffer overrun
+Date: Wed,  2 Sep 2026 10:50:30 +0200
 
-lookup_or_create_module_kobject() first looks up the module kobject with
-kset_find_obj() and, if not found, creates a new one with
-kobject_init_and_add().  The function is called at runtime from
-module_add_driver() since commit f95bbfe18512 ("drivers: base: handle
-module_kobject creation"), which means two concurrent driver
-registrations for the same built-in module name can both miss the
-lookup and race to create the same kobject.
+Due to udevd rebroadcasting uevents, the receiver's socket buffer may
+overrun and the kernel has to drop messages.  Instead of failing on the
+overrun, continue listening for the remaining copies if we expect a uevent
+until killed by the timeout.
 
-The loser of the race gets -EEXIST from kobject_init_and_add() and its
-kobject is removed from module_kset by kobject_add_internal() before
-the failure is reported.  The error path then calls kobject_put(),
-which invokes module_kobj_release(), but that only completes
-->kobj_completion and never frees the dynamically allocated
-module_kobject, leaking it (96 bytes) along with the object having been
-detached from the kset.
+For each subtest do_test() of the uevent_filtering test case, the sender
+triggers uevents that a receiver should listen for.  These uevents may
+also be received and rebroadcasted by udevd.  This can happen with some
+delay, so uevents from an earlier do_test() subtest may generate
+rebroadcasted uevents for a subsequent subtest.  Both, uevents triggered
+by the sender and rebroadcasted ones are queued by the kernel to the
+receiver socket buffer.  The buffer may overrun forcing the kernel to drop
+uevents.  This causes the recvmsg() call by the receiver to fail with
+ENOBUFS.  To fix this, do not treat ENOBUFS as a fatal receive error and,
+if we expect a uevent, keep listening for one of the ten triggered by the
+sender.  If the receiver is in a namespace where it should not receive any
+uevents, a dropped package may be the one it should never reach.  So we
+defensively fail in this case.  The wait is bounded by the sender that
+kills the receiver after a timeout.
 
-This is triggerable by unprivileged users, e.g. by concurrently issuing
-the USB_RAW_IOCTL_RUN ioctl of the raw-gadget driver, which registers the
-"raw_gadget" driver on the gadget bus:
+The rebroadcast can be observed in the udev logs:
+udevd[115]:  seq 6774 queued, 'add' 'mem'
+udevd[2436]: seq 6774 running
+udevd[2436]: handling device node '/dev/full', devnum=c1:7
+udevd[2436]: passed 200 byte device to netlink monitor
+udevd[2436]: seq 6774 processed
 
-  sysfs: cannot create duplicate filename '/module/raw_gadget'
-  ...
-  Adding module 'raw_gadget' to sysfs failed (-17), the system may be
-  unstable.
-  ...
-  unreferenced object 0xffff8880188dacc0 (size 96):
-    backtrace:
-      lookup_or_create_module_kobject+0x47/0x100
-      module_add_driver+0x73/0x1b0
-      bus_add_driver+0x1d9/0x340
-      driver_register+0xde/0x170
-
-Fix it by serializing the lookup and the creation with a mutex, so that
-the second caller finds the kobject created by the first one instead of
-racing with it.
-
-The patch fixes the module_kobject leak in this specific race condition,
-but not in cases when kobject_init_and_add() (or sysfs_create_file())
-fails for another reason.  
-
-Link: https://patch.msgid.link/20260918100712.3124994-1-xujiakai24@mails.ucas.ac.cn
-Fixes: f95bbfe18512 ("drivers: base: handle module_kobject creation")
-Fixes: 7c76c813cfc4 ("kernel: globalize lookup_or_create_module_kobject()")
-Signed-off-by: Jiakai Xu <xujiakai24@mails.ucas.ac.cn>
+Link: https://patch.msgid.link/20260902085030.1378789-1-christian.gellermann@codasip.com
+Fixes: 9d3df886d17b ("selftests: uevent filtering")
+Signed-off-by: Chris Gellermann <christian.gellermann@codasip.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Petr Pavlu <petr.pavlu@suse.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Shyam Saini <shyamsaini@linux.microsoft.com>
-Cc: Sami Tolvanen <samitolvanen@google.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: <stable@vger.kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Bala-Vignesh-Reddy <reddybalavignesh9979@gmail.com>
+Cc: Wei Yang <richard.weiyang@gmail.com>
 
- kernel/params.c |   14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ tools/testing/selftests/uevent/uevent_filtering.c |   24 ++++++++++++
+ 1 file changed, 24 insertions(+)
 
---- a/kernel/params.c~params-serialize-lookup_or_create_module_kobject
-+++ a/kernel/params.c
-@@ -3,6 +3,7 @@
-  * Helpers for initial module or kernel cmdline parsing
-  * Copyright (C) 2001 Rusty Russell.
-  */
-+#include <linux/cleanup.h>
- #include <linux/ctype.h>
- #include <linux/device.h>
- #include <linux/err.h>
-@@ -20,6 +21,12 @@
- /* Protects all built-in parameters, modules use their own param_lock */
- static DEFINE_MUTEX(param_lock);
+--- a/tools/testing/selftests/uevent/uevent_filtering.c~selftests-uevent-gracefully-handle-receive-buffer-overrun
++++ a/tools/testing/selftests/uevent/uevent_filtering.c
+@@ -158,6 +158,30 @@ static int uevent_listener(unsigned long
+ 		ssize_t r;
  
-+/*
-+ * Serializes module kobject lookup and creation in
-+ * lookup_or_create_module_kobject()
-+ */
-+static DEFINE_MUTEX(mod_kobject_mutex);
-+
- /* Use the module's mutex, or if built-in use the built-in mutex */
- #ifdef CONFIG_MODULES
- #define KPARAM_MUTEX(mod)	((mod) ? &(mod)->param_lock : &param_lock)
-@@ -754,6 +761,13 @@ lookup_or_create_module_kobject(const ch
- 	struct kobject *kobj;
- 	int err;
- 
-+	/*
-+	 * The lookup and the creation must be done atomically, otherwise
-+	 * concurrent callers may race to create the same kobject, and the
-+	 * loser of the race gets -EEXIST from kobject_init_and_add().
-+	 */
-+	guard(mutex)(&mod_kobject_mutex);
-+
- 	kobj = kset_find_obj(module_kset, name);
- 	if (kobj)
- 		return to_module_kobject(kobj);
+ 		r = recvmsg(sk_fd, &hdr, 0);
++		if (r < 0 && errno == ENOBUFS) {
++			/*
++			 * The socket receive buffer overran and the kernel
++			 * dropped uevents. This may happen due to udev
++			 * rebroadcasting kernel uevents that end up in the
++			 * receive buffer as we are subscribed to all groups.
++			 *
++			 * When a uevent is expected, we trigger it multiple
++			 * times to tolerate drops, so keep listening for one
++			 * of the remaining copies. The parent bounds this
++			 * wait by killing us on a timeout.
++			 *
++			 * When no uevent is expected, our socket sits in a
++			 * namespace that should not receive any, so a drop
++			 * means traffic reached it, or that we can no longer
++			 * prove it did not. Rather fail.
++			 */
++			if (!expect_uevent) {
++				fprintf(stderr, "Unexpected buffer overrun\n");
++				ret = -1;
++				break;
++			}
++			continue;
++		}
+ 		if (r <= 0) {
+ 			fprintf(stderr, "%s - Failed to receive uevent\n", strerror(errno));
+ 			ret = -1;
 _
 
-Patches currently in -mm which might be from xujiakai24@mails.ucas.ac.cn are
+Patches currently in -mm which might be from christian.gellermann@codasip.com are
 
 
