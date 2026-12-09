@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794946;
-	b=YpnxCO8LU3u2WXRP2B54388VRMkz3+OZIymlistewf+BJRNtyqMoUInpLFY/KPOpA40W
-	 mKQdIoI5XznnjKCgil/6L7c2t8kQgbiffQdZeOcb1bdjp3oRLtl5n7QFgry8CkqF+bC6g
-	 UL5pQcWj66hyShRxeI/VZB0bz/knUawwml75DdbQEOAcN5wbKXyRuGd88vpDTOCDH0KQD
-	 4lL/FG6yHWx5oJ98KhjgvU4Qm9/990/6wKtMwJOJFz4EMt/aKnUCgvCVdiuyz+IH6DJ02
-	 JR1V/sD2qYTx5jG+iTG7WvpdhSR+FVTgKiAuxB1k/5BR9Ue0SGvntBiJ3Y2EFjs/Ucw==
+	t=1796794947;
+	b=V9Pr+PyAhxY2zvm5YCuZQWTClIuAjIKhKW4BbdGySuk74ViDBI5UJW3y47QxgLTYbJ8F
+	 tRsyi9cf5i99LNZPVJk0dJor0sAwpM2IhzD4r3ULIr4IBeY+lbzWydugwBuBYsg9iWJIY
+	 XOkdvE6h8BprCxtdMb4qo4y9WoHQLHV4P4G+Ao4I4M4QpzRH8fOGGd4CKpLWnCwc3fMh+
+	 slQyjsrW4gNuafmcuzLT1c4l7GM5AkbzO/OsHS73FNiq0uIg+x335BIaSk0xknCWFnEV5
+	 2w+xtwDmUhJyl98L6aFH+rdX65hvEk03YFEFgy5TTQnCp2yQxLsY7xsELSvm4PF47/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794947;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=GQHPwuOfjx0RTQf8K9BxjM8ZxGVpRWGmRwdeeuDZHeI=;
-	b=jikdRvKorion2rCa4NzMjqHcLNLbEjwTi0w85WNjCrw3nM6zbLzModgKj9/idGB083qP
-	 WXpzDEBX77733dQhbSLFznIbq59/y5CEGDEDaVQFqQIe02iTPU+CnlRbvp5BvumB40UAk
-	 yDwcaj/zqkgPt+o1z+x3kK2HTuw4lxQ/3R60cD9IKXWQpe4XHKKShoCmg+c7nHslIPqd6
-	 8bruI93D6+E6ukDAb/gghN0IXyYbg6FSUV7Q/fRB55phqzM7SMJYjNJbM9pyc6V4dhjLd
-	 aUDzZuZRQZ3amQJrPSSFXi+LWpuVqM7RLJIwuhJT7D22dPZjYlwXwILwUvJ0MCRlNXw==
+	bh=sQX/v5q4VDp8V4IH5OIdauLA+4qwTQ7zEfyA9Exrq88=;
+	b=akCJ0HYDhhX+gsKhcefNCO2FnjyojEhS3yPI91/xAM0p0pSDEhEFbkbYoqdkCbDDP7oq
+	 KRkaA60nm1qtHKDK0RotSF7fcmpWlpxD/yy+zrfBdQCHlcLM7L4Nk+X3LZ89WQmt5YxjN
+	 62l69dIcjkqMQskGJCOeZMxOPDZ0gkrckX2NaaqzwWd1j8uHcW5RH5peVPwJHfY36DpJN
+	 gRtfvw/T9vD07zKdovzNNIFaK4keISmhdzEX5A4dcQlot2AflilS7IKA5RrKOibV62pCi
+	 +mu6gZpTnS7h/rXky8c3SftmpEkduc9Aj1pND0b0lqjfJrJ+0dIOyM8EOLgPWAPGfzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RZEgPn2W;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UCWHqs4S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4015A606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88557606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RZEgPn2W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AD0A1F0092B;
-	Wed,  9 Dec 2026 05:42:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UCWHqs4S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51A4E1F0092B;
+	Wed,  9 Dec 2026 05:42:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794946;
-	bh=GQHPwuOfjx0RTQf8K9BxjM8ZxGVpRWGmRwdeeuDZHeI=;
+	d=linux-foundation.org; s=korg; t=1796794947;
+	bh=sQX/v5q4VDp8V4IH5OIdauLA+4qwTQ7zEfyA9Exrq88=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=RZEgPn2W6773MleCN3tSnzTvqefhmTgc5+Tgrd6v2xwDz+9ttM+AulLlDpNK+w0eT
-	 kmdOYFvw1MnMxCheGeCZOGdUpkn9zJSANNDGpPVm2x0lyB2uqT2lAwN9JRW8Ta6TuG
-	 f7Iv5Ym+7Y5qFM7zGbpQ7C+OwTNLNOllddMofhqo=
-Date: Tue, 08 Dec 2026 21:42:25 -0800
-To: mm-commits@vger.kernel.org,tj@kernel.org,harry@kernel.org,
-	dennis@kernel.org,cl@gentwo.org,joshua.hahnjy@gmail.com,
-	akpm@linux-foundation.org
+	b=UCWHqs4Sts3s5er5EzcYLs3QDqVEaXsfb1Axv/Ll+xhN+fSwBvJYwb/zzJAD9jYa5
+	 mCrN0qRwXe1nwD97LyT611eTw8MIp/3+9foEiG6P9DlCw8DlCHASBjP/Wr+a/xR7A4
+	 SUm87dfGwLBxiM82XmgKNohTRFCA5I/EZf4rtcrE=
+Date: Tue, 08 Dec 2026 21:42:26 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
+	sj@kernel.org,rakie.kim@sk.com,lkp@intel.com,joshua.hahnjy@gmail.com,
+	david@kernel.org,gourry@gourry.net,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261021023011.3199331-1-joshua.hahnjy@gmail.com>
-References: <20261021023011.3199331-1-joshua.hahnjy@gmail.com>
-Subject: [merged mm-stable] mm-percpu-clean-up-callers-of-pcpu_obj_full_size.patch removed from -mm tree
-Message-Id: <20261209054226.0AD0A1F0092B@smtp.kernel.org>
+In-Reply-To: <20261015231322.3392551-1-gourry@gourry.net>
+References: <20261015231322.3392551-1-gourry@gourry.net>
+Subject: [merged mm-stable] mm-mempolicy-convert-mempolicy-refcnt-to-refcount_t.patch removed from -mm tree
+Message-Id: <20261209054227.51A4E1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,246 +56,139 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/percpu: clean up callers of pcpu_obj_full_size()
+     Subject: mm/mempolicy: convert mempolicy refcnt to refcount_t
 has been removed from the -mm tree.  Its filename was
-     mm-percpu-clean-up-callers-of-pcpu_obj_full_size.patch
+     mm-mempolicy-convert-mempolicy-refcnt-to-refcount_t.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-Subject: mm/percpu: clean up callers of pcpu_obj_full_size()
-Date: Tue, 20 Oct 2026 19:30:11 -0700
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+Subject: mm/mempolicy: convert mempolicy refcnt to refcount_t
+Date: Thu, 15 Oct 2026 19:13:22 -0400
 
-The size of a pcpu allocation can be interpreted in two ways:
-1. The size of the allocation attributable to a single CPU.
-2. The total size of the allocation across all CPUs, including the
-   allocation overhead (for obj_cgroup membership).
+struct mempolicy uses an atomic_t as a pure reference counter.
 
-In most accounting paths for percpu memory, we need the second
-definition (full size). Make this more obvious by coalescing the
-callers of pcpu_obj_full_size() and renaming the parameter to full_size
-to distinguish between the two definitions above.
+Convert it to refcount_t so that overflow and underflow are caught by the
+refcount saturation checks.
 
-No functional changes intended.
+This silences the atomic_as_refcounter.cocci warning, which started
+matching __mpol_put() when it switched kmem_cache_free() to kfree_rcu(). 
+No functional change for correct callers.
 
-Link: https://patch.msgid.link/20261021023011.3199331-1-joshua.hahnjy@gmail.com
-Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+Link: https://patch.msgid.link/20261015231322.3392551-1-gourry@gourry.net
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
-Cc: Dennis Zhou <dennis@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202610061946.Bx22ZFrw-lkp@intel.com/
+Acked-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: SJ Park <sj@kernel.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Rakie Kim <rakie.kim@sk.com>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
 
- mm/percpu.c |   63 ++++++++++++++++++++++++++------------------------
- 1 file changed, 34 insertions(+), 29 deletions(-)
+ include/linux/mempolicy.h |    5 +++--
+ mm/mempolicy.c            |   14 +++++++-------
+ 2 files changed, 10 insertions(+), 9 deletions(-)
 
---- a/mm/percpu.c~mm-percpu-clean-up-callers-of-pcpu_obj_full_size
-+++ a/mm/percpu.c
-@@ -1611,7 +1611,7 @@ static struct pcpu_chunk *pcpu_chunk_add
+--- a/include/linux/mempolicy.h~mm-mempolicy-convert-mempolicy-refcnt-to-refcount_t
++++ a/include/linux/mempolicy.h
+@@ -10,6 +10,7 @@
+ #include <linux/mmzone.h>
+ #include <linux/slab.h>
+ #include <linux/rbtree.h>
++#include <linux/refcount.h>
+ #include <linux/spinlock.h>
+ #include <linux/node.h>
+ #include <linux/nodemask.h>
+@@ -45,7 +46,7 @@ struct mm_struct;
+  * to 1, representing the caller of mpol_dup().
+  */
+ struct mempolicy {
+-	atomic_t refcnt;
++	refcount_t refcnt;
+ 	unsigned short mode; 	/* See MPOL_* above */
+ 	unsigned short flags;	/* See set_mempolicy() MPOL_F_* above */
+ 	nodemask_t nodes;	/* interleave/bind/preferred/etc */
+@@ -96,7 +97,7 @@ static inline struct mempolicy *mpol_dup
+ static inline void mpol_get(struct mempolicy *pol)
+ {
+ 	if (pol)
+-		atomic_inc(&pol->refcnt);
++		refcount_inc(&pol->refcnt);
  }
  
- #ifdef CONFIG_MEMCG
--static bool pcpu_memcg_pre_alloc_hook(size_t size, gfp_t gfp,
-+static bool pcpu_memcg_pre_alloc_hook(size_t full_size, gfp_t gfp,
- 				      struct obj_cgroup **objcgp)
+ extern bool __mpol_equal(struct mempolicy *a, struct mempolicy *b);
+--- a/mm/mempolicy.c~mm-mempolicy-convert-mempolicy-refcnt-to-refcount_t
++++ a/mm/mempolicy.c
+@@ -138,7 +138,7 @@ enum zone_type policy_zone = 0;
+  * run-time system-wide default policy => local allocation
+  */
+ static struct mempolicy default_policy = {
+-	.refcnt = ATOMIC_INIT(1), /* never free it */
++	.refcnt = REFCOUNT_INIT(1), /* never free it */
+ 	.mode = MPOL_LOCAL,
+ };
+ 
+@@ -499,7 +499,7 @@ static struct mempolicy *mpol_new(unsign
+ 	policy = kmem_cache_alloc(policy_cache, GFP_KERNEL);
+ 	if (!policy)
+ 		return ERR_PTR(-ENOMEM);
+-	atomic_set(&policy->refcnt, 1);
++	refcount_set(&policy->refcnt, 1);
+ 	policy->mode = mode;
+ 	policy->flags = flags;
+ 	policy->home_node = NUMA_NO_NODE;
+@@ -510,7 +510,7 @@ static struct mempolicy *mpol_new(unsign
+ /* Slow path of a mpol destructor. */
+ void __mpol_put(struct mempolicy *pol)
  {
- 	struct obj_cgroup *objcg;
-@@ -1623,7 +1623,7 @@ static bool pcpu_memcg_pre_alloc_hook(si
- 	if (!objcg || obj_cgroup_is_root(objcg))
- 		return true;
- 
--	if (obj_cgroup_charge(objcg, gfp, pcpu_obj_full_size(size)))
-+	if (obj_cgroup_charge(objcg, gfp, full_size))
- 		return false;
- 
- 	*objcgp = objcg;
-@@ -1632,7 +1632,7 @@ static bool pcpu_memcg_pre_alloc_hook(si
- 
- static void pcpu_memcg_post_alloc_hook(struct obj_cgroup *objcg,
- 				       struct pcpu_chunk *chunk, int off,
--				       size_t size)
-+				       size_t full_size)
- {
- 	if (!objcg)
+-	if (!atomic_dec_and_test(&pol->refcnt))
++	if (!refcount_dec_and_test(&pol->refcnt))
  		return;
-@@ -1643,14 +1643,15 @@ static void pcpu_memcg_post_alloc_hook(s
- 
- 		rcu_read_lock();
- 		mod_memcg_state(obj_cgroup_memcg(objcg), MEMCG_PERCPU_B,
--				pcpu_obj_full_size(size));
-+				full_size);
- 		rcu_read_unlock();
- 	} else {
--		obj_cgroup_uncharge(objcg, pcpu_obj_full_size(size));
-+		obj_cgroup_uncharge(objcg, full_size);
- 	}
- }
- 
--static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off, size_t size)
-+static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off,
-+				 size_t full_size)
- {
- 	struct obj_cgroup *objcg;
- 
-@@ -1662,57 +1663,59 @@ static void pcpu_memcg_free_hook(struct
- 		return;
- 	chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup = NULL;
- 
--	obj_cgroup_uncharge(objcg, pcpu_obj_full_size(size));
-+	obj_cgroup_uncharge(objcg, full_size);
- 
- 	rcu_read_lock();
--	mod_memcg_state(obj_cgroup_memcg(objcg), MEMCG_PERCPU_B,
--			-pcpu_obj_full_size(size));
-+	mod_memcg_state(obj_cgroup_memcg(objcg), MEMCG_PERCPU_B, -full_size);
- 	rcu_read_unlock();
- 
- 	obj_cgroup_put(objcg);
- }
- 
- #else /* CONFIG_MEMCG */
--static bool
--pcpu_memcg_pre_alloc_hook(size_t size, gfp_t gfp, struct obj_cgroup **objcgp)
-+static bool pcpu_memcg_pre_alloc_hook(size_t full_size, gfp_t gfp,
-+				      struct obj_cgroup **objcgp)
- {
- 	return true;
- }
- 
- static void pcpu_memcg_post_alloc_hook(struct obj_cgroup *objcg,
- 				       struct pcpu_chunk *chunk, int off,
--				       size_t size)
-+				       size_t full_size)
- {
- }
- 
--static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off, size_t size)
-+static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off,
-+				 size_t full_size)
- {
- }
- #endif /* CONFIG_MEMCG */
- 
- #ifdef CONFIG_MEM_ALLOC_PROFILING
- static void pcpu_alloc_tag_alloc_hook(struct pcpu_chunk *chunk, int off,
--				      size_t size)
-+				      size_t full_size)
- {
- 	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts)) {
- 		alloc_tag_add(&chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag,
--			      current->alloc_tag, pcpu_obj_full_size(size));
-+			      current->alloc_tag, full_size);
- 	}
- }
- 
--static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off, size_t size)
-+static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off,
-+				     size_t full_size)
- {
- 	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts))
- 		alloc_tag_sub(&chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag,
--			      pcpu_obj_full_size(size));
-+			      full_size);
- }
- #else
- static void pcpu_alloc_tag_alloc_hook(struct pcpu_chunk *chunk, int off,
--				      size_t size)
-+				      size_t full_size)
- {
- }
- 
--static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off, size_t size)
-+static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off,
-+				     size_t full_size)
- {
- }
- #endif
-@@ -1744,7 +1747,7 @@ void __percpu *pcpu_alloc_noprof(size_t
- 	int slot, off, cpu, ret;
- 	unsigned long flags;
- 	void __percpu *ptr;
--	size_t bits, bit_align;
-+	size_t bits, bit_align, full_size;
- 
- 	gfp = current_gfp_context(gfp);
  	/*
-@@ -1773,6 +1776,7 @@ void __percpu *pcpu_alloc_noprof(size_t
- 	size = ALIGN(size, PCPU_MIN_ALLOC_SIZE);
- 	bits = size >> PCPU_MIN_ALLOC_SHIFT;
- 	bit_align = align >> PCPU_MIN_ALLOC_SHIFT;
-+	full_size = pcpu_obj_full_size(size);
- 
- 	if (unlikely(!size || size > PCPU_MIN_UNIT_SIZE || align > PAGE_SIZE ||
- 		     !is_power_of_2(align))) {
-@@ -1781,7 +1785,7 @@ void __percpu *pcpu_alloc_noprof(size_t
- 		return NULL;
+ 	 * Required to allow mmap_lock_speculative*() access, see for example
+@@ -2880,7 +2880,7 @@ struct mempolicy *__mpol_dup(struct memp
+ 		nodemask_t mems = cpuset_mems_allowed(current);
+ 		mpol_rebind_policy(new, &mems);
  	}
- 
--	if (unlikely(!pcpu_memcg_pre_alloc_hook(size, gfp, &objcg)))
-+	if (unlikely(!pcpu_memcg_pre_alloc_hook(full_size, gfp, &objcg)))
- 		return NULL;
- 
- 	if (!is_atomic) {
-@@ -1793,7 +1797,7 @@ void __percpu *pcpu_alloc_noprof(size_t
- 		if (gfp & __GFP_NOFAIL) {
- 			mutex_lock(&pcpu_alloc_mutex);
- 		} else if (mutex_lock_killable(&pcpu_alloc_mutex)) {
--			pcpu_memcg_post_alloc_hook(objcg, NULL, 0, size);
-+			pcpu_memcg_post_alloc_hook(objcg, NULL, 0, full_size);
- 			return NULL;
- 		}
- 	}
-@@ -1903,12 +1907,11 @@ area_found:
- 	kmemleak_alloc_percpu(ptr, size, gfp);
- 
- 	trace_percpu_alloc_percpu(_RET_IP_, reserved, is_atomic, size, align,
--				  chunk->base_addr, off, ptr,
--				  pcpu_obj_full_size(size), gfp);
-+				  chunk->base_addr, off, ptr, full_size, gfp);
- 
--	pcpu_memcg_post_alloc_hook(objcg, chunk, off, size);
-+	pcpu_memcg_post_alloc_hook(objcg, chunk, off, full_size);
- 
--	pcpu_alloc_tag_alloc_hook(chunk, off, size);
-+	pcpu_alloc_tag_alloc_hook(chunk, off, full_size);
- 
- 	return ptr;
- 
-@@ -1938,7 +1941,7 @@ fail:
- 		mutex_unlock(&pcpu_alloc_mutex);
- 	}
- 
--	pcpu_memcg_post_alloc_hook(objcg, NULL, 0, size);
-+	pcpu_memcg_post_alloc_hook(objcg, NULL, 0, full_size);
- 
- 	return NULL;
+-	atomic_set(&new->refcnt, 1);
++	refcount_set(&new->refcnt, 1);
+ 	return new;
  }
-@@ -2242,6 +2245,7 @@ void free_percpu(void __percpu *ptr)
- 	struct pcpu_chunk *chunk;
- 	unsigned long flags;
- 	int size, off;
-+	size_t full_size;
- 	bool need_balance = false;
  
- 	if (!ptr)
-@@ -2262,10 +2266,11 @@ void free_percpu(void __percpu *ptr)
- 		WARN_ON_ONCE(1);
- 		return;
- 	}
-+	full_size = pcpu_obj_full_size(size);
+@@ -3197,7 +3197,7 @@ restart:
+ 					goto alloc_new;
  
--	pcpu_alloc_tag_free_hook(chunk, off, size);
-+	pcpu_alloc_tag_free_hook(chunk, off, full_size);
+ 				*mpol_new = *n->policy;
+-				atomic_set(&mpol_new->refcnt, 1);
++				refcount_set(&mpol_new->refcnt, 1);
+ 				sp_node_init(n_new, end, n->end, mpol_new);
+ 				n->end = start;
+ 				sp_insert(sp, n_new);
+@@ -3233,7 +3233,7 @@ alloc_new:
+ 	mpol_new = kmem_cache_alloc(policy_cache, GFP_KERNEL);
+ 	if (!mpol_new)
+ 		goto err_out;
+-	atomic_set(&mpol_new->refcnt, 1);
++	refcount_set(&mpol_new->refcnt, 1);
+ 	goto restart;
+ }
  
--	pcpu_memcg_free_hook(chunk, off, size);
-+	pcpu_memcg_free_hook(chunk, off, full_size);
+@@ -3389,7 +3389,7 @@ void __init numa_policy_init(void)
  
- 	/*
- 	 * If there are more than one fully free chunks, wake up grim reaper.
+ 	for_each_node(nid) {
+ 		preferred_node_policy[nid] = (struct mempolicy) {
+-			.refcnt = ATOMIC_INIT(1),
++			.refcnt = REFCOUNT_INIT(1),
+ 			.mode = MPOL_PREFERRED,
+ 			.flags = MPOL_F_MOF | MPOL_F_MORON,
+ 			.nodes = nodemask_of_node(nid),
 _
 
-Patches currently in -mm which might be from joshua.hahnjy@gmail.com are
+Patches currently in -mm which might be from gourry@gourry.net are
 
+mm-hmm-reject-shadow-stack-mappings.patch
 
