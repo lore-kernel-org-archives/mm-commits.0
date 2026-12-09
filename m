@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795129;
-	b=G2gO5xF1Nz3GLFubDgHNLahabgZxXCsA+9m+oCdgL7ZAQhV6Wyj6m/z9qVpFvvL1twg6
-	 angjSjmyNYvWfvX30xLarl9nqU2o8RF/UCpyFBRLcb6g0JtmTNDy9L9RBU0qLFAS0T6yS
-	 XSYQtGUs54w3txHVADDAX7VGYni2reUtaWSEH69QHn4Fu1VwYK9CIEqywN7Avd8D2mz4n
-	 oJ7zP2VNGseey0GMbijMMtSQoBE7wBVnlIjqV5F28we/I4zkXu9QFzWk0DsfUSsT/46k0
-	 Cfwh5QAmOMMdEZ220nn2GAMgOFJUHVfySVJNWARLcya/trJ6p9vF5UFB9zpje5Dym/Q==
+	t=1796795130;
+	b=J5H6yIW0UG0uRSpb783WB0ru4pEDKVnlsxhnftro21eUdqetmYdvcHcjHocd6EjtFmV8
+	 KwYPzBQseaacgJ3rCWPTOAs4MapSGb4O8sx+L9BOvE1iplb8el/aWnxzvwNWZPcRDS+Of
+	 ZKRUXYHq8vRzsN6m8wiFk8UoQh1B/ti5fY8+GKa9lx6Bxt65vnlo+X284ztXaaqhociDN
+	 RG7cjo7jveltulydq61t+Nm4pHnfWhlcnUfmT6/x7eE+vUmHlujAJIxEW8TnZfw6G2A6V
+	 dW8JUgXRN2m8oZTVbfCARdC0RjrSEEvDv2PzyBZ/YxtNFE46LJa8Ah6KqCpEiUH0lfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795130;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ylzVK1qGSFQz6XqZVwsulGMKhbgjd5Q+6cdKxr9dPOo=;
-	b=MRNB7roiQzMIQ7nOjPn0P+PKVugBLYAJr6GAU6YSf5yVi/Ax7I/7X9IhIxLpnFI0CGQb
-	 uOiLGPRvyq3OHZ7wp86mraOVbI0JdYm6mi+cCiu4Nhcq5aT9p2coasJl/Psk3pL1af+/5
-	 gKRYQ5DmO9AUcfbFV1Vk0G2GpAyDAiMw2GdpkSpUBwH2aNk6FJBFPEkbJNlN+gc1NBZ05
-	 Bie0ZHUE6Z1pQ7Iu0gaaq9+Njmf2qlcsZzbj7MnlP4BhSzi+fmsZmXkKB6aKVQEfmj2J6
-	 7OD5p5RtgEV1srz2qBWbdKWa9YlFd2eQWcFkqVEyHVkIo41lFYNgyULtGsz+KH38csw==
+	bh=dJIEsFZntAtElYiwJHSUWqeByTHMnc5mXA2cQz5Lnaw=;
+	b=Nwb4msDpK5P5NZQAjSKWXSsN154/14BCT2CYWoMdT//1Fhn7bkuGZfqjBzC85si5igie
+	 /YK5jYa6xj9eWjg61YopJJvtxP5Ji64o/CvYE10I2JJZmZcjrzfvaCr1AhaA9I5cktCom
+	 xdoX9iPZaA3Pe8i8nVlIElFNOt5YWOQkSsLugRUbxRn32GkxUDSt9KUIUFB/3N6Q14gIa
+	 Sd9TCoziEirDWaUrb66lbRvfxYOBf6MMAm4O85+NEDeXrssD4F91qPZBjNhWeVitnaGIS
+	 C3t9ban4Uz1J+o19srwpKX04brdHhMqZep/MBXcmubJHyLSrRhV/hSzHDnRk5AS/z6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2CnRsmc0;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VBbHew8K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31098606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65EFD606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2CnRsmc0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E538E1F00A04;
-	Wed,  9 Dec 2026 05:45:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VBbHew8K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C7AD1F0092B;
+	Wed,  9 Dec 2026 05:45:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795129;
-	bh=ylzVK1qGSFQz6XqZVwsulGMKhbgjd5Q+6cdKxr9dPOo=;
+	d=linux-foundation.org; s=korg; t=1796795130;
+	bh=dJIEsFZntAtElYiwJHSUWqeByTHMnc5mXA2cQz5Lnaw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2CnRsmc0XrnKNgRaw/Dm8q7rdekzfKAo9oENPRfodFb/DuL9TcdnpXq6o5LrrOm45
-	 eQBK9/Fp74TTA+cBYbgKnvQSDytwwGTWgf9Ul+akhWSpDJPQ+AwS9SRypWS/vzvcQ7
-	 Yez/Wj+0caSYmgU1qWE6CXnfN43/1ImSdBC5ISOk=
-Date: Tue, 08 Dec 2026 21:45:28 -0800
+	b=VBbHew8KumYLCXGKjuFYwH7e/oRyeFLW777Vta1dqPE1xA0RxL56cCYYCHZrbme/y
+	 fap6O0b167qvHsh903b+95YMSEoUVvcmAy6bTD3seGxnM7+H8cM1KeHLgtvogmFe3f
+	 PLYYvShOKULgG/vKwShpq3j4IXV/w4ClgGv7q7JY=
+Date: Tue, 08 Dec 2026 21:45:29 -0800
 To: mm-commits@vger.kernel.org,zhangbo56@xiaomi.com,richardycc@google.com,
 	minchan@kernel.org,hdanton@sina.com,bgeffon@google.com,baohua@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261025021839.1542805-3-senozhatsky@chromium.org>
-References: <20261025021839.1542805-3-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-remove-debugfs-entry-on-init-failure.patch removed from -mm tree
-Message-Id: <20261209054528.E538E1F00A04@smtp.kernel.org>
+In-Reply-To: <20261025021839.1542805-4-senozhatsky@chromium.org>
+References: <20261025021839.1542805-4-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-reset-writeback-state-in-zram_reset_device.patch removed from -mm tree
+Message-Id: <20261209054530.2C7AD1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,44 +56,64 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: remove debugfs entry on init failure
+     Subject: zram: reset writeback state in zram_reset_device()
 has been removed from the -mm tree.  Its filename was
-     zram-remove-debugfs-entry-on-init-failure.patch
+     zram-reset-writeback-state-in-zram_reset_device.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: remove debugfs entry on init failure
-Date: Sun, 25 Oct 2026 11:18:18 +0900
+Subject: zram: reset writeback state in zram_reset_device()
+Date: Sun, 25 Oct 2026 11:18:19 +0900
 
-Do not leak the debugfs entry when zram_init() fails to register
-the block device.
+Reset all writeback state to its initial defaults on device reset.
+We used to keep writeback related data in zram->stats, which
+zram_reset_device() clears, but commit 1d69a3f8ae77 ("zram: idle
+writeback fixes and cleanup") moved it (along with the newly added
+wb_limit_enable) to struct zram, after which neither of them was
+reset anymore.  wb_batch_size and compressed_wb, which were added
+later, are not reset either.
 
-Link: https://patch.msgid.link/20261025021839.1542805-3-senozhatsky@chromium.org
+The patch is more about just being pedantic.
+
+Link: https://patch.msgid.link/20261025021839.1542805-4-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Brian Geffon <bgeffon@google.com>
 Reviewed-by: Barry Song <baohua@kernel.org>
-Cc: Brian Geffon <bgeffon@google.com>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 Cc: Bo Zhang <zhangbo56@xiaomi.com>
 Cc: Hillf Danton <hdanton@sina.com>
 
- drivers/block/zram/zram_drv.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/block/zram/zram_drv.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/block/zram/zram_drv.c~zram-remove-debugfs-entry-on-init-failure
+--- a/drivers/block/zram/zram_drv.c~zram-reset-writeback-state-in-zram_reset_device
 +++ a/drivers/block/zram/zram_drv.c
-@@ -3297,6 +3297,7 @@ static int __init zram_init(void)
- 	if (zram_major <= 0) {
- 		pr_err("Unable to get major number\n");
- 		class_unregister(&zram_control_class);
-+		zram_debugfs_destroy();
- 		cpuhp_remove_multi_state(CPUHP_ZCOMP_PREPARE);
- 		return -EBUSY;
- 	}
+@@ -694,6 +694,7 @@ static void reset_bdev(struct zram *zram
+ 	zram->disk->fops = &zram_devops;
+ 	kvfree(zram->bitmap);
+ 	zram->bitmap = NULL;
++	zram->nr_pages = 0;
+ }
+ 
+ static ssize_t backing_dev_show(struct device *dev,
+@@ -2881,6 +2882,12 @@ static void zram_reset_device(struct zra
+ 	zram_destroy_comps(zram);
+ 	memset(&zram->stats, 0, sizeof(zram->stats));
+ 	reset_bdev(zram);
++#ifdef CONFIG_ZRAM_WRITEBACK
++	zram->wb_limit_enable = false;
++	zram->bd_wb_limit = 0;
++	zram->wb_batch_size = 32;
++	zram->compressed_wb = false;
++#endif
+ }
+ 
+ static ssize_t disksize_store(struct device *dev, struct device_attribute *attr,
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
