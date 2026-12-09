@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795088;
-	b=o4ZpY9CvZEONz9gWaQ5P2IVSH3+lO8yvtqUxwnvv67sRG8JU/Vs2SvKGazs0+/lnHTJB
-	 12hWZnmbGUe/qfh+lUsMdfO+fGXm/sFBn08Zb/qlOqIie4Ppi9y8tfyFziwwrxFoEZwEu
-	 6E8hHz53EWCAIUiDWO2ZhqI0MXG+UxIo6YRjmqY6PimZr5VKZmL4FyZizH0MxBEIjqYbC
-	 2+5MTK5pjgsIlqViO5PmmBCGuF4g1mfXoQRftri4Zz3pQyn6sRenT9Gv6UnF4HTooAIcf
-	 m+i/x2kRUQSrAdGvfAsVdLxsCtTwlxFpENheUgDNI9bvZGEhB9ObAJye3FzpGepBx6g==
+	t=1796795090;
+	b=YzqxWIuEj4w3hqonDPDdH4mtIyLfOvgWYfQg/qqEpkBamDK0l+mtxG/1Wihb6cd1M0+P
+	 QtdXZ3Ox/UoaC2Bx8ujWoHmO2XD1gJAZqNyAKjPgcRl6LuDjmSOC430Lk2PPzsTT40psy
+	 hIdrzE2c9HTOVOBzJ+dskAlCQUnxyxqYsxoqSIBaHrtB1QydR9j6EBPsZCOLtUWE/IN1I
+	 xpkGOhuboCOEgfasqFIXVrM4KDjsqDfNAXtx5coeO4PpZ3MFI5ENaMLPJPtwCmxCNal2S
+	 YGmSoIro6GpEavNb2Xzt2REZx2+t1YSWSbHiucqnQsFRVjSaGyk4KqVtkjXaxOfV/Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795088;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795090;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=QTXjBioaMuMlilN9CO/sx/X4nqAYM3bY4DUkF16k6O8=;
-	b=n5/iY5ODVSjOGXWF7YPIYQ1+Jf3cdXBDytQd7KftZBzBecUr+18kvqUjNDYcGKYcJmWR
-	 5eRvyltSzAYESFFCjSzEkEU4W662ic9igLtVODm1A4KnkB04os1VnHqD8pEsJLEECa7ME
-	 gXzwdtQSf7rnxy/cNlflZKUnFOlcpVU4GsO57QZjWiHyKQKJLgGhrOisUjW5DSF4f/pt8
-	 zbIT1w6+2bk5CLfS0RiKpySP5TZK/YSnH5pfPo6K2Nb5SZVUAFxtUugXirs+OTxqzMxSx
-	 0U3pe9i6ergSmtBqkCgmblpL2l6h/ZCpq4YW8OKkZiCKCICvDmBOlNf/wgvej+qeSKw==
+	bh=NFT/JaCDlTvPfK5MlMDVIgZzon0tbe1v5R0J+djz0nM=;
+	b=4QfHrTRkAgnA6vyYC/P0rrU2CHav3Jib+FVBaA3aAdighqnvihIj9rRjN9UACaA02++P
+	 v2xYh4dyHbu0NsVDbeVSQD2p1Qg5bZkqvmviM9c/E/XYkNam+5o8sWlRt4+SFVQWuMzGs
+	 RP5hwZC1fp6Glypc3YSmsR1Znpebkjm4NHSjzVPBoXUlgNo7wkjmv/4OyvFn3MMmHRxvf
+	 eGxgn8dPkG0wun8DSd4frJtz7F5qFhX1Afc6zWqupoAA6UdG27yBwcanZQxFm7/feN5hE
+	 Vtwmqj30/7qLh6dMN2NNrWSZvyiWRClLKerqrAVbm+Uejzn02Jc1AlbzBB8GaqwJycQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VmF5CbvZ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=G3xoEhem;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEA0606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE00606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VmF5CbvZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7B3E1F0092B;
-	Wed,  9 Dec 2026 05:44:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=G3xoEhem
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAFFF1F0092B;
+	Wed,  9 Dec 2026 05:44:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795088;
-	bh=QTXjBioaMuMlilN9CO/sx/X4nqAYM3bY4DUkF16k6O8=;
+	d=linux-foundation.org; s=korg; t=1796795090;
+	bh=NFT/JaCDlTvPfK5MlMDVIgZzon0tbe1v5R0J+djz0nM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=VmF5CbvZWBCE8IfuH+xWXoFc0mXfntCpO7SHw6N1ytHaYah4DavzCN6ss2RotbWCJ
-	 +bC8TeUJNMQ42EBUZzo5ve0ZK5yTWxBtIVd/TDPHrfmO5PuOn2YM2u63mlTMpAOe3z
-	 zHjP+oYYGnfdYp0nU1+UIt/vxUxVOfB7fgvzRFT0=
-Date: Tue, 08 Dec 2026 21:44:48 -0800
+	b=G3xoEhem6ThtNYw+JfzexAYlAhjFBaL6/8YCdOuTDm+t+YYv5vo1gozKcn+h7SbE7
+	 BQ4Y5e8p464HWIP7YPlzTjtWUY8MMWmEthnDYQ3G9oyWLQH6grc5fi91AVY/Q2zshV
+	 Ar8Zr47bB6PTdR1oKZEPFGZDbNyGE0uiuqeIf9rM=
+Date: Tue, 08 Dec 2026 21:44:49 -0800
 To: mm-commits@vger.kernel.org,jm5905938@gmail.com,sj@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261106020559.98352-2-sj@kernel.org>
-References: <20261106020559.98352-2-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-core-add-damos_filter_type_age_ms.patch removed from -mm tree
-Message-Id: <20261209054448.A7B3E1F0092B@smtp.kernel.org>
+In-Reply-To: <20261106020559.98352-3-sj@kernel.org>
+References: <20261106020559.98352-3-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch removed from -mm tree
+Message-Id: <20261209054449.DAFFF1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,204 +55,53 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/core: add DAMOS_FILTER_TYPE_AGE_MS
+     Subject: mm/damon/sysfs-schemes: support DAMOS_FILTER_TYPE_AGE_MS
 has been removed from the -mm tree.  Its filename was
-     mm-damon-core-add-damos_filter_type_age_ms.patch
+     mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: add DAMOS_FILTER_TYPE_AGE_MS
-Date: Thu, 05 Nov 2026 18:05:55 -0800
+Subject: mm/damon/sysfs-schemes: support DAMOS_FILTER_TYPE_AGE_MS
+Date: Thu, 05 Nov 2026 18:05:56 -0800
 
-Patch series "mm/damon: introduce age_ms damos core filter type".
+Support use of DAMOS_FILTER_TYPE_AGE_MS via DAMON sysfs ABI.  Add a user
+keyword "age_ms" for configuring a filter of the type using the existing
+filter configuration interface.  Reuse existing 'min' and 'max' sysfs
+files in the filter configuration directory for storing the age range in
+milliseconds.
 
-DAMOS access pattern supports selecting regions to apply a given
-operation to, based on their age (access frequency stability).  The age
-is specified in the aggregation intervals unit.  The aggregation
-interval can be changed by users or intervals auto-tuning features.  If
-the intention is to specify the age in a deterministic way (e.g., 2
-minutes), it should be updated for each aggregation interval update.
-Doing so is cumbersome and challenging, particularly in the interval
-auto-tuning case.
-
-One straightforward solution is extending the DAMOS access pattern for
-specific deterministic time based age specification.  However, DAMOS
-core filter is a better option.  It is playing a similar role in a more
-flexible way.  It can be used for both accepting and rejecting regions
-based on if they matched or unmatched to a given criteria.  Multiple
-filters can also be combined for more flexible and detailed rules.
-
-Extend DAMOS core filter to support milliseconds unit based age
-criteria.
-
-Implement a new DAMOS core filter type, DAMOS_FILTER_TYPE_AGE_MS, in
-core layer and expose to DAMON API, via patch 1.  Add the support of the
-feature on DAMON sysfs ABI with patch 2.  Update the design and usage
-documents to explain the new features with patches 3 and 4,
-respectively.
-
-Reviewer notes (no need to be in git history).
-
-Test
-====
-
-Confirmed the age_ms filter is working using masim [1] and DAMON
-user-space tool [2]'s DAMOS filter-based snapshot feature, like below.
-
-Start masim.
-
-    $ ./masim.py run --config_file ./configs/stairs-500mb.cfg \
-            --quiet --repeat 10 &
-
-Start DAMON for access monitoring.
-
-    $ sudo ./damo start --probe \
-            --probe_prep set_pgidle --probe_filter allow pgidle_unset
-
-Monitoring results without an age_ms filter shows regions of any age.
-
-    $ sudo ./damo report attrs --style idle-time-percentiles
-    # total recency percentiles
-    <percentile> <idle time>
-      0     0 ns  |                    |
-      1     0 ns  |                    |
-     25   100 ms  |                    |
-     50  3.300 s  |****************    |
-     75      4 s  |******************* |
-     99  4.100 s  |********************|
-    100  4.100 s  |********************|
-    memory bw estimate: 66.628 GiB per second
-    total size: 7.797 GiB
-    record DAMON intervals: sample 5 ms, aggr 100 ms
-
-With an age_ms DAMOS filter applied for snapshotting, shows regions of
-given age range.
-
-For [0, 2s range]
-
-    $ sudo ./damo report attrs --style idle-time-percentiles \
-            --snapshot_damos_filter allow age_ms 0 2s
-    # total recency percentiles
-    <percentile> <idle time>
-      0     0 ns  |                    |
-      1     0 ns  |                    |
-     25     0 ns  |                    |
-     50     0 ns  |                    |
-     75   100 ms  |*                   |
-     99   200 ms  |**                  |
-    100  1.600 s  |********************|
-    memory bw estimate: 100.311 GiB per second  df-passed: 0 B per second
-    total size: 7.797 GiB  df-passed 0 B
-    scheme stats
-    tried 0 times (0 B)
-    applied 0 times (0 B)
-    0 B passed filters
-    quota exceeded 0 times
-    0 B
-    tried 0 snapshots (max 0)
-    record DAMON intervals: sample 5 ms, aggr 100 ms
-
-
-This patch (of 4):
-
-There is no way to specify DAMOS target regions with a deterministic
-time based age range.  Extend DAMOS core filter to specify target
-regions with age in milliseconds.  Introduce new damos_filter_type,
-DAMOS_FILTER_TYPE_AGE_MS in DAMON API, and implement support of the type
-in the core layer.
-
-Convert the age in aggregation intervals to milliseconds and use it when
-the filter is evaluated.  Reuse damos_filter->range_{min,max} to save
-the age range.
-
-Link: https://lore.kernel.org/20261106020559.98352-1-sj@kernel.org
-Link: https://patch.msgid.link/20261106020559.98352-2-sj@kernel.org
-Link: https://github.com/sjp38/masim [1]
-Link: https://github.com/damonitor/damo [2]
+Link: https://patch.msgid.link/20261106020559.98352-3-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
- include/linux/damon.h |   16 ++++++++++------
- mm/damon/core.c       |   10 +++++++++-
- 2 files changed, 19 insertions(+), 7 deletions(-)
+ mm/damon/sysfs-schemes.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/include/linux/damon.h~mm-damon-core-add-damos_filter_type_age_ms
-+++ a/include/linux/damon.h
-@@ -394,13 +394,16 @@ struct damos_stat {
-  * @DAMOS_FILTER_TYPE_ADDR:	Address range.
-  * @DAMOS_FILTER_TYPE_TARGET:	Data Access Monitoring target.
-  * @DAMOS_FILTER_TYPE_PROBE_HITS_WSUM:	probe_hits weighted sum range.
-+ * @DAMOS_FILTER_TYPE_AGE_MS:	Region age range in milliseconds.
-  *
-- * All types except &DAMOS_FILTER_TYPE_ADDR, &DAMOS_FILTER_TYPE_TARGET and
-- * &DAMOS_FILTER_TYPE_PROBE_HITS_WSUM are handled by the underlying &struct
-- * damon_operations as a part of scheme action trying, and therefore accounted
-- * as 'tried'.  In contrast, &DAMOS_FILTER_TYPE_ADDR, &DAMOS_FILTER_TYPE_TARGET
-- * and &DAMOS_FILTER_TYPE_PROBE_HITS_WSUM filters are handled by the core layer
-- * before trying of the action, and therefore not accounted as 'tried'.
-+ * All types except &DAMOS_FILTER_TYPE_ADDR, &DAMOS_FILTER_TYPE_TARGET,
-+ * &DAMOS_FILTER_TYPE_PROBE_HITS_WSUM and &DAMOS_FILTER_TYPE_AGE_MS are handled
-+ * by the underlying &struct damon_operations as a part of scheme action
-+ * trying, and therefore accounted as 'tried'.  In contrast,
-+ * &DAMOS_FILTER_TYPE_ADDR, &DAMOS_FILTER_TYPE_TARGET,
-+ * &DAMOS_FILTER_TYPE_PROBE_HITS_WSUM and &DAMOS_FILTER_TYPE_AGE_MS filters are
-+ * handled by the core layer before trying of the action, and therefore not
-+ * accounted as 'tried'.
-  *
-  * Support for the operations-handled filters depends on the running
-  * &struct damon_operations.
-@@ -415,6 +418,7 @@ enum damos_filter_type {
- 	DAMOS_FILTER_TYPE_ADDR,
- 	DAMOS_FILTER_TYPE_TARGET,
- 	DAMOS_FILTER_TYPE_PROBE_HITS_WSUM,
-+	DAMOS_FILTER_TYPE_AGE_MS,
+--- a/mm/damon/sysfs-schemes.c~mm-damon-sysfs-schemes-support-damos_filter_type_age_ms
++++ a/mm/damon/sysfs-schemes.c
+@@ -593,6 +593,10 @@ damos_sysfs_filter_type_names[] = {
+ 		.type = DAMOS_FILTER_TYPE_PROBE_HITS_WSUM,
+ 		.name = "probe_hits_wsum",
+ 	},
++	{
++		.type = DAMOS_FILTER_TYPE_AGE_MS,
++		.name = "age_ms",
++	},
  };
  
- /**
---- a/mm/damon/core.c~mm-damon-core-add-damos_filter_type_age_ms
-+++ a/mm/damon/core.c
-@@ -660,6 +660,7 @@ bool damos_filter_for_ops(enum damos_fil
- 	case DAMOS_FILTER_TYPE_ADDR:
- 	case DAMOS_FILTER_TYPE_TARGET:
- 	case DAMOS_FILTER_TYPE_PROBE_HITS_WSUM:
-+	case DAMOS_FILTER_TYPE_AGE_MS:
- 		return false;
- 	default:
- 		break;
-@@ -1337,6 +1338,7 @@ static int damos_commit_filter_arg(
- 		dst->sz_range = src->sz_range;
- 		break;
- 	case DAMOS_FILTER_TYPE_PROBE_HITS_WSUM:
-+	case DAMOS_FILTER_TYPE_AGE_MS:
- 		if (src->range_max < src->range_min)
- 			return -EINVAL;
- 		dst->range_min = src->range_min;
-@@ -2555,7 +2557,7 @@ static bool damos_filter_match(struct da
- 	bool matched = false;
- 	struct damon_target *ti;
- 	int target_idx = 0;
--	unsigned long start, end, wsum;
-+	unsigned long start, end, wsum, age_ms;
- 
- 	*err = 0;
- 	switch (filter->type) {
-@@ -2597,6 +2599,12 @@ static bool damos_filter_match(struct da
- 		matched = filter->range_min <= wsum &&
- 			wsum <= filter->range_max;
- 		break;
-+	case DAMOS_FILTER_TYPE_AGE_MS:
-+		age_ms = div_u64((u64)r->age * ctx->attrs.aggr_interval,
-+				USEC_PER_MSEC);
-+		matched = filter->range_min <= age_ms &&
-+			age_ms <= filter->range_max;
-+		break;
- 	default:
- 		return false;
- 	}
+ static ssize_t type_show(struct kobject *kobj,
+@@ -2875,6 +2879,7 @@ static int damon_sysfs_add_scheme_filter
+ 			filter->sz_range.max = sysfs_filter->range_max;
+ 			break;
+ 		case DAMOS_FILTER_TYPE_PROBE_HITS_WSUM:
++		case DAMOS_FILTER_TYPE_AGE_MS:
+ 			filter->range_min = sysfs_filter->range_min;
+ 			filter->range_max = sysfs_filter->range_max;
+ 			break;
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
