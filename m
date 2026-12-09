@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795161;
-	b=WnAJE1L+UZFj5C81EelXfocSeKGOJTV+WuHvAgd5u6oQFuS3X6leHot6MnaA0cPKSD0w
-	 t6nj96KyZDXAK3PXLbl8BDRvrGk6UcYADb3OZAM8mCfbOjNU0RcFgKVwLe+gBpjytMY2U
-	 x5ldH0/aJpnVOkvL/gfywXR/uBPfd7Ou0WeSj9AJ4hQWU0oruDSAf0o3eqGNbbrhVgRwy
-	 DcoBF+jgKQU1kSWUDSfMSR4g39ocF88CegET5rsaT75vXKd7Lg8RYm5OxE2hiuhg2O9Kw
-	 69iwe1W7dHRstDYQXjye6875JWjFxlgpVEtoVCoKzm0D+day4ofPnVDEBGrSyNR8Buw==
+	t=1796795163;
+	b=GohoIzxhaffjCwnR8TFeFCZenlHkrzx8TGa5PGZ80rpqmH8x4Nb9OtFVMkslkKhramuH
+	 Kc2pRDyAyKIH6Ki4y49rcfG26DEGV8eZT6XOMh62Ev+QLnmoKukkZqK9ujwD9iIpWTFUh
+	 YJt4YUYkbTBHK9HtMjnEqC4kWGw6VI/6urCFXRmHAVkwSpOgOmsBMPFvdwkCt50ZnLcfI
+	 4ctA56txhB4a7K1liBunhIsoXBGoGkG9vlxH9W74k1sL/vES9VWlwmu0vMyaT1m/e5xGV
+	 wbqW+KFSdh8zi/sdnKlhHkqy6dqR8g4yXh6xnENBzcGonvGh/Q3ZWZ4Kxc++SsVKp4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795163;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ssco/wZYga9Tl5fUGp1tI2Q146bz+3YFUVdrm1ZAlp4=;
-	b=oRPZ0IKSSus4gA95QOwjziljoNDzj2iAgsZzmRJZqzb7RTRJwlUBJh9eVmC2sj0qZIR/
-	 EkyX4nR7qhws/K18J0zwdtAE3iZwHQNWhsk0EeVbRP4OHLsbKdrQE7dDGGoVk16kFZbJW
-	 oTB+pj8z2uDEil6DWougo8KyDiKh0FcLYuSU5FfvHX/PXImRam2H5nVs8hPXrD2ugpgz7
-	 Sg53U2eDXbEggL8/R2FTuL8azea0W8nxkLsI5M03fm4Emia0NF36FvtxpbWcAL4AYWjh3
-	 2wGuE72Zo7th4aZHi1R7kj2XgTPhVCjhoHRsxD0wHJo5SOSD2JA9A6HrlUQ00j2SpKw==
+	bh=qsUVDdnR13wMiAjQcHfYxzhvoMNlkjaP4mIgwH0QSYg=;
+	b=DVxd0UmIEQzg6zPIuh908zdy/B3atK70a3pDTi85U2NbGUy362XHJIcHDothH3EstkLl
+	 /bF7e3mZDbyHWEh9dHitu+QafMyRaCTlxPrt1nY5zCI676JuN96SKFX3hFCQpuN4V0thp
+	 GICWy7R1dkHDozbU4zG2TytTXnx5X54j0dufgMWZyya72xNzmKouU9IuXQioJZdAQmhmF
+	 pvm478HY5PwJv5bpQpehm+i0BPgxc9F/j4oGZqGvglJvWbmHx+mgEW8GymtUzV4Lr1OlZ
+	 XedW6w5YrEvHU0YCcAVXwQPhpsZ8stASKGbD7bnjkx2C2Y+pTlkpnN+m917uZR8B3wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NweBIUd2;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=q9HCJSTR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13F6606A32F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF0B606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:46:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NweBIUd2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90DF71F0092B;
-	Wed,  9 Dec 2026 05:46:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=q9HCJSTR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9FE01F0092B;
+	Wed,  9 Dec 2026 05:46:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795161;
-	bh=ssco/wZYga9Tl5fUGp1tI2Q146bz+3YFUVdrm1ZAlp4=;
+	d=linux-foundation.org; s=korg; t=1796795162;
+	bh=qsUVDdnR13wMiAjQcHfYxzhvoMNlkjaP4mIgwH0QSYg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=NweBIUd2jH+GVB4l//FW2qfJdZlUxs3sDDXLmvQpa5rjbJhZuOcMME+7luFhJvMZO
-	 cJtTTDYmZICOhrWVl5LKxJLCXT4RKQy271pDXLe7HovRXqi9H8afVUOLbAI9CqTiec
-	 ipbzgdPsat1xAn5rodR1MuHO7d6qFxEGWHe7E7x8=
-Date: Tue, 08 Dec 2026 21:46:01 -0800
-To: mm-commits@vger.kernel.org,zhen.ni@easystack.cn,zenghui.yu@linux.dev,
-	sj@kernel.org,ljs@kernel.org,sarthak.sharma@arm.com,akpm@linux-foundation.org
+	b=q9HCJSTRImq7QcSBdZSj3Y58FjRNckKZ7/qWbg6B+wigdWzXd+8g3H8Htak/umM30
+	 1W/rBLA5D9bixlaNgnSOe1nicl69R8A4o7x4C58vv5pHOMy2Wn2jVEPnTwdJHypWOg
+	 NEm38hBr1/TrrrZMnV6dQb9s/otypxO2eN8Jk17E=
+Date: Tue, 08 Dec 2026 21:46:02 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,manuelebnerli@mailbox.org,
+	jm5905938@gmail.com,lienze@kylinos.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261109110139.216653-1-sarthak.sharma@arm.com>
-References: <20261109110139.216653-1-sarthak.sharma@arm.com>
-Subject: [merged mm-stable] tools-mm-add-page_owner_filter-to-gitignore.patch removed from -mm tree
-Message-Id: <20261209054601.90DF71F0092B@smtp.kernel.org>
+In-Reply-To: <20261110010558.104905-2-sj@kernel.org>
+References: <20261110010558.104905-2-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-core-use-list_nextprev_entry-in-damon_nextprev_region.patch removed from -mm tree
+Message-Id: <20261209054602.B9FE01F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,43 +55,68 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: tools/mm: add page_owner_filter to .gitignore
+     Subject: mm/damon/core: use list_{next,prev}_entry() in damon_{next,prev}_region()
 has been removed from the -mm tree.  Its filename was
-     tools-mm-add-page_owner_filter-to-gitignore.patch
+     mm-damon-core-use-list_nextprev_entry-in-damon_nextprev_region.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Sarthak Sharma <sarthak.sharma@arm.com>
-Subject: tools/mm: add page_owner_filter to .gitignore
-Date: Mon,  9 Nov 2026 16:31:39 +0530
+From: Enze Li <lienze@kylinos.cn>
+Subject: mm/damon/core: use list_{next,prev}_entry() in damon_{next,prev}_region()
+Date: Mon, 09 Nov 2026 17:05:56 -0800
 
-Add the missing page_owner_filter to .gitignore in tools/mm.
+Patch series "mm/damon: cleanup region iterator and damon_reclaim user
+doc".
 
-Link: https://patch.msgid.link/20261109110139.216653-1-sarthak.sharma@arm.com
-Signed-off-by: Sarthak Sharma <sarthak.sharma@arm.com>
+Two simple cleanups.  Use dedicated next/prev list entry accessors in
+damon_{next,prev}_region() for code maintainability (patch 1, Enze Li). 
+Fix typos, grammars and improve overall readability of DAMON_RECLAIM user
+document (patch 2, Manuel Ebner).
+
+
+This patch (of 2):
+
+damon_next_region() and damon_prev_region() manually do container_of()
+type casting to fetch the next and previous region from the linked
+list.  Use the dedicated list.h helpers, list_next_entry() and
+list_prev_entry(), as damon_first_region() and damon_last_region() do.
+
+Link: https://lore.kernel.org/20261110010558.104905-1-sj@kernel.org
+Link: https://patch.msgid.link/20261110010558.104905-2-sj@kernel.org
+Signed-off-by: Enze Li <lienze@kylinos.cn>
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: SJ Park <sj@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
-Cc: Zhen Ni <zhen.ni@easystack.cn>
+Cc: Manuel Ebner <manuelebnerli@mailbox.org>
+Cc: Aveline Noir <jm5905938@gmail.com>
 
- tools/mm/.gitignore |    1 +
- 1 file changed, 1 insertion(+)
+ include/linux/damon.h |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/tools/mm/.gitignore~tools-mm-add-page_owner_filter-to-gitignore
-+++ a/tools/mm/.gitignore
-@@ -2,6 +2,7 @@
- slabinfo
- page-types
- page_owner_sort
-+page_owner_filter
- thp_swap_allocator_test
- gup_bench
- memory-failure/hwpoison-panic
+--- a/include/linux/damon.h~mm-damon-core-use-list_nextprev_entry-in-damon_nextprev_region
++++ a/include/linux/damon.h
+@@ -992,12 +992,12 @@ static inline unsigned long damon_rand(s
+ 
+ static inline struct damon_region *damon_next_region(struct damon_region *r)
+ {
+-	return container_of(r->list.next, struct damon_region, list);
++	return list_next_entry(r, list);
+ }
+ 
+ static inline struct damon_region *damon_prev_region(struct damon_region *r)
+ {
+-	return container_of(r->list.prev, struct damon_region, list);
++	return list_prev_entry(r, list);
+ }
+ 
+ static inline struct damon_region *damon_last_region(struct damon_target *t)
 _
 
-Patches currently in -mm which might be from sarthak.sharma@arm.com are
+Patches currently in -mm which might be from lienze@kylinos.cn are
 
+docs-mm-damon-design-replace-same-to-with-same-as.patch
+selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
+mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch
 
