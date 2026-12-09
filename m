@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795078;
-	b=1Y8K83yp5u0coez2bIxX4pBU6OPaWFnV9C3rIv87wxy6g1ZwxVJjyQO6xiDGqYSOxrRr
-	 0CrTojtr5hSqRXZTeqIOnsgrdeOCkbP94+FFj/5kvwcVF9IQxzbIE73hoDESFchInKS5p
-	 M2q1vZkEf/CbIdHpNjh113wnQevkQaZBndOahVroCq2gMrd2YOsO4P563G2tM5ImGzTSq
-	 MD3ESh9cjhFOfB+9qN8eAjEoUgfhGGoKwxprRyoedWPgru41YX2SjFSp9ZD2YcsTJUj/Y
-	 nR6cfKsSCqzgXjkfHoUKj48NJZK4ccO8+NRvfzSq5YbxqQzThxb7AHTgTYDEiWzjzkA==
+	t=1796795080;
+	b=kDFX7Ol3QipnwqlZMxW3+366/SfPFNSbUOYKpdxt/tLWEa+Q9hSVKnwll7rhPIUnuXcg
+	 ipL923pgOP3oUUN7X0bJbNUOX0N38EKUb95hkzOw2ZDZSHIgGxbV7wpJRR2tRYK7muZtg
+	 Zo838uytO9V7nhyXZfaR5fLTQ8hZZ9HVoDC1uy6fBLXRMhnpLpxWt34zonYHIIoTNe6OM
+	 CzryyiUZaJf+uuHvQ/RfsJEMUyCi0+bWdCzhqxWLmMaIBPD7Z+yxoyIFMmrNiIP83c39h
+	 rRky8EanBr2VF9rOzvy1GYuUHjsmmfFNg2tGh10zBgGsFqHWaB6uFpq9jP6FpdtsW5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795080;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=MWgWeUSpRmxdvxdSzAme89axa7neJ+DLoNT6d4R3pk4=;
-	b=fIkSSKnrh15dw5XOzOOS/De5r2T+vqMq1VsvlmzHSNSXvGLcqRU7wIk1sJnDX9LkI39Q
-	 9EbjxfFIEdJN24xZTFkV5XZV5vSsgljIU/NMg8cEWbmC+4uATuB/QS94j2qCd0RhHtF2S
-	 dZTSgY6S2b8Ft09u8IhJFx3VSTClISgQofpz/1Rc1JJFYxXEA9PIIDUs949HzEFW14aB+
-	 XL8ax6pDJPm8UxXbh6nWxpmVWR2Ih1eQPGJg7s0SUFT2mF0ww8yN00gHXQd3dC6Ska4v4
-	 jIkaVRE9tXz5LbIVh9bHpEV1czkJ/94pNuYJv6/pYICJIwToVvrVKjDzRp+euJzbn2A==
+	bh=4Am5QoSijo4CL2r35/WsiU2gOa5pNAgXnqccF1+EEFw=;
+	b=EO2IYFsvAH/TF5c7S5sJDUOUoI9CNPiBw3t1YRr3bUZfMQLDmn0WsrqzBMVJTEEm/faw
+	 +xhgaQSziEQ8eVIJ3GG/q6xICZbrX7FomQjiVGuHRbWKNvpueC3SO2m6qnlmcS135bNXh
+	 ThYI9Rr9SpVyi4K+HBgXbbanAncqh4Nye4MoQAN5tjQiO3xJZ5wtF5vtgKOJw2sG4z0zt
+	 eX2prtxbZRpLQrAeHVk8F2e+zAaM74Cj4hWY8bJE9EjpXjjbr3ixfgCZ4Spgklz47YQs4
+	 BlwgHQXdDp+YtHayN5M7NkxTobkoXGHQG9yn/a8aldmwTx/GuekrbJ79+w6fywdyvLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0ul5HfBo;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TuBfOunW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB43B606A333
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA097606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0ul5HfBo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96E3F1F00936;
-	Wed,  9 Dec 2026 05:44:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TuBfOunW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A5D1F0092B;
+	Wed,  9 Dec 2026 05:44:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795078;
-	bh=MWgWeUSpRmxdvxdSzAme89axa7neJ+DLoNT6d4R3pk4=;
+	d=linux-foundation.org; s=korg; t=1796795080;
+	bh=4Am5QoSijo4CL2r35/WsiU2gOa5pNAgXnqccF1+EEFw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=0ul5HfBo1RuRXAyuNfcq8TO7kUs/vjUsExiLsNMPuAjPWpx03F/QsBIvQj0vdxC6n
-	 b/jn0ZfyItwQHx1CjHWtnBXS6G4BDZbvWGvTQFZuZeswe5qXfFGPdQU6pxQbflGsBw
-	 5TLEqwrtrZ2KhXgM4xvIZTkY1Dn0yaAIG4e1dT80=
-Date: Tue, 08 Dec 2026 21:44:38 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	shuah@kernel.org,rppt@kernel.org,peterx@redhat.com,mhocko@suse.com,
-	ljs@kernel.org,liam@infradead.org,kas@kernel.org,david@kernel.org,
-	aarcange@redhat.com,donggeunyoo.kernel@gmail.com,akpm@linux-foundation.org
+	b=TuBfOunWv3Bs2+RZ0LQlYaHZbL+hJr4ZLgcAlwDIR3A6uWWqLXDWz0X2h2OXhCJzz
+	 ae+FldUt3qO3nmpYU++z1IhqbjVvn4caXNEZV1bEmfP9OsaoxoRJabGtw0ICv/TpiK
+	 vUcNYjTnX6B9J6DU1n47hd8JpJyVWbVCU30vKXEM=
+Date: Tue, 08 Dec 2026 21:44:39 -0800
+To: mm-commits@vger.kernel.org,yosry@kernel.org,sj@kernel.org,
+	shivankg@amd.com,nphamcs@gmail.com,hannes@cmpxchg.org,
+	chengming.zhou@linux.dev,suseendranb@google.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261003103030.63380-3-donggeunyoo.kernel@gmail.com>
-References: <20261003103030.63380-3-donggeunyoo.kernel@gmail.com>
-Subject: [merged mm-stable] selftests-mm-add-tests-for-uffdio_move-of-a-uffd-protected-swap-entry.patch removed from -mm tree
-Message-Id: <20261209054438.96E3F1F00936@smtp.kernel.org>
+In-Reply-To: <20261022232734.496064-1-suseendranb@google.com>
+References: <20261022232734.496064-1-suseendranb@google.com>
+Subject: [merged mm-stable] mm-zswap-validate-dlen-and-normalize-comp_ret-on-compression-success.patch removed from -mm tree
+Message-Id: <20261209054440.36A5D1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,143 +56,78 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: add tests for UFFDIO_MOVE of a uffd-protected swap entry
+     Subject: mm/zswap: validate dlen and normalize comp_ret on compression success
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-add-tests-for-uffdio_move-of-a-uffd-protected-swap-entry.patch
+     mm-zswap-validate-dlen-and-normalize-comp_ret-on-compression-success.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
-Subject: selftests/mm: add tests for UFFDIO_MOVE of a uffd-protected swap entry
-Date: Sat,  3 Oct 2026 19:30:30 +0900
+From: Suseendran Bhaskaran <suseendranb@google.com>
+Subject: mm/zswap: validate dlen and normalize comp_ret on compression success
+Date: Thu, 22 Oct 2026 23:27:33 +0000
 
-Move a swapped-out page out of a write-protected or RWP-protected area into
-a destination registered for missing faults only, and read pagemap bit 57
-at the destination.  The destination was never protected, so the bit must
-be clear.
+In zswap_compress(), dlen is only meaningful when compression succeeds
+(!comp_ret), as compressors do not consistently set req->dlen on error
+(e.g. zstd, 842, and qat set dlen = 0; lz4, lz4hc, lzo, lzo-rle,
+deflate, and iaa leave dlen at PAGE_SIZE; hisi_zip sets dlen to the
+hardware-reported produced bytes).
 
-Link: https://patch.msgid.link/20261003103030.63380-3-donggeunyoo.kernel@gmail.com
-Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+When !comp_ret and dlen == PAGE_SIZE with zswap writeback disabled,
+zswap_compress() sets comp_ret to -EINVAL instead of -ENOSPC,
+miscounting the page under reject_compress_fail instead of
+reject_compress_poor.
+
+When !comp_ret, set comp_ret = -ENOSPC if dlen == PAGE_SIZE, or
+comp_ret = -EINVAL if WARN_ON_ONCE(!dlen || dlen > PAGE_SIZE). This
+allows simplifying the failure check to 'if (comp_ret)' and dropping
+the ternary assignment in the writeback-disabled path.
+
+Link: https://patch.msgid.link/20261022232734.496064-1-suseendranb@google.com
+Fixes: dca4437a5861 ("mm/zswap: store <PAGE_SIZE compression failed page as-is")
+Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Andrea Arcangeli <aarcange@redhat.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Kiryl Shutsemau <kas@kernel.org>
+Acked-by: Yosry Ahmed <yosry@kernel.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Cc: "Garg, Shivank" <shivankg@amd.com>
 
- tools/testing/selftests/mm/uffd-unit-tests.c |   84 +++++++++++++++++
- 1 file changed, 84 insertions(+)
+ mm/zswap.c |    9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
---- a/tools/testing/selftests/mm/uffd-unit-tests.c~selftests-mm-add-tests-for-uffdio_move-of-a-uffd-protected-swap-entry
-+++ a/tools/testing/selftests/mm/uffd-unit-tests.c
-@@ -2140,6 +2140,75 @@ static void uffd_move_pmd_split_test(uff
- 			      uffd_move_pmd_handle_fault);
- }
+--- a/mm/zswap.c~mm-zswap-validate-dlen-and-normalize-comp_ret-on-compression-success
++++ a/mm/zswap.c
+@@ -921,6 +921,12 @@ static bool zswap_compress(struct folio
+ 	comp_ret = crypto_wait_req(crypto_acomp_compress(comp_ctx->areq.req),
+ 				   &comp_ctx->areq.wait);
+ 	dlen = comp_ctx->areq.req->dlen;
++	if (!comp_ret) {
++		if (dlen == PAGE_SIZE)
++			comp_ret = -ENOSPC;
++		else if (WARN_ON_ONCE(!dlen || dlen > PAGE_SIZE))
++			comp_ret = -EINVAL;
++	}
  
-+/*
-+ * Moving a swapped-out page out of a write-protected or RWP-protected area
-+ * must not carry the uffd bit into a destination registered for missing
-+ * faults only: such a bit is never cleared afterwards, so pagemap keeps
-+ * reporting the page as uffd-tracked.
-+ *
-+ * Needs a swap device; skipped if MADV_PAGEOUT cannot evict the page.
-+ */
-+static void uffd_move_swap_test_common(uffd_global_test_opts_t *gopts,
-+				       bool rwp)
-+{
-+	unsigned long page_size = gopts->page_size;
-+	struct uffdio_move move = {
-+		.dst = (unsigned long)gopts->area_dst,
-+		.src = (unsigned long)gopts->area_src,
-+		.len = page_size,
-+	};
-+	int pagemap_fd = pagemap_open();
-+
-+	if (rwp) {
-+		if (uffd_register_rwp(gopts->uffd, gopts->area_src, page_size))
-+			err("register src failure");
-+		rwprotect_range(gopts->uffd, (unsigned long)gopts->area_src,
-+				page_size, true);
-+	} else {
-+		if (uffd_register(gopts->uffd, gopts->area_src, page_size,
-+				  false, true, false))
-+			err("register src failure");
-+		wp_range(gopts->uffd, (unsigned long)gopts->area_src,
-+			 page_size, true);
-+	}
-+	if (uffd_register(gopts->uffd, gopts->area_dst, page_size,
-+			  true, false, false))
-+		err("register dst failure");
-+
-+	if (madvise(gopts->area_src, page_size, MADV_PAGEOUT))
-+		err("MADV_PAGEOUT");
-+	if (!pagemap_is_swapped(pagemap_fd, gopts->area_src)) {
-+		uffd_test_skip("MADV_PAGEOUT did not swap the page; is swap enabled?");
-+		goto out;
-+	}
-+
-+	if (ioctl(gopts->uffd, UFFDIO_MOVE, &move)) {
-+		uffd_test_fail("UFFDIO_MOVE failed: %s", strerror(errno));
-+		goto out;
-+	}
-+
-+	if (pagemap_get_entry(pagemap_fd, gopts->area_dst) & PM_UFFD_WP)
-+		uffd_test_fail("uffd bit moved into an area registered for missing faults only");
-+	else
-+		uffd_test_pass();
-+out:
-+	close(pagemap_fd);
-+	uffd_unregister(gopts->uffd, gopts->area_src, page_size);
-+	uffd_unregister(gopts->uffd, gopts->area_dst, page_size);
-+}
-+
-+static void uffd_move_swap_wp_test(uffd_global_test_opts_t *gopts,
-+				   uffd_test_args_t *targs)
-+{
-+	uffd_move_swap_test_common(gopts, false);
-+}
-+
-+static void uffd_move_swap_rwp_test(uffd_global_test_opts_t *gopts,
-+				    uffd_test_args_t *targs)
-+{
-+	uffd_move_swap_test_common(gopts, true);
-+}
-+
- static bool
- uffdio_verify_results(const char *name, int ret, int error, long result)
- {
-@@ -2463,6 +2532,21 @@ uffd_test_case_t uffd_tests[] = {
- 		.test_case_ops = &uffd_move_test_pmd_case_ops,
- 	},
- 	{
-+		.name = "move-swap-wp",
-+		.uffd_fn = uffd_move_swap_wp_test,
-+		.mem_targets = MEM_ANON,
-+		.uffd_feature_required = UFFD_FEATURE_MOVE |
-+		UFFD_FEATURE_PAGEFAULT_FLAG_WP,
-+		.test_case_ops = &uffd_move_test_case_ops,
-+	},
-+	{
-+		.name = "move-swap-rwp",
-+		.uffd_fn = uffd_move_swap_rwp_test,
-+		.mem_targets = MEM_ANON,
-+		.uffd_feature_required = UFFD_FEATURE_MOVE | UFFD_FEATURE_RWP,
-+		.test_case_ops = &uffd_move_test_case_ops,
-+	},
-+	{
- 		.name = "wp-fork",
- 		.uffd_fn = uffd_wp_fork_test,
- 		.mem_targets = MEM_ALL,
+ 	/*
+ 	 * If a page cannot be compressed into a size smaller than PAGE_SIZE,
+@@ -929,11 +935,10 @@ static bool zswap_compress(struct folio
+ 	 * only adds metadata overhead.  swap_writeout() will put the page back
+ 	 * to the active LRU list in the case.
+ 	 */
+-	if (comp_ret || !dlen || dlen >= PAGE_SIZE) {
++	if (comp_ret) {
+ 		rcu_read_lock();
+ 		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
+ 			rcu_read_unlock();
+-			comp_ret = comp_ret ? comp_ret : -EINVAL;
+ 			goto unlock;
+ 		}
+ 		rcu_read_unlock();
 _
 
-Patches currently in -mm which might be from donggeunyoo.kernel@gmail.com are
+Patches currently in -mm which might be from suseendranb@google.com are
 
 
