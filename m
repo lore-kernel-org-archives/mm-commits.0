@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796794918;
-	b=nP9Y1fAJb9LBeYwDJv1q0N3BhU6/P8MK7TIuptl4j0O2Tgd6o7RFvm9NWee978EBOh9s
-	 YfoYXrknCbsygsX2lsjoQaybJ1s3Z00Yd56tYiQ9lgQNkYNoxD5Q1IjYuVCRsPbXR0vct
-	 Mb5QdQd0nD31UQeujHXYwoPC/55QuBrRzk9mGK8WoZqGTQRVfw7KA/7d4Qs32bLSGl+3u
-	 tMaHAeNeginY/6pMIBHb1o/pssJnty6Pr9UYkOWFo9yjyVdaKTveOFZ25z4UKnPNtATLn
-	 mdFEOsREiFLmd8IrFhG+0d7luD0YC9+YJ+ZqzZlXLTPLzDqkNdFPCN5W1GQuINx73EA==
+	b=rhiQIVxmgy+bAnzSLwtUlklXOgjRnZ7HUssbcgDjYpPrbD9O0/v8fd7A2yesdNKDrLT0
+	 wxc876fzHQunipEcLoqIyPzxsYoj9PzXxSFT72iZmCtcefLltbAo4TX7HgoCy90o/uPPO
+	 bzRLBb1OTAxAXvfhQjqSxsIT+NeA+vDAQycnxwhvo6POuwv/eIJGRPM6wLUfBxmT3aoEd
+	 PfHFQVdYnPAjlVgQw6WMnMaPjCLXsDHH0BSBGY0+xCrGNpoFm2CyneGE6uBmRXpi3v5SD
+	 gvgaLxpvH8k1hB34buyNg0ad1IR/isCiF1Q9sQkWo5VFw7YZ/2HaCf0Xe1qhJiDRSjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796794918;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=wMXuraOpRYKV9+Zm8hcnv7EwgpLXjvQUfZwQqsFHKAc=;
-	b=iIwS3wItD+j2G+sy12EXPj+JEHd5qZJ/8pbhz3sLyJKm47MP4WwFR2obz84XvOhezaNo
-	 kdClSYQruvotGMRG2rUzibK01td2YOw5KJUr0m7Ztq/LeLy2XpDV2dzBIjw3i41/Cv/yo
-	 Hu2t6qvcOBX2zy2f0qQRHC3FK0MQ8Gz/DMGIXYknjAU2rvA9ZyPOiTvnptCGUq7e7Kqpu
-	 cM2FlMd6cIyGIkliOm6cmXhetF04HW94XObfRK2XGkpV6mir07cnD3MMUX/GOrXesSSX4
-	 aROEbjS1VcCg+14kB1NSwnp67kwKvrAAToELXtwE9MCl4Qbw0fcFW2grtMEVVs3w+EA==
+	bh=NmCV0KILcLJhJ5zSoRAEptavoAUGp9Ns2IQHmTb/+zg=;
+	b=nigxbDZ+Fq0DHOt6q8Aldj+eybJdUld0owurJ7VNaH5qWJ4FaopNa9rbzHeJ8RE4eY/C
+	 Y5wTkutx485/hyjmddC6MX1mlbbBFHQMJA4t2kmuHHgTly9+dreWmm4xHrFQHnaKFtACk
+	 5s60mTyIApSeukSIU7qbIGbwzGoZmnONCTyNojtivIm5XFHUjQZSRCY92vvv3Uw519J/m
+	 wyzDfuMdQ0qqsJpKyQoOeOxKucLcx8WQySzv4asKA6O+vM5wKIkuFqsUoreJhi8RciWgO
+	 Xcts8toVw2GSWEj3xIkJLm+uM2lafxomyMIJLJazY84IXxBrevc19+Fk5Xb43ChLOzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=A1HOlzYb;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="im4x/J/D";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F4F606A32F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:41:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC417606A32F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:41:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=A1HOlzYb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 601151F0092B;
-	Wed,  9 Dec 2026 05:41:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=im4x/J/D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7AE81F0092B;
+	Wed,  9 Dec 2026 05:41:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794917;
-	bh=wMXuraOpRYKV9+Zm8hcnv7EwgpLXjvQUfZwQqsFHKAc=;
+	d=linux-foundation.org; s=korg; t=1796794918;
+	bh=NmCV0KILcLJhJ5zSoRAEptavoAUGp9Ns2IQHmTb/+zg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=A1HOlzYbhXxlrY+5Fmb5V4bor9BwW/uaP7OhMoczhvYIQ6hN4x7KY6e+7wwlIg8UB
-	 hvxaseJt1+D+WBwFNDtrFY9UUp/B2WwXErR9iXQEPxTpWsl4hwyxwbgVQZY37HkMF0
-	 3pIQjpY4Ov4bCrnrcGnC4Ujxi6AYungM9ZTvgdoU=
-Date: Tue, 08 Dec 2026 21:41:56 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
-	surenb@google.com,shuah@kernel.org,rppt@kernel.org,mhocko@suse.com,
-	ljs@kernel.org,liam@infradead.org,david@kernel.org,azpijr@gmail.com,
-	odys.yuan@gmail.com,akpm@linux-foundation.org
+	b=im4x/J/DMlt2RrtZMTDhk0vSbTgtdr5nzm+sEMBLEiufkuib0TI+5eVXFUyyLj45q
+	 d6bHXqLmV7dIkoArF7s/raFfdVhHB0bcUoDfK2hUOTTYxu+zgmiWj0x4ZsX0ghscID
+	 AO4sip07Q2ypV1OKR9UuNUJ1Mp6hqUC1jll3lYnw=
+Date: Tue, 08 Dec 2026 21:41:58 -0800
+To: mm-commits@vger.kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
+	hannes@cmpxchg.org,kuniyu@google.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261029-bug-selftests-mm-run-vmtests-xfs-modprobe-v3-2-16ad772850ee@gmail.com>
-References: <20261029-bug-selftests-mm-run-vmtests-xfs-modprobe-v3-2-16ad772850ee@gmail.com>
-Subject: [merged mm-stable] selftests-mm-load-xfs-before-checking-for-it-in-run_vmtestssh.patch removed from -mm tree
-Message-Id: <20261209054157.601151F0092B@smtp.kernel.org>
+In-Reply-To: <20261029194452.3189365-2-kuniyu@google.com>
+References: <20261029194452.3189365-2-kuniyu@google.com>
+Subject: [merged mm-stable] memcg-remove-unnecessary-read_once-under-memcg_stocklock.patch removed from -mm tree
+Message-Id: <20261209054158.A7AE81F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,74 +56,138 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: load xfs before checking for it in run_vmtests.sh
+     Subject: memcg: remove unnecessary READ_ONCE() under memcg_stock.lock
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-load-xfs-before-checking-for-it-in-run_vmtestssh.patch
+     memcg-remove-unnecessary-read_once-under-memcg_stocklock.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Qiliang Yuan <odys.yuan@gmail.com>
-Subject: selftests/mm: load xfs before checking for it in run_vmtests.sh
-Date: Thu, 29 Oct 2026 02:24:36 -0400
+From: Kuniyuki Iwashima <kuniyu@google.com>
+Subject: memcg: remove unnecessary READ_ONCE() under memcg_stock.lock
+Date: Thu, 29 Oct 2026 19:44:12 +0000
 
-run_vmtests.sh creates a loop-mounted XFS for "khugepaged all:file" and
-for the pagecache folio split cases of split_huge_page_test, since
-tmpfs does not give them large pagecache folios.
+Patch series "memcg: Misc cleanup and perf improvement for TCP.", v3.
 
-It only does so when xfs already shows up in /proc/filesystems. When
-xfs is built as a module that is not loaded yet, the check fails, no
-XFS is created, "khugepaged all:file" is reported as skipped and every
-pagecache folio split case of split_huge_page_test is skipped with "No
-large pagecache folio generated".
+On host w/ AMD EPYC 9B45 128-Core Processor (Zen 5 Turin,
+2 sockets, 512 vCPUs), tcp_rr w/ 20000 flows throughput often
+degrades by ~50%, 32M -> 17M~27M.
 
-Load xfs with load_module() when it is not registered yet, so that it
-is unloaded again once the script is done. Match xfs as a whole word,
-as "selinuxfs" contains it too, as does "vxfs" on kernels before 7.3,
-and would otherwise skip the load and leave xfs to be loaded by
-mount(). "run_vmtests.sh -t thp" with xfs built as a module and not
-loaded:
+In the bad case, the number of involuntary context switches
+was extremely high by 12x (241733 -> 3093367).
 
-                                        before    after
-  khugepaged all:file                  skipped      run
-  skipped split_huge_page_test cases        43        0
-  xfs loaded after the run                  no       no
-  xfs loaded after the run, with
-  selinuxfs or vxfs registered             yes       no
+The root cause was that refill_stock() calls memcg_uncharge()
+or drain_stock() while holding memcg_stock.lock.
 
-Link: https://patch.msgid.link/20261029-bug-selftests-mm-run-vmtests-xfs-modprobe-v3-2-16ad772850ee@gmail.com
-Fixes: fc4d182316bd ("mm: huge_memory: enable debugfs to split huge pages to any order")
-Signed-off-by: Qiliang Yuan <odys.yuan@gmail.com>
+Patch 1~3 are misc cleanup for better asm output and patch 4
+moves heavy operations to out of local_lock(&memcg_stock.lock).
+
+This series removes the flakiness and gives ~3% gain on the
+512 vCPU platform.
+
+In addition, on machine w/ AMD EPYC 7B12 64-Core Processor
+(Zen 2 Rome, 2 sockets, 256 vCPU), tcp_rr w/ 10000 flows achieves
+36% more throughput with lower latency.
+
+  tcp_rr (10000 flows, 128 threads, 60s, average of 3 runs):
+
+  Metric                     |       Baseline |    Patched |    Diff
+  ---------------------------+----------------+------------+--------
+
+
+This patch (of 4):
+
+this_cpu_ptr(&memcg_stock)->{cached[],nr_pages[]} are always
+modified under local_lock(&memcg_stock.lock).
+
+Unlike is_memcg_drain_needed() under RCU, consume_stock(),
+drain_stock(), and refill_stock() do not need READ_ONCE().
+
+Especially, in refill_stock(), READ_ONCE() is used twice for
+stock->cached[i], which forces the compiler to emit two volatile
+loads from stock->cached[i].
+
+Let's remove the unnecessary READ_ONCE() and eliminate the
+redundant loads in refill_stock():
+
+Before:
+
+  cached = READ_ONCE(stock->cached[i]);
+   4c 8b 80 88 d7 bd 84 	movq	-0x7b422878(%rax), %r8
+  if (memcg == READ_ONCE(stock->cached[i])) {
+   48 3b 98 88 d7 bd 84 	cmpq	-0x7b422878(%rax), %rbx
+   0f 84 86 01 00 00    	je	0xffffffff817d01e0 <refill_stock+0x210>
+
+After:
+
+  cached = stock->cached[i];
+   4c 8b 88 88 d7 bd 84 	movq	-0x7b422878(%rax), %r9
+  if (memcg == stock->cached[i]) {
+   4c 39 cb             	cmpq	%r9, %rbx
+   0f 84 7a 01 00 00    	je	0xffffffff817d01d0 <refill_stock+0x200>
+
+Link: https://lore.kernel.org/20261029194452.3189365-1-kuniyu@google.com
+Link: https://patch.msgid.link/20261029194452.3189365-2-kuniyu@google.com
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Tested-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Acked-by: Zi Yan <ziy@nvidia.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shuah Khan <shuah@kernel.org>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
 
- tools/testing/selftests/mm/run_vmtests.sh |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/memcontrol.c |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
---- a/tools/testing/selftests/mm/run_vmtests.sh~selftests-mm-load-xfs-before-checking-for-it-in-run_vmtestssh
-+++ a/tools/testing/selftests/mm/run_vmtests.sh
-@@ -412,7 +412,7 @@ CATEGORY="thp" run_test ./khugepaged -s
- # Try to create XFS if not provided
- if [ -z "${SPLIT_HUGE_PAGE_TEST_XFS_PATH}" ]; then
-     if test_selected "thp"; then
--	if grep xfs /proc/filesystems &>/dev/null; then
-+	if grep -qw xfs /proc/filesystems || load_module xfs; then
- 	    XFS_IMG=$(mktemp /tmp/xfs_img_XXXXXX)
- 	    XFS_DIR=$(mktemp -d /tmp/xfs_dir_XXXXXX)
- 	    truncate -s 314572800 ${XFS_IMG}
+--- a/mm/memcontrol.c~memcg-remove-unnecessary-read_once-under-memcg_stocklock
++++ a/mm/memcontrol.c
+@@ -2170,10 +2170,10 @@ static bool consume_stock(struct mem_cgr
+ 	stock = this_cpu_ptr(&memcg_stock);
+ 
+ 	for (i = 0; i < NR_MEMCG_STOCK; ++i) {
+-		if (memcg != READ_ONCE(stock->cached[i]))
++		if (memcg != stock->cached[i])
+ 			continue;
+ 
+-		stock_pages = READ_ONCE(stock->nr_pages[i]);
++		stock_pages = stock->nr_pages[i];
+ 		if (stock_pages >= nr_pages) {
+ 			stock_pages -= nr_pages;
+ 			WRITE_ONCE(stock->nr_pages[i], stock_pages);
+@@ -2203,13 +2203,13 @@ static void memcg_uncharge(struct mem_cg
+  */
+ static void drain_stock(struct memcg_stock_pcp *stock, int i)
+ {
+-	struct mem_cgroup *old = READ_ONCE(stock->cached[i]);
++	struct mem_cgroup *old = stock->cached[i];
+ 	uint8_t stock_pages;
+ 
+ 	if (!old)
+ 		return;
+ 
+-	stock_pages = READ_ONCE(stock->nr_pages[i]);
++	stock_pages = stock->nr_pages[i];
+ 	if (stock_pages) {
+ 		memcg_uncharge(old, stock_pages);
+ 		WRITE_ONCE(stock->nr_pages[i], 0);
+@@ -2290,11 +2290,11 @@ static void refill_stock(struct mem_cgro
+ 
+ 	stock = this_cpu_ptr(&memcg_stock);
+ 	for (i = 0; i < NR_MEMCG_STOCK; ++i) {
+-		cached = READ_ONCE(stock->cached[i]);
++		cached = stock->cached[i];
+ 		if (!cached && empty_slot == -1)
+ 			empty_slot = i;
+-		if (memcg == READ_ONCE(stock->cached[i])) {
+-			stock_pages = READ_ONCE(stock->nr_pages[i]) + nr_pages;
++		if (memcg == stock->cached[i]) {
++			stock_pages = stock->nr_pages[i] + nr_pages;
+ 			if (stock_pages > MEMCG_STOCK_HIGH) {
+ 				memcg_uncharge(memcg,
+ 					       stock_pages - MEMCG_STOCK_LOW);
 _
 
-Patches currently in -mm which might be from odys.yuan@gmail.com are
+Patches currently in -mm which might be from kuniyu@google.com are
 
 
