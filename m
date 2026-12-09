@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836953;
-	b=JEWAyydz5Ny1LX86k8KoqSH+JNWEwzsx5R2Xed8XgKVC9VIBxqlUcwQc0jtyK042OTqQ
-	 uup2qxsEEMTXYoNxnvo+I5gW25cwOUcH7ekE33a8p8A2Z2qHpPIXaSYEf5k31Ze2DnUjf
-	 piD6BzmQ+zFD/K9iyW+hDVVtCz7nA2cxn7E6/szOMPJXpwAezWCeMA6tEv6o0peDY1om7
-	 m0bv/qJXR7QP0rgbUbF6La9Uc33SgWq8l7HsI+cScEMWXo+aXEApvqb0SvfTnOze/WS9H
-	 Hn4Y1mW/DJC6A/VhOlu49G1TvQ6L12ncnIFzZYLYJWuymgAgj/a2Uy/s6+vR0NVU1pA==
+	t=1796836954;
+	b=oe2lR3mdgLjXw1iRJbzjNPh0DWjwrwOoZ/3YZCEBgZ2DuHY0IBo46Y8DFAaN7IXMRknj
+	 rM30tcQOTTpRZJAOBVxiCJRdDHa2D+Z5Lpse7rNhFyAP8splbYlBdrdEZOErgQAZzVQhQ
+	 5H8IZVdNyyXp4ocVDFE5K8P+ki9UuuwWD+2skMgfD+Lqrbce7j16EBdBf6OZt+R6AH777
+	 FssDsx75qkJaY1L6kXsir71fG0jf//N8bKsbdT/92Tc9lPddew2s7NuS6bIdtmaYEzn0F
+	 ZCF/n8yP42K7vuSN/xY7SM1A4GBneoNElHeVQZUSg9voVqsT/BWhfrDrbuY1+ecCpNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836954;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=4QcXsR5WvAh80Noddc1pnRAV9y4LE727d4FpRevxyF8=;
-	b=kqykoccQBGV6RnQW9FsxFYdFiA6DE0U7uS3OrULzVC0oZhiRMXfTOxZqQWUVeQ6EDECx
-	 lbCCfFHuCqTEaPPk3wmh+SedMIaC+Q7QsFyMEPHKaals7NrgQMAp8SbT8s2caaOPIkixj
-	 9U3S5jSuXd1JDbV1/THxLVPwIcduPjB2w0Nuj2vqqMgoX8PQcBkMfY3TphpOWSbvAZeF9
-	 xtQ//Lbs0HzA/YDog9C4PzWyiEa82wzCh2AKZtYys/pa0i8dROfLKiX02E3tbAafuu8Tn
-	 6MKlOnAAOKlH/p0TRkkcmMzHR2QjUKlAsgvb5qgLJjBD1LNyPsP7Y28HA9rza32/dWA==
+	bh=Lb4thDCgFWQ8hBRyqPhGhMoFpj7inPmwAVOmyex+H2Q=;
+	b=oEraZYVjKpbkT0Gbw+4sQn9La3t/y7nCo2bQ3pDkEMnNxsBH5Yjrc3IHQ7NY7oWlrsFF
+	 bzeN1FtqhtolzgxFAKchTsQG8X2ltg9JqYsBPUF0Dtrx98IROuNnEl8VQKLuvSHZkBecr
+	 jrYz3iCGvxoVqjOmGK/6XZGYyt4CAFmhOLqds50NkOCFc5HXWZGMi86iUm10J+9nhD6US
+	 2m/13n42nH38Ei5X3swXoQmznFh87yiEm8mSiEtT5BxbMKp0ERQY1bSNiz7y18RTqfpFl
+	 xBgr93IHkyHxpHoS96Ns+aU0VoRomr7Bew4SVIW3+Q1NSvlCqt3O8UEHMLv9Tt+FTjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Wx+9JspH;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0XjXeLBt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA516606A32F;
-	Wed,  9 Dec 2026 17:22:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6E7606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Wx+9JspH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80D391F00936;
-	Wed,  9 Dec 2026 17:22:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0XjXeLBt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9EE91F00A14;
+	Wed,  9 Dec 2026 17:22:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836952;
-	bh=4QcXsR5WvAh80Noddc1pnRAV9y4LE727d4FpRevxyF8=;
+	d=linux-foundation.org; s=korg; t=1796836953;
+	bh=Lb4thDCgFWQ8hBRyqPhGhMoFpj7inPmwAVOmyex+H2Q=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Wx+9JspHbVMqcBZiBWM2d20LaPq4cJuGLZApJxP0574ggRC7HLs64d2Cnuykpnhs1
-	 Bhwq93VbLPPbRl7rdGn+Wa+0HwaB4Lgy1PpTANdqx+V4JDjlqfisoYOTARsCKxDnM4
-	 7vB6T3ovrr++anZ43hcfo66grNeS3YuzyQXDY3C4=
-Date: Wed, 09 Dec 2026 09:22:32 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
-	shubhang@os.amperecomputing.com,shuaibinglu@126.com,shuah@kernel.org,
-	manfred@colorfullife.com,jan.koester@tuxist.de,dave@stgolabs.net,
-	cl@gentwo.org,teel4res@gmail.com,akpm@linux-foundation.org
+	b=0XjXeLBtWya0NoIkN62LrFSU38ywJZ3ebkPhcRgbpPMot+2dmW0SUip+DFB+eSVtC
+	 9/NxZiO5RSeWwXKLR7VVmBFZawa/XKxLf8d1UQQsmhWhjbUAG6ILAdqj0waB9bnkXD
+	 j8Bmx2pmJ4OdhbyRZk9RyaHCbqRzDcqSsVQd3Tm0=
+Date: Wed, 09 Dec 2026 09:22:33 -0800
+To: mm-commits@vger.kernel.org,rafael@kernel.org,pavel@kernel.org,
+	lenb@kernel.org,glider@google.com,elver@google.com,dvyukov@google.com,
+	david@kernel.org,rppt@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <179328314077.648427.7284615104475689945@gmail.com>
-References: <179328314077.648427.7284615104475689945@gmail.com>
-Subject: [merged mm-nonmm-stable] ipc-msg-align-compat-version-0-msqid_ds-with-native-ipc_old.patch removed from -mm tree
-Message-Id: <20261209172232.80D391F00936@smtp.kernel.org>
+In-Reply-To: <20260926-hibernation-v2-1-235f69f3ab2a@kernel.org>
+References: <20260926-hibernation-v2-1-235f69f3ab2a@kernel.org>
+Subject: [merged mm-nonmm-stable] hibernation-make-swsusp_page-helpers-static.patch removed from -mm tree
+Message-Id: <20261209172233.C9EE91F00A14@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,101 +56,155 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ipc/msg: align compat version-0 msqid_ds with native IPC_OLD
+     Subject: hibernation: make swsusp_page helpers static
 has been removed from the -mm tree.  Its filename was
-     ipc-msg-align-compat-version-0-msqid_ds-with-native-ipc_old.patch
+     hibernation-make-swsusp_page-helpers-static.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Cheng Yongkang <teel4res@gmail.com>
-Subject: ipc/msg: align compat version-0 msqid_ds with native IPC_OLD
-Date: Thu, 29 Oct 2026 07:12:20 -0700
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Subject: hibernation: make swsusp_page helpers static
+Date: Sat, 26 Sep 2026 12:26:30 +0300
 
-The compat version-0 IPC_STAT path copies the 64-bit counters into the
-16-bit msg_cbytes/msg_qnum/msg_qbytes fields without clamping, and leaves
-msg_lcbytes/msg_lqbytes zero.  A queue with 65536 bytes, 8 messages and
-q_qbytes=200000 is reported as cbytes=0, qnum=8, qbytes=3392,
-lcbytes=lqbytes=0, while the native IPC_OLD path reports the clamped
-counters and the full values in the l fields.
+Patch series "hibernation: make safe_copy_page more robust and remove
+debug_pagealloc support", v2.
 
-The compat version-0 IPC_SET path reads only the 16-bit msg_qbytes and
-ignores msg_lqbytes.  A caller following the old ABI with msg_qbytes=0 and
-msg_lqbytes=131072 gets q_qbytes=0 and the queue stops accepting messages,
-while the native IPC_OLD path falls back to msg_lqbytes.
+When hibernation creates a memory image, it uses set_direct_map() APIs to
+temporarily map pages that are marked as not present in the kernel page
+tables.
 
-Mirror the native IPC_OLD handling in both compat version-0 branches:
-clamp the counters to USHRT_MAX and fill the l fields on stat, and fall
-back to msg_lqbytes when the 16-bit qbytes is zero on set.  The compat
-IPC_64 branches and the native paths are unchanged.
+Initially, this was intended to support debug_pagealloc along with
+hibernation on x86.
 
-Link: https://patch.msgid.link/179328314077.648427.7284615104475689945@gmail.com
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+With the increasing desire to use set_direct_map APIs for hardening
+features and with their inconsistent implementations across architectures,
+using kernel_page_present() + set_direct_map_valid_noflush() to save
+non-present pages in the hibernation image is not very safe, to say the
+least.
+
+Worse, some combinations of debug features, such as debug_pagealloc and
+PAGE_POISON cause a crash during restore.
+
+Keeping debug_pagealloc compatible with hibernation requires a complex
+infrastructure for tracking free unmapped pages with a page flag/page type,
+verifying that it is actually a free page that hibernate_map_page() tries
+to remap and making sure there are no stale or failed page table updates.
+With init_on_{alloc,free} and/or PAGE_POISON on top, this also requires the
+ability to map and initialize these free pages on restore.
+
+This complexity does not seem justified for a somewhat niche debugging
+scenario.
+
+Instead of a complex fix to support hibernation with debug_pagealloc, make
+sure that copy_data_pages() and its helpers properly handle errors that may
+happen during page table updates, explicitly enable saving of KFENCE pages
+and disallow hibernation when debug_pagealloc is enabled.
+
+
+This patch (of 5):
+
+Since commit 31a1b9d7fe768 ("mm: page_alloc: move mark_free_page() into
+snapshot.c") several helpers that set, clear and query free and forbidden
+page status are only used inside kernel/power/snapshot.c
+
+Make them static and add necessary forward declarations near the existing
+declarations of similar helpers.
+
+Link: https://lore.kernel.org/20260926-hibernation-v2-0-235f69f3ab2a@kernel.org
+Link: https://patch.msgid.link/20260926-hibernation-v2-1-235f69f3ab2a@kernel.org
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Christopher Lameter (Ampere) <cl@gentwo.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Jan Koester <jan.koester@tuxist.de>
-Cc: Lu Shuaibing <shuaibinglu@126.com>
-Cc: Manfred Spraul <manfred@colorfullife.com>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Shubhang Kaushik <shubhang@os.amperecomputing.com>
-Cc: <stable@vger.kernel.org>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Rafael J. Wysocki <rafael@kernel.org>
+Cc: Alexander Potapenko <glider@google.com>
+Cc: Marco Elver <elver@google.com>
+Cc: Dmitry Vyukov <dvyukov@google.com>
+Cc: Len Brown <lenb@kernel.org>
+Cc: Pavel Machek <pavel@kernel.org>
 
- ipc/msg.c |   29 +++++++++++++++++++++++++----
- 1 file changed, 25 insertions(+), 4 deletions(-)
+ include/linux/suspend.h |    6 ------
+ kernel/power/snapshot.c |   15 +++++++++------
+ 2 files changed, 9 insertions(+), 12 deletions(-)
 
---- a/ipc/msg.c~ipc-msg-align-compat-version-0-msqid_ds-with-native-ipc_old
-+++ a/ipc/msg.c
-@@ -687,10 +687,17 @@ static int copy_compat_msqid_from_user(s
- 			return -EFAULT;
- 	} else {
- 		struct compat_msqid_ds __user *p = buf;
-+		compat_ulong_t qbytes;
-+
- 		if (get_compat_ipc_perm(&out->msg_perm, &p->msg_perm))
- 			return -EFAULT;
--		if (get_user(out->msg_qbytes, &p->msg_qbytes))
-+		if (get_user(qbytes, &p->msg_qbytes))
- 			return -EFAULT;
-+		if (qbytes == 0) {
-+			if (get_user(qbytes, &p->msg_lqbytes))
-+				return -EFAULT;
-+		}
-+		out->msg_qbytes = qbytes;
+--- a/include/linux/suspend.h~hibernation-make-swsusp_page-helpers-static
++++ a/include/linux/suspend.h
+@@ -381,9 +381,6 @@ struct platform_hibernation_ops {
+ #ifdef CONFIG_HIBERNATION
+ /* kernel/power/snapshot.c */
+ extern void register_nosave_region(unsigned long b, unsigned long e);
+-extern int swsusp_page_is_forbidden(struct page *);
+-extern void swsusp_set_page_free(struct page *);
+-extern void swsusp_unset_page_free(struct page *);
+ extern unsigned long get_safe_page(gfp_t gfp_mask);
+ extern asmlinkage int swsusp_arch_suspend(void);
+ extern asmlinkage int swsusp_arch_resume(void);
+@@ -405,9 +402,6 @@ bool arch_hibernation_available(void);
+ 
+ #else /* CONFIG_HIBERNATION */
+ static inline void register_nosave_region(unsigned long b, unsigned long e) {}
+-static inline int swsusp_page_is_forbidden(struct page *p) { return 0; }
+-static inline void swsusp_set_page_free(struct page *p) {}
+-static inline void swsusp_unset_page_free(struct page *p) {}
+ 
+ static inline void hibernation_set_ops(const struct platform_hibernation_ops *ops) {}
+ static inline int hibernate(void) { return -ENOSYS; }
+--- a/kernel/power/snapshot.c~hibernation-make-swsusp_page-helpers-static
++++ a/kernel/power/snapshot.c
+@@ -112,9 +112,12 @@ static inline void hibernate_unmap_page(
  	}
- 	return 0;
  }
-@@ -721,9 +728,23 @@ static int copy_compat_msqid_to_user(voi
- 		v.msg_stime = in->msg_stime;
- 		v.msg_rtime = in->msg_rtime;
- 		v.msg_ctime = in->msg_ctime;
--		v.msg_cbytes = in->msg_cbytes;
--		v.msg_qnum = in->msg_qnum;
--		v.msg_qbytes = in->msg_qbytes;
-+		if (in->msg_cbytes > USHRT_MAX)
-+			v.msg_cbytes = USHRT_MAX;
-+		else
-+			v.msg_cbytes = in->msg_cbytes;
-+		v.msg_lcbytes = in->msg_cbytes;
-+
-+		if (in->msg_qnum > USHRT_MAX)
-+			v.msg_qnum = USHRT_MAX;
-+		else
-+			v.msg_qnum = in->msg_qnum;
-+
-+		if (in->msg_qbytes > USHRT_MAX)
-+			v.msg_qbytes = USHRT_MAX;
-+		else
-+			v.msg_qbytes = in->msg_qbytes;
-+		v.msg_lqbytes = in->msg_qbytes;
-+
- 		v.msg_lspid = in->msg_lspid;
- 		v.msg_lrpid = in->msg_lrpid;
- 		return copy_to_user(buf, &v, sizeof(v));
+ 
+-static int swsusp_page_is_free(struct page *);
+-static void swsusp_set_page_forbidden(struct page *);
+-static void swsusp_unset_page_forbidden(struct page *);
++static int swsusp_page_is_free(struct page *page);
++static void swsusp_set_page_free(struct page *page);
++static void swsusp_unset_page_free(struct page *page);
++static int swsusp_page_is_forbidden(struct page *page);
++static void swsusp_set_page_forbidden(struct page *page);
++static void swsusp_unset_page_forbidden(struct page *page);
+ 
+ /*
+  * Number of bytes to reserve for memory allocations made by device drivers
+@@ -1036,7 +1039,7 @@ static struct memory_bitmap *free_pages_
+  * corresponding bits in forbidden_pages_map and free_pages_map simultaneously
+  */
+ 
+-void swsusp_set_page_free(struct page *page)
++static void swsusp_set_page_free(struct page *page)
+ {
+ 	if (free_pages_map)
+ 		memory_bm_set_bit(free_pages_map, page_to_pfn(page));
+@@ -1048,7 +1051,7 @@ static int swsusp_page_is_free(struct pa
+ 		memory_bm_test_bit(free_pages_map, page_to_pfn(page)) : 0;
+ }
+ 
+-void swsusp_unset_page_free(struct page *page)
++static void swsusp_unset_page_free(struct page *page)
+ {
+ 	if (free_pages_map)
+ 		memory_bm_clear_bit(free_pages_map, page_to_pfn(page));
+@@ -1060,7 +1063,7 @@ static void swsusp_set_page_forbidden(st
+ 		memory_bm_set_bit(forbidden_pages_map, page_to_pfn(page));
+ }
+ 
+-int swsusp_page_is_forbidden(struct page *page)
++static int swsusp_page_is_forbidden(struct page *page)
+ {
+ 	return forbidden_pages_map ?
+ 		memory_bm_test_bit(forbidden_pages_map, page_to_pfn(page)) : 0;
 _
 
-Patches currently in -mm which might be from teel4res@gmail.com are
+Patches currently in -mm which might be from rppt@kernel.org are
 
+mm-cma-simplify-cma_declare_contiguous_multi.patch
+mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch
+mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch
+userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch
+userfaultfd-mark-zero-pages-moved-by-uffdio_move-soft-dirty.patch
+userfaultfd-mark-thps-moved-by-uffdio_move-soft-dirty.patch
+selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
+selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2.patch
 
