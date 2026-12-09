@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795159;
-	b=xlUnJ7spnkR/SkE0uxeaP6uL834Im/+l5Xt6NRJ08Nk1yaF8E415NBzsc1HKtOrLOXte
-	 5nhQQU3IoNzpIeB1m2p5kvg2Iozx3djm0JfAei0X+O4ckwXyX79iz6NUQyY9zLr2V3K4q
-	 qv4tCOqWPiD7tNigu6CczBtMdsqFeuAuul398Z9TDdcwIeVC4dAikuGPIh7LejCx6RuF/
-	 jKKpTQmnIGIjsNlOdILdF7x/8sWQm5lt4Wkj7FvhRrc0RiY4fAmTpJlUWnrOglKIi6mho
-	 8pnX9vM58bf9iVeXhEKaNllBKmM4LywP3Vgff7Q9eGjLVoBtz7nTBC1gCQBAWBdbYbA==
+	t=1796795160;
+	b=gDUV6OJJhyVGu+Gllx5SJtlDSVnCmewRk7R2CRcI+nZb+n9CIKrHusDMeTOh+njhRkF7
+	 14bjcJ3cVPpB7Cli9S7P6IxQsWH9rfTYvadQR7LivsLyff5p1a6q+b0p/Z+UnDvJU9TZE
+	 YcqmyMYEGiYuqs4eoxVBx1HChBuFZfFRcAUYNY6f5T6TKl9W8vWJobz5YCXiML1D+YVIG
+	 wHXODziZFBi7L19k9zUFrwdp7DxXQlIO4W51JzK9nayjE/rD9QKSKXR7Phl32EBIpa1NE
+	 SejWKo58cpb18bwrOdZjLH5v6GnFdjC++EZFL3sI6ZURmzXhCJbaCl/nWrI+GtDGjRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795160;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=JM/EI00ZV91B3S8+mOxVezgrWxjx2MJnuLVRTC8jurM=;
-	b=F/GACfcjEkLFpXtcBQHBdMpT6AWHBAXO5PW2PL6SX6XSv7QptfXmesh8lQjar+SXTXw2
-	 Sx2oYB1lq46IQ5WEzoTmUp3DUiM8bNCKCs28SgzWaIHw2e1K2wvorOQ1Y/+at9K7pSFaV
-	 F4djFByMvFRwwcpuh9sdVvL0WFh6R5AiQOnyDZjM7+fR0q1eG4xtN/qXhB1QM0opIPCt2
-	 8Su1jb2uSDenHlAF++Ytq/x15yeeWd+liWGOJuVUAp5r5ZJW1Ouxabw+CICAW71u54r7q
-	 5PwYkF1VQBtkCzMGwatYy6joX4yOT/5QQTVrSHlzbLpkcHVqkpZxs2kv622IJn5dtSA==
+	bh=ZJmIDFfYC6gZTvLOdSToRyJ03AJmqJhjSmhlEEKsgM4=;
+	b=KG7wN41zdT78OZ/M8vCfYjCc5Y3vG3QvUfPI2gwiX/QUcJ95X/YGIT6xZ0KbqQi1xkS+
+	 f7FhElEv1TfNPc3JtYwvMpL3NOFtQMWNqR/lp77R+peCfytA/Y7Vr2GJBvmNo1gU8Jhuc
+	 Yt2612NoSWA8/yqQzAN62+YuiA8gBS5eu4Qa5UHSEjd+pqFFSbxuHs3zeFiO5XuZp1v7h
+	 JoZe/fd90gX0iLw3uP+8rLXi/dWeb+mvS2ssgyIGcnK8CQ9ozqavwU868DMP0h3YUmfvJ
+	 7MrDgkLJMFHpkp4QQSZOYUEyNy3mpOEDMgK94dsl13LNvdEQ2zSGvYKTHo/jXI55o3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hGyAwCt2;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oYiFvs5G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCD9606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91983606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:46:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hGyAwCt2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25E5B1F00936;
-	Wed,  9 Dec 2026 05:45:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oYiFvs5G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CE741F00936;
+	Wed,  9 Dec 2026 05:46:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795159;
-	bh=JM/EI00ZV91B3S8+mOxVezgrWxjx2MJnuLVRTC8jurM=;
+	d=linux-foundation.org; s=korg; t=1796795160;
+	bh=ZJmIDFfYC6gZTvLOdSToRyJ03AJmqJhjSmhlEEKsgM4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=hGyAwCt2EFwBOWpYh0y/bCkf/qEFDpz0oK253AWc+4arr+PGVpl1fhJjh3HaDHUYO
-	 DGgfzRuawQp4XHwX1BJLlJzr4oSylhvKJNB2aPeWnB8GKxjTAUT8d9hbEm9CHhr1o/
-	 ojaYzz8/HAihHVUpPYRPpqhfnYuEQyRflUxYGdq4=
-Date: Tue, 08 Dec 2026 21:45:58 -0800
-To: mm-commits@vger.kernel.org,richardycc@google.com,minchan@kernel.org,
-	josef@toxicpanda.com,bgeffon@google.com,senozhatsky@chromium.org,
+	b=oYiFvs5GymIpgKL665+QGtukh9dLeg0zlQP89IExVctKDdJ8TUnicDbeMWsCpYNKv
+	 dS7zapbxT4BxvtxtwTTwJ7F8ujffZGSKlg9OvFvi/VJl+oiYQ16QIIcGafNMST51r1
+	 Qyy0nRWAaubDZQF2mOEObPLMDkmb2yHN7j5QQubw=
+Date: Tue, 08 Dec 2026 21:45:59 -0800
+To: mm-commits@vger.kernel.org,senozhatsky@chromium.org,richardycc@google.com,
+	minchan@kernel.org,bgeffon@google.com,axboe@kernel.dk,josef@toxicpanda.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20da9e9a5ffefd1e6875e311d3740b9f3c1061f3.1793333729.git.senozhatsky@chromium.org>
-References: <20da9e9a5ffefd1e6875e311d3740b9f3c1061f3.1793333729.git.senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-fix-quadratic-writeback-bitmap-search.patch removed from -mm tree
-Message-Id: <20261209054559.25E5B1F00936@smtp.kernel.org>
+In-Reply-To: <f2ac22a731e507e90217a5e9cf29c987ec24e2b0.1793333729.git.senozhatsky@chromium.org>
+References: <f2ac22a731e507e90217a5e9cf29c987ec24e2b0.1793333729.git.senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-lz4-lz4hc-accept-dictionaries-of-more-than-64-kib.patch removed from -mm tree
+Message-Id: <20261209054600.5CE741F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,103 +56,78 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: fix quadratic writeback bitmap search
+     Subject: zram: lz4/lz4hc: accept dictionaries of more than 64 KiB
 has been removed from the -mm tree.  Its filename was
-     zram-fix-quadratic-writeback-bitmap-search.patch
+     zram-lz4-lz4hc-accept-dictionaries-of-more-than-64-kib.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: fix quadratic writeback bitmap search
-Date: Fri, 30 Oct 2026 13:16:49 +0900
+From: Josef Bacik <josef@toxicpanda.com>
+Subject: zram: lz4/lz4hc: accept dictionaries of more than 64 KiB
+Date: Fri, 30 Oct 2026 13:16:50 +0900
 
-zram_reserve_bdev_block() always scans writeback's bitmap from offset 0,
-which results in quadratic complexity.  Introduce per-device bitmap cursor
-member that is set to next to most recently allocated bit, so next time
-the bitmap scan starts from that offset.
+LZ4_loadDict() and LZ4_loadDictHC() only use the last 64KiB of a
+dictionary and return how much they used, which the zram backends take for
+an error.  Expect that instead.
 
-Link: https://patch.msgid.link/20da9e9a5ffefd1e6875e311d3740b9f3c1061f3.1793333729.git.senozhatsky@chromium.org
+Link: https://patch.msgid.link/f2ac22a731e507e90217a5e9cf29c987ec24e2b0.1793333729.git.senozhatsky@chromium.org
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jens Axboe <axboe@kernel.dk>
 Cc: Brian Geffon <bgeffon@google.com>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
 
- drivers/block/zram/zram_drv.c |   17 ++++++++++++++---
- drivers/block/zram/zram_drv.h |    1 +
- 2 files changed, 15 insertions(+), 3 deletions(-)
+ drivers/block/zram/backend_lz4.c   |    4 +++-
+ drivers/block/zram/backend_lz4hc.c |    4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
---- a/drivers/block/zram/zram_drv.c~zram-fix-quadratic-writeback-bitmap-search
-+++ a/drivers/block/zram/zram_drv.c
-@@ -684,6 +684,7 @@ static void reset_bdev(struct zram *zram
- 	zram->disk->fops = &zram_devops;
- 	kvfree(zram->bitmap);
- 	zram->bitmap = NULL;
-+	zram->bitmap_cursor = 0;
- 	zram->nr_pages = 0;
- }
+--- a/drivers/block/zram/backend_lz4.c~zram-lz4-lz4hc-accept-dictionaries-of-more-than-64-kib
++++ a/drivers/block/zram/backend_lz4.c
+@@ -4,6 +4,7 @@
  
-@@ -776,6 +777,7 @@ static ssize_t backing_dev_store(struct
- 	zram->bdev = I_BDEV(inode);
- 	zram->backing_dev = backing_dev;
- 	zram->bitmap = bitmap;
-+	zram->bitmap_cursor = 0;
- 	zram->nr_pages = nr_pages;
+ #include <linux/kernel.h>
+ #include <linux/lz4.h>
++#include <linux/sizes.h>
+ #include <linux/vmalloc.h>
  
- 	pr_info("setup backing device %s\n", file_name);
-@@ -797,10 +799,19 @@ static unsigned long zram_reserve_bdev_b
- {
- 	unsigned long blk_idx;
+ #include "backend_lz4.h"
+@@ -39,7 +40,8 @@ static int lz4_setup_params(struct zcomp
+ 		return -ENOMEM;
  
--	blk_idx = find_next_zero_bit(zram->bitmap, zram->nr_pages, 0);
--	if (blk_idx == zram->nr_pages)
--		return INVALID_BDEV_BLOCK;
-+	/* continue after the last allocated block */
-+	blk_idx = find_next_zero_bit(zram->bitmap, zram->nr_pages,
-+				     zram->bitmap_cursor);
-+	/* wrap */
-+	if (blk_idx == zram->nr_pages) {
-+		blk_idx = find_next_zero_bit(zram->bitmap, zram->bitmap_cursor,
-+					     0);
-+		/* bitmap is full */
-+		if (blk_idx == zram->bitmap_cursor)
-+			return INVALID_BDEV_BLOCK;
-+	}
+ 	ret = LZ4_loadDict(dict_stream, params->dict, params->dict_sz);
+-	if (ret != params->dict_sz) {
++	/* Only the last 64 KiB of a dictionary are of use */
++	if (ret != min_t(size_t, params->dict_sz, SZ_64K)) {
+ 		vfree(dict_stream);
+ 		return -EINVAL;
+ 	}
+--- a/drivers/block/zram/backend_lz4hc.c~zram-lz4-lz4hc-accept-dictionaries-of-more-than-64-kib
++++ a/drivers/block/zram/backend_lz4hc.c
+@@ -4,6 +4,7 @@
  
-+	zram->bitmap_cursor = blk_idx + 1;
- 	set_bit(blk_idx, zram->bitmap);
- 	atomic64_inc(&zram->stats.bd_count);
- 	return blk_idx;
---- a/drivers/block/zram/zram_drv.h~zram-fix-quadratic-writeback-bitmap-search
-+++ a/drivers/block/zram/zram_drv.h
-@@ -156,6 +156,7 @@ struct zram {
- 	u64 bd_wb_limit;
- 	struct block_device *bdev;
- 	unsigned long *bitmap;
-+	unsigned long bitmap_cursor;
- 	unsigned long nr_pages;
- #endif
- #ifdef CONFIG_ZRAM_MULTI_COMP
+ #include <linux/kernel.h>
+ #include <linux/lz4.h>
++#include <linux/sizes.h>
+ #include <linux/vmalloc.h>
+ 
+ #include "backend_lz4hc.h"
+@@ -46,7 +47,8 @@ static int lz4hc_setup_params(struct zco
+ 
+ 	LZ4_resetStreamHC(dict_stream, params->level);
+ 	ret = LZ4_loadDictHC(dict_stream, params->dict, params->dict_sz);
+-	if (ret != params->dict_sz) {
++	/* Only the last 64 KiB of a dictionary are of use */
++	if (ret != min_t(size_t, params->dict_sz, SZ_64K)) {
+ 		vfree(dict_stream);
+ 		return -EINVAL;
+ 	}
 _
 
-Patches currently in -mm which might be from senozhatsky@chromium.org are
+Patches currently in -mm which might be from josef@toxicpanda.com are
 
-zsmalloc-free-a-zspages-pages-in-one-batch.patch
-zram-keep-the-hot-statistics-per-cpu.patch
-zram-do-not-modify-cont-sysfs-store-buffers.patch
-zram-avoid-rollback-uaf-in-zcomp_cpu_up_prepare.patch
-zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare.patch
-zram-allocate-comp-only-if-it-is-supported.patch
-zram-validate-level-before-allocation-in-zstd_setup_params.patch
-zram-defer-wb_ctl-allocation-in-writeback_store.patch
-zram-remove-out-label-in-recompress_store.patch
-zram-create-debugfs-dir-after-register_blkdev-in-zram_init.patch
-zram-respect-80-cols-limit-in-zram_meta_alloc.patch
-zram-rename-mark_idle-to-mark_slots_idle.patch
-zsmalloc-fix-spdx-license-identifier.patch
-zram-use-spdx-license-identifier.patch
-maintainers-add-mm-and-block-lists-to-zram-entry.patch
+mm-hugetlb-keep-surplus-folios-when-the-pool-shrinks.patch
 
