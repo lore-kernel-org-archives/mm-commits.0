@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794945;
-	b=WC1zLzuEkG2BQ/Dq3P3ZdgDBbyCMLAbhKpp/f7pCeT0cbu/mTMz8ZR4UJTJbBbQvgnwK
-	 ybyqpZXsRnyjaKfQSkvsPo/0Vz2s6bY5hmTdu1mc+Olggs6OyiMO683+K97AFlQfUZvBC
-	 umA5ddHC90rtOTOe86GFcqcG0BnqpwawlHfP1EGRfeorirQyVrivpthgMxXrcKsz6oZ3q
-	 Gf3AxUQHKBW2/wLeIjunVVxpmxN4mMOYkBdlYhhp3mVAOtip1k58d8acAcTPvZEvRR8Sa
-	 9M9Q6ye+HtjL3M4GwpRbIclwpXH08MuLrd9Wng08jN8zXhijFSpPr2JRVPP5ShQ21iQ==
+	t=1796794946;
+	b=YpnxCO8LU3u2WXRP2B54388VRMkz3+OZIymlistewf+BJRNtyqMoUInpLFY/KPOpA40W
+	 mKQdIoI5XznnjKCgil/6L7c2t8kQgbiffQdZeOcb1bdjp3oRLtl5n7QFgry8CkqF+bC6g
+	 UL5pQcWj66hyShRxeI/VZB0bz/knUawwml75DdbQEOAcN5wbKXyRuGd88vpDTOCDH0KQD
+	 4lL/FG6yHWx5oJ98KhjgvU4Qm9/990/6wKtMwJOJFz4EMt/aKnUCgvCVdiuyz+IH6DJ02
+	 JR1V/sD2qYTx5jG+iTG7WvpdhSR+FVTgKiAuxB1k/5BR9Ue0SGvntBiJ3Y2EFjs/Ucw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794946;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=f96SukIseO8jSQQKvp1nKwTTUvdKwey2AD/lad9xTv4=;
-	b=qWty4woid2MPyv8F9OoxLir9lk8/EeweHO0u4nYPKHnQu86EFp1NAIVl07wQJiSp7gGf
-	 FFXrwtLhMW4zbvxCUcbMJ4Ws01NeXdvcw7P7pWApZnFNMM4Sm8Pry4HNQYhYb/uNqz+BE
-	 4Fz2pWAbIAJ1saY7O6wuJtbBn7W7L+gWmpumeWe0Qxr3htoA6mmMlIvYowt+c9C0Jdtf/
-	 kPTpzxEzJrRsctAq1yeZF7CLeKrCdgvJtgyGgIB+E01Nc4HQG/i6uBpApDk0arb1bLLwh
-	 pEvVCghPD4cdXFKc461ijMBcf4oA/BYPdr4tkATnl5h3ZJnPGzN5DIXLOylmEMX51CA==
+	bh=GQHPwuOfjx0RTQf8K9BxjM8ZxGVpRWGmRwdeeuDZHeI=;
+	b=jikdRvKorion2rCa4NzMjqHcLNLbEjwTi0w85WNjCrw3nM6zbLzModgKj9/idGB083qP
+	 WXpzDEBX77733dQhbSLFznIbq59/y5CEGDEDaVQFqQIe02iTPU+CnlRbvp5BvumB40UAk
+	 yDwcaj/zqkgPt+o1z+x3kK2HTuw4lxQ/3R60cD9IKXWQpe4XHKKShoCmg+c7nHslIPqd6
+	 8bruI93D6+E6ukDAb/gghN0IXyYbg6FSUV7Q/fRB55phqzM7SMJYjNJbM9pyc6V4dhjLd
+	 aUDzZuZRQZ3amQJrPSSFXi+LWpuVqM7RLJIwuhJT7D22dPZjYlwXwILwUvJ0MCRlNXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zKq8NzFo;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RZEgPn2W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A5A606A320
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4015A606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zKq8NzFo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9231F0092B;
-	Wed,  9 Dec 2026 05:42:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RZEgPn2W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AD0A1F0092B;
+	Wed,  9 Dec 2026 05:42:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794944;
-	bh=f96SukIseO8jSQQKvp1nKwTTUvdKwey2AD/lad9xTv4=;
+	d=linux-foundation.org; s=korg; t=1796794946;
+	bh=GQHPwuOfjx0RTQf8K9BxjM8ZxGVpRWGmRwdeeuDZHeI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=zKq8NzFo21ssK1cHMsju8+zU+QrlQWLD7saytUNUOxitndWhdGyw4/A4kA4uDpoTS
-	 cjlriQFxLPaNEYaOh0Do8rSuOgdJMn4p95B1iJNWZ3PHrjDRvx0nS2B7FvyVsBiYLk
-	 X7aqeiOSal/4ScYZFE5YZfDR66HoxloXgcWqC+1s=
-Date: Tue, 08 Dec 2026 21:42:24 -0800
-To: mm-commits@vger.kernel.org,vishal.moola@gmail.com,osalvador@suse.de,
-	muchun.song@linux.dev,gourry@gourry.net,david@kernel.org,lienze@kylinos.cn,
+	b=RZEgPn2W6773MleCN3tSnzTvqefhmTgc5+Tgrd6v2xwDz+9ttM+AulLlDpNK+w0eT
+	 kmdOYFvw1MnMxCheGeCZOGdUpkn9zJSANNDGpPVm2x0lyB2uqT2lAwN9JRW8Ta6TuG
+	 f7Iv5Ym+7Y5qFM7zGbpQ7C+OwTNLNOllddMofhqo=
+Date: Tue, 08 Dec 2026 21:42:25 -0800
+To: mm-commits@vger.kernel.org,tj@kernel.org,harry@kernel.org,
+	dennis@kernel.org,cl@gentwo.org,joshua.hahnjy@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261021061901.376104-1-lienze@kylinos.cn>
-References: <20261021061901.376104-1-lienze@kylinos.cn>
-Subject: [merged mm-stable] mm-hugetlb-drop-unused-mm-parameter-from-unmap_ref_private.patch removed from -mm tree
-Message-Id: <20261209054224.BB9231F0092B@smtp.kernel.org>
+In-Reply-To: <20261021023011.3199331-1-joshua.hahnjy@gmail.com>
+References: <20261021023011.3199331-1-joshua.hahnjy@gmail.com>
+Subject: [merged mm-stable] mm-percpu-clean-up-callers-of-pcpu_obj_full_size.patch removed from -mm tree
+Message-Id: <20261209054226.0AD0A1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,62 +56,246 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: drop unused mm parameter from unmap_ref_private()
+     Subject: mm/percpu: clean up callers of pcpu_obj_full_size()
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-drop-unused-mm-parameter-from-unmap_ref_private.patch
+     mm-percpu-clean-up-callers-of-pcpu_obj_full_size.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Enze Li <lienze@kylinos.cn>
-Subject: mm/hugetlb: drop unused mm parameter from unmap_ref_private()
-Date: Wed, 21 Oct 2026 14:19:01 +0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+Subject: mm/percpu: clean up callers of pcpu_obj_full_size()
+Date: Tue, 20 Oct 2026 19:30:11 -0700
 
-The mm parameter has never been used since the helper was introduced in
-commit 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process
-that called mmap(MAP_PRIVATE) on hugetlbfs will succeed").  Remove it and
-drop it at the sole call site.
+The size of a pcpu allocation can be interpreted in two ways:
+1. The size of the allocation attributable to a single CPU.
+2. The total size of the allocation across all CPUs, including the
+   allocation overhead (for obj_cgroup membership).
 
-Link: https://patch.msgid.link/20261021061901.376104-1-lienze@kylinos.cn
-Signed-off-by: Enze Li <lienze@kylinos.cn>
+In most accounting paths for percpu memory, we need the second
+definition (full size). Make this more obvious by coalescing the
+callers of pcpu_obj_full_size() and renaming the parameter to full_size
+to distinguish between the two definitions above.
+
+No functional changes intended.
+
+Link: https://patch.msgid.link/20261021023011.3199331-1-joshua.hahnjy@gmail.com
+Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: Vishal Moola (Fractile) <vishal.moola@gmail.com>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Cc: Dennis Zhou <dennis@kernel.org>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Christoph Lameter <cl@gentwo.org>
 
- mm/hugetlb.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ mm/percpu.c |   63 ++++++++++++++++++++++++++------------------------
+ 1 file changed, 34 insertions(+), 29 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-drop-unused-mm-parameter-from-unmap_ref_private
-+++ a/mm/hugetlb.c
-@@ -5555,8 +5555,8 @@ void unmap_hugepage_range(struct vm_area
-  * from other VMAs and let the children be SIGKILLed if they are faulting the
-  * same region.
-  */
--static void unmap_ref_private(struct mm_struct *mm, struct vm_area_struct *vma,
--			      struct folio *folio, unsigned long address)
-+static void unmap_ref_private(struct vm_area_struct *vma, struct folio *folio,
-+			      unsigned long address)
+--- a/mm/percpu.c~mm-percpu-clean-up-callers-of-pcpu_obj_full_size
++++ a/mm/percpu.c
+@@ -1611,7 +1611,7 @@ static struct pcpu_chunk *pcpu_chunk_add
+ }
+ 
+ #ifdef CONFIG_MEMCG
+-static bool pcpu_memcg_pre_alloc_hook(size_t size, gfp_t gfp,
++static bool pcpu_memcg_pre_alloc_hook(size_t full_size, gfp_t gfp,
+ 				      struct obj_cgroup **objcgp)
  {
- 	struct hstate *h = hstate_vma(vma);
- 	struct vm_area_struct *iter_vma;
-@@ -5732,7 +5732,7 @@ retry_avoidcopy:
- 			hugetlb_vma_unlock_read(vma);
- 			mutex_unlock(&hugetlb_fault_mutex_table[hash]);
+ 	struct obj_cgroup *objcg;
+@@ -1623,7 +1623,7 @@ static bool pcpu_memcg_pre_alloc_hook(si
+ 	if (!objcg || obj_cgroup_is_root(objcg))
+ 		return true;
  
--			unmap_ref_private(mm, vma, old_folio, vmf->address);
-+			unmap_ref_private(vma, old_folio, vmf->address);
+-	if (obj_cgroup_charge(objcg, gfp, pcpu_obj_full_size(size)))
++	if (obj_cgroup_charge(objcg, gfp, full_size))
+ 		return false;
  
- 			mutex_lock(&hugetlb_fault_mutex_table[hash]);
- 			hugetlb_vma_lock_read(vma);
+ 	*objcgp = objcg;
+@@ -1632,7 +1632,7 @@ static bool pcpu_memcg_pre_alloc_hook(si
+ 
+ static void pcpu_memcg_post_alloc_hook(struct obj_cgroup *objcg,
+ 				       struct pcpu_chunk *chunk, int off,
+-				       size_t size)
++				       size_t full_size)
+ {
+ 	if (!objcg)
+ 		return;
+@@ -1643,14 +1643,15 @@ static void pcpu_memcg_post_alloc_hook(s
+ 
+ 		rcu_read_lock();
+ 		mod_memcg_state(obj_cgroup_memcg(objcg), MEMCG_PERCPU_B,
+-				pcpu_obj_full_size(size));
++				full_size);
+ 		rcu_read_unlock();
+ 	} else {
+-		obj_cgroup_uncharge(objcg, pcpu_obj_full_size(size));
++		obj_cgroup_uncharge(objcg, full_size);
+ 	}
+ }
+ 
+-static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off, size_t size)
++static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off,
++				 size_t full_size)
+ {
+ 	struct obj_cgroup *objcg;
+ 
+@@ -1662,57 +1663,59 @@ static void pcpu_memcg_free_hook(struct
+ 		return;
+ 	chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup = NULL;
+ 
+-	obj_cgroup_uncharge(objcg, pcpu_obj_full_size(size));
++	obj_cgroup_uncharge(objcg, full_size);
+ 
+ 	rcu_read_lock();
+-	mod_memcg_state(obj_cgroup_memcg(objcg), MEMCG_PERCPU_B,
+-			-pcpu_obj_full_size(size));
++	mod_memcg_state(obj_cgroup_memcg(objcg), MEMCG_PERCPU_B, -full_size);
+ 	rcu_read_unlock();
+ 
+ 	obj_cgroup_put(objcg);
+ }
+ 
+ #else /* CONFIG_MEMCG */
+-static bool
+-pcpu_memcg_pre_alloc_hook(size_t size, gfp_t gfp, struct obj_cgroup **objcgp)
++static bool pcpu_memcg_pre_alloc_hook(size_t full_size, gfp_t gfp,
++				      struct obj_cgroup **objcgp)
+ {
+ 	return true;
+ }
+ 
+ static void pcpu_memcg_post_alloc_hook(struct obj_cgroup *objcg,
+ 				       struct pcpu_chunk *chunk, int off,
+-				       size_t size)
++				       size_t full_size)
+ {
+ }
+ 
+-static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off, size_t size)
++static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off,
++				 size_t full_size)
+ {
+ }
+ #endif /* CONFIG_MEMCG */
+ 
+ #ifdef CONFIG_MEM_ALLOC_PROFILING
+ static void pcpu_alloc_tag_alloc_hook(struct pcpu_chunk *chunk, int off,
+-				      size_t size)
++				      size_t full_size)
+ {
+ 	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts)) {
+ 		alloc_tag_add(&chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag,
+-			      current->alloc_tag, pcpu_obj_full_size(size));
++			      current->alloc_tag, full_size);
+ 	}
+ }
+ 
+-static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off, size_t size)
++static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off,
++				     size_t full_size)
+ {
+ 	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts))
+ 		alloc_tag_sub(&chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag,
+-			      pcpu_obj_full_size(size));
++			      full_size);
+ }
+ #else
+ static void pcpu_alloc_tag_alloc_hook(struct pcpu_chunk *chunk, int off,
+-				      size_t size)
++				      size_t full_size)
+ {
+ }
+ 
+-static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off, size_t size)
++static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off,
++				     size_t full_size)
+ {
+ }
+ #endif
+@@ -1744,7 +1747,7 @@ void __percpu *pcpu_alloc_noprof(size_t
+ 	int slot, off, cpu, ret;
+ 	unsigned long flags;
+ 	void __percpu *ptr;
+-	size_t bits, bit_align;
++	size_t bits, bit_align, full_size;
+ 
+ 	gfp = current_gfp_context(gfp);
+ 	/*
+@@ -1773,6 +1776,7 @@ void __percpu *pcpu_alloc_noprof(size_t
+ 	size = ALIGN(size, PCPU_MIN_ALLOC_SIZE);
+ 	bits = size >> PCPU_MIN_ALLOC_SHIFT;
+ 	bit_align = align >> PCPU_MIN_ALLOC_SHIFT;
++	full_size = pcpu_obj_full_size(size);
+ 
+ 	if (unlikely(!size || size > PCPU_MIN_UNIT_SIZE || align > PAGE_SIZE ||
+ 		     !is_power_of_2(align))) {
+@@ -1781,7 +1785,7 @@ void __percpu *pcpu_alloc_noprof(size_t
+ 		return NULL;
+ 	}
+ 
+-	if (unlikely(!pcpu_memcg_pre_alloc_hook(size, gfp, &objcg)))
++	if (unlikely(!pcpu_memcg_pre_alloc_hook(full_size, gfp, &objcg)))
+ 		return NULL;
+ 
+ 	if (!is_atomic) {
+@@ -1793,7 +1797,7 @@ void __percpu *pcpu_alloc_noprof(size_t
+ 		if (gfp & __GFP_NOFAIL) {
+ 			mutex_lock(&pcpu_alloc_mutex);
+ 		} else if (mutex_lock_killable(&pcpu_alloc_mutex)) {
+-			pcpu_memcg_post_alloc_hook(objcg, NULL, 0, size);
++			pcpu_memcg_post_alloc_hook(objcg, NULL, 0, full_size);
+ 			return NULL;
+ 		}
+ 	}
+@@ -1903,12 +1907,11 @@ area_found:
+ 	kmemleak_alloc_percpu(ptr, size, gfp);
+ 
+ 	trace_percpu_alloc_percpu(_RET_IP_, reserved, is_atomic, size, align,
+-				  chunk->base_addr, off, ptr,
+-				  pcpu_obj_full_size(size), gfp);
++				  chunk->base_addr, off, ptr, full_size, gfp);
+ 
+-	pcpu_memcg_post_alloc_hook(objcg, chunk, off, size);
++	pcpu_memcg_post_alloc_hook(objcg, chunk, off, full_size);
+ 
+-	pcpu_alloc_tag_alloc_hook(chunk, off, size);
++	pcpu_alloc_tag_alloc_hook(chunk, off, full_size);
+ 
+ 	return ptr;
+ 
+@@ -1938,7 +1941,7 @@ fail:
+ 		mutex_unlock(&pcpu_alloc_mutex);
+ 	}
+ 
+-	pcpu_memcg_post_alloc_hook(objcg, NULL, 0, size);
++	pcpu_memcg_post_alloc_hook(objcg, NULL, 0, full_size);
+ 
+ 	return NULL;
+ }
+@@ -2242,6 +2245,7 @@ void free_percpu(void __percpu *ptr)
+ 	struct pcpu_chunk *chunk;
+ 	unsigned long flags;
+ 	int size, off;
++	size_t full_size;
+ 	bool need_balance = false;
+ 
+ 	if (!ptr)
+@@ -2262,10 +2266,11 @@ void free_percpu(void __percpu *ptr)
+ 		WARN_ON_ONCE(1);
+ 		return;
+ 	}
++	full_size = pcpu_obj_full_size(size);
+ 
+-	pcpu_alloc_tag_free_hook(chunk, off, size);
++	pcpu_alloc_tag_free_hook(chunk, off, full_size);
+ 
+-	pcpu_memcg_free_hook(chunk, off, size);
++	pcpu_memcg_free_hook(chunk, off, full_size);
+ 
+ 	/*
+ 	 * If there are more than one fully free chunks, wake up grim reaper.
 _
 
-Patches currently in -mm which might be from lienze@kylinos.cn are
+Patches currently in -mm which might be from joshua.hahnjy@gmail.com are
 
-docs-mm-damon-design-replace-same-to-with-same-as.patch
-selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
-mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch
 
