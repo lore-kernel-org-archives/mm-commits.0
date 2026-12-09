@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794989;
-	b=juqbxTy+EjZ+9A8MdADmRLms5ki9M4lDkBBv9sMyg5/7Obmuy/fqws6mRKP01F6hg5xY
-	 GgVpnSsndz29LeBwf+yS3+vLEvFMUyXOxR0hRdpuEO+DISbNDJMFutGef9dTodw46HRiC
-	 rfGnZoz0MRWexobPN4lgK9pzIF66UnWXJw72XPgtCA7kbJSoPHl1fnsfo+8eFOQnvUM5C
-	 SrbTEdBUHfGg8E0fEp945Wzyb6S0eg9HSf9cY0g1KxsLFWdJnN0/JzreqWe+pHfVinq4c
-	 I5xliOeTElucz4WcSkCLqb4zErHievYvheE8Oxz8LItdGxM/SiagSdSlOkGu5a+ls+Q==
+	t=1796794990;
+	b=l3iZG1gbxly4UJvQcoWxklPeyUdLx7KsG61CagZ/a+m157fZkXv9i6fQcbo6+EmbYkY/
+	 JfFnDXvDFIEAa1VbB/eCf/6KY43atBYPOPxS3e/1D/YyWAdTfckSB3159i4NTFn/Y81th
+	 HTf6Y7N1uGntdrQx4iBUWpe730s/8Mk3lUXZNrhsuPsRWDGKgYIycpvjbVVnzcY35WlLR
+	 N/LFvUQpxwqqKd+uCEgrSnlpWW6AoCKrcShjNh1MCD/3X3VjvPiUK7QhJxjthm4ztUTWV
+	 OuDIxtQvbRifUKuaZDhg/swvNYJpzY1Mfj6qVQ1GHThWHhUpLdjGAeJeg8jVb285SpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794990;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=X5gmZ92G2xXruCbDxS24dhV+//XKo44HvUTEcey48Ak=;
-	b=yo+vq1R+2/qdro1vN61BB3jqZO+SSuhXaSYZme2Zia6BSWb/0AkMn6fTCGY8QjPnQ6kg
-	 iSfDiRD2zzBgg1UYp9Hw/6NoiAWJZObCUeR7SHaxaedntNq8y+bF8CxtrAnINPEMR15fB
-	 wynnjhCwSt7+4SZ/RtEgIxyuMSBLXy5oG/jQZWnCujbMy7pNc00TmeU8yG5DC6umQVtxg
-	 wqwCcyT2FZgbAHkCJVh7N7rZGkVfARUIUhqo6U/dTNlRNpaH4rbX4zoaU2DOdkFxmPJxY
-	 PNwNhkKbKH4jrhJR2hTQMVopzRs6uaNyK+748zKv/hHmUDnoV9T2wsgtdBP7/ttbx4g==
+	bh=Hmy9IV13RxduK7bzT0mTP+h+8nIf/Bb6IHyAdHzNtno=;
+	b=rBVmebhQsDYkV+S9Yr1+I5z/alRkFfm7Xu14EYj+E65P9nPE99cXOQBu2SlolYsEi4tp
+	 89F/+glYAi8wI+AibtEQevpu3m5ysV19hTtTNMD+pn8sOrierNwEOpBj/Um9zBIIP0yQ0
+	 eM17UBr/G4oDMGEGDUOlq7eanut0Ih5lr0vuJERq7MmNigTvEu5NmTERs4cVFi5Z8podL
+	 inu/IdECegNmYfK30XpGLmKQiZmj6MngP+uhvWxBFlj+6KhLgMOrfQKW9tY63gcjJAklN
+	 HcL4yvMNrRHlFdlPfibfmE58I+jhzqkaberPU2k1uzPO0LRpqXAf+JmQuVShzr7aeoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0+uY9AYV;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ev3YqDxt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49168606A32D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92320606A338
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0+uY9AYV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12C461F00936;
-	Wed,  9 Dec 2026 05:43:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ev3YqDxt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C9681F0092B;
+	Wed,  9 Dec 2026 05:43:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794989;
-	bh=X5gmZ92G2xXruCbDxS24dhV+//XKo44HvUTEcey48Ak=;
+	d=linux-foundation.org; s=korg; t=1796794990;
+	bh=Hmy9IV13RxduK7bzT0mTP+h+8nIf/Bb6IHyAdHzNtno=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=0+uY9AYVMTQhEL40bQYyX+q32SQpdPcG1/tGD5ffcUzF4m+pOYvZ6TFkGoQqTciCm
-	 mlTBj32dyIbADKj+hr7cVoW7dhf2gIc+L+ZnqhpZyInpk0JteDrU3VCH4iSqtNontU
-	 CWq6tdYwMpFZ0l8ZvRzWIQBZ+20mZgZARfbeg6Bs=
-Date: Tue, 08 Dec 2026 21:43:08 -0800
+	b=ev3YqDxtXEvz+SdPMkaFZ7aLnptIqFPTIxxQWhuIhHVg+GNW5RFfE3uZi6NG+Ump3
+	 4PmUq6zHAusKaGweq/ZTSB4VFBuS/rPt+SvPHV1yRPLRbsEyT6vKp4IQozLNbqwDHL
+	 8tiXYCRkk+vVJrFbgzTEIelK5L/OfjsshFq/KNk0=
+Date: Tue, 08 Dec 2026 21:43:09 -0800
 To: mm-commits@vger.kernel.org,ryan.roberts@arm.com,david@kernel.org,
-	baolin.wang@linux.alibaba.com,tongweilin@linux.alibaba.com,
-	akpm@linux-foundation.org
+	baolin.wang@linux.alibaba.com,akpm@linux-foundation.org,
+	tongweilin@linux.alibaba.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261027074904.3328878-4-tongweilin@linux.alibaba.com>
-References: <20261027074904.3328878-4-tongweilin@linux.alibaba.com>
-Subject: [merged mm-stable] tools-mm-thpmaps-fix-missing-mapping-names.patch removed from -mm tree
-Message-Id: <20261209054309.12C461F00936@smtp.kernel.org>
+In-Reply-To: <20261104061641.1115805-1-tongweilin@linux.alibaba.com>
+References: <20261104061641.1115805-1-tongweilin@linux.alibaba.com>
+Subject: [merged mm-stable] tools-mm-thpmaps-handle-carriage-returns-and-non-utf-8-filenames.patch removed from -mm tree
+Message-Id: <20261209054310.5C9681F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,47 +56,67 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: tools/mm/thpmaps: fix missing mapping names
+     Subject: tools/mm/thpmaps: handle carriage returns and non-UTF-8 filenames
 has been removed from the -mm tree.  Its filename was
-     tools-mm-thpmaps-fix-missing-mapping-names.patch
+     tools-mm-thpmaps-handle-carriage-returns-and-non-utf-8-filenames.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Weilin Tong <tongweilin@linux.alibaba.com>
-Subject: tools/mm/thpmaps: fix missing mapping names
-Date: Tue, 27 Oct 2026 15:49:04 +0800
+Subject: tools/mm/thpmaps: handle carriage returns and non-UTF-8 filenames
+Date: Wed, 04 Nov 2026 14:16:41 +0800
 
-VMAList splits smaps lines on whitespace and only keeps the mapping
-name when there are exactly six fields. Names containing whitespace,
-including paths with a (deleted) suffix, are therefore lost.
+VMAList opens smaps with universal newline handling and strict decoding.
+A carriage return in a mapped filename can split a header into multiple
+records, while non-UTF-8 bytes cause UnicodeDecodeError.
 
-Limit splitting to the five fixed fields and preserve the remaining
-name.
+Read LF-terminated records and use surrogateescape to preserve filename
+bytes. Escape filename characters that stdout cannot encode to avoid
+UnicodeEncodeError when printing mapping names.
 
-Link: https://patch.msgid.link/20261027074904.3328878-4-tongweilin@linux.alibaba.com
+Link: https://patch.msgid.link/20261104061641.1115805-1-tongweilin@linux.alibaba.com
 Fixes: 2444172cfde4 ("tools/mm: add thpmaps script to dump THP usage info")
 Signed-off-by: Weilin Tong <tongweilin@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
+Suggested-by: Andrew Morton <akpm@linux-foundation.org>
+Link: https://lore.kernel.org/linux-mm/20261101211644.c63a2028bbede0f763f41f80@linux-foundation.org/
+Reviewed-by: Ryan Roberts <ryan.roberts@arm.com>
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 
- tools/mm/thpmaps |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/mm/thpmaps |    7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
---- a/tools/mm/thpmaps~tools-mm-thpmaps-fix-missing-mapping-names
+--- a/tools/mm/thpmaps~tools-mm-thpmaps-handle-carriage-returns-and-non-utf-8-filenames
 +++ a/tools/mm/thpmaps
-@@ -198,7 +198,7 @@ class VMAList:
+@@ -196,7 +196,8 @@ class VMAList:
+     # instance to receive VMAs.
+     def __init__(self, pid='self', stats=[]):
          self.vmas = []
-         with open(f'/proc/{pid}/smaps', 'r') as file:
+-        with open(f'/proc/{pid}/smaps', 'r') as file:
++        with open(f'/proc/{pid}/smaps', 'r', newline='\n',
++                  errors='surrogateescape') as file:
              for line in file:
--                elements = line.split()
-+                elements = line.rstrip('\n').split(maxsplit=5)
+                 elements = line.rstrip('\n').split(maxsplit=5)
                  if '-' in elements[0]:
-                     start, end = map(lambda x: int(x, 16), elements[0].split('-'))
-                     major, minor = map(lambda x: int(x, 16), elements[3].split(':'))
+@@ -363,12 +364,14 @@ def cont_parse(vma, order, ranges, anons
+ def vma_print(vma, pid):
+     # Prints a VMA instance in a format similar to smaps. The main difference is
+     # that the pid is included as the first value.
++    name = vma.name.encode(sys.stdout.encoding, errors='backslashreplace')
++    name = name.decode(sys.stdout.encoding)
+     print("{:010d}: {:016x}-{:016x} {}{}{}{} {:08x} {:02x}:{:02x} {:08x} {}"
+         .format(
+             pid, vma.start, vma.end,
+             'r' if vma.read else '-', 'w' if vma.write else '-',
+             'x' if vma.execute else '-', 'p' if vma.private else 's',
+-            vma.pgoff, vma.major, vma.minor, vma.inode, vma.name
++            vma.pgoff, vma.major, vma.minor, vma.inode, name
+         ))
+ 
+ 
 _
 
 Patches currently in -mm which might be from tongweilin@linux.alibaba.com are
