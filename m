@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782990;
-	b=UZhGl/3T/C+Mwk2aKmcw2T36kFv6dFC96b9wI/gix2G/Xwu0ih5jXdukjVh9H7ChwrZL
-	 UEriqYaEHoDNlhTEWWaQBI7F+L0zrc3L6O7z2H/cn5NtTMf44w4BD4aFEjfyN9L3f04gk
-	 Ac46DzgkAB+XrIl6W/YxH4V6BqJ+0q3k1NO1iZ8uHwo0oQ7dNnRlrHWeJRK4nCIZSm3FF
-	 XzsjOUeVHkeZZYmKrMt0NowfGn/TSTyosBplxVHhkgEO1yxJKXzeTha8RESu8zW5+XOHS
-	 hdOnl/LlOZQ9JjpkqCg2fDzDzxyVg74ffHi8x6628AOzOP7pjKz6Sr37KVqotKvlhTg==
+	t=1796783080;
+	b=qygzicX5ihu6fUDUreSb82fKISEXKElUcEu6UzTK76X4jOoDglisuaQRmOanfOxz78KO
+	 3Tz9Z0O2dSREammsNL9K3OhTIB2S7FSQzW8BDHZ62FpkvIcWS1F7SZT7Q248ABmuOg4Sf
+	 mWGyazY08DHSa/5VTt1aF7W9WTYUeHmPrtAhKZ+6Oa5Asl3/Pk1ndj1lPJWuCpTsOcwNo
+	 Fvmw/I0tK96eQYeo4+MtYvbyj01BqNFHGAqpnFRnjsTGDxYmdBSWsVMfVANIcSZ3nRG8C
+	 wYUxwc+GhlueWDFXAfEaILkKkKCj+nfK7kFSEV858bKvDGY/SBxMt7im6NdilQGov0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783080;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=KxCoY/gULv2DhSXuA7M3REhQ0kibruaRaOQ71z97874=;
-	b=sgqyC2FTY7xN6Qkcp7tJMgDZ5JN1JvY+Znkmd/2wOtoaINDOxy9YVwf1G85bAHfDk/Uq
-	 xZY/5Mou95rV1CEa+TUFCzmOE4NhJgdvp0AEJQVC9qnVcIg6Bu21aZxPrer47lDQNMdOK
-	 0ni3ZmOaf7m3w1v2UE+zeCk9V39ruXASo03MT7xtYaFyUYH9w6HkXt5qRkIRK6eea4Kc2
-	 dP647a0JcJMbkqbEmiRjo/zkgSDOPXidyvghoreRW4vspvXBgt/DeEGIUlbKmwLoWyxT0
-	 pwBmlY9RvPAjAxLoIuvCY7n+cQCyVn6kiXjsYJ0J7yOgP6GGbjXVs4IoUJjsqNmAjwg==
+	bh=l5zdBDTeX7O57D57bk8Xd8sSrH3jZnjVIR0fy6daB3A=;
+	b=NdWyIk1SZ/jYSHPi0fxOCePM5S8tuNagkqWlv5wMoVEq1oJDBVVbc5bc923hWkJhwbof
+	 JnWQEmk3+1vJ1UKmQGicTpuWqgyC1HjrGuNbndqhS2bRtyEsm2nd7nNU9IuZEQFn4IIvD
+	 vBbvGxc2nZPlnBBksRijMsRbBrGxVLvsepz/cko63VoE5olPJ9wPHCsDE+MzKcBeQ6CUk
+	 15u6xe/DqIgcTGPRgnMoQJPh4dCVmeH5rZbW62BHUhd7dpJeSKEJBhkp6G8MQ6mmntbDX
+	 Cm2YLJBBjxaLMQZ2uFhpfhZPVWizcGSnpGrCnbisNNUnoNT3Q3VccoPthaoDSnPGplg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="iogdY0B/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="b/DTNUPz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4302A606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 02:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73AE9606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 02:24:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iogdY0B/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6A01F00936;
-	Wed,  9 Dec 2026 02:23:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=b/DTNUPz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AB761F0092B;
+	Wed,  9 Dec 2026 02:24:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796782989;
-	bh=KxCoY/gULv2DhSXuA7M3REhQ0kibruaRaOQ71z97874=;
+	d=linux-foundation.org; s=korg; t=1796783080;
+	bh=l5zdBDTeX7O57D57bk8Xd8sSrH3jZnjVIR0fy6daB3A=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=iogdY0B/iaCK9g4Zfq9J2HER3dekuS1r8wZ79SqDK07SkG5C2yCPcfxCcduSE4V0M
-	 OPaF2eaVT/x/Prr1nosdvu9iuqG2c1YpMdg5oiocBgaOsQwsnTiWdTaUIJSmYem6E7
-	 1COZe3E/7/oL5wfBG/Brl4dudv6gN/BnxlD3zVH4=
-Date: Tue, 08 Dec 2026 18:23:09 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,david@kernel.org,
-	mason@kernel.org,akpm@linux-foundation.org
+	b=b/DTNUPzUIGg8v3DsbXVtDn/WQIEt0kQzq/XfjPdi6Mwh1CJd+8kHeskYwMguNIa/
+	 yw/Xabmo2bEBeXrBsY18m3tQWAXNcuSyEL05m7AM0VDDj4qenIGZWPi7MNM+qv5NXN
+	 IjIbSZHm/6V0tEyI9d9Xl8a46cP8ehNeIGc2YJh0=
+Date: Tue, 08 Dec 2026 18:24:39 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,shuah@kernel.org,
+	rppt@kernel.org,mhocko@suse.com,liam@infradead.org,david@kernel.org,
+	warren.xiong@ugreen.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129-fixes-execmem-cache-free-v1-1-66a4c9c99272@kernel.org>
-References: <20261129-fixes-execmem-cache-free-v1-1-66a4c9c99272@kernel.org>
-Subject: + mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch added to mm-unstable branch
-Message-Id: <20261209022309.8F6A01F00936@smtp.kernel.org>
+In-Reply-To: <AD4070258BC5165A+20261130053820.66354-1-warren.xiong@ugreen.com>
+References: <AD4070258BC5165A+20261130053820.66354-1-warren.xiong@ugreen.com>
+Subject: + selftests-mm-check-errno-for-map_fixed_noreplace-collisions.patch added to mm-unstable branch
+Message-Id: <20261209022440.2AB761F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/execmem: make sure freed memory is removed from busy_areas
+     Subject: selftests/mm: check errno for MAP_FIXED_NOREPLACE collisions
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+     selftests-mm-check-errno-for-map_fixed_noreplace-collisions.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-mm-check-errno-for-map_fixed_noreplace-collisions.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,141 +79,77 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/execmem: make sure freed memory is removed from busy_areas
-Date: Sun, 29 Nov 2026 17:16:40 +0200
+From: Warren Xiong <warren.xiong@ugreen.com>
+Subject: selftests/mm: check errno for MAP_FIXED_NOREPLACE collisions
+Date: Mon, 30 Nov 2026 13:38:20 +0800
 
-When memory is freed to the ROX cache, __execmem_cache_free() adds it to
-free_areas and then removes it from busy_areas by storing NULL over its
-entry.
+The MAP_FIXED_NOREPLACE selftest checks whether overlapping mmap() calls
+fail without verifying the expected EEXIST error.
 
-Even though this replaces a single existing entry, the maple tree may need
-to allocate new nodes, e.g.  when the entry is the last one in its leaf. 
-If that allocation fails, the error is ignored and the memory ends up in
-both trees.
+Check errno in all four overlapping mapping cases to prevent false passes
+when mmap() fails for unrelated reasons.
 
-When the entire chunk is free, execmem_cache_clean() vfree()s it, but the
-stale entry remains in busy_areas.  If an allocation outside the cache
-later gets an address in that range, execmem_free() mistakes it for cache
-memory.  Usually this leaks the allocation and causes endless CPA warnings
-because the delayed work keeps trying to free it.
+All nine tests pass on Linux 7.0.0-31-generic (x86_64).  Injecting ENOMEM
+with strace into each of the four overlapping mmap() calls independently
+results in exit status 0 before the change and 1 afterwards.
 
-It is worse if new text was allocated at the start of the stale range. 
-What is left of the stale entry still points there, so the new text
-becomes non-executable.
+ChatGPT assisted with the analysis, code changes and test design.
 
-For example:
-
-	p0 = execmem_alloc(EXECMEM_BPF, SZ_4M);
-
-	/*
-	 * p0 is in both free_areas and busy_areas,
-	 * execmem_cache_clean() frees the chunk
-	 */
-	execmem_free(p0);
-
-	/* new 2M chunk at the same address, p1 == p0 */
-	p1 = execmem_alloc(EXECMEM_MODULE_TEXT, SZ_64K);
-
-	/* plain vmalloc() between p0 + 2M and p0 + 4M */
-	p2 = execmem_alloc(EXECMEM_MODULE_DATA, SZ_64K);
-
-	/*
-	 * finds the stale entry at [p0 + 64K, p0 + 4M) that still points
-	 * to p0, makes p1 non-executable and leaks p2
-	 */
-	execmem_free(p2);
-
-The allocation can only fail when the system is nearly out of memory, so
-this is unlikely to happen in practice.
-
-Preallocate the maple tree nodes before adding the memory to free_areas. 
-If this fails, let the delayed work free the memory later, just like for
-any other error.
-
-[rppt@kernel.org: rewrote the changelog and the comment, used goto for error handling]
-Link: https://patch.msgid.link/20261129-fixes-execmem-cache-free-v1-1-66a4c9c99272@kernel.org
-Fixes: 2e45474ab14f ("execmem: add support for cache of large ROX pages")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/AD4070258BC5165A%2B20261130053820.66354-1-warren.xiong@ugreen.com
+Signed-off-by: Warren Xiong <warren.xiong@ugreen.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
 
- mm/execmem.c |   18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ tools/testing/selftests/mm/map_fixed_noreplace.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/mm/execmem.c~mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas
-+++ a/mm/execmem.c
-@@ -343,6 +343,11 @@ static inline void *pending_free_clear(v
+--- a/tools/testing/selftests/mm/map_fixed_noreplace.c~selftests-mm-check-errno-for-map_fixed_noreplace-collisions
++++ a/tools/testing/selftests/mm/map_fixed_noreplace.c
+@@ -95,6 +95,8 @@ int main(void)
+ 		dump_maps();
+ 		ksft_exit_fail_msg("Error:1: mmap() succeeded when it shouldn't have\n");
+ 	}
++	if (errno != EEXIST)
++		ksft_exit_fail_msg("Error:1: expected EEXIST, got %d\n", errno);
+ 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
+ 	ksft_test_result_pass("Second mmap() 5*PAGE_SIZE at base\n");
  
- static int __execmem_cache_free(struct ma_state *mas, void *ptr, gfp_t gfp_mask)
- {
-+	/*
-+	 * Use a separate maple state because mas_preallocate() may modify it
-+	 * and the callers need mas intact if freeing fails.
-+	 */
-+	MA_STATE(mas_busy, mas->tree, mas->index, mas->last);
- 	size_t size = mas_range_len(mas);
- 	int err;
+@@ -114,6 +116,8 @@ int main(void)
+ 		dump_maps();
+ 		ksft_exit_fail_msg("Error:2: mmap() succeeded when it shouldn't have\n");
+ 	}
++	if (errno != EEXIST)
++		ksft_exit_fail_msg("Error:2: expected EEXIST, got %d\n", errno);
+ 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
+ 	ksft_test_result_pass("mmap() 2*PAGE_SIZE at base+PAGE_SIZE\n");
  
-@@ -353,12 +358,21 @@ static int __execmem_cache_free(struct m
- 	execmem_fill_trapping_insns(ptr, size);
- 	execmem_restore_rox(ptr, size);
+@@ -132,6 +136,8 @@ int main(void)
+ 		dump_maps();
+ 		ksft_exit_fail_msg("Error:3: mmap() succeeded when it shouldn't have\n");
+ 	}
++	if (errno != EEXIST)
++		ksft_exit_fail_msg("Error:3: expected EEXIST, got %d\n", errno);
+ 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
+ 	ksft_test_result_pass("mmap() 2*PAGE_SIZE  at base+(3*PAGE_SIZE)\n");
  
--	err = execmem_cache_add_locked(ptr, size, gfp_mask);
-+	err = mas_preallocate(&mas_busy, NULL, gfp_mask);
- 	if (err)
- 		return err;
+@@ -150,6 +156,8 @@ int main(void)
+ 		dump_maps();
+ 		ksft_exit_fail_msg("Error:4: mmap() succeeded when it shouldn't have\n");
+ 	}
++	if (errno != EEXIST)
++		ksft_exit_fail_msg("Error:4: expected EEXIST, got %d\n", errno);
+ 	ksft_print_msg("mmap() @ 0x%lx-0x%lx p=%p result=%m\n", addr, addr + size, p);
+ 	ksft_test_result_pass("mmap() 2*PAGE_SIZE bytes at base\n");
  
--	mas_store_gfp(mas, NULL, gfp_mask);
-+	err = execmem_cache_add_locked(ptr, size, gfp_mask);
-+	if (err)
-+		goto err_destroy_mas_busy;
-+
-+	mas_store_prealloc(&mas_busy, NULL);
-+	mas_pause(mas);
- 	return 0;
-+
-+err_destroy_mas_busy:
-+	mas_destroy(&mas_busy);
-+	return err;
- }
- 
- static void execmem_cache_free_slow(struct work_struct *work);
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from warren.xiong@ugreen.com are
 
-mm-swap-fix-large-swap-in-across-swap-file-extents.patch
-hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
-mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
-mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
-mm-vma-fix-uncharge-after-failed-stack-relocation.patch
-mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
-mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
-mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-mm-filemap-update-the-folio-order-range-atomically.patch
-mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
-mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
-mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
-mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
-mm-list_lru-fix-xarray-node-leak-at-destroy.patch
-mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+selftests-mm-check-mprotect-return-values-in-soft-dirty-test.patch
+selftests-mm-check-errno-for-map_fixed_noreplace-collisions.patch
 
