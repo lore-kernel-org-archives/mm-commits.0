@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798416;
-	b=YWQF1Poxhty+aunUIgJOr1kOUld/5XIlEHIvuwAYEOOZ7fuKSovHW4YqkEA5Faf7MU0P
-	 N/4pf+3SAUWuLtF0BrpP8lk6+MR0U5MaY1Z9xu+m9I7+P65bFjZNz9tgm7UTM7IhYpega
-	 iYaw2uhAizY94AoVO67YLjuWrrwji1NM8kqa36cnMU2DD2yEHdDKwEEpELc45ugM1Z+qL
-	 Gew1CaGgqBLUJq1n32uYbpkO2P1x9SJRVOmfL1XSQuqygl9xRvedhHY1AAUxvSt3nX5D5
-	 fMX7iazp3PwhXcht8+QveZFFUN+29MayvawbAJ3U+nGGcueCHKZmxninFYPSrl0StIA==
+	t=1796798418;
+	b=1tnU0xscJO0tPyvjd5mH9ffmiOl6aCA3ZWgT7ooGNZkbaQ3ktcyoPRb+cUjzneZMt4oA
+	 ShYeEjqLWjT2U6w0uK6mOTk8vSIDqhr/OPfehkooTPgbpPTGIGVAAZDV58Z03BrogeNPR
+	 1Ho7peP2NkquWRm1YeAsNOa9ciGV7TOHfdXZTJAjZTL67XJkbkt2gbBCAX71721vNfCGJ
+	 +E/P6p9Q0qdapMLrG0HWRuKcwRt4l3C1KJQd+jCCEYm5BcBdafh1vKvv0MUA9LpAIU3O+
+	 BN3+NuT30dUbJha6+y2r38gZsTLewjgxuvW729Tf+SgMeX4AjvaU8B5V8QvURn/n0pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798418;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=cNzpnBCPiQ3wCneISdOINhlCZPL0xOyFgqgYrR6Tf1E=;
-	b=RR0ubu2IgIMcjmcTqEAn0/IRsjjESK0US/9QJOHZeLX/uwK1j4g/Oq0ylzTUp/T3Ofu6
-	 s73BmNyjGu+3BOU+snE+089eXhErvhSaN+xlDvCNcmvScUQ/L3ok0NHNdwiaH347zfwld
-	 upjQlZq+8H/MbHP7bVrnRYX9VfK8F/iVrm0VGb3N64TCtb9usZeeO57GMsOIOubJHDGs5
-	 Z+QaK3pXcM16EQXWp9WmrSaPvQ8Z4Utml28ceYSbmsDzi3Q6h95ou7ROcEsup2vnKkUg4
-	 jAEqjZHqH/lXkeEWFGXqKysVq0SiOajo8QyTsr9BbocOmKEZgBzz8csi8Ki6JQMqJGw==
+	bh=sow1TWBQG/y/6PdLzaiSc/B2dc8gDGuA4KlllW8nOAU=;
+	b=nGAJnJfzLNLE2Ad3sVq3IsNvGcymViByRFr2+hLILg+BFvjsEGLL45XJCkqSU8Wm7Dp4
+	 8Gt6F0/tugJxFnEzCTK+7rulo9pB+okGk8BpNOhE3rBmoSCBkk3VGWqpJjZFMYiH75clJ
+	 ammFTXJonUUatd5ZG6jpeSVE43g7ELE2WEPtRyAggKq1yy58N0y51N5x3NiSIEFUff/Oe
+	 g3BpzqNJX/feD5z5MUsffAvpIKpQqUBg2eA6DVeuaLHZvTHp+S6IX0MZzx2IklIeeJWmk
+	 GbczPOayqzOzYRtyB5Wkv5v5Om10ahC9IIsqCYbTixZwNWfVt4HkJhLLeQ9dLXUdsSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rN0cKJPh;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FIvNFcfp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F25606A338
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 06:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3DC606A334;
+	Wed,  9 Dec 2026 06:40:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rN0cKJPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BAB91F0092B;
-	Wed,  9 Dec 2026 06:40:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FIvNFcfp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A531F0092B;
+	Wed,  9 Dec 2026 06:40:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796798416;
-	bh=cNzpnBCPiQ3wCneISdOINhlCZPL0xOyFgqgYrR6Tf1E=;
+	d=linux-foundation.org; s=korg; t=1796798418;
+	bh=sow1TWBQG/y/6PdLzaiSc/B2dc8gDGuA4KlllW8nOAU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=rN0cKJPhePv4HX1wFoOFOLmoRhX4o/q2fcyam2A2tC6JRfcNL++VYjRVlegAaY/IL
-	 uV38GBjjxO0I04B6dkjMNEv+cnZxv0Kz6i+5lLZ4xaK00Xc8qdFV/p1ZVHYO11COI3
-	 RG5qdws/g467tEb78MwqjBtk9yiiJo655jDG/uvM=
-Date: Tue, 08 Dec 2026 22:40:15 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,ritesh.list@gmail.com,
-	qi.zheng@linux.dev,pavrampu@linux.ibm.com,mpe@ellerman.id.au,
-	maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
+	b=FIvNFcfpXYPYSek3V2+rk6AMMni+21Tlp14t2EIL8Cb98y9b93AwSWJIpdRDIrc/n
+	 magBNhCniayp7ravdBgmmmdEnTLQIWVZdAwznLskZkAoRorc2VQrW5MhrKrCQziPzu
+	 P8e20UVGdJE3w+llpG0o+1oqGYOAmrV7BdwKIiNs=
+Date: Tue, 08 Dec 2026 22:40:18 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
+	ritesh.list@gmail.com,qi.zheng@linux.dev,pavrampu@linux.ibm.com,
+	mpe@ellerman.id.au,maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
 	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205050238.35554-1-songmuchun@bytedance.com>
-References: <20261205050238.35554-1-songmuchun@bytedance.com>
-Subject: + powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch added to mm-unstable branch
-Message-Id: <20261209064016.5BAB91F0092B@smtp.kernel.org>
+In-Reply-To: <20261205032627.4745-7-songmuchun@bytedance.com>
+References: <20261205032627.4745-7-songmuchun@bytedance.com>
+Subject: + powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch added to mm-unstable branch
+Message-Id: <20261209064018.98A531F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
+     Subject: powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
 has been added to the -mm mm-unstable branch.  Its filename is
-     powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
+     powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -82,44 +82,85 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
-Date: Sat,  5 Dec 2026 13:02:38 +0800
+Subject: powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
+Date: Sat, 05 Dec 2026 11:26:26 +0800
 
-Removing the PowerPC radix override makes vmemmap_set_pmd() use
-virt_to_phys().  With CONFIG_DEBUG_VIRTUAL, that checks pfn_valid() before
-sparsemem has necessarily published the backing section's memmap and can
-emit repeated warnings during early population.
+PowerPC radix vmemmap population can reuse an existing PMD mapping for
+a device DAX range marked HVO-enabled. The reused mapping is ordinary:
+its tail struct pages are not remapped to the shared tail page.
 
-Use __pa(), matching vmemmap_pte_populate() and the removed override.
+Leaving the section marked HVO-enabled makes memmap_init_zone_device()
+treat the range as optimized and skip initializing real tail struct pages
+that remain in use. This first triggers a zone mismatch warning, then
+faults while initializing the pageblock flags:
 
-Link: https://patch.msgid.link/20261205050238.35554-1-songmuchun@bytedance.com
+  WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
+  Call Trace:
+    memmap_init_zone_device+0x164/0x430
+    memremap_pages+0x43c/0x93c
+    devm_memremap_pages+0x3c/0xa4
+    dev_dax_probe+0x264/0x3d0
+    dax_bus_probe+0x140/0x1c8
+
+  BUG: Kernel NULL pointer dereference on read at 0x00001400
+    __set_pfnblock_flags_mask.constprop.0+0x34/0x160
+    memmap_init_zone_device+0x358/0x430
+
+Without these diagnostics, the uninitialized metadata remains latent until
+userspace accesses the device DAX range and triggers a later panic.
+
+Mark the section non-HVO when reusing a PMD mapping so its state matches
+the actual vmemmap layout and core ZONE_DEVICE code initializes all real
+struct pages.
+
+The Fixes target predates the section-based vmemmap optimization
+infrastructure, so this patch cannot be applied directly to some older
+kernels. Older kernels instead need to pass the vmemmap bounds to a
+range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
+a PMD leaf overlaps the range. This reuses the existing mapping normally
+and makes core ZONE_DEVICE code initialize all real tail entries.
+
+Link: https://patch.msgid.link/20261205032627.4745-7-songmuchun@bytedance.com
+Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>
+Reported-by: Pavithra <pavrampu@linux.ibm.com>
+Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
-Cc: Pavithra <pavrampu@linux.ibm.com>
-Cc: Lance Yang <lance.yang@linux.dev>
 Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Chris Down <chris@chrisdown.name>
+Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
 
- mm/sparse-vmemmap.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/powerpc/mm/book3s64/radix_pgtable.c |   11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
---- a/mm/sparse-vmemmap.c~powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
-+++ a/mm/sparse-vmemmap.c
-@@ -440,7 +440,7 @@ int __meminit vmemmap_populate_basepages
- void __weak __meminit vmemmap_set_pmd(pmd_t *pmd, void *p, int node,
- 				      unsigned long addr, unsigned long next)
- {
--	WARN_ON_ONCE(!pmd_set_huge(pmd, virt_to_phys(p), PAGE_KERNEL));
-+	WARN_ON_ONCE(!pmd_set_huge(pmd, __pa(p), PAGE_KERNEL));
- }
+--- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds
++++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
+@@ -1229,7 +1229,16 @@ static int __meminit vmemmap_populate_co
+ 			return -ENOMEM;
  
- int __weak __meminit vmemmap_check_pmd(pmd_t *pmd, int node,
+ 		if (pmd_leaf(READ_ONCE(*pmd))) {
+-			/* existing huge mapping. Skip the range */
++			unsigned long addr_pfn = page_to_pfn((struct page *)addr);
++			struct mem_section *ms = __pfn_to_section(addr_pfn);
++
++			/*
++			 * Existing PMD mappings can cover the edges of a valid
++			 * HVO populate range. They are ordinary vmemmap mappings,
++			 * so the current section must not be treated as HVO-backed
++			 * when its struct pages are initialized later.
++			 */
++			section_set_compound_order(ms, 0);
+ 			next = pmd_addr_end(addr, end);
+ 			continue;
+ 		}
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
