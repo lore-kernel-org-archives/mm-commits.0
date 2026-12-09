@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795151;
-	b=l8SKa6FDCimwQbvQ5m95YPpkkQFccQyCNeDYv5j+EFcZ/ICXnqQQ2N1/zxAo6L4RSvNM
-	 +0s8NQoSPFz7HY5RL8gAwi9vhFolBIQQYTkK+0M999qJCaMsi9VbDboSqGtOrjP+dTmZw
-	 zZJE27NvW7SP2/e1p4DgXWU3yCRkB8llEQYrIvwp/owFb6GHTD/USncuRntmgQyAd46yx
-	 L5Zoxg6aMXJfx5xjqdmX/XDgKuRucu3JwWaipO5quXkK4lGIl4G5oiSaVFjMs4+5/qGrN
-	 lE2ZauoV9p/KXaxoJZXTj9Ue6LMyVvrGPMY6d6naIwxATpk51PyehZmlXbvkbQfh6bA==
+	t=1796795153;
+	b=t/+CH6Fz1XO3GeqX4vBu0DHNBWnOo5zyQm/RzU7h8+CALfFom2J3xJE0OJT7ktRgP4p3
+	 46sCRDo4Q1T/VjrddfbdbEcCXbylb4ynclxL4YL4b9QmBIxdDpnqxCFgs+4HSJMkR2QU1
+	 W6MDU7l2lhySxXrCfE0sO0GCWHcWtN9kH53+vE1A4FrraylGd/+vdbCc1HTs670lyaNJs
+	 a5ssmX6ZTTUodSO97lyu5h9BQtATWQfNoHC0KN8kNVo1MP8io5EpHbJAtmibYzSlNEBbO
+	 tlq9AWrFcG1aNAFbErocTIZlitmQ/tuaNzQCv66zJoz6Akl4AcQmQSFRonIYw5tcpMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795153;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=5FAfl+zWMkux6KguR1toCkXZUIgCQNJKlqwue5apQUg=;
-	b=G6TjMJ+Pv2R/US/mFI/UmtY1Tpk5FbM83Rm56RupFh0F6PIK64hGGfag3fmA7FXyJhuz
-	 Q4T33GXW2awfaWHoUFLIZLifwbIIsL2paCq0zSpuP0Ghp5ujOwY5WJQmb/n5i01AIF99Q
-	 d1mEdyZu/Jbe9x9vXj+Amc/3LpzVV4GD8JGlFrOqvVFlHCB/LVMP79kwmV+FcDS1ftauj
-	 OM2f72049nLa65vQtC9w2m1RVQZOnfg/oVJ1xNsi+hYH+bHDK+Bx3eI7whrOO6q7tVpx7
-	 bYfthzq+fpMlYBcXwGdCtpGck7wgXyppcbXQ886Olc2SKduXulgFXcWUVe5krnCx9bA==
+	bh=y8lauUc1OkdM0fCCQgrWIziKBVeDbAxcPwIXbHm5E6c=;
+	b=CpvCx9qH5xCl1z5m1UqtGvA89p6jM0j1NX31RrqPPgtjM0vhRv/FvJbzN479W9SitiRX
+	 QfeqaCPlp24lNyVbj9Wy81VjkfnqxrmXlAIZyLUJaJuAOAKvn4Kg2Vl+2N/qrygjHFS0T
+	 2RGUnXvrrEXTdKzeULtmmAKu44mjarZ4sRRLaV2rvc6+Uybh0t/iwsE8FBOcNpfMvvMLW
+	 U3pYvWKURbbqRFMkBSsMjupPX95QconIzXYVZMasMeKjjAR3AZOyFB4pMYKWfAbDFAvd7
+	 Xeh8aERyauMiTnJ0VZJLJrO62auQmZj8b6s79MtN/FapymHsS7kDvB7dafOkBYHSuvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="Jv/sr/QC";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=heCCoV01;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD2AB606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C064606A32F
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Jv/sr/QC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7A401F0092B;
-	Wed,  9 Dec 2026 05:45:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=heCCoV01
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4C21F0092B;
+	Wed,  9 Dec 2026 05:45:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795151;
-	bh=5FAfl+zWMkux6KguR1toCkXZUIgCQNJKlqwue5apQUg=;
+	d=linux-foundation.org; s=korg; t=1796795153;
+	bh=y8lauUc1OkdM0fCCQgrWIziKBVeDbAxcPwIXbHm5E6c=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Jv/sr/QC99sDsFva3cN+R2wes9UTPqS1+yG8CkjHobxYGN1VFXgblHfK5/0mvFDZi
-	 hMJ+Z5JJyjOOVa+TmRn+LT3DGVX7rluvKY4aFLSB3YHHdM+yGUN5yPCkBs2WYTR5Nv
-	 qE5JfcB635dFaB8ZhZcaFmRGHswVWcIGRvsleclA=
-Date: Tue, 08 Dec 2026 21:45:51 -0800
+	b=heCCoV018knnbTEZmwV9MLDbQwFSKnA1l6/SWTBUmiZ71+OBoIVrVQDe3WmCZAenp
+	 T6ZdIKTa3n0xaffOq3/n0Q3+RJ/zz/hyl131jYLTSXwEsVKkj6em6VBm12uW6Bz9+X
+	 X/uhcQY9gEJ4ET0KY202lc6wxCqTvVBwOBd7GYmg=
+Date: Tue, 08 Dec 2026 21:45:52 -0800
 To: mm-commits@vger.kernel.org,yosry@kernel.org,richardycc@google.com,
 	nphamcs@gmail.com,minchan@kernel.org,hannes@cmpxchg.org,bgeffon@google.com,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261111064707.2568433-7-senozhatsky@chromium.org>
-References: <20261111064707.2568433-7-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-allocate-zsmalloc-object-under-slot-lock.patch removed from -mm tree
-Message-Id: <20261209054551.A7A401F0092B@smtp.kernel.org>
+In-Reply-To: <20261111064707.2568433-8-senozhatsky@chromium.org>
+References: <20261111064707.2568433-8-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zswap-do-not-free-the-entry-if-its-pool-is-null.patch removed from -mm tree
+Message-Id: <20261209054552.DA4C21F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,100 +56,57 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: allocate zsmalloc object under slot lock
+     Subject: zswap: do not free the entry if its pool is NULL
 has been removed from the -mm tree.  Its filename was
-     zram-allocate-zsmalloc-object-under-slot-lock.patch
+     zswap-do-not-free-the-entry-if-its-pool-is-null.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: allocate zsmalloc object under slot lock
-Date: Wed, 11 Nov 2026 15:46:29 +0900
+Subject: zswap: do not free the entry if its pool is NULL
+Date: Wed, 11 Nov 2026 15:46:30 +0900
 
-zram_write_page() and write_incompressible_page() allocate and write
-zsmalloc object first and take slot lock only to free the old slot data
-and set the new handle.  A subsequent patch makes zsmalloc store object
-location directly in zram table entry, so we need to free the slot before
-we allocate a new object for it.
+zswap_entry_free() warns if the entry has no pool (which should never
+happen), skips zs_free() and then frees the entry.  A subsequent patch
+embeds zsmalloc handle into zswap_entry, so zsmalloc object will point to
+the entry, and we cannot free the entry while the object is still there.
 
-Free the slot and allocate the object under slot lock.  recompress_slot()
-already allocates objects under it, and GFP_NOIO reclaim cannot re-enter
-zram write path.
+Bail out early and leak the entry, its cgroup charge and stats instead.
 
-mem_limit is checked before slot_free() (previous patch), so hitting the
-limit keeps the old slot data.  zs_malloc() can still fail after
-slot_free(), e.g.  when we write from reclaim (PF_MEMALLOC), which is
-swap-out, so the old slot data (if any) is stale anyway, or when the
-writer is an OOM victim that has no reserves left.  The slot is left empty
-then, matching standard block write-failure semantics.
-
-Link: https://patch.msgid.link/20261111064707.2568433-7-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261111064707.2568433-8-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Yosry Ahmed <yosry@kernel.org>
+Suggested-by: Yosry Ahmed <yosry@kernel.org>
+Acked-by: Yosry Ahmed <yosry@kernel.org>
+Acked-by: Nhat Pham <nphamcs@gmail.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Brian Geffon <bgeffon@google.com>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 
- drivers/block/zram/zram_drv.c |   13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ mm/zswap.c |    9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
---- a/drivers/block/zram/zram_drv.c~zram-allocate-zsmalloc-object-under-slot-lock
-+++ a/drivers/block/zram/zram_drv.c
-@@ -2250,11 +2250,15 @@ static int write_incompressible_page(str
- 	struct zs_handle *handle;
- 	void *src;
+--- a/mm/zswap.c~zswap-do-not-free-the-entry-if-its-pool-is-null
++++ a/mm/zswap.c
+@@ -787,10 +787,11 @@ static void zswap_entry_free(struct zswa
+ 	struct zswap_pool *pool = zswap_entry_pool(entry);
  
-+	slot_lock(zram, index);
-+	slot_free(zram, index);
- 	handle = zs_malloc(zram->mem_pool, PAGE_SIZE,
- 			   GFP_NOIO | __GFP_NOWARN |
- 			   __GFP_HIGHMEM | __GFP_MOVABLE, page_to_nid(page));
--	if (IS_ERR(handle))
-+	if (IS_ERR(handle)) {
-+		slot_unlock(zram, index);
- 		return PTR_ERR(handle);
-+	}
- 
- 	update_used_max(zram);
- 
-@@ -2262,8 +2266,6 @@ static int write_incompressible_page(str
- 	zs_obj_write(zram->mem_pool, handle, src, PAGE_SIZE);
- 	kunmap_local(src);
- 
--	slot_lock(zram, index);
--	slot_free(zram, index);
- 	set_slot_flag(zram, index, ZRAM_HUGE);
- 	zram->table[index].handle = handle;
- 	set_slot_size(zram, index, PAGE_SIZE);
-@@ -2315,11 +2317,14 @@ static int zram_write_page(struct zram *
- 		return write_incompressible_page(zram, page, index);
- 	}
- 
-+	slot_lock(zram, index);
-+	slot_free(zram, index);
- 	handle = zs_malloc(zram->mem_pool, comp_len,
- 			   GFP_NOIO | __GFP_NOWARN |
- 			   __GFP_HIGHMEM | __GFP_MOVABLE, page_to_nid(page));
- 	if (IS_ERR(handle)) {
- 		zcomp_cstrm_put(zstrm);
-+		slot_unlock(zram, index);
- 		return PTR_ERR(handle);
- 	}
- 
-@@ -2328,8 +2333,6 @@ static int zram_write_page(struct zram *
- 	zs_obj_write(zram->mem_pool, handle, zstrm->buffer, comp_len);
- 	zcomp_cstrm_put(zstrm);
- 
--	slot_lock(zram, index);
--	slot_free(zram, index);
- 	zram->table[index].handle = handle;
- 	set_slot_size(zram, index, comp_len);
- 	mark_slot_accessed(zram, index);
+ 	zswap_lru_del(entry);
+-	if (!WARN_ON_ONCE(!pool)) {
+-		zs_free(pool->zs_pool, entry->handle);
+-		zswap_pool_put(pool);
+-	}
++	if (WARN_ON_ONCE(!pool))
++		return;
++
++	zs_free(pool->zs_pool, entry->handle);
++	zswap_pool_put(pool);
+ 	if (entry->objcg) {
+ 		obj_cgroup_uncharge_zswap(entry->objcg, entry->length);
+ 		obj_cgroup_put(entry->objcg);
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
