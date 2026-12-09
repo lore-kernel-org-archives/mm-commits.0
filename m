@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795029;
-	b=tDnLxEF5ixh3S8s/G4Pex/7p3rrav1nK+S9VJKkTPgWnfAs8jnMZw0yrDFemkmoKu0Qd
-	 qOIAzWCL0xvV3WJaKECSxuoiOwVBaUbwdPQ+TwbaasVwLP5zRT3eae2qBo2E0HVbMHjQb
-	 HpTWG2LWMCfM/7FHsFMC/4gkVPFPQ2IdkR3R0oiOUmZf7n9HWTRYKPuoXh3BIKJ8q8G1A
-	 pXn1C/qhyMNIQJla0o4A+WsO6LhJbseHb0+pMwCtnjk6N94XFiYYL04N8R0OpbGgVxw2w
-	 khvo56MTD2riAnvSDa5X1N5JE/5sFAGYkLVE8Bp5FV/NtYsmOh9XSW+dQjQvGfoXbKQ==
+	t=1796795031;
+	b=dHFzA1GzkZRaXIGi5lvbgDxCaFHBaisLsKKooL/VL3rrcP2lS4bo0kHcVUGq3ZWlirzJ
+	 aNS9CbPPKlReQc7/bxDh57XbCtQXcyc+llkKNn45+AAlkOOK3Wrpa1XFnDj8NCFKv0wT1
+	 paEPwTH91G+Su1r+T8O6Fgcb7OgJ2bUfEoqtLddGYybBM0vyflUMAp7i3uhDZnQYl2OSy
+	 BJS2itQAb2CL+7K6k2RJ6teiDbOnnk2/lZMASDZAeTgpAbNnmq4qSCyP5iLFwCA7T3Ii6
+	 3tazqV52ME/Zp3khO6JV6h4ezpT6ZE8nUvZr52uDGdgpPpOe5b2BKvSSFQVF0aT8fUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795031;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=3kQ5I57jIPw8gzJ3a0xSsRAd5fYalEwTy6cZHEhpOQw=;
-	b=BccX/W/9XcnTv/AoPKxjMYeNt0vgCZO2W7Wd9dSY1lgr2taUuqykiodbo+R6tEly0pb1
-	 2FmKfoSp5JRszOB5/hP/eo8b7lXCb9mq3Dvhgki/8HWS+hR4R0BlbAv0oB5/i7+oVyZWr
-	 KSstS3thZdYrStCCaVd1X8bYQ/qet2ELO16wY+8G1DYErM9JXqd552ScweR630rpMBj9q
-	 2dfUgBTs/Siaw7Zo5AYqOgFOgrZ2DPjYf0ESJ2oH668n5kCF6yR1cSO28GpBMGGH8ZFvy
-	 +Tp7+mpSs7hdH97fjYIBBlIkNTddef1xWq+idwLq14rpkPTTqMLzRQ23+wpAIccvx4g==
+	bh=ur6TcH2mGRL0Kex5dNaoi4Zfd1bTAV2dm4+vMo3uUGc=;
+	b=iVS0GBObPMm3K2GGBkFnP2jxb/Q6Bmcxpc7pL7ukyCekUuQX08XYPbXb5TZ5d4TqHym1
+	 /TlHC7dQVJUHS5FhE6GAbqQX556VQi4BcRddEKBIGsUILflbon5Fq4T2xhMGfrbFY5W+K
+	 eiKwB7WnP041NnOET4/TD99poETXS5Jh+gcGF4OS/gDFO4oI3ARG+tdDRKGJIFfMs7rLF
+	 gjNrCw+kK/2+aMcVaMxBUenGJjvceWtSmP0lI7X8ITwoZ1FUWwz3xaeK2ym7/XJNLdYEL
+	 UWdzDtkqm/9BqGHMwpecwbFz4WwJ/a/UL4h6myCCe0IOZqu3BfaODH0/x4TLSmXbF4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BZnLppjZ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AHdkHwMl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6E1606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE92606A330
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BZnLppjZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 860191F00936;
-	Wed,  9 Dec 2026 05:43:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AHdkHwMl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B59151F0092B;
+	Wed,  9 Dec 2026 05:43:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795029;
-	bh=3kQ5I57jIPw8gzJ3a0xSsRAd5fYalEwTy6cZHEhpOQw=;
+	d=linux-foundation.org; s=korg; t=1796795030;
+	bh=ur6TcH2mGRL0Kex5dNaoi4Zfd1bTAV2dm4+vMo3uUGc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=BZnLppjZpQ3VM7eX1XzX2NrEPO53udENf9BMwOcQM9ur+qEO7nhHLSyGoC9gWQnK3
-	 ryhZ0wqWPzwa0C2o5qKPUzJ956aZnIN8gNV8ESMMiE2uws0G9HoruAIAMYu20N/L2Z
-	 uQFHMSLKfc1M0uq1PmSyiiPq2mpgNkkuhw6Gmh3c=
-Date: Tue, 08 Dec 2026 21:43:49 -0800
+	b=AHdkHwMlfuJZe5rhseWKcyali5mWj0YKWI2gChmghKGJTPiz1+OoCGVD7ZpGL3Seo
+	 JMbpXXibdffCIRFepVYNblrm/tEhSw8EwxnZdWkLzR73+hw/Uo38d4Bjs40Zpi177E
+	 2Hj/lgeQaHQU/gJ+UCuzYaXm5Tlb+re6Ihp7X/9Y=
+Date: Tue, 08 Dec 2026 21:43:50 -0800
 To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,sj@kernel.org,
 	rdunlap@infradead.org,manuelebnerli@mailbox.org,corbet@lwn.net,
 	jm5905938@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261103005940.91432-8-sj@kernel.org>
-References: <20261103005940.91432-8-sj@kernel.org>
-Subject: [merged mm-stable] docs-mm-damon-maintainer-profile-fix-subject-verb-agreement.patch removed from -mm tree
-Message-Id: <20261209054349.860191F00936@smtp.kernel.org>
+In-Reply-To: <20261103005940.91432-9-sj@kernel.org>
+References: <20261103005940.91432-9-sj@kernel.org>
+Subject: [merged mm-stable] docs-mm-damon-monitoring_intervals_tuning_example-fix-grammar-and-typos.patch removed from -mm tree
+Message-Id: <20261209054350.B59151F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,21 +56,26 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Docs/mm/damon/maintainer-profile: fix subject-verb agreement
+     Subject: Docs/mm/damon/monitoring_intervals_tuning_example: fix grammar and typos
 has been removed from the -mm tree.  Its filename was
-     docs-mm-damon-maintainer-profile-fix-subject-verb-agreement.patch
+     docs-mm-damon-monitoring_intervals_tuning_example-fix-grammar-and-typos.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Aveline Noir <jm5905938@gmail.com>
-Subject: Docs/mm/damon/maintainer-profile: fix subject-verb agreement
-Date: Mon, 02 Nov 2026 16:59:37 -0800
+Subject: Docs/mm/damon/monitoring_intervals_tuning_example: fix grammar and typos
+Date: Mon, 02 Nov 2026 16:59:38 -0800
 
-"The DAMON maintainer usually work" should be "works".
+Fix a few typos, including "Moniting" in the title, and some grammar in
+the interval tuning example.
 
-Link: https://patch.msgid.link/20261103005940.91432-8-sj@kernel.org
+"starts looking degrading" should be "start looking degraded for", as I
+think the sentence means the cold region detection starts to look worse.
+Rewrap where the lines got too long.
+
+Link: https://patch.msgid.link/20261103005940.91432-9-sj@kernel.org
 Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
@@ -80,20 +85,91 @@ Cc: Shuah Khan <skhan@linuxfoundation.org>
 Cc: Randy Dunlap <rdunlap@infradead.org>
 Cc: Manuel Ebner <manuelebnerli@mailbox.org>
 
- Documentation/mm/damon/maintainer-profile.rst |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/mm/damon/monitoring_intervals_tuning_example.rst |   28 +++++-----
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
---- a/Documentation/mm/damon/maintainer-profile.rst~docs-mm-damon-maintainer-profile-fix-subject-verb-agreement
-+++ a/Documentation/mm/damon/maintainer-profile.rst
-@@ -63,7 +63,7 @@ management subsystem maintainer.
- Review cadence
- --------------
+--- a/Documentation/mm/damon/monitoring_intervals_tuning_example.rst~docs-mm-damon-monitoring_intervals_tuning_example-fix-grammar-and-typos
++++ a/Documentation/mm/damon/monitoring_intervals_tuning_example.rst
+@@ -1,8 +1,8 @@
+ .. SPDX-License-Identifier: GPL-2.0
  
--The DAMON maintainer usually work in a flexible way, except early morning in PT
-+The DAMON maintainer usually works in a flexible way, except early morning in PT
- (Pacific Time).  The response to patches will occasionally be slow.  Do not
- hesitate to send a ping if you have not heard back within a week of sending a
- patch.
+-=================================================
+-DAMON Moniting Interval Parameters Tuning Example
+-=================================================
++===================================================
++DAMON Monitoring Interval Parameters Tuning Example
++===================================================
+ 
+ DAMON's monitoring parameters need tuning based on given workload and the
+ monitoring purpose.  There is a :ref:`tuning guide
+@@ -38,7 +38,7 @@ access-hotness of a region.  It is calcu
+ frequency and the age of the region.  If the access frequency is 0 %, the
+ temperature is multiplied by minus one.  That is, if a region is not accessed,
+ it gets minus temperature and it gets lower as not accessed for longer time.
+-The sorting is in temperature-ascendint order, so the region at the top of the
++The sorting is in temperature-ascending order, so the region at the top of the
+ list is the coldest, and the one at the bottom is the hottest one. ::
+ 
+     # damo report access --sort_regions_by temperature
+@@ -56,7 +56,7 @@ list is the coldest, and the one at the
+     total size: 62.000 GiB
+ 
+ The list shows not seemingly hot regions, and only minimum access pattern
+-diversity.  Every region has zero access frequency.  The number of region is
++diversity.  Every region has zero access frequency.  The number of regions is
+ 10, which is the default ``min_nr_regions value``.  Size of each region is also
+ nearly identical.  We can suspect this is because “adaptive regions adjustment”
+ mechanism was not well working.  As the guide suggested, we can get relative
+@@ -91,7 +91,7 @@ aggregation interval.
+ 100ms/2s intervals: Starts Showing Small Hot Regions
+ ====================================================
+ 
+-Following the guide, increase the interval 20 times (100 milliseocnds and 2
++Following the guide, increase the interval 20 times (100 milliseconds and 2
+ seconds for sampling and aggregation intervals, respectively). ::
+ 
+     # damo start -s 100ms -a 2s
+@@ -129,17 +129,17 @@ seconds for sampling and aggregation int
+     [50,400,010,000, 59,720,011,000)   4.000 KiB  |*                   |
+     total size: 62.000 GiB
+ 
+-DAMON found two distinct 4 KiB regions that pretty hot.  The regions are also
+-well aged.  The hottest 4 KiB region was keeping the access frequency for about
+-8 minutes, and the coldest region was keeping no access for about 7 minutes.
+-The distribution on the histogram also looks like having a pattern.
++DAMON found two distinct 4 KiB regions that are pretty hot.  The regions are
++also well aged.  The hottest 4 KiB region was keeping the access frequency for
++about 8 minutes, and the coldest region was keeping no access for about 7
++minutes.  The distribution on the histogram also looks like having a pattern.
+ 
+ Especially, the finding of the 4 KiB regions among the 62 GiB total memory
+ shows DAMON’s adaptive regions adjustment is working as designed.
+ 
+ Still the number of regions is close to the ``min_nr_regions``, and sizes of
+ cold regions are similar, though.  Apparently it is improved, but it still has
+-rooms to improve.
++room to improve.
+ 
+ 400ms/8s intervals: Pretty Improved Results
+ ===========================================
+@@ -196,8 +196,8 @@ good enough to make some meaningful memo
+ =================================
+ 
+ Further double the intervals (800 milliseconds and 16 seconds for sampling
+-and aggregation intervals, respectively).  The results is more improved for the
+-hot regions detection, but starts looking degrading cold regions detection. ::
++and aggregation intervals, respectively).  The results are more improved for the
++hot regions detection, but start looking degraded for cold regions detection. ::
+ 
+     # damo start -s 800ms -a 16s
+     # sleep 600
+@@ -243,5 +243,5 @@ Conclusion
+ ==========
+ 
+ With the above experimental tuning results, we can conclude the theory and the
+-guide makes sense to at least this workload, and could be applied to similar
++guide make sense to at least this workload, and could be applied to similar
+ cases.
 _
 
 Patches currently in -mm which might be from jm5905938@gmail.com are
