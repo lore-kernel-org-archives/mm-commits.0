@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794984;
-	b=bwcnFpX2OVefMFUqjEVFyf0oKHqbhuaOiiAPVBEHDWf8W0sGuS7jcDwCjGpP54dcUayc
-	 R6KIu4Ttjt6hsj8uKlM6nlR6hbwLoGZ7Y/ZWgNRs6U453G7jdRI6W0qrz4OdAf0alz5Nc
-	 XXren8/Z0Yx3sC1ca9LVXKQ5uuJJMNTK+fFqq/KuBTUlmPKDC9SxFJaSa2/joqbk5lnuS
-	 gycmj9Z4jOOSabvpFmKpnV54ZhsRVlNqS7QG9kJ14N0RJxkrzCu7+Zx3KdSPfFAP9f8HW
-	 kxs6igY5Fx7OZP0Fbb6qcKd7qUvwtG6cu0V1FZgdYOVwDY/DFI7oLT7UBlm4s3mCF6Q==
+	t=1796794985;
+	b=4e0EuBsPhelpoJSiZqr/DY736l5rL3XQk9bhGDX7jpScPJAz1amDzqQEUFzmlRiK4Q8a
+	 Sw+2GVXanrKb5Q3N4nUi2wOxVM3FOzCuTPTLrUCApqslQggQg1PAW6abOh6Gf5vQ19WPs
+	 YL/uWW7smHQshbRo4MSr7iid2Ypghp1rqmfKfOS8edhY4r2YDHT3hlgaS03saznVrS/Ew
+	 uKkeIX0tHPeHYkUnY+/Dbh/YYaNCEmbyrKFKZHH6O0XgzQd8IIMUrzpwHBEClmpMC1DUe
+	 U/tuus4uDyw8tTEgMnbcZ4A8ROCY3RMpILpg9rM8wCvGlOLVW7UtBJe8xEMFqDYo/Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794985;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=bt1VH/O8l3kjJbJ4NdO2cnztRYRDexlaCmPk+2me8tc=;
-	b=5iRZJidgpf2iQU74l9hkArflIVmhcKsnqauiW61tQ2LBT4feBG6cWOHh2e0mXqVOhkok
-	 qXlR5k0Z+o6xDiHnQDx7deEUh55y08Ax/Cps/j1/9RqpANvUJbP9UNosVNHeCEzpIKPnb
-	 kFG+s6+U8D9Ssqe2upX0i7CCjAgZPZE9kvrfNTm0qCMy+g8u3MyOOIlYsdwu0pBEreKTO
-	 6XRgJoa3t9LnU66iuVNWfJnkawdmkBAzjok8iJwqTkUVrdVXEU2ovumgoLp2HAUmNYH73
-	 xrUobLrRVTLmQH9vobi9DyvO1pnEEoY+57+r2bAE5mTln++FQ9CL4HoLFb+3+Nxm49A==
+	bh=epKm9UunMXXvyXEUPJ17T6FNdxAQkV1ZEy7fYlUOn3s=;
+	b=YHrmRl6Xoni7EBov1gEyvWxO+DyTRakaGUaBOsLc8YrqzjRoxc31nAK3yKv3u1Pdvh5v
+	 1XjBXdD6M5Ae0IgXq0X5a50kbd8PlnURhVjufENM2pDbeYGn0GlBjGsd44NCV8D9wzkSL
+	 uv27tzY+fs2DK8OhtIsx+fG6wXLldIK4B/EbX/XtxN4xbvaBp1tWSHeEdJ4QVL9YEZTFx
+	 +EbrN25RoIFxsoOGID5tpToJhqegV40ISfmaam2mfJC5jWWlZ0GHP0rHl/+cZl1d2nNDW
+	 MslYBKYtdvmMwXgxwiDZKhIYTADeRZzLxcssBNlODuptHxQhM3EWZ0ZAZwDHlIONrtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ujA1CzWi;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=a40kHT69;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1691E606A32F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682E4606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ujA1CzWi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3F6C1F0092B;
-	Wed,  9 Dec 2026 05:43:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=a40kHT69
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FD421F0092B;
+	Wed,  9 Dec 2026 05:43:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794983;
-	bh=bt1VH/O8l3kjJbJ4NdO2cnztRYRDexlaCmPk+2me8tc=;
+	d=linux-foundation.org; s=korg; t=1796794985;
+	bh=epKm9UunMXXvyXEUPJ17T6FNdxAQkV1ZEy7fYlUOn3s=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ujA1CzWirftTmz/ah7qGxw0cqpYmIKYxud0ykTW3WjRUaimG4HkAswA2qhaNY1fCB
-	 2ptgm2KhayljmFiBM6HU/JtMiGqRMwfgctCyPdpHB1nLBDcAfS0Tgx85OGhyrBuFXx
-	 0UbtvyDHZHjyDRZbjvrm3bEGpw8kRJi4PSTQk1Bk=
-Date: Tue, 08 Dec 2026 21:43:03 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,peterx@redhat.com,
-	azpijr@gmail.com,tz2294@columbia.edu,akpm@linux-foundation.org
+	b=a40kHT69DO9DtaKPy3yFvFXncJR8krnYLsI6UJ10D+5L+dlm85gF3dJA7bZmFXqU0
+	 HYqRBqKzlCNmCOIHmV9SJnHM8WqMxb7m64rPf8OfDaSLTvgv9qaq0Q8hZGkp1JVN2V
+	 Qr2SNO76a2SdPWjEUUAU/V+NTPVc53wGKpnQiVNA=
+Date: Tue, 08 Dec 2026 21:43:04 -0800
+To: mm-commits@vger.kernel.org,med08elkadiri@gmail.com,hughd@google.com,
+	danielzgtg.opensource@gmail.com,baolin.wang@linux.alibaba.com,
+	krisman@suse.de,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261031-uffd-fork-ctx-v1-1-a837fd576ffc@columbia.edu>
-References: <20261031-uffd-fork-ctx-v1-1-a837fd576ffc@columbia.edu>
-Subject: [merged mm-stable] mm-userfaultfd-store-the-childs-new-uffd-context-in-the-wait-queue-entry.patch removed from -mm tree
-Message-Id: <20261209054303.D3F6C1F0092B@smtp.kernel.org>
+In-Reply-To: <20261020035917.693478-1-krisman@suse.de>
+References: <20261020035917.693478-1-krisman@suse.de>
+Subject: [merged mm-stable] shmem-report-casefold-setting-in-mount-options.patch removed from -mm tree
+Message-Id: <20261209054305.2FD421F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,112 +56,57 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/userfaultfd: store the child's new uffd context in the wait queue entry
+     Subject: shmem: report casefold setting in mount options
 has been removed from the -mm tree.  Its filename was
-     mm-userfaultfd-store-the-childs-new-uffd-context-in-the-wait-queue-entry.patch
+     shmem-report-casefold-setting-in-mount-options.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Tal Zussman <tz2294@columbia.edu>
-Subject: mm/userfaultfd: store the child's new uffd context in the wait queue entry
-Date: Sat, 31 Oct 2026 11:47:48 -0400
+From: Gabriel Krisman Bertazi <krisman@suse.de>
+Subject: shmem: report casefold setting in mount options
+Date: Mon, 19 Oct 2026 23:59:17 -0400
 
-A UFFD_EVENT_FORK message cannot carry the child's fd when it is queued,
-because the fd has to be installed in the fd table of whichever task reads
-the event.  The forking task has to hand the reader the new context
-itself.  It does that by casting the child's userfaultfd_ctx pointer into
-the arg.reserved.reserved1 field of the UAPI struct uffd_msg, which the
-readers cast back.
+For shmem, casefolding is a mount option.  Report the current encoding and
+casefolding flags in /proc/mounts, so userspace can easily check if
+casefolding is supported withour relying on parsing dmesg or trying to set
++F.
 
-That temporarily puts a kernel pointer in a struct that is copied to
-userspace, and results in ugly casts when passing the uffd context around.
-While resolve_userfault_fork() currently zeroes reserved1 before it is
-exposed to userspace, this unnecessarily risks leaking a kernel pointer to
-userspace if future modifications are buggy.
-
-Store the fork_ctx pointer in struct userfaultfd_wait_queue instead, which
-is kernel-internal and passed around anyway.  The casts and the zeroing go
-away, at the (negligible) cost of 8 more bytes on the stack.
-
-No functional change.
-
-Link: https://patch.msgid.link/20261031-uffd-fork-ctx-v1-1-a837fd576ffc@columbia.edu
-Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+Link: https://patch.msgid.link/20261020035917.693478-1-krisman@suse.de
+Signed-off-by: Gabriel Krisman Bertazi <krisman@suse.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
+Reported-by: Daniel Tang <danielzgtg.opensource@gmail.com>
+Closes: https://lore.kernel.org/linux-fsdevel/5193732.31r3eYUQgx@daniel-desktop3/#R
+Tested-by: Mohammed EL Kadiri <med08elkadiri@gmail.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 
- mm/userfaultfd.c |   19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ mm/shmem.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/mm/userfaultfd.c~mm-userfaultfd-store-the-childs-new-uffd-context-in-the-wait-queue-entry
-+++ a/mm/userfaultfd.c
-@@ -2435,6 +2435,8 @@ struct userfaultfd_wait_queue {
- 	struct uffd_msg msg;
- 	wait_queue_entry_t wq;
- 	struct userfaultfd_ctx *ctx;
-+	/* UFFD_EVENT_FORK: the context created for the child */
-+	struct userfaultfd_ctx *fork_ctx;
- };
- 
- struct userfaultfd_wake_range {
-@@ -3004,14 +3006,8 @@ static void userfaultfd_event_wait_compl
- 			 * didn't.
- 			 */
- 			__remove_wait_queue(&ctx->event_wqh, &ewq->wq);
--			if (ewq->msg.event == UFFD_EVENT_FORK) {
--				struct userfaultfd_ctx *new;
--
--				new = (struct userfaultfd_ctx *)
--					(unsigned long)
--					ewq->msg.arg.reserved.reserved1;
--				release_new_ctx = new;
--			}
-+			if (ewq->msg.event == UFFD_EVENT_FORK)
-+				release_new_ctx = ewq->fork_ctx;
- 			break;
- 		}
- 
-@@ -3109,7 +3105,7 @@ static void dup_fctx(struct userfaultfd_
- 	msg_init(&ewq.msg);
- 
- 	ewq.msg.event = UFFD_EVENT_FORK;
--	ewq.msg.arg.reserved.reserved1 = (unsigned long)fctx->new;
-+	ewq.fork_ctx = fctx->new;
- 
- 	userfaultfd_event_wait_completion(ctx, &ewq);
- }
-@@ -3421,7 +3417,6 @@ static int resolve_userfault_fork(struct
- 	if (fd < 0)
- 		return fd;
- 
--	msg->arg.reserved.reserved1 = 0;
- 	msg->arg.fork.ufd = fd;
+--- a/mm/shmem.c~shmem-report-casefold-setting-in-mount-options
++++ a/mm/shmem.c
+@@ -5202,6 +5202,17 @@ static int shmem_show_options(struct seq
+ 		seq_printf(seq, ",grpquota_inode_hardlimit=%lld",
+ 			   sbinfo->qlimits.grpquota_ihardlimit);
+ #endif
++#if IS_ENABLED(CONFIG_UNICODE)
++	if (root->d_sb->s_encoding) {
++		unsigned int version = root->d_sb->s_encoding->version;
++
++		seq_printf(seq, ",casefold=utf8-%u.%u.%u",
++			   unicode_major(version), unicode_minor(version),
++			   unicode_rev(version));
++		if (sb_has_strict_encoding(root->d_sb))
++			seq_puts(seq, ",strict_encoding");
++	}
++#endif
  	return 0;
  }
-@@ -3499,9 +3494,7 @@ static ssize_t userfaultfd_ctx_read(stru
- 			*msg = uwq->msg;
  
- 			if (uwq->msg.event == UFFD_EVENT_FORK) {
--				fork_nctx = (struct userfaultfd_ctx *)
--					(unsigned long)
--					uwq->msg.arg.reserved.reserved1;
-+				fork_nctx = uwq->fork_ctx;
- 				list_move(&uwq->wq.entry, &fork_event);
- 				/*
- 				 * fork_nctx can be freed as soon as
 _
 
-Patches currently in -mm which might be from tz2294@columbia.edu are
+Patches currently in -mm which might be from krisman@suse.de are
 
-userfaultfd-use-anonymous-memory-for-uffdio_zeropage-on-private-file-mappings.patch
-userfaultfd-refuse-uffdio_move-into-a-non-present-huge-destination-pmd.patch
-fs-proc-task_mmu-downgrade-writable-migration-entries-in-pagemap_scan-write-protect.patch
-fs-proc-task_mmu-write-protect-device-private-thps-in-pagemap_scan.patch
-mm-huge_memory-build-the-moved-huge-zero-pmd-from-the-destination-vma.patch
-mm-mremap-resolve-uffd-state-when-the-context-is-dropped-not-during-the-move.patch
-mm-userfaultfd-check-the-hugetlb-alignment-of-every-vma-in-the-pre-scan.patch
 
