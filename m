@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837089;
-	b=qMMvpea1ng0UQxEKsxzCyqORT7HWILrhu/MpPNWsJqI0s30M2F1AnnThAK+qImuEQvnV
-	 FXJbhfqaAkkjX4V5QiVGHhvDerJhzgUIDLP5R16RT4JnrFzrA7WJu/MFatnhS3ZKSsNSy
-	 3Jw5aOPClO01RlHGqdf95DqpF+zf4DRs2+a8azgd5plBmmU1imD+xE4IyMlUUynfX/OhH
-	 Y7N6Kc2XbBnsozpM8lmc+blIW2yMe4SRmmesP4MIGO+TOwJ2LLpCRkXibTh5zHdFwhNCl
-	 X6Tp+UGiFvx5pN9KMy3VyUV1G7Mb5wnBbGTtJSQ0LQUkciiMpjxvRczdoR0qQ4/j3pQ==
+	t=1796837091;
+	b=BTACZZFIEzH8SHzatrPe4oH2h6gsbr/zI8eyMDzcOemuEy4q1ox3t0o147AkWQJ2A1CQ
+	 WZ6sSXxww1ICW+rFx7AMvaLs34HNlrgfsrrLzBPU06iJASFdJ6JymxBvcorr3WnEsjesY
+	 w6i/NqLo6F1LJTVyopeSUQKFPEHqJtJNUYstDAXfYIsS7DwiK/91KqYAfLQdux0e3B0E7
+	 SUjP4Ordce3t1A7/84v/Orsm9eaAfCV5J/Y5TsQLESZAT9O9iRxttcTvYEb7rwqZ7Svry
+	 ZEZvrmyJvlEBXi6yMlRw+JGSQhMGvHw5+aFtpRtYdzW8zy/0hRhCHpZWUCOLDj3QPYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837091;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=QxvZFef5xwP5kIsAGevRUrGYslTLianFysbST85O/r0=;
-	b=baQOK3fiO+pj2hCvtHSF1QqhGajH0vddGbvoGAPWDaE0zoJmM6xX267dH/eGXAlhNOL8
-	 imQ7zUQL3q3BzLfXbKfUOG+8O9P8RISVCBFrpq5QWhulxMXTzqFOcWbGdYxcL9roxpVg3
-	 Q4XG7gXDv4IHwhAfm66ZHsGbJOcjp8jurdr4rQNtx+w19XWEFxAav9FyJp/TvyEQTBxyY
-	 kyKQnET+HwsG36rpwXKSDONRmfIBPwysyBDaSPkHvqHseupa8ShMixNF3LqB7a22oWCWE
-	 nK1xzBhFCFo2QxRlsNQ5HUO7mP552cZYCVnTIqrVn33wvm9EkAZTlZpyzN9bx2W/vEA==
+	bh=EhF76/YrCbObPjM/3kkTDuI9wHtgObe8ZR9oORKLKFg=;
+	b=zsYOqkN878NwhEJTHn7FfQG5oRtYsIqocYv7j2JD58PxuOt5HvTf2Z9XBphqK7u8n5yM
+	 MXNbmx3sRnaoz50KKW4Gm3FCidgu+V1xiQb2tnYZjpSoVY1Fhmx9XgQiryR52BescMA86
+	 Lt74yzuPLHEJP9bTDFSmyNFaEiCtLDOEMvRqPyq8Ndw+Q+SE5OJNlg0B25CUDamYGAC3P
+	 H7TAxFwKD2FpqIwg1KwtM+o4t/gs8+yhBdWAbL1+bAQEVuoj7z8xV2MAJNnz9/mLh6uPu
+	 KkukIklAiy3T31OSSzyHNkboG3P3zVUUrY2z9p9U5KplA3UJKXId6DeCrv63CP7u3gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J2WNOQEp;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eu1rl9C4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6E9606A32F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB08606A334
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:24:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J2WNOQEp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89CE11F0092B;
-	Wed,  9 Dec 2026 17:24:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eu1rl9C4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4625B1F0092B;
+	Wed,  9 Dec 2026 17:24:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796837089;
-	bh=QxvZFef5xwP5kIsAGevRUrGYslTLianFysbST85O/r0=;
+	d=linux-foundation.org; s=korg; t=1796837091;
+	bh=EhF76/YrCbObPjM/3kkTDuI9wHtgObe8ZR9oORKLKFg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=J2WNOQEpbKmdyjPaDIDKu2OKLqI011y07quQNBx8PBj13UFktKxpV2HmiSbn5aKOE
-	 nMqC19manJLNrzrikQ2/b+H1d+sfyfxhMb9zxDDX5/pRkgw/X2guU3K2Hkx41QUYIV
-	 vvMzwStJ6P7dWaYwDEkbT88vzkPSDQcDZUFI/vDQ=
-Date: Wed, 09 Dec 2026 09:24:49 -0800
+	b=eu1rl9C48eajAFpNUz567eVnOpsMjkmcJ6G9uPU7HQ5/DKN5lS+c3Y6ipuAY3rLdl
+	 WjBV9wudHG2J/uYJbwUqID7q1KIMya/7jHhc3FgllaSAKznG21IY8dsbEsOUTbKi1U
+	 Gg748qO0zkyNB8nfkhA+8GQlSkQ3fYErZw4Rqk00=
+Date: Wed, 09 Dec 2026 09:24:50 -0800
 To: mm-commits@vger.kernel.org,phillip@squashfs.org.uk,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125014737.347231-23-phillip@squashfs.org.uk>
-References: <20261125014737.347231-23-phillip@squashfs.org.uk>
-Subject: [merged mm-nonmm-stable] squashfs-fix-regression-in-squashfs_copy_cache.patch removed from -mm tree
-Message-Id: <20261209172449.89CE11F0092B@smtp.kernel.org>
+In-Reply-To: <20261125014737.347231-24-phillip@squashfs.org.uk>
+References: <20261125014737.347231-24-phillip@squashfs.org.uk>
+Subject: [merged mm-nonmm-stable] squashfs-check-index-isnt-greater-than-s64_max-in-squashfs_read_data.patch removed from -mm tree
+Message-Id: <20261209172451.4625B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,79 +55,48 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Squashfs: fix regression in squashfs_copy_cache()
+     Subject: Squashfs: check index isn't greater than S64_MAX in squashfs_read_data()
 has been removed from the -mm tree.  Its filename was
-     squashfs-fix-regression-in-squashfs_copy_cache.patch
+     squashfs-check-index-isnt-greater-than-s64_max-in-squashfs_read_data.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Phillip Lougher <phillip@squashfs.org.uk>
-Subject: Squashfs: fix regression in squashfs_copy_cache()
-Date: Wed, 25 Nov 2026 01:47:36 +0000
+Subject: Squashfs: check index isn't greater than S64_MAX in squashfs_read_data()
+Date: Wed, 25 Nov 2026 01:47:37 +0000
 
-In a recent commit updating the code to use folios, the bytes variable
-was changed from signed to unsigned in squashfs_copy_cache().
+The previous commits in this patch-set now sanity check index before
+squashfs_read_data() is called.  However, it is always wise to take
+a belts and braces approach and sanity check at the lowest level to
+trap any values that could slip through.
 
-The bytes variable is used in a loop where PAGE_SIZE bytes are
-subtracted from it each time around the loop, and where the loop
-terminates once bytes is less than or equal to zero.
-
-The effect of the change in signedness is bytes no longer becomes
-negative when it is not a multiple of PAGE_SIZE, and the loop does not
-terminate when it should do, and instead folios are created and filled
-after file EOF.
-
-These beyond EOF folios are not visible to user-space and hence this is
-a silent regression.
-
-This commit fixes the code to only subtract the minimum of bytes or
-PAGE_SIZE, and which ensures the variable does not underflow.
-
-Link: https://patch.msgid.link/20261125014737.347231-23-phillip@squashfs.org.uk
+Link: https://patch.msgid.link/20261125014737.347231-24-phillip@squashfs.org.uk
 Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 
- fs/squashfs/file.c |   10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ fs/squashfs/block.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/fs/squashfs/file.c~squashfs-fix-regression-in-squashfs_copy_cache
-+++ a/fs/squashfs/file.c
-@@ -410,6 +410,7 @@ void squashfs_copy_cache(struct folio *f
- 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
- 	s64 i, mask = (1 << (msblk->block_log - PAGE_SHIFT)) - 1;
- 	s64 start_index = folio->index & ~mask, end_index = start_index | mask;
-+	size_t avail;
+--- a/fs/squashfs/block.c~squashfs-check-index-isnt-greater-than-s64_max-in-squashfs_read_data
++++ a/fs/squashfs/block.c
+@@ -297,6 +297,15 @@ int squashfs_read_data(struct super_bloc
+ 	int res;
+ 	int offset;
  
- 	/*
- 	 * Loop copying datablock into pages.  As the datablock likely covers
-@@ -417,12 +418,13 @@ void squashfs_copy_cache(struct folio *f
- 	 * grab the pages from the page cache, except for the page that we've
- 	 * been called to fill.
- 	 */
--	for (i = start_index; i <= end_index && bytes > 0; i++,
--			bytes -= PAGE_SIZE, offset += PAGE_SIZE) {
-+	for (i = start_index; i <= end_index && bytes; i++,
-+			bytes -= avail, offset += avail) {
- 		struct folio *push_folio;
--		size_t avail = buffer ? min(bytes, PAGE_SIZE) : 0;
- 		bool updated = false;
- 
-+		avail = min(bytes, PAGE_SIZE);
++	/*
++	 * Reject index values greater than possible filesystem size (S64_MAX).
++	 * This also ensures the index variable doesn't overflow in the function.
++	 */
++	if (index > S64_MAX) {
++		res = -EIO;
++		goto out;
++	}
 +
- 		TRACE("bytes %zu, i %lld, available_bytes %zu\n", bytes, i, avail);
- 
- 		push_folio = (i == folio->index) ? folio :
-@@ -436,7 +438,7 @@ void squashfs_copy_cache(struct folio *f
- 		if (folio_test_uptodate(push_folio))
- 			goto skip_folio;
- 
--		updated = squashfs_fill_page(push_folio, buffer, offset, avail);
-+		updated = squashfs_fill_page(push_folio, buffer, offset, buffer ? avail : 0);
- skip_folio:
- 		folio_end_read(push_folio, updated);
- 		if (i != folio->index)
+ 	if (length) {
+ 		/*
+ 		 * Datablock.
 _
 
 Patches currently in -mm which might be from phillip@squashfs.org.uk are
