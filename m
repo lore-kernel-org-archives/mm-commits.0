@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793395;
-	b=fVEYzCLX8hGn2UKORpWRK1UUQFtPAe/p/M0O7LhMIvMSNKbHo4xICgtliKEAqTbJP3DW
-	 SGy53EI0aqvev7+BnSqM9eEWqNFpNoIa11NPBqsf8cOPDVM765oXHt2KSO8CvXyvTH3Qi
-	 Dh0YXhKbgNkQgw/y5T32RoNLOkgE/iZxtEP8FPs6579iIwigrLnjq4QY2i9xoM/oSPIoq
-	 UuyjvOdrWkmCAXI0fySdCUl1W0h2aQRvdNrB9fewXMBfMVDhV9FVC4PshWhwx7q7jnYUj
-	 I3HCZ9xe4wB3lfwtW0/ZPIr+DyQCLqc/dMWIWfdwy8dCIYo7+FUh8Mg5nmRbhyfxdug==
+	t=1796793396;
+	b=vsePzrjb+wHgSfcq8BZOQjHwe1pJ5TcREXFPkUoaDojeE75dcFHl8+7U+tOP5pEWqGlM
+	 vmD/NFqUlvaZyS/9cI7mQkrFIaefHKDZ0C2UVyHz5Bk8J8vpJlU0HQwAFq7XTKpfX5Ix3
+	 CqJew6NTDO4iiCZZj669GxuSswXue4lhK/o+PR7wT47TafTVYwnwIiOUcvISSkSUAbV+7
+	 gsgupwCSNQzLABpuavJAoSLkNJb8nASq8rLGI2EbHj7IEPcl7uqN/JlosLhWzmyy4SZtW
+	 wW9+u40/BOqJbSnxbm2vFL58LZyaBsjvgmpxr09J+dzNROlOFa4uhet+xFCe9N4FxsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793396;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=LUqQwprICFNl6yTTiexBupWH3IA3GL+39Ml9u0nCwWg=;
-	b=HE2t8a1YtQkaG1jd213nRgFxgA/vqgLYI5ZUTsViJ/pJvp/TJR5ne/rPAXVMkieRgnyr
-	 lLi40j9NtH1uzwotl5uc8Scx0kXUX5RsQCzPzCycpObCRMJvWPIHMiuhoJqG3GnaBbyJg
-	 +K4kZBhC7BSCwqQbqXktJMKBvY0uWN5oe7D2RwqkbY4BqWhVyGCj7GddL31E7RMhwqdgZ
-	 ppoAofzXcNRblq1NbkHx0QU1Pgz1CDSkxd2mTh6TDnJ1ky6jaWCK/ZrqlvSGI21YWgnpi
-	 WikudoglVjdid9Nf9tr6ovezANJE2MbuAMvvxbm49CHapQ6fP8HGeHD+RT4uU073RTA==
+	bh=zzUpNxZudgZloXITMHcl13el7hAFmdXtbvN/7pQx/VA=;
+	b=qH1tXJZFA1pCnaez35mbeKKte5iIlytb8FQsXsasa93LIjGZUmn9k1lgXzEdu44H2e/2
+	 ayJIhVu1yFXb28XGJQW+ATCEEfB1HKCpfwDlhXnEX2i9sue1AUG1RD9I2FK+7ryhXevx/
+	 xFMDxxXSMbZ+rzMh2E2x3WFT/w/ZcbgcIPAOYJtj6P9rlm3Bk1OXW5eDeWR8A3+KcZwk6
+	 VswmId2ybwtfdJA16J5rzovWEeS+2de0GT1ujUoIpE6sy8A58vbfG8utVnnxmDMJoaDla
+	 wCzEf5xp8SikS5Jyn+bQcickqXpw3Sm16Hd2vHxXyo99ERHT6Waba6W044RA+7quHPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aWMwDzr7;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iINyen6h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B4F6606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:16:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA316606A32D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:16:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aWMwDzr7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E431F00936;
-	Wed,  9 Dec 2026 05:16:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iINyen6h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B001F0092B;
+	Wed,  9 Dec 2026 05:16:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796793394;
-	bh=LUqQwprICFNl6yTTiexBupWH3IA3GL+39Ml9u0nCwWg=;
+	d=linux-foundation.org; s=korg; t=1796793396;
+	bh=zzUpNxZudgZloXITMHcl13el7hAFmdXtbvN/7pQx/VA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=aWMwDzr7xtW97cQ2WHJtHF5CzwoeDGBjuBN6r0xde7zE3rs3B9SaHxg/x7H/gOheq
-	 1zM8H9jFb6cuMm4FjLxFHDIBd5NY5kcVwW9fZMwTS+Q/1lWOh5n7l3Xkf6Cfa6sf1x
-	 u7bvxHaD5+JQfhNcbzCe7GY5Nh9V67pVUDxvL3Ss=
-Date: Tue, 08 Dec 2026 21:16:34 -0800
-To: mm-commits@vger.kernel.org,david@kernel.org,baoquan.he@linux.dev,
-	urezki@gmail.com,akpm@linux-foundation.org
+	b=iINyen6hMNy9DIW90qXYe6tTqd8sOxjucaDYt+rgAd0kEgsYDyXFx4qIABrdEP0IO
+	 7QyyHNkrJkvqKETESe4EAbtBdtLjqUPGWk0v1wuRIpCmDj/YAHVO1omMUqkqs1vzL8
+	 SCe3s3ST8RkgELYWKnhljtzuECO9QgeCDJQse2aw=
+Date: Tue, 08 Dec 2026 21:16:35 -0800
+To: mm-commits@vger.kernel.org,veerendranath.jakkam@oss.qualcomm.com,
+	kavita.kavita@oss.qualcomm.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201173727.90526-1-urezki@gmail.com>
-References: <20261201173727.90526-1-urezki@gmail.com>
-Subject: [merged mm-hotfixes-stable] mm-vmalloc-bail-out-if-in-softirq-context.patch removed from -mm tree
-Message-Id: <20261209051634.94E431F00936@smtp.kernel.org>
+In-Reply-To: <20261203061721.2486193-1-kavita.kavita@oss.qualcomm.com>
+References: <20261203061721.2486193-1-kavita.kavita@oss.qualcomm.com>
+Subject: [merged mm-hotfixes-stable] mailmap-add-entry-for-kavita-kavita.patch removed from -mm tree
+Message-Id: <20261209051636.51B001F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,73 +55,40 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmalloc: bail out if in softirq context
+     Subject: .mailmap: add entry for Kavita Kavita
 has been removed from the -mm tree.  Its filename was
-     mm-vmalloc-bail-out-if-in-softirq-context.patch
+     mailmap-add-entry-for-kavita-kavita.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
-Subject: mm/vmalloc: bail out if in softirq context
-Date: Tue,  1 Dec 2026 18:37:27 +0100
+From: Kavita Kavita <kavita.kavita@oss.qualcomm.com>
+Subject: .mailmap: add entry for Kavita Kavita
+Date: Thu,  3 Dec 2026 11:47:21 +0530
 
-vmalloc() is not allowed to be invoked from the NMI, hard-irq and softirq
-contexts because doing so may deadlock on internal locks.
+Map past iterations of my e-mail address to the current one.
 
-Commit 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled
-context") replaced the deprecated in_interrupt() macro with explicit
-in_nmi() and in_hardirq() checks, but unintentionally dropped the softirq
-context check.
-
-Example:
-
-<snip>
-vzalloc() in a task
- spin_lock(&vn->busy.lock)
-  <------ Hard irq
-   irq_exit()
-    process softirq on the same CPU
-     vmalloc()
-      spin_lock(&vn->busy.lock)
-       spins forever
-<snip>
-
-Restore the original context restriction including BH-disabled task
-context.
-
-Use WARN_ON_ONCE() and return NULL instead of BUG_ON(), so invalid callers
-are reported without triggering a BUG.
-
-Link: https://patch.msgid.link/20261201173727.90526-1-urezki@gmail.com
-Fixes: 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled context")
-Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Link: https://patch.msgid.link/20261203061721.2486193-1-kavita.kavita@oss.qualcomm.com
+Signed-off-by: Kavita Kavita <kavita.kavita@oss.qualcomm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Baoquan He <baoquan.he@linux.dev>
-Cc: David Hildenbrand (Arm) <david@kernel.org>
+Cc: <veerendranath.jakkam@oss.qualcomm.com>
 
- mm/vmalloc.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .mailmap |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/vmalloc.c~mm-vmalloc-bail-out-if-in-softirq-context
-+++ a/mm/vmalloc.c
-@@ -3266,7 +3266,12 @@ struct vm_struct *__get_vm_area_node(uns
- 	struct vm_struct *area;
- 	unsigned long requested_size = size;
- 
--	BUG_ON(in_nmi() || in_hardirq());
-+	/*
-+	 * Reject interrupt contexts, including BH-disabled task context.
-+	 */
-+	if (WARN_ON_ONCE(in_nmi() || in_hardirq() || softirq_count()))
-+		return NULL;
-+
- 	size = ALIGN(size, 1ul << shift);
- 	if (unlikely(!size))
- 		return NULL;
+--- a/.mailmap~mailmap-add-entry-for-kavita-kavita
++++ a/.mailmap
+@@ -522,6 +522,7 @@ Kalle Valo <kvalo@kernel.org> <quic_kval
+ Kalyan Thota <quic_kalyant@quicinc.com> <kalyan_t@codeaurora.org>
+ Karthikeyan Periyasamy <quic_periyasa@quicinc.com> <periyasa@codeaurora.org>
+ Kathiravan T <quic_kathirav@quicinc.com> <kathirav@codeaurora.org>
++Kavita Kavita <kavita.kavita@oss.qualcomm.com> <quic_kkavita@quicinc.com>
+ Kay Sievers <kay.sievers@vrfy.org>
+ Kees Cook <kees@kernel.org> <kees.cook@canonical.com>
+ Kees Cook <kees@kernel.org> <keescook@chromium.org>
 _
 
-Patches currently in -mm which might be from urezki@gmail.com are
+Patches currently in -mm which might be from kavita.kavita@oss.qualcomm.com are
 
 
