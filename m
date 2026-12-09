@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836998;
-	b=v9JMAizuodWu2jjVsZ2A+M5XuIMXmt/VXzgDcOhlGh7aPK1Fp8WyAr1PwwzsPLC1M+6b
-	 ERGfDRJZ4SkCA0ePA2QawhtB0cPy82ccaW5axKdCIUtmLapd2rR8xojPywNjJX/9V0VDC
-	 pkn13iRwWLwoiyyju+zE8hY52UQp/9ZiS5pFu7GYp6hwvockMFdTkjXmxkMgD0susahuw
-	 2Y5joLe428wgLcTPHyypoDqPKw+OfL31PJAISarsaX0bCytvNhavq1ieK3F+SL/MmoZNd
-	 2GiguE2941RRkFNo4G6Mx7CfT8qteK2j/iex1ot0vERSrv8jtF2Vysn9TYg8HrteCPw==
+	t=1796836999;
+	b=OL9zaSTAowiowFMIbix9HT2LumXXI8i0xyw72iVtLPKxFGm5k6yv/vsQtgTtoIJCwjBe
+	 p3MeItXHZC1/rK/C/5qdqqh+4byL1b20PUrFAMEtfmM3M4YfFup2i3VipXlPdi7HMakPl
+	 LEqv6emaTqnpjDdZ6YfCPtUSljxCAGIBUEamvfvZaMJo4RlgOTiMK2QYeC5RxIwBfiX54
+	 8X+yaXcPZXMJxkHNU7vr46qMAKoFzN8RgJZnBUQVHx2kbrl3xsh9gz58QsSJMIFllKEIJ
+	 l9UTOlTMGCorQE/LsfPjHl5kQWwlbh2xwSWlptJ3XeIJSVG5uLmcsh3rfwFTy2bNl9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836999;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=QA78CB5F4xkLzjUu0a2+IiA/h9c9FrFWSbra2lIQ28s=;
-	b=P6uWvyQxIs3M8UI6C4lyRbi2/MhWyFN+vvM/08axkKoUb/A2CbALbck+3EbEGS4EigB3
-	 00+rs97OMsLz7BjH1N3Pi+q2LZNCADtYQfx7REDN5rWiPe/SvY3Ix1boUMqpsseLqX0nl
-	 TOfWBuUQVydzgDjXJn9DYKZ2NS6kq60+yRlA+7uOVrhkgMx89+dRvvOZ0SLD5mDSrH9DT
-	 TXxkxxnlGAXXdKefDNuxTOvS8IJh6WQ+iAZsQhgAHjo3XppsSldcNe3kRRBKIE2seOcWw
-	 kvVJxYZWzw6JRwOo5OKA5JYNZR+f8VLujKRQQjwsY+HUxdpYE44F+prqFv/quW4Regg==
+	bh=FFa9wmGFMmM0ryb+Oe0NmnAiunetb2tS/P4ORyln+bA=;
+	b=B6R3akJ4Pcu0DH93BxQ//MKsVZP7tgQ3xL0z/I4yf4cA1ixWoW5aibQ9PU2vMweJW0x7
+	 XZ1mravQh4clLm9vuvVJ0OuV/bkr+H6YUF1J3N95SWewi/5HLIOjvKi8BsFvhX2peNRXL
+	 TFEchwYIZjX/SGR9JfDTpR93NQa7ECFddnG7RvMXXa8P28M224S7Ar2Wmd8vq0/48ebtE
+	 nqT1Dd5z0HRKXQw1gHPV8yn41OGOjz3EleY8iTWoCbFi+TMkufqVcXqnmynCwz8Jy/aiW
+	 UymH6hNz3OMAoiKOc1yBxXwSqecHPbuyImf/UgVMdFIUl34r6l4slrQ7jHYARdx1ctQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sBUCo1Fl;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rkOx5KbN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F1EF606A335
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E234606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sBUCo1Fl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECA3C1F00936;
-	Wed,  9 Dec 2026 17:23:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rkOx5KbN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F4171F00936;
+	Wed,  9 Dec 2026 17:23:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836998;
-	bh=QA78CB5F4xkLzjUu0a2+IiA/h9c9FrFWSbra2lIQ28s=;
+	d=linux-foundation.org; s=korg; t=1796836999;
+	bh=FFa9wmGFMmM0ryb+Oe0NmnAiunetb2tS/P4ORyln+bA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=sBUCo1Fl21TXPxf1mL0ZSJ41u2RR7x2IoBKoiRMhPVJi6uEjE159dwC7saZefdLO5
-	 V5hlKojUMMESVTP2/n/YG6z1IU7PNB5pwTFvrJ/OInlZ8qPb8+deU+zxcbhSQOWd0l
-	 nYS3IPbgLVZVrtjd4+vTVaeBw4mt7ud/gDMNQ2nU=
-Date: Wed, 09 Dec 2026 09:23:17 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,aleksey.oladko@virtuozzo.com,
-	sashal@kernel.org,akpm@linux-foundation.org
+	b=rkOx5KbNfkQJBxyTWY0T5PLRVxYck5y5S4V6cEzBF/RenuayPu/+xoXJUWximJtlS
+	 2KJcy6Akgco14BTz3TEKGrXALhnjxWMnBZaOPuLia0FYqllkFIfYKOq7n9aOrbyGKV
+	 lI4aww6S+TB4Ox2DmLmOa40ETaGM01BbW3WCl/LE=
+Date: Wed, 09 Dec 2026 09:23:18 -0800
+To: mm-commits@vger.kernel.org,arnd@arndb.de,brads@mainlining.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261104193639.333186-1-sashal@kernel.org>
-References: <20261104193639.333186-1-sashal@kernel.org>
-Subject: [merged mm-nonmm-stable] selftests-prctl-select-the-tests-by-arch-alone.patch removed from -mm tree
-Message-Id: <20261209172317.ECA3C1F00936@smtp.kernel.org>
+In-Reply-To: <20261105003129.3130709-4-brads@mainlining.org>
+References: <20261105003129.3130709-4-brads@mainlining.org>
+Subject: [merged mm-nonmm-stable] compat-make-compat_sysinfo-scale-far-enough-to-actually-fit.patch removed from -mm tree
+Message-Id: <20261209172319.3F4171F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,71 +55,95 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/prctl: select the tests by ARCH alone
+     Subject: compat: make compat_sysinfo() scale far enough to actually fit
 has been removed from the -mm tree.  Its filename was
-     selftests-prctl-select-the-tests-by-arch-alone.patch
+     compat-make-compat_sysinfo-scale-far-enough-to-actually-fit.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Sasha Levin <sashal@kernel.org>
-Subject: selftests/prctl: select the tests by ARCH alone
-Date: Wed,  4 Nov 2026 14:36:39 -0500
+From: Bradley Morgan <brads@mainlining.org>
+Subject: compat: make compat_sysinfo() scale far enough to actually fit
+Date: Thu,  5 Nov 2026 00:31:29 +0000
 
-The prctl tests are only built for x86, and only when CROSS_COMPILE is not
-set.  In every other case the Makefile defines no rules, so building or
-installing the suite fails:
+compat_sysinfo() checks whether totalram or totalswap is too big for the
+compat struct and scales the values down to fit, but the loop stops as
+soon as s.mem_unit reaches PAGE_SIZE.  That caps the compression at one
+page, 12 bits with 4K pages.  On a 64 bit kernel do_sysinfo() always hands
+it values in bytes with mem_unit == 1, its own overflow math runs on
+unsigned long so it does not bail until 16 EiB, so the loop runs its 12
+turns, the values come back out as a page count, and anything past 2^32
+pages still does not fit.  Storing that into the u32 field then just drops
+the top bits.
 
-  make[1]: *** No targets.  Stop.
+So a 32 bit process on a box past 2^32 pages gets a wrapped number instead
+of a coarse one, with 4K pages that starts at 16 TiB:
 
-TuxMake sets CROSS_COMPILE for every build, native x86_64 ones included,
-so CI systems that use it, such as KernelCI, see prctl fail on every
-architecture and never build its tests.
+  ram      old                  new
+  8 TiB    2147483648 x 4096    unchanged
+  16 TiB   0 x 4096             2147483648 x 8192
+  17 TiB   268435456 x 4096     2281701376 x 8192
+  32 TiB   0 x 4096             2147483648 x 16384
 
-Like breakpoints, ipc and x86, decide by ARCH alone whether the tests are
-built, and give the Makefile empty targets on other architectures, as
-sparc64 and drivers/s390x/uvdevice do, so that the suite builds and
-installs nothing there.
+The 17 TiB row is the nasty one, a 32 bit process is told the box has 1
+TiB of ram.  Keep scaling until the values fit instead of until the unit
+reaches a page, the unit then says how coarse the number is, which is what
+mem_unit is for.
 
-Link: https://patch.msgid.link/20261104193639.333186-1-sashal@kernel.org
-Fixes: 92dd8dd4d07f ("selftests: move prctl tests from Documentation/prctl")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Nothing that works today changes.  I ran both loops side by side over ram
+from 1 MiB to 2^56 with 4K and 64K pages, they disagree on exactly the
+inputs where the old one dropped bits and agree on every one it got right.
+
+Link: https://patch.msgid.link/20261105003129.3130709-4-brads@mainlining.org
+Signed-off-by: Bradley Morgan <brads@mainlining.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Aleksei Oladko <aleksey.oladko@virtuozzo.com>
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
 
- tools/testing/selftests/prctl/Makefile |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ kernel/sys.c |   26 ++++++++++++--------------
+ 1 file changed, 12 insertions(+), 14 deletions(-)
 
---- a/tools/testing/selftests/prctl/Makefile~selftests-prctl-select-the-tests-by-arch-alone
-+++ a/tools/testing/selftests/prctl/Makefile
-@@ -1,5 +1,4 @@
- # SPDX-License-Identifier: GPL-2.0
--ifndef CROSS_COMPILE
- ARCH ?= $(shell uname -m 2>/dev/null || echo not)
- override ARCH := $(shell echo $(ARCH) | sed -e s/i.86/x86/ -e s/x86_64/x86/)
+--- a/kernel/sys.c~compat-make-compat_sysinfo-scale-far-enough-to-actually-fit
++++ a/kernel/sys.c
+@@ -3035,24 +3035,22 @@ COMPAT_SYSCALL_DEFINE1(sysinfo, struct c
+ 	do_sysinfo(&s);
  
-@@ -10,5 +9,8 @@ all: $(TEST_PROGS)
+ 	/* Check to see if any memory value is too large for 32-bit and scale
+-	 *  down if needed
++	 * down if needed.  Keep going until the values fit, not just until the
++	 * unit reaches a page.  The values halve each turn, so this ends.
+ 	 */
+ 	if (upper_32_bits(s.totalram) || upper_32_bits(s.totalswap)) {
+-		int bitcount = 0;
+-
+-		while (s.mem_unit < PAGE_SIZE) {
++		while (s.mem_unit < PAGE_SIZE || upper_32_bits(s.totalram) ||
++		       upper_32_bits(s.totalswap)) {
+ 			s.mem_unit <<= 1;
+-			bitcount++;
++			s.totalram >>= 1;
++			s.freeram >>= 1;
++			s.sharedram >>= 1;
++			s.bufferram >>= 1;
++			s.totalswap >>= 1;
++			s.freeswap >>= 1;
++			s.totalhigh >>= 1;
++			s.freehigh >>= 1;
+ 		}
+-
+-		s.totalram >>= bitcount;
+-		s.freeram >>= bitcount;
+-		s.sharedram >>= bitcount;
+-		s.bufferram >>= bitcount;
+-		s.totalswap >>= bitcount;
+-		s.freeswap >>= bitcount;
+-		s.totalhigh >>= bitcount;
+-		s.freehigh >>= bitcount;
+ 	}
  
- include ../lib.mk
- 
--endif
-+else
-+nothing:
-+.PHONY: all clean run_tests install
-+.SILENT:
- endif
+ 	memset(&s_32, 0, sizeof(s_32));
 _
 
-Patches currently in -mm which might be from sashal@kernel.org are
+Patches currently in -mm which might be from brads@mainlining.org are
 
-selftests-prctl-skip-the-anonymous-vma-naming-test-when-unsupported.patch
-selftests-kexec-select-tests-using-the-target-compiler.patch
-selftests-size-use-nolibc-startup-and-syscall-wrappers.patch
-selftests-acct-make-the-busy-loop-sink-volatile.patch
-kallsyms-embed-source-file-line-info-in-kernel-stack-traces.patch
-kallsyms-extend-lineinfo-to-loadable-modules.patch
-kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction.patch
-kallsyms-add-kunit-tests-for-lineinfo-feature.patch
 
