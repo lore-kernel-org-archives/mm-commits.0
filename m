@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836971;
-	b=ZYHcPmzjVBQPxeZADbU06YIlWQoDT3/Yg2Ozb6y4zNZsIFq8KcE1iwYqZsWJSXNnjE/4
-	 8Y7T8z81KNR+QFkiyKJtHeUxPMsSPWZXA3+U25lxzGLuPKL6mLSCh7kzaDXsZF9y3M0iE
-	 XuwR5c3AS4xEdIuMGS89jAY4eyVJlRDFvVGj3V0wsuS2sMSImbxmvCdXQ5dAGDQCryX2o
-	 blPr7c4AEZBCkSbxIb8p1CpEJgW3EtOnVlveAHz6S8OLFPzA27L2wECrqtCBSpeLyX0lZ
-	 RF7Go+cGZWqa7xMq2xeiJr5QcOkX+70qsf/P6rlQOEWbPlSnZ5MNzHUALYD++Glc4fA==
+	t=1796836972;
+	b=kwp+31zj5F9Tzv2fAoJAz25iNDfwYlFT8V3gdc5VcSKFcopPB3gzBquf5GWsq4rp16tp
+	 N9CrYPckH0jgcgErHKGS1azc1wRj3P/T13hRacj1fCd4b/eCdh8LN+vgU8OWA1Nl4runN
+	 hd5y12QZvY/K5Xl2SXNGx3DSYlsJuqlmla4cQ+kJ9jn9FG8cwr6I+uXx7Lyt1Xr8RAJvE
+	 Q3UwSxahkfHTKkFed9U75xEewnFvep0K+ZXCtgnw+3hapr7PS7FLXlycQI/QU949T0JmF
+	 ZDIoh/977VmNx4oZl+L4SxRBX++NieKwMyEYM5AKhvZ/xlSMUFZaJ+f85NEr/Ia9Xvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836972;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=PszW0Ok4+pL9Mmt6x1z5+D1bOCGTT30MTCkRrH5aa7s=;
-	b=HPGKCXuv9vnOCOliS3P2UpczR/ypJ1xfrFc6Yd9XUcAVXA24AwbJnh0aSF222qMyKKie
-	 l9Ozg7ONizT/JY1o4gktKAe+Nn5vXo997mNjQpQZ5hXgVZDXIiEi1S2qgkzr8qyScNi3j
-	 VLKnEv4dyHrbxl01FYe5raea1jd5s0VcC9iRxXOs9tV80Z4C/2TIRMbHalMjBmbFOU/sX
-	 3BuUF8ACNX909+DdDwUI7Is+PpU4FQEXt6RB3k7+yUYgGgYf8m8YV2jQdlQ7Ie2izuzRT
-	 lGOJdO3ayt4ejgtgrGS4tNAzrMYcwIzjlOTZaNl8fNMUzUgGZPscz+czm8Nu91JFs2Q==
+	bh=U/Xm8dBow2BURFrNZJThm/58SNOXWKSOrviJGhKJoNw=;
+	b=wA8uVvZuKBDRRjnRrl1zK7iO7wc76ztuOgFfAgHH1JQTuYGWuvwwCRzRbL1/juVJFEdb
+	 cFHfnXjI9hAJLGj06Kj8ejORdaw/BjCcCPJ2c7Eis+lZXhkMeHBDNqAbQJgIMCbFftxYp
+	 Ni6/PifpUeDzil9rbsVcukb96tw29tDWuqBZUOUQnqdeYLeH5F9GBQDcb8M399qrQro01
+	 EIQkmOzMnPhDNlBkR5/75hgEdFHl6g1dIVUhUSBrNWA9/rHDtJZrjT7Hu1IwHAE+nICTU
+	 sBZ9Z69QQIXYUoZSzapo8LAbsBOcXfFoeVC5QkX5bhkAy69dl9L1t9EfjAV+/7zID3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gDMASajR;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Oscgl+zE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 373A0606A33F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 424CE606A687
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gDMASajR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52A51F0092B;
-	Wed,  9 Dec 2026 17:22:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Oscgl+zE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B2EF1F00A13;
+	Wed,  9 Dec 2026 17:22:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836970;
-	bh=PszW0Ok4+pL9Mmt6x1z5+D1bOCGTT30MTCkRrH5aa7s=;
+	d=linux-foundation.org; s=korg; t=1796836972;
+	bh=U/Xm8dBow2BURFrNZJThm/58SNOXWKSOrviJGhKJoNw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=gDMASajRvvzTiB5rFfrY0fpCWpeml8Y9wnSY4fTkxZRGVmHhtNTXw6l7dsotgP/mi
-	 Ji7KWGVa1smXy4DHVnQ/1c6cHR2D5jshq0YktwG5C5JlCRac1Mzwh1GMUHTpShVh4S
-	 soBCxADdsbH07ZNMjiub74UkIsjRpMvGR9VDc9o4=
-Date: Wed, 09 Dec 2026 09:22:50 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,richard.weiyang@gmail.com,
-	reddybalavignesh9979@gmail.com,christian.gellermann@codasip.com,
-	akpm@linux-foundation.org
+	b=Oscgl+zEzHFrqP3IaTOHMj9KUmzdQgwhVe6JcrXH4pS+CQLf3BaMf0IoAeYLvwDcL
+	 itMDAWtgi7bPheWNEskqT4U04LpSSCK9xq8X0fb+QWF1y+Z0hPUYQRJNN5K/RBj1Pa
+	 iZmUhhHn4GY04uR0fO3DisPFow20wRSyRRf76N3w=
+Date: Wed, 09 Dec 2026 09:22:51 -0800
+To: mm-commits@vger.kernel.org,ljs@kernel.org,david@kernel.org,arnd@arndb.de,
+	alexander@lechthaler.online,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20260902085030.1378789-1-christian.gellermann@codasip.com>
-References: <20260902085030.1378789-1-christian.gellermann@codasip.com>
-Subject: [merged mm-nonmm-stable] selftests-uevent-gracefully-handle-receive-buffer-overrun.patch removed from -mm tree
-Message-Id: <20261209172250.B52A51F0092B@smtp.kernel.org>
+In-Reply-To: <20260522190507.97175-1-alexander@lechthaler.online>
+References: <20260522190507.97175-1-alexander@lechthaler.online>
+Subject: [merged mm-nonmm-stable] ipc-sem-fix-malformed-kernel-doc-comment.patch removed from -mm tree
+Message-Id: <20261209172252.0B2EF1F00A13@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,91 +55,77 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/uevent: gracefully handle receive buffer overrun
+     Subject: ipc/sem: fix malformed kernel-doc comment
 has been removed from the -mm tree.  Its filename was
-     selftests-uevent-gracefully-handle-receive-buffer-overrun.patch
+     ipc-sem-fix-malformed-kernel-doc-comment.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Gellermann <christian.gellermann@codasip.com>
-Subject: selftests/uevent: gracefully handle receive buffer overrun
-Date: Wed,  2 Sep 2026 10:50:30 +0200
+From: Alexander Lechthaler <alexander@lechthaler.online>
+Subject: ipc/sem: fix malformed kernel-doc comment
+Date: Fri, 22 May 2026 21:05:07 +0200
 
-Due to udevd rebroadcasting uevents, the receiver's socket buffer may
-overrun and the kernel has to drop messages.  Instead of failing on the
-overrun, continue listening for the remaining copies if we expect a uevent
-until killed by the timeout.
+perform_atomic_semop[_slow]() uses unsupported kernel-doc syntax,
+triggering a warning:
 
-For each subtest do_test() of the uevent_filtering test case, the sender
-triggers uevents that a receiver should listen for.  These uevents may
-also be received and rebroadcasted by udevd.  This can happen with some
-delay, so uevents from an earlier do_test() subtest may generate
-rebroadcasted uevents for a subsequent subtest.  Both, uevents triggered
-by the sender and rebroadcasted ones are queued by the kernel to the
-receiver socket buffer.  The buffer may overrun forcing the kernel to drop
-uevents.  This causes the recvmsg() call by the receiver to fail with
-ENOBUFS.  To fix this, do not treat ENOBUFS as a fatal receive error and,
-if we expect a uevent, keep listening for one of the ten triggered by the
-sender.  If the receiver is in a namespace where it should not receive any
-uevents, a dropped package may be the one it should never reach.  So we
-defensively fail in this case.  The wait is bounded by the sender that
-kills the receiver after a timeout.
+  This comment starts with '/**', but isn't a kernel-doc comment
 
-The rebroadcast can be observed in the udev logs:
-udevd[115]:  seq 6774 queued, 'add' 'mem'
-udevd[2436]: seq 6774 running
-udevd[2436]: handling device node '/dev/full', devnum=c1:7
-udevd[2436]: passed 200 byte device to netlink monitor
-udevd[2436]: seq 6774 processed
+Split the shared comment into separate kernel-doc blocks for
+perform_atomic_semop() and perform_atomic_semop_slow().
 
-Link: https://patch.msgid.link/20260902085030.1378789-1-christian.gellermann@codasip.com
-Fixes: 9d3df886d17b ("selftests: uevent filtering")
-Signed-off-by: Chris Gellermann <christian.gellermann@codasip.com>
+No functional change.
+
+Link: https://patch.msgid.link/20260522190507.97175-1-alexander@lechthaler.online
+Signed-off-by: Alexander Lechthaler <alexander@lechthaler.online>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Bala-Vignesh-Reddy <reddybalavignesh9979@gmail.com>
-Cc: Wei Yang <richard.weiyang@gmail.com>
+Acked-by: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: David Hildenbrand <david@kernel.org>
 
- tools/testing/selftests/uevent/uevent_filtering.c |   24 ++++++++++++
- 1 file changed, 24 insertions(+)
+ ipc/sem.c |   21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
---- a/tools/testing/selftests/uevent/uevent_filtering.c~selftests-uevent-gracefully-handle-receive-buffer-overrun
-+++ a/tools/testing/selftests/uevent/uevent_filtering.c
-@@ -158,6 +158,30 @@ static int uevent_listener(unsigned long
- 		ssize_t r;
+--- a/ipc/sem.c~ipc-sem-fix-malformed-kernel-doc-comment
++++ a/ipc/sem.c
+@@ -627,8 +627,8 @@ SYSCALL_DEFINE3(semget, key_t, key, int,
+ }
  
- 		r = recvmsg(sk_fd, &hdr, 0);
-+		if (r < 0 && errno == ENOBUFS) {
-+			/*
-+			 * The socket receive buffer overran and the kernel
-+			 * dropped uevents. This may happen due to udev
-+			 * rebroadcasting kernel uevents that end up in the
-+			 * receive buffer as we are subscribed to all groups.
-+			 *
-+			 * When a uevent is expected, we trigger it multiple
-+			 * times to tolerate drops, so keep listening for one
-+			 * of the remaining copies. The parent bounds this
-+			 * wait by killing us on a timeout.
-+			 *
-+			 * When no uevent is expected, our socket sits in a
-+			 * namespace that should not receive any, so a drop
-+			 * means traffic reached it, or that we can no longer
-+			 * prove it did not. Rather fail.
-+			 */
-+			if (!expect_uevent) {
-+				fprintf(stderr, "Unexpected buffer overrun\n");
-+				ret = -1;
-+				break;
-+			}
-+			continue;
-+		}
- 		if (r <= 0) {
- 			fprintf(stderr, "%s - Failed to receive uevent\n", strerror(errno));
- 			ret = -1;
+ /**
+- * perform_atomic_semop[_slow] - Attempt to perform semaphore
+- *                               operations on a given array.
++ * perform_atomic_semop_slow - Attempt to perform semaphore
++ *                             operations on a given array.
+  * @sma: semaphore array
+  * @q: struct sem_queue that describes the operation
+  *
+@@ -716,6 +716,23 @@ undo:
+ 	return result;
+ }
+ 
++/**
++ * perform_atomic_semop - Attempt to perform semaphore
++ *                        operations on a given array.
++ * @sma: semaphore array
++ * @q: struct sem_queue that describes the operation
++ *
++ * Caller blocking are as follows, based the value
++ * indicated by the semaphore operation (sem_op):
++ *
++ *  (1) >0 never blocks.
++ *  (2)  0 (wait-for-zero operation): semval is non-zero.
++ *  (3) <0 attempting to decrement semval to a value smaller than zero.
++ *
++ * Returns 0 if the operation was possible.
++ * Returns 1 if the operation is impossible, the caller must sleep.
++ * Returns <0 for error codes.
++ */
+ static int perform_atomic_semop(struct sem_array *sma, struct sem_queue *q)
+ {
+ 	int result, sem_op, nsops;
 _
 
-Patches currently in -mm which might be from christian.gellermann@codasip.com are
+Patches currently in -mm which might be from alexander@lechthaler.online are
 
 
