@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795050;
-	b=V0+UniMki6Q7f2T1kr68ls3cHA+zSXHY4/uMjIALkXPrf53qDFtc4kh59AY9G2m4OPsG
-	 u2pJHiufBuqpbARoBijaatRv3Ii1Fu51lhM10nSPnlegF6lDIdgntyWE4FaLnmBNdefHf
-	 9iyg6//wHUoXiIlzI8mhrmw6Jj+kBVdKW7SlF4H2pLy0E3h9o2KfSaUBRHtvO2CXfSKCs
-	 vBX2sqOyDvME96s1uARL0Pjs/iT+Im+IvpGzP4CQfWaXCLqDsJQsuemIe/Vof5OxAVNSL
-	 JwgcMRUfN356VbA8mWOcZa9c0xufELU+p3TFwzSTagpvVTNo+jX/oakfq2Fh3113ktw==
+	t=1796795051;
+	b=U//GKR8LnBT2zmHMBxGsMi3HOjK0OLWkQXP4mpFXv6cFiX/8t9SEb2le2apzpTj06Mb8
+	 SkhmALuitejRQKAUvnwDie+rtm5fZc+lx6+Dk+FJYHOCtEQEfEixSnMO0pvKBgRaDAMPE
+	 qY0hcy/v3cUlKt5YVTpTanWbEi7mbu/QyNrUVSHvPbYQPZd+LIK5PRlgNdKeUNOT99GQb
+	 vQpRicZ8HLIPJ1jSIYAYwe4QWLsXVRXUBQjGgk8YoH50AMrgmVL0e7tAVzJK98I+peW2G
+	 J1sS8BANdss1p7XxXRlx94Q+LawecQpTMVWlN7reHT+ybFs/Mg1feSAS+B8GOH7P3cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795051;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ykGT46lIrPkm6ffD6hDNk21aJgkMyEcmoYoegiUPI4o=;
-	b=OlNuBid/+AJzsQkixD6FbaCgqOzaJACz+Z0TlKahLqdVo5qc/2ePDk+rN6zV9XDFgsiF
-	 LvaR7DvMo2Y0CaXnV7jUtFApErbUIxJQWWY1MUpwRsXiRdmD9JYtsJGtibLfWz2ZrBx5n
-	 kXsSBqHRuXhfBnb2MBFdDBWujYLh5k2uyyN2r3ErQ7dPx5b0pgvPIVu32yj/AKvsyVkXn
-	 zyRUynVnjI29/JJlscOJJpx3Sa2esBNa1Nnjlw7amd6sUYqMhRSdXmEgiOfYbaKMTbckq
-	 s1uq3GcHE6AoHB6zRHDOh9VRGUcK6QhldXJRSbnWrwwCm5jDblCJqcgxFoEzkjjU3WA==
+	bh=aJmRUSn/3TW8qEO81pqExW1uq/e5pewSOdv1ZYbMua4=;
+	b=otV0DWUIpJQFutu2sF4ZvJU0h48qm0i953xlOYJbt9CQFgKUFPZPbcC67DNpRuqdGug8
+	 Q9/rPxKoqlajZQFGHCmyUUurbsEiP8SDCuQnWEIj8JHnwnLBPf6ipI+uFJEil9wWntCY7
+	 TGoPijVClYj7ouPsntn2t0d7W7EmFBfQ/jbcVmhuBJnUT/qVSbnPGo3CzAlrHP+fNY+aP
+	 5jZqvai8NhUOj55OjEgN4E/3ZOyhc5Ouyh2hjSJ7Lk3WHxC7ntrCmghSIoUR7OFS3chQv
+	 wIvc94wECEFlvbM+m0+zQE5vbdkg8DHL/RKJd2Ra5ysvVXQo8GqyUI6Ozjcss4pQPlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="dmD+r/i9";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bAUQuuYt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041A7606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8E11606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dmD+r/i9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8671F0092B;
-	Wed,  9 Dec 2026 05:44:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bAUQuuYt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4491B1F0092B;
+	Wed,  9 Dec 2026 05:44:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795049;
-	bh=ykGT46lIrPkm6ffD6hDNk21aJgkMyEcmoYoegiUPI4o=;
+	d=linux-foundation.org; s=korg; t=1796795051;
+	bh=aJmRUSn/3TW8qEO81pqExW1uq/e5pewSOdv1ZYbMua4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=dmD+r/i9fJA2m4n/zxL2JqHLOB1e+GOgXB3P1YhbFkThia+timU2ScluAH4MFpZ1D
-	 jNYDIJ+sHcl/UhMDpiOl+IuhkBEnqp0tHluFHJFv5vdxe8A9oPn8AZbKekD6q59qCP
-	 Zfcv6up8kaJK72130t+KVMEUPiFBwk9PzxNqWPpQ=
-Date: Tue, 08 Dec 2026 21:44:09 -0800
+	b=bAUQuuYt21pLLsRgA1su8wQndjPB0khZ9/uSM7JC0oVWujgjedfH1DhN29uOJb5Ch
+	 3d62ngrEW+o1e8q6WCHlUxecvNBwz9UtlFrDE14j1hlayMewV56POc06XNeFpI3oGr
+	 sI8aQvP7w8PDAVFGDsoW56u6SJcV5YV9hIw2eOkU=
+Date: Tue, 08 Dec 2026 21:44:10 -0800
 To: mm-commits@vger.kernel.org,zhangyili01@baidu.com,rppt@kernel.org,
 	qi.zheng@linux.dev,osalvador@suse.de,osalvador@kernel.org,
 	lance.yang@linux.dev,kas@kernel.org,jthoughton@google.com,david@kernel.org,
 	chenhuacai@kernel.org,akpm@linux-foundation.org,muchun.song@linux.dev
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107022756.77731-8-songmuchun@bytedance.com>
-References: <20261107022756.77731-8-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb_vmemmap-rename-vmemmap_remap_pte-to-vmemmap_optimize_pte.patch removed from -mm tree
-Message-Id: <20261209054409.9D8671F0092B@smtp.kernel.org>
+In-Reply-To: <20261107022756.77731-9-songmuchun@bytedance.com>
+References: <20261107022756.77731-9-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-hugetlb_vmemmap-simplify-shared-tail-page-handling.patch removed from -mm tree
+Message-Id: <20261209054411.4491B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,26 +57,30 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: hugetlb_vmemmap: rename vmemmap_remap_pte() to vmemmap_optimize_pte()
+     Subject: mm: hugetlb_vmemmap: simplify shared tail page handling
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_vmemmap-rename-vmemmap_remap_pte-to-vmemmap_optimize_pte.patch
+     mm-hugetlb_vmemmap-simplify-shared-tail-page-handling.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Muchun Song <muchun.song@linux.dev>
-Subject: mm: hugetlb_vmemmap: rename vmemmap_remap_pte() to vmemmap_optimize_pte()
-Date: Sat, 07 Nov 2026 10:27:50 +0800
+Subject: mm: hugetlb_vmemmap: simplify shared tail page handling
+Date: Sat, 07 Nov 2026 10:27:51 +0800
 
-Both optimization and restoration update vmemmap PTEs by remapping them,
-so "remap" does not identify the callback's role.  Use "optimize" for the
-optimization callback to match "restore" and make the two directions
-explicit and consistent.
+The remap walker currently carries a shared tail page selected by its
+caller, even though the optimize and restore callbacks can derive the
+same information from the folio being processed.  This adds redundant
+state to the walker and couples its interface to caller-side preparation.
+
+Derive the shared mapping state in the callbacks instead, keeping the
+mapping policy with the PTE being processed and simplifying the remap
+interface.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261107022756.77731-8-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261107022756.77731-9-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <muchun.song@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
@@ -91,31 +95,273 @@ Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
 Cc: Huacai Chen <chenhuacai@kernel.org>
 
- mm/hugetlb_vmemmap.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ include/linux/vmemmap-optimization.h |    6 +
+ mm/hugetlb_vmemmap.c                 |   93 +++++++++++--------------
+ mm/mm_init.c                         |    6 -
+ mm/sparse-vmemmap.c                  |    7 +
+ 4 files changed, 52 insertions(+), 60 deletions(-)
 
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-rename-vmemmap_remap_pte-to-vmemmap_optimize_pte
+--- a/include/linux/vmemmap-optimization.h~mm-hugetlb_vmemmap-simplify-shared-tail-page-handling
++++ a/include/linux/vmemmap-optimization.h
+@@ -91,11 +91,13 @@ static inline struct page *vmemmap_share
+ }
+ #endif /* CONFIG_VMEMMAP_OPTIMIZATION */
+ 
+-static inline bool vmemmap_optimizable_pfn(unsigned long pfn)
++static inline bool vmemmap_optimizable_pfn(unsigned long pfn, unsigned int order)
+ {
+-	const unsigned int order = pfn_to_section_compound_order(pfn);
+ 	const unsigned long nr_pages = 1UL << order;
+ 
++	if (!IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION))
++		return false;
++
+ 	if (!is_power_of_2(sizeof(struct page)))
+ 		return false;
+ 
+--- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-simplify-shared-tail-page-handling
 +++ a/mm/hugetlb_vmemmap.c
-@@ -213,8 +213,8 @@ static struct page *vmemmap_dup_page_fro
+@@ -25,21 +25,17 @@
+  *
+  * @remap_pte:		called for each lowest-level entry (PTE).
+  * @nr_walked:		the number of walked pte.
+- * @vmemmap_tail:	the page to be installed as non-first in the vmemmap range
+  * @vmemmap_pages:	list supplying replacement pages for the remap and
+  *			receiving displaced backing pages for the caller to free.
+  * @flags:		used to modify behavior in vmemmap page table walking
+  *			operations.
+  */
+ struct vmemmap_remap_walk {
+-	void			(*remap_pte)(pte_t *pte, unsigned long addr,
++	int			(*remap_pte)(pte_t *pte, unsigned long addr,
+ 					     struct vmemmap_remap_walk *walk);
+-
+ 	unsigned long		nr_walked;
+-	struct page		*vmemmap_tail;
+ 	struct list_head	*vmemmap_pages;
+ 
+-
+ /* Defer safely batchable TLB flushes to the caller. */
+ #define VMEMMAP_DEFER_TLB_FLUSH	BIT(0)
+ 	unsigned long		flags;
+@@ -140,12 +136,14 @@ static int vmemmap_pmd_entry(pmd_t *pmd,
+ static int vmemmap_pte_entry(pte_t *pte, unsigned long addr,
+ 			     unsigned long next, struct mm_walk *walk)
+ {
++	int ret;
+ 	struct vmemmap_remap_walk *vmemmap_walk = walk->private;
+ 
+-	vmemmap_walk->remap_pte(pte, addr, vmemmap_walk);
+-	vmemmap_walk->nr_walked++;
++	ret = vmemmap_walk->remap_pte(pte, addr, vmemmap_walk);
++	if (!ret)
++		vmemmap_walk->nr_walked++;
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static const struct mm_walk_ops vmemmap_remap_ops = {
+@@ -213,53 +211,53 @@ static struct page *vmemmap_dup_page_fro
  	return dst;
  }
  
--static void vmemmap_remap_pte(pte_t *pte, unsigned long addr,
--			      struct vmemmap_remap_walk *walk)
-+static void vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
+-static void vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
+-		struct vmemmap_remap_walk *walk)
++static inline struct page *folio_vmemmap_shared_tail_page(const struct folio *folio)
+ {
+-	struct page *page = pte_page(ptep_get(pte));
+-	pte_t entry;
+-
+-	/* Remapping the head page requires r/w */
+-	if (unlikely(walk->nr_walked == 0)) {
+-		struct page *head;
++	return vmemmap_shared_tail_page(folio_order(folio), folio_zone(folio));
++}
+ 
+-		VM_WARN_ON_ONCE(!PageHead((const struct page *)addr));
++static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
++		struct vmemmap_remap_walk *walk)
++{
++	const struct page *page = (const struct page *)addr;
++	const struct folio *folio = page_folio(page);
++	struct page *src = pte_page(ptep_get(pte)), *dst;
+ 
+-		head = vmemmap_dup_page_from_list(page, walk->vmemmap_pages);
+-		entry = mk_pte(head, PAGE_KERNEL);
++	if (likely(vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio)))) {
++		dst = folio_vmemmap_shared_tail_page(folio);
++		if (!dst)
++			return -ENOMEM;
+ 	} else {
+-		VM_WARN_ON_ONCE(!PageTail((const struct page *)addr));
+-
+-		/*
+-		 * Map the shared tail page writable. A lockless get that read
+-		 * a non-zero refcount before the remap can still do its
+-		 * cmpxchg after it. The refcount is zero, so the cmpxchg
+-		 * fails and leaves the page unchanged.
+-		 */
+-		entry = mk_pte(walk->vmemmap_tail, PAGE_KERNEL);
++		dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
+ 	}
+ 
+-	list_add(&page->lru, walk->vmemmap_pages);
+-	set_pte_at(&init_mm, addr, pte, entry);
++	list_add(&src->lru, walk->vmemmap_pages);
++	/*
++	 * Map the shared tail page writable intentionally. A lockless get that
++	 * read a non-zero refcount before the remap can still do its cmpxchg
++	 * after it. The refcount is zero, so the cmpxchg fails and leaves the
++	 * page unchanged.
++	 */
++	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
++
++	return 0;
+ }
+ 
+-static void vmemmap_restore_pte(pte_t *pte, unsigned long addr,
+-				struct vmemmap_remap_walk *walk)
++static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
 +		struct vmemmap_remap_walk *walk)
  {
- 	struct page *page = pte_page(ptep_get(pte));
- 	pte_t entry;
-@@ -302,7 +302,7 @@ static int vmemmap_remap_free(unsigned l
++	const struct page *page = (const struct page *)addr;
++	const struct folio *folio = page_folio(page);
+ 	struct page *src = pte_page(ptep_get(pte)), *dst;
+ 
+-	/*
+-	 * When rolling back vmemmap_remap_free(), keep the copied head page
+-	 * mapping and restore only PTEs currently pointing at the shared tail
+-	 * page.
+-	 */
+-	if (walk->vmemmap_tail && walk->vmemmap_tail != src)
+-		return;
+-
+-	VM_WARN_ON_ONCE(PageHead((const struct page *)addr));
++	if (unlikely(!vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio))))
++		return 0;
+ 
++	VM_WARN_ON_ONCE(folio_vmemmap_shared_tail_page(folio) != src);
+ 	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
+ 	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
++
++	return 0;
+ }
+ 
+ /**
+@@ -287,7 +285,6 @@ static int vmemmap_remap_split(unsigned
+  *		to remap.
+  * @end:	end address of the vmemmap virtual address range that we want to
+  *		remap.
+- * @vmemmap_tail: the page to be installed as non-first in the vmemmap range
+  * @vmemmap_pages: input/output list whose first entry supplies the new backing
+  *		page for @start; replaced backing pages are added to the list for
+  *		the caller to free.
+@@ -296,14 +293,11 @@ static int vmemmap_remap_split(unsigned
+  * Return: %0 on success, negative error code otherwise.
+  */
+ static int vmemmap_remap_free(unsigned long start, unsigned long end,
+-			      struct page *vmemmap_tail,
+-			      struct list_head *vmemmap_pages,
+-			      unsigned long flags)
++		struct list_head *vmemmap_pages, unsigned long flags)
  {
  	int ret;
  	struct vmemmap_remap_walk walk = {
--		.remap_pte	= vmemmap_remap_pte,
-+		.remap_pte	= vmemmap_optimize_pte,
- 		.vmemmap_tail	= vmemmap_tail,
+ 		.remap_pte	= vmemmap_optimize_pte,
+-		.vmemmap_tail	= vmemmap_tail,
  		.vmemmap_pages	= vmemmap_pages,
  		.flags		= flags,
+ 	};
+@@ -321,7 +315,6 @@ static int vmemmap_remap_free(unsigned l
+ 	 */
+ 	walk = (struct vmemmap_remap_walk) {
+ 		.remap_pte	= vmemmap_restore_pte,
+-		.vmemmap_tail	= vmemmap_tail,
+ 		.vmemmap_pages	= vmemmap_pages,
+ 		.flags		= 0,
+ 	};
+@@ -498,7 +491,6 @@ static int __hugetlb_vmemmap_optimize_fo
+ 					    unsigned long flags)
+ {
+ 	unsigned long vmemmap_start, vmemmap_end;
+-	struct page *vmemmap_tail;
+ 	gfp_t gfp_mask = GFP_KERNEL | __GFP_NOWARN;
+ 	int nid, ret = 0;
+ 
+@@ -509,9 +501,6 @@ static int __hugetlb_vmemmap_optimize_fo
+ 		return ret;
+ 
+ 	nid = folio_nid(folio);
+-	vmemmap_tail = vmemmap_shared_tail_page(h->order, folio_zone(folio));
+-	if (!vmemmap_tail)
+-		return -ENOMEM;
+ 
+ 	/*
+ 	 * Very Subtle
+@@ -540,7 +529,7 @@ static int __hugetlb_vmemmap_optimize_fo
+ 	 * they can be freed by the caller.
+ 	 */
+ 	ret = vmemmap_remap_free(vmemmap_start, vmemmap_end,
+-				 vmemmap_tail, vmemmap_pages, flags);
++				 vmemmap_pages, flags);
+ out:
+ 	if (ret)
+ 		folio_clear_hugetlb_vmemmap_optimized(folio);
+--- a/mm/mm_init.c~mm-hugetlb_vmemmap-simplify-shared-tail-page-handling
++++ a/mm/mm_init.c
+@@ -914,6 +914,8 @@ void __meminit memmap_init_range(unsigne
+ #endif
+ 
+ 	for (pfn = start_pfn; pfn < end_pfn; ) {
++		const unsigned int order = pfn_to_section_compound_order(pfn);
++
+ 		/*
+ 		 * There can be holes in boot-time mem_map[]s handed to this
+ 		 * function.  They do not exist on hotplugged memory.
+@@ -929,9 +931,7 @@ void __meminit memmap_init_range(unsigne
+ 		 * Vmemmap-optimizable PFNs are backed by shared tail struct pages,
+ 		 * which have already been initialized during vmemmap population.
+ 		 */
+-		if (vmemmap_optimizable_pfn(pfn)) {
+-			const unsigned int order = pfn_to_section_compound_order(pfn);
+-
++		if (vmemmap_optimizable_pfn(pfn, order)) {
+ 			pfn = min(ALIGN(pfn, 1UL << order), end_pfn);
+ 			continue;
+ 		}
+--- a/mm/sparse-vmemmap.c~mm-hugetlb_vmemmap-simplify-shared-tail-page-handling
++++ a/mm/sparse-vmemmap.c
+@@ -241,7 +241,7 @@ static __meminit void *vmemmap_alloc_pte
+ 	struct page *page;
+ 	const unsigned int order = pfn_to_section_compound_order(pfn);
+ 
+-	if (!vmemmap_optimizable_pfn(pfn))
++	if (!vmemmap_optimizable_pfn(pfn, order))
+ 		return vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
+ 
+ 	/*
+@@ -286,6 +286,7 @@ static pte_t * __meminit vmemmap_pte_pop
+ {
+ 	pte_t *pte = pte_offset_kernel(pmd, addr);
+ 	unsigned long pfn = page_to_pfn((struct page *)addr);
++	const unsigned int order = pfn_to_section_compound_order(pfn);
+ 
+ 	if (pte_none(ptep_get(pte))) {
+ 		pte_t entry;
+@@ -296,10 +297,10 @@ static pte_t * __meminit vmemmap_pte_pop
+ 
+ 		entry = pfn_pte(PHYS_PFN(__pa(p)), PAGE_KERNEL);
+ 		/* Map the shared tail page as read-only to catch illegal writes. */
+-		if (vmemmap_optimizable_pfn(pfn))
++		if (vmemmap_optimizable_pfn(pfn, order))
+ 			entry = pte_wrprotect(entry);
+ 		set_pte_at(&init_mm, addr, pte, entry);
+-	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn)))
++	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn, order)))
+ 		return NULL;
+ 	return pte;
+ }
 _
 
 Patches currently in -mm which might be from muchun.song@linux.dev are
