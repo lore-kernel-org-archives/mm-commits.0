@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795143;
-	b=wjJwG4ONBZye59+no2QUN+JMM9pLieNDYifnxbAgDOXCravTdIQH5jjFC22COT09diGU
-	 ezDd0kKqEvwISktKPEFvID7kff+IoYRtVT+XXjRtmrzqU8jVtorP2GY4OGfrRWbqvjaTt
-	 oZYmTRa74pxVIx6HNyOzlFcjrcEgW7gHix0K4pn7rbAkL2p3SziWk+ubx3aNQPn9uZ+aL
-	 FtEFQM6NvpT8ra1gp9bwIl/DU31I99GtoJY2UHEgrI4CKOyjQ7Ur62pPmc+4wZQMFxhR0
-	 Ho+fXnDsnQ6TLtGttRG98xT9DidHKHKLHA0aaRsWF8kDLgzgcrarBlT1+VYKEPs+vNw==
+	t=1796795144;
+	b=QLyIbjsk/ztZO9WnB0obcBIB01QKkofOBg5CzvTqCJSh/fSb1uvJ0VrCM8B3vhetoAoY
+	 hnDITWwfLYgtZhoW2ohW9zIZTOG3uk5fXs8ItgeY9GUBaZ2YFmnTMKxBMatKs03yOVHRX
+	 Y7fJASvj1t0zvWMAn+d7WiNWG41cpsqfSw6HZxhXkq5m9hcLLXpyKewZlO+Hya2XrCqLm
+	 eXFeMuMbVrcEjBwsoybB3kNhY6wcNVKbLZ4iegkurtpqP7ir9xwpeeGjmWNegGmqg7g4o
+	 oGhw+duA5GX9umrfagQ1uPcFQovLy92eGhF9P/5hA/KlKmT7J/X9/uKbsKRxKwrJl8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795143;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795144;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=opIDXkRIIj8YgXKUWDC4LPDtFJ+WwbZsxwaNL7HUgMU=;
-	b=xw4loJxrDzv7+cLuL0aHkvF9LPwRA0XMp/hcb4jhD8NqT9hymJGyq90qsIBMgcvM+gYj
-	 CB1FyGlC0esw9U7ud+y8YRrKZ1xrufo7VwGdBcvHh4aPLGXWgAOoRE59gGT/S2bxSoDJb
-	 pNnBtBjJHAiUhhYOaqzpN5OAocDyfDy9GE7wRM/zEwofBajA40SO5drZCKUUcAyRa6ear
-	 8JXgHYFd7yre/GNo5O74HREbSmFrjYu2TQno6ssfeiZsMBRaS6L4mxng0avqIVF3H8gDU
-	 lk4+CH10Jld88m1jJ+SiqFrYzN4yT8W+rjl4pR72mivjBP4wTEGWWDIiM2T7Kfk88JA==
+	bh=P5/8M3iav3++UaYMXHnJMTr5eYZwcK0GYl1HgVoGMmU=;
+	b=UAtoeJpsN1fkmu+UwXLvdiOPDKrlLwLR3sKhAXbpm9rwtcw/S2q5BlTwwWZ03fN1M6cH
+	 KeZQAQo27yqelpR5GA3Ae1qRH1qikIxsP/ye/n1fL08B20FTxtCsSIhX4X5l71I3XC3s4
+	 nCDL78YyKFFBz+f2ohghbk7iDUE7eGr57TU4Ew6PImbfyOOFIhXJzO4b5ZV+sLKrlHLN5
+	 hei+6pBV1ublbNbk55n+6jpHeJx9ZUFbz/Tlnwdooi1d6q7yIkvlMySVFekzjC5LiBoYU
+	 hBJLQnA0rIT3RgRXmhP95JFxqe9N8gzikTZ6OaP6PB8jfgLrFWPIj259T22hnLipBaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zc83y9MB;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mSb4aUqu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872C5606A330
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29F0606A330
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:45:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zc83y9MB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5098C1F00936;
-	Wed,  9 Dec 2026 05:45:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mSb4aUqu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6AB1F0092B;
+	Wed,  9 Dec 2026 05:45:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795143;
-	bh=opIDXkRIIj8YgXKUWDC4LPDtFJ+WwbZsxwaNL7HUgMU=;
+	d=linux-foundation.org; s=korg; t=1796795144;
+	bh=P5/8M3iav3++UaYMXHnJMTr5eYZwcK0GYl1HgVoGMmU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=zc83y9MBsH1bc0gZ+zwdeEdxL5QX0b1XzRALbUdSprj/4hvxkOvYZJ+QDRtCdcSn8
-	 +yKvKntshoFTY5tOIEatviknJlkdJfJduXlTdRvpHmwN2dSmHy+9R3KwnTdToAR52w
-	 OWfjCLd3U7vIVmULfTBeY0fPV4hPyYLNebjpoVkA=
-Date: Tue, 08 Dec 2026 21:45:42 -0800
+	b=mSb4aUqu4cn8U12eOnITGizHP43LshNz/tTe1yA56pDN1eYxuEBEo/ZRtRKMMVL8q
+	 r0oYzcg2Z2UJ2JQfoATsG651pur9cC8tFont7Yb7oVt7ao8Bot4IuHp4dvGpu7hz5+
+	 RD2/Ya6JuZqHUIKZ0t0BG5tv8Q4/JBjfTOTOoPgk=
+Date: Tue, 08 Dec 2026 21:45:44 -0800
 To: mm-commits@vger.kernel.org,zhangbo56@xiaomi.com,richardycc@google.com,
 	minchan@kernel.org,hdanton@sina.com,bgeffon@google.com,baohua@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261025021839.1542805-15-senozhatsky@chromium.org>
-References: <20261025021839.1542805-15-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-borrow-idle-decompression-streams-in-exclusive-mode.patch removed from -mm tree
-Message-Id: <20261209054543.5098C1F00936@smtp.kernel.org>
+In-Reply-To: <20261025021839.1542805-16-senozhatsky@chromium.org>
+References: <20261025021839.1542805-16-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-use-a-singleton-compression-context-for-recompression.patch removed from -mm tree
+Message-Id: <20261209054544.7D6AB1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,81 +56,38 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: borrow idle decompression streams in exclusive mode
+     Subject: zram: use a singleton compression context for recompression
 has been removed from the -mm tree.  Its filename was
-     zram-borrow-idle-decompression-streams-in-exclusive-mode.patch
+     zram-use-a-singleton-compression-context-for-recompression.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: borrow idle decompression streams in exclusive mode
-Date: Sun, 25 Oct 2026 11:18:30 +0900
+Subject: zram: use a singleton compression context for recompression
+Date: Sun, 25 Oct 2026 11:18:31 +0900
 
-Shared decompression streams eliminate Reader vs Reader priority
-inversion for backends with stateless decompression.  However,
-backends with stateful decompression contexts (zstd, deflate)
-still require exclusive access to the stream [1].
+Secondary compressors are only used by recompress_store(), which is
+serialized under zram->dev_lock, so we only ever use one secondary
+compressor at a time, yet we still allocate them on each CPU, which is
+just a plain memory wastage.  However, we do need per-CPU decompressors
+in order to support concurrent reads.
 
-Instead of unconditionally blocking on the local CPU's ->excl_lock,
-we can scan online CPUs starting from the current one and try to
-borrow the first free stream.  Only when all online streams are
-busy, sleep on a per-zcomp waitqueue until any CPU releases an
-exclusive stream, which significantly drops contention and wait
-time, per Bo Zhang's measurements [2]:
+Now that Read and Write contexts are split, we can allocate just a
+single compression stream (recomp_cstream) for secondary algorithms
+instead of per-CPU streams, avoiding unused per-CPU compression
+contexts and 2 * PAGE_SIZE buffers.
 
-  Metric              Base      cross-CPU borrow
-  ----------------------------------------------
-  dexcl_contended     15,919    1,447
-  dexcl_wait_ns_total 109.6 s   3.66 s
-  dexcl_wait_ns_max   145 ms    26.6 ms
-  dexcl_avg_wait      6.88 ms   2.53 ms
-  dexcl_acquire       2.21M     2.94M
+For example, on an 8-CPU x86_64 system (4K PAGE_SIZE), this saves:
+- zstd (level 3, default):        ~700 KB (~100 KB/CPU)
+- zstd (levels 12-22, no dict):   ~1.91 MB (~280 KB/CPU)
+- zstd (levels 14-22, 110K dict): ~5.33 MB (~780 KB/CPU, lazy)
+- deflate (winbits=-11, default): ~1.04 MB (~152 KB/CPU)
+- deflate (winbits=15):           ~1.86 MB (~272 KB/CPU)
+- lz4hc:                          ~1.84 MB (~269 KB/CPU)
 
-A quick synthetic fio test for Reader vs Reader inversion on 24 CPUs
-(preempt=full, zstd, 48 low priority (nice 19) bg readers, 24 normal
-priority (nice 0) CPU hogs and 24 high priority (nice -19) fg readers),
-fg reader results (average of 3 runs):
-
-  Metric           Base               Patched
-  ----------------------------------------------------------
-  Read IOPS        396k               1,064k        (+2.7x)
-  Read clat avg    48.32 us           9.66 us       (-5.0x)
-  Read clat p50    7.58 us            8.85 us       (+17%)
-  Read clat p99    14.27 us           31.02 us      (+2.2x)
-  Read clat stdev  7,571 us           31.92 us      (-237x)
-  Read clat max    3,555,300 us       6,288 us      (-565x)
-
-Reader vs Reader with CONFIG_SCHED_PROXY_EXEC=y in both kernels,
-21 runs each:
-
-                          Base                    Patched
-  ------------------------------------------------------------------
-  zstd-3   Read IOPS      1,055k (+-160k)         1,045k (+-50k)
-           Read clat max  113 ms - 2.35 s         2.8 - 6.3 ms
-  zstd-12  Read IOPS      973k (+-175k)           1,045k (+-17k)
-           Read clat max  135 ms - 2.34 s         2.9 - 7.5 ms
-
-  Welch's t-test on IOPS, 21 runs each (patched vs base):
-                          diff        95% CI              p
-  ------------------------------------------------------------------
-  zstd-3                  -1.0%       [-76k, +63k]        0.78
-  zstd-12                 +7.4%       [+2k, +149k]        0.073
-
-  Runs with max read latency over 100 ms / over 1 s:
-                          Base                    Patched
-  ------------------------------------------------------------------
-  zstd-3                  21 of 21 / 9 of 21      0 / 0
-  zstd-12                 21 of 21 / 14 of 21     0 / 0
-
-With proxy execution base is about as fast as patched at both levels
-(no significant difference, p = 0.78 and p = 0.073).  Base is noisy
-though, and its worst case is still 0.1-2.3 s in every run.
-
-Link: https://patch.msgid.link/20261025021839.1542805-15-senozhatsky@chromium.org
-Link: https://lore.kernel.org/linux-kernel/20261015112440.1491168-1-zhangbo56@xiaomi.com [1]
-Link: https://lore.kernel.org/linux-kernel/20261016134847.1620103-1-zhangbo0325@gmail.com [2]
+Link: https://patch.msgid.link/20261025021839.1542805-16-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Brian Geffon <bgeffon@google.com>
@@ -141,167 +98,220 @@ Cc: Bo Zhang <zhangbo56@xiaomi.com>
 Cc: Hillf Danton <hdanton@sina.com>
 
  drivers/block/zram/zcomp.c    |   75 +++++++++++++++++++++++---------
- drivers/block/zram/zcomp.h    |    5 +-
- drivers/block/zram/zram_drv.c |    4 -
- 3 files changed, 60 insertions(+), 24 deletions(-)
+ drivers/block/zram/zcomp.h    |    9 ++-
+ drivers/block/zram/zram_drv.c |    5 +-
+ 3 files changed, 65 insertions(+), 24 deletions(-)
 
---- a/drivers/block/zram/zcomp.c~zram-borrow-idle-decompression-streams-in-exclusive-mode
+--- a/drivers/block/zram/zcomp.c~zram-use-a-singleton-compression-context-for-recompression
 +++ a/drivers/block/zram/zcomp.c
-@@ -185,38 +185,67 @@ bool zcomp_shared_decomp(struct zcomp *c
- 	return !comp->ops->create_dctx;
- }
+@@ -151,6 +151,11 @@ ssize_t zcomp_available_show(const char
  
-+static bool zcomp_dstrm_excl_trylock(struct zcomp_dstrm *zstrm)
-+{
-+	/* Cheap pre-check: don't touch a busy stream's cachelines */
-+	if (mutex_is_locked(&zstrm->excl_lock))
-+		return false;
-+	/*
-+	 * Pin the stream.  The write side of ->lock is only taken by
-+	 * zcomp_cpu_dead(), which also sets ->local_copy to NULL.
-+	 */
-+	if (!down_read_trylock(&zstrm->lock))
-+		return false;
-+	if (zstrm->local_copy && mutex_trylock(&zstrm->excl_lock))
-+		return true;
-+	up_read(&zstrm->lock);
-+	return false;
-+}
-+
-+static struct zcomp_dstrm *zcomp_dstrm_excl_tryget(struct zcomp *comp)
-+{
-+	unsigned int cpu, start = raw_smp_processor_id();
-+	struct zcomp_dstrm *zstrm;
-+
-+	/* Best-effort start CPU hint; migration during the scan is fine */
-+	for_each_online_cpu_wrap(cpu, start) {
-+		zstrm = per_cpu_ptr(comp->dstream, cpu);
-+		if (zcomp_dstrm_excl_trylock(zstrm))
-+			return zstrm;
-+	}
-+	return NULL;
-+}
-+
- struct zcomp_dstrm *zcomp_dstrm_get(struct zcomp *comp,
- 				    enum zcomp_dstrm_mode mode)
+ struct zcomp_cstrm *zcomp_cstrm_get(struct zcomp *comp)
  {
--	for (;;) {
--		struct zcomp_dstrm *zstrm = raw_cpu_ptr(comp->dstream);
-+	struct zcomp_dstrm *zstrm;
++	if (comp->recomp_cstream) {
++		mutex_lock(&comp->recomp_cstream->lock);
++		return comp->recomp_cstream;
++	}
++
+ 	for (;;) {
+ 		struct zcomp_cstrm *zstrm = raw_cpu_ptr(comp->cstream);
  
--		/*
--		 * Pin the stream.  The write side of ->lock is only taken
--		 * by zcomp_cpu_dead(), so this never contends with other
--		 * decompression requests, regardless of their mode.
--		 */
--		down_read(&zstrm->lock);
--		if (!zstrm->local_copy) {
--			/* The stream has been destroyed, re-try */
-+	if (mode == ZCOMP_DSTRM_SHARED) {
-+		for (;;) {
-+			zstrm = raw_cpu_ptr(comp->dstream);
-+			down_read(&zstrm->lock);
-+			if (zstrm->local_copy)
-+				return zstrm;
- 			up_read(&zstrm->lock);
--			continue;
- 		}
--
--		/*
--		 * Exclusive requests additionally own ->local_copy and
--		 * ->ctx and hence can only wait for each other.
--		 */
--		if (mode == ZCOMP_DSTRM_EXCLUSIVE)
--			mutex_lock(&zstrm->excl_lock);
--		return zstrm;
+@@ -326,22 +331,25 @@ int zcomp_decompress(struct zcomp *comp,
+ int zcomp_cpu_up_prepare(unsigned int cpu, struct hlist_node *node)
+ {
+ 	struct zcomp *comp = hlist_entry(node, struct zcomp, node);
+-	struct zcomp_cstrm *cstrm;
++	struct zcomp_cstrm *cstrm = NULL;
+ 	struct zcomp_dstrm *dstrm;
+ 	int ret;
+ 
+-	cstrm = per_cpu_ptr(comp->cstream, cpu);
+-	ret = zcomp_cstrm_init(comp, cstrm);
+-	if (ret) {
+-		pr_err("Can't allocate a compression stream\n");
+-		return ret;
++	if (comp->cstream) {
++		cstrm = per_cpu_ptr(comp->cstream, cpu);
++		ret = zcomp_cstrm_init(comp, cstrm);
++		if (ret) {
++			pr_err("Can't allocate a compression stream\n");
++			return ret;
++		}
  	}
-+
-+	/* Checks zcomp_dstrm_excl_tryget() before touching the waitq */
-+	wait_event(comp->dstrm_waitq, (zstrm = zcomp_dstrm_excl_tryget(comp)));
-+	return zstrm;
- }
  
--void zcomp_dstrm_put(struct zcomp_dstrm *zstrm, enum zcomp_dstrm_mode mode)
-+void zcomp_dstrm_put(struct zcomp *comp, struct zcomp_dstrm *zstrm,
-+		     enum zcomp_dstrm_mode mode)
- {
--	if (mode == ZCOMP_DSTRM_EXCLUSIVE)
-+	if (mode == ZCOMP_DSTRM_EXCLUSIVE) {
- 		mutex_unlock(&zstrm->excl_lock);
-+		up_read(&zstrm->lock);
-+		if (wq_has_sleeper(&comp->dstrm_waitq))
-+			wake_up(&comp->dstrm_waitq);
-+		return;
+ 	dstrm = per_cpu_ptr(comp->dstream, cpu);
+ 	ret = zcomp_dstrm_init(comp, dstrm);
+ 	if (ret) {
+ 		pr_err("Can't allocate a decompression stream\n");
+-		zcomp_cstrm_free(comp, cstrm);
++		if (cstrm)
++			zcomp_cstrm_free(comp, cstrm);
+ 		return ret;
+ 	}
+ 
+@@ -354,10 +362,12 @@ int zcomp_cpu_dead(unsigned int cpu, str
+ 	struct zcomp_cstrm *cstrm;
+ 	struct zcomp_dstrm *dstrm;
+ 
+-	cstrm = per_cpu_ptr(comp->cstream, cpu);
+-	mutex_lock(&cstrm->lock);
+-	zcomp_cstrm_free(comp, cstrm);
+-	mutex_unlock(&cstrm->lock);
++	if (comp->cstream) {
++		cstrm = per_cpu_ptr(comp->cstream, cpu);
++		mutex_lock(&cstrm->lock);
++		zcomp_cstrm_free(comp, cstrm);
++		mutex_unlock(&cstrm->lock);
 +	}
- 	up_read(&zstrm->lock);
+ 
+ 	dstrm = per_cpu_ptr(comp->dstream, cpu);
+ 	down_write(&dstrm->lock);
+@@ -367,7 +377,8 @@ int zcomp_cpu_dead(unsigned int cpu, str
+ 	return 0;
  }
  
-@@ -289,6 +318,8 @@ int zcomp_decompress(struct zcomp *comp,
- 	mutex_lock(&zstrm->excl_lock);
- 	ret = zcomp_decompress_buf(comp, zstrm, sg, zstrm->local_copy, &req);
- 	mutex_unlock(&zstrm->excl_lock);
-+	if (wq_has_sleeper(&comp->dstrm_waitq))
-+		wake_up(&comp->dstrm_waitq);
- 	return ret;
- }
+-static int zcomp_init(struct zcomp *comp, struct zcomp_params *params)
++static int zcomp_init(struct zcomp *comp, struct zcomp_params *params,
++		      bool recomp)
+ {
+ 	int ret, cpu;
  
-@@ -357,6 +388,8 @@ static int zcomp_init(struct zcomp *comp
+@@ -376,10 +387,28 @@ static int zcomp_init(struct zcomp *comp
+ 	if (ret)
  		goto cleanup;
+ 
+-	comp->cstream = alloc_percpu(struct zcomp_cstrm);
+-	if (!comp->cstream) {
+-		ret = -ENOMEM;
+-		goto cleanup;
++	if (recomp) {
++		comp->recomp_cstream = kzalloc_obj(*comp->recomp_cstream);
++		if (!comp->recomp_cstream) {
++			ret = -ENOMEM;
++			goto cleanup;
++		}
++		mutex_init(&comp->recomp_cstream->lock);
++		ret = zcomp_cstrm_init(comp, comp->recomp_cstream);
++		if (ret) {
++			/* zcomp_cstrm_init() cleans up after itself */
++			kfree(comp->recomp_cstream);
++			comp->recomp_cstream = NULL;
++			goto cleanup;
++		}
++	} else {
++		comp->cstream = alloc_percpu(struct zcomp_cstrm);
++		if (!comp->cstream) {
++			ret = -ENOMEM;
++			goto cleanup;
++		}
++		for_each_possible_cpu(cpu)
++			mutex_init(&per_cpu_ptr(comp->cstream, cpu)->lock);
  	}
  
-+	init_waitqueue_head(&comp->dstrm_waitq);
-+
+ 	comp->dstream = alloc_percpu(struct zcomp_dstrm);
+@@ -393,7 +422,6 @@ static int zcomp_init(struct zcomp *comp
  	for_each_possible_cpu(cpu) {
  		struct zcomp_dstrm *zstrm = per_cpu_ptr(comp->dstream, cpu);
  
---- a/drivers/block/zram/zcomp.h~zram-borrow-idle-decompression-streams-in-exclusive-mode
+-		mutex_init(&per_cpu_ptr(comp->cstream, cpu)->lock);
+ 		init_rwsem(&zstrm->lock);
+ 		mutex_init(&zstrm->excl_lock);
+ 	}
+@@ -405,6 +433,10 @@ static int zcomp_init(struct zcomp *comp
+ 	return 0;
+ 
+ cleanup:
++	if (comp->recomp_cstream) {
++		zcomp_cstrm_free(comp, comp->recomp_cstream);
++		kfree(comp->recomp_cstream);
++	}
+ 	comp->ops->release_params(comp->params);
+ 	free_percpu(comp->dstream);
+ 	free_percpu(comp->cstream);
+@@ -414,13 +446,18 @@ cleanup:
+ void zcomp_destroy(struct zcomp *comp)
+ {
+ 	cpuhp_state_remove_instance(CPUHP_ZCOMP_PREPARE, &comp->node);
++	if (comp->recomp_cstream) {
++		zcomp_cstrm_free(comp, comp->recomp_cstream);
++		kfree(comp->recomp_cstream);
++	}
+ 	comp->ops->release_params(comp->params);
+ 	free_percpu(comp->dstream);
+ 	free_percpu(comp->cstream);
+ 	kfree(comp);
+ }
+ 
+-struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params)
++struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params,
++			   bool recomp)
+ {
+ 	struct zcomp *comp;
+ 	int error;
+@@ -443,7 +480,7 @@ struct zcomp *zcomp_create(const char *a
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
+-	error = zcomp_init(comp, params);
++	error = zcomp_init(comp, params, recomp);
+ 	if (error) {
+ 		kfree(comp);
+ 		return ERR_PTR(error);
+--- a/drivers/block/zram/zcomp.h~zram-use-a-singleton-compression-context-for-recompression
 +++ a/drivers/block/zram/zcomp.h
-@@ -5,6 +5,7 @@
+@@ -40,7 +40,8 @@ struct zcomp_params {
+ /*
+  * Run-time driver context - scratch buffers, etc. It is modified during
+  * request execution (compression/decompression), cannot be shared, so
+- * it's in per-CPU area.
++ * it's in per-CPU area (except for recompression, which uses a single
++ * per-device compression stream).
+  */
+ struct zcomp_ctx {
+ 	void *context;
+@@ -95,9 +96,10 @@ struct zcomp_ops {
  
- #include <linux/mutex.h>
- #include <linux/rwsem.h>
-+#include <linux/wait.h>
- 
- struct scatterlist;
- 
-@@ -96,6 +97,7 @@ struct zcomp_ops {
+ /* dynamic per-device compression frontend */
  struct zcomp {
- 	struct zcomp_cstrm __percpu *cstream;
+-	struct zcomp_cstrm __percpu *cstream;
  	struct zcomp_dstrm __percpu *dstream;
-+	wait_queue_head_t dstrm_waitq;
+ 	wait_queue_head_t dstrm_waitq;
++	struct zcomp_cstrm __percpu *cstream;
++	struct zcomp_cstrm *recomp_cstream;
  	const struct zcomp_ops *ops;
  	struct zcomp_params *params;
  	struct hlist_node node;
-@@ -115,7 +117,8 @@ void zcomp_cstrm_put(struct zcomp_cstrm
- bool zcomp_shared_decomp(struct zcomp *comp);
- struct zcomp_dstrm *zcomp_dstrm_get(struct zcomp *comp,
- 				    enum zcomp_dstrm_mode mode);
--void zcomp_dstrm_put(struct zcomp_dstrm *zstrm, enum zcomp_dstrm_mode mode);
-+void zcomp_dstrm_put(struct zcomp *comp, struct zcomp_dstrm *zstrm,
-+		     enum zcomp_dstrm_mode mode);
+@@ -108,7 +110,8 @@ int zcomp_cpu_dead(unsigned int cpu, str
+ ssize_t zcomp_available_show(const char *comp, char *buf, ssize_t at);
+ const char *zcomp_lookup_backend_name(const char *comp);
  
- int zcomp_compress(struct zcomp *comp, struct zcomp_cstrm *zstrm,
- 		   const void *src, unsigned int *dst_len);
---- a/drivers/block/zram/zram_drv.c~zram-borrow-idle-decompression-streams-in-exclusive-mode
+-struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params);
++struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params,
++			   bool recomp);
+ void zcomp_destroy(struct zcomp *comp);
+ 
+ struct zcomp_cstrm *zcomp_cstrm_get(struct zcomp *comp);
+--- a/drivers/block/zram/zram_drv.c~zram-use-a-singleton-compression-context-for-recompression
 +++ a/drivers/block/zram/zram_drv.c
-@@ -1382,7 +1382,7 @@ static int decompress_bdev_page(struct z
- 		copy_page(dst, zstrm->local_copy);
- 		kunmap_local(dst);
+@@ -2526,7 +2526,7 @@ static int recompress_slot(struct zram *
  	}
--	zcomp_dstrm_put(zstrm, ZCOMP_DSTRM_EXCLUSIVE);
-+	zcomp_dstrm_put(zram->comps[prio], zstrm, ZCOMP_DSTRM_EXCLUSIVE);
- 	slot_unlock(zram, index);
  
- 	return ret;
-@@ -2135,7 +2135,7 @@ static int read_compressed_page(struct z
- 	dst = kmap_local_page(page);
- 	ret = zcomp_decompress(zram->comps[prio], zstrm, sg, size, dst);
- 	kunmap_local(dst);
--	zcomp_dstrm_put(zstrm, mode);
-+	zcomp_dstrm_put(zram->comps[prio], zstrm, mode);
- 	zs_obj_read_sg_end(zram->mem_pool, handle);
+ 	/*
+-	 * We are holding per-CPU stream mutex and entry lock so better
++	 * We are holding compression stream mutex and entry lock so better
+ 	 * avoid direct reclaim.  Allocation error is not fatal since
+ 	 * we still have the old object in the mem_pool.
+ 	 *
+@@ -2920,7 +2920,8 @@ static ssize_t disksize_store(struct dev
+ 			continue;
  
- 	return ret;
+ 		comp = zcomp_create(zram->comp_algs[prio],
+-				    &zram->params[prio]);
++				    &zram->params[prio],
++				    prio != ZRAM_PRIMARY_COMP);
+ 		if (IS_ERR(comp)) {
+ 			pr_err("Cannot initialise %s compressing backend\n",
+ 			       zram->comp_algs[prio]);
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
