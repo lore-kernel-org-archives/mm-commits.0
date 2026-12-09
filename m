@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794918;
-	b=rhiQIVxmgy+bAnzSLwtUlklXOgjRnZ7HUssbcgDjYpPrbD9O0/v8fd7A2yesdNKDrLT0
-	 wxc876fzHQunipEcLoqIyPzxsYoj9PzXxSFT72iZmCtcefLltbAo4TX7HgoCy90o/uPPO
-	 bzRLBb1OTAxAXvfhQjqSxsIT+NeA+vDAQycnxwhvo6POuwv/eIJGRPM6wLUfBxmT3aoEd
-	 PfHFQVdYnPAjlVgQw6WMnMaPjCLXsDHH0BSBGY0+xCrGNpoFm2CyneGE6uBmRXpi3v5SD
-	 gvgaLxpvH8k1hB34buyNg0ad1IR/isCiF1Q9sQkWo5VFw7YZ/2HaCf0Xe1qhJiDRSjw==
+	t=1796794920;
+	b=QOCo1tbMWKv9Zj0k3GmNb/qvPMm7EvN418nA/AxssERTdRPnYvaJuabdvOYlZU055f1B
+	 0zGDdUb5wUDlPV33MR77zSYm8SzEIzK4I8hzHBn0ud0clQ2A05FQBQy1RYoQG83OAh/c4
+	 zc2PyFPAAYlSyUrX0sWGySXxMtrxjmOsaZ7qg2hovjc1q9Y0erO4c2+Tp1joIL4o7ap2G
+	 PWfYW8EAD0w7quBVpLwb67R0hzWAm7zDdRKEVz/QuHTxCrp51jWIJh9nIw9sh+14qlfOM
+	 VSp7rODTpPDyLhJ6cTwjQw1omiaH0XhHs1aWcWtvwvNjUnkIqowWVG+Yz1g5IA0/XuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794920;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=NmCV0KILcLJhJ5zSoRAEptavoAUGp9Ns2IQHmTb/+zg=;
-	b=nigxbDZ+Fq0DHOt6q8Aldj+eybJdUld0owurJ7VNaH5qWJ4FaopNa9rbzHeJ8RE4eY/C
-	 Y5wTkutx485/hyjmddC6MX1mlbbBFHQMJA4t2kmuHHgTly9+dreWmm4xHrFQHnaKFtACk
-	 5s60mTyIApSeukSIU7qbIGbwzGoZmnONCTyNojtivIm5XFHUjQZSRCY92vvv3Uw519J/m
-	 wyzDfuMdQ0qqsJpKyQoOeOxKucLcx8WQySzv4asKA6O+vM5wKIkuFqsUoreJhi8RciWgO
-	 Xcts8toVw2GSWEj3xIkJLm+uM2lafxomyMIJLJazY84IXxBrevc19+Fk5Xb43ChLOzQ==
+	bh=4Wp7EBXt9sArO/iP2sC/N56spJ1QEoF1QDbmsGR9MoE=;
+	b=neXxPaGUzOHLcz5a/wdPVO6EwTs/sBU+vhsaMPdk/6LJJJWgL4P4v1ZW6MmTUyU6q3Mu
+	 f/I0mOf+oOLySRDsvcfCD7Hc/nVgpXfnwsdXGrfqs+9FZR1ylaso4tBJZ1DbKvbcNuI0r
+	 M8SygvIbuoYEdaTFXJx3ePedh0GWuqVlrS87mKcRSrSJOFg8C460V80tGw0cIZtiU7ShN
+	 +LgH1QUZTPSCUrt7lsIauy6ZhjRQDyTRDNFv38K/gJ4e/SS3Zdrj62G4NX7YI9ozXQ6Jb
+	 kb1T83hBoorMOeDF3MQ6mHSHa1la9q92FwtgD606ihSdxzA/rAvDMjDsL3iANm0c70g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="im4x/J/D";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=T7a368du;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC417606A32F
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76192606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:42:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=im4x/J/D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7AE81F0092B;
-	Wed,  9 Dec 2026 05:41:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=T7a368du
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0144F1F0092B;
+	Wed,  9 Dec 2026 05:41:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796794918;
-	bh=NmCV0KILcLJhJ5zSoRAEptavoAUGp9Ns2IQHmTb/+zg=;
+	d=linux-foundation.org; s=korg; t=1796794920;
+	bh=4Wp7EBXt9sArO/iP2sC/N56spJ1QEoF1QDbmsGR9MoE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=im4x/J/DMlt2RrtZMTDhk0vSbTgtdr5nzm+sEMBLEiufkuib0TI+5eVXFUyyLj45q
-	 d6bHXqLmV7dIkoArF7s/raFfdVhHB0bcUoDfK2hUOTTYxu+zgmiWj0x4ZsX0ghscID
-	 AO4sip07Q2ypV1OKR9UuNUJ1Mp6hqUC1jll3lYnw=
-Date: Tue, 08 Dec 2026 21:41:58 -0800
+	b=T7a368duvpuP+5Yuis6zy2x+d3q0o9jqAwO3JWVCWmDm/ulUwQZgJSQjnhJ+ctT1h
+	 aJ3yfPvumXOMlO8YNr+8GCBxZS2ZudD60aT+0yqeTwuUJljUsm1+cKdTQCyQKonP8s
+	 nyeDzmIvBQgRBfCTO9nw8yQHjV4VASlNS0qk4/Vs=
+Date: Tue, 08 Dec 2026 21:41:59 -0800
 To: mm-commits@vger.kernel.org,shakeel.butt@linux.dev,
 	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
 	hannes@cmpxchg.org,kuniyu@google.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261029194452.3189365-2-kuniyu@google.com>
-References: <20261029194452.3189365-2-kuniyu@google.com>
-Subject: [merged mm-stable] memcg-remove-unnecessary-read_once-under-memcg_stocklock.patch removed from -mm tree
-Message-Id: <20261209054158.A7AE81F0092B@smtp.kernel.org>
+In-Reply-To: <20261029194452.3189365-3-kuniyu@google.com>
+References: <20261029194452.3189365-3-kuniyu@google.com>
+Subject: [merged mm-stable] memcg-reduce-nesting-in-consume_stock-and-refill_stock.patch removed from -mm tree
+Message-Id: <20261209054200.0144F1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,79 +56,24 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: memcg: remove unnecessary READ_ONCE() under memcg_stock.lock
+     Subject: memcg: reduce nesting in consume_stock() and refill_stock()
 has been removed from the -mm tree.  Its filename was
-     memcg-remove-unnecessary-read_once-under-memcg_stocklock.patch
+     memcg-reduce-nesting-in-consume_stock-and-refill_stock.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Kuniyuki Iwashima <kuniyu@google.com>
-Subject: memcg: remove unnecessary READ_ONCE() under memcg_stock.lock
-Date: Thu, 29 Oct 2026 19:44:12 +0000
+Subject: memcg: reduce nesting in consume_stock() and refill_stock()
+Date: Thu, 29 Oct 2026 19:44:13 +0000
 
-Patch series "memcg: Misc cleanup and perf improvement for TCP.", v3.
+A later patch adds more code to the most nested block in
+consume_stock() and refill_stock().
 
-On host w/ AMD EPYC 9B45 128-Core Processor (Zen 5 Turin,
-2 sockets, 512 vCPUs), tcp_rr w/ 20000 flows throughput often
-degrades by ~50%, 32M -> 17M~27M.
+Let's reduce the nesting to make the later change cleaner.
 
-In the bad case, the number of involuntary context switches
-was extremely high by 12x (241733 -> 3093367).
-
-The root cause was that refill_stock() calls memcg_uncharge()
-or drain_stock() while holding memcg_stock.lock.
-
-Patch 1~3 are misc cleanup for better asm output and patch 4
-moves heavy operations to out of local_lock(&memcg_stock.lock).
-
-This series removes the flakiness and gives ~3% gain on the
-512 vCPU platform.
-
-In addition, on machine w/ AMD EPYC 7B12 64-Core Processor
-(Zen 2 Rome, 2 sockets, 256 vCPU), tcp_rr w/ 10000 flows achieves
-36% more throughput with lower latency.
-
-  tcp_rr (10000 flows, 128 threads, 60s, average of 3 runs):
-
-  Metric                     |       Baseline |    Patched |    Diff
-  ---------------------------+----------------+------------+--------
-
-
-This patch (of 4):
-
-this_cpu_ptr(&memcg_stock)->{cached[],nr_pages[]} are always
-modified under local_lock(&memcg_stock.lock).
-
-Unlike is_memcg_drain_needed() under RCU, consume_stock(),
-drain_stock(), and refill_stock() do not need READ_ONCE().
-
-Especially, in refill_stock(), READ_ONCE() is used twice for
-stock->cached[i], which forces the compiler to emit two volatile
-loads from stock->cached[i].
-
-Let's remove the unnecessary READ_ONCE() and eliminate the
-redundant loads in refill_stock():
-
-Before:
-
-  cached = READ_ONCE(stock->cached[i]);
-   4c 8b 80 88 d7 bd 84 	movq	-0x7b422878(%rax), %r8
-  if (memcg == READ_ONCE(stock->cached[i])) {
-   48 3b 98 88 d7 bd 84 	cmpq	-0x7b422878(%rax), %rbx
-   0f 84 86 01 00 00    	je	0xffffffff817d01e0 <refill_stock+0x210>
-
-After:
-
-  cached = stock->cached[i];
-   4c 8b 88 88 d7 bd 84 	movq	-0x7b422878(%rax), %r9
-  if (memcg == stock->cached[i]) {
-   4c 39 cb             	cmpq	%r9, %rbx
-   0f 84 7a 01 00 00    	je	0xffffffff817d01d0 <refill_stock+0x200>
-
-Link: https://lore.kernel.org/20261029194452.3189365-1-kuniyu@google.com
-Link: https://patch.msgid.link/20261029194452.3189365-2-kuniyu@google.com
+Link: https://patch.msgid.link/20261029194452.3189365-3-kuniyu@google.com
 Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
@@ -137,55 +82,102 @@ Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
 Cc: Muchun Song <muchun.song@linux.dev>
 
- mm/memcontrol.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ mm/memcontrol.c |   64 ++++++++++++++++++++++++----------------------
+ 1 file changed, 34 insertions(+), 30 deletions(-)
 
---- a/mm/memcontrol.c~memcg-remove-unnecessary-read_once-under-memcg_stocklock
+--- a/mm/memcontrol.c~memcg-reduce-nesting-in-consume_stock-and-refill_stock
 +++ a/mm/memcontrol.c
-@@ -2170,10 +2170,10 @@ static bool consume_stock(struct mem_cgr
- 	stock = this_cpu_ptr(&memcg_stock);
- 
- 	for (i = 0; i < NR_MEMCG_STOCK; ++i) {
--		if (memcg != READ_ONCE(stock->cached[i]))
-+		if (memcg != stock->cached[i])
+@@ -2174,15 +2174,17 @@ static bool consume_stock(struct mem_cgr
  			continue;
  
--		stock_pages = READ_ONCE(stock->nr_pages[i]);
-+		stock_pages = stock->nr_pages[i];
- 		if (stock_pages >= nr_pages) {
- 			stock_pages -= nr_pages;
- 			WRITE_ONCE(stock->nr_pages[i], stock_pages);
-@@ -2203,13 +2203,13 @@ static void memcg_uncharge(struct mem_cg
-  */
- static void drain_stock(struct memcg_stock_pcp *stock, int i)
- {
--	struct mem_cgroup *old = READ_ONCE(stock->cached[i]);
-+	struct mem_cgroup *old = stock->cached[i];
- 	uint8_t stock_pages;
+ 		stock_pages = stock->nr_pages[i];
+-		if (stock_pages >= nr_pages) {
+-			stock_pages -= nr_pages;
+-			WRITE_ONCE(stock->nr_pages[i], stock_pages);
+-			if (!stock_pages) {
+-				WRITE_ONCE(stock->cached[i], NULL);
+-				css_put(&memcg->css);
+-			}
+-			ret = true;
++		if (stock_pages < nr_pages)
++			break;
++
++		stock_pages -= nr_pages;
++		WRITE_ONCE(stock->nr_pages[i], stock_pages);
++		if (!stock_pages) {
++			WRITE_ONCE(stock->cached[i], NULL);
++			css_put(&memcg->css);
+ 		}
++
++		ret = true;
+ 		break;
+ 	}
  
- 	if (!old)
- 		return;
+@@ -2264,7 +2266,6 @@ static void refill_stock(struct mem_cgro
+ 	struct memcg_stock_pcp *stock;
+ 	struct mem_cgroup *cached;
+ 	unsigned int stock_pages;
+-	bool success = false;
+ 	int empty_slot = -1;
+ 	int i;
  
--	stock_pages = READ_ONCE(stock->nr_pages[i]);
-+	stock_pages = stock->nr_pages[i];
- 	if (stock_pages) {
- 		memcg_uncharge(old, stock_pages);
- 		WRITE_ONCE(stock->nr_pages[i], 0);
-@@ -2290,11 +2290,11 @@ static void refill_stock(struct mem_cgro
- 
- 	stock = this_cpu_ptr(&memcg_stock);
- 	for (i = 0; i < NR_MEMCG_STOCK; ++i) {
--		cached = READ_ONCE(stock->cached[i]);
-+		cached = stock->cached[i];
+@@ -2293,32 +2294,35 @@ static void refill_stock(struct mem_cgro
+ 		cached = stock->cached[i];
  		if (!cached && empty_slot == -1)
  			empty_slot = i;
--		if (memcg == READ_ONCE(stock->cached[i])) {
--			stock_pages = READ_ONCE(stock->nr_pages[i]) + nr_pages;
-+		if (memcg == stock->cached[i]) {
-+			stock_pages = stock->nr_pages[i] + nr_pages;
- 			if (stock_pages > MEMCG_STOCK_HIGH) {
- 				memcg_uncharge(memcg,
- 					       stock_pages - MEMCG_STOCK_LOW);
+-		if (memcg == stock->cached[i]) {
+-			stock_pages = stock->nr_pages[i] + nr_pages;
+-			if (stock_pages > MEMCG_STOCK_HIGH) {
+-				memcg_uncharge(memcg,
+-					       stock_pages - MEMCG_STOCK_LOW);
+-				stock_pages = MEMCG_STOCK_LOW;
+-			}
+-			WRITE_ONCE(stock->nr_pages[i], stock_pages);
+-			success = true;
+-			break;
++
++		if (memcg != cached)
++			continue;
++
++		stock_pages = stock->nr_pages[i] + nr_pages;
++		if (stock_pages > MEMCG_STOCK_HIGH) {
++			memcg_uncharge(memcg,
++				       stock_pages - MEMCG_STOCK_LOW);
++			stock_pages = MEMCG_STOCK_LOW;
+ 		}
++
++		WRITE_ONCE(stock->nr_pages[i], stock_pages);
++
++		local_unlock(&memcg_stock.lock);
++		return;
+ 	}
+ 
+-	if (!success) {
+-		i = empty_slot;
+-		if (i == -1) {
+-			i = stock->drain_idx++;
+-			if (stock->drain_idx == NR_MEMCG_STOCK)
+-				stock->drain_idx = 0;
+-			drain_stock(stock, i);
+-		}
+-		css_get(&memcg->css);
+-		WRITE_ONCE(stock->cached[i], memcg);
+-		WRITE_ONCE(stock->nr_pages[i], nr_pages);
++	i = empty_slot;
++	if (i == -1) {
++		i = stock->drain_idx++;
++		if (stock->drain_idx == NR_MEMCG_STOCK)
++			stock->drain_idx = 0;
++		drain_stock(stock, i);
+ 	}
+ 
++	css_get(&memcg->css);
++	WRITE_ONCE(stock->cached[i], memcg);
++	WRITE_ONCE(stock->nr_pages[i], nr_pages);
++
+ 	local_unlock(&memcg_stock.lock);
+ }
+ 
 _
 
 Patches currently in -mm which might be from kuniyu@google.com are
