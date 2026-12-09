@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836997;
-	b=OBIXiinr58ke7Bugdf8bAL3CKzaZtQuwYLq2Skxi67ijG6X6i0XomT2FZNS9yNhUIxAb
-	 GN0E9FUYwzOcr7J5z59lXb7GV2ToZGd8Roj4zg5VK1nJdCo3x18PrJT9ggMgEnV0gkY1A
-	 fvJRTFlEaCitZODRY4GQ2gPOv1FpxKD8qz4Dgx5a5gVQjrrcHBPTVnouBJw6dM9mh5+ZO
-	 37TiI9tUpQXFCaNoPsLnqR37kAp+0I8Hkukd97bjMD2uTCoHylTpknF4VBLHH/Ec90JUM
-	 vN+4RgNH570NziRqXhJ3ETZ/5uk418X+GIwgopWa8I4vb28T8gAuDWGe4TncfibeEfw==
+	t=1796836998;
+	b=v9JMAizuodWu2jjVsZ2A+M5XuIMXmt/VXzgDcOhlGh7aPK1Fp8WyAr1PwwzsPLC1M+6b
+	 ERGfDRJZ4SkCA0ePA2QawhtB0cPy82ccaW5axKdCIUtmLapd2rR8xojPywNjJX/9V0VDC
+	 pkn13iRwWLwoiyyju+zE8hY52UQp/9ZiS5pFu7GYp6hwvockMFdTkjXmxkMgD0susahuw
+	 2Y5joLe428wgLcTPHyypoDqPKw+OfL31PJAISarsaX0bCytvNhavq1ieK3F+SL/MmoZNd
+	 2GiguE2941RRkFNo4G6Mx7CfT8qteK2j/iex1ot0vERSrv8jtF2Vysn9TYg8HrteCPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836998;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=MnOmGI2EWEVcOLopKJl0DwramuZxxBupmdwO7JbL7zw=;
-	b=TnUi0niDNZfYCe1NcfVbhXmLc3CnPA5vdvhUggk/jZdbziU5XR8wdr1Psnd5qWGPqAyU
-	 mP3NpoV9ND/OjpR5aG7GdMzKU7ax41jTBzbSliPw7cc7k+zLRaTyH4AHZgXcVRUWmwG65
-	 iuq2fgAboTg8h5muC76goj/I6eonwm5PJWZ0GvlN8nZmM4Vmz0ddZJWwaSuH3S6BNHTYD
-	 RZ9lxSXYanEK9w4YTu43tY0NBArNZ1dB27lj4AOwHC/a5QcfR1UWnVk/e0lht2aZeZrAU
-	 h8bCARI0zR8TSDYa98FiOCaXveiBroP2s/dhvsSoOuvO6nODNwEbXRt7NNvTZCG8RCQ==
+	bh=QA78CB5F4xkLzjUu0a2+IiA/h9c9FrFWSbra2lIQ28s=;
+	b=P6uWvyQxIs3M8UI6C4lyRbi2/MhWyFN+vvM/08axkKoUb/A2CbALbck+3EbEGS4EigB3
+	 00+rs97OMsLz7BjH1N3Pi+q2LZNCADtYQfx7REDN5rWiPe/SvY3Ix1boUMqpsseLqX0nl
+	 TOfWBuUQVydzgDjXJn9DYKZ2NS6kq60+yRlA+7uOVrhkgMx89+dRvvOZ0SLD5mDSrH9DT
+	 TXxkxxnlGAXXdKefDNuxTOvS8IJh6WQ+iAZsQhgAHjo3XppsSldcNe3kRRBKIE2seOcWw
+	 kvVJxYZWzw6JRwOo5OKA5JYNZR+f8VLujKRQQjwsY+HUxdpYE44F+prqFv/quW4Regg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QjMHC2fd;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sBUCo1Fl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F291E606A33B
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F1EF606A335
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QjMHC2fd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2A051F0092B;
-	Wed,  9 Dec 2026 17:23:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sBUCo1Fl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECA3C1F00936;
+	Wed,  9 Dec 2026 17:23:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796836996;
-	bh=MnOmGI2EWEVcOLopKJl0DwramuZxxBupmdwO7JbL7zw=;
+	d=linux-foundation.org; s=korg; t=1796836998;
+	bh=QA78CB5F4xkLzjUu0a2+IiA/h9c9FrFWSbra2lIQ28s=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=QjMHC2fdao7F6uqPDvswR8VU4Vhn7b0MpCVJ4zuJN88rKrQGbw3JgMDl8SEiC0vUr
-	 Wv+UT+19nd0EDFFstqOMHrtA0wGwmvtK20EEo+813dgo+S6IqRZ6iIiRWIjtfMEJmN
-	 OJrwU1v/op+X4yrkr3BZ051vpecD7qmWtIfBDht0=
-Date: Wed, 09 Dec 2026 09:23:16 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,ryabinin.a.a@gmail.com,
-	pmladek@suse.com,john.ogness@linutronix.de,glider@google.com,
-	elver@google.com,dvyukov@google.com,andreyknvl@gmail.com,leitao@debian.org,
-	akpm@linux-foundation.org
+	b=sBUCo1Fl21TXPxf1mL0ZSJ41u2RR7x2IoBKoiRMhPVJi6uEjE159dwC7saZefdLO5
+	 V5hlKojUMMESVTP2/n/YG6z1IU7PNB5pwTFvrJ/OInlZ8qPb8+deU+zxcbhSQOWd0l
+	 nYS3IPbgLVZVrtjd4+vTVaeBw4mt7ud/gDMNQ2nU=
+Date: Wed, 09 Dec 2026 09:23:17 -0800
+To: mm-commits@vger.kernel.org,shuah@kernel.org,aleksey.oladko@virtuozzo.com,
+	sashal@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261103-stackdepot-full-warn-v1-1-41f1fc651b64@debian.org>
-References: <20261103-stackdepot-full-warn-v1-1-41f1fc651b64@debian.org>
-Subject: [merged mm-nonmm-stable] stackdepot-dont-warn-when-the-depot-runs-out-of-pools.patch removed from -mm tree
-Message-Id: <20261209172316.A2A051F0092B@smtp.kernel.org>
+In-Reply-To: <20261104193639.333186-1-sashal@kernel.org>
+References: <20261104193639.333186-1-sashal@kernel.org>
+Subject: [merged mm-nonmm-stable] selftests-prctl-select-the-tests-by-arch-alone.patch removed from -mm tree
+Message-Id: <20261209172317.ECA3C1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,85 +55,71 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: stackdepot: don't WARN when the depot runs out of pools
+     Subject: selftests/prctl: select the tests by ARCH alone
 has been removed from the -mm tree.  Its filename was
-     stackdepot-dont-warn-when-the-depot-runs-out-of-pools.patch
+     selftests-prctl-select-the-tests-by-arch-alone.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Breno Leitao <leitao@debian.org>
-Subject: stackdepot: don't WARN when the depot runs out of pools
-Date: Tue, 03 Nov 2026 03:01:24 -0800
+From: Sasha Levin <sashal@kernel.org>
+Subject: selftests/prctl: select the tests by ARCH alone
+Date: Wed,  4 Nov 2026 14:36:39 -0500
 
-depot_init_pool() emits WARN_ONCE() when the depot runs out of pools.  It
-runs with the raw pool_lock held and IRQs disabled, and
-stack_depot_save_flags() wraps that section in printk_deferred_enter() so
-that it does not print to the consoles with the lock held.
+The prctl tests are only built for x86, and only when CROSS_COMPILE is not
+set.  In every other case the Makefile defines no rules, so building or
+installing the suite fails:
 
-That deferral only applies to legacy consoles.  ON nbcon WARN() puts the
-CPU in emergency mode, and in emergency mode printk() flushes all pending
-records to the nbcon consoles from the calling context.  With a slow
-serial console (pl011 is an nbcon console) and a backlog of messages, that
-flush can outlast the hard lockup threshold, all of it with pool_lock held
-and IRQs disabled, while every other CPU that needs to save a new stack
-trace spins on pool_lock.
+  make[1]: *** No targets.  Stop.
 
-This was hit on an arm64 host running a KASAN and kmemleak enabled
-linux-next kernel under stress-ng:
+TuxMake sets CROSS_COMPILE for every build, native x86_64 ones included,
+so CI systems that use it, such as KernelCI, see prctl fail on every
+architecture and never build its tests.
 
-   Stack depot reached limit capacity
-   WARNING: lib/stackdepot.c:302 at stack_depot_save_flags+0x6b0/0x6b8, CPU#56: stress-ng-dev/3466160
-   smp: csd: Detected non-responsive CSD lock (#1) on CPU#66, waiting 5000000030 ns for CPU#19 do_nothing+0x0/0x18(0x0).
-   smp: csd: Detected non-responsive CSD lock (#2) on CPU#4, waiting 5000000030 ns for CPU#61 ipi_mb+0x0/0x18(0x0).
-   watchdog: CPU53: Watchdog detected hard LOCKUP on cpu 54
-   Kernel panic - not syncing: Hard LOCKUP
+Like breakpoints, ipc and x86, decide by ARCH alone whether the tests are
+built, and give the Makefile empty targets on other architectures, as
+sparc64 and drivers/s390x/uvdevice do, so that the suite builds and
+installs nothing there.
 
-The rest of the WARN splat never made it to the log: CPU 56 was still
-flushing the console backlog from the "WARNING:" line when the hard lockup
-detector fired.
-
-Running out of depot space is an expected condition under heavy debug
-load, not a kernel bug, so report it with pr_warn_once() instead.
-
-At normal priority the nbcon consoles are printed by the printer threads,
-and the legacy consoles honour printk_deferred.
-
-This also keeps a full depot from crashing machines running with
-panic_on_warn.
-
-Link: https://patch.msgid.link/20261103-stackdepot-full-warn-v1-1-41f1fc651b64@debian.org
-Fixes: cd11016e5f52 ("mm, kasan: stackdepot implementation. Enable stackdepot for SLAB")
-Signed-off-by: Breno Leitao <leitao@debian.org>
+Link: https://patch.msgid.link/20261104193639.333186-1-sashal@kernel.org
+Fixes: 92dd8dd4d07f ("selftests: move prctl tests from Documentation/prctl")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Petr Mladek <pmladek@suse.com>
-Reviewed-by: John Ogness <john.ogness@linutronix.de>
-Reviewed-by: Marco Elver <elver@google.com>
-Cc: Alexander Potapenko <glider@google.com>
-Cc: Andrey Ryabinin <ryabinin.a.a@gmail.com>
-Cc: Andrey Konovalov <andreyknvl@gmail.com>
-Cc: Dmitry Vyukov <dvyukov@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Aleksei Oladko <aleksey.oladko@virtuozzo.com>
 
- lib/stackdepot.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/prctl/Makefile |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/lib/stackdepot.c~stackdepot-dont-warn-when-the-depot-runs-out-of-pools
-+++ a/lib/stackdepot.c
-@@ -299,7 +299,7 @@ static bool depot_init_pool(void **preal
- 		/* Bail out if we reached the pool limit. */
- 		WARN_ON_ONCE(pools_num > stack_max_pools); /* should never happen */
- 		WARN_ON_ONCE(!new_pool); /* to avoid unnecessary pre-allocation */
--		WARN_ONCE(1, "Stack depot reached limit capacity");
-+		pr_warn_once("Stack depot reached limit capacity\n");
- 		return false;
- 	}
+--- a/tools/testing/selftests/prctl/Makefile~selftests-prctl-select-the-tests-by-arch-alone
++++ a/tools/testing/selftests/prctl/Makefile
+@@ -1,5 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0
+-ifndef CROSS_COMPILE
+ ARCH ?= $(shell uname -m 2>/dev/null || echo not)
+ override ARCH := $(shell echo $(ARCH) | sed -e s/i.86/x86/ -e s/x86_64/x86/)
  
+@@ -10,5 +9,8 @@ all: $(TEST_PROGS)
+ 
+ include ../lib.mk
+ 
+-endif
++else
++nothing:
++.PHONY: all clean run_tests install
++.SILENT:
+ endif
 _
 
-Patches currently in -mm which might be from leitao@debian.org are
+Patches currently in -mm which might be from sashal@kernel.org are
 
-mm-kmemleak-drop-kmemleak_lock-in-scan_block-when-it-is-contended.patch
-reboot-halt-when-power-off-fails.patch
+selftests-prctl-skip-the-anonymous-vma-naming-test-when-unsupported.patch
+selftests-kexec-select-tests-using-the-target-compiler.patch
+selftests-size-use-nolibc-startup-and-syscall-wrappers.patch
+selftests-acct-make-the-busy-loop-sink-volatile.patch
+kallsyms-embed-source-file-line-info-in-kernel-stack-traces.patch
+kallsyms-extend-lineinfo-to-loadable-modules.patch
+kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction.patch
+kallsyms-add-kunit-tests-for-lineinfo-feature.patch
 
