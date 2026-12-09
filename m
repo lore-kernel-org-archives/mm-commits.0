@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837000;
-	b=5Kc72Yq6xWZMARN0Z2fRZ6JOusVJs0qOyL27v/YyALZuJKGird4QwTjg7Cvr6V+SaTzQ
-	 Ky5YMnp5qpq6z8THvXhEbx6UosKiiWcPeC9AInNNdePnZPlvHype4KxtfJMCKo1HMObWl
-	 5BuuBTTrcpJYutStHrr09RcL6re1tULl4lUmAt6RBXnHR+8FaozGmp82dOAz3F41tISwP
-	 giH8uujHDYjyyCy570GZvsZJW6BNnY8AN9wU84fdwD/fZOmAGsA7RjGtcvMi1ea0OglKP
-	 8JytnpLowt+Qs6Oe1u6Uw63pIoBuBFtKADJI+kXH78A31DIHuiJFE6Jtr5JMaDO1ICA==
+	t=1796837002;
+	b=IQeN0R1o4UmLZTi6wTKc3uGd0SpZWeCh/gJ6ldAH8hJXjc5ouSR/DLQDVYK23U298F4M
+	 ThxOUo273BH0kSSXTL6aLFm+xsgxtFs9KM2wVZnSnimyfb2weyyoNpO97yN7ZQKBZqhpb
+	 DJmxqHGzvHY0bldNV8LTJBzi/sZ/5aTYjXMsK1cyIxM9jhvFouQMclVWkHhIDlK9CyXhe
+	 lkDZkwj9clp02kWR0CzfrRPv622Hv9nIU9T/+Rr0ExbOv7nErnpnemIX3mZJRy1A2gNdR
+	 Uedur8TtWKuw5HVc8MZJbgmCux88gmBoa1ilXCXRVlsL4kvdZgq+ohxw/HKQN+LSrpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837002;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=zamQJ8ylhvNw2K8NOOV6+wv1WPSpQ1itiP2oaW3uwVg=;
-	b=F6HaCKXZy4uEBjmYI6rH9FUtBdK4lN0DssgvitkbspgC67kkgCI+edhO3i77g5JLgubu
-	 /csrW0OsaHzvIL+PBOFvznL/hNndBH1ty7YApnXpeKJqbAFI4rZ6SmSbwxMDOwproTUVb
-	 phKroy7ZpcgLhXhHAzVT5rQwTBUV2yTDkDZVw+0/P4Awkei099FbIiZL9zng53LphElC2
-	 DXczX95kCo2xhc30LmPsFJ58fn0RXLdoofrBqgRck9eoCAMP6R9+LaA6NPtOHQCEFl2gT
-	 9d+Pg9DiL08okrgj1tu8cEv6s4eUXgXWT+/K8yci6xwWbcj6z0HskKs7TXsGs+y5zWg==
+	bh=m8zcnw1rhDiH8Qn58U1WTxPnqWR2ZRc9Sa+6mTTI0ig=;
+	b=4m4+eRI3UagCqV2jSg3s871CMoFnq9JiJrADC43R2Zni/UcH0wPsFg9LLfUpNwjuhAts
+	 A2G6Kqy2i6YOLAWZjS8dPraJColUpDDMhny7dwTMaZsQ+89hcH49wgbAt8d9X2Ub3NPx8
+	 rvaeOUuIHaHxlb/QvhYbBU/Uw5vCu8VRvvzyU+xJWVUqZP1LYGPz47Uer97HOGIdd7sxs
+	 mF9ojVVuzLRxYZRSR9gHqVuqHGkgA5/4uMgS8nqcy79j4YGbP336/MuqcDutcySg1YUMb
+	 3jdSZDWp6iprGN8BV/Ht+nB8seYMzP6ZvekJk5DsIh6WfULSRIwzYJlJ36mGTOyLT1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MzGCq+16;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jIqD24L8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74DE606A330
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 17:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0929E606A330;
+	Wed,  9 Dec 2026 17:23:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MzGCq+16
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 824971F00936;
-	Wed,  9 Dec 2026 17:23:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jIqD24L8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C81AF1F00A04;
+	Wed,  9 Dec 2026 17:23:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796837000;
-	bh=zamQJ8ylhvNw2K8NOOV6+wv1WPSpQ1itiP2oaW3uwVg=;
+	d=linux-foundation.org; s=korg; t=1796837001;
+	bh=m8zcnw1rhDiH8Qn58U1WTxPnqWR2ZRc9Sa+6mTTI0ig=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=MzGCq+16f1kAdA7P4w1wEZRGhjBQ9OJRD4OjMQH6DZ/RVYYDKTiQFVPtETGglS9Dy
-	 dKXV6lJbGUmLYfjUM6Wal8tU9fyNKXLab25NZ4CljkWiZZQl2FbugXNuLLEn6iEYFc
-	 yb95GRmlXDfVG/DFXlbtrtqf7g7YHUXucWqG1AiE=
-Date: Wed, 09 Dec 2026 09:23:20 -0800
-To: mm-commits@vger.kernel.org,vkoul@kernel.org,mporter@kernel.crashing.org,
-	error27@gmail.com,alex.bou9@gmail.com,Frank.Li@nxp.com,
+	b=jIqD24L8MHSHg7gm8mkRIHVsrII6byMd5f6KyU8mQcrfRJcmEVK8WZg0J2vpvHZT/
+	 8+eO3R1PKR4xWtbwWIsjac99hL/uhnpQjctR3aaixuNBCMR7CGG5tF16MkRBnhxvG/
+	 Ez+ngZEfpwrdVbiYbr6mgveA2VCBy7ilBmf1hPlk=
+Date: Wed, 09 Dec 2026 09:23:21 -0800
+To: mm-commits@vger.kernel.org,
+	syzbot+65b1e2d8f2d618a93e96@syzkaller.appspotmail.com,stable@vger.kernel.org,
+	phillip@squashfs.org.uk,ngocthang2710.1999@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261105170511.1262005-1-Frank.Li@oss.nxp.com>
-References: <20261105170511.1262005-1-Frank.Li@oss.nxp.com>
-Subject: [merged mm-nonmm-stable] rapidio-tsi721-include-dmaengine-private-header.patch removed from -mm tree
-Message-Id: <20261209172320.824971F00936@smtp.kernel.org>
+In-Reply-To: <20260927060541.45780-1-ngocthang2710.1999@gmail.com>
+References: <20260927060541.45780-1-ngocthang2710.1999@gmail.com>
+Subject: [merged mm-nonmm-stable] squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails.patch removed from -mm tree
+Message-Id: <20261209172321.C81AF1F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,51 +57,64 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: rapidio/tsi721: include dmaengine private header
+     Subject: squashfs: fix leaked page locks when page actor allocation fails
 has been removed from the -mm tree.  Its filename was
-     rapidio-tsi721-include-dmaengine-private-header.patch
+     squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Frank Li <Frank.Li@nxp.com>
-Subject: rapidio/tsi721: include dmaengine private header
-Date: Thu,  5 Nov 2026 12:05:08 -0500
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Subject: squashfs: fix leaked page locks when page actor allocation fails
+Date: Sun, 27 Sep 2026 12:40:12 +0700
 
-tsi721 is a DMA engine provider and already includes the provider API
-header through tsi721_dma.c.  However, it also accesses internal DMA
-engine data structures that are declared in dmaengine.h.
+squashfs_readpage_block() grabs and locks the sibling pages of the target
+block before it allocates the page actor.  If that allocation fails it
+jumps to "out", which only frees the page array, so the locked pages are
+never unlocked or released.
 
-Include the DMA engine private header directly, matching the existing
-usage in tsi721_dma.c.
+A later truncate_inode_pages_range() on the inode, e.g.  from evict() at
+umount, then waits forever on the leaked folio lock and the task hangs.
 
-No functional change intended.  Prepare to make struct dma_device private
-to the DMA engine provider.
+Go through mark_errored instead, which unlocks and puts every page
+except the target, which the caller handles.
 
-Link: https://patch.msgid.link/20261105170511.1262005-1-Frank.Li@oss.nxp.com
-Signed-off-by: Frank Li <Frank.Li@nxp.com>
+[akpm@linux-foundation.org: build fix]
+Link: https://patch.msgid.link/20260927060541.45780-1-ngocthang2710.1999@gmail.com
+Fixes: f268eedddf35 ("squashfs: extend "page actor" to handle missing pages")
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matt Porter <mporter@kernel.crashing.org>
-Cc: Alexandre Bounine <alex.bou9@gmail.com>
-Cc: Dan Carpenter <error27@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>
+Reported-by: <syzbot+65b1e2d8f2d618a93e96@syzkaller.appspotmail.com>
+Closes: https://syzkaller.appspot.com/bug?extid=65b1e2d8f2d618a93e96
+Reviewed-by: Phillip Lougher <phillip@squashfs.org.uk>
+Cc: <stable@vger.kernel.org>
 
- drivers/rapidio/devices/tsi721.c |    1 +
- 1 file changed, 1 insertion(+)
+ fs/squashfs/file_direct.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/drivers/rapidio/devices/tsi721.c~rapidio-tsi721-include-dmaengine-private-header
-+++ a/drivers/rapidio/devices/tsi721.c
-@@ -21,6 +21,7 @@
- #include <linux/kfifo.h>
- #include <linux/delay.h>
+--- a/fs/squashfs/file_direct.c~squashfs-fix-leaked-page-locks-when-page-actor-allocation-fails
++++ a/fs/squashfs/file_direct.c
+@@ -70,7 +70,7 @@ int squashfs_readpage_block(struct folio
+ 	actor = squashfs_page_actor_init_special(msblk, page, pages, expected,
+ 						start_index << PAGE_SHIFT);
+ 	if (actor == NULL)
+-		goto out;
++		goto mark_errored;
  
-+#include "../../dma/dmaengine.h"
- #include "tsi721.h"
+ 	/* Decompress directly into the page cache buffers */
+ 	res = squashfs_read_data(inode->i_sb, block, bsize, NULL, actor);
+@@ -118,7 +118,6 @@ mark_errored:
+ 		put_page(page[i]);
+ 	}
  
- #ifdef DEBUG
+-out:
+ 	kfree(page);
+ 	return res;
+ }
 _
 
-Patches currently in -mm which might be from Frank.Li@nxp.com are
+Patches currently in -mm which might be from ngocthang2710.1999@gmail.com are
 
+ocfs2-dont-reuse-single_depth_nesting-for-unpublished-inode-ip_alloc_sem.patch
 
