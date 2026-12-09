@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795092;
-	b=YaqAFElyfmFVGYzF4rCkQq7egnFnHZyv/XSmrkpFnquVCV+uXu1ejjGmjB/09Flt0CJk
-	 vn8vRMVQl70QEq2ZickUU8sO9Ds+6jQnLfa4kSBcwi3lM3S3w/Uf8GXCABEgo7QF5RDao
-	 lmrtcd8qBzcSWOb89K0yE12j/ISi1aKvXTiN3sQym4/iuExdvlFUI7lK4UErKKBd7XSan
-	 +rPwjpU7P16yujza8ZGcMRVqTrGgIURz/FJmis+BenlxJPvgo9hNcK42y2CwOIIfv9vqE
-	 JpviTQn9rObPS6DX5ggjbZdguZ9Pd0bFaYyIt/PyINMOA06JJ6QPyL2HbsZQe0LBVSA==
+	t=1796795095;
+	b=kJoZW+kNXcmW/G7N8y9XS2Xj7/hZLqT6nDq4gt6Bw/r9Th3CQnYwrB9i97ibGvYARbDV
+	 JpQrROVjHYDB8uegJm0GRzGREX0izVjc2fS0nwDXfKT1pIAMFznfF2fPZLl8y1McWKcnS
+	 m+YIGad8k/GCQlVhnXLW9xlegzVHHyhxd1yNZbkbPUjyDOzNX5LY9lycIhjwhTDpEAo4w
+	 EpWo0GgzzLdME/LFKdE7YrZ9qR1yoZ2WtIxBJ4TrRPBoztVGe34dNzR2s3dAFkJFmrsR3
+	 ZRXvMECTS0vaqGvKDnj5qm8ovh8I9iERCeS/oGoUqrlej0ZmS9JFABrMr0qEcMZpo5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795095;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/fNWBEirlHHvIEwhfOi5NUHgJZpddJFHwm5ZsP2o32w=;
-	b=Lju9wINCtJRvnB7fZkGW+P2Zeh3G30qqWga0ahhsQCtLpZAj4Ixi5CgoCtWSF7TUCOae
-	 0Pw5XDauVOG33SuFKTt134KmDr2TCXsyLoJ9EBEUOkk3pJpoOiWuLauZ/Oo0Z639SwOLG
-	 Nk8ssGuXD2Y8w7bOH0wAbkAuOFTRQborQe/hnUk/fxkB7rJDSiLM7VcDOhvYcsjeG8cT2
-	 33eqcLXt13cyxy4pnz/nfkRN8R8VfYNyuqyz5vMHgxYw0UxhzSxt6Cq7nYTArECtCySQ4
-	 p5s5zvtVngg0oEYnh7Po6zjdDESS2YyBQ48Kb7oOxq+mbaSFAuwm+hrehZYxSMMrUOA==
+	bh=7zSH7D5JybPj1YdPRdnTIjIDfD/ah6Yy8EICT1nUEl8=;
+	b=ABXVEIzoF2KdGdZ27B8Z6G1cPahr5NBHj2wg+qVAHesBvhUM/P7YaC28SevxTE1/1jE0
+	 UQwGI934Eb7/i2w8xjkWOkGRSZK6lr50j3kNtdju1Caw9qyLE0Bge4xPqizQSMT6d7Pf7
+	 8HNWyiBQnc2UX6oEeinCl8TOq6jakK4dRe4I2cBndwKLqxvLYCBwe3g9ZUfQY9byLiSYe
+	 PYun/xCL0075sJfEot0M2bXAwn+2wSSSu+4DlYRAXcetGHnojQGK1NgRLNRYsygSJn136
+	 micu2eAyjaymeU+meLby9K27HkT8aTobnGoi6gTVRE5xB470lwIoy9W1dSPIET4LG2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r8y3ATWd;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=K2oYb9rG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C26606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FB9606A334
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r8y3ATWd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8291F00A06;
-	Wed,  9 Dec 2026 05:44:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=K2oYb9rG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF06B1F0092B;
+	Wed,  9 Dec 2026 05:44:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795092;
-	bh=/fNWBEirlHHvIEwhfOi5NUHgJZpddJFHwm5ZsP2o32w=;
+	d=linux-foundation.org; s=korg; t=1796795094;
+	bh=7zSH7D5JybPj1YdPRdnTIjIDfD/ah6Yy8EICT1nUEl8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=r8y3ATWdifsHr3TBaAaiA82SZdLDFRwVjCQ3T72Xnw3Bh9tjlLwKyYFkCLRDV7QoP
-	 l9vVHo3xbc/+sg+gJMa25mM3vZOU2MyzHMnVpXpKOmQ1V0aTlb50esGQcIYPwq0W86
-	 0nVg97J09DoWo7l6zR48YiUpdXrb/BydqIvkii2Y=
-Date: Tue, 08 Dec 2026 21:44:51 -0800
-To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,
-	rdunlap@infradead.org,jm5905938@gmail.com,corbet@lwn.net,sj@kernel.org,
-	akpm@linux-foundation.org
+	b=K2oYb9rGcVTOqDI6cHWkuCKvacBjrwRcLtLRLvpJ4RJp93h1fAvkYh66ZqHWHUWNH
+	 cgymaRHNefA3XVq+3xZ5GFbAxUbBZzL1it2D/cxAXOZpx3h7xJiLG3N/b5fJnN/iT1
+	 J7OdoUkT3MLUtSYI6HdFboNnkHA4g1uoJ9OTM60o=
+Date: Tue, 08 Dec 2026 21:44:54 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,usama.anjum@arm.com,
+	tglx@kernel.org,surenb@google.com,shuah@kernel.org,rppt@kernel.org,
+	mhocko@suse.com,ljs@kernel.org,lihongfu@kylinos.cn,liam@infradead.org,
+	kevin.brodsky@arm.com,joey.gouly@arm.com,david@kernel.org,
+	dave.hansen@linux.intel.com,clopez@suse.de,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261106020559.98352-5-sj@kernel.org>
-References: <20261106020559.98352-5-sj@kernel.org>
-Subject: [merged mm-stable] docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch removed from -mm tree
-Message-Id: <20261209054452.4E8291F00A06@smtp.kernel.org>
+In-Reply-To: <20261106164639.2959195-1-clopez@suse.de>
+References: <20261106164639.2959195-1-clopez@suse.de>
+Subject: [merged mm-stable] selftests-mm-pkeys-wait-for-the-child-in-become_child.patch removed from -mm tree
+Message-Id: <20261209054454.BF06B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,100 +58,99 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Docs/admin-guide/mm/damon/usage: update for age_ms damos core filter
+     Subject: selftests/mm: pkeys: wait for the child in become_child()
 has been removed from the -mm tree.  Its filename was
-     docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
+     selftests-mm-pkeys-wait-for-the-child-in-become_child.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: Docs/admin-guide/mm/damon/usage: update for age_ms damos core filter
-Date: Thu, 05 Nov 2026 18:05:58 -0800
+From: Carlos López <clopez@suse.de>
+Subject: selftests/mm: pkeys: wait for the child in become_child()
+Date: Fri,  6 Nov 2026 17:46:39 +0100
 
-Update DAMON usage document for the newly added age_ms DAMOS core filter
-type.  Add an explanation of how the age range for the filter can be
-specified by the user.
+become_child() forks during test_pkey_alloc_exhaust() and has the parent
+exit, so that the remaining tests run in the child.  However, the test
+runner only waits for the original process, so it sees the test finish
+early with a success status while the remaining tests keep running in the
+background.  Failures after the first fork are thus not reported in the
+exit status, and the remaining tests overlap with the next selftest.
 
-Link: https://patch.msgid.link/20261106020559.98352-5-sj@kernel.org
-Signed-off-by: SJ Park <sj@kernel.org>
+Fix this by waiting for the child in the parent and exiting with its
+status.  A previous fix avoided waiting, arguing that the parents would
+keep holding their resources [1].  Particularly, the parent keeps the
+hugetlb reservation of its test memory, so the child runs out of hugetlb
+pages after a few iterations.  Avoid this by freeing the test memory
+before waiting.
+
+Link: https://patch.msgid.link/20261106164639.2959195-1-clopez@suse.de
+Link: https://lore.kernel.org/all/20240419115027.3848958-1-usama.anjum@collabora.com [1]
+Fixes: e1812933b17b ("x86/selftests/pkeys: Fork() to check for state being preserved")
+Signed-off-by: Carlos López <clopez@suse.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
+Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
+Tested-by: Hongfu Li <lihongfu@kylinos.cn>
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+Cc: Muhammad Usama Anjum <usama.anjum@arm.com>
+Cc: Joey Gouly <joey.gouly@arm.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
 
- Documentation/admin-guide/mm/damon/usage.rst |    3 +++
- 1 file changed, 3 insertions(+)
+ tools/testing/selftests/mm/protection_keys.c |   16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
---- a/Documentation/admin-guide/mm/damon/usage.rst~docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter
-+++ a/Documentation/admin-guide/mm/damon/usage.rst
-@@ -559,6 +559,9 @@ For ``probe_hits_wsum`` type, you can sp
- hits weighted sum value for the filter to ``min`` and ``max`` files,
- respectively.
+--- a/tools/testing/selftests/mm/protection_keys.c~selftests-mm-pkeys-wait-for-the-child-in-become_child
++++ a/tools/testing/selftests/mm/protection_keys.c
+@@ -1009,9 +1009,10 @@ static void test_pkey_syscalls_bad_args(
+ 	pkey_assert(err);
+ }
  
-+For ``age_ms`` type, you can specify the minimum and maximum age in
-+milliseconds for the filter to ``min`` and ``max`` files, respectively.
+-static void become_child(void)
++static void become_child(int *ptr)
+ {
+ 	pid_t forkret;
++	int status;
+ 
+ 	forkret = fork();
+ 	pkey_assert(forkret >= 0);
+@@ -1021,7 +1022,16 @@ static void become_child(void)
+ 		/* in the child */
+ 		return;
+ 	}
+-	_exit(0);
 +
- For ``memcg`` type, you can specify the memory cgroup of the interest by
- writing the path of the memory cgroup from the cgroups mount point to
- ``memcg_path`` file.  For ``addr`` type, you can specify the start and end
++	/*
++	 * Wait for the child to finish the tests and pass on its result.
++	 * Free the test memory first, as it may reserve pages from the
++	 * small hugetlb pool that the child needs.
++	 */
++	free_pkey_malloc(ptr);
++	if (waitpid(forkret, &status, 0) != forkret || !WIFEXITED(status))
++		_exit(KSFT_FAIL);
++	_exit(WEXITSTATUS(status));
+ }
+ 
+ /* Assumes that all pkeys other than 'pkey' are unallocated */
+@@ -1060,7 +1070,7 @@ static void test_pkey_alloc_exhaust(int
+ 		 * preserved across fork().
+ 		 */
+ 		if (i == NR_PKEYS*2)
+-			become_child();
++			become_child(ptr);
+ 	}
+ 
+ 	dprintf3("%s()::%d\n", __func__, __LINE__);
 _
 
-Patches currently in -mm which might be from sj@kernel.org are
+Patches currently in -mm which might be from clopez@suse.de are
 
-mm-damon-api-define-damon_filter_type_active.patch
-mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
-mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
-docs-mm-damon-design-update-for-damon_filter_type_active.patch
-maintainers-change-damon-scm-tree-to-mm-damongit.patch
-docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
-docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
-docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
-mm-damon-api-introduce-struct-damon_report.patch
-mm-damon-core-implement-data-attribute-report-queue.patch
-mm-damon-core-introduce-damon_submit_report.patch
-mm-damon-sysfs-add-admin-reports-directory.patch
-mm-damon-sysfs-add-reports-producers-directory.patch
-mm-damon-sysfs-add-producers-nr_producers-file.patch
-mm-damon-sysfs-implement-report-producer-directory.patch
-mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
-docs-mm-damon-design-update-for-report-system.patch
-docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
-docs-abi-damon-update-for-report-producer-sysfs-files.patch
-mm-damon-core-introduce-damon_filter_type_report_made.patch
-mm-damon-core-introduce-damon_report_exist.patch
-mm-damon-paddr-support-report_made-type-probe-filter.patch
-mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
-mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
-docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
-docs-abi-damon-update-for-report_made-probe-filter.patch
-mm-damon-api-introduce-user_report-report-type.patch
-mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
-mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
-mm-damon-sysfs-implement-submit-command-for-report-producer.patch
-selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
-docs-mm-damon-design-update-for-user-report-support.patch
-docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
-docs-abi-damon-update-for-user_report-report-support.patch
-mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
-mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
-mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
-mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
-mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
-mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
-mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
-mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
-selftests-damon-damos_apply_interval-remove-unused-variables.patch
-selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
-mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
-mm-damon-core-expose-damon_has_probe_weights.patch
-mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch
-mm-damon-tests-core-kunit-drop-apply_scheme-internal-filter-tests.patch
-mm-damon-core-apply-damos-core-filter-in-__damos_valid_target.patch
-mm-damon-api-clarify-node_eligible_mem_bp-is-access-pattern-eligible.patch
 
