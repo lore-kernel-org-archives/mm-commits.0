@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793393;
-	b=EoJYV7m/SFfYQHA3K2Yfxmfymp7wCiAh81+zsVxb7m07kGyE12f9Mgb0gszwt5EOZ+V6
-	 tyFONvaTKoASkjoVn5iAfIiKTYLQn4EFzMj09/29CG6jRG4L9hA6c1pYumsB1DaNktPIa
-	 pAmGB4H5p3MauJTS38/YC2b7JwRtGzOpygVnfBApbdWAbZL1oRYGqzB99q2q6ZKBwlHHC
-	 4y+4h87ZJSyco4epCavp8lGyDGBplesHt9qzEO6VI+CPjzlGS6UgJffHJJXhN3eBJKb/I
-	 U3+QABJovjhech32CNq9VWHblGo30Ps7Fo1r/R1sk9YaIoObmRfSzJjNGMBOAazcZkg==
+	t=1796793395;
+	b=fVEYzCLX8hGn2UKORpWRK1UUQFtPAe/p/M0O7LhMIvMSNKbHo4xICgtliKEAqTbJP3DW
+	 SGy53EI0aqvev7+BnSqM9eEWqNFpNoIa11NPBqsf8cOPDVM765oXHt2KSO8CvXyvTH3Qi
+	 Dh0YXhKbgNkQgw/y5T32RoNLOkgE/iZxtEP8FPs6579iIwigrLnjq4QY2i9xoM/oSPIoq
+	 UuyjvOdrWkmCAXI0fySdCUl1W0h2aQRvdNrB9fewXMBfMVDhV9FVC4PshWhwx7q7jnYUj
+	 I3HCZ9xe4wB3lfwtW0/ZPIr+DyQCLqc/dMWIWfdwy8dCIYo7+FUh8Mg5nmRbhyfxdug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793395;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=PqPUGWK6Q40Hb5/6lF6DRqjpQ2zQOnm4N2S8H1vAN80=;
-	b=eWCrRKVjdrBasDbxxKKj8C/qruodTMwEnadagdx8a8ITC7bqkhybtMQtDpCa9S7BrhGT
-	 RoL+u+qrT/DH4SZ5e5DZyIuLe3+SBTBH/eZfPMP+TL6Y5tU3d/ksbRH1T3yJ8VbKcxzgk
-	 NIET59EVObTME+aj2Y8FgsUX1Vf4oLTOUSP83awD9AVLSzLMTw66LFk7A7KNQpsPQk2Aa
-	 rQDvv8oRH8h4rqGYFE+EhduslhznAj+crPeuErSGdK0iaVwgyMb2OrJCvbL/+R648KSO5
-	 YUY/6GczxkYvuyhiVDRxJSRfQxAlO5HHFrJXkMrXgkJARzOPfV1oXjGaZ6Rp8HPVpyw==
+	bh=LUqQwprICFNl6yTTiexBupWH3IA3GL+39Ml9u0nCwWg=;
+	b=HE2t8a1YtQkaG1jd213nRgFxgA/vqgLYI5ZUTsViJ/pJvp/TJR5ne/rPAXVMkieRgnyr
+	 lLi40j9NtH1uzwotl5uc8Scx0kXUX5RsQCzPzCycpObCRMJvWPIHMiuhoJqG3GnaBbyJg
+	 +K4kZBhC7BSCwqQbqXktJMKBvY0uWN5oe7D2RwqkbY4BqWhVyGCj7GddL31E7RMhwqdgZ
+	 ppoAofzXcNRblq1NbkHx0QU1Pgz1CDSkxd2mTh6TDnJ1ky6jaWCK/ZrqlvSGI21YWgnpi
+	 WikudoglVjdid9Nf9tr6ovezANJE2MbuAMvvxbm49CHapQ6fP8HGeHD+RT4uU073RTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oi06m5DH;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aWMwDzr7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897DD606A320;
-	Wed,  9 Dec 2026 05:16:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B4F6606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oi06m5DH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44F2C1F0092B;
-	Wed,  9 Dec 2026 05:16:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aWMwDzr7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94E431F00936;
+	Wed,  9 Dec 2026 05:16:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796793393;
-	bh=PqPUGWK6Q40Hb5/6lF6DRqjpQ2zQOnm4N2S8H1vAN80=;
+	d=linux-foundation.org; s=korg; t=1796793394;
+	bh=LUqQwprICFNl6yTTiexBupWH3IA3GL+39Ml9u0nCwWg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=oi06m5DHGUZd+gPcYMbazBmmkOpcsBLhnvSrlMFgQYRg321oxhwq3Qz32kiHiSfNS
-	 GLWrMzIugsWMZ9vD9MksGP26soxCifED2UR+YluqloOEKxfUqtbrN5bDd984kvHQVt
-	 eEgriGf7nCm1J406LFc51Rx8r1VTG3h8IvIRyivc=
-Date: Tue, 08 Dec 2026 21:16:32 -0800
-To: mm-commits@vger.kernel.org,yanquanmin1@huawei.com,stable@vger.kernel.org,
-	sj@kernel.org,jm5905938@gmail.com,kyuwon.cho@skku.edu,
-	akpm@linux-foundation.org
+	b=aWMwDzr7xtW97cQ2WHJtHF5CzwoeDGBjuBN6r0xde7zE3rs3B9SaHxg/x7H/gOheq
+	 1zM8H9jFb6cuMm4FjLxFHDIBd5NY5kcVwW9fZMwTS+Q/1lWOh5n7l3Xkf6Cfa6sf1x
+	 u7bvxHaD5+JQfhNcbzCe7GY5Nh9V67pVUDxvL3Ss=
+Date: Tue, 08 Dec 2026 21:16:34 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,baoquan.he@linux.dev,
+	urezki@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261207151050.88453-5-sj@kernel.org>
-References: <20261207151050.88453-5-sj@kernel.org>
-Subject: [merged mm-hotfixes-stable] mm-damon-paddr-prevent-address-wrap-in-stat-walks.patch removed from -mm tree
-Message-Id: <20261209051633.44F2C1F0092B@smtp.kernel.org>
+In-Reply-To: <20261201173727.90526-1-urezki@gmail.com>
+References: <20261201173727.90526-1-urezki@gmail.com>
+Subject: [merged mm-hotfixes-stable] mm-vmalloc-bail-out-if-in-softirq-context.patch removed from -mm tree
+Message-Id: <20261209051634.94E431F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,85 +55,73 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/paddr: prevent address wrap in stat walks
+     Subject: mm/vmalloc: bail out if in softirq context
 has been removed from the -mm tree.  Its filename was
-     mm-damon-paddr-prevent-address-wrap-in-stat-walks.patch
+     mm-vmalloc-bail-out-if-in-softirq-context.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-Subject: mm/damon/paddr: prevent address wrap in stat walks
-Date: Mon, 07 Dec 2026 07:10:48 -0800
+From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
+Subject: mm/vmalloc: bail out if in softirq context
+Date: Tue,  1 Dec 2026 18:37:27 +0100
 
-damon_pa_stat() advances its cursor by PAGE_SIZE or the current folio
-size.  If the physical end of a region is near PHYS_ADDR_MAX, either
-addition can wrap the cursor to zero.
+vmalloc() is not allowed to be invoked from the NMI, hard-irq and softirq
+contexts because doing so may deadlock on internal locks.
 
-Depending on where the wrap makes the loop restart, and on the folio
-states and sizes in the address range, the walk can repeat multiple times.
-In the worst case, it can be infinite.
+Commit 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled
+context") replaced the deprecated in_interrupt() macro with explicit
+in_nmi() and in_hardirq() checks, but unintentionally dropped the softirq
+context check.
 
-As a result, kdamond can consume CPU and system resources indefinitely
-while accounting filter statistics.  Users cannot stop it because the
-busy kdamond does not respond to DAMON sysfs input.  Regions ending near
-PHYS_ADDR_MAX are rare in practice, but the consequence is severe.
+Example:
 
-Calculate the converted end once before the loop and saturate each advance
-at that end.
+<snip>
+vzalloc() in a task
+ spin_lock(&vn->busy.lock)
+  <------ Hard irq
+   irq_exit()
+    process softirq on the same CPU
+     vmalloc()
+      spin_lock(&vn->busy.lock)
+       spins forever
+<snip>
 
-Link: https://patch.msgid.link/20261207151050.88453-5-sj@kernel.org
-Fixes: c0cb9d91bf29 ("mm/damon/paddr: report filter-passed bytes back for DAMOS_STAT action")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-Signed-off-by: SJ Park <sj@kernel.org>
+Restore the original context restriction including BH-disabled task
+context.
+
+Use WARN_ON_ONCE() and return NULL instead of BUG_ON(), so invalid callers
+are reported without triggering a BUG.
+
+Link: https://patch.msgid.link/20261201173727.90526-1-urezki@gmail.com
+Fixes: 04aa71da5f35 ("mm/vmalloc: do not trigger BUG() on BH disabled context")
+Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: SJ Park <sj@kernel.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Quanmin Yan <yanquanmin1@huawei.com>
-Cc: Aveline Noir <jm5905938@gmail.com>
-Cc: <stable@vger.kernel.org>
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+Cc: David Hildenbrand (Arm) <david@kernel.org>
 
- mm/damon/paddr.c |   13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ mm/vmalloc.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/mm/damon/paddr.c~mm-damon-paddr-prevent-address-wrap-in-stat-walks
-+++ a/mm/damon/paddr.c
-@@ -402,23 +402,28 @@ static unsigned long damon_pa_stat(struc
- 		unsigned long addr_unit, struct damos *s,
- 		unsigned long *sz_filter_passed)
- {
--	phys_addr_t addr;
-+	phys_addr_t addr, end;
-+	unsigned long size;
- 	struct folio *folio = NULL;
+--- a/mm/vmalloc.c~mm-vmalloc-bail-out-if-in-softirq-context
++++ a/mm/vmalloc.c
+@@ -3266,7 +3266,12 @@ struct vm_struct *__get_vm_area_node(uns
+ 	struct vm_struct *area;
+ 	unsigned long requested_size = size;
  
- 	if (!damos_ops_has_filter(s))
- 		return 0;
- 
- 	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
--	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
-+	end = damon_pa_phys_addr(r->ar.end, addr_unit);
-+	while (addr < end) {
- 		folio = damon_get_folio(PHYS_PFN(addr));
- 		if (damon_pa_invalid_damos_folio(folio, s)) {
--			addr += PAGE_SIZE;
-+			size = PAGE_SIZE;
-+			addr = size < end - addr ? addr + size : end;
- 			continue;
- 		}
- 
- 		if (!damos_pa_filter_out(s, folio))
- 			*sz_filter_passed += folio_size(folio) / addr_unit;
--		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
-+		addr = PFN_PHYS(folio_pfn(folio));
-+		size = folio_size(folio);
-+		addr = size < end - addr ? addr + size : end;
- 		folio_put(folio);
- 	}
- 	s->last_applied = folio;
+-	BUG_ON(in_nmi() || in_hardirq());
++	/*
++	 * Reject interrupt contexts, including BH-disabled task context.
++	 */
++	if (WARN_ON_ONCE(in_nmi() || in_hardirq() || softirq_count()))
++		return NULL;
++
+ 	size = ALIGN(size, 1ul << shift);
+ 	if (unlikely(!size))
+ 		return NULL;
 _
 
-Patches currently in -mm which might be from kyuwon.cho@skku.edu are
+Patches currently in -mm which might be from urezki@gmail.com are
 
 
