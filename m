@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796790659;
-	b=k7hc1kvbt7coSQg+fl1lpvQlIayVpfvBpW2b1r4WeUtcsjW0eyVZzyBHZA5TAhEI/S+q
-	 g0rZiy1T5J+oLrcMl3NruU85NtNgu2AWemp75LtILX9QlFnz85U3pto70Bp9Wz5gVlfl/
-	 K11e/qiZBXmqiqdTO44gbS6M2FFU5PpTNommZOnjibwlr/Ts3/20e7CHoeS9mb3EqRNyQ
-	 qazoihdAGcCLaTlXz595C/8sIrapw8nNJitze/aeuSVHpglxbo/TfPsrOUQNbZgUtFvZR
-	 MIJ/VSchqRdgqXul18CHOB+YqULI9dKPGjr0LZquPKZuYHRvUMQWeGMN3SVM7WT/SQg==
+	t=1796790672;
+	b=ampuGh2KrW9Q/sEx4LR6tzCwbK17tOI7lvhPzX8juNcMWMctFLka0v9CpPaqpMvB3Xf9
+	 Y8V8vgh9nM4U12NnRbZfH3IFJwaKl2lzxM/hOwJdBcSm8Ekyt3bnJV2Ortcij8ANeAP05
+	 TB6zI8D8wFOqJlbyqoKuVCBGW4EkAzi9bfYXGpmKDyG5M3bVs0UvMnM18S52mu25z2Ez/
+	 yvXYvCz0WKHQBESmjB+0lzH+Ls7ynX0Mz3+AO3jpFmc+l/KW4O5e2QPvgnfjJrpPC+BWh
+	 GOgmtVNJ9tVsbUBWknKKV1qM5zIhB5S+ha0F3bH8nCoG/ZKbGxocbEA516RsKHKG/hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790672;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=ccPhxMToIVMx+Zj7BEKFTiPuTXtNkVKNckiiRlhM/Jg=;
-	b=X3JbyAVSI/1n+c97rCl5V1M2WVrfV/Bnf5wONqnLvPMMmnk1P3cK62/VE8rp+U/RJHFu
-	 2fDcFAwE6WgnrgOf+rhPWYIylztXIpe0DXzsq64UWwC8U0KmnV7aANwam1QDnJjVScP6w
-	 5pV01BY6vH5mFKTUMyLEXxibGQAObrgwVuWGKUnli6mEAFNZyBN+pYNB93wEIYPXuoC6x
-	 U5oZ4M4aJvZzrQCvCpFFY/zgF49GZvWD0t9KRphzy7FDCW+E4cmtGjkxCohNHT0prTfH2
-	 /80yilSc82BaQe5PmZ5bGDxSQ5X35TgRnhBCVFxO9m+JRI+FgNwbm/Hft199ZU9GGzg==
+	bh=rkvKNS2oKvQi3dXaFda1IgZIOiBkU2q3NcPksUdvfBQ=;
+	b=LxcWbSUGl9iicPQ7citcMw3Q/lEhMEBn9PI4gKNbdm8uTfaqC2eGOxHy6YtcnBAvzV9I
+	 hzuOVkJBIPQaf6HGV9HubPGElFWkUsIkQ8TzxjOQIKPxldXE8WixUdcdOJfPKun7Jgzzy
+	 TlAtio/QFeL3b9us2QkfO0E9iCrJ+4Qs97klnSL1w7vyAsjdHIoiaeyhEsyBts7mlU+Xy
+	 gV6sNkKDCzPnjrTW7SeNQiTe+M23kJbWf/BZqHcaPpT82gGFFo3q7B4TVVY0Ri23I5h8M
+	 BPpLI/WiLhAfiGx0OjXeN5BjJclkD9zZmZmzMxeU0cxtu2tfbVvKSbQI7cIWomJoPdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=f+Caqj20;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PYtu4lmY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A32606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 04:30:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92239606A31D
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 04:31:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=f+Caqj20
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037211F0092B;
-	Wed,  9 Dec 2026 04:30:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PYtu4lmY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1945E1F0092B;
+	Wed,  9 Dec 2026 04:31:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796790659;
-	bh=ccPhxMToIVMx+Zj7BEKFTiPuTXtNkVKNckiiRlhM/Jg=;
+	d=linux-foundation.org; s=korg; t=1796790672;
+	bh=rkvKNS2oKvQi3dXaFda1IgZIOiBkU2q3NcPksUdvfBQ=;
 	h=Date:To:From:Subject;
-	b=f+Caqj20JvsspJncfqE13wUxN8Zafs61cCWQEuWxIiuyG7oRQCUcbdzV3VNG0z+1l
-	 EBNv+oJAbOTTUhe9PTpjgQ+ErjzZnyI+5ynWaNocmV5vlkMGqCVu5lUoE22lCyOU2Y
-	 +HrUywEl6fITJVk9ww1R6hx5yoCSbxdbe+1bdfy4=
-Date: Tue, 08 Dec 2026 20:30:58 -0800
+	b=PYtu4lmYLhMn+zMY4Dy/j447QWt1PZLeLWAXsFnUA/S8pqsDJ90C8IMaYL/97SeG8
+	 bmisDo3mwYyl0jkmeBWkV8JlY1l3A7/MGAGZ3V/eJZ2JvGeLgJd1tS41bDpJUMgNXx
+	 3drzhEE5I9qCQibO89T19DRiNX68TbMSt2IYAOVo=
+Date: Tue, 08 Dec 2026 20:31:11 -0800
 To: mm-commits@vger.kernel.org,wuqiang.matt@bytedance.com,mhiramat@kernel.org,
 	jain.sm@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: + lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch added to mm-nonmm-unstable branch
-Message-Id: <20261209043059.037211F0092B@smtp.kernel.org>
+Subject: [folded-merged] lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch removed from -mm tree
+Message-Id: <20261209043112.1945E1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -51,28 +51,12 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
+The quilt patch titled
      Subject: lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+has been removed from the -mm tree.  Its filename was
      lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
-
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because it was folded into lib-tests-add-kunit-test-for-nested-objpool-pushes.patch
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
@@ -246,7 +230,7 @@ selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values
 lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
 nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
 percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
-lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
+lib-tests-add-kunit-test-for-nested-objpool-pushes.patch
 afs-do-not-put-error-pointer-after-address-lookup-failure.patch
 drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
