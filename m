@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795097;
-	b=tsS1Q3ZuEWAVUbdzaEL/Jy0ar+/hV6Yd1qc3LrLq5y2KC1zZPnQ+amNCVdet4BVL9149
-	 HQjqYyiqz+m+j5pnfxvbWYUL0tVhqa21cwgdOFgczkJKVSaJBNPfiocWSNnH34qPDDf5A
-	 koOPJhmI3umSXZxncSbv5xrMcXeOjVkW4/kwUR+57V+LzdEHdcavF6bQvMQ+AZy6HaGTK
-	 9wzfKC8R5tsJAGp24VWlT/wJd3JfY3ft0+KNzP2WM22eU7LMw/qIqYZK/xYWIqNVpst4H
-	 An9rncHCX5LiNJAs+hN04ErfF74Vg/Wkx5w7I9lhc7mzL5OhKjqHUr+adv+jgHuNWKw==
+	t=1796795098;
+	b=0TeSPT7n+Ff2p2Qkb94uNpBlbVVfo0TqjdU/Wtt/lwEzT5iGSICWO75rCF+mUi/DLFJv
+	 JFa3jsDaLPVWheCX528g/nQaTBJYxQH1+/oKgYI8gxc1CL4DAISG+wNbTpfcwkVkYKnF/
+	 5KpJie9TNKn/2CfvoCfhhCfXmLwb+zPLco1zmECw3nlMaH2bJUbY3sYfkksSRSPfivryG
+	 BlG9X+IhlR9Nttyp/z6/GppQG3sgQLMekNCKSjjcDjewGEFrezQ+m+xRiiFD6PZqb60sP
+	 YgnHK9GljqlrsTs8y2+9eQi4j7vGIh8Vjzk1MDY/aYElJ9Hc0Gzth7YAK8nIXfSSpew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795098;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=dtsSBLdw5xOsP6LQPpERBM0Xa/OYEeUdMaFARmd/1hQ=;
-	b=xQd/NRRZ7yhKF3+7FzS5owzvL91DzMtw9x7CSryTjggmdW0olDo5VY2sKK0lXxBfVXO1
-	 2xcJQ08FlZ5KemVhdvJZMIIAhmkcItdpDVK8XGlpve0kdjbnGWrrLsOaPYbJZIee99gUM
-	 SGA+OPaD4QVHLZyTpjxEr32klppgehHs3ATGARRR9XTP/zmzCuwGf9Z3kPJRRcnP5vptV
-	 MUl+y7VStkQEDFX+MyVVB5sD9UBe3zmDwxNyacjAHVGyV724Ab0o1EWqE4x5nx/kA/iNt
-	 WATkWx3xSBiA0uk/f9NgS78d5T36g/mSpBs6j6G+Q3CFuPVDmnexzOD/+Jy5n/tLe0A==
+	bh=4eFOK5STiiM8yWF+EQPSN/5/mynYwlAaIvZgiNi7Ps4=;
+	b=0EKhnV/8+JH/i3t2jRVbC2ZoiXmq4H2vXnkP7eNMRGimCY280KqL9wSmlrVaW+I4SFnm
+	 Rzd0MGfjfu5kaIqSk3K0ArCffaiGLOgRmugSpZey6e56+GXbNemIo1wy974xnoCAsbcK8
+	 WtDX5rQrJeAmf1x9tLymIB6tDFbbQ7sqCg4Ig7pyBp79KqyB+jbBE8/jBppSensHmRKrf
+	 ivrvV3WoaTtmswpCPEn4cRUc9Awy7jYpu6QM4sttdin1Pf1qpMAHu9/1GYnRyyqnTrhFW
+	 B4D5gKj6uU+OPv54nElxYpCTbA/3zSd7HakdhowbOj4D2Nqckbc+kWJFiefuhH6T12Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MwMrrIjI;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CG980HUc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B31606A33B
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B764606A330
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MwMrrIjI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E1B1F00936;
-	Wed,  9 Dec 2026 05:44:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CG980HUc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6560C1F0092B;
+	Wed,  9 Dec 2026 05:44:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795097;
-	bh=dtsSBLdw5xOsP6LQPpERBM0Xa/OYEeUdMaFARmd/1hQ=;
+	d=linux-foundation.org; s=korg; t=1796795098;
+	bh=4eFOK5STiiM8yWF+EQPSN/5/mynYwlAaIvZgiNi7Ps4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=MwMrrIjIfArNXhIF6dWYl/LznRVivpOcnPwjNLhD+XFpzi2aLs06l5amlzSTIF/8g
-	 3XDK33AGxSfDkDhjhDiBEMykNyehOVZAGOxJvJLJJrPTipameSAQS8VEgIh5Nrbgeg
-	 zt4WljTrMw5g3TTw/E6c+n+Gzq7S3l3fH9R+rHng=
-Date: Tue, 08 Dec 2026 21:44:56 -0800
-To: mm-commits@vger.kernel.org,sshegde@linux.ibm.com,rppt@kernel.org,
-	ritesh.list@gmail.com,qi.zheng@linux.dev,osalvador@suse.de,
-	osalvador@kernel.org,npiggin@gmail.com,mpe@ellerman.id.au,
-	maddy@linux.ibm.com,lance.yang@linux.dev,kernel@xen0n.name,david@kernel.org,
-	chleroy@kernel.org,chenhuacai@kernel.org,songmuchun@bytedance.com,
-	akpm@linux-foundation.org
+	b=CG980HUcHhNVXVQEKfW5nR7ovA27ql0owonTBsW8ikA8GFV6tY8KX6qXZ9k986u54
+	 tQEJ9qS8cfvGJIr9YPYRPE0Mx64ZNclc+zPFk4tUSgXULNhqMeZwNxygvF61iLGL03
+	 Orboz6jIWKitmVPNd5XJ5bnrqIJgmUdUMvyqrvSo=
+Date: Tue, 08 Dec 2026 21:44:58 -0800
+To: mm-commits@vger.kernel.org,sshegde@linux.ibm.com,songmuchun@bytedance.com,
+	rppt@kernel.org,ritesh.list@gmail.com,qi.zheng@linux.dev,osalvador@suse.de,
+	npiggin@gmail.com,mpe@ellerman.id.au,maddy@linux.ibm.com,
+	lance.yang@linux.dev,kernel@xen0n.name,david@kernel.org,chleroy@kernel.org,
+	chenhuacai@kernel.org,muchun.song@linux.dev,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261107043122.25650-3-songmuchun@bytedance.com>
-References: <20261107043122.25650-3-songmuchun@bytedance.com>
-Subject: [merged mm-stable] powerpc-mm-drop-powerpc-vmemmap_can_optimize.patch removed from -mm tree
-Message-Id: <20261209054457.31E1B1F00936@smtp.kernel.org>
+In-Reply-To: <20261107043122.25650-4-songmuchun@bytedance.com>
+References: <20261107043122.25650-4-songmuchun@bytedance.com>
+Subject: [merged mm-stable] loongarch-mm-disable-device-dax-vmemmap-optimization.patch removed from -mm tree
+Message-Id: <20261209054458.6560C1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,31 +58,34 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: powerpc/mm: drop powerpc vmemmap_can_optimize()
+     Subject: loongarch/mm: disable device DAX vmemmap optimization
 has been removed from the -mm tree.  Its filename was
-     powerpc-mm-drop-powerpc-vmemmap_can_optimize.patch
+     loongarch-mm-disable-device-dax-vmemmap-optimization.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: powerpc/mm: drop powerpc vmemmap_can_optimize()
-Date: Sat, 07 Nov 2026 12:31:19 +0800
+From: Muchun Song <muchun.song@linux.dev>
+Subject: loongarch/mm: disable device DAX vmemmap optimization
+Date: Sat, 07 Nov 2026 12:31:20 +0800
 
-Whether the optimized mapping can be used is now decided in the
-architecture-specific vmemmap_populate() path. When PowerPC has to fall
-back, such as on Hash MMU, it can disable optimization for the populated
-vmemmap range there.
+LoongArch selects ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP but not
+ARCH_WANT_OPTIMIZE_DAX_VMEMMAP. Its vmemmap_free() implementation is also
+empty, so it cannot tear down optimized Device DAX mappings.
 
-Add section_vmemmap_optimization_disable() to centralize this fallback,
-use it in the Hash MMU path, and drop the radix-specific
-vmemmap_can_optimize() override.
+A later change removes the generic Device DAX architecture gate and lets
+vmemmap_populate() decide whether a section can use optimization. Clear the
+section compound order in the LoongArch path so Device DAX keeps using
+unoptimized mappings.
 
-Link: https://patch.msgid.link/20261107043122.25650-3-songmuchun@bytedance.com
+This does not affect HugeTLB HVO: LoongArch does not support gigantic
+pages, so HugeTLB does not use section-based vmemmap optimization there.
+
+Link: https://patch.msgid.link/20261107043122.25650-4-songmuchun@bytedance.com
+Signed-off-by: Muchun Song <muchun.song@linux.dev>
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
@@ -98,146 +100,29 @@ Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: Huacai Chen <chenhuacai@kernel.org>
 Cc: WANG Xuerui <kernel@xen0n.name>
 
- arch/powerpc/include/asm/book3s/64/radix.h |    5 -----
- arch/powerpc/mm/book3s64/radix_pgtable.c   |   10 ----------
- arch/powerpc/mm/init_64.c                  |    2 ++
- include/linux/vmemmap-optimization.h       |    6 ++++++
- mm/sparse-vmemmap.c                        |   17 +++++++++++++++++
- 5 files changed, 25 insertions(+), 15 deletions(-)
+ arch/loongarch/mm/init.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/arch/powerpc/include/asm/book3s/64/radix.h~powerpc-mm-drop-powerpc-vmemmap_can_optimize
-+++ a/arch/powerpc/include/asm/book3s/64/radix.h
-@@ -351,10 +351,5 @@ int radix__create_section_mapping(unsign
- 				  int nid, pgprot_t prot);
- int radix__remove_section_mapping(unsigned long start, unsigned long end);
- #endif /* CONFIG_MEMORY_HOTPLUG */
--
--#ifdef CONFIG_ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
--#define vmemmap_can_optimize vmemmap_can_optimize
--bool vmemmap_can_optimize(struct vmem_altmap *altmap, struct dev_pagemap *pgmap);
--#endif
- #endif /* __ASSEMBLER__ */
- #endif
---- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-drop-powerpc-vmemmap_can_optimize
-+++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
-@@ -978,16 +978,6 @@ int __meminit radix__vmemmap_create_mapp
- 	return 0;
- }
- 
--#ifdef CONFIG_ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
--bool vmemmap_can_optimize(struct vmem_altmap *altmap, struct dev_pagemap *pgmap)
--{
--	if (radix_enabled())
--		return __vmemmap_can_optimize(altmap, pgmap);
--
--	return false;
--}
--#endif
--
- int __meminit vmemmap_check_pmd(pmd_t *pmdp, int node,
- 				unsigned long addr, unsigned long next)
- {
---- a/arch/powerpc/mm/init_64.c~powerpc-mm-drop-powerpc-vmemmap_can_optimize
-+++ a/arch/powerpc/mm/init_64.c
-@@ -24,6 +24,7 @@
- #include <linux/types.h>
- #include <linux/mman.h>
+--- a/arch/loongarch/mm/init.c~loongarch-mm-disable-device-dax-vmemmap-optimization
++++ a/arch/loongarch/mm/init.c
+@@ -15,6 +15,7 @@
+ #include <linux/memblock.h>
+ #include <linux/memremap.h>
  #include <linux/mm.h>
 +#include <linux/vmemmap-optimization.h>
+ #include <linux/mman.h>
+ #include <linux/highmem.h>
  #include <linux/swap.h>
- #include <linux/stddef.h>
- #include <linux/vmalloc.h>
-@@ -281,6 +282,7 @@ int __meminit vmemmap_populate(unsigned
- 	if (radix_enabled())
- 		return radix__vmemmap_populate(start, end, node, altmap);
- #endif
+@@ -143,6 +144,7 @@ void __meminit vmemmap_set_pmd(pmd_t *pm
+ int __meminit vmemmap_populate(unsigned long start, unsigned long end,
+ 			       int node, struct vmem_altmap *altmap)
+ {
 +	section_vmemmap_optimization_disable(start, end);
- 
- 	return __vmemmap_populate(start, end, node, altmap);
- }
---- a/include/linux/vmemmap-optimization.h~powerpc-mm-drop-powerpc-vmemmap_can_optimize
-+++ a/include/linux/vmemmap-optimization.h
-@@ -63,6 +63,7 @@ static inline unsigned int pfn_to_sectio
- }
- 
- struct page *vmemmap_shared_tail_page(unsigned int order, struct zone *zone);
-+void section_vmemmap_optimization_disable(unsigned long start, unsigned long end);
+ #if CONFIG_PGTABLE_LEVELS == 2
+ 	return vmemmap_populate_basepages(start, end, node, NULL);
  #else
- static inline unsigned int section_compound_order(const struct mem_section *section)
- {
-@@ -79,6 +80,11 @@ static inline void section_set_compound_
- {
- }
- 
-+static inline void section_vmemmap_optimization_disable(unsigned long start,
-+		unsigned long end)
-+{
-+}
-+
- static inline unsigned int pfn_to_section_compound_order(unsigned long pfn)
- {
- 	return 0;
---- a/mm/sparse-vmemmap.c~powerpc-mm-drop-powerpc-vmemmap_can_optimize
-+++ a/mm/sparse-vmemmap.c
-@@ -232,6 +232,23 @@ struct page __ref *vmemmap_shared_tail_p
- 
- 	return page;
- }
-+
-+void __meminit section_vmemmap_optimization_disable(unsigned long start,
-+		unsigned long end)
-+{
-+	unsigned long pfn = page_to_pfn((struct page *)start);
-+	unsigned long nr_pages = (end - start) / sizeof(struct page);
-+	struct mem_section *section = __pfn_to_section(pfn);
-+
-+	if (nr_pages < PAGES_PER_SECTION) {
-+		VM_WARN_ON_ONCE(section_vmemmap_optimizable(section));
-+		return;
-+	}
-+
-+	VM_WARN_ON_ONCE(!IS_ALIGNED(pfn, PAGES_PER_SECTION));
-+	VM_WARN_ON_ONCE(nr_pages != PAGES_PER_SECTION);
-+	section_set_compound_order(section, 0);
-+}
- #endif
- 
- static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from muchun.song@linux.dev are
 
-mm-hugetlb_vmemmap-fix-hwpoison-state-races-during-optimization.patch
-mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race.patch
-mm-hugetlb_vmemmap-fix-deadlock-during-pmd-split.patch
-mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure.patch
-mm-mm_init-verify-zones-for-template-initialized-pages.patch
-mm-mm_init-factor-out-common-struct-page-initialization.patch
-mm-mm_init-simplify-zone-device-page-initialization.patch
-mm-mm_init-factor-out-compound-page-initialization.patch
-mm-hugetlb-drop-boot-time-hvo-handling-for-gigantic-folios.patch
-mm-hugetlb-initialize-all-struct-pages-for-bootmem-hugepages.patch
-mm-hugetlb-use-common-compound-page-initialization-helper.patch
-mm-mm_init-make-__init_single_page-static.patch
-mm-cma-centralize-cma-pageblock-initialization.patch
-mm-cma-localize-init_cma_pageblock-to-cmac.patch
-mm-mm_init-move-pageblock-migratetype-init-to-memmap-helpers.patch
-kmsan-encapsulate-per-page-metadata-access.patch
-mm-page_ext-fix-client-data-alignment.patch
-mm-page_ext-always-use-vmalloc-for-section-page-extensions.patch
-mm-page_ext-use-common-allocation-and-initialization-entry-points.patch
-mm-page_ext-allocate-page-extensions-early-for-sparsemem.patch
-mm-page_ext-inline-unchecked-page-extension-lookup.patch
-kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization.patch
-mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
-mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
-mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
-mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
-mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
-mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
-mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
-mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
-xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
-mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
-mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
 
