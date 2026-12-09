@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795086;
-	b=l3EFdros9Ittkx+ncEk4dicLt7YfzN1Es5D0GpuMDiUE9koYrvxYLQG38tkbnGLFMB53
-	 KoVwTlDcvKOYp+BHgK11y0oXHn9aPz7aKzba6kXdMapEQga6FqIgCRYt1+oU5RbQYEwfA
-	 AxIw6pl7/GHG2/tUnBosEFh3oakBLYTjoHm2UxW46JLnRBpN+cBf3UXdlTJcFzAJ8g0ca
-	 01A6/8Rn9XxYhIgI5cK6hRtI6Wr86O1wAlEo2PPIWygV91IgeazDfpD1QXhV8Am6ItDnr
-	 RIO30AZNSvz1P6Z1HFfFZ+LBghum+XiCozHvZnEaEG5nfP3gDXFPnKqidBzusYU1mVA==
+	t=1796795087;
+	b=ZFO1ptM9wOz1P721WsSN2LxeInAhNbJ8yeq27XDSaFus1Bla03cjXea6YChy/rCckpn+
+	 1l28D4N4OeowQBq1F+FfgE+PSE4eyFB8RlEmpiH7YiUH+CPuE4YiIIkg/ROQljz7BRd4D
+	 1vSKolgpIkdNl7Oqs/iVbezIxiDN08QmUguZRjW3iB9hmFjhxM0fLRpjU3yQS/IapB0TY
+	 N6FtDqRy5pXVJdiO3vO+UGlrmIDdQJspcJ7hzGXQPv00zSPIZPwagAhjzhS1IDOjOYiwl
+	 OOVqQcCFY6HCs75o8MyRr8gFE89actO2UfbNrZSi9pigK0IndgwJOr65VOymwLkcukQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795087;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=BCJj1Jg+nFWm98KHp+pT+OhUqEu/iyBd5eJZL2jpnuk=;
-	b=r/WNRO+3uqn/pxFObxrAbDPBInwiAzSNYu5gN3enJYUcBPNu4TtVClBSTG6khLmhzKFa
-	 k5i/mMUWTiAMT7/CvS/UypfIra79wK0uPuXKIqaidJuL/SO3ax4USCZ9BbRZgBNzk+BN6
-	 q2Vrkzemcd7cKvaN4eAtgmdyWyOkd30xJEae0vJHxg0GBZWM6/aU//6IKJoHouCpJSs8z
-	 jA05Isyn/nzlMFwI/zYau1veDfehP0cjIKOz9APiij959E+5NccuuJK1DyVwzO/u69jsd
-	 YDiQtOET2tqMI41kttTRcIpkVCeQhEWxQlgAW6idM+3TPTQYnBmpnPb+OADUZNeMRiA==
+	bh=wSEeMVu3jOnNjTSP7B1T9cp4N1ABknme4lGdG1Sa+cg=;
+	b=sfehrHC6wzT5MtaQ+yv3Q2HGjmZbh5k1ZyLxRsNEJdrL8LC8kcXv6OM2okqHXHDaWiFB
+	 SxeK5fWW00j7cuu1xVOSuIZ82FO8LmRRLV6GEsrfCfk2z2GBpHo8rNJpebruWSl5ostPN
+	 R4pTUnoFgv4yfOhrMzrmDSirwC8lFJD3yjVgL0mx+rfWRVeia4HGTJa8f/dNadZoCU+XC
+	 GI+bcsYZHsThh1khff1qPbjBhOEkfe6yxMR4ENqdpMDufXkg4EnwvBWinWbHh1rj9p7jW
+	 iZLPlY/gxg53yc/cGj8PSjYevNS7SbzObgBHYHRgS+P/f9RIRdPPEALImbkCnJ7U2iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PythHdq2;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vg8ltY4c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7604A606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DAB606A320
+	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PythHdq2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 403CD1F0092B;
-	Wed,  9 Dec 2026 05:44:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vg8ltY4c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 732631F00936;
+	Wed,  9 Dec 2026 05:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795086;
-	bh=BCJj1Jg+nFWm98KHp+pT+OhUqEu/iyBd5eJZL2jpnuk=;
+	d=linux-foundation.org; s=korg; t=1796795087;
+	bh=wSEeMVu3jOnNjTSP7B1T9cp4N1ABknme4lGdG1Sa+cg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=PythHdq2nlvV9Y5rwYaYf93hUQuC5dFu/nMxIC71vDI885sSkACnb1v+70sgXAd/9
-	 RiXfQJXFN8onD+zoxYiu4xSCL2MhWqi9c6zkI+gGGn+7kb56wBRfrVUwYKRYTXhEWN
-	 d8qezgwLOMTA92cvd7Y0rMp6pGX/naDjjXGy/fmg=
-Date: Tue, 08 Dec 2026 21:44:45 -0800
+	b=vg8ltY4cXDOYtu8dVUrKirDCRbONlt3W69DvUxMsf42xVa8Djk1Rb93Z5WkKXIVet
+	 VNKX8iOLB8ChWBg3/hPWD4trYZ5sdrgzU87XjnezfuSSpcYzgwiF5SusgIM8ZPHL2o
+	 2nBG1bxmIJdvUTb4EmnBWGQxWDJoVsZv7TpuFjJk=
+Date: Tue, 08 Dec 2026 21:44:47 -0800
 To: mm-commits@vger.kernel.org,vbabka@kernel.org,sarthak.sharma@arm.com,
 	pfalcato@suse.de,osalvador@suse.de,muchun.song@linux.dev,ljs@kernel.org,
 	liam@infradead.org,jannh@google.com,david@kernel.org,azpijr@gmail.com,
 	akpm@linux-foundation.org,josef@toxicpanda.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261105-b4-mremap-pre-split-v3-4-f8789de76849@toxicpanda.com>
-References: <20261105-b4-mremap-pre-split-v3-4-f8789de76849@toxicpanda.com>
-Subject: [merged mm-stable] mm-mremap-restore-vma_account_bit-if-the-unmap-fails.patch removed from -mm tree
-Message-Id: <20261209054446.403CD1F0092B@smtp.kernel.org>
+In-Reply-To: <20261105-b4-mremap-pre-split-v3-5-f8789de76849@toxicpanda.com>
+References: <20261105-b4-mremap-pre-split-v3-5-f8789de76849@toxicpanda.com>
+Subject: [merged mm-stable] selftests-mm-test-mremap-with-an-old-size-of-0.patch removed from -mm tree
+Message-Id: <20261209054447.732631F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,40 +57,29 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mremap: restore VMA_ACCOUNT_BIT if the unmap fails
+     Subject: selftests/mm: test mremap() with an old size of 0
 has been removed from the -mm tree.  Its filename was
-     mm-mremap-restore-vma_account_bit-if-the-unmap-fails.patch
+     selftests-mm-test-mremap-with-an-old-size-of-0.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Josef Bacik <josef@toxicpanda.com>
-Subject: mm/mremap: restore VMA_ACCOUNT_BIT if the unmap fails
-Date: Thu, 05 Nov 2026 14:02:06 +0000
+Subject: selftests/mm: test mremap() with an old size of 0
+Date: Thu, 05 Nov 2026 14:02:07 +0000
 
-If the unmap at the end of an mremap() move fails, the source VMA stays
-without VMA_ACCOUNT_BIT.  Neither munmap() nor exit_mmap() uncharges it
-then, so the charge for all of its pages stays in vm_committed_as after
-the process is gone.
+mremap() with an old size of 0 duplicates a shared mapping, and
+mremap_test has no case for it.
 
-unmap_source_vma() clears the flag on the whole source VMA before the
-unmap and sets it again on the remaining parts afterwards, but its error
-path returns without doing so.
+Duplicate a shared anonymous mapping, once from its start and once from
+the middle.  Check that the source and the duplicate are mapped by one VMA
+each and that they show the same pages.
 
-This was reproduced with fault injection: each failure on an anonymous
-mapping left Committed_AS higher by the size of the whole VMA after
-everything was unmapped.
-
-Fix by setting the flag again on everything in the range of the original
-VMA, on both paths, with a new helper.  A failed unmap may have split the
-VMA already, so the helper walks the range.
-
-Link: https://patch.msgid.link/20261105-b4-mremap-pre-split-v3-4-f8789de76849@toxicpanda.com
-Fixes: 51df7bcb6151 ("mm/mremap: account memory on do_munmap() failure")
+Link: https://patch.msgid.link/20261105-b4-mremap-pre-split-v3-5-f8789de76849@toxicpanda.com
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
   https://lore.kernel.org/20261105185943.3d6f4b34fbdbba8599bc7360@linux-foundation.org
@@ -103,75 +92,83 @@ Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Sarthak Sharma <sarthak.sharma@arm.com>
 
- mm/mremap.c |   41 +++++++++++++++++++----------------------
- 1 file changed, 19 insertions(+), 22 deletions(-)
+ tools/testing/selftests/mm/mremap_test.c |   51 ++++++++++++++++++++-
+ 1 file changed, 50 insertions(+), 1 deletion(-)
 
---- a/mm/mremap.c~mm-mremap-restore-vma_account_bit-if-the-unmap-fails
-+++ a/mm/mremap.c
-@@ -1174,6 +1174,19 @@ static unsigned long prep_move_vma(struc
- 	return 0;
+--- a/tools/testing/selftests/mm/mremap_test.c~selftests-mm-test-mremap-with-an-old-size-of-0
++++ a/tools/testing/selftests/mm/mremap_test.c
+@@ -604,6 +604,53 @@ out:
+ 				      inplace ? " [inplace]" : "");
  }
  
-+/* Set VMA_ACCOUNT_BIT on all VMAs in the range [start, end). */
-+static void vma_range_set_account(struct vma_iterator *vmi,
-+				  unsigned long start, unsigned long end)
++/*
++ * An old size of 0 duplicates a shared mapping: the pages show up at a second
++ * address, and the mapping they were taken from stays as it is.
++ */
++static void mremap_duplicate_shared(FILE *maps_fp, unsigned long page_size,
++				    unsigned long offset)
 +{
-+	struct vm_area_struct *vma;
++	char *test_name = "mremap duplicate shared mapping";
++	const size_t size = 3 * page_size;
++	const size_t dup_size = size - offset;
++	char *dup = MAP_FAILED;
++	bool success = false;
++	char *ptr;
 +
-+	vma_iter_set(vmi, start);
-+	for_each_vma_range(*vmi, vma, end) {
-+		vma_start_write(vma);
-+		vma_set_flags(vma, VMA_ACCOUNT_BIT);
++	ptr = mmap(NULL, size, PROT_READ | PROT_WRITE,
++		   MAP_SHARED | MAP_ANON, -1, 0);
++	if (ptr == MAP_FAILED) {
++		ksft_perror("mmap");
++		goto out;
 +	}
++	memset(ptr, 'a', size);
++
++	dup = mremap(ptr + offset, 0, dup_size, MREMAP_MAYMOVE);
++	if (dup == MAP_FAILED) {
++		ksft_perror("mremap");
++		goto out_unmap;
++	}
++
++	/* Both are mapped, each by a single VMA. */
++	if (!is_ptr_mapped(maps_fp, ptr, size) ||
++	    !is_ptr_mapped(maps_fp, dup, dup_size))
++		goto out_unmap;
++
++	/* They show the same pages. */
++	ptr[offset] = 'b';
++	dup[dup_size - 1] = 'c';
++	success = dup[0] == 'b' && ptr[size - 1] == 'c' && ptr[0] != 'c';
++
++out_unmap:
++	if (dup != MAP_FAILED)
++		munmap(dup, dup_size);
++	munmap(ptr, size);
++out:
++	ksft_test_result(success, "%s%s\n", test_name,
++			 offset ? " [from the middle]" : "");
 +}
 +
- /*
-  * Unmap source VMA for VMA move, turning it from a copy to a move, being
-  * careful to ensure we do not underflow memory account while doing so if an
-@@ -1231,8 +1244,10 @@ static void unmap_source_vma(struct vma_
- 	vrm->vmi_needs_invalidate = true;
- 	if (err) {
- 		/* OOM: unable to split vma, just get accounts right */
--		if (accountable_move)
-+		if (accountable_move) {
- 			vm_acct_memory(len >> PAGE_SHIFT);
-+			vma_range_set_account(&vmi, vm_start, vm_end);
-+		}
- 		return;
- 	}
+ static void mremap_move_multiple_vmas_split(unsigned int pattern_seed,
+ 					    unsigned long page_size,
+ 					    bool dont_unmap)
+@@ -1249,7 +1296,7 @@ int main(int argc, char **argv)
+ 	char *rand_addr;
+ 	size_t rand_size;
+ 	int num_expand_tests = 2;
+-	int num_misc_tests = 9;
++	int num_misc_tests = 11;
+ 	struct test test_cases[MAX_TEST] = {};
+ 	struct test perf_test_cases[MAX_PERF_TEST];
+ 	int page_size;
+@@ -1386,6 +1433,8 @@ int main(int argc, char **argv)
+ 	mremap_move_multiple_vmas_split(pattern_seed, page_size, /* dontunmap= */ false);
+ 	mremap_move_multiple_vmas_split(pattern_seed, page_size, /* dontunmap= */ true);
+ 	mremap_move_multi_invalid_vmas(maps_fp, page_size);
++	mremap_duplicate_shared(maps_fp, page_size, 0);
++	mremap_duplicate_shared(maps_fp, page_size, page_size);
  
-@@ -1256,28 +1271,10 @@ static void unmap_source_vma(struct vma_
- 	 * | A |     | B |
- 	 * |---|     |---|
- 	 *
--	 * The VMI is still pointing at addr, so vma_prev() will give us A, and
--	 * a subsequent or lone vma_next() will give as B.
--	 *
--	 * do_vmi_munmap() will have restored the VMI back to addr.
-+	 * So reinstate the flag on whatever is left of the range.
- 	 */
--	if (accountable_move) {
--		unsigned long end = addr + len;
--
--		if (vm_start < addr) {
--			struct vm_area_struct *prev = vma_prev(&vmi);
--
--			vma_start_write(prev);
--			vma_set_flags(prev, VMA_ACCOUNT_BIT);
--		}
--
--		if (vm_end > end) {
--			struct vm_area_struct *next = vma_next(&vmi);
--
--			vma_start_write(next);
--			vma_set_flags(next, VMA_ACCOUNT_BIT);
--		}
--	}
-+	if (accountable_move)
-+		vma_range_set_account(&vmi, vm_start, vm_end);
- }
+ 	fclose(maps_fp);
  
- /*
 _
 
 Patches currently in -mm which might be from josef@toxicpanda.com are
