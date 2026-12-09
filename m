@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795074;
-	b=O7m81fdf2C7CzvMgAxA/75McTHpnk9ndX7y2DpcVupoh7OZ3nmgkmF+4pNOq0lGrdTBI
-	 IENvJSyb2Dsv5KLATjfO5k/GzTt2xnJGSOh0Wn8LtCyykmQnB9MiKbchQE0sgOQvHsQG2
-	 AO+nuFSSN4LdGM2dda/RQYbzODOv3Ws0Sg0srEkOmkAInrRu4g5TTAdS4iZ8O7ZfUGAJ+
-	 +X1M/5WEhpFB6DsMobyOzXbwDx5RmQvVc6hmcjPOoNDZBTxJQNhFcVqYnTq0XYGZzo0ae
-	 V6d3BI80rEX01HZOfZ0MDtPxlCZW3anvIK92Kks7BOPC9tq/Qiztl3oOqxXsgOUISrw==
+	t=1796795075;
+	b=3z8vLYFB7qzQOz8KZ86kU4jtB67h4at9VWI3hddpzSoDOt5Z4axDPMeTFbonve1O+lea
+	 KKrbc/eQ1H3PuiDz7fRtRZ/CdONtIZfAkhoS0Uw34PmepIjHRT5gi+4QIBj/nictg73aZ
+	 FnEAedO1OXX6+aYKd/XRmeKffv5VjvHW0yCLu8gpPLRQCWi4LMfXAh44pPpVNdxJxgdVP
+	 xVSV/a9RMoPUJd0DXhgFwz0MoLLyD33IM1KhH5n9mR5V1g5pR8fyAKTvQ9rt+1T+s6taG
+	 PHQ5KlxVIzo7somKKp3YjIjAzxkd5SySX6G29tuaWqMBvF2eHmzOSUjt+0OnVFsAKNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795075;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=XLDE4NK2nSq+zKfEuQVB/qf7/sOdptO54wr3mrpB0xs=;
-	b=o9vVxVHh6wdK9a5mHNs7zYi408mKFJHIVnSd6nXRDdkIzD5PqJhTFB4Lrla1ESAa5WqQ
-	 CwhcvpIVIyNOPt3MX6ZRcfnR5duAWgkX1SVzdhoaqoDfsuTlxCuxHvT7T2h2cTkVTZHlI
-	 uWw7OmgIwKjQriEC0P1qY3QmThicu0daBlv+JmRgAocHSisNeTSnryad4xXEbW1rK9rcr
-	 IPdnsixJQbr4KBsLeSpFn3L9a1XJ45mI8pWic37l0YP0gZtJ8MJFWWawL2ova1L/qQFr+
-	 +lFKPO7IYWIwT70yNGllXlU9YOM9DcgdGACaGMpAE87Hs7KH4KLLFed/7662XsYHGhw==
+	bh=rJpWeutuBHg8zEHIImY4/1jFHL2SfNF6TH804tDf+2Q=;
+	b=RLJuepfnemC0gL0pt7raL6NVnQqFd/RQytbxKybt8YG0xNv8R4aByrjq49q85gwVCCFj
+	 5cRQpmKcC4kjsas0l9cWn5WpN/ehCFXNvzkw1QnIVcspJxJk87hx1vB4OJ47EyK3d3ElT
+	 hr8iUzS9vOg+v69UmeQ2mCxSKrziZfhCGoy/53jImZ4LzNLWIahnVOp89iCx99M48nCCA
+	 JqnWaVYyFJRKYnqqXw2R/R1LLCjkw8TwyqxODJ3ViwZakApPqNiUiW7OH5W0tD0hLTr1T
+	 KYodoqDt4Tr9MCIguLpeCfRaBkkOWjTu69TZBSNeeJ8Mwp5//MjIbVNq1WSArp0iL3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="tn/f7CzU";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EXu6OAe+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDA8606A31D
-	for <mm-commits@vger.kernel.org>; Wed,  9 Dec 2026 05:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE26606A32D;
+	Wed,  9 Dec 2026 05:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tn/f7CzU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA70D1F0092B;
-	Wed,  9 Dec 2026 05:44:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EXu6OAe+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097BD1F0092B;
+	Wed,  9 Dec 2026 05:44:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796795073;
-	bh=XLDE4NK2nSq+zKfEuQVB/qf7/sOdptO54wr3mrpB0xs=;
+	d=linux-foundation.org; s=korg; t=1796795075;
+	bh=rJpWeutuBHg8zEHIImY4/1jFHL2SfNF6TH804tDf+2Q=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=tn/f7CzUyAsx99EGUzlGOSXiih/BSaU0eyNq1pCULw/afuIyqoKDXSQBJcIrZNNAR
-	 LNs/nCwI0Mg9uvi4aytW0yCXpQt2BzQrXjc4KddCk42uCeQGkY8J5WxCENv3ycAXrD
-	 ovSG7vuU2bxFVKQlYVt90XB3lBmfevdMRI16V4Mw=
-Date: Tue, 08 Dec 2026 21:44:33 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,yeoreum.yun@arm.com,
-	shuah@kernel.org,kas@kernel.org,david@kernel.org,ampr.mhd@gmail.com,
+	b=EXu6OAe+RYKgBskEAbUfRT7ym3yvT3TM5IHMAYS5LUymFXN5SWV2HwNLDBsJpa0bw
+	 6GmsuNphx5VJcnSOWwl7Y5pcLr4nqvbkrxkbieHD5C/i1MVwUQMCaeh24zzQ9Xf/Ju
+	 5O99TzUdJKfwjCR6rPtJrFZx7RWwGiTIqyhbDDkc=
+Date: Tue, 08 Dec 2026 21:44:34 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	stable@vger.kernel.org,shuah@kernel.org,rppt@kernel.org,peterx@redhat.com,
+	osalvador@suse.de,muchun.song@linux.dev,mhocko@suse.com,ljs@kernel.org,
+	liam@infradead.org,david@kernel.org,azpijr@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261102185130.30504-1-ampr.mhd@gmail.com>
-References: <20261102185130.30504-1-ampr.mhd@gmail.com>
-Subject: [merged mm-stable] selftests-mm-handle-child-status-safely-in-khugepaged.patch removed from -mm tree
-Message-Id: <20261209054433.CA70D1F0092B@smtp.kernel.org>
+In-Reply-To: <20261103102840.68903-2-azpijr@gmail.com>
+References: <20261103102840.68903-2-azpijr@gmail.com>
+Subject: [merged mm-stable] mm-userfaultfd-recheck-wp-registration-in-the-hugetlb-uffdio_copy-retry.patch removed from -mm tree
+Message-Id: <20261209054435.097BD1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,175 +58,91 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: handle child status safely in khugepaged
+     Subject: mm/userfaultfd: recheck WP registration in the hugetlb UFFDIO_COPY retry
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-handle-child-status-safely-in-khugepaged.patch
+     mm-userfaultfd-recheck-wp-registration-in-the-hugetlb-uffdio_copy-retry.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muhammad Mahdi Amirpour <ampr.mhd@gmail.com>
-Subject: selftests/mm: handle child status safely in khugepaged
-Date: Mon, 02 Nov 2026 22:21:30 +0330
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: mm/userfaultfd: recheck WP registration in the hugetlb UFFDIO_COPY retry
+Date: Tue, 03 Nov 2026 11:28:35 +0100
 
-collapse_fork(), collapse_fork_compound() and collapse_max_ptes_shared()
-take the child result from WEXITSTATUS() without checking WIFEXITED(). 
-For a child killed by a signal WEXITSTATUS() is 0, which is KSFT_PASS: the
-parent runs its own checks and the test reports ok even though the child
-crashed.
+Patch series "mm/userfaultfd: recheck WP registration in the hugetlb
+UFFDIO_COPY retry", v3.
 
-Fail the test when the child did not exit normally, and print the signal
-that killed it.  Also fail when fork() fails, instead of reading an
-uninitialised status.
+The urgent fixes made hugetlb_fault() tolerate uffd bits left in VMAs
+that are no longer registered for them, and asked for follow-ups that
+remove the sources [1]. This is one: a hugetlb UFFDIO_COPY_MODE_WP copy
+that has to fault in its source page doesn't recheck the WP registration
+before retrying, so re-registering the range without WP in that window
+leaves a uffd-wp PTE behind.
 
-Use get_child_status() in all four fork tests, and use wait_for_child() to
-handle fork() and waitpid() in the three blocking-wait tests.
+Patch 1 adds the missing check. Patch 2 adds a uffd-unit-tests case for
+it, which fails on hugetlb without patch 1.
 
-Link: https://patch.msgid.link/20261102185130.30504-1-ampr.mhd@gmail.com
-Fixes: bd212a7dbdb1 ("kselftest: mm: return fail when child test result is fail in khugepaged")
-Signed-off-by: Muhammad Mahdi Amirpour <ampr.mhd@gmail.com>
+The other source 6/10 of [1] mentions, UFFDIO_COPY in MODE_WP racing
+with UFFDIO_UNREGISTER [2], is closed by "mm/userfaultfd: write-lock the
+VMA before waking waiters when unregistering" [3].
+
+
+This patch (of 2):
+
+mfill_atomic_hugetlb() drops its locks to copy the source page with page
+faults enabled and then looks the VMA up again. The retry doesn't check
+that the VMA is still registered for WP, so if the range is re-registered
+without WP in that window, a UFFDIO_COPY_MODE_WP copy installs a uffd-wp
+PTE in a VMA without VM_UFFD_WP.
+
+Recheck VM_UFFD_WP for UFFDIO_COPY_MODE_WP copies after looking the VMA
+up again, and fail with -EINVAL if it is gone.
+
+Link: https://lore.kernel.org/20261103102840.68903-1-azpijr@gmail.com
+Link: https://patch.msgid.link/20261103102840.68903-2-azpijr@gmail.com
+Link: https://lore.kernel.org/20261015-urgent_fixes-v1-0-42796911043b@kernel.org [1]
+Link: https://lore.kernel.org/20261015-urgent_fixes-v1-6-42796911043b@kernel.org [2]
+Link: https://lore.kernel.org/20261031-fixes_core-v3-23-d6437171ecc3@kernel.org [3] (in linux-next)
+Link: https://lore.kernel.org/sashiko-outbox-194303@kernel.org [4]
+Fixes: 6041c6917903 ("mm/hugetlb: take care of UFFDIO_COPY_MODE_WP")
+Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Shuah Khan <shuah@kernel.org>
-Cc: Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: Zi Yan <ziy@nvidia.com>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: <stable@vger.kernel.org>
 
- tools/testing/selftests/mm/khugepaged.c |   61 +++++++++++++++++-----
- 1 file changed, 48 insertions(+), 13 deletions(-)
+ mm/userfaultfd.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/tools/testing/selftests/mm/khugepaged.c~selftests-mm-handle-child-status-safely-in-khugepaged
-+++ a/tools/testing/selftests/mm/khugepaged.c
-@@ -1006,9 +1006,44 @@ static void collapse_compound_extreme(st
- 	ksft_test_result_report(exit_status, "%s\n", __func__);
- }
+--- a/mm/userfaultfd.c~mm-userfaultfd-recheck-wp-registration-in-the-hugetlb-uffdio_copy-retry
++++ a/mm/userfaultfd.c
+@@ -814,6 +814,10 @@ retry:
+ 		if (vma_hpagesize != vma_kernel_pagesize(dst_vma))
+ 			goto out_unlock_vma;
  
--static void collapse_fork(struct collapse_context *c, struct mem_ops *ops)
-+static int get_child_status(int wstatus)
-+{
-+	char buf[64];
++		/* The range may have been re-registered without WP meanwhile. */
++		if ((flags & MFILL_ATOMIC_WP) && !(dst_vma->vm_flags & VM_UFFD_WP))
++			goto out_unlock_vma;
 +
-+	if (WIFEXITED(wstatus))
-+		return WEXITSTATUS(wstatus);
-+
-+	if (WIFSIGNALED(wstatus)) {
-+		snprintf(buf, sizeof(buf), "Child killed by signal %d",
-+			 WTERMSIG(wstatus));
-+		fail(buf);
-+	} else {
-+		fail("Child terminated abnormally");
-+	}
-+
-+	return KSFT_FAIL;
-+}
-+
-+static int wait_for_child(pid_t pid)
- {
- 	int wstatus;
-+
-+	if (pid < 0) {
-+		fail("fork() failed");
-+		return KSFT_FAIL;
-+	}
-+
-+	if (waitpid(pid, &wstatus, 0) == -1) {
-+		fail("waitpid() failed");
-+		return KSFT_FAIL;
-+	}
-+
-+	return get_child_status(wstatus);
-+}
-+
-+static void collapse_fork(struct collapse_context *c, struct mem_ops *ops)
-+{
-+	pid_t pid;
- 	void *p;
- 
- 	p = ops->setup_area(1);
-@@ -1021,7 +1056,8 @@ static void collapse_fork(struct collaps
- 		fail("Fail");
- 
- 	ksft_print_msg("Share small page over fork()...");
--	if (!fork()) {
-+	pid = fork();
-+	if (pid == 0) {
- 		/* Do not touch settings on child exit */
- 		if (ops->check_huge(p, hpage_pmd_size, 0, hpage_pmd_size))
- 			success("OK");
-@@ -1037,8 +1073,7 @@ static void collapse_fork(struct collaps
- 		_exit(exit_status);
- 	}
- 
--	wait(&wstatus);
--	exit_status = WEXITSTATUS(wstatus);
-+	exit_status = wait_for_child(pid);
- 	if (exit_status == KSFT_FAIL)
- 		goto out;
- 
-@@ -1055,12 +1090,13 @@ out:
- 
- static void collapse_fork_compound(struct collapse_context *c, struct mem_ops *ops)
- {
--	int wstatus;
-+	pid_t pid;
- 	void *p;
- 
- 	p = alloc_hpage(ops);
- 	ksft_print_msg("Share huge page over fork()...");
--	if (!fork()) {
-+	pid = fork();
-+	if (pid == 0) {
- 		/* Do not touch settings on child exit */
- 		if (ops->check_huge(p, hpage_pmd_size, 1, hpage_pmd_size))
- 			success("OK");
-@@ -1087,8 +1123,7 @@ static void collapse_fork_compound(struc
- 		_exit(exit_status);
- 	}
- 
--	wait(&wstatus);
--	exit_status = WEXITSTATUS(wstatus);
-+	exit_status = wait_for_child(pid);
- 	if (exit_status == KSFT_FAIL)
- 		goto out;
- 
-@@ -1106,12 +1141,13 @@ out:
- static void collapse_max_ptes_shared(struct collapse_context *c, struct mem_ops *ops)
- {
- 	int max_ptes_shared = thp_read_num("khugepaged/max_ptes_shared");
--	int wstatus;
-+	pid_t pid;
- 	void *p;
- 
- 	p = alloc_hpage(ops);
- 	ksft_print_msg("Share huge page over fork()...");
--	if (!fork()) {
-+	pid = fork();
-+	if (pid == 0) {
- 		/* Do not touch settings on child exit */
- 		if (ops->check_huge(p, hpage_pmd_size, 1, hpage_pmd_size))
- 			success("OK");
-@@ -1148,8 +1184,7 @@ static void collapse_max_ptes_shared(str
- 		_exit(exit_status);
- 	}
- 
--	wait(&wstatus);
--	exit_status = WEXITSTATUS(wstatus);
-+	exit_status = wait_for_child(pid);
- 	if (exit_status == KSFT_FAIL)
- 		goto out;
- 
-@@ -1250,7 +1285,7 @@ static void collapse_fork_cow_race(struc
- 	for (; i < n; i++)
- 		ip[i * stride] = i + 0xbeef0000;
- 	/* A child that died reading the racing pages is a failure, not a zero */
--	child_status = WIFEXITED(wstatus) ? WEXITSTATUS(wstatus) : KSFT_FAIL;
-+	child_status = get_child_status(wstatus);
- 
- 	ksft_print_msg("Check the parent sees only its own writes...");
- 	for (i = 0; i < n; i++)
+ 		/*
+ 		 * If memory mappings are changing because of non-cooperative
+ 		 * operation (e.g. mremap) running in parallel, bail out and
 _
 
-Patches currently in -mm which might be from ampr.mhd@gmail.com are
+Patches currently in -mm which might be from azpijr@gmail.com are
 
+documentation-userfaultfd-document-rwp-behavior-when-the-pte-is-dropped.patch
+mm-mlock-make-a-zero-length-request-a-no-op-whatever-the-alignment.patch
+mm-mlock-reject-ranges-that-cannot-be-represented.patch
+selftests-mm-test-mlock-and-munlock-range-normalisation.patch
 
