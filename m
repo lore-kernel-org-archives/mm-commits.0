@@ -1,47 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946211;
-	b=krIIG2OAuVIz5LG+Y4jSWtVtmAd1GTHE+Mc6VoQ1VZakWwPcRpP7MBiKfluWTQpEQrtB
-	 v43DHwiAfFsEvdNO2x4B5VTzhEk0JDpXmIwoCrz00MiSGmSPmmGoo3MkdgQe0ARrPcLKs
-	 CubuAxw2t0OwYj1m0slR+o+syvi8EAjdAdkHRHJhb8iaAdFZsH3BxTt8CvnM3hEcfZqxg
-	 Z26wM8y/RhME6Itih9T+HZtldQtQ4jTtaMcTpg+fUIzdi0VTSSwyEWkeSA2ZicKvIxgs7
-	 DQpcjkng1Cm16ALJCAVNzaQPt6/iUxWN/JBjry5pF14fnJGITd4q57lKqRw6jwkoVrA==
+	t=1796946212;
+	b=ef9DVcEJaeNtGXeY/4I5c+LlYYFgWomybkCFnjV8wo66PORjvJz33BWQrYIaurR+dJEx
+	 /rpjFCanzH01pdtv7ot75N9lefPZgYEigV8OMNFfo7QUAXGzsc0gKeofQrQApzhHCFVne
+	 hJtCiyCAbzeLLk+UOldhXc1EqWM3BhZKNoOcZC3fggkUc+2mdSvsZHtcMefeUt7YRc/am
+	 ranjJKwDk9eFvuahvyku4Sfjov8kB4vL348RRSqshG1msSl8nSs5GHcoeJd2Wl+qthCK9
+	 tHbSGHV4eZeiJxiu0jPe0ccnNvLDc0cVECifItCf/8nzzYjJuMX3F/HYB0JcQM05DCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946211;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=J0EI1j5PvT20daGzaK1SNbgBRPPr4kvVk3dyyMXZ+Nk=;
-	b=RyKpRGT/qOZam/551Id6B1cAfSkmULPVx9jwB0m6U1iyZap8k19G2UlUnlIRGxCgoxyY
-	 xoK68PwOtJ4zks54BVEie8+1/JAHlOVPLJjSvZzeBeYk+9ARS63DujRp1gECRdyv3+nNp
-	 sm+BHiwNBjSdMtFvk1kghLIou6qmy5nbOcmj20u/+nIKRBgKkiAxIv9bGAeZJ37dPk9Cm
-	 nqVqBPzbEePG4oss3RrgoKg5rH5HWNKO6odYW/6ZdDosz2TH+EHL5zApT7KaHnVIMOTeF
-	 mKl9Oy/ZNWBp+4CaJH1B0dNhR+tkAi8Y+xwrZ4qRq4dzubK98WNpjmafm5+pfSzA3QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946212;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=qVSaOFDhNtNpHL1WooNQZ1Vab/YRNWpn0OPhMkBX1gU=;
+	b=uom2Fch7vdjfFELJOvvW9pbgjAOZLc7kf70xvIU4jqmzlZDG8bKS/yTWi1lLqZR/4O/0
+	 KY8hQpG57Yi6wlMPG9WpuZ8msqWmc6H7B25DPqI2/3+dOI1vbaASSIzcUJrkLsCng99s4
+	 i3M1Qx1oqj1xlo4m495lyqJD8Mmu6ulaYcDzIi++5Joz8ueRPKpfVwye30P6tQTzinMN7
+	 n/pXrCN24h1x/CA8bqWjIfMPBdXQ/TRwjyvgJKyIyd4pXFarXYqkd0HunAdCQonlRhUvL
+	 FOU9faH02JSF+kyjg3gUvf4prIcelAbKWVOyZPygXcse/jKQ7M5nocKOtR+0RfyuLPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W9WrOnki;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=B2GEGOI6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4018C606A327
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEBAB606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W9WrOnki
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09DD91F0092B;
-	Thu, 10 Dec 2026 23:43:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=B2GEGOI6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391841F00936;
+	Thu, 10 Dec 2026 23:43:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946211;
-	bh=J0EI1j5PvT20daGzaK1SNbgBRPPr4kvVk3dyyMXZ+Nk=;
-	h=Date:To:From:Subject;
-	b=W9WrOnkief/5UxLOq0yAhoMsXv9k+/K1/lxBYR8rJjsJVfFxn+Fk5o5j6lWZaI2RM
-	 0aE5fkGWuZLNFnED1cYLuLjx02PW4S4iQZPqsZBeYQrwutgybzKOVLfrrAk8Rdydz9
-	 tmqNBBRaonsUF1bH3dbsWN6b3P79vrP+2h6VyGAw=
-Date: Thu, 10 Dec 2026 15:43:30 -0800
-To: mm-commits@vger.kernel.org,thecharlesjenkins@gmail.com,shuah@kernel.org,
-	renzo@cs.unibo.it,oleg@redhat.com,legion@kernel.org,ldv@strace.io,
-	evgsyr@gmail.com,bradley.morgan@linux.dev,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796946212;
+	bh=qVSaOFDhNtNpHL1WooNQZ1Vab/YRNWpn0OPhMkBX1gU=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=B2GEGOI6qkUsLcduNx6QxwBRz8otEUAnY90Suv34fKbGPs5CZhfJXN7arJb7FGKZ5
+	 4ctnbct0HhyPwGir7anJnYkjiq5lY9O6tx8vlQa5bgRtH0hK58mWG0XwPXgdonYWUY
+	 JwdeIfKx5NsvDSpZtqxi5/sawYOo81UVJwzSACho=
+Date: Thu, 10 Dec 2026 15:43:31 -0800
+To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
+	jlbec@evilplan.org,heming.zhao@suse.com,zhiyuanzhang912@gmail.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-nonmm-stable] selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch removed from -mm tree
-Message-Id: <20261210234331.09DD91F0092B@smtp.kernel.org>
+In-Reply-To: <20261117145830.59864-1-zhiyuanzhang912@gmail.com>
+References: <20261117145830.59864-1-zhiyuanzhang912@gmail.com>
+Subject: [merged mm-nonmm-stable] ocfs2-fix-local_alloc_bh-leak-in-ocfs2_shutdown_local_alloc.patch removed from -mm tree
+Message-Id: <20261210234332.391841F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,98 +56,75 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/ptrace: test the lowest valid syscall error
+     Subject: ocfs2: fix local_alloc_bh leak in ocfs2_shutdown_local_alloc()
 has been removed from the -mm tree.  Its filename was
-     selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
+     ocfs2-fix-local_alloc_bh-leak-in-ocfs2_shutdown_local_alloc.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests/ptrace: test the lowest valid syscall error
-Date: Mon, 16 Nov 2026 22:27:14 +0000
+From: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
+Subject: ocfs2: fix local_alloc_bh leak in ocfs2_shutdown_local_alloc()
+Date: Tue, 17 Nov 2026 14:58:30 +0000
 
-PTRACE_SET_SYSCALL_INFO must reject values below -MAX_ERRNO while
-accepting -MAX_ERRNO itself. Name the bound locally for this userspace
-selftest, and add a successful exit-stop case at that boundary. Retain
-the existing -EISDIR case. The tracee checks the resulting errno.
+ocfs2_shutdown_local_alloc() owns the buffer_head reference stored in
+osb->local_alloc_bh, but only its success path drops it: after clearing
+and journalling the local alloc inode it calls brelse() and clears the
+pointer.  Every error exit after the local allocator has been enabled
+returns with the reference still held:
 
+  - failure to look up the local alloc or global bitmap system inode
+  - ocfs2_inode_lock() failure on the global bitmap
+  - ocfs2_start_trans() failure, e.g. on an aborted journal
+  - kmemdup() of the local alloc dinode returning NULL
+  - ocfs2_journal_access_di() failure
+
+Nothing else releases it, so the buffer_head and its page stay pinned
+after the unmount.
+
+Drop the reference at the common out: label and clear the pointer there. 
+The success path has already set osb->local_alloc_bh to NULL before it
+reaches out:, so nothing is released twice.  The reservation path is not
+affected: it takes its own reference with get_bh() and drops it in
+ocfs2_free_ac_resource().  Also mark the local allocator unused when the
+buffer is dropped, so that a NULL local_alloc_bh is never left behind with
+the allocator still marked as in use.
+
+Link: https://patch.msgid.link/20261117145830.59864-1-zhiyuanzhang912@gmail.com
+Fixes: ccd979bdbce9 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Signed-off-by: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Reviewed-by: Renzo Davoli <renzo@cs.unibo.it>
-Tested-by: Renzo Davoli <renzo@cs.unibo.it>
-Cc: Alexey Gladkov <legion@kernel.org>
-Cc: Charlie Jenkins <thecharlesjenkins@gmail.com>
-Cc: Dmitry V . Levin <ldv@strace.io>
-Cc: Eugene Syromyatnikov <evgsyr@gmail.com>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Shuah Khan <shuah@kernel.org>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
 
- tools/testing/selftests/ptrace/set_syscall_info.c |   25 +++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ fs/ocfs2/localalloc.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/tools/testing/selftests/ptrace/set_syscall_info.c~selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix
-+++ a/tools/testing/selftests/ptrace/set_syscall_info.c
-@@ -15,6 +15,8 @@
- #include <linux/types.h>
- #include <linux/ptrace.h>
+--- a/fs/ocfs2/localalloc.c~ocfs2-fix-local_alloc_bh-leak-in-ocfs2_shutdown_local_alloc
++++ a/fs/ocfs2/localalloc.c
+@@ -462,6 +462,17 @@ out_mutex:
+ 	iput(main_bm_inode);
  
-+#define MAX_ERRNO 4095
+ out:
++	/*
++	 * The success path has already dropped the reference and cleared
++	 * the pointer, so this is a no-op there.  Every error exit after
++	 * the local allocator was enabled used to leak local_alloc_bh.
++	 */
++	if (osb->local_alloc_bh) {
++		brelse(osb->local_alloc_bh);
++		osb->local_alloc_bh = NULL;
++		osb->local_alloc_state = OCFS2_LA_UNUSED;
++	}
 +
- #if defined(_MIPS_SIM) && _MIPS_SIM == _MIPS_SIM_NABI32
- /*
-  * MIPS N32 is the only architecture where __kernel_ulong_t
-@@ -131,7 +133,7 @@ static const long long bad_error_rval[]
- 	0,
- 	1,
- 	ESRCH,
--	-4095 - 1,	/* -MAX_ERRNO - 1 */
-+	-MAX_ERRNO - 1,
- 	-2147483647LL - 1,
- #if __SIZEOF_LONG__ > 4
- 	0x100000000LL,
-@@ -325,6 +327,27 @@ TEST(set_syscall_info)
- 			}
- 		},
+ 	iput(local_alloc_inode);
  
-+		/* change scno, change non-error rval to -MAX_ERRNO */
-+		{
-+			{
-+				{
-+					__NR_chdir,
-+					{
-+						dummy[0], dummy[1], dummy[2],
-+						dummy[3], dummy[4], dummy[5]
-+					}
-+				}, {
-+					__NR_getppid,
-+					{
-+						dummy[0], dummy[1], dummy[2],
-+						dummy[3], dummy[4], dummy[5]
-+					}
-+				}
-+			}, {
-+				{ 0, tracer_pid }, { 1, -MAX_ERRNO }
-+			}
-+		},
-+
- 		/* change scno and all args, change non-error rval */
- 		{
- 			{
+ 	kfree(alloc_copy);
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from zhiyuanzhang912@gmail.com are
 
-selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
-lib-test_hmm-serialize-chunk-removal-with-migration.patch
-mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
-powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
