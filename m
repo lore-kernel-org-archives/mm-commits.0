@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942363;
-	b=WDhcGUvzfl6z96C0C6sHphbjCbo8Cn77wkeynpiawx9u5qyUo+74RtOWn+uLmuynGkLS
-	 E15eFWzg/SHn+bQAiWpkxj4qTDkzIouH+m/zB3g2/rxr7BTFY1tJ5x2g0p39ksZHQ+l/m
-	 k4GB75p0RFuyMnDvQy9ILE0cL/UVRD1sEaf82gUaCns+y9d7klECNNKHu/toQ9AIBTP4f
-	 kviSPW4T6F9GFb1zFeaZ66OBbXo6YCqxMkFVpIsGYzd46eKaIOUoBUqDPz/0BYUEcMxmr
-	 /lAtT4jHeSZtSeI1kiKGq6HlgFwVYksxKk0sA8Aiib2YKqE9fxCsobY2KOM0Y9K9+SA==
+	t=1796942366;
+	b=a0Wn/MGb7LJpC7A3xFo1CyNluChxEyKKp3oez/ANpPEypQNsGBk/vbJvK/UeyaYTT1Oi
+	 H3084y75fNCpQyvAhcOGipPShlXMl9A9UAxM9DhPmoNdANfWV1omQ7QXp8eyElV5+Qw1l
+	 uY3xUEifGfJACVaI9GN23uloeKTuXK7awoOcVXEVpxYAxOMHRiSMO3EnLqJbFP0Z6g/NB
+	 ZLwH0eWny/acZNpdjLUUduCqetO+4mkb8fPtcgUslgWTZHbx/tZ5wSj1yvxkm9LIIuHHD
+	 UH+9ZVpaOYehE/a3qj+MskDVS0RdWVrpSp7PAf5zff9jNghnYXtKYiCP7DVALM22+Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942366;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=zFMADz16kMCo4/H9QGIq1BUW7RjETPyEQY1YEnBKlA8=;
-	b=08gU+Ys3JVEQAdZsuOf/7/V1BZeXmr76aGVQCn3kYMS570V0iGfFH9sV6Yva7l+a9k6r
-	 C7+ehyhtf/fN4lMo5/NJqv3WhVVA+h5mQhF3p4SBMVabsi9STMyXPWvH0c3xQ8bpZB1eR
-	 eRYTkMzatrn7ub6cGmJSXO4yfw9K5/x4gltWe652/fxeybwD1qX9mqqFoRV4H3ZurKhXB
-	 3d+0p4i1bI7AjVbs8Qd0ZUMRKSY+1gKPlZp6hhlqSOdH7BKjlisXP4m/iR8mRkikh6lU2
-	 hlov6CQwvJH7Kbv7KcZZlQDQxUntCXGxbVFnI682K5Czo8VhNwrvwJ7kF2EcARyOUvA==
+	bh=weHGfB26191Kex3280IJKWvrM2Go+QSmWJXX3hPWEsI=;
+	b=BIR5tntpxQ+sRqdxnQ98QJCx0kSC+pEWZyfOoZKwu8Q3IZs0v4Q1TMCYvztxm2vOxA3g
+	 STPhp/QoJlWp+RbvTm9FoAiPheQZIDSNlHXkYk5Qw/a+ZXp8A5v3c53uA6hfw8tYHbeQW
+	 9cgH/roLCqxntz1tOxH5Wra4QmGWrYO21s644gXjZKOqa6HuLq0gyRrfsZqI+eEN3a5tb
+	 2zWU2RiZOltr4tI7Mu7Q7lyRb3DThWq63d4hKzUGpmB5yn/b2Auq9nXMpBCoCFJkeZxmh
+	 M5WQ8fO7v/IMGTaTM5vKV1Wyc69ty4RdXUSQ7ATXUxqTfKrIzINK7/gZk0YztsEcEwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AVafCutn;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Trj9ecWP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2990606A329;
-	Thu, 10 Dec 2026 22:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DDA606A327
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AVafCutn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DA081F00936;
-	Thu, 10 Dec 2026 22:39:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Trj9ecWP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D492A1F0092B;
+	Thu, 10 Dec 2026 22:39:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942363;
-	bh=zFMADz16kMCo4/H9QGIq1BUW7RjETPyEQY1YEnBKlA8=;
+	d=linux-foundation.org; s=korg; t=1796942365;
+	bh=weHGfB26191Kex3280IJKWvrM2Go+QSmWJXX3hPWEsI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=AVafCutnFeyyhmiyrQ+0JEl41qoui2NTNHhq3ZTdUmCYds6APQTy+81c732GU7ZM4
-	 5pbsJm0w3FqWzy3N6KlHmybADFneFopdI9Kn0o8Va9ebDcMcwXPnNL3tDSyWsIIu9e
-	 IJpAHE4pf+JuMZIRAznpTZiZAzZ2frRspc7rItic=
-Date: Thu, 10 Dec 2026 14:39:23 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
-	osalvador@suse.de,osalvador@kernel.org,nao.horiguchi@gmail.com,
-	ljs@kernel.org,linmiaohe@huawei.com,joao.m.martins@oracle.com,
-	jiaqiyan@google.com,david@kernel.org,azpijr@gmail.com,
-	akpm@linux-foundation.org,songmuchun@bytedance.com
+	b=Trj9ecWPXEitLCeLgCvhVXr37o1QBwa7jmbjE3h3lNSP5PoASXTrfxXZIQfCnsEX9
+	 RwyUF2jGavEoDBmWWYuM4obkGI/INK4YkIVZr4+RUWdayS815lAgATdWZ2apuik+Jn
+	 aJEgdX7Tagdw9S6ofdTTMvGMHhkghyoswYGpqxU4=
+Date: Thu, 10 Dec 2026 14:39:25 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	shuah@kernel.org,rppt@kernel.org,mhocko@suse.com,ljs@kernel.org,
+	liam@infradead.org,david@kernel.org,lihongfu@kylinos.cn,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261114112523.75208-3-songmuchun@bytedance.com>
-References: <20261114112523.75208-3-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race.patch removed from -mm tree
-Message-Id: <20261210223923.6DA081F00936@smtp.kernel.org>
+In-Reply-To: <20261116-for-pkey-exit-v1-1-ca4c76b32ff7@kylinos.cn>
+References: <20261116-for-pkey-exit-v1-1-ca4c76b32ff7@kylinos.cn>
+Subject: [merged mm-stable] selftests-mm-protection_keys-use-_exit-in-aarch64-ptrace-tracee.patch removed from -mm tree
+Message-Id: <20261210223925.D492A1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,154 +57,77 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb_vmemmap: fix PMD split TLB flush race
+     Subject: selftests/mm: protection_keys: use _exit() in aarch64 ptrace tracee
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race.patch
+     selftests-mm-protection_keys-use-_exit-in-aarch64-ptrace-tracee.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/hugetlb_vmemmap: fix PMD split TLB flush race
-Date: Sat, 14 Nov 2026 19:25:22 +0800
+From: Hongfu Li <lihongfu@kylinos.cn>
+Subject: selftests/mm: protection_keys: use _exit() in aarch64 ptrace tracee
+Date: Mon, 16 Nov 2026 16:56:11 +0800
 
-Bulk HVO optimization converts vmemmap PMDs for a list of folios into
-PTE tables before issuing a single global TLB flush. After publishing
-a PTE table, a concurrent single-folio optimization can observe it and
-remap its PTEs before the deferred flush:
+Commit 25356081894d ("selftests/mm: protection_keys: use library code
+for HugeTLB setup") replaced the exit() calls in the x86 version of
+test_ptrace_modifies_pkru() with _exit(), but missed the aarch64
+version, which still calls exit() from the tracee.
 
-CPU0                             CPU1
-hugetlb_vmemmap_optimize_folios()
-  hugetlb_vmemmap_pteify_folio()
-    vmemmap_split_pmd()
-      pmd_populate_kernel()
-      /* TLB flush deferred */
-                                 hugetlb_vmemmap_optimize_folio()
-                                   vmemmap_pmd_entry()
-                                   /* sees a PTE table */
-                                   vmemmap_optimize_pte()
-                                     set_pte_at()
-  flush_tlb_all()
+When the test runs as root, hugepage_save_settings() registers
+hugepage_restore_settings_atexit() with atexit(). The tracee inherits
+the atexit list across fork(), so its exit() runs
+hugepage_restore_settings_atexit() in the child. That handler calls
+hugetlb_restore_settings(), which writes nr_hugepages back to the saved
+original value while the test is still running. If the saved original
+value is 0 (or otherwise leaves fewer than the two free huge pages
+needed by the next allocation), subsequent iterations fail in
+malloc_pkey_hugetlb() when mmap(MAP_HUGETLB) returns MAP_FAILED.
 
-Modern MMUs permit overlapping TLB entries with different mapping
-granularities only when they translate to the same physical address. In
-this race, the stale PMD translation still points at the original vmemmap
-backing range while the new PTE can point at a shared or replacement
-vmemmap page for the same virtual address.
+Use _exit() in the aarch64 tracee as well, matching x86.
 
-Serialize deferred PMD splitting against PTE remapping with the HVO
-rwsem. Hold it for write across the split-only pteify batch and its TLB
-flush, then downgrade it before remapping the folios' vmemmap pages.
-This guarantees that no PTE remapper can observe a newly split PMD until
-the stale PMD translations have been invalidated.
+This was found by code inspection with AI assistance. No POE-capable
+arm64 hardware was available, so test_ptrace_modifies_pkru() was not
+runtime-tested; the change has only been compile-tested with an arm64
+cross-compiler.
 
-Link: https://patch.msgid.link/20261114112523.75208-3-songmuchun@bytedance.com
-Fixes: f4b7e3efaddb ("hugetlb: batch PMD split for bulk vmemmap dedup")
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Link: https://patch.msgid.link/20261116-for-pkey-exit-v1-1-ca4c76b32ff7@kylinos.cn
+Fixes: 25356081894d ("selftests/mm: protection_keys: use library code for HugeTLB setup")
+Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-fbdc3410-a4cf-457e-88e6-684380fbadfe
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-  Link: https://lore.kernel.org/20261119090050.6858fd2871d2756c6d3c809a@linux-foundation.org
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Joao Martins <joao.m.martins@oracle.com>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jiaqi Yan <jiaqiyan@google.com>
-Cc: <stable@vger.kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
 
- mm/hugetlb_vmemmap.c |   14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ tools/testing/selftests/mm/protection_keys.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-fix-pmd-split-tlb-flush-race
-+++ a/mm/hugetlb_vmemmap.c
-@@ -311,6 +311,9 @@ static inline int vmemmap_restore_range(
-  * is skipped, the caller must flush TLBs after all pteify operations are complete
-  * before remapping the folio's vmemmap pages.
-  *
-+ * Note: The caller must hold vmemmap_remap_rwsem for write from the first
-+ * pteify operation through the final TLB flush.
-+ *
-  * Return: %0 on success, negative error code otherwise.
-  */
- static int vmemmap_pteify_folio(const struct folio *folio, unsigned long flags)
-@@ -321,6 +324,8 @@ static int vmemmap_pteify_folio(const st
- 		.flags		= flags,
- 	};
+--- a/tools/testing/selftests/mm/protection_keys.c~selftests-mm-protection_keys-use-_exit-in-aarch64-ptrace-tracee
++++ a/tools/testing/selftests/mm/protection_keys.c
+@@ -1530,11 +1530,11 @@ static void test_ptrace_modifies_pkru(in
+ 		 * checking
+ 		 */
+ 		if (__read_pkey_reg() != new_pkey)
+-			exit(1);
++			_exit(1);
  
-+	rwsem_assert_held_write(&vmemmap_remap_rwsem);
-+
- 	return vmemmap_remap_range(start, end, &walk);
- }
+ 		raise(SIGSTOP);
  
-@@ -400,6 +405,7 @@ static int vmemmap_restore_folio(const s
- 	if (ret)
- 		return ret;
- 
-+	guard(rwsem_read)(&vmemmap_remap_rwsem);
- 	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
- }
- 
-@@ -568,6 +574,7 @@ void hugetlb_vmemmap_optimize_folios(str
- 	if (list_empty(folio_list))
- 		return;
- 
-+	down_write(&vmemmap_remap_rwsem);
- 	list_for_each_entry(folio, folio_list, lru) {
- 		int ret;
- 
-@@ -592,12 +599,14 @@ void hugetlb_vmemmap_optimize_folios(str
- 			break;
+-		exit(0);
++		_exit(0);
  	}
  
--	if (!nr_to_optimize)
-+	if (!nr_to_optimize) {
-+		up_write(&vmemmap_remap_rwsem);
- 		return;
-+	}
- 
- 	flush_tlb_all();
-+	downgrade_write(&vmemmap_remap_rwsem);
- 
--	guard(rwsem_read)(&vmemmap_remap_rwsem);
- 	list_for_each_entry(folio, folio_list, lru) {
- 		int ret;
- 
-@@ -620,6 +629,7 @@ void hugetlb_vmemmap_optimize_folios(str
- 	}
- 
- 	flush_tlb_all();
-+	up_read(&vmemmap_remap_rwsem);
- 	free_vmemmap_page_list(&vmemmap_pages);
- }
- 
+ 	pkey_assert(child == waitpid(child, &status, 0));
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from lihongfu@kylinos.cn are
 
-mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
-mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
-mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
-mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
-mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
-mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
-mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
-mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
-xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
-mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
-mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
+hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
+hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio.patch
+mm-hugetlb-always-wait-for-free_hpage_work-in-test_pages_isolated.patch
 
