@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942413;
-	b=1Re92w2+Lnl5ZxyOfb8XrvJQXxeBkLC8uPQU+DA/YShS221C7spjfzaforHuQG3vpjms
-	 rCm2X3PKRR4I7Al39ZoWMxi3IO0kNMdnhJ7xZ/GL4CxxVMjUQ0xycHZhaGyD7C3RTF4cb
-	 VpPQTT1iuJov1Vsp21+92ZGRliblL7Xk5l3t9CEi0GE/Hb204NweXqVutcvWcqdHcp+pe
-	 MvlZZQwnYzY997bPVZ2IKtMN0/fJLFcXRXozqBaPcsGq7CYKaxLrmxBUKDPBpwNsEqEvZ
-	 JKNIMNd556Q6Q+RZLgfdkW5hmE2Ys79agcvsp80UHDuu95+RboUBgY2LIkYAUgXTBlQ==
+	t=1796942417;
+	b=lP4oq4MNoeJeyWjyCFkjXMfm3jhRTm+WeLCmDD57hyBxeUesunX4kAAoidFtQ8iQCF7Q
+	 8c1X0QAbT42hhnqk3zY+jh42Tr7fFEEyVLVGtmSNQ4LWjvP1jct+VUUs4qosjl/AvVdM9
+	 yLnbxADgFQzSdWUo9P/DzaFpmntgSXDe/KPZ2jwYSXnGlhz8uSFF6G4Ch+VTGVb9vgR/f
+	 H8pT9k2fKYHQUYkYXpnJTswoEUoNjuM1Uer8j8C7f7vEquUpcNZqX3KQdxetrlZGm4mzZ
+	 BCOhyjz2SjvOl57kf/NlvTrtX5rl/WTkJ9bqIIYCSLx5RuHNtx2QGRROyekLixITbTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942417;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=BkfU8ip3SJXodBo449Y35CzHcdNJhUyvji4n/THFuiA=;
-	b=Q9IxO7+voAxcJDKF8j+7U5be3C/MpQ/OEoJ39LIlVHipOjM9aL5/HbWmpHKssLOGlame
-	 VB0qjVKU0NDInF3n9NL2FfYuMD48DOjG9zHtB+0UzmUcaewT2hBOT4oZw9cqa/qxZSsEd
-	 XMtadcWng3Ol6+n+BH3XkJZqIc+HpVxGl3VxjMGoFZFrxVZHGs+OGGqnUiRuuksCDCPss
-	 A9BeJuUrtupRwZKmO/noeVjaukYtRSR287PAeTR9ic79bcATodp4QzvVH5pREmshSJ9YT
-	 8x+u4MnuRetO3tU+wld455J8FMBgaGLhHC0y5+d91d2tz29BO+CVJz/WOMs5a9IClSw==
+	bh=WPYMCbBB5CNl+w6TKgk1unQ4CBE/b8quftF9aZKkVvA=;
+	b=vPkijuAY7AFm68DwPclVzF9UJbb2zmo0rXcM/yG5AJnRENbSYGhp+IxDI1mlZSnwaUEd
+	 dl3/KDB+bpUnWjzxaGqzKF7knv80XM55fuAKPfQwzHQWdqBXT+yIWMxFs//OOlNAvwreZ
+	 p6m24vkzD/GKHB/Hl3HpHhpjzUNUmUIUGI9nahAqgY0XQOEE1nVw+XRtBZdH1CPqnd/mp
+	 0zQL+IVVlacTFAyW/y1sEm/cDD/69VP6yn4opem3z1OzO6l8GoGtYHkNm/yse4stD20Sk
+	 Hm7DAW4VUXweNPq5apmDB8qFBFtcExAleXxixd7sq+R4WtneLWbz/9RVfNIdDqpOrQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PyqProYk;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DrG+ShhW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137E7606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E066606A327;
+	Thu, 10 Dec 2026 22:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PyqProYk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D131B1F00A04;
-	Thu, 10 Dec 2026 22:40:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DrG+ShhW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB03F1F0092B;
+	Thu, 10 Dec 2026 22:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942412;
-	bh=BkfU8ip3SJXodBo449Y35CzHcdNJhUyvji4n/THFuiA=;
+	d=linux-foundation.org; s=korg; t=1796942417;
+	bh=WPYMCbBB5CNl+w6TKgk1unQ4CBE/b8quftF9aZKkVvA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=PyqProYkZ7b8WujVyKivHMsyF9ZZb3HBPOIueajSyeyyMCgVXDRpJW9y2sw8qHPyi
-	 /No7HEeePyoY92G0D/QAVmELMQ8M7pLECyjPQqyaGsT7A66qBZqMDOTXSII9z4AdTg
-	 0AfjLyA9bQ+xcYV04AVt4sJy9958yjFO8gCcLuU0=
-Date: Thu, 10 Dec 2026 14:40:12 -0800
-To: mm-commits@vger.kernel.org,urezki@gmail.com,azpijr@gmail.com,
-	liuye@kylinos.cn,akpm@linux-foundation.org
+	b=DrG+ShhWfYkc6eyvrnPuN6/t5UAbXP2IjcaSahG3v/A6P/P6KkuZk+XzBDRiu8Tgc
+	 7hN+t0TbGAuuvkXH5LESaZlQXIB0U0UJzq5pktKxv5iRZk68dBUvtqrGXorLEPFGpm
+	 AfSKnoKJWKAnLH7S5JvhrmjaVDC/avDvsxatjI9g=
+Date: Thu, 10 Dec 2026 14:40:16 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,qi.zheng@linux.dev,kasong@tencent.com,
+	david@fromorbit.com,chris@chrisdown.name,azpijr@gmail.com,
+	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261029-vmalloc_remap-v2-2-c4705cbf26c2@linux.dev>
-References: <20261029-vmalloc_remap-v2-2-c4705cbf26c2@linux.dev>
-Subject: [merged mm-stable] mm-vmalloc-reject-null-pages-in-remap_vmalloc_range_partial.patch removed from -mm tree
-Message-Id: <20261210224012.D131B1F00A04@smtp.kernel.org>
+In-Reply-To: <20261122031143.3639941-1-songmuchun@bytedance.com>
+References: <20261122031143.3639941-1-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure.patch removed from -mm tree
+Message-Id: <20261210224016.DB03F1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,48 +57,88 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmalloc: reject NULL pages in remap_vmalloc_range_partial
+     Subject: mm/list_lru: fix potential infinite loop on xa node allocation failure
 has been removed from the -mm tree.  Its filename was
-     mm-vmalloc-reject-null-pages-in-remap_vmalloc_range_partial.patch
+     mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Ye Liu <liuye@kylinos.cn>
-Subject: mm/vmalloc: reject NULL pages in remap_vmalloc_range_partial
-Date: Thu, 29 Oct 2026 17:19:08 +0800
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: mm/list_lru: fix potential infinite loop on xa node allocation failure
+Date: Sun, 22 Nov 2026 11:11:43 +0800
 
-remap_vmalloc_range_partial() passes vmalloc_to_page()'s result to
-vm_insert_page() unchecked, oopsing via page_folio() on a NULL page.
-The NULL case cannot happen today because VM_USERMAP areas keep every
-page mapped, but nothing enforces that invariant. Warn once and fail
-the mapping with -EINVAL instead of oopsing if it is ever broken.
+__memcg_list_lru_alloc() populates missing list_lru_memcg entries
+top-down, from the farthest unpopulated ancestor down to @memcg.  When
+storing the entry for an ancestor (pos != memcg) needs a new xa_node,
+xas_store() sets XA_ERROR(-ENOMEM) and leaves @pos unpopulated.
 
-Link: https://patch.msgid.link/20261029-vmalloc_remap-v2-2-c4705cbf26c2@linux.dev
-Signed-off-by: Ye Liu <liuye@kylinos.cn>
+If the following xas_nomem() also fails to allocate, the inner loop exits
+with the error still set, but the outer loop ignores it and reruns on the
+same unpopulated ancestor: xas_set() then resets the state to XAS_RESTART
+and retries the store.
+
+A one-off failure is recovered on that retry, but as long as the
+allocation keeps failing, e.g.  under sustained memory pressure, the loop
+makes no progress and, with no schedule point, becomes an RCU stall / hard
+lockup when the caller holds mapping->i_pages.xa_lock with IRQs disabled.
+
+Stop the outer walk when xas_error() is set so the existing cleanup frees
+@mlru and the error is propagated to the caller.
+
+Link: https://patch.msgid.link/20261122031143.3639941-1-songmuchun@bytedance.com
+Fixes: 28e98022b31e ("mm/list_lru: simplify reparenting and initial allocation")
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-21c1dba9-8d6f-4368-b38b-9a57cacb056f
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
+  Link: https://lore.kernel.org/awPVQ3aJxojMSEhb@chrisdown.name
+Cc: Dave Chinner <david@fromorbit.com>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: <stable@vger.kernel.org>
 
- mm/vmalloc.c |    3 +++
- 1 file changed, 3 insertions(+)
+ mm/list_lru.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/vmalloc.c~mm-vmalloc-reject-null-pages-in-remap_vmalloc_range_partial
-+++ a/mm/vmalloc.c
-@@ -5053,6 +5053,9 @@ int remap_vmalloc_range_partial(struct v
- 		struct page *page = vmalloc_to_page(kaddr);
- 		int ret;
+--- a/mm/list_lru.c~mm-list_lru-fix-potential-infinite-loop-on-xa-node-allocation-failure
++++ a/mm/list_lru.c
+@@ -626,7 +626,7 @@ static int __memcg_list_lru_alloc(struct
+ 			}
+ 			xas_unlock_irqrestore(&xas, flags);
+ 		} while (xas_nomem(&xas, gfp));
+-	} while (pos != memcg && !css_is_dying(&pos->css));
++	} while (pos != memcg && !css_is_dying(&pos->css) && !xas_error(&xas));
  
-+		if (WARN_ON_ONCE(!page))
-+			return -EINVAL;
-+
- 		ret = vm_insert_page(vma, uaddr, page);
- 		if (ret)
- 			return ret;
+ 	if (unlikely(mlru))
+ 		kfree(mlru);
 _
 
-Patches currently in -mm which might be from liuye@kylinos.cn are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
+mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
+mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
+mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
+mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
+mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
+mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
+mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
+mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
+xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
+mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
+mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
+mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
+mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
+mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
+mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
+powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
+powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
+powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
+powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
 
