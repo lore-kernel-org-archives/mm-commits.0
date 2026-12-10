@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946216;
-	b=Nt1z6D5jSmAb5DwuY0BNHfDKfI7rADRrOVUYsVX+bQ3TXbrfeOCTHgnZpoB/5Qm1vaKM
-	 w26VwK1c8ouWWF9y8Lu+Hf574JiqVmevplG7fid0t2EoxgvnwHXkNbA26mtnv6IrzrJ/X
-	 1cG/w5ERfr16ezv/qnckmNLieSeeA40k1X/6aWDDJpyCFq/15wr7m5BizKgMZihfZhzn2
-	 r9UGEiBwHuKl56fMmjWJwIDNS9ily8z/FwkAHyKHN5qAORkRxF9HILwtXThTcnQjp3qWe
-	 Kwyy2mnQQiIRpc98zWtA3zZdnRMev7OIBdA1CkZ+/HwWPTCoblk9y9ANhkxXNEqOUeA==
+	t=1796946217;
+	b=LnAZUgxvCPkFf2BKpTOyUhTUftdygIZ531/DB96ECTk4QKWJl4ETqd5Ik/M9eoWIg/d5
+	 w7MK+NWxrcR3n1PZZXue/KMOqOBF9F9IrOi+s9vWCUmhLCLWMSWUKnDXyEKx4xOfS7UZ0
+	 IpU3yxDpX/N2IS1HpG7gtaWyVA14c4sggWYwCbqLhWs7QkAntLwTc6bEN+9/oRJAyBd+L
+	 5gNtxxar4p9y7tGgRO92AoLv8NbSrlCGAvRsDvDbARbC+scoVXSsWTlbfQqp7NOspBIqV
+	 dLhgZDDL7/GqLO5qQNLVSLC0SmUyr6VIYiCdp34RLz6JD2VKV4421Fr2V6scwg1JcMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946217;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=humbI2uhDYqe7vtoHGTVB88sXJ3M8kL0Z86xVTM6e18=;
-	b=crUwLySLri3Q8JOdSYmojyWoEd8lDIpiTgzefVSbcUwxhpEaRta4+//SFTpctkOopZpR
-	 avDBIMELbRywjH2MtdCnC9+V9lIdGreiNS5vcitp5asUPD1+idbyLcS84hxrJ2YgYfjxQ
-	 iEn4Y6mOIQyfRjEuI7vJnO+rqK3O3SY1FImJRU2LJBGnoHDhxyj12fk6xxCmZnnWrbDyz
-	 AsZAgrw3SdPxwvuUZAOJXShdY0mzFtpR3uUfrQzDX2hu+Jg1ZnddD5pmiTO+n03WnXR5S
-	 mvCVvkKbFzVxVwg/loIaIN8hT3/xQUijEHNhtI2X05P+9vMhTHPKdCPN4yzMiL5wV5A==
+	bh=JLk12ubnAKHQMpurv35I+Jtpz6B0i2/TBEwhaD2LQ/k=;
+	b=hbx6VfIYjQHhhr3uZYEW/IkJ+9K6dlPNcY1Oraqeo/l5w4wxhj0OkcwhPhThbI2U380V
+	 2mkEXZtlIUHzahsnXATzK3Ud8rPPOKDojax5tOJIXDe1PZLQtg+Xqgf5F5TUN7QVop3zn
+	 gIBc3ZbwPBwZe3Xl4N7kRk+nEc4OqRwqOKiXrr8kJ/UTtLacUWrMC7ctxZaq9PMwTdNrv
+	 bFycJ3fC8tTIWR4fzzdnlpEPs+HEf4DbS6DfYd5//q/FYUJHB5a0miOwdpO3FPg82UHRa
+	 7SO0fHbSKs5JDMcnqJKJxJWu6NwKOLGMQWUXKwWkdv91Ud8WkMK1dJb5qXMMKZQQIGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iSj1kUx0;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GtXpakf8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537F1606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B79B606A31D;
+	Thu, 10 Dec 2026 23:43:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iSj1kUx0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA0D61F0092B;
-	Thu, 10 Dec 2026 23:43:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GtXpakf8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 035581F0092B;
+	Thu, 10 Dec 2026 23:43:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946215;
-	bh=humbI2uhDYqe7vtoHGTVB88sXJ3M8kL0Z86xVTM6e18=;
+	d=linux-foundation.org; s=korg; t=1796946217;
+	bh=JLk12ubnAKHQMpurv35I+Jtpz6B0i2/TBEwhaD2LQ/k=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=iSj1kUx0T7lfiqsrwMMy3nYbEKpa8SJo1R6OWmPumczmglOU2Lzv4W8ceV6atvO0c
-	 4zJtQuIxtXYgBtHeob58eDLRQQu896LZ7SKVORIiKDNtOz9KjxR8QaxzRa4S4LAVQz
-	 Y8zx491/+yH159eoxVOmYchH9BTlNdpQ8Ji9T8o8=
-Date: Thu, 10 Dec 2026 15:43:35 -0800
-To: mm-commits@vger.kernel.org,wfelipe@google.com,ryan.roberts@arm.com,
-	rppt@kernel.org,mhiramat@kernel.org,leitao@debian.org,ekffu200098@gmail.com,
-	brauner@kernel.org,blum@kernel.org,akpm@linux-foundation.org
+	b=GtXpakf86KmU/AUOmH3YMmKPw9OCKjDYMrF9YifFWHoBv1kxrqVrWYag42/oEWufh
+	 /3dQG04bvKtNL/suKpXWClZ7/WEHvOJ7YJFgRGIVfQ/UrGOq1SeEcLVXemf/mBvuru
+	 Rbepo/RNOnyRQs08HvzsRod/XrSjBdbKkqp7nO68=
+Date: Thu, 10 Dec 2026 15:43:36 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,shyckless@gmail.com,
+	mporter@kernel.crashing.org,kaixuan.li@ntu.edu.sg,alex.bou9@gmail.com,
+	stevewong@hust.edu.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261118114034.623145-2-blum@kernel.org>
-References: <20261118114034.623145-2-blum@kernel.org>
-Subject: [merged mm-nonmm-stable] init-use-array_size-in-unknown_bootoption.patch removed from -mm tree
-Message-Id: <20261210234335.CA0D61F0092B@smtp.kernel.org>
+In-Reply-To: <20261119-rio-v1-1-3cf63c5198ff@gmail.com>
+References: <20261119-rio-v1-1-3cf63c5198ff@gmail.com>
+Subject: [merged mm-nonmm-stable] rapidio-use-file_ns_capable-when-checking-config-space-read-access.patch removed from -mm tree
+Message-Id: <20261210234337.035581F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,78 +56,65 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: init: use ARRAY_SIZE() in unknown_bootoption()
+     Subject: rapidio: use file_ns_capable() when checking config space read access
 has been removed from the -mm tree.  Its filename was
-     init-use-array_size-in-unknown_bootoption.patch
+     rapidio-use-file_ns_capable-when-checking-config-space-read-access.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Thorsten Blum <blum@kernel.org>
-Subject: init: use ARRAY_SIZE() in unknown_bootoption()
-Date: Wed, 18 Nov 2026 12:40:32 +0100
+From: Suyuan Wang <stevewong@hust.edu.cn>
+Subject: rapidio: use file_ns_capable() when checking config space read access
+Date: Thu, 19 Nov 2026 04:08:00 +0000
 
-Remove the NULL terminator from the bootloader array, make its entries
-const, and use ARRAY_SIZE() as the loop bound. Make the array itself
-static and mark it __initconst, since it is only used during
-initialization.
+rio_read_config() limits reads to the first 256 bytes unless
+capable(CAP_SYS_ADMIN) succeeds.  That checks the credentials of the task
+doing the read, not those of the task that opened the file.
 
-Also reuse the loop index i instead of redeclaring it multiple times.
+The config attribute is mode 0644, so any user can open it.  If such a
+descriptor is later read by a task that has CAP_SYS_ADMIN, the read covers
+the full maintenance space.  The allowed range follows whoever happens to
+read the descriptor instead of the credentials it was opened with.
 
-Link: https://patch.msgid.link/20261118114034.623145-2-blum@kernel.org
-Signed-off-by: Thorsten Blum <blum@kernel.org>
+Use file_ns_capable() with init_user_ns so the check is made against the
+credentials saved in the file at open() time.  A descriptor opened without
+CAP_SYS_ADMIN then stays limited to 256 bytes whoever reads it, and a
+privileged opener can still hand the descriptor to another task.
+
+This matches pci_read_config() in PCI sysfs, and the PCI procfs change in
+commit f82f53e75eff ("PCI/proc: Use file_ns_capable() when checking config
+space read access").
+
+Found with a static analysis tool and checked by hand.
+
+Link: https://patch.msgid.link/20261119-rio-v1-1-3cf63c5198ff@gmail.com
+Fixes: 394b701ce4fb ("[PATCH] RapidIO support: core base")
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: Sang-Heon Jeon <ekffu200098@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Wilson Felipe Pereira <wfelipe@google.com>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Cc: Alexandre Bounine <alex.bou9@gmail.com>
+Cc: Matt Porter <mporter@kernel.crashing.org>
+Cc: <shyckless@gmail.com>
+Cc: <stable@vger.kernel.org>
 
- init/main.c |    7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/rapidio/rio-sysfs.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/init/main.c~init-use-array_size-in-unknown_bootoption
-+++ a/init/main.c
-@@ -590,7 +590,8 @@ static int __init unknown_bootoption(cha
- 	 * 1. LILO/Grub pass "BOOT_IMAGE=...";
- 	 * 2. kexec/kdump (kexec-tools) pass "kexec".
- 	 */
--	const char *bootloader[] = { "BOOT_IMAGE=", "kexec", NULL };
-+	static const char * const bootloader[] __initconst = { "BOOT_IMAGE=", "kexec" };
-+	unsigned int i;
+--- a/drivers/rapidio/rio-sysfs.c~rapidio-use-file_ns_capable-when-checking-config-space-read-access
++++ a/drivers/rapidio/rio-sysfs.c
+@@ -123,7 +123,7 @@ rio_read_config(struct file *filp, struc
+ 	u8 *data = (u8 *) buf;
  
- 	/* Handle params aliased to sysctls */
- 	if (sysctl_is_alias(param))
-@@ -599,7 +600,7 @@ static int __init unknown_bootoption(cha
- 	repair_env_string(param, val);
+ 	/* Several chips lock up trying to read undefined config space */
+-	if (capable(CAP_SYS_ADMIN))
++	if (file_ns_capable(filp, &init_user_ns, CAP_SYS_ADMIN))
+ 		size = RIO_MAINT_SPACE_SZ;
  
- 	/* Handle bootloader identifier */
--	for (int i = 0; bootloader[i]; i++) {
-+	for (i = 0; i < ARRAY_SIZE(bootloader); i++) {
- 		if (strstarts(param, bootloader[i]))
- 			return 0;
- 	}
-@@ -617,7 +618,6 @@ static int __init unknown_bootoption(cha
- 
- 	if (val) {
- 		/* Environment option */
--		unsigned int i;
- 		for (i = 0; envp_init[i]; i++) {
- 			if (!strncmp(param, envp_init[i], len+1))
- 				break;
-@@ -629,7 +629,6 @@ static int __init unknown_bootoption(cha
- 		envp_init[i] = param;
- 	} else {
- 		/* Command line option */
--		unsigned int i;
- 		for (i = 0; argv_init[i]; i++) {
- 			if (i == MAX_INIT_ARGS) {
- 				panic_later = "init";
+ 	if (off >= size)
 _
 
-Patches currently in -mm which might be from blum@kernel.org are
+Patches currently in -mm which might be from stevewong@hust.edu.cn are
 
 
