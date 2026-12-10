@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946237;
-	b=h2hGhr07zbIu00VVtXm2kerHyU46kSOT9tV90vP8lBviAlNnSBfG4+4uBvAOxnWetEXL
-	 C0Kv0s8q9hS3Y++zEr2ELP0BpTvji4p+ZDpTj+1/LWlTQ9POVk1pBhDdeWJwuFTV0YR6l
-	 GXblDISZo4Fiy+Y+90UJRk1LZbaoZDQkz8b+Bs00GRIdsLWYiTN8fCnNpeygw6nBD8eid
-	 kdMI32X7LVfBmop1g+J0RgbrubKjL+7YM6/uG7cIaURfmHYRlG0qh2eImYLndsa733WRe
-	 jahPwKkNNS4KqoQ3xxYL6qbf3nmQ+jhIX7JHKu5lYXp0w348/ktwa8UYUKm8+Ts6dWA==
+	t=1796946238;
+	b=aZeIWkHCSextM98ovhwRQjlA3NedvHX2hn1od8BOW2M/GieW3nXuLvSdgaovwUZalM9T
+	 nFvcrcyqRKFzAcGgiUmEWoPLgfQqdwroSBlQpyxZex3SDISiw/torth9uAXOhelrsoe3p
+	 OK2taOZC3YGcxWf4Sx8eRGk86NYEh0BLP1xlhDvQqpq8FDFrBQw0ob/bQoPdZKGBHj5If
+	 Agy3ECq88gvtOGMEOrTXc6BpH/onl5wYpogewgekJduXHE/vcx7vCl6FRfTxFU6giulgK
+	 fXQ1Mu/3Dr0gN1TKg7by8n3JGklONIgimKtMFVjFMOtEtTAbMLUTw+E6piK/knFtNeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946238;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=QlMTU7j14rzvso9RWQA3ZGm022bClrhLf6PfC2zkDWI=;
-	b=5OjtNi12ytrbfgZzZiZ2WZxTLhGcLxNeBSgOEwvjTFHqpykBGn6VdmNmIk8tECkXCDf6
-	 LZpdX/j37sMtjufAgN2RJM+V+Wg5HSbF/3LoDAjpxm1Wsp43o5cJb4DcM5/RaJyM3fKTA
-	 GBIMu8IagYJliadfAqaTBD0H5m7OJj24UMQbu1+iURLTh2qQD1T0LqnyB1UeOje8SOIzF
-	 75ZqL6/b9Sx7PZTgvV47ZaRDrebe1UuPtjwYLvyc9XfdBmfO262+TZ9++imKpf4e9dImm
-	 6Npsi8Z1Ve7xX0BUKK/SMYarr0iPf2/XxAfASxejBwPaJnwoBSnZzDThPZhNUr+bHZQ==
+	bh=SnJSQfI6wnY/khZagq+Q5K1u1ZhmIcaxqEwhCBIMdSE=;
+	b=dFqREvMI0AqEfsEWJoU87gfBI5kDVotAkjK/ALPrtRovdq7wo7YKcTwM9MDz8GLxZqQc
+	 tIOjE3UdxRrA3SkRuICpW4vH/EUTSTWTZ0eDeJW4b8IhOagaSlUeONQVBTSf8P/6GTPFB
+	 GGQ8x0PF3bt9CEZgffQRBQuVuoC+v776rAv2Q2TJiU5Gu71z0FiDz0uuK5tn2sDU+mya4
+	 EWWj3vyT2zr0pzeNe1TEqCfeiDyTOrQFxmbhG8g6cJ2d/f/hUxTzClLRpmewfVeFah4Aj
+	 9elnRe3lme+KIHLs+QWw6T9AyqulGuSG3A9o7PYqrmaRZCX9kVRes4hDKqdxdMcR7Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZRXwebVJ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Bz1EOo2S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D5B606A32F
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B58D606A31D;
+	Thu, 10 Dec 2026 23:43:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZRXwebVJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283841F0092B;
-	Thu, 10 Dec 2026 23:43:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Bz1EOo2S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566751F00936;
+	Thu, 10 Dec 2026 23:43:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946237;
-	bh=QlMTU7j14rzvso9RWQA3ZGm022bClrhLf6PfC2zkDWI=;
+	d=linux-foundation.org; s=korg; t=1796946238;
+	bh=SnJSQfI6wnY/khZagq+Q5K1u1ZhmIcaxqEwhCBIMdSE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ZRXwebVJFm9GXfKGSXgm1uBziNvIirp7OVE90BGMWXK5AomflbpNbgDD1mYvB7iD2
-	 vkTX6pYZkOlVM+ke6Q5jcWaJOYBFRwIzmH45TBslT/MYmUV5Vg3g3pOBP5GA6eyxNA
-	 H0hOVkR2N62Dpq5YM2f4KfshJ8MQUv/XZ2YKPk40=
-Date: Thu, 10 Dec 2026 15:43:56 -0800
-To: mm-commits@vger.kernel.org,pmladek@suse.com,mcroce@microsoft.com,
-	bradley.morgan@linux.dev,thnkslprpt@gmail.com,akpm@linux-foundation.org
+	b=Bz1EOo2SYuAHTJBCEmhQGIDgzv5qJRGdf4DmWzrGGIChNkdvINAyqNtcSIXfq4ga1
+	 ZR/YEOaRenF6CGsc88kpdzfTGRBXbPyvjQXUJvRQW9sdb18nQGYi7bklVHPgKkadFR
+	 +sloyO745IfAjPPP/eZuk4GCPisOb40ikMlrllhE=
+Date: Thu, 10 Dec 2026 15:43:57 -0800
+To: mm-commits@vger.kernel.org,
+	syzbot+487e39304129321dd253@syzkaller.appspotmail.com,stable@vger.kernel.org,
+	mark@fasheh.com,jlbec@evilplan.org,heming.zhao@suse.com,firefly0158@163.com,
+	joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124082914.564587-1-thnkslprpt@gmail.com>
-References: <20261124082914.564587-1-thnkslprpt@gmail.com>
-Subject: [merged mm-nonmm-stable] reboot-validate-reboot-cpu-against-the-possible-mask.patch removed from -mm tree
-Message-Id: <20261210234357.283841F0092B@smtp.kernel.org>
+In-Reply-To: <20261125025505.343454-1-joseph.qi@linux.alibaba.com>
+References: <20261125025505.343454-1-joseph.qi@linux.alibaba.com>
+Subject: [merged mm-nonmm-stable] ocfs2-dont-bug_on-when-a-group-extend-leaves-too-few-free-bits.patch removed from -mm tree
+Message-Id: <20261210234358.566751F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,75 +57,88 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: reboot: validate reboot CPU against the possible mask
+     Subject: ocfs2: don't BUG_ON when a group extend leaves too few free bits
 has been removed from the -mm tree.  Its filename was
-     reboot-validate-reboot-cpu-against-the-possible-mask.patch
+     ocfs2-dont-bug_on-when-a-group-extend-leaves-too-few-free-bits.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Avi Weiss <thnkslprpt@gmail.com>
-Subject: reboot: validate reboot CPU against the possible mask
-Date: Tue, 24 Nov 2026 10:29:14 +0200
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: ocfs2: don't BUG_ON when a group extend leaves too few free bits
+Date: Wed, 25 Nov 2026 10:55:03 +0800
 
-reboot_setup() and cpu_store() compare CPU IDs with num_possible_cpus(),
-which is a count rather than an upper bound.  With a sparse possible mask,
-this rejects valid CPUs and accepts impossible IDs.  reboot_setup() also
-narrows the parsed CPU number to int before checking it, allowing large
-values to be truncated.
+ocfs2_reserve_suballoc_bits() extends a metadata chain allocator by
+one block group when it holds fewer free bits than the caller wants,
+then asserts that the extend satisfied the request.
 
-Validate against nr_cpu_ids and cpu_possible() in both interfaces.  Use
-simple_strtoull() and unsigned long long for the boot option, so the value
-is not narrowed before validation on 32- or 64-bit kernels.  Preserve the
-comma-separated reboot= syntax.
+That assertion trusts the on-disk allocator geometry.  With
+id2.i_chain.cl_cpg and cl_bpc both set to 1, ocfs2_bits_per_group()
+returns 1, so the only bit of the new group is consumed by its own
+descriptor and ocfs2_block_group_fill() leaves bg_free_bits_count at
+0.  The extend then adds 1 to both i_total and i_used, free_bits
+stays 0, and BUG_ON(bits_wanted > i_total - i_used) fires on a plain
+open(O_CREAT):
 
-Link: https://patch.msgid.link/20261124082914.564587-1-thnkslprpt@gmail.com
-Fixes: df5b0ab3e08a ("reboot: fix overflow parsing reboot cpu number")
-Fixes: 2c622ed0eaa3 ("reboot: allow to specify reboot mode via sysfs")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+    ocfs2_reserve_suballoc_bits
+    ocfs2_reserve_new_metadata_blocks
+    ocfs2_mknod
+    ocfs2_create
+    path_openat
+
+The reservation runs before ocfs2_start_trans(), so no transaction is
+open and no dquot is charged when it fires.
+
+Report the volume as errored instead, the way the missing
+OCFS2_CHAIN_FL check just above already does.  The status is not
+-ENOSPC, so callers propagate it rather than falling back to stealing
+from another slot.  No new unwind is needed: ac->ac_bh is not set yet
+on this path, so the bail label only releases the local bh, and the
+allocation context is freed by the callers' existing error paths.
+ocfs2_block_group_alloc() has already committed its own transaction,
+so the degenerate group stays on disk - which is what every other
+ocfs2_error() corruption path leaves behind.
+
+Link: https://patch.msgid.link/20261125025505.343454-1-joseph.qi@linux.alibaba.com
+Fixes: ccd979bdbce9 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Bradley Morgan <bradley.morgan@linux.dev>
-Closes: https://lore.kernel.org/r/20260622154216.10064-1-include@grrlz.net
-Suggested-by: Bradley Morgan <bradley.morgan@linux.dev>
-Link: https://lore.kernel.org/r/D92156F5-5924-45CD-BCFE-AF385BDD15CF@mainlining.org
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Matteo Croce <mcroce@microsoft.com>
-Cc: Petr Mladek <pmladek@suse.com>
+Reported-by: <syzbot+487e39304129321dd253@syzkaller.appspotmail.com>
+Cc: CJ <firefly0158@163.com>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: <stable@vger.kernel.org>
 
- kernel/reboot.c |   11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ fs/ocfs2/suballoc.c |   14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
---- a/kernel/reboot.c~reboot-validate-reboot-cpu-against-the-possible-mask
-+++ a/kernel/reboot.c
-@@ -1147,12 +1147,11 @@ static int __init reboot_setup(char *str
- 			str += str[1] == 'm' && str[2] == 'p' ? 3 : 1;
+--- a/fs/ocfs2/suballoc.c~ocfs2-dont-bug_on-when-a-group-extend-leaves-too-few-free-bits
++++ a/fs/ocfs2/suballoc.c
+@@ -957,10 +957,16 @@ static int ocfs2_reserve_suballoc_bits(s
+ 		}
+ 		atomic_inc(&osb->alloc_stats.bg_extends);
  
- 			if (isdigit(str[0])) {
--				int cpu = simple_strtoul(str, NULL, 0);
-+				unsigned long long cpu = simple_strtoull(str, NULL, 0);
+-		/* You should never ask for this much metadata */
+-		BUG_ON(bits_wanted >
+-		       (le32_to_cpu(fe->id1.bitmap1.i_total)
+-			- le32_to_cpu(fe->id1.bitmap1.i_used)));
++		/* Corrupt geometry can extend by a group with no usable bits. */
++		free_bits = le32_to_cpu(fe->id1.bitmap1.i_total) -
++			le32_to_cpu(fe->id1.bitmap1.i_used);
++		if (bits_wanted > free_bits) {
++			status = ocfs2_error(alloc_inode->i_sb,
++					     "Invalid chain allocator %llu: %u free bits after group extend, %u wanted\n",
++					     (unsigned long long)le64_to_cpu(fe->i_blkno),
++					     free_bits, bits_wanted);
++			goto bail;
++		}
+ 	}
  
--				if (cpu >= num_possible_cpus()) {
--					pr_err("Ignoring the CPU number in reboot= option. "
--					"CPU %d exceeds possible cpu number %d\n",
--					cpu, num_possible_cpus());
-+				if (cpu >= nr_cpu_ids || !cpu_possible(cpu)) {
-+					pr_err("Ignoring invalid CPU %llu in reboot= option\n",
-+					       cpu);
- 					break;
- 				}
- 				reboot_cpu = cpu;
-@@ -1354,7 +1353,7 @@ static ssize_t cpu_store(struct kobject
- 	if (rc)
- 		return rc;
- 
--	if (cpunum >= num_possible_cpus())
-+	if (cpunum >= nr_cpu_ids || !cpu_possible(cpunum))
- 		return -ERANGE;
- 
- 	reboot_default = 0;
+ 	get_bh(bh);
 _
 
-Patches currently in -mm which might be from thnkslprpt@gmail.com are
+Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
 
 
