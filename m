@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946222;
-	b=H/06CVV1rVXRA+0ai8DPRyNXfUcDadQpA7fYqoie6xwGPbzPvY7dCbxxPe5PrpFqwkf4
-	 RCLwLJUwZJ4ERjLifLz7vyQDti63gviJBinkeeBC0kNx3cxyAIfDhjt1J4zyhWqBj+eSZ
-	 M4io0wAMZRgEJPl6xvanqaJNXuVwxWxSwxZvkvSbNud62A7eTs6WuabdU1AHi1j2Uje7c
-	 MkvO4nX/cocNwLLvpMDb1Ir539HRFSP2yP1dQbbzRzWwWuE4ZFm+Gvg7Dx+BPuY3+J9JC
-	 zC1BDqEygxTdk+TE6oSy4s6yuF8imG2ED2McZnSRgieu444uny3ZrXILVFjjfWt4brQ==
+	t=1796946223;
+	b=CiGqqPO0cf/4NHeDacAxMxK6bFyTa4EtfVy1X+K389FM4DklDVIufcHwMZR3y95UJYny
+	 gclPsRpYIyQHut8VXI9BhrMqp+vqM9VFnxPrZH386a3HNhrRhYznDxlGFmcoz1m4mAm3w
+	 Hx0+swlxhUlGoQHqLIHd99B5Pu2wioSpI1WzmZfL5qHgLJ3p/w8esllSRZyo7VhD/ik6Z
+	 O4jL0VvbTUF/w38HnclyHExw8jFCPF6z5Lxfh4pj2m/ROdUJNsdLyrsXC8zTeSdK380mh
+	 PbiKn3qLGMYfGXMqdYmseqQ7IyHMFvnfPCJKAheBBerMLEiUIBTMJTV7GLbGPksFT6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946223;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=6HkkbcdGdOPULBD7YG7fnjRnkGxS529cnFD2FZ5aEKg=;
-	b=m2/8Vb/DM9o3UdB2ufttncSGJpyS0WXwMcSioZTHm1FYIkimoSddlwUYFARs4E5bJb6i
-	 sqhhogbka4lBGiw0LJofHfil4H8stDsVV36AcUFiJx/8CJsSPLvwgPhqN4maar1NpiuLO
-	 QtbNV9mdZGGmMe9oTEkBsoU2E7J8YmO/pioUl8EwfMbs/KX4KnjgFF4FKNOCT4HxyEO1M
-	 v5P+LBLWL9oQBcHQhl6V6zdPOclsFXQc0UP2JKIB4mZ1j2cuIWXvBgqIkLqpHmtTQ5AyC
-	 RgdQDQzZXrEMzuvnthDnaCXrE6/vPg4GXv9mCUUFLqLeUUT2FLCKf9K6YD08FjETJ9w==
+	bh=OBfOQUn5rKElE1RFnwaBvqvGsXTRDXvUunrrIpFCiIA=;
+	b=bUAlXP2wI8XnndecyfKr0WiYCxq329bEW65NDJ5hosGQn3o2AcSb7Hx6O6KpqWEXrdvU
+	 p/0yaJLrCOw0FiQqs3QvZ4suvFxJTtI76n4LGMH3RC0PCx6XKhOlDOeB+/AcAyPMf3rh7
+	 7fNlTwv6WdfNNpBdFKdcYCadrEf0/VcExS5eCKTyknPd3vuAWyFpdvI/0uIPPsRHErQGu
+	 Y8oqF61hRxHc5Mf+LMqpM0ClFu71h+jd6gkF3kJves1z9huTRtjpxgRwlkrQu5RTzyGE2
+	 QEvezws4OLldZhgJ+o0g4+KR6O9RGP4PPAYEpJC1cFEudFZgLU/8A8i4SBFCStm79xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zceOpdw9;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jUsRbs4y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF92606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183C7606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zceOpdw9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C5F1F00936;
-	Thu, 10 Dec 2026 23:43:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jUsRbs4y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD521F00936;
+	Thu, 10 Dec 2026 23:43:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946221;
-	bh=6HkkbcdGdOPULBD7YG7fnjRnkGxS529cnFD2FZ5aEKg=;
+	d=linux-foundation.org; s=korg; t=1796946222;
+	bh=OBfOQUn5rKElE1RFnwaBvqvGsXTRDXvUunrrIpFCiIA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=zceOpdw9MO0IMHTOoAo4a66P4zwB0lQ9RPalUJ8HoLs67Izf1+9/GJIjANMbT/8Ps
-	 7Aqgd1RznzkBaZSh6x5YTmnJktYOEFUlM4RJz3diQkpXLPvOEpp5eguDtDBHiFu6XQ
-	 Mvh4n7L1zv1D/WBKGgrUbd7bHVnUxyUg0gVFvntQ=
-Date: Thu, 10 Dec 2026 15:43:41 -0800
+	b=jUsRbs4yquh33l7g+A1eGhG0vpyMFVVmqPbcXbdYTgc0umHJc61OD8kkGZLqJtoal
+	 dsWFMC1XBpPviQGxJlhRZpIWfbOl1MZPUrrTvAE5tQzms0vPH6spZ4G+1mlb7ClLa9
+	 lICYp2EN8NTaaKjqVSgTPEWzDao1/CPT4Tu/yOZU=
+Date: Thu, 10 Dec 2026 15:43:42 -0800
 To: mm-commits@vger.kernel.org,youngjun.park@lge.com,willy@infradead.org,
 	vbabka@kernel.org,shikemeng@huaweicloud.com,senozhatsky@chromium.org,
 	pfalcato@suse.de,nphamcs@gmail.com,minchan@kernel.org,ljs@kernel.org,
@@ -44,10 +44,10 @@ To: mm-commits@vger.kernel.org,youngjun.park@lge.com,willy@infradead.org,
 	dev.jain@arm.com,chrisl@kernel.org,baoquan.he@linux.dev,baohua@kernel.org,
 	shivankg@amd.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117-unused-sym-mm-v2-2-2f845e94dd50@amd.com>
-References: <20261117-unused-sym-mm-v2-2-2f845e94dd50@amd.com>
-Subject: [merged mm-nonmm-stable] mm-swapops-remove-unused-make_guard_swp_entry.patch removed from -mm tree
-Message-Id: <20261210234341.B6C5F1F00936@smtp.kernel.org>
+In-Reply-To: <20261117-unused-sym-mm-v2-3-2f845e94dd50@amd.com>
+References: <20261117-unused-sym-mm-v2-3-2f845e94dd50@amd.com>
+Subject: [merged mm-nonmm-stable] mm-swap-remove-unused-folio_to_swp_tb.patch removed from -mm tree
+Message-Id: <20261210234342.DBD521F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,33 +59,32 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/swapops: remove unused make_guard_swp_entry()
+     Subject: mm/swap: remove unused folio_to_swp_tb()
 has been removed from the -mm tree.  Its filename was
-     mm-swapops-remove-unused-make_guard_swp_entry.patch
+     mm-swap-remove-unused-folio_to_swp_tb.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Shivank Garg <shivankg@amd.com>
-Subject: mm/swapops: remove unused make_guard_swp_entry()
-Date: Tue, 17 Nov 2026 07:16:49 +0000
+Subject: mm/swap: remove unused folio_to_swp_tb()
+Date: Tue, 17 Nov 2026 07:16:50 +0000
 
-make_guard_swp_entry() was added in 7c53dfbdb024 ("mm: add
-PTE_MARKER_GUARD PTE marker"), has never had a caller, and none has
-been posted in 2 years.
+Its last users were removed in commit 0d6af9bcf383 ("mm, swap: use the
+swap table to track the swap count").
 
-Link: https://patch.msgid.link/20261117-unused-sym-mm-v2-2-2f845e94dd50@amd.com
+Link: https://patch.msgid.link/20261117-unused-sym-mm-v2-3-2f845e94dd50@amd.com
 Signed-off-by: Shivank Garg <shivankg@amd.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
 Reviewed-by: Dev Jain <dev.jain@arm.com>
+Reviewed-by: Barry Song <baohua@kernel.org>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 Cc: Jan Kara <jack@suse.cz>
 Cc: Christopher Li <chrisl@kernel.org>
 Cc: Kairui Song <kasong@tencent.com>
 Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Nhat Pham <nphamcs@gmail.com>
 Cc: Baoquan He <baoquan.he@linux.dev>
 Cc: Youngjun Park <youngjun.park@lge.com>
 Cc: Minchan Kim <minchan@kernel.org>
@@ -96,23 +95,23 @@ Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Jann Horn <jannh@google.com>
 Cc: Pedro Falcato <pfalcato@suse.de>
 
- include/linux/swapops.h |    5 -----
+ mm/swap_table.h |    5 -----
  1 file changed, 5 deletions(-)
 
---- a/include/linux/swapops.h~mm-swapops-remove-unused-make_guard_swp_entry
-+++ a/include/linux/swapops.h
-@@ -306,11 +306,6 @@ static inline swp_entry_t make_poisoned_
- 	return make_pte_marker_entry(PTE_MARKER_POISONED);
+--- a/mm/swap_table.h~mm-swap-remove-unused-folio_to_swp_tb
++++ a/mm/swap_table.h
+@@ -126,11 +126,6 @@ static inline unsigned long pfn_to_swp_t
+ 	return swp_tb | __flags_to_swp_tb(flags);
  }
  
--static inline swp_entry_t make_guard_swp_entry(void)
+-static inline unsigned long folio_to_swp_tb(struct folio *folio, unsigned char flags)
 -{
--	return make_pte_marker_entry(PTE_MARKER_GUARD);
+-	return pfn_to_swp_tb(folio_pfn(folio), flags);
 -}
 -
- struct page_vma_mapped_walk;
- 
- #ifdef CONFIG_ARCH_HAS_PMD_SOFTLEAVES
+ static inline unsigned long shadow_to_swp_tb(void *shadow, unsigned char flags)
+ {
+ 	BUILD_BUG_ON((BITS_PER_XA_VALUE + 1) !=
 _
 
 Patches currently in -mm which might be from shivankg@amd.com are
