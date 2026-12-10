@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942335;
-	b=o7O9jZ3GVxBJ/XZwx4wURsz6QmqEskJ4eZshSJv3HRTljiS46E4pqfP1X1a68SeanY0S
-	 MbkZnLV0yekdh0iXTTrnFu2cGAjKaNNWn4AbDA9e8JCQKoMPCU4NKVCevyKbw0yl8aH7p
-	 sHlW6GIjk5l2ZwwAy1g8mN/CMtn/oMTUow4UN/EF/4fgnQR+ZZCE5GJRFTp6hPX19oR7A
-	 8VDHlrAbpgbPOsZSgPoyWmlYhv2IulEZ7ppAi+NClxtEysbRPDcLgsJIV7NER7SVlxNeY
-	 jeHDPe01TW0GN0LRk/5bZ9xrKcT/8H8Hsrkh1mkgbn2Oj3UxsW5d6jQ8FwomH4rJ3Bg==
+	t=1796942336;
+	b=LtNC9E7Gx/VL7ESKjI1pMFEHBZCUDvyeZWPw+6ixkE9xYEnoL+EurVM8Cu/4rfAaq+xj
+	 QurQYoJuym8vreLXvZmlUNtzC3DRBPoKRkp08u/lQjXrzl06Y2ojkEAoAIRsydIZucF/h
+	 2X5VgwDL7S4ui5/MfXokzR264CIH8GAIHwwRcMEe7HFdVrbllrhNJkI9RvEjyWCWqcpkX
+	 9ykX4HYZ+HsjSNAk7Bp+Fr51DChdn74F5KqLcq6dUQG8qnBkTfZHwN6ut2pcqsCzRu5gM
+	 EeCSJ+u4PbdenQSMeeWuTQUKeQB4DB6vte+6rZNYAzatpHP7CvXXFd1tJYHboRLzv2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942336;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=QNDD9sDZ6Ploc/PKCrocfJEOBpbZr7NzbAfCPz3cnBc=;
-	b=33Vqj6nFRqaElmYMIKBez6EJ0ZnjjNsmVfSSW/lod/9A9yV8UosGcY3EhlHKcQQgcy9/
-	 HV88O8kx37Xr6BAg7VpXiBJdDM6pZ+0Admm1mvfRlcQ+GBlui62ayWum1sqTgBmSn4CCj
-	 eIu3AVuA7BWbw9hAKvNTQE4zOc7vLPgUP3/LtzsItnAK2xs4F2m0n49MyAZ4/CEmCrX3Y
-	 KM+7w/CRfPl7nEvm+emNYjx138UFO93RaGyTWrg7/4zDc305kzNl1wGjUxfs6a2QfZpok
-	 czcTYK3eDv/2PLwkA/ogKBU1EGBzIBTt64Cd58tC+jFfeIHByv2FbOk+84veCvKiIaA==
+	bh=4wwvDyccXKQYI5Jq+PsO8/cpNyQD0sZXmE/i8X4TW0g=;
+	b=G/qLivAMGDHBsmeTFRDp6u4qVls/6Pcb2EJ/KAvdREdF9Vl7/yJYBY6bT6CsfijupLcb
+	 Gi60AAgvFR+wIIUeqSL31rzlhprUyMbPHhBGR7XfGfdZ8SBXuF+ct+6TkX/3qB78Ed9th
+	 Hjq+DxedXKUpnZ1HW+usr7i0n3JCcqJa1d4wI3QtB4ufJATi9fTVRZIaGuqET3lGN1sS1
+	 7DRt2yguK89pgfLqbrp9A6+cmAus7rnYH5rQSUHefrj2Li+PQ+nn6vRKamrzwmxSwNX2y
+	 lkboedqQRBumEYQsSw8ZtsmqlODl8n3oDTtWtjIuDgiV5GPgJlQVtyRcWpCnuPoqtkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1Z7xjeAG;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GZz7H9nb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D28D606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:38:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8C2606A329
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:38:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1Z7xjeAG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D73B61F00936;
-	Thu, 10 Dec 2026 22:38:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GZz7H9nb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A61D1F00936;
+	Thu, 10 Dec 2026 22:38:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942335;
-	bh=QNDD9sDZ6Ploc/PKCrocfJEOBpbZr7NzbAfCPz3cnBc=;
+	d=linux-foundation.org; s=korg; t=1796942336;
+	bh=4wwvDyccXKQYI5Jq+PsO8/cpNyQD0sZXmE/i8X4TW0g=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1Z7xjeAGsaHqejCBmy6J6LewEkKrTazbF9qjK7i26POOmgybTAmc1dygrXpoYtT8G
-	 8XzMxFIpVFVpyNM0uTvZ6cu2EnDIq6q7els1dYleRBywEa9aJ4tAzAnFczEXTVt0gm
-	 0a66ycCLXUssBP6Y8Df6O3/Uo2Q0symsJQmH3i+o=
-Date: Thu, 10 Dec 2026 14:38:54 -0800
-To: mm-commits@vger.kernel.org,jm5905938@gmail.com,sj@kernel.org,
+	b=GZz7H9nb3vmExLpf0nemRr/RHvNbPMjklkD9vSpq1tFJWaLZ1JBunn2vcZpnCxzs2
+	 fazVfzHTC8lCS6F+YBfHzAPbCidXHxQXzHeV8a4drLh7CDFYvne/dm01QWKUfkKgwB
+	 YWTmdIYOURP5nFS3M/lkzJpP9QmCOQX9Q/uyp6yE=
+Date: Thu, 10 Dec 2026 14:38:55 -0800
+To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,
+	rdunlap@infradead.org,jm5905938@gmail.com,corbet@lwn.net,sj@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261113051711.89274-4-sj@kernel.org>
-References: <20261113051711.89274-4-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch removed from -mm tree
-Message-Id: <20261210223854.D73B61F00936@smtp.kernel.org>
+In-Reply-To: <20261113051711.89274-5-sj@kernel.org>
+References: <20261113051711.89274-5-sj@kernel.org>
+Subject: [merged mm-stable] docs-mm-damon-design-update-for-damon_filter_type_active.patch removed from -mm tree
+Message-Id: <20261210223856.2A61D1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,44 +56,42 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/sysfs: support LRU-activeness based DAMON filter setup
+     Subject: Docs/mm/damon/design: update for DAMON_FILTER_TYPE_ACTIVE
 has been removed from the -mm tree.  Its filename was
-     mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
+     docs-mm-damon-design-update-for-damon_filter_type_active.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/sysfs: support LRU-activeness based DAMON filter setup
-Date: Thu, 12 Nov 2026 21:17:09 -0800
+Subject: Docs/mm/damon/design: update for DAMON_FILTER_TYPE_ACTIVE
+Date: Thu, 12 Nov 2026 21:17:10 -0800
 
-Support DAMON sysfs interface based setup of DAMON_FILTER_TYPE_ACTIVE
-type DAMON filters.  For that, wire the type with a new user keyword,
-"active".  Users can set up the new type of filter using the existing
-DAMON filter setup interface with the new keyword.
+Update DAMON design document for the newly added LRU-activeness DAMON
+filter type.
 
-Link: https://patch.msgid.link/20261113051711.89274-4-sj@kernel.org
+Link: https://patch.msgid.link/20261113051711.89274-5-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
 
- mm/damon/sysfs.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ Documentation/mm/damon/design.rst |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/damon/sysfs.c~mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup
-+++ a/mm/damon/sysfs.c
-@@ -1011,6 +1011,10 @@ damon_sysfs_filter_type_names[] = {
- 		.type = DAMON_FILTER_TYPE_HUGEPAGE_SIZE,
- 		.name = "hugepage_size",
- 	},
-+	{
-+		.type = DAMON_FILTER_TYPE_ACTIVE,
-+		.name = "active",
-+	},
- };
+--- a/Documentation/mm/damon/design.rst~docs-mm-damon-design-update-for-damon_filter_type_active
++++ a/Documentation/mm/damon/design.rst
+@@ -302,6 +302,7 @@ filter types.  Currently below filter ty
+ - ``pgidle_set``: Matches if the page for the memory is marked as access-idle.
+ - ``hugepage_size``: Matches if the page for the memory is a part of a hugepage
+   of a given size range.
++- ``active``: Same to that for DAMOS filters.
  
- static ssize_t type_show(struct kobject *kobj,
+ If such probes are registered, DAMON executes the probes for each region's
+ sampling memory when it does the access :ref:`sampling
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
