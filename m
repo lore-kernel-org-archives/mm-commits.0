@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942437;
-	b=yyGf7QKxD+0QlpUzBrLljCwPxY4wDD/8hE3lpwqhvhl7YEZwn5T4yin7aR9xV2G0mjpS
-	 VUj28uNDrBsxN37xcwwaZh1NlDDGnv1mFTWeo3yD6FNBq/PbjVQ6LpApL0ges5q8RsDJM
-	 gNCcVUEFzL4RX+FJfLw5fcjNLgjZW5npuFWr4EehjoftEYQ0Pgr5BAl1YpvErPkSKFXCm
-	 zxch/3Mm2gJJxINpewv0Qx9uqCBTBVv4ecMPcaQbIH6adRc1lWmCBBNoXVjGhX8ICBb+d
-	 HV8mJo8TGRh/+pWBfe77kYgysYi+TlfHwsuqD17Njh0l8Kd5vdnQPh0DoBRrl1wVdIg==
+	t=1796942438;
+	b=bQVlBL2m73lQyp9hW5IV/yiO510jOipeurZLoVRzCEIgv87vyvnirpvN0kEzkQ+UMint
+	 LjpPcwA/0NIqPVjFGKb2V8TfnDsQ+htCQ0mmWpp30ZCiMEwM/oZmg/fI0BzGwB/YSeJK6
+	 sfeyzE25Ck+0GR178RXOr7nod78FbB0PnmgW08Hy/vQ6whL2XQi6Kuv2i3lNkUDcQrg5w
+	 1DuRFbHqzslPlD1qcc/ipe1Kq0NbcOZMU3UcqdBH8t/kXhzBjLf/Qnd2jHm9tNk61UYb1
+	 ZXZV9qXD0DkaPSrFjjLI0DiAXbzXM3CN/ctt+RGZZjA/m70NnGnNjBrHlvOuQi/rS4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942438;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=dALS8JTkYTg57gXJgKA/bvzSPnHQBR4AZFwXPOPoS2Q=;
-	b=mxvitpkEdUSWbaOSNv5nsAP0inZPG+Ayvp+UT97KYsiVQTJkm1zJ/EyBUrEqr54F0+tu
-	 yDt6lLyHMexZ/hktxwCdx08OsoqjiYoxWZPBx9FFUd2eSHRwaGgDqC8aJQK0ByEm4m38U
-	 Q6VWmvRENz0u/MuhhZrgyJRFjemma4xShd5b+cml/Ji74Yd+A0AZtSdu115CDYJOYiowo
-	 li2BhKk1pm2RR2X+APtHi1VhQvMDHvwEIiE28ulJiNTPFKh8qfdq/cQGCYTwOrwA1teEJ
-	 n3DyXh39O9AEeV7L5ac9dDmvaUaK+/7ZqsJR2NyMtXj8xGgJMBi9u0UFCIn18pOCUZw==
+	bh=UIA0yu/JLtCV13bprZ7xU2SCoXtcuhNkZY1PyClnZdk=;
+	b=NdnoYdzhSE9gHRV/qODboUzqTHNggZKMbHi4VE/l3+HAYHaVUdThVl4f0oyYg+9PECGD
+	 7CjJ49u1xkgqYHhp8tjGXHr81iXZF2cvNlFbqKyN9Y+Q7ELgXnnO5bmtzLNIXfqQIjbya
+	 nzeFuq+IGxe8JEWallRyEWn6GXnjA+L2k0AfsqBv52TTlfP8OOjvzBKSqZQ6QOYssIw3e
+	 K1YZZX+b8Uab3hVjKzPKSWWG0hg3v0YtPNL5xgaRLVi26/4gxo6O6hLFc8eiUssyxXXcM
+	 +NXZJCaYHCMzDeLrjj4wAFf+2NF0UE0WCUWWMU9e8Zn4dGpVCRhZkoJ1lKrBKjEVYvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cawdNMLE;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xCH5paUD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250BE606A33A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CED1606A327
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cawdNMLE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2DC91F0092B;
-	Thu, 10 Dec 2026 22:40:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xCH5paUD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17FCD1F00936;
+	Thu, 10 Dec 2026 22:40:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942437;
-	bh=dALS8JTkYTg57gXJgKA/bvzSPnHQBR4AZFwXPOPoS2Q=;
+	d=linux-foundation.org; s=korg; t=1796942438;
+	bh=UIA0yu/JLtCV13bprZ7xU2SCoXtcuhNkZY1PyClnZdk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=cawdNMLEn8pCAXRLn3Q3HK4f7W4kt0KhkStCKbXZ+XcmTQcPnW0ULm8iEZrQ3dgdm
-	 YEMeMCwKkI7jOVTu6Q36RVsJsoHSqN+op8bRITCuiapvk4pqrymZysvoMdiT2JZ2IZ
-	 iC5g8CUNgJH79GO9vt74IdBJxLr9sgxximAfmbvI=
-Date: Thu, 10 Dec 2026 14:40:36 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,mattathias.pinchover@uber.com,
+	b=xCH5paUDLQcVbY5y6m4qPUk4VdkCPBj5UKYNfzjSezvOYP8xymd1378/8V026DNzi
+	 1ej1pvWDVFv1tHMG+1h2x66G1197XrSsCplWQOnuyrqWJJXs5B7/7jqwN2fNioHIYu
+	 JqeWRKhISBFBgbn5wf0PXTVeSU/6Gbo1T78FZxHA=
+Date: Thu, 10 Dec 2026 14:40:37 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,davidgow@davidgow.net,
+	brendan.higgins@linux.dev,mattathias.pinchover@uber.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261123151309.82675-3-sj@kernel.org>
-References: <20261123151309.82675-3-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-sysfs-schemes-add-sz_ops_filter_passed_last-file.patch removed from -mm tree
-Message-Id: <20261210224036.E2DC91F0092B@smtp.kernel.org>
+In-Reply-To: <20261123151309.82675-4-sj@kernel.org>
+References: <20261123151309.82675-4-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-tests-core-kunit-test-sz_ops_filter_passed_last.patch removed from -mm tree
+Message-Id: <20261210224038.17FCD1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,86 +56,145 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/sysfs-schemes: add sz_ops_filter_passed_last file
+     Subject: mm/damon/tests/core-kunit: test sz_ops_filter_passed_last
 has been removed from the -mm tree.  Its filename was
-     mm-damon-sysfs-schemes-add-sz_ops_filter_passed_last-file.patch
+     mm-damon-tests-core-kunit-test-sz_ops_filter_passed_last.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Mattathias Pinchover <mattathias.pinchover@uber.com>
-Subject: mm/damon/sysfs-schemes: add sz_ops_filter_passed_last file
-Date: Mon, 23 Nov 2026 07:13:03 -0800
+Subject: mm/damon/tests/core-kunit: test sz_ops_filter_passed_last
+Date: Mon, 23 Nov 2026 07:13:04 -0800
 
-Introduce a new DAMON sysfs interface file for exposing the newly added
-DAMOS stat, sz_ops_filter_passed_last.  The file has the same
-name as the stat and is placed under the DAMOS stats directory.  Like
-other stats files, it is updated when the stats are refreshed via
-refresh_ms or the update_schemes_stats command.
+Add a kunit test for the sz_ops_filter_passed_last DAMOS
+stat.  The test runs kdamond_apply_schemes() for multiple apply intervals
+with a stub apply_scheme() operation that reports a given ops
+filter-passed size, and checks that the stat is set to the value of the
+last apply interval rather than the accumulated value, and that it is
+kept unchanged until the next apply interval is completed.
 
-Link: https://patch.msgid.link/20261123151309.82675-3-sj@kernel.org
+Link: https://patch.msgid.link/20261123151309.82675-4-sj@kernel.org
 Signed-off-by: Mattathias Pinchover <mattathias.pinchover@uber.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: SJ Park <sj@kernel.org>
+Cc: Brendan Higgins <brendan.higgins@linux.dev>
+Cc: David Gow <davidgow@davidgow.net>
 
- mm/damon/sysfs-schemes.c |   16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ mm/damon/tests/core-kunit.h |   93 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 93 insertions(+)
 
---- a/mm/damon/sysfs-schemes.c~mm-damon-sysfs-schemes-add-sz_ops_filter_passed_last-file
-+++ a/mm/damon/sysfs-schemes.c
-@@ -370,6 +370,7 @@ struct damon_sysfs_stats {
- 	unsigned long nr_applied;
- 	unsigned long sz_applied;
- 	unsigned long sz_ops_filter_passed;
-+	unsigned long sz_ops_filter_passed_last;
- 	unsigned long qt_exceeds;
- 	unsigned long nr_snapshots;
- 	unsigned long max_nr_snapshots;
-@@ -425,6 +426,15 @@ static ssize_t sz_ops_filter_passed_show
- 	return sysfs_emit(buf, "%lu\n", stats->sz_ops_filter_passed);
+--- a/mm/damon/tests/core-kunit.h~mm-damon-tests-core-kunit-test-sz_ops_filter_passed_last
++++ a/mm/damon/tests/core-kunit.h
+@@ -2632,6 +2632,98 @@ static void damon_test_last_region_quota
+ 	damon_destroy_ctx(ctx);
  }
  
-+static ssize_t sz_ops_filter_passed_last_show(struct kobject *kobj,
-+		struct kobj_attribute *attr, char *buf)
-+{
-+	struct damon_sysfs_stats *stats = container_of(kobj,
-+			struct damon_sysfs_stats, kobj);
++/* bytes that damos_test_apply_scheme_passed_stub() reports per region */
++static unsigned long damos_test_sz_passed;
 +
-+	return sysfs_emit(buf, "%lu\n", stats->sz_ops_filter_passed_last);
++static unsigned long damos_test_apply_scheme_passed_stub(struct damon_ctx *c,
++		struct damon_target *t, struct damon_region *r,
++		struct damos *s, unsigned long *sz_filter_passed)
++{
++	*sz_filter_passed = damos_test_sz_passed;
++	return 0;
 +}
 +
- static ssize_t qt_exceeds_show(struct kobject *kobj,
- 		struct kobj_attribute *attr, char *buf)
- {
-@@ -485,6 +495,9 @@ static struct kobj_attribute damon_sysfs
- static struct kobj_attribute damon_sysfs_stats_sz_ops_filter_passed_attr =
- 		__ATTR_RO_MODE(sz_ops_filter_passed, 0400);
- 
-+static struct kobj_attribute damon_sysfs_stats_sz_ops_filter_passed_last_attr =
-+		__ATTR_RO_MODE(sz_ops_filter_passed_last, 0400);
++/* run one apply interval and return the last apply interval's passed bytes */
++static unsigned long damos_test_apply_interval(struct damon_ctx *c,
++		struct damos *s)
++{
++	c->passed_sample_intervals = s->next_apply_sis;
++	kdamond_apply_schemes(c);
++	return s->stat.sz_ops_filter_passed_last;
++}
 +
- static struct kobj_attribute damon_sysfs_stats_qt_exceeds_attr =
- 		__ATTR_RO_MODE(qt_exceeds, 0400);
++static void damos_test_sz_ops_filter_passed_last(struct kunit *test)
++{
++	struct damos_access_pattern pattern = {
++		.min_sz_region = 0,
++		.max_sz_region = ULONG_MAX,
++		.min_nr_accesses = 0,
++		.max_nr_accesses = UINT_MAX,
++		.min_age_region = 0,
++		.max_age_region = UINT_MAX,
++	};
++	struct damos_watermarks wmarks = {};
++	struct damos_quota quota = {};
++	struct damon_ctx *c;
++	struct damon_target *t;
++	struct damon_region *r;
++	struct damos *s;
++
++	c = damon_new_ctx();
++	if (!c)
++		kunit_skip(test, "ctx alloc fail");
++	c->ops.apply_scheme = damos_test_apply_scheme_passed_stub;
++
++	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
++			NUMA_NO_NODE);
++	if (!s) {
++		damon_destroy_ctx(c);
++		kunit_skip(test, "scheme alloc fail");
++	}
++	damos_set_filters_default_reject(s);
++	damon_add_scheme(c, s);
++
++	t = damon_new_target();
++	if (!t) {
++		damon_destroy_ctx(c);
++		kunit_skip(test, "target alloc fail");
++	}
++	damon_add_target(c, t);
++
++	r = damon_new_region(0, DAMON_MIN_REGION_SZ);
++	if (!r) {
++		damon_destroy_ctx(c);
++		kunit_skip(test, "region alloc fail");
++	}
++	damon_add_region(r, t);
++
++	KUNIT_EXPECT_EQ(test, s->stat.sz_ops_filter_passed_last, 0);
++
++	/* each value is for the last apply interval only, not cumulative */
++	damos_test_sz_passed = 1000;
++	KUNIT_EXPECT_EQ(test, damos_test_apply_interval(c, s), 1000);
++	KUNIT_EXPECT_EQ(test, damos_test_apply_interval(c, s), 1000);
++	KUNIT_EXPECT_EQ(test, s->stat.sz_ops_filter_passed, 2000);
++
++	damos_test_sz_passed = 300;
++	KUNIT_EXPECT_EQ(test, damos_test_apply_interval(c, s), 300);
++	KUNIT_EXPECT_EQ(test, s->stat.sz_ops_filter_passed, 2300);
++
++	damos_test_sz_passed = 0;
++	KUNIT_EXPECT_EQ(test, damos_test_apply_interval(c, s), 0);
++	KUNIT_EXPECT_EQ(test, s->stat.sz_ops_filter_passed, 2300);
++
++	/* not yet the time to apply, so the last value should be kept */
++	damos_test_sz_passed = 500;
++	damos_test_apply_interval(c, s);
++	c->passed_sample_intervals = s->next_apply_sis - 1;
++	kdamond_apply_schemes(c);
++	KUNIT_EXPECT_EQ(test, s->stat.sz_ops_filter_passed_last,
++			500);
++
++	damon_destroy_ctx(c);
++}
++
+ static struct kunit_case damon_test_cases[] = {
+ 	KUNIT_CASE(damon_test_target),
+ 	KUNIT_CASE(damon_test_regions),
+@@ -2678,6 +2770,7 @@ static struct kunit_case damon_test_case
+ 	KUNIT_CASE(damon_test_rand),
+ 	KUNIT_CASE(damos_test_esz_goal_temporal),
+ 	KUNIT_CASE(damon_test_last_region_quota_reset),
++	KUNIT_CASE(damos_test_sz_ops_filter_passed_last),
+ 	{},
+ };
  
-@@ -500,6 +513,7 @@ static struct attribute *damon_sysfs_sta
- 	&damon_sysfs_stats_nr_applied_attr.attr,
- 	&damon_sysfs_stats_sz_applied_attr.attr,
- 	&damon_sysfs_stats_sz_ops_filter_passed_attr.attr,
-+	&damon_sysfs_stats_sz_ops_filter_passed_last_attr.attr,
- 	&damon_sysfs_stats_qt_exceeds_attr.attr,
- 	&damon_sysfs_stats_nr_snapshots_attr.attr,
- 	&damon_sysfs_stats_max_nr_snapshots_attr.attr,
-@@ -3130,6 +3144,8 @@ void damon_sysfs_schemes_update_stats(
- 		sysfs_stats->sz_applied = scheme->stat.sz_applied;
- 		sysfs_stats->sz_ops_filter_passed =
- 			scheme->stat.sz_ops_filter_passed;
-+		sysfs_stats->sz_ops_filter_passed_last =
-+			scheme->stat.sz_ops_filter_passed_last;
- 		sysfs_stats->qt_exceeds = scheme->stat.qt_exceeds;
- 		sysfs_stats->nr_snapshots = scheme->stat.nr_snapshots;
- 	}
 _
 
 Patches currently in -mm which might be from mattathias.pinchover@uber.com are
