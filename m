@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942497;
-	b=WY43Ua06nS14+/T/m3lL+4d0YquXYx3hWY0+dUKU/dipYLzp/mBDgTLHQ0ZtFuLElNci
-	 IWwvRkbVADstSrTSI6+gpJqzkIqicsJiAW+fRYNfn0/EPzjJoCllhQCYKF0G0FAwC863/
-	 jrWKH1IDNYK2T3WK7wCfWHNB34YUPHhJGM0r+yh79ELEGpvQaNPA4tuklz7GaWEzUG1qm
-	 PHKr24Dak4/HgKcW5JOVgYFtwQZmr8ftUA9Ew/oBb5V/0xqyttA3pcSy3WZEg2o1kjNGv
-	 FCexvzPaD+ZZSR5iN6obHOZHoY1Zh19UXy7Bjc7P5oUv+yCL+tDNBu9FU75Y8sf9xEg==
+	t=1796942498;
+	b=mkExvCz3io6HWHJwdLbBmUFCsmdmlTZHZ1Mj6hQy30ddD3nIrYTp80p0IVUBR+sFDCEq
+	 mV5W403oyBrkVAUQ54Wl0EnzTb00+e/aChNKGh8aW44y337J8edprCne0/ljkXjbCt3fb
+	 LRxMYseYwXk3ZdamfPZbfTcnYZGJ/8Cclb2wXEFbU1CgBh9wgYmolNVQbdCC2CT8tLZ+5
+	 CY9RlGUCCa4JN+vn06/1zz3mYEhza28+94GOYSsn1iARbsP0spIeiEByUn2Tt/5fhdWkl
+	 kgZkAFPQZ0VPd4BmDb9sPo6iLqkO0wyw2+2I7SfVRvsfGjwoGB1iB9iSAy4/6JO0d/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942498;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7Dy9tih6ObTkK9oxaEINEwxfJwKFTK1MC3xJMAH1TPM=;
-	b=BNOUD/jKpmpsBc7rpNAsJ8Ct23SE7wXJJ5AOvVm7bQlO/f+yN+6sgtU0jMPWoYGpksfv
-	 YHquIFX//vkrG/bu/iU8XeGv+7z/FsSNNm+qRCUTcrbjBZ2qeHsLGsdRXO2RrvpMuf7YX
-	 8hdOymgsdyfkXaXbOOZoHx5yfkgNKnQACsZW2Og4QM/TOqYEUz4FMLjCmGQ3bCyGUk2f8
-	 n9HTKvwo2Xd+e0AJimfqyGQePjQQURjeay6CXsDr9Hsik0mGH3dxkF8nTuGrmoFYv7lCN
-	 IRNyDsFXrfEhrZc3hG2p3Bk+QIkT6vTMoeiL1TSO6q8DkFKW1MCBQy9gGYAgn1g2Anw==
+	bh=l62hB/9CYLCtBnUvH/LyOK2m5p8ggb6+vT6//Quq/MI=;
+	b=hI/Y0Ehd3b8yNgvRmCYhECks6YTJNPhHoAxmBUrbTLe6FWIElz0ldfajKgS1VivvSAK+
+	 2OQxKjp+wkGF53RBtAozxlWu7X/uJ3hld8VKvNAb6hE5Hw5wEQcgQQ3hvzH4P+XlyPqZg
+	 ST1gREnnqBdaN/0nby8UK16UhBoUR4JCKZh+PBlsUKFLCwCLGYbszW3IEKlv2E5997naM
+	 AG9ah1L1Zm0hgaKypblCi8SUkglkrj61q4DQ8KHM8D0gYuw/t/fflIHrsR2B8Bs3OEzts
+	 nzz6A4IOrxNcyJWvlxeNSipgb2/YMY3KjYUaxytcg9GlZF2GzFsszfheZKXSQW9FYDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=x2SDZ5RB;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eR8zz1s+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE61A606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3CD606A327
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=x2SDZ5RB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72FB1F0092B;
-	Thu, 10 Dec 2026 22:41:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eR8zz1s+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40FF1F0092B;
+	Thu, 10 Dec 2026 22:41:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942496;
-	bh=7Dy9tih6ObTkK9oxaEINEwxfJwKFTK1MC3xJMAH1TPM=;
+	d=linux-foundation.org; s=korg; t=1796942498;
+	bh=l62hB/9CYLCtBnUvH/LyOK2m5p8ggb6+vT6//Quq/MI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=x2SDZ5RBpiTaATlMOoA6jTLfxE8/jt/FJroL2HFUBd/PFCbfEA20NrI71c9QlmhKw
-	 0bmrCkrkzDI9QLsCgB7hFIbWF5W1fQNQALJ29V3ZaN0pQKEoJojK2VJfnybgz4Wk7f
-	 dk6Y6plAh+Y8Eq04P3bQW4yl/QtJCJ+mkBAYU+OI=
-Date: Thu, 10 Dec 2026 14:41:36 -0800
-To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,
-	rdunlap@infradead.org,lienze@kylinos.cn,lianux.mm@gmail.com,
-	jm5905938@gmail.com,corbet@lwn.net,sj@kernel.org,akpm@linux-foundation.org
+	b=eR8zz1s+ALQyTmA5GtlenFNu3bVVLfkylpe5Rv5d7CvIN8m7qrfbUV7xFPIv0aelR
+	 C5ZFUghicKEkB1OkMX/9+cfMAt8drIcpfu5cyKIHf2zAC2Hq0ud/qWDWPUq0fIkpSq
+	 hdb8UIFryr3+I3vcfArZzn9onRa3JuBpxqn02oic=
+Date: Thu, 10 Dec 2026 14:41:37 -0800
+To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
+	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-19-sj@kernel.org>
-References: <20261124153636.91854-19-sj@kernel.org>
-Subject: [merged mm-stable] docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch removed from -mm tree
-Message-Id: <20261210224136.B72FB1F0092B@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-20-sj@kernel.org>
+References: <20261124153636.91854-20-sj@kernel.org>
+Subject: [merged mm-stable] docs-abi-damon-update-for-report_made-probe-filter.patch removed from -mm tree
+Message-Id: <20261210224137.E40FF1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,56 +55,47 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Docs/admin-guide/mm/damon/usage: update for REPORT_MADE probe filter
+     Subject: Docs/ABI/damon: update for REPORT_MADE probe filter
 has been removed from the -mm tree.  Its filename was
-     docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
+     docs-abi-damon-update-for-report_made-probe-filter.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: Docs/admin-guide/mm/damon/usage: update for REPORT_MADE probe filter
-Date: Tue, 24 Nov 2026 07:36:24 -0800
+Subject: Docs/ABI/damon: update for REPORT_MADE probe filter
+Date: Tue, 24 Nov 2026 07:36:25 -0800
 
-Update DAMON usage document for the newly added REPORT_MADE type probe
+Update DAMON ABI document for the newly added REPORT_MADE type probe
 filter support.
 
-Link: https://patch.msgid.link/20261124153636.91854-19-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-20-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
 
- Documentation/admin-guide/mm/damon/usage.rst |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ Documentation/ABI/testing/sysfs-kernel-mm-damon |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/Documentation/admin-guide/mm/damon/usage.rst~docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter
-+++ a/Documentation/admin-guide/mm/damon/usage.rst
-@@ -78,7 +78,7 @@ comma (",").
-     │ │ │ │ │ │ │ │ │ 0/prep_action
-     │ │ │ │ │ │ │ │ │ ...
-     │ │ │ │ │ │ │ │ filters/nr_filters
--    │ │ │ │ │ │ │ │ │ 0/type,matching,allow,path,min,max
-+    │ │ │ │ │ │ │ │ │ 0/type,matching,allow,path,min,max,filter_report_type
-     │ │ │ │ │ │ │ │ │ ...
-     │ │ │ │ │ │ │ ...
-     │ │ │ │ │ :ref:`targets <sysfs_targets>`/nr_targets
-@@ -320,6 +320,10 @@ filter <sysfs_filters>`.  When the filte
- ``min`` and ``max`` files act as files of the same names for :ref:`DAMOS
- filter <sysfs_filters>`.
+--- a/Documentation/ABI/testing/sysfs-kernel-mm-damon~docs-abi-damon-update-for-report_made-probe-filter
++++ a/Documentation/ABI/testing/sysfs-kernel-mm-damon
+@@ -233,6 +233,13 @@ Description:	Writing 'Y' or 'N' to this
+ 		hitting the probe for the memory that satisfies the 'type' and
+ 		the 'matching' of the directory.
  
-+When the filter ``type`` is ``report_made``, the :ref:`report
-+<damon_design_attr_reporting>` type for the filtering should also be specified
-+by writing the type name to ``filter_report_type`` file.
++What:		/sys/kernel/mm/damon/admin/kdamonds/<K>/contexts/<C>/monitoring_attrs/probes/<P>/filters/<F>/filter_report_type
++Date:		Nov 2026
++Contact:	SJ Park <sj@kernel.org>
++Description:	If 'report_made' is written to the 'type' file, writing to and
++		reading from this file sets and gets the 'report_type' of the
++		reports that this filter is working for.
 +
- .. _sysfs_targets:
- 
- contexts/<N>/targets/
+ What:		/sys/kernel/mm/damon/admin/kdamonds/<K>/contexts/<C>/targets/nr_targets
+ Date:		Mar 2022
+ Contact:	SJ Park <sj@kernel.org>
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
