@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942439;
-	b=4Nkf2VoaVp6FTrLk+0QTMmJx1qN3WRXuqLnk3ZWpCYD35iNNzMD65faLgufQl2UydYdq
-	 rgTa5XlgozvmmW5uvAZSBaRotHIVKJRFiboN61KOaHL2B7CF/vakR6HiyEye4KI4xBRXA
-	 wA64F72R7/xux4aNIYqgI9pCFMUk86Pn4/jAlgGbmzVY7LELuFiLHnp592m5hB9eqVyQ4
-	 o3UGxcE/lhL6bDPQh5VaeqRty5mRAAeKY4jtQXLQkC4NlENkQP7KVLnnmWwg4Sss+G/AZ
-	 dN3gB9FBzYXp1F89d70EIVrvJbTd5Cq7muHfYdj3W8WvNf8m67+v2rMvfwJX1eerYWw==
+	t=1796942440;
+	b=ASmaqrZSyo7RZPmC5WBOkbrvhYvaA0dJO/aIy0Egsu5u8qE57lb/VjFlc4krdQ9gue0W
+	 qr7xICGmY90JmV/2X+1rfU+Y0F2pG7p/JglYyDFo0YXuNLFPuLNUWXnOXVhA3tB8woX1Q
+	 JtrcjyeaunXeAqTOl9Q4ry+V4o+QEkMliGVD6OPQOUE6sy8vyhr/bghkHToXLDXUcaPIb
+	 CfEOWdwBVGd4r1mGe6CMdmCuGDDf06oUydcP+u4mHw2EvRDF5Qnz8OkSxXVNBxoc3U4s0
+	 MOkhMSsi5Rxa2nSFnkFpmFy9oDEHtMiiWr4RTOk2WWM7G3hMsmQ4uv/CTM22S8xN3fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942440;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=8VAr+dwfWPwc2GzBs4Dn1gIjlMFlBfDUfEernn3wiKo=;
-	b=LZ7THGb8+5ujXUpw7KInrMFIeDo8ixsO7aAtMABMH4aCNDPMboOs3qL28q+Wwd01jEC0
-	 12iYh30Hm00EsUTwcMZuphrRBlpoYc+DJs8TbDZTS0pZBmmvRo+5mM9o512DFGjjA+WM3
-	 +ah0CJ4/J/qCAK9NmDLoYIlsSHggM60sjlIRLCoGDmadZoGM2PBPTqnbENt6IUW+wNHKG
-	 ZRCJbjtnxAubyMwpChqn9pwKi+a6LcjVrDX0cjdctBIEL2RXRjq1EtTtGOTCbKODXBYO9
-	 y3zcdjGjXEk67NRD1B/hw//RpymI4fUvjm6U9v8r8Mqs+WjR4pj2tNlgQFvkSDXqUVA==
+	bh=uk3yDz4fvOYl+8T6Q8au0+AL9X5TjeiIS+UG6I99P+k=;
+	b=fcfhUqhjJlRZ3h1h5z+OpDxg8RYOlEWTRT2VUZfGh5nsA9sZC8dztuCArk3oF8plAfxi
+	 i2RhWr6xDVLKc6SBuiGkhD1fcDLe5srtXfjaOXAuA5O6BgEbhrET0zmMuXseZAJCX7Urr
+	 sv3vEaYV8EQUJ6rILADMCqQ3qOndZzaVniMm9sIK2bxpfeinT3tCgaCOoinUeOQS2S2sa
+	 6p/2VzFxFGUyj8aSui0O6c0odc2pgxKl2da60vzwFk96q4ncrLbfAuIPsBXWRpr0WTZJ8
+	 svQm6b9cEKbYath9HTmt0ejQWWP2eFvc2CGyoeheqMEH7e+J/jfCHZOYV1B6eHVmJZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DgQebqGz;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="yIlR/ao+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B47F606A327
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2558606A329
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DgQebqGz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44AA01F00936;
-	Thu, 10 Dec 2026 22:40:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yIlR/ao+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D3B91F0092B;
+	Thu, 10 Dec 2026 22:40:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942439;
-	bh=8VAr+dwfWPwc2GzBs4Dn1gIjlMFlBfDUfEernn3wiKo=;
+	d=linux-foundation.org; s=korg; t=1796942440;
+	bh=uk3yDz4fvOYl+8T6Q8au0+AL9X5TjeiIS+UG6I99P+k=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=DgQebqGz9IO6Qw1TAmsOEG/Y9eMaUaSxA/Xx88J8mC77+MVaG4s3Wb0pte/npryPG
-	 VF9y2ejIstvQP0s668Nfi51hXOTDW/azf1tft4DZuPQzPCaqI6vrR41YVXA5PTpf7E
-	 YWUHWhuVW8lEuBkciBtCmQCS3N1f7YZKBPhegI7c=
-Date: Thu, 10 Dec 2026 14:40:38 -0800
+	b=yIlR/ao+D0FxWuKbY0Cz5zRqQfcaSMHsWw74jtdpSfV1sLnXN2CP+H0ZnjV7S/0A/
+	 rjhIrI82J8rFoJ5LxYYTcEOQfMoJCvnYhh0vzWkI9UAiEN+YU4Ihuj8o/8453My8JF
+	 JiF3ebQ+i0QeX4kdNvtkt8sBHqSwXKgNHYF+UqmM=
+Date: Thu, 10 Dec 2026 14:40:40 -0800
 To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,sj@kernel.org,
 	rdunlap@infradead.org,corbet@lwn.net,mattathias.pinchover@uber.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261123151309.82675-5-sj@kernel.org>
-References: <20261123151309.82675-5-sj@kernel.org>
-Subject: [merged mm-stable] docs-mm-damon-design-update-for-sz_ops_filter_passed_last.patch removed from -mm tree
-Message-Id: <20261210224039.44AA01F00936@smtp.kernel.org>
+In-Reply-To: <20261123151309.82675-6-sj@kernel.org>
+References: <20261123151309.82675-6-sj@kernel.org>
+Subject: [merged mm-stable] docs-admin-guide-mm-damon-usage-update-for-sz_ops_filter_passed_last.patch removed from -mm tree
+Message-Id: <20261210224040.6D3B91F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,22 +56,22 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Docs/mm/damon/design: update for sz_ops_filter_passed_last
+     Subject: Docs/admin-guide/mm/damon/usage: update for sz_ops_filter_passed_last
 has been removed from the -mm tree.  Its filename was
-     docs-mm-damon-design-update-for-sz_ops_filter_passed_last.patch
+     docs-admin-guide-mm-damon-usage-update-for-sz_ops_filter_passed_last.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Mattathias Pinchover <mattathias.pinchover@uber.com>
-Subject: Docs/mm/damon/design: update for sz_ops_filter_passed_last
-Date: Mon, 23 Nov 2026 07:13:05 -0800
+Subject: Docs/admin-guide/mm/damon/usage: update for sz_ops_filter_passed_last
+Date: Mon, 23 Nov 2026 07:13:06 -0800
 
-Update DAMON design document for the newly added DAMOS stat,
+Update DAMON usage document for the newly added DAMOS stat file,
 sz_ops_filter_passed_last.
 
-Link: https://patch.msgid.link/20261123151309.82675-5-sj@kernel.org
+Link: https://patch.msgid.link/20261123151309.82675-6-sj@kernel.org
 Signed-off-by: Mattathias Pinchover <mattathias.pinchover@uber.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
@@ -80,20 +80,34 @@ Cc: Jonathan Corbet <corbet@lwn.net>
 Cc: Randy Dunlap <rdunlap@infradead.org>
 Cc: Shuah Khan <skhan@linuxfoundation.org>
 
- Documentation/mm/damon/design.rst |    2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/admin-guide/mm/damon/usage.rst |    9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
---- a/Documentation/mm/damon/design.rst~docs-mm-damon-design-update-for-sz_ops_filter_passed_last
-+++ a/Documentation/mm/damon/design.rst
-@@ -876,6 +876,8 @@ scheme's execution.
- - ``sz_tried``: Total size of regions that the scheme is tried to be applied.
- - ``sz_ops_filter_passed``: Total bytes that passed operations set
-   layer-handled DAMOS filters.
-+- ``sz_ops_filter_passed_last``: Bytes that passed operations set
-+  layer-handled DAMOS filters in the last ``apply_interval``.
- - ``nr_applied``: Total number of regions that the scheme is applied.
- - ``sz_applied``: Total size of regions that the scheme is applied.
- - ``qt_exceeds``: Total number of times the quota of the scheme has exceeded.
+--- a/Documentation/admin-guide/mm/damon/usage.rst~docs-admin-guide-mm-damon-usage-update-for-sz_ops_filter_passed_last
++++ a/Documentation/admin-guide/mm/damon/usage.rst
+@@ -105,7 +105,10 @@ comma (",").
+     │ │ │ │ │ │ │ │ 0/type,matching,allow,memcg_path,addr_start,addr_end,damon_target_idx,min,max
+     │ │ │ │ │ │ │ :ref:`dests <damon_sysfs_dests>`/nr_dests
+     │ │ │ │ │ │ │ │ 0/id,weight
+-    │ │ │ │ │ │ │ :ref:`stats <sysfs_schemes_stats>`/nr_tried,sz_tried,nr_applied,sz_applied,sz_ops_filter_passed,qt_exceeds,nr_snapshots,max_nr_snapshots
++    │ │ │ │ │ │ │ :ref:`stats <sysfs_schemes_stats>`/nr_tried,sz_tried,
++    │ │ │ │ │ │ │     nr_applied,sz_applied,sz_ops_filter_passed,
++    │ │ │ │ │ │ │     sz_ops_filter_passed_last,qt_exceeds,nr_snapshots,
++    │ │ │ │ │ │ │     max_nr_snapshots
+     │ │ │ │ │ │ │ :ref:`tried_regions <sysfs_schemes_tried_regions>`/total_bytes
+     │ │ │ │ │ │ │ │ 0/start,end,nr_accesses,age,sz_filter_passed
+     │ │ │ │ │ │ │ │ │ probes
+@@ -631,8 +634,8 @@ online analysis or tuning of the schemes
+ 
+ The statistics can be retrieved by reading the files under ``stats`` directory
+ (``nr_tried``, ``sz_tried``, ``nr_applied``, ``sz_applied``,
+-``sz_ops_filter_passed``, ``qt_exceeds``, ``nr_snapshots`` and
+-``max_nr_snapshots``), respectively.
++``sz_ops_filter_passed``, ``sz_ops_filter_passed_last``,
++``qt_exceeds``, ``nr_snapshots`` and ``max_nr_snapshots``), respectively.
+ 
+ The files are not updated in real time by default.  Users should ask DAMON
+ sysfs interface to periodically update those using ``refresh_ms``, or do a one
 _
 
 Patches currently in -mm which might be from mattathias.pinchover@uber.com are
