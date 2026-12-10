@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942424;
-	b=o6hLLJTonwX7L5fKWvr1CCmjhS6bFm0s/FWQK++cJV75pAkxEH9wEO/jsBsWWmSPZHCb
-	 Yt6KpSZUXM8NZBeLbPfsV3O4qB7l5nGtLudDaNk9Fl5XdwTW8OMQUC2B3bD+B32Q720fk
-	 zI2ySgaGvNJURvDU5dN5He3CLxwS7DB5pS1zDcuhfG7McUFoSgplFMHUqmrLv+BuVeo3d
-	 /pNDc4wAlG2QnbKovdgF/Q9xkqoU50465YAbv8/oLgGPPcjEV5fMT+n9+NyWl1qRtllGv
-	 hEVXR3U1XfTxIQAVqVU1JsxyxHC/gKdCWg5fIQp1E69ocJD+z9k4n0TkmZ6I+opjKsw==
+	t=1796942425;
+	b=XsRDFof8CEjrHKylWISKjYte2tsB7tgDApaSuzpQaEFy79bXE03cROHQSrEkBPDDRuZB
+	 PYEvqn3Bsb+7hHhOxhc1AyLEwR5afc6cYZdwuRgIEBJAo0S+4YjxAf/TRQBVCbUdqNEZ4
+	 bjm9x0bnzzHSVkamGHdc8ByfPsO2p4pYtK083fbw/IETUk21XIlTp+iNos9NGYqK3AJ+Z
+	 UeJvTPFpMAlSJ62v0BCghp97V3HZcOulCPEDkg8BaOokzNQIokTY0JllsY4CU1VketXfo
+	 v3rgFLCmybcHvxl41F5VYQmobRyr9xgWBhhP4/q+Bhwtg1vqgj5SCdk00NEYLdQtbfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942425;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/aIXYF99RnsRlngB/LlTx6m/6yMrvI5pUsoSdzVJ5A4=;
-	b=u5gNGZUWccP80HI5vFDJPsonFxqHSJdklywdHETiwHpgZYjH281rCmKwh1pZE7CP75wz
-	 XZZG/Yrnz4pXmV1yiAbjO5suiGHo1RXQ4N8Q2myNjDFXrREc+l6HMCRY9UivRF0oXQ4G5
-	 km9PpnSPMPTbuuUbjJALCUKSHoIySzFWSy+cx2c+ksJsRLWOJ1DqA9ywZQLkJ7uHwMq3w
-	 PrU5269uJFPDZOdFzcD7+DHjhlTEEk7b4h3EK0nOEfjOhgQ6+I/5wuLRXzmYrqIrKvQLm
-	 Ft+gQMJgi0NyRNRk8Q9RltfoccPPjwE1wPOweStu7jvjpP8lDATwcK/X9IIpkGVIbPA==
+	bh=bm061bC7pWWGs4/1DEDCaip6mKLiiqAw3uAYS5+Q5FM=;
+	b=30BuuXm6tmzbmT3odnUcS2c4FrXyhRfpC7Trg/deT4pwzT1ukEMrHim6f2Vz1wMFcMyl
+	 zENnxYngM3oKEjVj5ZixGyexR0zYVbJT8PE/UaQizMNr3jd8JaSj9HlJlbWD1obZgiz+7
+	 uFjKcABQJTQHoA2uzrmJSCFkkEcN+Tf/8teQUShYiG3cU5BaxPYA0+rMBo4FIuWej3VTc
+	 8QfV1zjmlD1VUDpkcq1xgWVSxoukAu2FJ/wscptOOkBosXMoAQ/HQg30FsyPjWjDX1YBm
+	 hu0V8GICgWRTsKtBH9x7YswIwWiB+ElGV0jRGFUN5CVe7zRE+xeEutCS8TRnissk8lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s5R3C6fy;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="iYWyD/mr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24397606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51054606A325
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s5R3C6fy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E61991F00A04;
-	Thu, 10 Dec 2026 22:40:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iYWyD/mr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A7771F0092B;
+	Thu, 10 Dec 2026 22:40:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942424;
-	bh=/aIXYF99RnsRlngB/LlTx6m/6yMrvI5pUsoSdzVJ5A4=;
+	d=linux-foundation.org; s=korg; t=1796942425;
+	bh=bm061bC7pWWGs4/1DEDCaip6mKLiiqAw3uAYS5+Q5FM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=s5R3C6fyTmpDUBhCWuvUF4n9IdlYCr9BoeNxFLslAKrhMmNOucZ2Fks+Y+BdzxddF
-	 99LILEESLU6P7Do35mMFh9ZDVaN86aIl+TkGRwcrylnY+OhHBRY7UU97S1l0Nco+PH
-	 +JuDUXiytyHPhMbArANeilSrMjMooIcvnuQMAoGs=
-Date: Thu, 10 Dec 2026 14:40:23 -0800
+	b=iYWyD/mrD+DE7MUz3pzQEt814n3tbd/UPoBdHXyR9iXap0Rvn9N2Klf5o8V5bXgXo
+	 LDaSmyuqJ2+HMIVobkF7Mqw2K2zkWXEEVfIEZHZzYsnehUZFVrgtyh8dYVg5wdKPvU
+	 nwsQi05i8ogLCz9SbMT+wZze4zn8+ZvT7R3t3Dxk=
+Date: Thu, 10 Dec 2026 14:40:24 -0800
 To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
 	rppt@kernel.org,qi.zheng@linux.dev,osalvador@suse.de,osalvador@kernel.org,
 	mhocko@suse.com,ljs@kernel.org,lizhe.67@bytedance.com,liam@infradead.org,
@@ -44,10 +44,10 @@ To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
 	balbirs@nvidia.com,apopple@nvidia.com,songmuchun@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261120100856.16929-7-songmuchun@bytedance.com>
-References: <20261120100856.16929-7-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb-initialize-all-struct-pages-for-bootmem-hugepages.patch removed from -mm tree
-Message-Id: <20261210224023.E61991F00A04@smtp.kernel.org>
+In-Reply-To: <20261120100856.16929-8-songmuchun@bytedance.com>
+References: <20261120100856.16929-8-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-hugetlb-use-common-compound-page-initialization-helper.patch removed from -mm tree
+Message-Id: <20261210224025.1A7771F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,33 +59,45 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: initialize all struct pages for bootmem hugepages
+     Subject: mm/hugetlb: use common compound page initialization helper
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-initialize-all-struct-pages-for-bootmem-hugepages.patch
+     mm-hugetlb-use-common-compound-page-initialization-helper.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/hugetlb: initialize all struct pages for bootmem hugepages
-Date: Fri, 20 Nov 2026 18:08:51 +0800
+Subject: mm/hugetlb: use common compound page initialization helper
+Date: Fri, 20 Nov 2026 18:08:52 +0800
 
-Boot-time gigantic hugepages currently leave the head struct page to
-the generic memmap initialization path while the HugeTLB code
-initializes the remaining struct pages itself.
+Boot-time gigantic hugetlb folios currently use a separate path to
+initialize their compound struct pages.
 
-Mark the full hugepage noinit and initialize the head struct page in
-hugetlb_folio_init_vmemmap() as well, so the whole compound-page setup
-is handled in one place.
+Use memmap_init_compound_page() for these folios so that HugeTLB and
+ZONE_DEVICE share the common compound page initialization path. This
+removes the HugeTLB-specific implementation and improves initialization
+performance.
 
-This can also reduce memblock metadata overhead when many boot-time
-HugeTLB pages are reserved, because physically contiguous hugepages
-can be covered by fewer noinit regions.
+ZONE_DEVICE initializes struct pages by walking one contiguous memory
+range. Boot-time HugeTLB instead initializes multiple disjoint ranges,
+one for each contiguous hugepage. Measurements showed that memcpy()
+performed better than memcpy_nontemporal() for the latter access pattern.
+Therefore, use memcpy() for normal memory while retaining
+memcpy_nontemporal() for ZONE_DEVICE.
 
-Link: https://patch.msgid.link/20261120100856.16929-7-songmuchun@bytedance.com
+The initialization time for 64 boot-time 1G hugepages with 4K base
+pages was measured as follows:
+
+  arch    without this patch  with this patch  reduction
+  x86-64          195.60 ms          170.40 ms      12.88%
+  arm64           374.40 ms          237.60 ms      36.54%
+
+Link: https://patch.msgid.link/20261120100856.16929-8-songmuchun@bytedance.com
+Signed-off-by: Li Zhe <lizhe.67@bytedance.com>
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Co-developed-by: Li Zhe <lizhe.67@bytedance.com>
 Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
 Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
@@ -94,7 +106,6 @@ Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Michal Hocko <mhocko@suse.com>
-Cc: Li Zhe <lizhe.67@bytedance.com>
 Cc: Alistair Popple <apopple@nvidia.com>
 Cc: Balbir Singh <balbirs@nvidia.com>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
@@ -102,81 +113,110 @@ Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: James Houghton <jthoughton@google.com>
 Cc: Lance Yang <lance.yang@linux.dev>
 
- mm/hugetlb.c |   27 ++++++++++-----------------
- 1 file changed, 10 insertions(+), 17 deletions(-)
+ mm/hugetlb.c |   52 +------------------------------------------------
+ mm/mm_init.c |   10 +++++----
+ 2 files changed, 8 insertions(+), 54 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-initialize-all-struct-pages-for-bootmem-hugepages
+--- a/mm/hugetlb.c~mm-hugetlb-use-common-compound-page-initialization-helper
 +++ a/mm/hugetlb.c
-@@ -3331,15 +3331,7 @@ static bool __init alloc_bootmem_huge_pa
- 		list_add_tail(&m->list, &huge_boot_pages[nid]);
- 		m->flags |= HUGE_BOOTMEM_ZONES_VALID;
- 		hugetlb_vmemmap_optimize_bootmem_page(pfn, huge_page_order(h));
--		/*
--		 * Only initialize the head struct page in memmap_init_reserved_pages,
--		 * rest of the struct pages will be initialized by the HugeTLB
--		 * subsystem itself.
--		 * The head struct page is used to get folio information by the HugeTLB
--		 * subsystem like zone id and node id.
--		 */
--		memblock_reserved_mark_noinit(__pa((void *)m + PAGE_SIZE),
--				huge_page_size(h) - PAGE_SIZE);
-+		memblock_reserved_mark_noinit(__pa(m), huge_page_size(h));
- 	}
- 
+@@ -3337,50 +3337,6 @@ static bool __init alloc_bootmem_huge_pa
  	return true;
-@@ -3370,22 +3362,23 @@ static void __init hugetlb_folio_init_ta
  }
  
- static void __init hugetlb_folio_init_vmemmap(struct folio *folio,
-+					      unsigned long pfn,
- 					      struct hstate *h,
-+					      enum zone_type zone, int nid,
- 					      unsigned long nr_pages)
- {
--	int ret;
-+	struct page *head = &folio->page;
- 
- 	/*
- 	 * This is an open-coded prep_compound_page() whereby we avoid
- 	 * walking pages twice by initializing/preparing+freezing them in the
- 	 * same go.
- 	 */
--	__folio_clear_reserved(folio);
-+	__init_single_page(head, pfn, zone, nid);
- 	__folio_set_head(folio);
--	ret = folio_ref_freeze(folio, 1);
--	VM_BUG_ON(!ret);
-+	set_page_count(head, 0);
- 	hugetlb_folio_init_tail_vmemmap(folio, h, 1, nr_pages);
--	prep_compound_head(&folio->page, huge_page_order(h));
-+	prep_compound_head(head, huge_page_order(h));
- }
- 
+-/* Initialize [start_page:end_page_number] tail struct pages of a hugepage */
+-static void __init hugetlb_folio_init_tail_vmemmap(struct folio *folio,
+-					struct hstate *h,
+-					unsigned long start_page_number,
+-					unsigned long end_page_number)
+-{
+-	enum zone_type zone = folio_zonenum(folio);
+-	int nid = folio_nid(folio);
+-	struct page *page = folio_page(folio, start_page_number);
+-	unsigned long head_pfn = folio_pfn(folio);
+-	unsigned long pfn, end_pfn = head_pfn + end_page_number;
+-	unsigned int order = huge_page_order(h);
+-
+-	/*
+-	 * As we marked all tail pages with memblock_reserved_mark_noinit(),
+-	 * we must initialize them ourselves here.
+-	 */
+-	for (pfn = head_pfn + start_page_number; pfn < end_pfn; page++, pfn++) {
+-		__init_single_page(page, pfn, zone, nid);
+-		prep_compound_tail(page, &folio->page, order);
+-		set_page_count(page, 0);
+-	}
+-}
+-
+-static void __init hugetlb_folio_init_vmemmap(struct folio *folio,
+-					      unsigned long pfn,
+-					      struct hstate *h,
+-					      enum zone_type zone, int nid,
+-					      unsigned long nr_pages)
+-{
+-	struct page *head = &folio->page;
+-
+-	/*
+-	 * This is an open-coded prep_compound_page() whereby we avoid
+-	 * walking pages twice by initializing/preparing+freezing them in the
+-	 * same go.
+-	 */
+-	__init_single_page(head, pfn, zone, nid);
+-	__folio_set_head(folio);
+-	set_page_count(head, 0);
+-	hugetlb_folio_init_tail_vmemmap(folio, h, 1, nr_pages);
+-	prep_compound_head(head, huge_page_order(h));
+-}
+-
  /*
-@@ -3443,8 +3436,9 @@ static void __init gather_bootmem_preall
- 	list_for_each_entry_safe(m, tm, &huge_boot_pages[nid], list) {
- 		struct page *page = virt_to_page(m);
+  * memblock-allocated pageblocks might not have the migrate type set
+  * if marked with the 'noinit' flag. Set it to the default (MIGRATE_MOVABLE)
+@@ -3438,8 +3394,7 @@ static void __init gather_bootmem_preall
  		struct folio *folio = (void *)page;
--		const unsigned long pfn = folio_pfn(folio);
-+		const unsigned long pfn = PHYS_PFN(__pa(m));
+ 		const unsigned long pfn = PHYS_PFN(__pa(m));
  		const unsigned long nr_pages = pages_per_huge_page(m->hstate);
-+		const enum zone_type zone = zone_idx(pfn_to_zone(pfn, nid));
- 		unsigned long nr_struct_pages = nr_pages;
+-		const enum zone_type zone = zone_idx(pfn_to_zone(pfn, nid));
+-		unsigned long nr_struct_pages = nr_pages;
++		const struct zone *zone = pfn_to_zone(pfn, nid);
  
  		h = m->hstate;
-@@ -3457,11 +3451,10 @@ static void __init gather_bootmem_preall
+ 		/*
+@@ -3451,10 +3406,7 @@ static void __init gather_bootmem_preall
  		prev_h = h;
  
  		VM_BUG_ON(!hstate_is_gigantic(h));
--		WARN_ON(folio_ref_count(folio) != 1);
- 
- 		if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
- 			nr_struct_pages = VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
--		hugetlb_folio_init_vmemmap(folio, h, nr_struct_pages);
-+		hugetlb_folio_init_vmemmap(folio, pfn, h, zone, nid, nr_struct_pages);
+-
+-		if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
+-			nr_struct_pages = VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
+-		hugetlb_folio_init_vmemmap(folio, pfn, h, zone, nid, nr_struct_pages);
++		memmap_init_compound_page(page, pfn, zone, huge_page_order(h));
  		init_new_hugetlb_folio(folio);
  
  		if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
+--- a/mm/mm_init.c~mm-hugetlb-use-common-compound-page-initialization-helper
++++ a/mm/mm_init.c
+@@ -722,16 +722,18 @@ static void __meminit memmap_init_page_f
+ 		unsigned long pfn, const struct zone *zone, struct page *template)
+ {
+ 	/*
+-	 * Refresh PFN-dependent fields in the template before the non-temporal
+-	 * copy, so the destination page does not need cached stores after
+-	 * memcpy_nontemporal().
++	 * Refresh PFN-dependent fields in the template before copying it, so
++	 * the destination page does not need follow-up stores.
+ 	 */
+ 	set_page_section_from_pfn(template, pfn);
+ #ifdef WANT_PAGE_VIRTUAL
+ 	if (!is_highmem_idx(zone_idx(zone)))
+ 		set_page_address(template, __va(pfn << PAGE_SHIFT));
+ #endif
+-	memcpy_nontemporal(page, template, sizeof(*page));
++	if (zone_is_zone_device(zone))
++		memcpy_nontemporal(page, template, sizeof(*page));
++	else
++		memcpy(page, template, sizeof(*page));
+ 	vmemmap_optimization_verify_zone(page);
+ }
+ 
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
