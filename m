@@ -1,46 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796943365;
-	b=32qOgrVBlmix7fBaQOY104GHW/UNq6WIFR5sQnGkFetrvvVKYOznhlJpbtezSE0ZXB5H
-	 LB9FHZzZOjr4WpAKmavJz8DXizWv4ATKOOdEs7VuTQ77suMe8+XBDdiGqX6mY5QB6TQM3
-	 /CA2YVLI+Yn+Q01n0s+7cRIJnQTT/IrykUXcHy9W1ODA+vbcomOVqRbypsf4WxKtIoP/M
-	 1Mm4EcUirgsczpqYUfNtIDGyt9itaQqQOc8VIX5/ynJh4soeDEGxBrCxF108GlBe0BzGJ
-	 ZcbyFld+UxoogUqSl1nn+Yv7N/+voQJLFCS+jNJgntL86i/0YFzY4lh8yVuCAHF/kUg==
+	t=1796946176;
+	b=zPTi7p9V2JwYewaDtYLfINsYlnRHz4R7fjvV/CAS/e5IotyRmRAIX+YmHt5sB2u9sUOl
+	 8Q0JFlKu0c/nHkg8qBAnM99lbhfL9XHHL8VmmHQ1jiy/2MXslPS/o8Qp9rY4routZVnpZ
+	 6h0Ov6aDpQu22LbGprozWb2SVlRNxSDfc7pAPNCb8ZilYKSu7Wzx8OykpbD9IIwtoHKQr
+	 vF7bBI5Y4iYsVty9LAXMWbkKcWUiE/SSEom6r2IeNSler+MdLqZQFr4zi30B6BFxXTkhs
+	 u9fENgdUiV50uqB3M/AcqiaZgEx0g+6JB/zcRP1w6GuncUDvjeuSg633bjHyR42hrKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796943365;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=tjySsyCPQ1h6S5azJBzNk5yLy99XhsxPGHtES+oKcHQ=;
-	b=QAeroEKLT+aJgJFmEgO7So9sRKSzALM3Bf/I4AsVZIb5NX1UKqF4heANbGZfDWCPi8tn
-	 chn7D4tNeDUPB5R/3O2otl7hBWnzfMbeEfIpkaNXdYRUfCyKiDvdGFhmk+UfzoY+3IBP+
-	 gZVaTj9exkIfEVWdDZcSDWKKK3ubW0IA+5E8dJJTjmZS9nLGgHvturO+dP5gxJ8FewR1r
-	 MjfiLdyRcg+L/u2YN1qDzNojsyv7SQKkAC9WV3qM0c0dQ4nBUukH6fas2hBtgeWvlp3QX
-	 Z2ttH2MvelaouVYWGn4aaWp8vtWnCzpWNmAUCO3MzL/QwJE81I7RcdqNIO5FfqQ/jBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946176;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=oWDXLIfMRi/mTKsjceTi7ZnilvnvF1BD1jH/G/iwiZk=;
+	b=sVHk3HAkggAAWGwOikzoPRpdJ5NeSqp/vJl8pNyVwVXzvnBgqTB3knKpUu1vvqxp58o5
+	 6glGFa7/K4yGSJASnBk02h//7lgMl/3Ttroaoq3rXHuKJs3+teEe9Uc5kR596wfwFbUA3
+	 74CMmEmVm2G6DeH++97xcsqZd+/z+F0YUHYdRdRl43TSPgSUKSNELOfhZyTfugD9XUIcG
+	 1bcO9OjdBoJLya35V1JiT+yBgrduQkm7sbIeDjGt/QMdbPnSU5AsvYG+3grGIuouMfG8A
+	 ruPa8HkDdvEAxnEyiH8zgvY6EIcAgvSAeXY4qhZm5zxzfUWEBEyCSZgB8qu6zLW13VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cxA6oksJ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SWfuzF0x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7740606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF0A1606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:42:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cxA6oksJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B4C01F00936;
-	Thu, 10 Dec 2026 22:56:05 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SWfuzF0x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296F91F0092B;
+	Thu, 10 Dec 2026 23:42:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796943365;
-	bh=tjySsyCPQ1h6S5azJBzNk5yLy99XhsxPGHtES+oKcHQ=;
-	h=Date:To:From:Subject;
-	b=cxA6oksJAlTkiy6vqEh9GqdF1PY1F20myIzJuELXf4ICsHPe+NSavOx+OaSjRCx2v
-	 Kam97s8+nNtWT7xLycCQ6+U9AjsQhjBbzTze+d4eSigtA7sPc6rYfr1rEqX0HRsK8K
-	 tA2JH7Q0SzEzOgG0s/Tq38mv1FAN9hmqH4urT9rg=
-Date: Thu, 10 Dec 2026 14:56:04 -0800
-To: mm-commits@vger.kernel.org,wuqiang.matt@bytedance.com,mhiramat@kernel.org,
-	jain.sm@gmail.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796946176;
+	bh=oWDXLIfMRi/mTKsjceTi7ZnilvnvF1BD1jH/G/iwiZk=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=SWfuzF0xWWlCKeiEYXUV7NkEkE7uLB2MrCjt5IBKqUba8Qsy3uR2F6SnZGAoqQLxH
+	 lTCKMSS/4KO6AkSwQVdV+suituikRs4RwcyEuZDtNHmeC6sL/hU+61BwYHhuMPC9Jn
+	 6neCvL/cYbjJPiH9kmrYSj4EwAHqmwsG6UIaoPhg=
+Date: Thu, 10 Dec 2026 15:42:55 -0800
+To: mm-commits@vger.kernel.org,akpm@linux-foundation.org,
+	akinobu.mita@gmail.com,ekffu200098@gmail.com
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch removed from -mm tree
-Message-Id: <20261210225605.4B4C01F00936@smtp.kernel.org>
+In-Reply-To: <20261112144636.840042-1-ekffu200098@gmail.com>
+References: <20261112144636.840042-1-ekffu200098@gmail.com>
+Subject: [merged mm-nonmm-stable] fault-inject-use-a-shared-initialization-helper-for-the-random-state.patch removed from -mm tree
+Message-Id: <20261210234256.296F91F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -52,78 +55,105 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
+     Subject: fault-inject: use a shared initialization helper for the random state
 has been removed from the -mm tree.  Its filename was
-     lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
+     fault-inject-use-a-shared-initialization-helper-for-the-random-state.patch
 
-This patch was dropped because it was folded into lib-tests-add-kunit-test-for-nested-objpool-pushes.patch
+This patch was dropped because it was merged into the mm-nonmm-stable branch
+of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
-Date: Tue, 08 Dec 2026 21:19:19 -0800
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+Subject: fault-inject: use a shared initialization helper for the random state
+Date: Thu, 12 Nov 2026 23:46:34 +0900
 
-pick the CPUs before checking that there are two of them
+fault_rnd_state can be seeded from setup_fault_attr(),
+fault_create_debugfs_attr() and fault_config_init(), and each of them uses
+its own guard.  Configuring fault injection in more than one way leads to
+useless reseeding.
 
-If a CPU goes offline while objpool_test_nested_push_remote_pop starts,
-the popper thread can be bound to CPU number nr_cpu_ids, which is not a
-CPU.
+To prevent this, use a shared initialization helper fault_random_init()
+in all three places. So fault_rnd_state is seeded only once per boot.
 
-op_run() checks num_online_cpus() first and picks the two CPUs later,
-after it has allocated the pool.  With one CPU left by then,
-cpumask_next() returns nr_cpu_ids and op_run() passes that to
-kthread_bind().  Sashiko pointed this out [1].
-
-Pick the CPUs first, and skip the case when there is no second one.
-
-Link: https://lore.kernel.org/sashiko-outbox-258055@kernel.org [1]
+Link: https://patch.msgid.link/20261112144636.840042-1-ekffu200098@gmail.com
+Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shashank Mohan Jain <jain.sm@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Matt Wu <wuqiang.matt@bytedance.com>
+Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Akinobu Mita <akinobu.mita@gmail.com>
 
- lib/tests/objpool_kunit.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ lib/fault-inject.c |   25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
---- a/lib/tests/objpool_kunit.c~lib-tests-add-kunit-test-for-nested-objpool-pushes-fix
-+++ a/lib/tests/objpool_kunit.c
-@@ -223,7 +223,9 @@ static void op_run(struct kunit *test, b
- 	int i, n = 0, cpu, pcpu, in_pool = 0, lost;
- 	struct op_obj *obj;
+--- a/lib/fault-inject.c~fault-inject-use-a-shared-initialization-helper-for-the-random-state
++++ a/lib/fault-inject.c
+@@ -1,7 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ #include <linux/kernel.h>
+ #include <linux/init.h>
+-#include <linux/once_lite.h>
+ #include <linux/prandom.h>
+ #include <linux/debugfs.h>
+ #include <linux/sched.h>
+@@ -13,12 +12,25 @@
+ #include <linux/interrupt.h>
+ #include <linux/stacktrace.h>
+ #include <linux/fault-inject.h>
++#include <linux/spinlock.h>
  
--	if (remote_pop && num_online_cpus() < 2)
-+	cpu = cpumask_first(cpu_online_mask);
-+	pcpu = cpumask_next(cpu, cpu_online_mask);
-+	if (remote_pop && pcpu >= nr_cpu_ids)
- 		kunit_skip(test, "needs at least 2 CPUs");
+ /*
+  * The should_fail() functions use prandom instead of the normal Linux RNG
+  * since they don't need cryptographically secure random numbers.
+  */
+ static DEFINE_PER_CPU(struct rnd_state, fault_rnd_state);
++static DEFINE_SPINLOCK(fault_rnd_lock);
++static bool fault_rnd_initialized;
++
++static void fault_random_init(void)
++{
++	spin_lock(&fault_rnd_lock);
++	if (!fault_rnd_initialized) {
++		prandom_seed_full_state(&fault_rnd_state);
++		fault_rnd_initialized = true;
++	}
++	spin_unlock(&fault_rnd_lock);
++}
  
- 	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-@@ -256,8 +258,6 @@ static void op_run(struct kunit *test, b
- 		ctx->stock[obj->owner][ctx->nstock[obj->owner]++] = obj;
+ static u32 fault_prandom_u32_below_100(void)
+ {
+@@ -51,12 +63,7 @@ int setup_fault_attr(struct fault_attr *
+ 		return 0;
  	}
  
--	cpu = cpumask_first(cpu_online_mask);
--	pcpu = cpumask_next(cpu, cpu_online_mask);
- 	ctx->cpu = cpu;
- 	slot = ctx->pool.cpu_slots[cpu];
+-	/*
+-	 * __setup handlers run before slab and workqueues are initialized,
+-	 * but prandom_init_once() calls kmalloc() and schedule_work(). So use
+-	 * DO_ONCE_LITE() instead.
+-	 */
+-	DO_ONCE_LITE(prandom_seed_full_state, &fault_rnd_state);
++	fault_random_init();
  
+ 	attr->probability = probability;
+ 	attr->interval = interval;
+@@ -246,7 +253,7 @@ struct dentry *fault_create_debugfs_attr
+ 	if (IS_ERR(dir))
+ 		return dir;
+ 
+-	prandom_init_once(&fault_rnd_state);
++	fault_random_init();
+ 
+ 	debugfs_create_ul("probability", mode, dir, &attr->probability);
+ 	debugfs_create_ul("interval", mode, dir, &attr->interval);
+@@ -462,7 +469,7 @@ static const struct config_item_type fau
+ 
+ void fault_config_init(struct fault_config *config, const char *name)
+ {
+-	prandom_init_once(&fault_rnd_state);
++	fault_random_init();
+ 
+ 	config_group_init_type_name(&config->group, name, &fault_config_type);
+ }
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from ekffu200098@gmail.com are
 
-selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
-lib-test_hmm-serialize-chunk-removal-with-migration.patch
-mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
-powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
-selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
-lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
-nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
-lib-tests-add-kunit-test-for-nested-objpool-pushes.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
