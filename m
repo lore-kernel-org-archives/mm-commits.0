@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946247;
-	b=r4DeIB7iIn1hy4QuqIfpM/Nya0BqF2B4g6y2PTDxxzdXJrWnlB10pAjzmqygXGcXJrch
-	 v90x/K1lXG7xYfrM0Lujp9LJZ8fHCizQIiUqqmMPCWbuaqpVFqQdeJ1Df/x63Q4SL3X/r
-	 g10YNXVEUZtehzQZ4/Tmji9HYDJ1bLnXPFCHFJmu7q+bCGaSCv08lrAeEVdrzm2yeNk39
-	 s1/RXmPLHfI/38xMhIEql1qT3EA7XT+Z1KFzFaHxPkqEvaEUsyrycCydc/q0kO76hOfdk
-	 Vv15++RNfsolZ7lfCcJNdANM78fU7C72/Uo66kV4sEsrn/Xf+dirqZvctmInuhICjVg==
+	t=1796946248;
+	b=xRr9bN50taBPlB6X3yzmD4AHmvK/ORjQ4UvcHpILKLSelHbjjvzptLa9enmvLw7OBOXf
+	 RHnRzjlt63o+G3TKd3ypfv8kOAq196Evjl9/pBWRakyGrmAvvItoiXzBgtbkJp7KP5QnI
+	 u1CyGFZTw+uz/Per0Y55nKEN3PvxrzxMslBPN6x32qpyoQhoi19EAGpvuGx3iFIYEy/fY
+	 1EHz5m+AhKyudBUDLDwxDV+XM9mAcXGyi3LxuqMaLILkNUxqt3tCp2LZjmDScqRFDKZSt
+	 bfFd87pWsmLuz15k0pxkjlo+eNd9yq53HzgYRIuNRwtRo4veHm0WLouaejlu9Lcy37A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946248;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ixlHdrhMHv2bXWWhWhUrPMi4+PNwsP9iFzAnw4n6qsw=;
-	b=zp/N5+qL5uqGxzZUOx2yv7nhzcCEGCzU1++zHmbPky0Ap6QyJVnKBtVGuVm/7FW7r1hx
-	 6LSgNz6+sRLGnF2jUxMKOg5NE+HlD36Yenik8fpK58Oz2K6LRWJ+o5sig8axM6+p+kqKd
-	 mX2zlaI7eYfIbQivMiyAXZVEJmHnA8LnzHy3U1PbQcFUIytry+OfUYhEYvTiBtQeFFM3q
-	 GTXxz3LGXnyUrP7+APuc4u51uitCdd06PCqJl4Tcx7ilSj9hZMvD9GiBG6EWHoQLGsoC2
-	 KVzW+f25u4oJI7Hbu6uW1yz0l7VLACUQojJM+72NY5fW7guKR2uZurtIxh74o3gcO7w==
+	bh=QQg079KcNTeaJR0ve0gEumy5T6MttQ5RIPUTcEYOu5A=;
+	b=MJ10P5DNtu2SXD7Pzh7l0txgIIWygH7nXYR6A89bxktYn83YSe69MBAL76S53KzQhkxN
+	 x9tY5DUxy/UmLO6h2Csw98J9+gWR3CwvHKmyCaMSinSOlXJK/OWVF4b0MKHLAtrnTPH8v
+	 W+4/zHnj/QXDP0JwjvISDRjoagX6RX5Pl1ijeGtjsvn2O+yWwi0FL9/0RIR2fAw9vze6q
+	 LCCc1+sA+icT9pU35cD0ba1UJmysKQzWI5G6NwmOlARfuEtaD6KNi3ZznjDohOWL+apXm
+	 ymWGiuUb3OG9x/WQSyiokPAs8zImrYuiaF5F4q8jT/gialblsJGPNTN9lwlSCcQqbmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1BuZsKDV;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uqyxj6jP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C3F606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A3D4606A330
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1BuZsKDV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA3101F00A04;
-	Thu, 10 Dec 2026 23:44:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uqyxj6jP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7DBF1F00936;
+	Thu, 10 Dec 2026 23:44:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946246;
-	bh=ixlHdrhMHv2bXWWhWhUrPMi4+PNwsP9iFzAnw4n6qsw=;
+	d=linux-foundation.org; s=korg; t=1796946248;
+	bh=QQg079KcNTeaJR0ve0gEumy5T6MttQ5RIPUTcEYOu5A=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1BuZsKDVO/xQulnRdtwWpVm0YoJOM5TqDp85T9L3xAstWL9+y/D25TUPgAjlvVTUU
-	 sJzLXbPFwloKqjPE4ncfNQ92nbp9OvCXgPawxkkt4NpWfcrsIM9kK3D64AYwc8XcRw
-	 RGJhfBNOq1EhxBiOaaN9qxMpgrmNhQUfgyP8zcQc=
-Date: Thu, 10 Dec 2026 15:44:06 -0800
-To: mm-commits@vger.kernel.org,ynorov@nvidia.com,vkoskiv@gmail.com,
-	edumazet@kernel.org,mfo@igalia.com,akpm@linux-foundation.org
+	b=uqyxj6jPqocT3aFBg8dPz2n7jutsWbJfn9pfKqmYbxCnaWE8T+dLaKUQKJvDqtFpN
+	 Dyozp3hQGpLthFdpMi2E+MenCyu7KBXTkBbOZFSXSYXA8VlGSXDsdOt8W+Y1dtX3mt
+	 cVTn5IZ92QX7ibw0QAAXwZym64wHWArVqGItptyM=
+Date: Thu, 10 Dec 2026 15:44:07 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,minchan@kernel.org,
+	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <c12aa3cbb154dde7dfc1cfe8c1b9e019@igalia.com>
-References: <c12aa3cbb154dde7dfc1cfe8c1b9e019@igalia.com>
-Subject: [merged mm-nonmm-stable] scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.patch removed from -mm tree
-Message-Id: <20261210234406.AA3101F00A04@smtp.kernel.org>
+In-Reply-To: <20261127031658.2049871-1-senozhatsky@chromium.org>
+References: <20261127031658.2049871-1-senozhatsky@chromium.org>
+Subject: [merged mm-nonmm-stable] maintainers-add-mm-and-block-lists-to-zram-entry.patch removed from -mm tree
+Message-Id: <20261210234407.D7DBF1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,53 +55,60 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2
+     Subject: MAINTAINERS: add mm and block lists to zram entry
 has been removed from the -mm tree.  Its filename was
-     scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2.patch
+     maintainers-add-mm-and-block-lists-to-zram-entry.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Mauricio Faria de Oliveira <mfo@igalia.com>
-Subject: scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2
-Date: Fri, 27 Nov 2026 11:33:52 -0300
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: MAINTAINERS: add mm and block lists to zram entry
+Date: Fri, 27 Nov 2026 12:16:38 +0900
 
-further help tweaks
+Route zram patches via linux-mm and linux-block lists, rather than through
+the generic linux-kernel.
 
-Link: https://patch.msgid.link/c12aa3cbb154dde7dfc1cfe8c1b9e019@igalia.com
-Signed-off-by: Mauricio Faria de Oliveira <mfo@igalia.com>
+While at it, fix a DRVIER typo.
+
+Link: https://patch.msgid.link/20261127031658.2049871-1-senozhatsky@chromium.org
+Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Yury Norov <ynorov@nvidia.com>
-Cc: Valtteri Koskivuori <vkoskiv@gmail.com>
-Cc: Eric Dumazet <edumazet@kernel.org>
+Acked-by: SJ Park <sj@kernel.org>
+Cc: Minchan Kim <minchan@kernel.org>
 
- scripts/bloat-o-meter |    9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ MAINTAINERS |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/scripts/bloat-o-meter~scripts-bloat-o-meter-describe-output-fields-in-help-text-fix-2
-+++ a/scripts/bloat-o-meter
-@@ -25,13 +25,12 @@ fields:
+--- a/MAINTAINERS~maintainers-add-mm-and-block-lists-to-zram-entry
++++ a/MAINTAINERS
+@@ -30936,10 +30936,11 @@ Q:	https://patchwork.linuxtv.org/project
+ F:	Documentation/driver-api/media/drivers/zoran.rst
+ F:	drivers/media/pci/zoran/
  
-   Symbol lines: symbol name, old size, new size, and size delta;
-                 '-' means symbol added/removed;
--                '0' delta symbols not included.
-+                '0' delta symbols (same size in both files) not included.
- 
--  Before:       size of all symbols in old file.
--  After:        size of all symbols in new file.
-+  Before:       size of symbols in old file.
-+  After:        size of symbols in new file.
-   chg:          percent change.
--
--  Symbols in both files with the same size are only counted in Before/After/chg.
-+                '0' delta symbols (same size in both files) are included.
- """
- 
- parser = argparse.ArgumentParser(description=description, formatter_class=RawTextHelpFormatter)
+-ZRAM COMPRESSED RAM BLOCK DEVICE DRVIER
++ZRAM COMPRESSED RAM BLOCK DEVICE DRIVER
+ M:	Minchan Kim <minchan@kernel.org>
+ M:	Sergey Senozhatsky <senozhatsky@chromium.org>
+-L:	linux-kernel@vger.kernel.org
++L:	linux-mm@kvack.org
++L:	linux-block@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/ABI/testing/sysfs-block-zram
+ F:	Documentation/ABI/testing/sysfs-class-zram
 _
 
-Patches currently in -mm which might be from mfo@igalia.com are
+Patches currently in -mm which might be from senozhatsky@chromium.org are
 
-mm-page_owner-document-shell-usage-of-page_owner-filters.patch
+zram-do-not-modify-cont-sysfs-store-buffers.patch
+zram-avoid-rollback-uaf-in-zcomp_cpu_up_prepare.patch
+zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare.patch
+zram-allocate-comp-only-if-it-is-supported.patch
+zram-validate-level-before-allocation-in-zstd_setup_params.patch
+zram-defer-wb_ctl-allocation-in-writeback_store.patch
+zram-remove-out-label-in-recompress_store.patch
+zram-create-debugfs-dir-after-register_blkdev-in-zram_init.patch
+zram-respect-80-cols-limit-in-zram_meta_alloc.patch
+zram-rename-mark_idle-to-mark_slots_idle.patch
 
