@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946207;
-	b=xN78St9iEhs8YMUGidaGEFqrtZdQ6UzVYls7gG0iMT85YHvg5t3vHGw4g4yKu4hxg+/F
-	 qrOd41dd58cJs7Uep3PvXVkCarDIPdpTCyw7XWpMx/dR920OUL1VzYfTez/RcJYm9R+rO
-	 qr6BaQK90nqaqO74OXnSPPP9Y/JclGbWSvr9lsvaknMLioFhzadI4oVBV+ExUuiibkJ6z
-	 QeU6fZ4ztz7Ljq0/CsDixbtet4cRumHj7Hr/UUxi3CQ32cZzqKi+1vRsZD+UiYzuwmQDp
-	 cCYX9eMNy5FaqAsABYq7yN80bi0+C92LNuom+kaHCfc/5NUAI3XCjkBLTHovFvyZxIw==
+	t=1796946209;
+	b=a1J1S1kPQH01kiuX8+CpomC4no1SPBuudNZTVgD0jwcf+JGIJGhQKesIHAFYdLM6Wu6y
+	 xOlDIjnu5OY47rbTyekxoiBB2Rm9jkm6DTXx57/amQ8Zn6YKV29vpkql2QEi9ArGOhUht
+	 KQ69ITkUHVZWffjG3Qoiv8Fimjkby9SButj6Dxz2H4HjG44qGIutlux+6uappfxEVrm10
+	 zOKosY43NNNIXghVdp6a2QxY3u7/W6T7+Wj42isdo8ad/ilhzHM+K+1l4e1jsny1DvL4w
+	 nLzRQ+GZohyJ3BRES0hynZpSUpwJr/299P3RujBCbDZpIMMiNGSja8jBidfRT94htmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946209;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=i0dky0n74PvfzzPZg9cS+PuZ8aO6aBr3uV15/vDa1UM=;
-	b=3Ig+lvSO+ByUMQnK6VZdBo4hEAf4HexKwihQo5FmSvsISWj/UlDdlaqutp8tTpZpTlKR
-	 wZLxHrPhPekr8W7ZsNq9sW4NkOVRO9QTL+ZvJz9RFMHVz071rwi3+mwpf88s9gXzyjbUe
-	 x2BhSXqRo1S0AfTYP9TIP71XI0AfeOawEcyZ4kMFUzSPL08n1aXs4s8raL+vOCUG1vVw5
-	 FIcU9HPCvNGYhMC0P78ZvdYp6HVy8qlASk8PEFjn0IdwaikbeYM2DshDEIUpwaP07CZib
-	 yGCI+cV0uSTc3SUBHzBz1igqILBmQ46BnupybKLsdzgXop9OwsE4g6AqCwMvXP2UZFQ==
+	bh=fHObLagI0/ZDG/dtD445jjHThO/7/9Pszyst2mJmBtQ=;
+	b=fJhNWAcfHfBn8R1t7BoXcP9lSkFRht+Oz3m+jeTy+9xMKK8pcV8vpf2BauZUkk6jkyVn
+	 PGgc+cbmXcgwqRfZkPZl0t+e7ZBHdjH02wv/PAD5YsYoEMBIoD2fCtxtIRl/nPtsgCp12
+	 ujx0/TNkpLsXVe2J9GUg4hMuFHFpOamSIZQtH7WhWdlqGiyB6ERmBwY+kof98K9WITcCS
+	 dqvyjMoGBAns6OOUXQ7h4QRDrhReEwwE9ERt5Nv6lEH0D+eGCQ6d3qd6XShFrFRqGVuwd
+	 4CyjAYwOgh9WM8xozWR92XQJurRQtq7EitCjl9A4SwWVOMxwBQLntPlbQjU1LfVlL1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tPCPLvMy;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="uphy/5fr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D2A606A339
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0156606A327
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tPCPLvMy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807081F0092B;
-	Thu, 10 Dec 2026 23:43:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uphy/5fr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAA0F1F0092B;
+	Thu, 10 Dec 2026 23:43:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946207;
-	bh=i0dky0n74PvfzzPZg9cS+PuZ8aO6aBr3uV15/vDa1UM=;
+	d=linux-foundation.org; s=korg; t=1796946208;
+	bh=fHObLagI0/ZDG/dtD445jjHThO/7/9Pszyst2mJmBtQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=tPCPLvMyj5+kmd7e+Mc4lS/f2Qt1Ha8pcIt/2ibwGETiGjgkkLfXSHqJaQNxhV0N/
-	 v6y+6P4E7AsXSY/T1tGpevGfHcKeIcu4kHXJ8Kz+hQENeaNiaSlSahTRJK8LK2ybhx
-	 6DaalZ9fkbvYROo/WrOaqXRQigm6yM7As/eThITs=
-Date: Thu, 10 Dec 2026 15:43:27 -0800
-To: mm-commits@vger.kernel.org,dmonakhov@openvz.org,axboe@kernel.dk,
-	akinobu.mita@gmail.com,ekffu200098@gmail.com,akpm@linux-foundation.org
+	b=uphy/5frYZ1O2C6dZv+x8xnzUXaXRFEK9iLZx93fwOoUels7pyYsOdrBkaS3l1/f6
+	 heV3HJ7LCuu+JeHZN6xeB328x+yF4GDWjpdDvBmdamN27gJ8c9dRABPJvjONCb675a
+	 OUQtLwwZhuKJ/em1aeJdYhqvUUPElDhU610BO+ms=
+Date: Thu, 10 Dec 2026 15:43:28 -0800
+To: mm-commits@vger.kernel.org,thecharlesjenkins@gmail.com,shuah@kernel.org,
+	oleg@redhat.com,legion@kernel.org,ldv@strace.io,evgsyr@gmail.com,
+	bradley.morgan@linux.dev,renzo@cs.unibo.it,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261116161613.3663822-1-ekffu200098@gmail.com>
-References: <20261116161613.3663822-1-ekffu200098@gmail.com>
-Subject: [merged mm-nonmm-stable] fault-inject-fix-wrong-unit-of-verbose_ratelimit_interval_ms.patch removed from -mm tree
-Message-Id: <20261210234327.807081F0092B@smtp.kernel.org>
+In-Reply-To: <20261116134050.505355-2-renzo@cs.unibo.it>
+References: <20261116134050.505355-2-renzo@cs.unibo.it>
+Subject: [merged mm-nonmm-stable] ptrace-reject-out-of-range-error-values-in-ptrace_set_syscall_info.patch removed from -mm tree
+Message-Id: <20261210234328.AAA0F1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,133 +56,73 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: fault-inject: fix wrong unit of verbose_ratelimit_interval_ms
+     Subject: ptrace: reject out of range error values in PTRACE_SET_SYSCALL_INFO
 has been removed from the -mm tree.  Its filename was
-     fault-inject-fix-wrong-unit-of-verbose_ratelimit_interval_ms.patch
+     ptrace-reject-out-of-range-error-values-in-ptrace_set_syscall_info.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-Subject: fault-inject: fix wrong unit of verbose_ratelimit_interval_ms
-Date: Tue, 17 Nov 2026 01:16:12 +0900
+From: Renzo Davoli <renzo@cs.unibo.it>
+Subject: ptrace: reject out of range error values in PTRACE_SET_SYSCALL_INFO
+Date: Mon, 16 Nov 2026 14:40:45 +0100
 
-The interval of ratelimit_state is in jiffies.  But
-verbose_ratelimit_interval_ms is read and written without converting the
-interval, so the value is in milliseconds only if HZ is 1000.
+Patch series "ptrace: reject out of range error values in
+PTRACE_SET_SYSCALL_INFO", v4.
 
-If HZ is 250, writing 1000 sets the interval to 4 seconds.
+With is_error set, PTRACE_SET_SYSCALL_INFO passes info.exit.rval to
+syscall_set_return_value() as an "int" error without checking it: a
+positive value, or on 64-bit one outside the "int" range, turns the
+error into a success or is truncated.
 
-So use jiffies_to_msecs() and msecs_to_jiffies() when reading and writing.
-Also clamp values which are too large for the interval.
+Patch 1 rejects with -ERANGE any error value outside [-MAX_ERRNO, -1].
+Patch 2 adds a test case for this to the set_syscall_info selftest.
 
-Link: https://patch.msgid.link/20261116161613.3663822-1-ekffu200098@gmail.com
-Fixes: 6adc4a22f20b ("fault-inject: add ratelimit option")
-Fixes: 4668c7a2940d ("fault-inject: allow configuration via configfs")
-Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+This series is independent of the PTRACE_SET_SYSCALL_INFO seccomp skip
+and SET_IP series: they apply on top of each other in either order.
+
+
+This patch (of 2):
+
+With is_error set, PTRACE_SET_SYSCALL_INFO passes info.exit.rval to
+syscall_set_return_value() as an "int" error without checking it: a
+positive value, or on 64-bit one outside the "int" range, turns the error
+into a success or is truncated.
+
+Reject with -ERANGE any error value outside [-MAX_ERRNO, -1].
+
+Link: https://lore.kernel.org/20261116134050.505355-1-renzo@cs.unibo.it
+Link: https://patch.msgid.link/20261116134050.505355-2-renzo@cs.unibo.it
+Fixes: 26bb32768fe6 ("ptrace: introduce PTRACE_SET_SYSCALL_INFO request")
+Signed-off-by: Renzo Davoli <renzo@cs.unibo.it>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Akinobu Mita <akinobu.mita@gmail.com>
-Cc: Dmitry Monakhov <dmonakhov@openvz.org>
-Cc: Jens Axboe <axboe@kernel.dk>
+Reviewed-by: Dmitry V. Levin <ldv@strace.io>
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Cc: Alexey Gladkov <legion@kernel.org>
+Cc: Eugene Syromyatnikov <evgsyr@gmail.com>
+Cc: Charlie Jenkins <thecharlesjenkins@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>
 
- lib/fault-inject.c |   58 ++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 54 insertions(+), 4 deletions(-)
+ kernel/ptrace.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/lib/fault-inject.c~fault-inject-fix-wrong-unit-of-verbose_ratelimit_interval_ms
-+++ a/lib/fault-inject.c
-@@ -199,6 +199,8 @@ bool should_fail(struct fault_attr *attr
- }
- EXPORT_SYMBOL_GPL(should_fail);
+--- a/kernel/ptrace.c~ptrace-reject-out-of-range-error-values-in-ptrace_set_syscall_info
++++ a/kernel/ptrace.c
+@@ -1111,6 +1111,10 @@ ptrace_set_syscall_info_exit(struct task
+ 	if (rval != info->exit.rval)
+ 		return -ERANGE;
  
-+#define FAULT_RATELIMIT_INTERVAL_MAX_MS	(INT_MAX / DIV_ROUND_UP(HZ, MSEC_PER_SEC))
++	/* An error must be a negative errno value. */
++	if (info->exit.is_error && !IS_ERR_VALUE(rval))
++		return -ERANGE;
 +
- #ifdef CONFIG_FAULT_INJECTION_DEBUG_FS
- 
- static int debugfs_ul_set(void *data, u64 val)
-@@ -221,6 +223,29 @@ static void debugfs_create_ul(const char
- 	debugfs_create_file(name, mode, parent, value, &fops_ul);
- }
- 
-+static int debugfs_ratelimit_interval_set(void *data, u64 val)
-+{
-+	val = min_t(u64, val, FAULT_RATELIMIT_INTERVAL_MAX_MS);
-+	*(int *)data = msecs_to_jiffies(val);
-+
-+	return 0;
-+}
-+
-+static int debugfs_ratelimit_interval_get(void *data, u64 *val)
-+{
-+	*val = jiffies_to_msecs(*(int *)data);
-+	return 0;
-+}
-+
-+DEFINE_SIMPLE_ATTRIBUTE(fops_ratelimit_interval, debugfs_ratelimit_interval_get,
-+			debugfs_ratelimit_interval_set, "%llu\n");
-+
-+static void debugfs_create_ratelimit_interval(const char *name, umode_t mode,
-+					      struct dentry *parent, int *value)
-+{
-+	debugfs_create_file(name, mode, parent, value, &fops_ratelimit_interval);
-+}
-+
- #ifdef CONFIG_FAULT_INJECTION_STACKTRACE_FILTER
- 
- static int debugfs_stacktrace_depth_set(void *data, u64 val)
-@@ -260,8 +285,8 @@ struct dentry *fault_create_debugfs_attr
- 	debugfs_create_atomic_t("times", mode, dir, &attr->times);
- 	debugfs_create_atomic_t("space", mode, dir, &attr->space);
- 	debugfs_create_ul("verbose", mode, dir, &attr->verbose);
--	debugfs_create_u32("verbose_ratelimit_interval_ms", mode, dir,
--			   &attr->ratelimit_state.interval);
-+	debugfs_create_ratelimit_interval("verbose_ratelimit_interval_ms", mode,
-+					  dir, &attr->ratelimit_state.interval);
- 	debugfs_create_u32("verbose_ratelimit_burst", mode, dir,
- 			   &attr->ratelimit_state.burst);
- 	debugfs_create_bool("task-filter", mode, dir, &attr->task_filter);
-@@ -394,12 +419,37 @@ FAULT_CONFIGFS_ATTR(interval, ulong);
- FAULT_CONFIGFS_ATTR(times, atomic_t);
- FAULT_CONFIGFS_ATTR(space, atomic_t);
- FAULT_CONFIGFS_ATTR(verbose, ulong);
--FAULT_CONFIGFS_ATTR_NAMED(ratelimit_interval, "verbose_ratelimit_interval_ms",
--		ratelimit_state.interval, uint);
- FAULT_CONFIGFS_ATTR_NAMED(ratelimit_burst, "verbose_ratelimit_burst",
- 		ratelimit_state.burst, uint);
- FAULT_CONFIGFS_ATTR_NAMED(task_filter, "task-filter", task_filter, bool);
- 
-+static ssize_t fault_ratelimit_interval_show(struct config_item *item, char *page)
-+{
-+	struct fault_config *config = to_fault_config(item);
-+	unsigned int msecs = jiffies_to_msecs(config->attr.ratelimit_state.interval);
-+
-+	return fault_uint_attr_show(msecs, page);
-+}
-+
-+static ssize_t fault_ratelimit_interval_store(struct config_item *item, const char *page,
-+		size_t count)
-+{
-+	struct fault_config *config = to_fault_config(item);
-+	unsigned int msecs;
-+	int result;
-+
-+	result = kstrtouint(page, 0, &msecs);
-+	if (result < 0)
-+		return result;
-+
-+	msecs = min_t(unsigned int, msecs, FAULT_RATELIMIT_INTERVAL_MAX_MS);
-+	config->attr.ratelimit_state.interval = msecs_to_jiffies(msecs);
-+
-+	return count;
-+}
-+
-+CONFIGFS_ATTR_NAMED(fault_, ratelimit_interval, "verbose_ratelimit_interval_ms");
-+
- #ifdef CONFIG_FAULT_INJECTION_STACKTRACE_FILTER
- 
- static ssize_t fault_stacktrace_depth_show(struct config_item *item, char *page)
+ 	if (info->exit.is_error)
+ 		syscall_set_return_value(child, regs, rval, 0);
+ 	else
 _
 
-Patches currently in -mm which might be from ekffu200098@gmail.com are
+Patches currently in -mm which might be from renzo@cs.unibo.it are
 
 
