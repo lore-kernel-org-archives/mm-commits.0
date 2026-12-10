@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942462;
-	b=eHWh6WNipfiBlKE1YVsiHamA9H1uxbul8sg+9egP1rT/H7Dcoxw6A7TvwkegVmldxzc/
-	 WngGskm4lBzezObC75Hi60e3aIdzWS5utqbs6TAj/bIfJOstZbbDWME6Roz1xLq4gyPOo
-	 TdddhObxveLk3aVelaUC6xiIySM7+lmdz3I9wtD1Bnl652ePibsce9WzbKR0LyeVd+QDJ
-	 fX0DttI6PU9pW1rYjZaVqJF1tLjDGRrKVydljbFduVEJCJjo2pBvXkmQT9AALxoXq3CZ3
-	 Vs7gqx2L8hmHRhxRbRSF8WP2zLPsOk2dAsUy59RrEdJlqbYhp+cuJx6thEqA2GAIa3Q==
+	t=1796942463;
+	b=kemmLH/aT092K0VWj7UZoiXMWk2GiwVzEy5Z6QCDmJ92/rMFcWUFkPjRPIUBWIONGJsh
+	 jsp/jOyrCWfQQL1SCu5wpuN10z1WqM4CzKPe+OgpPgcPS3h5XwfBkMGE7ILiJ4148FRYK
+	 qdVR4uM0vZvzHug8G3U0I992Hp09KVcEmPQF9UGFDYLDkVRYopoW5T4Oqym9dDXzGYUdq
+	 H/EBpLQX6RYQfEK26ysqP8yuzTR7vc0Ig1jdZOD/UE94ewiuItvG1RJYjN/Bw3TpgELSR
+	 fUHUxHx4/Dud8HORXiXvVOvDVFGqlT50QIoL4yE0Zi8tkJsFz3NmB4KlFxZ0WKjX+jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942463;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=11Y4Kn3vgGT2pwpzpaaqzdfFVYq94LyRKI7Dk61Cm84=;
-	b=ZjWBwH/p8etxAbLpsbisiN4UOAnhnLkTZNM4m9JIXdrQZeU4mFZPpkAsPmw0TsG6cd9k
-	 WkbIMI1nU3gyP11ye9NG690Ip4Bxy2y7VSMi2PPzCGdzEUmQzQU3MXNwoG7BgEHBf43T7
-	 bl5ZVlQu5Jm47pWus1/ftYTOanqlWe8Lxwk+vyvShafFFN3MGqUVebhmjFGG+x3iFsea8
-	 Ct4mkIzTW3J6Fi1kyRDD+Re7M+mrFFxLnvNnMeHmMTUBUT/oxGF0NYbbczZgF/4uw/uo4
-	 nYVAtLPlVx1O7PWUR6DhLPSxET0jQQnTXEmH/OjOXYUqNXjbrnlo0sAgihHYaCp/D7A==
+	bh=X75xM6cvqLLn1z44GCo/WcLVactQ0q7de2WaBHAoGjI=;
+	b=YJGkZqJrcegSbxa7z764CSe3fm5X5wbdgHbOgi/XLTlqPg8u1A1GmLP/L7nmKVJueYfO
+	 XOjJQvQhrcMhQrowYT39eWSEnyvjsnkDdXMTkPS4VBZz6Zl5q7hEiIBuJUnq6pC/U7iqv
+	 NEzAu6Fi6CdhiQVDG98CG5kbhYyfTLZ28CHGEVqN0NPWPYEIXNbpiMzyPuai5gEKhaYyw
+	 S0hVk0oAhSC+9d1y3lvCw45uxayFcW5OIdJobXAJMoRrkhsVrkpLdk8TqR4XsgHV8N4kx
+	 /5SV3daJzj2hNRjbJ3hsj5tFKbdyzyQvr2IaArFzSrbVtahK47GsaUc+W5q8BLplPQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZmrCiTAN;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iozaiKJm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73521606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DDF0606A325
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZmrCiTAN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C0171F0092B;
-	Thu, 10 Dec 2026 22:41:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iozaiKJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66E221F0092B;
+	Thu, 10 Dec 2026 22:41:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942462;
-	bh=11Y4Kn3vgGT2pwpzpaaqzdfFVYq94LyRKI7Dk61Cm84=;
+	d=linux-foundation.org; s=korg; t=1796942463;
+	bh=X75xM6cvqLLn1z44GCo/WcLVactQ0q7de2WaBHAoGjI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ZmrCiTANQyumVBxOEJacbXiiexbmMXSh9QeKu7c1TjpyEPzZ6YkLUewn/uYFLT971
-	 gsc9QjtHrK8CXNcw+6w1m8QrMiO8XTYltCdm/6T32sZ+uKk1FhfK7snIJZpRd7K0Da
-	 K64UocYJrogyYg2OGrK6WM8a6Ra4iuxdXO85S6g8=
-Date: Thu, 10 Dec 2026 14:41:01 -0800
+	b=iozaiKJmiikpt8bSiePsg9v0xQP2NwmD7/3ZsI4jxhIC20Z4hS5GgqDGlaovaxEQr
+	 elhcgueq8ETQonfL7VWhomu+UcWWjcPXvuMcaznWoE6U6kdDhmXdpPXv3rvhO1XNZm
+	 0lywrS01/85elXwsi64QjHPdpnDXiGRqIX5hTaYY=
+Date: Thu, 10 Dec 2026 14:41:03 -0800
 To: mm-commits@vger.kernel.org,yosry@kernel.org,nphamcs@gmail.com,
 	minchan@kernel.org,hongfengchen@xiaomi.com,chenhongfeng0212@gmail.com,
 	bgeffon@google.com,baohua@kernel.org,senozhatsky@chromium.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261123054746.2579253-2-senozhatsky@chromium.org>
-References: <20261123054746.2579253-2-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zsmalloc-free-a-zspages-pages-in-one-batch.patch removed from -mm tree
-Message-Id: <20261210224102.3C0171F0092B@smtp.kernel.org>
+In-Reply-To: <20261206052927.2499698-1-senozhatsky@chromium.org>
+References: <20261206052927.2499698-1-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-keep-the-hot-statistics-per-cpu.patch removed from -mm tree
+Message-Id: <20261210224103.66E221F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,150 +57,361 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zsmalloc: free a zspage's pages in one batch
+     Subject: zram: keep the hot statistics per CPU
 has been removed from the -mm tree.  Its filename was
-     zsmalloc-free-a-zspages-pages-in-one-batch.patch
+     zram-keep-the-hot-statistics-per-cpu.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zsmalloc: free a zspage's pages in one batch
-Date: Mon, 23 Nov 2026 14:47:36 +0900
+Subject: zram: keep the hot statistics per CPU
+Date: Sun,  6 Dec 2026 14:29:06 +0900
 
-Patch series "zram: zsmalloc: speed up zspage free path", v3.
-
-This is a followup on deferred zs_free() discussion [1].  We cannot do
-deferred zs_free(), at least not on the zsmalloc side, due to the fact
-that object handle is now stored in-place on the client side (zswap/zram
-entry).  There is still a possibility for a speed up tho.  One is batching
-of zspage's pages free.  The other one is moving zram stats into per-CPU
-area (as was suggested by Hongfeng Chen), which reduces cache lines
-bouncing in zram slot-free notification path.
-
-
-This patch (of 2):
-
-__free_frozen_pages() and dec_zone_page_state() take about 22% of the
-profile [2].
-
-Collect the pages of a multi-page zspage in a folio_batch and free
-them with folios_put(), which takes the pcp lock once per run of
-same-zone pages, and update NR_ZSPAGES once per such run as well
-A zspage never has more pages than a folio_batch holds.
-
-Single-page zspages, incompressible or power of 2 size classes, use
-the current inline path.  There is nothing to batch there, and
-folio_batch is not free, hence the batch path lives in its own
-noinline function.
+When several processes free swapped out memory at the same time, e.g.  on
+munmap() or exit, all CPUs update pages_stored, compr_data_size,
+same_pages, huge_pages, huge_pages_since and notify_free stats, so the
+cachelines bounce a lot [1].  Keep the six counters per CPU instead, as
+s64 + u64_stats_sync updated with preemption disabled.
 
 munmap() test:
-                    next-20261119      v7.4-rc3
-  256 MiB           -2.0% .. -4.1%     -4.4%
-  1 GiB             -2.8% .. -4.4%     -3.8%
+                  before     after
+  4 x 256 MiB     18.69 ms   14.12 ms   (-24%)
+  8 x 128 MiB     14.82 ms   10.09 ms   (-32%)
 
-Link: https://lore.kernel.org/20261123054746.2579253-1-senozhatsky@chromium.org
-Link: https://patch.msgid.link/20261123054746.2579253-2-senozhatsky@chromium.org
-Link: https://lore.kernel.org/all/20261016120927.3191690-1-hongfengchen@xiaomi.com/ [1]
-Link: https://lore.kernel.org/20261109105957.2577351-1-chenhongfeng0212@gmail.com [2]
+Link: https://patch.msgid.link/20261206052927.2499698-1-senozhatsky@chromium.org
+Link: https://lore.kernel.org/20261123054746.2579253-3-senozhatsky@chromium.org
+Link: https://lore.kernel.org/20261017031542.3504947-1-hongfengchen@xiaomi.com [1]
+Signed-off-by: Hongfeng Chen <hongfengchen@xiaomi.com>
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Hongfeng Chen <hongfengchen@xiaomi.com>
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-Cc: Yosry Ahmed <yosry@kernel.org>
-Cc: Brian Geffon <bgeffon@google.com>
+Co-developed-by: Hongfeng Chen <hongfengchen@xiaomi.com>
+Reviewed-by: Barry Song <baohua@kernel.org>
 Cc: Minchan Kim <minchan@kernel.org>
+Cc: Brian Geffon <bgeffon@google.com>
 Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>
-Cc: Barry Song <baohua@kernel.org>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Yosry Ahmed <yosry@kernel.org>
 
- mm/zsmalloc.c |   52 ++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 46 insertions(+), 6 deletions(-)
+ drivers/block/zram/zram_drv.c |  116 ++++++++++++++++++++++++--------
+ drivers/block/zram/zram_drv.h |   27 +++++--
+ 2 files changed, 110 insertions(+), 33 deletions(-)
 
---- a/mm/zsmalloc.c~zsmalloc-free-a-zspages-pages-in-one-batch
-+++ a/mm/zsmalloc.c
-@@ -43,6 +43,7 @@
- #include <linux/debugfs.h>
- #include <linux/zsmalloc.h>
- #include <linux/fs.h>
-+#include <linux/folio_batch.h>
- #include <linux/workqueue.h>
- #include "zpdesc.h"
- 
-@@ -844,6 +845,44 @@ unlock:
+--- a/drivers/block/zram/zram_drv.c~zram-keep-the-hot-statistics-per-cpu
++++ a/drivers/block/zram/zram_drv.c
+@@ -101,6 +101,47 @@ static void slot_unlock(struct zram *zra
+ 	clear_and_wake_up_bit(ZRAM_ENTRY_LOCK_BIT, lock);
  }
  
- /*
-+ * Free the pages of a multi-page zspage in one go, see folios_put().
-+ * Not inlined, so that the folio_batch is only set up (and, with
-+ * CONFIG_INIT_STACK_ALL_ZERO, zero-filled) when there is something
-+ * to batch.
-+ */
-+static noinline void free_page_chain(struct zpdesc *zpdesc)
++static void zram_stat_add(struct zram *zram, enum zram_pcpu_stat item,
++			  s64 amount)
 +{
-+	struct zone *zone = zpdesc_zone(zpdesc);
-+	struct folio_batch fbatch;
-+	int nr = 0;
++	struct zram_pcpu_stats *stats = get_cpu_ptr(zram->pcpu_stats);
 +
-+	static_assert(ZS_MAX_PAGES_PER_ZSPAGE <= FOLIO_BATCH_SIZE);
-+
-+	folio_batch_init(&fbatch);
-+	do {
-+		struct zpdesc *next = get_next_zpdesc(zpdesc);
-+
-+		VM_BUG_ON_PAGE(!zpdesc_is_locked(zpdesc), zpdesc_page(zpdesc));
-+		reset_zpdesc(zpdesc);
-+		zpdesc_unlock(zpdesc);
-+
-+		/* NR_ZSPAGES is per zone: one update per same-zone run */
-+		if (unlikely(zpdesc_zone(zpdesc) != zone)) {
-+			mod_zone_page_state(zone, NR_ZSPAGES, -nr);
-+			zone = zpdesc_zone(zpdesc);
-+			nr = 0;
-+		}
-+		nr++;
-+
-+		folio_batch_add(&fbatch, zpdesc_folio(zpdesc));
-+		zpdesc = next;
-+	} while (zpdesc);
-+
-+	mod_zone_page_state(zone, NR_ZSPAGES, -nr);
-+	folios_put(&fbatch);
++	u64_stats_update_begin(&stats->syncp);
++	WRITE_ONCE(stats->stat[item], stats->stat[item] + amount);
++	u64_stats_update_end(&stats->syncp);
++	put_cpu_ptr(zram->pcpu_stats);
 +}
 +
-+/*
-  * Three free helpers, kept apart here:
-  *
-  * __free_zspage_lockless(): bare core; walks zpdescs and returns pages
-@@ -861,21 +900,22 @@ unlock:
-  */
- static inline void __free_zspage_lockless(struct zspage *zspage)
- {
--	struct zpdesc *zpdesc, *next;
-+	struct zpdesc *zpdesc;
- 
- 	VM_BUG_ON(get_zspage_inuse(zspage));
- 	VM_BUG_ON(zspage->fullness != ZS_INUSE_RATIO_0);
- 
--	next = zpdesc = get_first_zpdesc(zspage);
--	do {
-+	zpdesc = get_first_zpdesc(zspage);
-+	if (get_next_zpdesc(zpdesc)) {
-+		free_page_chain(zpdesc);
-+	} else {
-+		/* Single-page zspage, e.g. a huge object: nothing to batch */
- 		VM_BUG_ON_PAGE(!zpdesc_is_locked(zpdesc), zpdesc_page(zpdesc));
--		next = get_next_zpdesc(zpdesc);
- 		reset_zpdesc(zpdesc);
- 		zpdesc_unlock(zpdesc);
- 		zpdesc_dec_zone_page_state(zpdesc);
- 		zpdesc_put(zpdesc);
--		zpdesc = next;
--	} while (zpdesc != NULL);
++static void zram_stat_sub(struct zram *zram, enum zram_pcpu_stat item,
++			  s64 amount)
++{
++	struct zram_pcpu_stats *stats = get_cpu_ptr(zram->pcpu_stats);
++
++	u64_stats_update_begin(&stats->syncp);
++	WRITE_ONCE(stats->stat[item], stats->stat[item] - amount);
++	u64_stats_update_end(&stats->syncp);
++	put_cpu_ptr(zram->pcpu_stats);
++}
++
++static u64 zram_stat_read(struct zram *zram, enum zram_pcpu_stat item)
++{
++	struct zram_pcpu_stats *stats;
++	unsigned int start;
++	s64 val, sum = 0;
++	int cpu;
++
++	for_each_possible_cpu(cpu) {
++		stats = per_cpu_ptr(zram->pcpu_stats, cpu);
++		do {
++			start = u64_stats_fetch_begin(&stats->syncp);
++			val = READ_ONCE(stats->stat[item]);
++		} while (u64_stats_fetch_retry(&stats->syncp, start));
++		sum += val;
 +	}
++
++	return sum < 0 ? 0 : sum;
++}
++
+ static inline bool init_done(struct zram *zram)
+ {
+ 	return zram->disksize;
+@@ -950,8 +991,9 @@ static int zram_writeback_complete(struc
  
- 	cache_free_zspage(zspage);
+ 	clear_slot_flag(zram, index, ZRAM_IDLE);
+ 	if (test_slot_flag(zram, index, ZRAM_HUGE))
+-		atomic64_dec(&zram->stats.huge_pages);
+-	atomic64_sub(get_slot_size(zram, index), &zram->stats.compr_data_size);
++		zram_stat_sub(zram, ZRAM_STAT_HUGE_PAGES, 1);
++	zram_stat_sub(zram, ZRAM_STAT_COMPR_DATA_SIZE,
++		      get_slot_size(zram, index));
+ 	zs_free(zram->mem_pool, &zram->table[index].handle);
+ 	zram->table[index].blk_idx = req->blk_idx;
+ 	set_slot_flag(zram, index, ZRAM_WB);
+@@ -1933,7 +1975,7 @@ static ssize_t io_stat_show(struct devic
+ 			"%8llu %8llu 0 %8llu\n",
+ 			(u64)atomic64_read(&zram->stats.failed_reads),
+ 			(u64)atomic64_read(&zram->stats.failed_writes),
+-			(u64)atomic64_read(&zram->stats.notify_free));
++			zram_stat_read(zram, ZRAM_STAT_NOTIFY_FREE));
+ 
+ 	return ret;
  }
+@@ -1955,20 +1997,20 @@ static ssize_t mm_stat_show(struct devic
+ 		zs_pool_stats(zram->mem_pool, &pool_stats);
+ 	}
+ 
+-	orig_size = atomic64_read(&zram->stats.pages_stored);
++	orig_size = zram_stat_read(zram, ZRAM_STAT_PAGES_STORED);
+ 	max_used = atomic_long_read(&zram->stats.max_used_pages);
+ 
+ 	ret = sysfs_emit(buf,
+ 			"%8llu %8llu %8llu %8lu %8ld %8llu %8lu %8llu %8llu\n",
+ 			orig_size << PAGE_SHIFT,
+-			(u64)atomic64_read(&zram->stats.compr_data_size),
++			zram_stat_read(zram, ZRAM_STAT_COMPR_DATA_SIZE),
+ 			mem_used << PAGE_SHIFT,
+ 			zram->limit_pages << PAGE_SHIFT,
+ 			max_used << PAGE_SHIFT,
+-			(u64)atomic64_read(&zram->stats.same_pages),
++			zram_stat_read(zram, ZRAM_STAT_SAME_PAGES),
+ 			atomic_long_read(&pool_stats.pages_compacted),
+-			(u64)atomic64_read(&zram->stats.huge_pages),
+-			(u64)atomic64_read(&zram->stats.huge_pages_since));
++			zram_stat_read(zram, ZRAM_STAT_HUGE_PAGES),
++			zram_stat_read(zram, ZRAM_STAT_HUGE_PAGES_SINCE));
+ 
+ 	return ret;
+ }
+@@ -2051,7 +2093,7 @@ static void slot_free(struct zram *zram,
+ 		 * ZRAM_HUGE flag for deferred decompression path.
+ 		 */
+ 		if (!test_slot_flag(zram, index, ZRAM_WB))
+-			atomic64_dec(&zram->stats.huge_pages);
++			zram_stat_sub(zram, ZRAM_STAT_HUGE_PAGES, 1);
+ 		clear_slot_flag(zram, index, ZRAM_HUGE);
+ 	}
+ 
+@@ -2067,7 +2109,7 @@ static void slot_free(struct zram *zram,
+ 	 */
+ 	if (test_slot_flag(zram, index, ZRAM_SAME)) {
+ 		clear_slot_flag(zram, index, ZRAM_SAME);
+-		atomic64_dec(&zram->stats.same_pages);
++		zram_stat_sub(zram, ZRAM_STAT_SAME_PAGES, 1);
+ 		goto out;
+ 	}
+ 
+@@ -2077,10 +2119,10 @@ static void slot_free(struct zram *zram,
+ 
+ 	zs_free(zram->mem_pool, handle);
+ 
+-	atomic64_sub(get_slot_size(zram, index),
+-		     &zram->stats.compr_data_size);
++	zram_stat_sub(zram, ZRAM_STAT_COMPR_DATA_SIZE,
++		      get_slot_size(zram, index));
+ out:
+-	atomic64_dec(&zram->stats.pages_stored);
++	zram_stat_sub(zram, ZRAM_STAT_PAGES_STORED, 1);
+ 	zram->table[index].element = 0;
+ 	set_slot_size(zram, index, 0);
+ }
+@@ -2252,8 +2294,8 @@ static int write_same_filled_page(struct
+ 	mark_slot_accessed(zram, index);
+ 	slot_unlock(zram, index);
+ 
+-	atomic64_inc(&zram->stats.same_pages);
+-	atomic64_inc(&zram->stats.pages_stored);
++	zram_stat_add(zram, ZRAM_STAT_SAME_PAGES, 1);
++	zram_stat_add(zram, ZRAM_STAT_PAGES_STORED, 1);
+ 
+ 	return 0;
+ }
+@@ -2283,10 +2325,10 @@ static int write_incompressible_page(str
+ 	mark_slot_accessed(zram, index);
+ 	slot_unlock(zram, index);
+ 
+-	atomic64_add(PAGE_SIZE, &zram->stats.compr_data_size);
+-	atomic64_inc(&zram->stats.huge_pages);
+-	atomic64_inc(&zram->stats.huge_pages_since);
+-	atomic64_inc(&zram->stats.pages_stored);
++	zram_stat_add(zram, ZRAM_STAT_COMPR_DATA_SIZE, PAGE_SIZE);
++	zram_stat_add(zram, ZRAM_STAT_HUGE_PAGES, 1);
++	zram_stat_add(zram, ZRAM_STAT_HUGE_PAGES_SINCE, 1);
++	zram_stat_add(zram, ZRAM_STAT_PAGES_STORED, 1);
+ 
+ 	return 0;
+ }
+@@ -2346,8 +2388,8 @@ static int zram_write_page(struct zram *
+ 	slot_unlock(zram, index);
+ 
+ 	/* Update stats */
+-	atomic64_inc(&zram->stats.pages_stored);
+-	atomic64_add(comp_len, &zram->stats.compr_data_size);
++	zram_stat_add(zram, ZRAM_STAT_PAGES_STORED, 1);
++	zram_stat_add(zram, ZRAM_STAT_COMPR_DATA_SIZE, comp_len);
+ 
+ 	return ret;
+ }
+@@ -2538,8 +2580,8 @@ static int recompress_slot(struct zram *
+ 	set_slot_size(zram, index, comp_len_new);
+ 	set_slot_comp_priority(zram, index, prio);
+ 
+-	atomic64_add(comp_len_new, &zram->stats.compr_data_size);
+-	atomic64_inc(&zram->stats.pages_stored);
++	zram_stat_add(zram, ZRAM_STAT_COMPR_DATA_SIZE, comp_len_new);
++	zram_stat_add(zram, ZRAM_STAT_PAGES_STORED, 1);
+ 
+ 	return 0;
+ }
+@@ -2717,7 +2759,7 @@ static void zram_bio_discard(struct zram
+ 		slot_lock(zram, index);
+ 		slot_free(zram, index);
+ 		slot_unlock(zram, index);
+-		atomic64_inc(&zram->stats.notify_free);
++		zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, 1);
+ 		index++;
+ 		n -= PAGE_SIZE;
+ 	}
+@@ -2810,7 +2852,7 @@ static void zram_slot_free_notify(struct
+ 
+ 	zram = bdev->bd_disk->private_data;
+ 
+-	atomic64_inc(&zram->stats.notify_free);
++	zram_stat_add(zram, ZRAM_STAT_NOTIFY_FREE, 1);
+ 	if (!slot_trylock(zram, index)) {
+ 		atomic64_inc(&zram->stats.miss_free);
+ 		return;
+@@ -2851,6 +2893,8 @@ static void zram_destroy_comps(struct zr
+ 
+ static void zram_reset_device(struct zram *zram)
+ {
++	int cpu;
++
+ 	guard(rwsem_write)(&zram->dev_lock);
+ 
+ 	zram->limit_pages = 0;
+@@ -2863,6 +2907,12 @@ static void zram_reset_device(struct zra
+ 	zram->disksize = 0;
+ 	zram_destroy_comps(zram);
+ 	memset(&zram->stats, 0, sizeof(zram->stats));
++	for_each_possible_cpu(cpu) {
++		struct zram_pcpu_stats *stats;
++
++		stats = per_cpu_ptr(zram->pcpu_stats, cpu);
++		memset(stats->stat, 0, sizeof(stats->stat));
++	}
+ 	reset_bdev(zram);
+ #ifdef CONFIG_ZRAM_WRITEBACK
+ 	zram->wb_limit_enable = false;
+@@ -3075,15 +3125,24 @@ static int zram_add(void)
+ 						  BLK_FEAT_SYNCHRONOUS,
+ 	};
+ 	struct zram *zram;
+-	int ret, device_id;
++	int ret, device_id, cpu;
+ 
+ 	zram = kzalloc_obj(struct zram);
+ 	if (!zram)
+ 		return -ENOMEM;
+ 
++	zram->pcpu_stats = alloc_percpu(struct zram_pcpu_stats);
++	if (!zram->pcpu_stats) {
++		ret = -ENOMEM;
++		goto out_free_dev;
++	}
++
++	for_each_possible_cpu(cpu)
++		u64_stats_init(&per_cpu_ptr(zram->pcpu_stats, cpu)->syncp);
++
+ 	ret = idr_alloc(&zram_index_idr, zram, 0, 0, GFP_KERNEL);
+ 	if (ret < 0)
+-		goto out_free_dev;
++		goto out_free_stats;
+ 	device_id = ret;
+ 
+ 	init_rwsem(&zram->dev_lock);
+@@ -3125,6 +3184,8 @@ out_cleanup_disk:
+ 	put_disk(zram->disk);
+ out_free_idr:
+ 	idr_remove(&zram_index_idr, device_id);
++out_free_stats:
++	free_percpu(zram->pcpu_stats);
+ out_free_dev:
+ 	kfree(zram);
+ 	return ret;
+@@ -3174,6 +3235,7 @@ static int zram_remove(struct zram *zram
+ 	zram_reset_device(zram);
+ 
+ 	put_disk(zram->disk);
++	free_percpu(zram->pcpu_stats);
+ 	kfree(zram);
+ 	return 0;
+ }
+--- a/drivers/block/zram/zram_drv.h~zram-keep-the-hot-statistics-per-cpu
++++ a/drivers/block/zram/zram_drv.h
+@@ -17,6 +17,7 @@
+ 
+ #include <asm/byteorder.h>
+ #include <linux/rwsem.h>
++#include <linux/u64_stats_sync.h>
+ #include <linux/zsmalloc.h>
+ 
+ #include "zcomp.h"
+@@ -94,15 +95,28 @@ struct zram_table_entry {
+ 	};
+ };
+ 
++/*
++ * Updated for every page that is stored or freed, so kept per CPU: with
++ * shared counters, concurrent swap frees bounce their cacheline.
++ */
++enum zram_pcpu_stat {
++	ZRAM_STAT_PAGES_STORED,		/* no. of pages currently stored */
++	ZRAM_STAT_COMPR_DATA_SIZE,	/* compressed size of pages stored */
++	ZRAM_STAT_SAME_PAGES,		/* no. of same element filled pages */
++	ZRAM_STAT_HUGE_PAGES,		/* no. of huge pages */
++	ZRAM_STAT_HUGE_PAGES_SINCE,	/* no. of huge pages since set up */
++	ZRAM_STAT_NOTIFY_FREE,		/* no. of slot free notifications */
++	NR_ZRAM_PCPU_STATS,
++};
++
++struct zram_pcpu_stats {
++	struct u64_stats_sync syncp;
++	s64 stat[NR_ZRAM_PCPU_STATS];
++};
++
+ struct zram_stats {
+-	atomic64_t compr_data_size;	/* compressed size of pages stored */
+ 	atomic64_t failed_reads;	/* can happen when memory is too low */
+ 	atomic64_t failed_writes;	/* can happen when memory is too low */
+-	atomic64_t notify_free;	/* no. of swap slot free notifications */
+-	atomic64_t same_pages;		/* no. of same element filled pages */
+-	atomic64_t huge_pages;		/* no. of huge pages */
+-	atomic64_t huge_pages_since;	/* no. of huge pages since zram set up */
+-	atomic64_t pages_stored;	/* no. of pages currently stored */
+ 	atomic_long_t max_used_pages;	/* no. of maximum pages stored */
+ 	atomic64_t miss_free;		/* no. of missed free */
+ #ifdef	CONFIG_ZRAM_WRITEBACK
+@@ -138,6 +152,7 @@ struct zram {
+ 	unsigned long limit_pages;
+ 
+ 	struct zram_stats stats;
++	struct zram_pcpu_stats __percpu *pcpu_stats;
+ 	/*
+ 	 * This is the limit on amount of *uncompressed* worth of data
+ 	 * we can store in a disk.
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
