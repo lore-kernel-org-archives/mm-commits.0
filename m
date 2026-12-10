@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942510;
-	b=ik8w5GMD0X0215EeBih6rrJE1z2uALOKNZ+jM0zrbhJSmzbQA0IBeqtiT7t6TOy746wF
-	 n8DwCVcCyDmnH4f/l1pYWjNmsVzOgqd0lZ09EUqyQ/6C6J3c0d2kUe/OXolbzCKXWry9o
-	 q39V7gNErOFvT6yJ1LkOMi/EHysd302wk73wdK2W9E5udvMsYddw9fCXHtBb/ij+lblQN
-	 GGHY6uPpDQXZo3uojneJvcKvv5t9nVlvTLzdqow0ugWeUbIrDWdl42Z5qj1t+DeFH2L26
-	 MA1wF7fzyA0Ln4QjKRjXGJlNbO4A1dbnqXusGduS2s6EknQMxy32+JRlKBXOfwg0qQQ==
+	t=1796942511;
+	b=PRlMFOprL50rSdFdCjIXEwvkmUgZCKgG4e1ZQgj6CvBSBjeS8ro3QjcLib5GoW3d44l7
+	 2eT7r+Gz+qoR+j/j/thOHYBEbY0JBLzweu+IoEPdxdilnmaEfyAbirq3OjqHua35kU1x0
+	 upRB7BRzJoke6CzkqegA4D0XpIxOAWiEq0gEVzueJDm3MwVB0DIyYIMS/dvmJwxSgcfq2
+	 j6V2/gekz7ysQohUlzUkp7YpsPIcd/7Flk1mUw4DzBwuGZwwV2muWDALAqQL+e1cZvwtC
+	 ZNROtvac65gtPNcsUZkQNF5r1MueQYGbPWsWtaWokEeOkfGNPCyFv5/fgXlHBUYOF8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942511;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=y0kK/8WnglqHfDac3pmEz5L966HOzFvxeP3Cd0ICoDY=;
-	b=YmjcMcwt3w2tewO5rhc7KnvzDdT7Ud0LSEN7p8oeRk41FzEWnHqnq5aI8KkfXAzFfEiQ
-	 mzdUlABxOIroazFjoy9NJEohnswc+Kn5tL18IvNKzDymXTU1IYBfhyze8hHVEs7ohx92e
-	 yJGWtMHsM4+Zwiercnm9YyoohtvrZyoJWgkMsbQaOzjR3h8MEzXpHqWMXcMrZJnGag7lW
-	 NGFScOtv9f3wG+4GSixHuVQs9outbQ+lzU5DPJ8F60McplwXKa4Mp+j1R6InlQ4wUeuFN
-	 Ksfw99LlZrPESBPfBVewTOS9XiT/Z6LeC6iEozU6PVpnrgN3/Qbf7H+7Fwm39pzxVrg==
+	bh=QXCqRNrGeFEKpQOULP95fgTnH7WQjh0YOga4rClR44Y=;
+	b=Towy3rp3MvuvxiKhzYmoQFVlwT9yW/HgsNnBTP3V5l/4DP4tF60lPnm3JmIoFeEbdgvI
+	 vF7TOMr5E1HCLd+n+K9xIPpLN4qI4GpygjMNNbWtnipA1x0T7p3oevadfybh77FdHrRzm
+	 Klc0strgvnkga6RcCACf8wQ55wLJ7w/vk6fPDiabMLg0gEE22tYr5D+xqzpaSKD1w3r6y
+	 rZYNgFH2bR1daC+7OzfeDEkRgBIzIVToIYCAuRkF2jVYyI+dq2HLye2xWOd2u/Cn82l2A
+	 6wg80CE95r3lvFkbhvua+zXrxIhrZUpHSsOq+zva9v7ofnRfij2tjVd2XQ2iO7Kuieg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WXPA7+ho;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D41x0Gk8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC90606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263AC606A327
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WXPA7+ho
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B63F31F00936;
-	Thu, 10 Dec 2026 22:41:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D41x0Gk8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46811F0092B;
+	Thu, 10 Dec 2026 22:41:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942509;
-	bh=y0kK/8WnglqHfDac3pmEz5L966HOzFvxeP3Cd0ICoDY=;
+	d=linux-foundation.org; s=korg; t=1796942511;
+	bh=QXCqRNrGeFEKpQOULP95fgTnH7WQjh0YOga4rClR44Y=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=WXPA7+hoTg+Mh4DPcsvGbYJ0Jd3S3lFPXUzL9hUVhDlBlAmfGmrDzVUkKAlCK/W7O
-	 /LwVvBuiAAJBwTri9B9zH0Ir/ltIA64+t1Dv+GrV6NpSJ5HY9TRWfASu2DKmIyDuCG
-	 FDq4b5s1H3yDMwBvDdyHJlYA7HmZv0dynJy3Q6CM=
-Date: Thu, 10 Dec 2026 14:41:49 -0800
+	b=D41x0Gk8zMe4X3xwQuDnGE4s937herzLvdZ9ud6TLQRmdd/B7pYe2OLNZa3XLxyh7
+	 4I/QnR/bkLIrNbCMRscJQP4jdtp9nGpB//8+m4YOl1Ijdk6lvzQt9BTgwBTzHbahs4
+	 HyxLvYqwfc466xLVgPHFtxXz23PNihTWAwnlkaUE=
+Date: Thu, 10 Dec 2026 14:41:50 -0800
 To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
 	tglx@kernel.org,sumit.garg@kernel.org,stephen.smalley.work@gmail.com,
 	sstabellini@kernel.org,sshegde@linux.ibm.com,scott.branden@broadcom.com,
@@ -54,10 +54,10 @@ To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
 	andrew@codeconstruct.com.au,andersson@kernel.org,abel.vesa@oss.qualcomm.com,
 	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-mmap_prepare-v2-2-0b0d99d655f9@kernel.org>
-References: <20261124-late-2026-mmap_prepare-v2-2-0b0d99d655f9@kernel.org>
-Subject: [merged mm-stable] kvm-ppc-book3s-convert-spapr-tce-mmap-hook-to-mmap_prepare.patch removed from -mm tree
-Message-Id: <20261210224149.B63F31F00936@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-3-0b0d99d655f9@kernel.org>
+References: <20261124-late-2026-mmap_prepare-v2-3-0b0d99d655f9@kernel.org>
+Subject: [merged mm-stable] mshv_vtl-convert-mmap-hooks-to-mmap_prepare.patch removed from -mm tree
+Message-Id: <20261210224150.E46811F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -69,24 +69,28 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: KVM: PPC: Book3S: convert spapr TCE mmap hook to mmap_prepare
+     Subject: mshv_vtl: convert mmap hooks to mmap_prepare
 has been removed from the -mm tree.  Its filename was
-     kvm-ppc-book3s-convert-spapr-tce-mmap-hook-to-mmap_prepare.patch
+     mshv_vtl-convert-mmap-hooks-to-mmap_prepare.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: KVM: PPC: Book3S: convert spapr TCE mmap hook to mmap_prepare
-Date: Tue, 24 Nov 2026 14:02:45 +0000
+Subject: mshv_vtl: convert mmap hooks to mmap_prepare
+Date: Tue, 24 Nov 2026 14:02:46 +0000
 
-Move from the deprecated mmap hook to the new mmap_prepare hook. The hook
-only sets the VMA operations.
+Move from the deprecated mmap hook to the new mmap_prepare hook for both
+the mshv_vtl and mshv_vtl_low devices. These only set VMA operations and
+flags.
 
-Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-2-0b0d99d655f9@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-3-0b0d99d655f9@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Kameron Carr <kameroncarr@linux.microsoft.com>
+Reviewed-by: Kameron Carr <kameroncarr@linux.microsoft.com>
+Reviewed-by: Michael Kelley <mhklinux@outlook.com>
 Cc: Juergen Gross <jgross@suse.com>
 Cc: Stefano Stabellini <sstabellini@kernel.org>
 Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
@@ -131,36 +135,57 @@ Cc: Jakub Kicinski <kuba@kernel.org>
 Cc: Paolo Abeni <pabeni@redhat.com>
 Cc: Jan Kara <jack@suse.cz>
 Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: Kameron Carr <kameroncarr@linux.microsoft.com>
-Cc: Michael Kelley <mhklinux@outlook.com>
 Cc: David Woodhouse <dwmw@amazon.co.uk>
 
- arch/powerpc/kvm/book3s_64_vio.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/hv/mshv_vtl_main.c |   14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
---- a/arch/powerpc/kvm/book3s_64_vio.c~kvm-ppc-book3s-convert-spapr-tce-mmap-hook-to-mmap_prepare
-+++ a/arch/powerpc/kvm/book3s_64_vio.c
-@@ -247,9 +247,9 @@ static const struct vm_operations_struct
- 	.fault = kvm_spapr_tce_fault,
+--- a/drivers/hv/mshv_vtl_main.c~mshv_vtl-convert-mmap-hooks-to-mmap_prepare
++++ a/drivers/hv/mshv_vtl_main.c
+@@ -873,9 +873,9 @@ static const struct vm_operations_struct
+ 	.fault = mshv_vtl_fault,
  };
  
--static int kvm_spapr_tce_mmap(struct file *file, struct vm_area_struct *vma)
-+static int kvm_spapr_tce_mmap_prepare(struct vm_area_desc *desc)
+-static int mshv_vtl_mmap(struct file *filp, struct vm_area_struct *vma)
++static int mshv_vtl_mmap_prepare(struct vm_area_desc *desc)
  {
--	vma->vm_ops = &kvm_spapr_tce_vm_ops;
-+	desc->vm_ops = &kvm_spapr_tce_vm_ops;
+-	vma->vm_ops = &mshv_vtl_vm_ops;
++	desc->vm_ops = &mshv_vtl_vm_ops;
+ 
  	return 0;
  }
- 
-@@ -282,7 +282,7 @@ static int kvm_spapr_tce_release(struct
- }
- 
- static const struct file_operations kvm_spapr_tce_fops = {
--	.mmap           = kvm_spapr_tce_mmap,
-+	.mmap_prepare	= kvm_spapr_tce_mmap_prepare,
- 	.release	= kvm_spapr_tce_release,
+@@ -893,7 +893,7 @@ static const struct file_operations mshv
+ 	.owner = THIS_MODULE,
+ 	.unlocked_ioctl = mshv_vtl_ioctl,
+ 	.release = mshv_vtl_release,
+-	.mmap = mshv_vtl_mmap,
++	.mmap_prepare = mshv_vtl_mmap_prepare,
  };
  
+ static void mshv_vtl_synic_mask_vmbus_sint(void *info)
+@@ -1324,10 +1324,10 @@ static const struct vm_operations_struct
+ 	.huge_fault = mshv_vtl_low_huge_fault,
+ };
+ 
+-static int mshv_vtl_low_mmap(struct file *filp, struct vm_area_struct *vma)
++static int mshv_vtl_low_mmap_prepare(struct vm_area_desc *desc)
+ {
+-	vma->vm_ops = &mshv_vtl_low_vm_ops;
+-	vm_flags_set(vma, VM_HUGEPAGE | VM_MIXEDMAP);
++	desc->vm_ops = &mshv_vtl_low_vm_ops;
++	vma_desc_set_flags(desc, VMA_HUGEPAGE_BIT, VMA_MIXEDMAP_BIT);
+ 
+ 	return 0;
+ }
+@@ -1335,7 +1335,7 @@ static int mshv_vtl_low_mmap(struct file
+ static const struct file_operations mshv_vtl_low_file_ops = {
+ 	.owner		= THIS_MODULE,
+ 	.open		= mshv_vtl_low_open,
+-	.mmap		= mshv_vtl_low_mmap,
++	.mmap_prepare	= mshv_vtl_low_mmap_prepare,
+ };
+ 
+ static struct miscdevice mshv_vtl_low = {
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
