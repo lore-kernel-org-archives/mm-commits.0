@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946255;
-	b=zZBZpBfs7wQp8CLDb14+MSW77jPWa8HLKKJBSVRsWNYxpzZjX7dtbLe3IEHoe5UFfmQQ
-	 Yhdnp2UcrPRRFJs4TXf2QopmmA4pVJR3v1ZwSa8d4G8fyTaJjGUry0edBRzJ7GEyRUyOw
-	 00PW6/JSRVHttd8C0EOBqe7082vGjAvLWsrzeExPDOJ0e2EmNIsRH2juK7oWBlHOOln6D
-	 /b5b/TLeD4gxOZrW8KgQgHqVEtnrylZrWOC2MQKZPfOq8aVJSONoNyfsy7ED8+c+OzWAt
-	 o4QfjmfeJQ7o9jDjeCEROpn0ANKpJtboS1ggXE8bSIsE48Com8e5h0ZH1JDbiNFcBWA==
+	t=1796946260;
+	b=QV4xfUu5pqOmb6msskBfvOQDnGjvxG3TkBXtkjfV3JrtUSgzuJRCbZRFJ3KdVySj9oKv
+	 lJsv3RxdB+hA+yiy0rVmtO66LnYqAXuo0bxQjUz3RIOmuhF0kzjIX0F/M6Qom4ZQLOc8P
+	 Kg7T6CN9idN69jV5JBkeq+w5lZOhg83aphjf0/QC03uvOzRONpKHeFP87fpnnnED2vc2D
+	 Rx+xTQine2NWPCoKQweJ6EnuGPmpMipDzd1ViPuN4/IAnEejqAullStjxMZlXyKrk4ZmE
+	 PsSIOJzna6BPNEZl+wmCJvPaccwT9J0hnFJiT4iHa2rYSFaH6eEa2NMm9Cv+wYLhn8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946260;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=NOvcvFAWNkk8S/FlLhakiIUbC89LQOpQ9SSgn30AMZM=;
-	b=jwriuqdwCcxE+zC1mrZqro+uNnZxGs42ktxtPnk8+ZmZdppbeLlZ3Pdz3yDFzubnpxDa
-	 g7lPoMrb8w5maZWPD0/+0FByLE505WOD9KWl9+0Rniuw1n5SEqC/p+9H1BB8KTnnmA3N1
-	 gw1dQyJ+2TTPbXsrsVMy6a+D2mjuGRNraX7ck9TReHKnCzkVNKUccOqSB3DKC3be0ynFc
-	 jGOx9vqdzyPwoK0EjK5BTmy1jFr4DBPUXZUeZgK1CnRmt3PYEWzuURWjGRey3bkxUND3v
-	 bMpEhUQOsu0D6OHGex070bBls9miJ5dcOnkGrguAihwFreMh6Qo/Nw/mW9QUSykoebA==
+	bh=5TD+pybUMutVa9DbKMEj8Lk/U/bkx2NbEb0HZRCFxxs=;
+	b=DbHM79S3rt/MNcRofY+7uYmPvXJl7ibk4e2Kp5d02eeROdYkBwlx0QtYTZmzxnqa4wrB
+	 8DFLXcGXAFXvz7aQXMJD894jUNEEde0pVrTdpazXtClnaGu0bvFeSfwqtNvUtbD+A51Wm
+	 s1t9iF3i0M7nUV3j2eDX91miMCO6dcPji3Mx/D8O6CO6B0va+pjeksNpXWa3hMSLONXuH
+	 RWfNXwktPn8d6SYVVHOl2dDhyOj1aJ5kD2Uihs9ZSBqpOMBV4SZvt4k0Jbr6I6aa/wQUB
+	 Pj0SLVPgfCdefAVzZmkgm7hD7xv1wANVy4demlbajiW+W/yX4wcuWaTZI15DXKFf5nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PYSuzVGu;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=N4CgRpqz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37927606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059E5606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PYSuzVGu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F289B1F0092B;
-	Thu, 10 Dec 2026 23:44:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=N4CgRpqz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D851F00A04;
+	Thu, 10 Dec 2026 23:44:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946255;
-	bh=NOvcvFAWNkk8S/FlLhakiIUbC89LQOpQ9SSgn30AMZM=;
+	d=linux-foundation.org; s=korg; t=1796946259;
+	bh=5TD+pybUMutVa9DbKMEj8Lk/U/bkx2NbEb0HZRCFxxs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=PYSuzVGu3INmkhdFhuKrxl3HZo3xmaln0q77D0lccMzFy+UMjOOkGiWDglB253aFF
-	 E/S06h9KWSu7+0mBln5340O+N/iP06rHGQuzw6dbKPC+zvprviP8tFBFH5QvNNLlma
-	 PKyciMc+2gLjXaeAHygVK3SQopG2E0JBX+kQVdXM=
-Date: Thu, 10 Dec 2026 15:44:14 -0800
-To: mm-commits@vger.kernel.org,tj@kernel.org,dennis@kernel.org,cl@gentwo.org,
-	shalasheg@gmail.com,akpm@linux-foundation.org
+	b=N4CgRpqzs21N63ZGieNYqZCSK7L68lKLpocmm8eApdWAeQEHMKzdrOnjn01xq9Csc
+	 zampxezj8U0+6jUsP4VKFq7NRoo+NWcQSHuTgy5Zj1w7iEsEE7PtXowT2m3R4vhyao
+	 5wiz9mavycGW4IuOajI8E4Z7Usidgyf/OCJtYI+w=
+Date: Thu, 10 Dec 2026 15:44:19 -0800
+To: mm-commits@vger.kernel.org,j4g8y7@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <0100d9e7-140c-41f7-be26-f1148b101fe6@gmail.com>
-References: <0100d9e7-140c-41f7-be26-f1148b101fe6@gmail.com>
-Subject: [merged mm-nonmm-stable] percpu_ref-replace-the-global-switch-lock-with-hashed-locks.patch removed from -mm tree
-Message-Id: <20261210234414.F289B1F0092B@smtp.kernel.org>
+In-Reply-To: <20261130-nmi-backtrace-fix-typos-v1-1-1ef84a82593d@gmail.com>
+References: <20261130-nmi-backtrace-fix-typos-v1-1-1ef84a82593d@gmail.com>
+Subject: [merged mm-nonmm-stable] lib-nmi_backtrace-fix-two-typos-in-log-messages.patch removed from -mm tree
+Message-Id: <20261210234419.C3D851F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,263 +54,53 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: percpu_ref: replace the global switch lock with hashed locks
+     Subject: lib/nmi_backtrace: fix two typos in log messages
 has been removed from the -mm tree.  Its filename was
-     percpu_ref-replace-the-global-switch-lock-with-hashed-locks.patch
+     lib-nmi_backtrace-fix-two-typos-in-log-messages.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Egor Shalashnov <shalasheg@gmail.com>
-Subject: percpu_ref: replace the global switch lock with hashed locks
-Date: Mon, 30 Nov 2026 02:43:26 +0300
+From: Gabor Juhos <j4g8y7@gmail.com>
+Subject: lib/nmi_backtrace: fix two typos in log messages
+Date: Mon, 30 Nov 2026 20:47:22 +0100
 
-Currently, percpu_ref uses the global percpu_ref_switch_lock to
-protect the mode switching operation. When multiple percpu_ref
-perform mode switching at the same time, the lock may become a
-performance bottleneck.
+Both messages in the nmi_trigger_cpumask_backtrace() are contains typos. 
+In the first message, the colon is misplaced, it should be printed before
+the bitmask.  In the second message, 'CPUS' should be written as 'CPUs'.
 
-This patch introduces a hashed array of 64 cacheline-separated
-spinlocks to fix this issue without introducing a separate
-spinlock for each percpu_ref.
+Fix both.
 
-The contention was observed during full-volume discard in a
-thin-provisioning implementation in an out-of-tree module.
-Logical regions are processed concurrently, each requiring its
-reference to be killed, drained, and reinitialized after processing
-discard. Reinitialization also clears the per-CPU counters while
-holding the switch lock.
-
-In module-local fio discard benchmarks with 128 jobs, one pinned
-to each logical CPU, the 64-lock implementation gave the following
-completion times in seconds:
-
-Volume (TB)    Global    Hash64    Speedup
-          1     3.393     0.722      4.70x
-          2     5.039     1.399      3.60x
-          4     8.705     1.471      5.92x
-          8    16.955     2.834      5.98x
-         16    34.056     4.997      6.82x
-         32    67.177     9.467      7.10x
-         64   134.081    20.311      6.60x
-        128   263.881    40.135      6.57x
-        256   543.297    83.590      6.50x
-
-[akpm@linux-foundation.org: include log2.h for ilog2()]
-Link: https://patch.msgid.link/0100d9e7-140c-41f7-be26-f1148b101fe6@gmail.com
-Signed-off-by: Egor Shalashnov <shalasheg@gmail.com>
+Link: https://patch.msgid.link/20261130-nmi-backtrace-fix-typos-v1-1-1ef84a82593d@gmail.com
+Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Dennis Zhou <dennis@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>
 
- lib/percpu-refcount.c |   70 +++++++++++++++++++++++++++++++---------
- 1 file changed, 55 insertions(+), 15 deletions(-)
+ lib/nmi_backtrace.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/lib/percpu-refcount.c~percpu_ref-replace-the-global-switch-lock-with-hashed-locks
-+++ a/lib/percpu-refcount.c
-@@ -1,12 +1,16 @@
- // SPDX-License-Identifier: GPL-2.0-only
- #define pr_fmt(fmt) "%s: " fmt, __func__
+--- a/lib/nmi_backtrace.c~lib-nmi_backtrace-fix-two-typos-in-log-messages
++++ a/lib/nmi_backtrace.c
+@@ -66,7 +66,7 @@ void nmi_trigger_cpumask_backtrace(const
+ 		nmi_cpu_backtrace(NULL);
  
-+#include <linux/cache.h>
-+#include <linux/hash.h>
- #include <linux/kernel.h>
- #include <linux/sched.h>
- #include <linux/wait.h>
-+#include <linux/log2.h>
- #include <linux/slab.h>
- #include <linux/mm.h>
- #include <linux/percpu-refcount.h>
-+#include <linux/spinlock.h>
+ 	if (!cpumask_empty(to_cpumask(backtrace_mask))) {
+-		pr_info("Sending NMI from CPU %d to CPUs %*pbl:\n",
++		pr_info("Sending NMI from CPU %d to CPUs: %*pbl\n",
+ 			this_cpu, nr_cpumask_bits, to_cpumask(backtrace_mask));
+ 		nmi_backtrace_stall_snap(to_cpumask(backtrace_mask));
+ 		raise(to_cpumask(backtrace_mask));
+@@ -81,7 +81,7 @@ void nmi_trigger_cpumask_backtrace(const
+ 	}
  
- /*
-  * Initially, a percpu refcount is just a set of percpu counters. Initially, we
-@@ -36,7 +40,36 @@
+ 	if (!cpumask_empty(to_cpumask(backtrace_mask))) {
+-		pr_warn("After " __stringify(NMI_BT_TIMEOUT_SEC) " seconds, these CPUS still haven't responded to the NMI: %*pbl\n",
++		pr_warn("After " __stringify(NMI_BT_TIMEOUT_SEC) " seconds, these CPUs still haven't responded to the NMI: %*pbl\n",
+ 			cpumask_pr_args(to_cpumask(backtrace_mask)));
  
- #define PERCPU_COUNT_BIAS	(1LU << (BITS_PER_LONG - 1))
- 
--static DEFINE_SPINLOCK(percpu_ref_switch_lock);
-+#ifdef CONFIG_SMP
-+#define NR_LOCKS	64
-+#else
-+#define NR_LOCKS	1
-+#endif
-+
-+/*
-+ * Ensure each lock is in a separate cacheline on SMP.
-+ */
-+static struct {
-+	/* Serializes mode switching and teardown within this hash bucket. */
-+	spinlock_t lock;
-+} ____cacheline_aligned_in_smp percpu_switch_lock[NR_LOCKS] = {
-+	[0 ... NR_LOCKS - 1] = {
-+		.lock = __SPIN_LOCK_UNLOCKED(percpu_switch_lock.lock),
-+	},
-+};
-+
-+#ifdef CONFIG_SMP
-+static inline spinlock_t *lock_addr(const struct percpu_ref *ref)
-+{
-+	return &percpu_switch_lock[hash_ptr(ref, ilog2(NR_LOCKS))].lock;
-+}
-+#else
-+static inline spinlock_t *lock_addr(const struct percpu_ref *ref)
-+{
-+	return &percpu_switch_lock[0].lock;
-+}
-+#endif /* CONFIG_SMP */
-+
- static DECLARE_WAIT_QUEUE_HEAD(percpu_ref_switch_waitq);
- 
- static unsigned long __percpu *percpu_count_ptr(struct percpu_ref *ref)
-@@ -129,6 +162,7 @@ static void __percpu_ref_exit(struct per
-  */
- void percpu_ref_exit(struct percpu_ref *ref)
- {
-+	spinlock_t *lock = lock_addr(ref);
- 	struct percpu_ref_data *data = ref->data;
- 	unsigned long flags;
- 
-@@ -137,11 +171,11 @@ void percpu_ref_exit(struct percpu_ref *
- 	if (!data)
- 		return;
- 
--	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
-+	spin_lock_irqsave(lock, flags);
- 	ref->percpu_count_ptr |= atomic_long_read(&ref->data->count) <<
- 		__PERCPU_REF_FLAG_BITS;
- 	ref->data = NULL;
--	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
-+	spin_unlock_irqrestore(lock, flags);
- 
- 	kfree(data);
- }
-@@ -265,9 +299,10 @@ static void __percpu_ref_switch_to_percp
- static void __percpu_ref_switch_mode(struct percpu_ref *ref,
- 				     percpu_ref_func_t *confirm_switch)
- {
-+	spinlock_t *lock = lock_addr(ref);
- 	struct percpu_ref_data *data = ref->data;
- 
--	lockdep_assert_held(&percpu_ref_switch_lock);
-+	lockdep_assert_held(lock);
- 
- 	/*
- 	 * If the previous ATOMIC switching hasn't finished yet, wait for
-@@ -275,7 +310,7 @@ static void __percpu_ref_switch_mode(str
- 	 * isn't in progress, this function can be called from any context.
- 	 */
- 	wait_event_lock_irq(percpu_ref_switch_waitq, !data->confirm_switch,
--			    percpu_ref_switch_lock);
-+			    *lock);
- 
- 	if (data->force_atomic || percpu_ref_is_dying(ref))
- 		__percpu_ref_switch_to_atomic(ref, confirm_switch);
-@@ -306,14 +341,15 @@ static void __percpu_ref_switch_mode(str
- void percpu_ref_switch_to_atomic(struct percpu_ref *ref,
- 				 percpu_ref_func_t *confirm_switch)
- {
-+	spinlock_t *lock = lock_addr(ref);
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
-+	spin_lock_irqsave(lock, flags);
- 
- 	ref->data->force_atomic = true;
- 	__percpu_ref_switch_mode(ref, confirm_switch);
- 
--	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
-+	spin_unlock_irqrestore(lock, flags);
- }
- EXPORT_SYMBOL_GPL(percpu_ref_switch_to_atomic);
- 
-@@ -352,14 +388,15 @@ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_a
-  */
- void percpu_ref_switch_to_percpu(struct percpu_ref *ref)
- {
-+	spinlock_t *lock = lock_addr(ref);
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
-+	spin_lock_irqsave(lock, flags);
- 
- 	ref->data->force_atomic = false;
- 	__percpu_ref_switch_mode(ref, NULL);
- 
--	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
-+	spin_unlock_irqrestore(lock, flags);
- }
- EXPORT_SYMBOL_GPL(percpu_ref_switch_to_percpu);
- 
-@@ -383,9 +420,10 @@ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_p
- void percpu_ref_kill_and_confirm(struct percpu_ref *ref,
- 				 percpu_ref_func_t *confirm_kill)
- {
-+	spinlock_t *lock = lock_addr(ref);
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
-+	spin_lock_irqsave(lock, flags);
- 
- 	WARN_ONCE(percpu_ref_is_dying(ref),
- 		  "%s called more than once on %ps!", __func__,
-@@ -395,7 +433,7 @@ void percpu_ref_kill_and_confirm(struct
- 	__percpu_ref_switch_mode(ref, confirm_kill);
- 	percpu_ref_put(ref);
- 
--	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
-+	spin_unlock_irqrestore(lock, flags);
- }
- EXPORT_SYMBOL_GPL(percpu_ref_kill_and_confirm);
- 
-@@ -409,6 +447,7 @@ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_co
-  */
- bool percpu_ref_is_zero(struct percpu_ref *ref)
- {
-+	spinlock_t *lock = lock_addr(ref);
- 	unsigned long __percpu *percpu_count;
- 	unsigned long count, flags;
- 
-@@ -416,12 +455,12 @@ bool percpu_ref_is_zero(struct percpu_re
- 		return false;
- 
- 	/* protect us from being destroyed */
--	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
-+	spin_lock_irqsave(lock, flags);
- 	if (ref->data)
- 		count = atomic_long_read(&ref->data->count);
- 	else
- 		count = ref->percpu_count_ptr >> __PERCPU_REF_FLAG_BITS;
--	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
-+	spin_unlock_irqrestore(lock, flags);
- 
- 	return count == 0;
- }
-@@ -462,10 +501,11 @@ EXPORT_SYMBOL_GPL(percpu_ref_reinit);
-  */
- void percpu_ref_resurrect(struct percpu_ref *ref)
- {
-+	spinlock_t *lock = lock_addr(ref);
- 	unsigned long __percpu *percpu_count;
- 	unsigned long flags;
- 
--	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
-+	spin_lock_irqsave(lock, flags);
- 
- 	WARN_ON_ONCE(!percpu_ref_is_dying(ref));
- 	WARN_ON_ONCE(__ref_is_percpu(ref, &percpu_count));
-@@ -474,6 +514,6 @@ void percpu_ref_resurrect(struct percpu_
- 	percpu_ref_get(ref);
- 	__percpu_ref_switch_mode(ref, NULL);
- 
--	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
-+	spin_unlock_irqrestore(lock, flags);
- }
- EXPORT_SYMBOL_GPL(percpu_ref_resurrect);
+ 		nmi_backtrace_stall_check(to_cpumask(backtrace_mask));
 _
 
-Patches currently in -mm which might be from shalasheg@gmail.com are
+Patches currently in -mm which might be from j4g8y7@gmail.com are
 
 
