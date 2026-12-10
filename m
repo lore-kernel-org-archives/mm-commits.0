@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942480;
-	b=1Dm4IOWO4K0GWMVDjBeULaflSkaQdQ7WPbBNI5yFFfvNJOhPmyRt+CLocOTfXebt1EEh
-	 7ozeYhrhytu+u+H7rSpaqSDW/lAlO5u0M0NkHlQ5Qv25rywkvh77d/hKVTt6oVBXMwbid
-	 Gn/7uI7m7ByXYe2PMALFFRs/ImeSpQFp3Y/Ak6ooel3/6sG4BQ7+mq0EQg28rdJq7mPZp
-	 c08gtqrbReABx7zpaDeDbPsLLlh6DYZm/ZNneaQSZim62F3QYXLzgna2aeGOPMpuQJ7aC
-	 ByaMdlEGZMVBkKDJXkzgIMvObcAJ4YfccjhJJ95auG81bJZab01vD+mm7/nz4GIZ4WA==
+	t=1796942481;
+	b=R0jpAviH8mIttuMSXSVEcfcP9jGUbHHozjm6PB52mFbttvmZT205oWZWqaxMSyDlVaWw
+	 CoWBpTbikGfILh2Sunod8NFVSRN63pF1+QVpzEPrQ6mjEC5fm7+Am262NHR4wN1Ll2AfG
+	 VAn1Ol57vvYarLuQoDDFvfVKoL44f97zJJ2sLsYbGziYWHUj26oYvhIkDh20DOfCJDjTF
+	 IF8x49hpJ92iW0KnbRRX19APUp91YLSk3UYIP/JUWHUWV9iQj3D+0AFDe3xs9//sCuxf+
+	 fcQu0CTzo7x1U89MHThjKsXLHUZWd5NjYIflH3KTHD40Jp3LHc9WZu8oErZ0LzxDJoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942481;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=HSp4CN+4G8734EyhLWasgCUWhDzWe9Idsr6STFZWhBA=;
-	b=p+87neWjdqeRUw03Hgw7wzZffyDOGuezQ/FWb6laJiEjvudw8sS+JSCiB2PT/wP72s6J
-	 G43hW0HGXn7tGJWdVJcfuBTRIU2KwM4mwroHON1pPM9mA/YGW5EvEbTYcqRyg/6iRlF+3
-	 Yqnos4ZuSog+CNWXnb1a2K6AoOIPpnnNWF1JVfvrfCwXQHwmccXQYsCzHB1VCWBpHxbEj
-	 lbinQWETo4ECg5BsetSpKNvOs0G8JsjpeEnBJ9eos9cen4qLojhQUE6kGB6eZPO6TT4Qf
-	 NIHPWcJ3EYpQTI/XfI55AvqPOuebat/XBkfAsXJoIFGlgn7QQOy2AXiYJ/OxlreM0Bg==
+	bh=mtycmQ54BTwFjq71AHO3s7v8svP5FGCXXVRGRHBl6gY=;
+	b=YRyNZI+D2XTQ2W+9Q67B7zC5iOWWDDihFiQ+I1E9XF8zVhoXLjEEMm7Tdg/Pw1czdTYt
+	 E5Eg3DyGlImSO4E0RN7nLIZOkq1DSfy00YonzW4rU9LlX62p1GYWuMwUKD0x/fJQyvmbk
+	 woQtTkcKqlUfp/NtRbwYB47uKeOyO+eK6wBytajv0ULmQJSQ6Jh6CC8e9r17ox9F5Kv+n
+	 58BZ1fUx8u/amUUY+3Y4Gy1S9ITUMY7Ph1oO5RlOkwam5TKvJRPwpmet45NFhTBfajbat
+	 qd3g54W1Osz5V2GA8lmI3HUTiaCqvX1eGQYe3TkxqXxSTZQWLkSdqfof9yKl0Zc4cXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=l4UP6Ov4;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zkridCvD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 811D6606A325
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CE0606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=l4UP6Ov4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A6B01F0092B;
-	Thu, 10 Dec 2026 22:41:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zkridCvD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733181F0092B;
+	Thu, 10 Dec 2026 22:41:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942480;
-	bh=HSp4CN+4G8734EyhLWasgCUWhDzWe9Idsr6STFZWhBA=;
+	d=linux-foundation.org; s=korg; t=1796942481;
+	bh=mtycmQ54BTwFjq71AHO3s7v8svP5FGCXXVRGRHBl6gY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=l4UP6Ov4bUQfn93amqIpaJEivB/gcW22IvJK2fbG/gAEz7pgXxE5YGRVvTBW9XrzS
-	 AF1XP89p37WTuKc6S96a1X8k2UL1d0zpB1J63CL8pYQR+BtgK0Dxzc+u3oLdQJ+Dsk
-	 vVKMsaPk8eK190Zj25mnprqQryUdVvrD17/immRw=
-Date: Thu, 10 Dec 2026 14:41:19 -0800
+	b=zkridCvDZpEhHl28dutwrQqXGsWHdX2hBmzzO+qvM78QS7YvdvKxRI462qzWelSi7
+	 qfSDD6wSxbg2COSA4sYyAKps+qpF5xkUi/hxvLl4cUIQ45F8wEm8YxvrGelYhIbZYV
+	 A83u4OxnMnWcJeW8Go9VuudlVuyunzGcaNedFlsw=
+Date: Thu, 10 Dec 2026 14:41:21 -0800
 To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
 	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-5-sj@kernel.org>
-References: <20261124153636.91854-5-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-sysfs-add-admin-reports-directory.patch removed from -mm tree
-Message-Id: <20261210224120.4A6B01F0092B@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-6-sj@kernel.org>
+References: <20261124153636.91854-6-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-sysfs-add-reports-producers-directory.patch removed from -mm tree
+Message-Id: <20261210224121.733181F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,126 +55,100 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/sysfs: add admin/reports/ directory
+     Subject: mm/damon/sysfs: add reports/producers/ directory
 has been removed from the -mm tree.  Its filename was
-     mm-damon-sysfs-add-admin-reports-directory.patch
+     mm-damon-sysfs-add-reports-producers-directory.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/sysfs: add admin/reports/ directory
-Date: Tue, 24 Nov 2026 07:36:10 -0800
+Subject: mm/damon/sysfs: add reports/producers/ directory
+Date: Tue, 24 Nov 2026 07:36:11 -0800
 
-Add a new sysfs directory, reports/, as a place holder for sysfs files
-that will be used for controlling the data attribute report system.  Put
-the directory under the admin/ directory, next to kdamonds/ directory.
+Add a new sysfs directory, producers/, under reports/ directory.  It is
+a placeholder for files that will be used for controlling DAMON report
+producers.
 
-Link: https://patch.msgid.link/20261124153636.91854-5-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-6-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
 
- mm/damon/sysfs.c |   63 ++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 59 insertions(+), 4 deletions(-)
+ mm/damon/sysfs.c |   48 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 47 insertions(+), 1 deletion(-)
 
---- a/mm/damon/sysfs.c~mm-damon-sysfs-add-admin-reports-directory
+--- a/mm/damon/sysfs.c~mm-damon-sysfs-add-reports-producers-directory
 +++ a/mm/damon/sysfs.c
-@@ -2979,6 +2979,38 @@ static const struct kobj_type damon_sysf
+@@ -2979,10 +2979,38 @@ static const struct kobj_type damon_sysf
  	.default_groups = damon_sysfs_kdamonds_groups,
  };
  
-+/* reports dir */
++/* producers dir */
 +
-+struct damon_sysfs_reports {
++struct damon_sysfs_producers {
 +	struct kobject kobj;
 +};
 +
-+static struct damon_sysfs_reports *damon_sysfs_reports_alloc(void)
++static struct damon_sysfs_producers *damon_sysfs_producers_alloc(void)
 +{
-+	return kzalloc_obj(struct damon_sysfs_reports);
++	return kzalloc_obj(struct damon_sysfs_producers);
 +}
 +
-+static int damon_sysfs_reports_add_dirs(struct damon_sysfs_reports *reports)
++static void damon_sysfs_producers_release(struct kobject *kobj)
 +{
-+	return 0;
++	kfree(container_of(kobj, struct damon_sysfs_producers, kobj));
 +}
 +
-+static void damon_sysfs_reports_release(struct kobject *kobj)
-+{
-+	kfree(container_of(kobj, struct damon_sysfs_reports, kobj));
-+}
-+
-+static struct attribute *damon_sysfs_reports_attrs[] = {
++static struct attribute *damon_sysfs_producers_attrs[] = {
 +	NULL,
 +};
-+ATTRIBUTE_GROUPS(damon_sysfs_reports);
++ATTRIBUTE_GROUPS(damon_sysfs_producers);
 +
-+static const struct kobj_type damon_sysfs_reports_ktype = {
-+	.release = damon_sysfs_reports_release,
++static const struct kobj_type damon_sysfs_producers_ktype = {
++	.release = damon_sysfs_producers_release,
 +	.sysfs_ops = &kobj_sysfs_ops,
-+	.default_groups = damon_sysfs_reports_groups,
++	.default_groups = damon_sysfs_producers_groups,
 +};
 +
- /*
-  * damon user interface directory
-  */
-@@ -2986,6 +3018,7 @@ static const struct kobj_type damon_sysf
- struct damon_sysfs_ui_dir {
+ /* reports dir */
+ 
+ struct damon_sysfs_reports {
  	struct kobject kobj;
- 	struct damon_sysfs_kdamonds *kdamonds;
-+	struct damon_sysfs_reports *reports;
++	struct damon_sysfs_producers *producers;
  };
  
- static struct damon_sysfs_ui_dir *damon_sysfs_ui_dir_alloc(void)
-@@ -2996,6 +3029,7 @@ static struct damon_sysfs_ui_dir *damon_
- static int damon_sysfs_ui_dir_add_dirs(struct damon_sysfs_ui_dir *ui_dir)
- {
- 	struct damon_sysfs_kdamonds *kdamonds;
-+	struct damon_sysfs_reports *reports;
- 	int err;
+ static struct damon_sysfs_reports *damon_sysfs_reports_alloc(void)
+@@ -2992,7 +3020,25 @@ static struct damon_sysfs_reports *damon
  
- 	kdamonds = damon_sysfs_kdamonds_alloc();
-@@ -3005,11 +3039,32 @@ static int damon_sysfs_ui_dir_add_dirs(s
- 	err = kobject_init_and_add(&kdamonds->kobj,
- 			&damon_sysfs_kdamonds_ktype, &ui_dir->kobj,
- 			"kdamonds");
--	if (err) {
--		kobject_put(&kdamonds->kobj);
--		return err;
--	}
-+	if (err)
-+		goto put_kdamonds_out;
- 	ui_dir->kdamonds = kdamonds;
+ static int damon_sysfs_reports_add_dirs(struct damon_sysfs_reports *reports)
+ {
+-	return 0;
++	struct damon_sysfs_producers *producers;
++	int err;
 +
-+	reports = damon_sysfs_reports_alloc();
-+	if (!reports) {
-+		err = -ENOMEM;
-+		goto put_kdamonds_out;
-+	}
-+	ui_dir->reports = reports;
++	producers = damon_sysfs_producers_alloc();
++	if (!producers)
++		return -ENOMEM;
++	reports->producers = producers;
 +
-+	err = kobject_init_and_add(&reports->kobj, &damon_sysfs_reports_ktype,
-+			&ui_dir->kobj, "reports");
++	err = kobject_init_and_add(&producers->kobj,
++			&damon_sysfs_producers_ktype, &reports->kobj,
++			"producers");
 +	if (err)
-+		goto put_reports_out;
-+	err = damon_sysfs_reports_add_dirs(reports);
-+	if (err)
-+		goto put_reports_out;
++		goto put_producers_out;
 +	return err;
 +
-+put_reports_out:
-+	kobject_put(&reports->kobj);
-+	ui_dir->reports = NULL;
-+put_kdamonds_out:
-+	kobject_put(&kdamonds->kobj);
-+	ui_dir->kdamonds = NULL;
- 	return err;
++put_producers_out:
++	kobject_put(&producers->kobj);
++	reports->producers = NULL;
++	return err;
  }
  
+ static void damon_sysfs_reports_release(struct kobject *kobj)
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
