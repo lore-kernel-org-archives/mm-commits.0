@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942373;
-	b=NUc9dXzeXXRYkLlitz4YdBzKcxgvM3pEF6uCYs4kvAkQprYSHGXUphMxjWMGMY3tZf/Y
-	 rc8Oqw23FI4PUNb8ZpCstZpPp2Cr8sUX6z7fnYkZQvycGQOLLozD8NmElmc+3Z6woRzRF
-	 YjrPP/8nubPElZY9jV609vm5JKfws/+IwiYNr3oTPEA5/50cInp9CN3hrc/odpGeXbqRW
-	 i24yf5F8krOwfqhzHczSPQYadWyjjZKNenmOY2Qb5vmXJVK86P6BNoi7pa5wiw008aaE2
-	 W9/7hE5qiWlvx1UHH+wi0IuN+Es3LLmI63XQa+fLmun5mJXTSrcBY0pgE0kFUwCv6jw==
+	t=1796942375;
+	b=fTm2MxGxi0oADqZQf/8nlUSYoZh4QiTOtAfa9O4Sv5qUmulR0iTaKbiDY3ln+YaIE6t7
+	 MLTEbLFaCGKYRhNnossMeDVUiAGSGzaFAA25wSTam0u+EDjRm4ZOb85yF55hyzbiPp9o9
+	 m3EnF6hsVVtmcO09Nd4/poSkpwbIftXR2T4NFVw+pMGdEE+LE1FgrYWCQQnFRGGnGeUR+
+	 DGgobEQW9OgArNmA2YyCAAJFJe2fBSwH3YblfaLHCb8czyo9sFRU/Wrlv+0axALLWf7hM
+	 KCtWRz4KhXSHp6Q46KvGCpIuqn58wC6fjyM3372K/atypWZBzIGbAsHJK9euFDLrrFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942375;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=+P0LyN28FKWN5z+vkuuKBygGHTCJu+xx2od3eqyZokU=;
-	b=mu6pZzyWOQTyjFVfLhaFO+jaZOYjB/l2wOb5b8ZGf0SGUsLPRTPdSJF3oLlz9W/QjYth
-	 xr7TXvxtLFHRnUDQtc8KDevOviuatcYJrEzjJI/ZeQJ0BLI/lYh4qabVtGiqZZGSPoroM
-	 cjjoiKFYJouCqL4Al12LZ8WNpgpDAx9s0lOOos2KLKzpfvZyFIMc4riQZ0qt4Eha+pnj+
-	 8C3anTyUMAhfJxvSXZK1sN+B7+FMnb0rdS1oiNipbG+DcQeQrWi0mzFNOpGNQ/sdJXjDA
-	 VUZniA+76qUHeS+lEXdwnYUM8xhxMrgq0x8uKF7FAQVQ60R7vAvtQDUTUa0QlwgMHbg==
+	bh=U9v6foyZJ0TxmPgq0eSRgRSGzaBZ8swETJKqIXnpQU0=;
+	b=JNEzUhaVJCdWcuyadvLNyYiOVpXgvbdLakQL0SMRLzqhmvX38tkbCEXkjiO1Lw0knz9v
+	 rFwvyOYJGyjd1l2GdaBBaugwbUq3dh1msEXNkX5wdUhw0cDBxE+1kTkZ18w8JHVu8hpYE
+	 kBAMOnOuETNecVnAQhMVTz1Y8HdfmZsJOfuzrkcayWDdoi4tocJArsb0VhUO+97GVqauW
+	 HTMK0DoIPl4+/0Zw0VOTBJ57LW8J1G8U2ujn0A16Xd3t7JqI41roiMWR22MZXbL7DgibL
+	 wck/zlCdr5fXpbIGxGayFBcgUMl5CHlIy4k2T0tsTYTiJXgNGepemTeJa30iFs1Ycyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XM89fIyG;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Pc1cmMxD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB207606A338;
-	Thu, 10 Dec 2026 22:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DEC606A329;
+	Thu, 10 Dec 2026 22:39:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XM89fIyG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFA1B1F0092B;
-	Thu, 10 Dec 2026 22:39:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Pc1cmMxD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D65711F00A13;
+	Thu, 10 Dec 2026 22:39:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942373;
-	bh=+P0LyN28FKWN5z+vkuuKBygGHTCJu+xx2od3eqyZokU=;
+	d=linux-foundation.org; s=korg; t=1796942375;
+	bh=U9v6foyZJ0TxmPgq0eSRgRSGzaBZ8swETJKqIXnpQU0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=XM89fIyGarY95WE2qnEmn5PuxftDuLdUFRvJnix9KwNjuwa032NEKxngZy4YEHN0Q
-	 DY8TxdG+F4WtMFug2t4SJ2y86U7NGb2IcVq0A11SuWX5BX0Mymz571EHFQsn77qaFM
-	 uRRi46g27p2iOK2uHcJg+orS3GMT1IaQSmdm5Fhs=
-Date: Thu, 10 Dec 2026 14:39:33 -0800
+	b=Pc1cmMxDGLIRMhMd4HOgUatsR2tr2Qqp/w4aTAybILsB3ZrGBq5Q+zn/zcWRhhdWZ
+	 SyXHx2fZfI0NOhWzcOHfSIiz74s49KCvlWkB07HoI8wyBcqDBbNIwGMQBsKLf+854i
+	 wvIxDpm+wF/g1G+Z/912by65SAgoMM2XrQklO06Y=
+Date: Thu, 10 Dec 2026 14:39:34 -0800
 To: mm-commits@vger.kernel.org,wangkefeng.wang@huawei.com,
 	stable@vger.kernel.org,osalvador@suse.de,osalvador@kernel.org,
 	muchun.song@linux.dev,lance.yang@linux.dev,fvdl@google.com,david@kernel.org,
 	azpijr@gmail.com,akpm@linux-foundation.org,zhengqi.arch@bytedance.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <295af6601ce79f2c2b3dc4352a3279f0e6ac513e.1794907279.git.zhengqi.arch@bytedance.com>
-References: <295af6601ce79f2c2b3dc4352a3279f0e6ac513e.1794907279.git.zhengqi.arch@bytedance.com>
-Subject: [merged mm-stable] mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios.patch removed from -mm tree
-Message-Id: <20261210223933.AFA1B1F0092B@smtp.kernel.org>
+In-Reply-To: <990efc61c4c3b2a4186cd578a56c6a74348fcdb1.1794907279.git.zhengqi.arch@bytedance.com>
+References: <990efc61c4c3b2a4186cd578a56c6a74348fcdb1.1794907279.git.zhengqi.arch@bytedance.com>
+Subject: [merged mm-stable] mm-hugetlb-fix-gfp-mask-propagation-to-cma.patch removed from -mm tree
+Message-Id: <20261210223934.D65711F00A13@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,133 +57,96 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: gup: allow long-term pins of CMA-allocated HugeTLB folios
+     Subject: mm: hugetlb: fix GFP mask propagation to CMA
 has been removed from the -mm tree.  Its filename was
-     mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios.patch
+     mm-hugetlb-fix-gfp-mask-propagation-to-cma.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Qi Zheng <zhengqi.arch@bytedance.com>
-Subject: mm: gup: allow long-term pins of CMA-allocated HugeTLB folios
-Date: Tue, 17 Nov 2026 17:33:58 +0800
+Subject: mm: hugetlb: fix GFP mask propagation to CMA
+Date: Tue, 17 Nov 2026 17:33:59 +0800
 
-Long-term pinning rejects HugeTLB folios explicitly allocated from CMA,
-causing unnecessary migration or pinning failures.  These folios already
-own their CMA memory and do not need to be migrated out for future CMA
-allocations.
+cma_alloc_frozen_compound() uses GFP_KERNEL, allowing direct reclaim
+during the first MPOL_PREFERRED_MANY allocation attempt even though
+the caller clears __GFP_DIRECT_RECLAIM.
 
-Add cma_folio_is_longterm_pinnable() to recognize these allocations
-through HPG_cma.  Allow them to be pinned even in ZONE_MOVABLE, since
-memory blocks overlapping boot-time CMA areas cannot be offlined. 
-Ordinary movable allocations that borrow CMA memory remain unpinnable.
+Pass the caller's GFP mask through the helper so CMA respects its
+reclaim constraints when trying the preferred nodes.
 
-One use case is VMs backed by hugetlb_cma whose users want VFIO device
-passthrough. VFIO needs long-term pins of guest memory; currently those
-pins can fail or unnecessarily migrate the HugeTLB folios out of CMA.
-
-Link: https://patch.msgid.link/295af6601ce79f2c2b3dc4352a3279f0e6ac513e.1794907279.git.zhengqi.arch@bytedance.com
-Fixes: cf11e85fc08c ("mm: hugetlb: optionally allocate gigantic hugepages using cma")
+Link: https://patch.msgid.link/990efc61c4c3b2a4186cd578a56c6a74348fcdb1.1794907279.git.zhengqi.arch@bytedance.com
+Fixes: 9bda131c6093 ("mm: cma: add cma_alloc_frozen{_compound}()")
 Signed-off-by: Qi Zheng <zhengqi.arch@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Muchun Song <muchun.song@linux.dev>
-Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
 Acked-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: Oscar Salvador <osalvador@suse.de>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Frank van der Linden <fvdl@google.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
   Link: https://lore.kernel.org/20261119004339.98c7e39ba863695691c7b921@linux-foundation.org
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Lance Yang <lance.yang@linux.dev>
-Cc: "Oscar Salvador (SUSE)" <osalvador@kernel.org>
+Cc: Frank van der Linden <fvdl@google.com>
 Cc: Kefeng Wang <wangkefeng.wang@huawei.com>
 Cc: <stable@vger.kernel.org>
 
- include/linux/cma.h |    3 +++
- include/linux/mm.h  |    9 ++++++---
- mm/cma.c            |   11 +++++++++++
- 3 files changed, 20 insertions(+), 3 deletions(-)
+ include/linux/cma.h |    2 +-
+ mm/cma.c            |   10 ++++++++--
+ mm/hugetlb_cma.c    |    4 ++--
+ 3 files changed, 11 insertions(+), 5 deletions(-)
 
---- a/include/linux/cma.h~mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios
+--- a/include/linux/cma.h~mm-hugetlb-fix-gfp-mask-propagation-to-cma
 +++ a/include/linux/cma.h
-@@ -21,6 +21,9 @@
- #define CMA_MIN_ALIGNMENT_BYTES (PAGE_SIZE * CMA_MIN_ALIGNMENT_PAGES)
+@@ -56,7 +56,7 @@ extern bool cma_release(struct cma *cma,
  
- struct cma;
-+struct folio;
-+
-+bool cma_folio_is_longterm_pinnable(struct folio *folio);
+ struct page *cma_alloc_frozen(struct cma *cma, unsigned long count,
+ 		unsigned int align, bool no_warn);
+-struct page *cma_alloc_frozen_compound(struct cma *cma, unsigned int order);
++struct page *cma_alloc_frozen_compound(struct cma *cma, unsigned int order, gfp_t gfp);
+ bool cma_release_frozen(struct cma *cma, const struct page *pages,
+ 		unsigned long count);
  
- extern unsigned long totalcma_pages;
- extern phys_addr_t cma_get_base(const struct cma *cma);
---- a/include/linux/mm.h~mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios
-+++ a/include/linux/mm.h
-@@ -38,6 +38,7 @@
- #include <linux/bitops.h>
- #include <linux/iommu-debug-pagealloc.h>
- #include <linux/kcsan-checks.h>
-+#include <linux/cma.h>
- 
- struct mempolicy;
- struct anon_vma;
-@@ -3045,15 +3046,18 @@ static inline bool is_zero_folio(const s
- 	return is_zero_page(&folio->page);
- }
- 
--/* MIGRATE_CMA and ZONE_MOVABLE do not allow pin folios */
- #ifdef CONFIG_MIGRATION
-+/*
-+ * MIGRATE_CMA and ZONE_MOVABLE folios cannot normally be long-term pinned.
-+ * CMA may allow pinning folios explicitly allocated from its areas.
-+ */
- static inline bool folio_is_longterm_pinnable(struct folio *folio)
- {
- #ifdef CONFIG_CMA
- 	int mt = folio_migratetype(folio);
- 
- 	if (mt == MIGRATE_CMA || mt == MIGRATE_ISOLATE)
--		return false;
-+		return cma_folio_is_longterm_pinnable(folio);
- #endif
- 	/* The zero page can be "pinned" but gets special handling. */
- 	if (is_zero_folio(folio))
-@@ -3072,7 +3076,6 @@ static inline bool folio_is_longterm_pin
- 
- 	/* Otherwise, non-movable zone folios can be pinned. */
- 	return !folio_is_zone_movable(folio);
--
- }
- #else
- static inline bool folio_is_longterm_pinnable(struct folio *folio)
---- a/mm/cma.c~mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios
+--- a/mm/cma.c~mm-hugetlb-fix-gfp-mask-propagation-to-cma
 +++ a/mm/cma.c
-@@ -29,6 +29,7 @@
- #include <linux/highmem.h>
- #include <linux/io.h>
- #include <linux/kmemleak.h>
-+#include <linux/hugetlb.h>
- #include <trace/events/cma.h>
+@@ -837,9 +837,15 @@ struct page *cma_alloc_frozen(struct cma
+ 	return __cma_alloc_frozen(cma, count, align, gfp);
+ }
  
- #include "internal.h"
-@@ -38,6 +39,16 @@
- struct cma cma_areas[MAX_CMA_AREAS];
- unsigned int cma_area_count;
- 
-+bool cma_folio_is_longterm_pinnable(struct folio *folio)
-+{
-+	/*
-+	 * Explicitly allocated CMA folios own their CMA memory and can be
-+	 * pinned even in ZONE_MOVABLE, as CMA memory cannot be offlined.
-+	 * For now, only HugeTLB tracks these allocations with a folio flag.
-+	 */
-+	return folio_test_hugetlb(folio) && folio_test_hugetlb_cma(folio);
-+}
-+
- phys_addr_t cma_get_base(const struct cma *cma)
+-struct page *cma_alloc_frozen_compound(struct cma *cma, unsigned int order)
++struct page *cma_alloc_frozen_compound(struct cma *cma, unsigned int order, gfp_t gfp)
  {
- 	WARN_ON_ONCE(cma->nranges != 1);
+-	gfp_t gfp = GFP_KERNEL | __GFP_COMP | __GFP_NOWARN;
++	/*
++	 * The only caller of cma_alloc_frozen_compound() is hugetlb, and
++	 * hugetlb constructs its gfp mask via htlb_alloc_mask(), which already
++	 * sets __GFP_COMP. Check here for usecases bypassing htlb_alloc_mask().
++	 */
++	if (WARN_ON_ONCE(!(gfp & __GFP_COMP)))
++		return NULL;
+ 
+ 	return __cma_alloc_frozen(cma, 1 << order, order, gfp);
+ }
+--- a/mm/hugetlb_cma.c~mm-hugetlb-fix-gfp-mask-propagation-to-cma
++++ a/mm/hugetlb_cma.c
+@@ -69,14 +69,14 @@ retry_cpuset:
+ 	}
+ 
+ 	if (hugetlb_cma[nid] && node_isset(nid, *nmask))
+-		page = cma_alloc_frozen_compound(hugetlb_cma[nid], order);
++		page = cma_alloc_frozen_compound(hugetlb_cma[nid], order, gfp_mask);
+ 
+ 	if (!page && !(gfp_mask & __GFP_THISNODE)) {
+ 		for_each_node_mask(node, *nmask) {
+ 			if (node == nid || !hugetlb_cma[node])
+ 				continue;
+ 
+-			page = cma_alloc_frozen_compound(hugetlb_cma[node], order);
++			page = cma_alloc_frozen_compound(hugetlb_cma[node], order, gfp_mask);
+ 			if (page)
+ 				break;
+ 		}
 _
 
 Patches currently in -mm which might be from zhengqi.arch@bytedance.com are
