@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946291;
-	b=JdLQXHfBNLRsOqYlBHqdrM4wuA28thDSLsmAsOWC/HJdP8Wg9MrSBPeCdHdsxQZK1wl0
-	 IgUYqskvG2gwADwqKKnMX8H/Cb2K1q0VkGxxgO64gJTWctqMArP3W1dvX6k72QOpJLrK9
-	 pFdpSDxGADjfB5OpHk9GqJmcYBv8OZocH1XZaB8ClWDRVL8tUhsyrCgAnoaYYwGb2Lsgv
-	 wei1OA97Lwmn5exG/xRhegA4vl2dSOFzYnc+K2cTMq22+5Rxx+5HwpOKWoRsccUMEitcJ
-	 9cmR1NmuODkkbuEAjRlpMMKJxmxXfMZGRmHNi7J05nfGcvKCZZtEHpn/jzD1bizJy2w==
+	t=1796946292;
+	b=CqPS8AE2Dv3n/KDeG/eGlH6WbkExurAmAY64/2l5Hlr4jS3V7C8AD7oMDC0qDOtGzEFp
+	 ml07fnC6ryrnOzaCBobEVZWHBSg0GlW2fqJWGwfNs3sE5EIltaIHkwzfTtMuT9tbECcOW
+	 wi/FY7X8Bq7KS0nA9dd77oBlsPcAhhloLs8kecIsDPb62BOnGpYEHINe2M51aW9JUkHOj
+	 edNIFJVsNvJi1rqT0hEt46vpSqFcm+bjiKXqE31m+8nTX23cucJV1HZ9jNFUDg2hqkyeD
+	 TOqC1gFBbw9a8ilpOQ4dg4AERDtMDILblfxGhpM7TTHMsskQw5A48VohWzpBNI3zgXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946292;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=jkRySIiLbDlbvuOkBn6D86zIhdse+2YcwI7G3kdrOIU=;
-	b=fjtcMogc19NHp0a3paodWCD9laay8OJI9Ye1V5jMG5LNfDnFKxeOdIcRIaTZwZVy3WjX
-	 YWzd3E5Ep5zOtSravziwrB8lu+4sjseVZupGhoGmTjvNtlz3etPRLGwf5bI64ItRp8gK9
-	 bguW1+0RhkoObbhIg3HKmuAOdaj7ynspp7h6D5PwkUUISrOeHoA9XMZZYXQW33EK4TnPd
-	 Ilvsxeop8C4vldJ30ldZFrIPEDCb5kE5D0yCgF+hYz8Ih2hkPGqBA+7HM2ZaprYRjPy/7
-	 w1jvYy48xzzjNSvU2IzWfvo3nQZVx2BYn5vSWz62cOl8npPOXNJPTqF3khiB5eXqpCw==
+	bh=NCidp7yg9bv8f2ob1laZBsEA5ftyXkUfe5KmSqfsqzY=;
+	b=XIGEukfflTNNR92JIwPHnIJ7JdcpiJEglj5SXq2Zq863rpoiHoPsU/MeeSO3EVPnYd01
+	 AqRD2k+p1JLc01Qlqg3kd3U0zZuv/lH7gODGy8lfOPwIUj8TbfefXIu1UIQlvsLeNhkHC
+	 nnhKG4bXtBkyPmAi/j4y//txFfoujJQI6/AcTMGBIirqkbx9AKSTUG55qEvtVx/6HzH8p
+	 4e17gttphdcLtqdyGiXb/Fdr38wVVzc7ej29BY9ZhiBjvTkbi3aCTc3po0stKqLEZUTjM
+	 rM85uBV2lpTz3+z5iedokWdON7WWKCxUzTcKeqtk2g3VVdLjnErsQoDB5s4QnhNL+JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lsZrI123;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YqAaHhFJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0479606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D608E606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lsZrI123
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 667911F0092B;
-	Thu, 10 Dec 2026 23:44:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YqAaHhFJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AD7F1F0092B;
+	Thu, 10 Dec 2026 23:44:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946291;
-	bh=jkRySIiLbDlbvuOkBn6D86zIhdse+2YcwI7G3kdrOIU=;
+	d=linux-foundation.org; s=korg; t=1796946292;
+	bh=NCidp7yg9bv8f2ob1laZBsEA5ftyXkUfe5KmSqfsqzY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=lsZrI123MPSiZtRN/I3jFVcExTuba8gKeuyt9eHhK43Dq9J/4ZCmhM3hGdkiyS2mp
-	 gRjBkW4QUmia+h45X3as+eB+q5XM8qbwx1fyTu4fGObmVWClMKKbUWwzy7PKRKCXWh
-	 o18+hjdYLh3pVsvWKicmtb8EVnpAGud50oP/nDVI=
-Date: Thu, 10 Dec 2026 15:44:51 -0800
-To: mm-commits@vger.kernel.org,mark@fasheh.com,jlbec@evilplan.org,
-	heming.zhao@suse.com,hch@lst.de,joseph.qi@linux.alibaba.com,
+	b=YqAaHhFJstJCEojoxomo+BGgpvaI/sTGHOgopIr7S707422gu57PVjalVghDqOvhz
+	 u7iIBijaHDaNvxQ/x/d4zf6w9jPh43QtCuNqLLvT8coS23/p8EfK4I6Mp7mM4Bu2Vk
+	 oqq15mU/Mn6oOFueAWLtxxS0e1M/ipImowTYMu3E=
+Date: Thu, 10 Dec 2026 15:44:52 -0800
+To: mm-commits@vger.kernel.org,kent.overstreet@linux.dev,nogunix@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205143959.704982-11-joseph.qi@linux.alibaba.com>
-References: <20261205143959.704982-11-joseph.qi@linux.alibaba.com>
-Subject: [merged mm-nonmm-stable] ocfs2-make-buffered-writes-wait-for-in-flight-direct-writes.patch removed from -mm tree
-Message-Id: <20261210234451.667911F0092B@smtp.kernel.org>
+In-Reply-To: <20261205-genradix-kunit-v1-1-c8ca8001a982@gmail.com>
+References: <20261205-genradix-kunit-v1-1-c8ca8001a982@gmail.com>
+Subject: [merged mm-nonmm-stable] lib-tests-add-kunit-tests-for-generic-radix-trees.patch removed from -mm tree
+Message-Id: <20261210234452.9AD7F1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,190 +55,438 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: make buffered writes wait for in-flight direct writes
+     Subject: lib/tests: add KUnit tests for generic radix trees
 has been removed from the -mm tree.  Its filename was
-     ocfs2-make-buffered-writes-wait-for-in-flight-direct-writes.patch
+     lib-tests-add-kunit-tests-for-generic-radix-trees.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: make buffered writes wait for in-flight direct writes
-Date: Sat, 05 Dec 2026 22:39:59 +0800
+From: Masaharu Noguchi <nogunix@gmail.com>
+Subject: lib/tests: add KUnit tests for generic radix trees
+Date: Sat, 05 Dec 2026 18:16:42 +0900
 
-ocfs2_unwritten_check() lets a buffered write skip zeroing and unwritten
-conversion for a cluster that an in-flight direct write has put on
-ip_unwritten_list, on the assumption that the dio will convert it.  The
-dio only converts the range it actually completed, and converts nothing
-at all when it fails, so a dio which ends short or errors leaves the
-cluster unwritten while the buffered data sits in a dirty folio.  Once
-that folio is written back and evicted the data reads back as zeroes.
+lib/generic-radix-tree.c provides typed sparse arrays (GENRADIX) used
+across the kernel, but currently has no KUnit regression tests.
 
-Wait for foreign entries on ip_unwritten_wq before taking any lock in
-ocfs2_write_begin(), the same way ocfs2_dio_wr_map_blocks() already does.
-The wait must be outside ip_alloc_sem and the inode cluster lock because
-ocfs2_dio_end_io_write() takes both to convert.  Every caller holds
-i_rwsem and entries are only added under it, so the set can only shrink
-and no retry loop is needed.  The folio is not locked yet at this point,
-so there is no ordering conflict with ocfs2_grab_folios_direct().
+Add a KUnit test suite (lib/tests/genradix_kunit.c) covering the core
+semantics of generic radix trees:
 
-The same race exists in the gap between i_size and an extending write:
-ocfs2_zero_extend() skips unwritten clusters, so an in-flight dio there
-could later convert a cluster whose tail past i_size was never zeroed,
-exposing stale blocks once this write extends i_size past it.
-ocfs2_dio_zero_eof() therefore waits for foreign entries in [i_size, pos)
-before taking the inode lock, and ocfs2_wait_foreign_unwritten() widens
-cstart down to i_size so an extending buffered write waits on the cluster
-containing i_size too.
+ - empty tree lookups and forward/reverse iteration
+ - basic allocation, zero-initialization, and idempotent re-allocation
+ - sparse indexing across multiple tree depths
+ - non-power-of-two element sizes (12-byte struct with node remainder)
+   for offset calculation and forward/reverse iteration
+ - genradix_for_each_from() and genradix_for_each_reverse()
+ - genradix_prealloc() and genradix_ptr_alloc_preallocated()
+ - genradix_free() and tree reuse
+ - boundary iterator peek behavior at SIZE_MAX and past tree depth
 
-page_mkwrite is deliberately left alone.  It holds no i_rwsem, so entries
-can appear between the wait and taking ip_alloc_sem, and it holds the
-inode cluster lock and ip_alloc_sem that ocfs2_dio_end_io_write() needs
-to convert, so a wait there would deadlock against the completion of any
-in-flight dio on the range.  It is also reachable through get_user_pages()
-from bio_iov_iter_get_pages() when a direct read's destination buffer is
-an mmap of the same file.  The mmap window therefore remains open.
+Tested under ARCH=um with:
+  ./tools/testing/kunit/kunit.py run \
+    --kconfig_add CONFIG_GENRADIX_KUNIT_TEST=y 'genradix'
 
-Link: https://patch.msgid.link/20261205143959.704982-11-joseph.qi@linux.alibaba.com
-Fixes: 4506cfb6f8ca ("ocfs2: record UNWRITTEN extents when populate write desc")
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Sample KUnit output:
+
+    [PASSED] genradix_test_empty
+    [PASSED] genradix_test_basic_alloc_and_lookup
+    [PASSED] genradix_test_sparse_growth
+    [PASSED] genradix_test_non_pow2_struct
+    [PASSED] genradix_test_iter_from_and_reverse
+    [PASSED] genradix_test_prealloc
+    [PASSED] genradix_test_ptr_alloc_preallocated
+    [PASSED] genradix_test_free_and_reuse
+    [PASSED] genradix_test_iter_boundary
+    ==================== [PASSED] genradix =====================
+    Testing complete. Ran 9 tests: passed: 9
+
+Also verified W=1 compilation of lib/tests/genradix_kunit.o with no
+warnings.
+
+Link: https://patch.msgid.link/20261205-genradix-kunit-v1-1-c8ca8001a982@gmail.com
+Signed-off-by: Masaharu Noguchi <nogunix@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Kent Overstreet <kent.overstreet@linux.dev>
 
- fs/ocfs2/aops.c |   79 +++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 71 insertions(+), 8 deletions(-)
+ MAINTAINERS                |    1 
+ lib/Kconfig.debug          |   15 +
+ lib/tests/Makefile         |    1 
+ lib/tests/genradix_kunit.c |  321 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 338 insertions(+)
 
---- a/fs/ocfs2/aops.c~ocfs2-make-buffered-writes-wait-for-in-flight-direct-writes
-+++ a/fs/ocfs2/aops.c
-@@ -1808,12 +1808,14 @@ static bool ocfs2_dio_foreign_unwritten(
-  * write might get shortened afterwards.
-  *
-  * TODO:
-- * Buffered writes or mmap page_mkwrite faults clear c_needs_zero and
-- * c_clear_unwritten, relying on the in-flight direct write to zero the cluster
-- * and convert the extent. If the direct write fails after
-- * ocfs2_dio_wr_map_blocks() drops ip_alloc_sem and ocfs2_inode_lock() before
-- * user pages are pinned or bios are submitted or rw_lock, they will lose data
-- * or expose uninitialized disk blocks.
-+ * mmap page_mkwrite faults clear c_needs_zero and c_clear_unwritten, relying
-+ * on the in-flight direct write to zero the cluster and convert the extent.
-+ * If the direct write fails after ocfs2_dio_wr_map_blocks() drops ip_alloc_sem
-+ * and ocfs2_inode_lock() before user pages are pinned or bios are submitted or
-+ * rw_lock, they will lose data or expose uninitialized disk blocks.  Buffered
-+ * writes wait for the dio first, see ocfs2_wait_foreign_unwritten(), but
-+ * page_mkwrite holds the inode cluster lock and ip_alloc_sem the conversion
-+ * needs, so it cannot wait there.
-  */
- static void ocfs2_unwritten_check_locked(struct inode *inode,
- 					 struct ocfs2_write_ctxt *wc,
-@@ -2628,6 +2630,39 @@ out:
- 	return ret;
- }
+--- a/lib/Kconfig.debug~lib-tests-add-kunit-tests-for-generic-radix-trees
++++ a/lib/Kconfig.debug
+@@ -2845,6 +2845,21 @@ config ERRSEQ_KUNIT_TEST
  
+ 	  If unsure, say N.
+ 
++config GENRADIX_KUNIT_TEST
++	tristate "KUnit test for generic radix trees" if !KUNIT_ALL_TESTS
++	depends on KUNIT
++	default KUNIT_ALL_TESTS
++	help
++	  This builds the generic radix tree KUnit test suite.
++	  It tests allocation, sparse lookup, forward and reverse iteration,
++	  non-power-of-two element sizes, preallocation, and cleanup of
++	  generic radix trees (lib/generic-radix-tree.c).
++
++	  For more information on KUnit and unit tests in general please refer
++	  to the KUnit documentation in Documentation/dev-tools/kunit/.
++
++	  If unsure, say N.
++
+ config KFIFO_KUNIT_TEST
+ 	tristate "KUnit Test for the generic kernel FIFO implementation" if !KUNIT_ALL_TESTS
+ 	depends on KUNIT
+diff --git a/lib/tests/genradix_kunit.c a/lib/tests/genradix_kunit.c
+new file mode 100644
+--- /dev/null
++++ a/lib/tests/genradix_kunit.c
+@@ -0,0 +1,321 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Wait for direct writes still in flight on [pos, pos + len) to finish.
-+ * A buffered write must not defer its zeroing to a dio which may never
-+ * convert the cluster: if that dio ends short or fails, the cluster stays
-+ * unwritten on disk and the buffered data reads back as zeroes.
++ * KUnit tests for the generic radix tree (lib/generic-radix-tree.c).
 + *
-+ * Must be called without ip_alloc_sem or the inode cluster lock held,
-+ * because ocfs2_dio_end_io_write() takes both to convert.  i_rwsem is held
-+ * by every caller and all entries are added under it, so the set can only
-+ * shrink while we wait and no retry is needed.
++ * Exercises allocation, zero-initialization, sparse indexing across
++ * multiple tree depths, power-of-two and non-power-of-two element sizes,
++ * forward and reverse iteration, preallocation, boundary peek behavior,
++ * and freeing/reinitialization.
 + */
-+static int ocfs2_wait_foreign_unwritten(struct inode *inode, loff_t pos,
-+					unsigned int len)
++#include <kunit/resource.h>
++#include <kunit/test.h>
++
++#include <linux/generic-radix-tree.h>
++#include <linux/gfp.h>
++#include <linux/limits.h>
++#include <linux/module.h>
++
++struct odd_entry {
++	u32 a;
++	u32 b;
++	u32 c;
++};
++
++struct u64_radix_ctx {
++	GENRADIX(u64) radix;
++};
++
++struct odd_radix_ctx {
++	GENRADIX(struct odd_entry) radix;
++};
++
++static void genradix_test_free_action(void *data)
 +{
-+	struct ocfs2_inode_info *oi = OCFS2_I(inode);
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
-+	/*
-+	 * An extending write zeroes the gap from i_size, so wait on the
-+	 * cluster containing i_size too: a dio there may still convert it
-+	 * after ocfs2_zero_extend() skipped it as unwritten, exposing the
-+	 * unzeroed tail below the new i_size.
-+	 */
-+	u32 cstart = min_t(loff_t, pos, i_size_read(inode)) >>
-+		     osb->s_clustersize_bits;
-+	u32 cend = ocfs2_clusters_for_bytes(inode->i_sb, pos + len);
-+
-+	if (!ocfs2_dio_foreign_unwritten(oi, cstart, cend, NULL))
-+		return 0;
-+
-+	return wait_event_killable(oi->ip_unwritten_wq,
-+			!ocfs2_dio_foreign_unwritten(oi, cstart, cend, NULL));
++	__genradix_free(data);
 +}
 +
- static int ocfs2_write_begin(const struct kiocb *iocb,
- 			     struct address_space *mapping,
- 			     loff_t pos, unsigned len,
-@@ -2637,6 +2672,10 @@ static int ocfs2_write_begin(const struc
- 	struct buffer_head *di_bh = NULL;
- 	struct inode *inode = mapping->host;
- 
-+	ret = ocfs2_wait_foreign_unwritten(inode, pos, len);
-+	if (ret)
-+		return ret;
++static struct u64_radix_ctx *alloc_u64_radix(struct kunit *test)
++{
++	struct u64_radix_ctx *ctx;
 +
- 	ret = ocfs2_inode_lock(inode, &di_bh, 1);
- 	if (ret) {
- 		mlog_errno(ret);
-@@ -2977,6 +3016,7 @@ static int ocfs2_write_end(const struct
- int ocfs2_dio_zero_eof(struct inode *inode, loff_t pos, size_t count)
- {
- 	struct ocfs2_inode_info *oi = OCFS2_I(inode);
-+	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
- 	struct buffer_head *di_bh = NULL;
- 	int ret;
- 	loff_t isize = i_size_read(inode);
-@@ -2989,9 +3029,32 @@ int ocfs2_dio_zero_eof(struct inode *ino
- 	 * volume there is nothing to do here and no need to take the cluster
- 	 * lock. The non-sparse path below always has allocation work left.
- 	 */
--	if (ocfs2_sparse_alloc(OCFS2_SB(inode->i_sb)) && pos <= isize)
-+	if (ocfs2_sparse_alloc(osb) && pos <= isize)
- 		return 0;
- 
-+	/*
-+	 * An in-flight dio may own an unwritten cluster in the gap [i_size,
-+	 * pos).  ocfs2_zero_extend() skips unwritten clusters, so that dio
-+	 * would later convert the cluster to written with its tail past
-+	 * i_size never zeroed, exposing stale blocks once this write extends
-+	 * i_size beyond it.  Wait for those dios to finish first: afterwards
-+	 * the cluster is either written (and gets zeroed here) or unwritten
-+	 * and unowned (and stays unwritten, reading as zeroes).  i_rwsem is
-+	 * held, so no new dio records clusters while we wait and the set only
-+	 * shrinks.  Wait before taking the inode lock and ip_alloc_sem, which
-+	 * ->end_io() needs to convert.
-+	 */
-+	if (pos > isize) {
-+		u32 cstart = isize >> osb->s_clustersize_bits;
-+		u32 cend = ocfs2_clusters_for_bytes(inode->i_sb, pos);
++	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ctx);
++	genradix_init(&ctx->radix);
++	KUNIT_ASSERT_EQ(test,
++			kunit_add_action_or_reset(test, genradix_test_free_action,
++						  &ctx->radix.tree),
++			0);
++	return ctx;
++}
 +
-+		ret = wait_event_killable(oi->ip_unwritten_wq,
-+				!ocfs2_dio_foreign_unwritten(oi, cstart, cend,
-+							     NULL));
-+		if (ret)
-+			return ret;
++static void genradix_test_empty(struct kunit *test)
++{
++	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
++	struct genradix_iter iter;
++	u64 *p;
++	unsigned int count = 0;
++
++	KUNIT_EXPECT_NULL(test, genradix_ptr(&ctx->radix, 0));
++	KUNIT_EXPECT_NULL(test, genradix_ptr(&ctx->radix, 1024));
++	KUNIT_EXPECT_NULL(test, genradix_ptr_inlined(&ctx->radix, 0));
++
++	genradix_for_each(&ctx->radix, iter, p)
++		count++;
++	KUNIT_EXPECT_EQ(test, count, 0U);
++
++	genradix_for_each_reverse(&ctx->radix, iter, p)
++		count++;
++	KUNIT_EXPECT_EQ(test, count, 0U);
++}
++
++static void genradix_test_basic_alloc_and_lookup(struct kunit *test)
++{
++	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
++	u64 *p1, *p2;
++
++	p1 = genradix_ptr_alloc(&ctx->radix, 0, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p1);
++	KUNIT_EXPECT_EQ(test, *p1, 0ULL);
++
++	*p1 = 0xdeadbeefcafebabeULL;
++
++	/* Re-allocating the same index returns the same slot without zeroing. */
++	p2 = genradix_ptr_alloc(&ctx->radix, 0, GFP_KERNEL);
++	KUNIT_EXPECT_PTR_EQ(test, p2, p1);
++	KUNIT_EXPECT_EQ(test, *p2, 0xdeadbeefcafebabeULL);
++
++	KUNIT_EXPECT_PTR_EQ(test, genradix_ptr(&ctx->radix, 0), p1);
++	KUNIT_EXPECT_PTR_EQ(test, genradix_ptr_inlined(&ctx->radix, 0), p1);
++}
++
++static void genradix_test_sparse_growth(struct kunit *test)
++{
++	static const size_t indices[] = { 0, 1, 63, 64, 512, 4096, 100000, 1000000 };
++	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(indices); i++) {
++		u64 *p = genradix_ptr_alloc(&ctx->radix, indices[i], GFP_KERNEL);
++
++		KUNIT_ASSERT_NOT_NULL(test, p);
++		KUNIT_EXPECT_EQ(test, *p, 0ULL);
++		*p = (u64)indices[i] + 1;
 +	}
 +
- 	ret = ocfs2_inode_lock(inode, &di_bh, 1);
- 	if (ret) {
- 		mlog_errno(ret);
-@@ -2999,7 +3062,7 @@ int ocfs2_dio_zero_eof(struct inode *ino
- 	}
++	for (i = 0; i < ARRAY_SIZE(indices); i++) {
++		u64 *p = genradix_ptr(&ctx->radix, indices[i]);
++
++		KUNIT_ASSERT_NOT_NULL(test, p);
++		KUNIT_EXPECT_EQ(test, *p, (u64)indices[i] + 1);
++	}
++
++	/* Unallocated intermediate and out-of-range indices return NULL. */
++	KUNIT_EXPECT_NULL(test, genradix_ptr(&ctx->radix, 50000));
++	KUNIT_EXPECT_NULL(test, genradix_ptr(&ctx->radix, 2000000));
++}
++
++static void genradix_test_non_pow2_struct(struct kunit *test)
++{
++	/*
++	 * 12 bytes does not evenly divide GENRADIX_NODE_SIZE (512), leaving
++	 * a node remainder and exercising the non-power-of-two offset and
++	 * iterator advance/rewind paths.
++	 */
++	static const size_t indices[] = { 0, 1, 41, 42, 43, 84, 200, 5000 };
++	struct odd_radix_ctx *ctx;
++	struct genradix_iter iter;
++	struct odd_entry *p;
++	unsigned int i, found;
++
++	static_assert(sizeof(struct odd_entry) == 12);
++	static_assert(GENRADIX_NODE_SIZE % sizeof(struct odd_entry) != 0);
++
++	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ctx);
++	genradix_init(&ctx->radix);
++	KUNIT_ASSERT_EQ(test,
++			kunit_add_action_or_reset(test, genradix_test_free_action,
++						  &ctx->radix.tree),
++			0);
++
++	for (i = 0; i < ARRAY_SIZE(indices); i++) {
++		p = genradix_ptr_alloc(&ctx->radix, indices[i], GFP_KERNEL);
++		KUNIT_ASSERT_NOT_NULL(test, p);
++		KUNIT_EXPECT_EQ(test, p->a, 0U);
++		KUNIT_EXPECT_EQ(test, p->b, 0U);
++		KUNIT_EXPECT_EQ(test, p->c, 0U);
++
++		p->a = indices[i] + 1;
++		p->b = (indices[i] + 1) * 3;
++		p->c = (indices[i] + 1) * 7;
++	}
++
++	/* Forward iteration visits all populated entries in ascending order. */
++	found = 0;
++	genradix_for_each(&ctx->radix, iter, p) {
++		if (!p->a)
++			continue;
++		KUNIT_ASSERT_LT(test, found, (unsigned int)ARRAY_SIZE(indices));
++		KUNIT_EXPECT_EQ(test, iter.pos, indices[found]);
++		KUNIT_EXPECT_EQ(test, p->a, (u32)(indices[found] + 1));
++		KUNIT_EXPECT_EQ(test, p->b, (u32)((indices[found] + 1) * 3));
++		KUNIT_EXPECT_EQ(test, p->c, (u32)((indices[found] + 1) * 7));
++		found++;
++	}
++	KUNIT_EXPECT_EQ(test, found, (unsigned int)ARRAY_SIZE(indices));
++
++	/* Reverse iteration visits all populated entries in descending order. */
++	found = ARRAY_SIZE(indices);
++	genradix_for_each_reverse(&ctx->radix, iter, p) {
++		if (!p->a)
++			continue;
++		KUNIT_ASSERT_GT(test, found, 0U);
++		found--;
++		KUNIT_EXPECT_EQ(test, iter.pos, indices[found]);
++		KUNIT_EXPECT_EQ(test, p->a, (u32)(indices[found] + 1));
++	}
++	KUNIT_EXPECT_EQ(test, found, 0U);
++}
++
++static void genradix_test_iter_from_and_reverse(struct kunit *test)
++{
++	static const size_t indices[] = { 3, 70, 1024, 65536 };
++	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
++	struct genradix_iter iter;
++	u64 *p;
++	unsigned int i, found;
++
++	for (i = 0; i < ARRAY_SIZE(indices); i++) {
++		p = genradix_ptr_alloc(&ctx->radix, indices[i], GFP_KERNEL);
++		KUNIT_ASSERT_NOT_NULL(test, p);
++		*p = indices[i] + 10;
++	}
++
++	/* genradix_for_each_from() skips entries strictly below @start. */
++	found = 1;
++	genradix_for_each_from(&ctx->radix, iter, p, 70) {
++		if (!*p)
++			continue;
++		KUNIT_ASSERT_LT(test, found, (unsigned int)ARRAY_SIZE(indices));
++		KUNIT_EXPECT_EQ(test, iter.pos, indices[found]);
++		KUNIT_EXPECT_EQ(test, *p, (u64)(indices[found] + 10));
++		found++;
++	}
++	KUNIT_EXPECT_EQ(test, found, (unsigned int)ARRAY_SIZE(indices));
++
++	/* Reverse iteration covers all entries in strictly descending order. */
++	found = ARRAY_SIZE(indices);
++	genradix_for_each_reverse(&ctx->radix, iter, p) {
++		if (!*p)
++			continue;
++		KUNIT_ASSERT_GT(test, found, 0U);
++		found--;
++		KUNIT_EXPECT_EQ(test, iter.pos, indices[found]);
++		KUNIT_EXPECT_EQ(test, *p, (u64)(indices[found] + 10));
++	}
++	KUNIT_EXPECT_EQ(test, found, 0U);
++}
++
++static void genradix_test_prealloc(struct kunit *test)
++{
++	const size_t nr = 300;
++	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
++	size_t i;
++
++	KUNIT_ASSERT_EQ(test, genradix_prealloc(&ctx->radix, nr, GFP_KERNEL), 0);
++
++	for (i = 0; i < nr; i++) {
++		u64 *p = genradix_ptr(&ctx->radix, i);
++
++		KUNIT_ASSERT_NOT_NULL(test, p);
++		KUNIT_EXPECT_EQ(test, *p, 0ULL);
++		*p = i + 1;
++	}
++
++	for (i = 0; i < nr; i++) {
++		u64 *p = genradix_ptr(&ctx->radix, i);
++
++		KUNIT_ASSERT_NOT_NULL(test, p);
++		KUNIT_EXPECT_EQ(test, *p, (u64)(i + 1));
++	}
++}
++
++static void genradix_test_ptr_alloc_preallocated(struct kunit *test)
++{
++	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
++	struct genradix_node *prealloc;
++	u64 *p;
++
++	prealloc = genradix_alloc_node(GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, prealloc);
++
++	p = genradix_ptr_alloc_preallocated(&ctx->radix, 5, &prealloc, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++	KUNIT_EXPECT_NULL(test, prealloc);
++	KUNIT_EXPECT_EQ(test, *p, 0ULL);
++
++	*p = 0x12345678ULL;
++	KUNIT_EXPECT_PTR_EQ(test, genradix_ptr(&ctx->radix, 5), p);
++	KUNIT_EXPECT_EQ(test, *genradix_ptr(&ctx->radix, 5), 0x12345678ULL);
++}
++
++static void genradix_test_free_and_reuse(struct kunit *test)
++{
++	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
++	u64 *p;
++
++	p = genradix_ptr_alloc(&ctx->radix, 128, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++	*p = 0xabcdULL;
++
++	genradix_free(&ctx->radix);
++	KUNIT_EXPECT_NULL(test, genradix_ptr(&ctx->radix, 128));
++
++	p = genradix_ptr_alloc(&ctx->radix, 128, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++	KUNIT_EXPECT_EQ(test, *p, 0ULL);
++}
++
++static void genradix_test_iter_boundary(struct kunit *test)
++{
++	struct u64_radix_ctx *ctx = alloc_u64_radix(test);
++	struct genradix_iter iter;
++	u64 *p;
++
++	p = genradix_ptr_alloc(&ctx->radix, 0, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, p);
++	*p = 42;
++
++	/* Peeking at SIZE_MAX offset must cleanly return NULL. */
++	iter.offset = SIZE_MAX;
++	iter.pos = SIZE_MAX;
++	KUNIT_EXPECT_NULL(test, genradix_iter_peek(&iter, &ctx->radix));
++	KUNIT_EXPECT_NULL(test, genradix_iter_peek_prev(&iter, &ctx->radix));
++
++	/* Peeking past the allocated tree depth must cleanly return NULL. */
++	iter = genradix_iter_init(&ctx->radix, 1000000);
++	KUNIT_EXPECT_NULL(test, genradix_iter_peek(&iter, &ctx->radix));
++}
++
++static struct kunit_case genradix_test_cases[] = {
++	KUNIT_CASE(genradix_test_empty),
++	KUNIT_CASE(genradix_test_basic_alloc_and_lookup),
++	KUNIT_CASE(genradix_test_sparse_growth),
++	KUNIT_CASE(genradix_test_non_pow2_struct),
++	KUNIT_CASE(genradix_test_iter_from_and_reverse),
++	KUNIT_CASE(genradix_test_prealloc),
++	KUNIT_CASE(genradix_test_ptr_alloc_preallocated),
++	KUNIT_CASE(genradix_test_free_and_reuse),
++	KUNIT_CASE(genradix_test_iter_boundary),
++	{},
++};
++
++static struct kunit_suite genradix_test_suite = {
++	.name = "genradix",
++	.test_cases = genradix_test_cases,
++};
++
++kunit_test_suite(genradix_test_suite);
++
++MODULE_DESCRIPTION("KUnit tests for generic radix trees");
++MODULE_LICENSE("GPL");
+--- a/lib/tests/Makefile~lib-tests-add-kunit-tests-for-generic-radix-trees
++++ a/lib/tests/Makefile
+@@ -24,6 +24,7 @@ obj-$(CONFIG_FORTIFY_KUNIT_TEST) += fort
+ CFLAGS_test_fprobe.o += $(CC_FLAGS_FTRACE)
+ obj-$(CONFIG_FPROBE_SANITY_TEST) += test_fprobe.o
+ obj-$(CONFIG_GENALLOC_KUNIT_TEST) += genalloc_kunit.o
++obj-$(CONFIG_GENRADIX_KUNIT_TEST) += genradix_kunit.o
+ obj-$(CONFIG_GLOB_KUNIT_TEST) += glob_kunit.o
+ obj-$(CONFIG_HASHTABLE_KUNIT_TEST) += hashtable_test.o
+ obj-$(CONFIG_HASH_KUNIT_TEST) += test_hash.o
+--- a/MAINTAINERS~lib-tests-add-kunit-tests-for-generic-radix-trees
++++ a/MAINTAINERS
+@@ -11306,6 +11306,7 @@ S:	Supported
+ C:	irc://irc.oftc.net/bcache
+ F:	include/linux/generic-radix-tree.h
+ F:	lib/generic-radix-tree.c
++F:	lib/tests/genradix_kunit.c
  
- 	down_write(&oi->ip_alloc_sem);
--	if (ocfs2_sparse_alloc(OCFS2_SB(inode->i_sb)))
-+	if (ocfs2_sparse_alloc(osb))
- 		ret = ocfs2_zero_tail(inode, di_bh, pos);
- 	else
- 		ret = ocfs2_expand_nonsparse_inode(inode, di_bh, pos, count,
+ GENERIC RESISTIVE TOUCHSCREEN ADC DRIVER
+ M:	Eugen Hristev <ehristev@kernel.org>
 _
 
-Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
+Patches currently in -mm which might be from nogunix@gmail.com are
 
 
