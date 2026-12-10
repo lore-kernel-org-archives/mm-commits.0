@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942329;
-	b=daTZ2dTgYN9V+O0utWenhmOmFCxTlNtY7yPbQDrjwboSOYqh77btFwR5DBmI81kl8u8c
-	 VbzN+XgrlmrK4U74fDUHA6Sh8nH1XaCVbuldb/ZCL/DB6qQ+Cr2LGLxvCizW9X2kru+wj
-	 ZNZl4VAk0ZH7cNtB3/F40Jo4XYWonxzkXt6aF9e2F55L2f0g+lHHwdiJ5QfDtpluJFFX4
-	 00VlPBh/7YayjpWCfLrHXbMJU/M1AuS4fHVz2KIPn53H0WGPj+pk5WCN064U75OAiaVJd
-	 mN95Ee/AM+ysus959WcKUqjyOs8XlW3RFqXsv75YNKDZWiB1MAuD9roH6oER+kdFsAQ==
+	t=1796942331;
+	b=AG+kNcqgyVrsg9WBCUoNPSIKpCwrh2Cy016MuTftGmwIU7rgmnHm7CUNY5xdTPMgdwIa
+	 /S84oOR1CjXZsgWvAQz4m9gv4kpQu7iH3Hd0IV1cB6MtPlhoJdLhAzX7eqSKGAUW+qUp9
+	 qwmDdhgbyHjkH4pj+4IswNynEf8OvQFmabxxtY0sYZYgE2hjemYVxoAgFwnwBdHXUTm6x
+	 7eOoDqEg92Kk3WJjpf81x4oXdjKJbnHQ8rlbrmAUMx/IU5P2cS/BJvZ4YCvjNrqW9eYWw
+	 jqZrol/SkKcf7/TvM3FqhhZXTrK8Vx4K5/2vtL5gjNVQl9+9GhDk555zsavj8XiUApg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942331;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ACvm7OLWDhuh4FzHP0b3qopOuAFz2yXMPMl+2bJgtew=;
-	b=cavI7kaXbMdD331JEZ/F+W4uWwqvi7hD6NjDQ1ySTcyOjiv0BrKzBwmUMKq2Sf/Y3cms
-	 +y+Fi7iiU+fkbY0x3gGBs/WBq5ynZSVz79KXUaf+LjSx5ME82WdITHksLnhCxupLkPE1i
-	 XWZWgPKzY79oDUSaPzJcadmBFfzt/TCo8he/sTfln4l+uzormd+xFxuxR5xSZrOQwmajj
-	 69z12uSaDMBjluXiYiMKwsetMbIZvj1bp1/As8upjmZJUsN052v4Fub8vx8jSll3UxwmT
-	 xuevtPfvDEw5yM0BBPv3iKbpKQHz1XuxXSFmBDOsUnomuXFQGjybMC6vZjZ1TMANWRw==
+	bh=4HmN5AuGGmBLujyjlwCkoa1qdJV4Yvha9n4DH2MCbzI=;
+	b=nIDtXUcTQ03pKmCRyHlirl5+1Kmyn9rCr78EuKyUnsJ7njGVHZ+PFPVhh3CnQkffvJ2z
+	 7C4bi8Q0VqRzg5X7wawBn9Un/CDg54sZamRNAAW28K9B+39rAub9qB86QNc/9e2s5IJHR
+	 M4E/Hk2pD4W0/ym+ECBkSAhThfL5B+HNujNnxXrADUaxF6AAEeMBjkGWMLtBhYIUmd+oI
+	 bZrDdHoIHDJ2gV5vWSn60Ii4mAAaG+E25lgw28I7tjkiT1ctei4Ev8/Ozm3/21R0gDRwI
+	 fCQ+Y1vFKQaoIqy8sIkx+NQD+oVo2yVXgJZlUS0z1zdpwOGsMSV/hHof7K79euEOJPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="zulLfa/2";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="f5/MqEH/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA1D606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DB8606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zulLfa/2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 591271F0092B;
-	Thu, 10 Dec 2026 22:38:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=f5/MqEH/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D61C1F00936;
+	Thu, 10 Dec 2026 22:38:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942329;
-	bh=ACvm7OLWDhuh4FzHP0b3qopOuAFz2yXMPMl+2bJgtew=;
+	d=linux-foundation.org; s=korg; t=1796942330;
+	bh=4HmN5AuGGmBLujyjlwCkoa1qdJV4Yvha9n4DH2MCbzI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=zulLfa/2x71VbjmGZiUAeszGZFcDnPiFudA9PvCQb1zO6//4bL4nBcn/mbRo/kQlT
-	 zcIufDvvfdnt1asN5JQ5kCdx4jt7FWGIBekyk8nqXcL3kGGeaOp78aRDobdKj3bD2O
-	 aUhocvFyYMjpEqNgUC8q+AqntYWZuFwraK87FpAc=
-Date: Thu, 10 Dec 2026 14:38:48 -0800
-To: mm-commits@vger.kernel.org,osalvador@suse.de,osalvador@kernel.org,
-	muchun.song@linux.dev,jm5905938@gmail.com,david@kernel.org,azpijr@gmail.com,
-	dennylin0707@gmail.com,akpm@linux-foundation.org
+	b=f5/MqEH/RBQOXi2yN+hKy4UPxayE7K8Ju3yuAfj71irQRx+3lEUXo6TulhWFHODjo
+	 0hfirNsxX4qfRV6F9kdnJyl9/8EWVickvmFwoEnK1/ISL7WlBB7kSxOIj+9SbyLu+o
+	 7kARMq3whscuAwLR6OgAA21gdnkabgyMJSdam1JQ=
+Date: Thu, 10 Dec 2026 14:38:50 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,vbabka@kernel.org,
+	surenb@google.com,shuah@kernel.org,rppt@kernel.org,peterx@redhat.com,
+	mhocko@suse.com,ljs@kernel.org,liam@infradead.org,david@kernel.org,
+	chris@chrisdown.name,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261111130145.96534-1-dennylin0707@gmail.com>
-References: <20261111130145.96534-1-dennylin0707@gmail.com>
-Subject: [merged mm-stable] hugetlbfs-report-inode-limits-without-a-memory-subpool.patch removed from -mm tree
-Message-Id: <20261210223849.591271F0092B@smtp.kernel.org>
+In-Reply-To: <avPOlMOmUdjPe5NJ@chrisdown.name>
+References: <avPOlMOmUdjPe5NJ@chrisdown.name>
+Subject: [merged mm-stable] selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test.patch removed from -mm tree
+Message-Id: <20261210223850.9D61C1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,59 +57,226 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: hugetlbfs: report inode limits without a memory subpool
+     Subject: selftests/mm: add UFFDIO_MOVE huge zeropage PMD regression test
 has been removed from the -mm tree.  Its filename was
-     hugetlbfs-report-inode-limits-without-a-memory-subpool.patch
+     selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Hungyu Lin <dennylin0707@gmail.com>
-Subject: hugetlbfs: report inode limits without a memory subpool
-Date: Wed, 11 Nov 2026 13:01:45 +0000
+From: Chris Down <chris@chrisdown.name>
+Subject: selftests/mm: add UFFDIO_MOVE huge zeropage PMD regression test
+Date: Tue, 10 Nov 2026 18:10:28 -0800
 
-A hugetlbfs mount can limit inodes with nr_inodes independently of size or
-min_size.  hugetlbfs_statfs() only fills f_files and f_ffree when a memory
-subpool exists, so an inode-only limit is enforced but its inode counts
-are reported as zero.
+The move-pmd test exercises UFFDIO_MOVE on anonymous THPs but does not
+cover the huge zeropage PMD path.
 
-For example, a fresh mount with nr_inodes=4 reports zero total and free
-inodes instead of 4 and 3.  This hides the inode limit from tools such as
-df -i, even when creating another file fails with ENOSPC.
+Add a test that faults in a huge zeropage PMD, moves it in response to one
+missing fault, and checks that the destination still maps the huge
+zeropage.
 
-Report the inode counters when an inode limit is configured, independently
-of the memory subpool.  Preserve the existing zero and -1 results for
-unlimited inode counts.
-
-Link: https://patch.msgid.link/20261111130145.96534-1-dennylin0707@gmail.com
-Fixes: 74a8a65c5261 ("[PATCH] Fix hugetlbfs_statfs() reporting of block limits")
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+[akpm@linux-foundation.org: read_pmd_pagesize() was renamed to pmd_psize()]
+Link: https://patch.msgid.link/avPOlMOmUdjPe5NJ@chrisdown.name
+Signed-off-by: Chris Down <chris@chrisdown.name>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Tested-by: Aveline Noir <jm5905938@gmail.com>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
 Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Michal Hocko <mhocko@suse.com>
 
- fs/hugetlbfs/inode.c |    2 ++
- 1 file changed, 2 insertions(+)
+ tools/testing/selftests/mm/uffd-unit-tests.c |   98 +++++++++++++++++
+ tools/testing/selftests/mm/vm_util.c         |   29 +++++
+ tools/testing/selftests/mm/vm_util.h         |    2 
+ 3 files changed, 129 insertions(+)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-report-inode-limits-without-a-memory-subpool
-+++ a/fs/hugetlbfs/inode.c
-@@ -1133,6 +1133,8 @@ static int hugetlbfs_statfs(struct dentr
- 				- sbinfo->spool->used_hpages;
- 			buf->f_bavail = buf->f_bfree = free_pages;
- 			spin_unlock_irq(&sbinfo->spool->lock);
-+		}
-+		if (sbinfo->spool || sbinfo->max_inodes >= 0) {
- 			buf->f_files = sbinfo->max_inodes;
- 			buf->f_ffree = sbinfo->free_inodes;
- 		}
+--- a/tools/testing/selftests/mm/uffd-unit-tests.c~selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test
++++ a/tools/testing/selftests/mm/uffd-unit-tests.c
+@@ -2132,6 +2132,97 @@ static void uffd_move_pmd_test(uffd_glob
+ 			      uffd_move_pmd_handle_fault);
+ }
+ 
++static void uffd_move_pmd_huge_zeropage_test(uffd_global_test_opts_t *gopts,
++					     uffd_test_args_t *targs)
++{
++	unsigned long pmd_size = pmd_psize();
++	unsigned long nr_pages_per_pmd;
++	unsigned long bytes = gopts->nr_pages * gopts->page_size;
++	char *orig_area_src = gopts->area_src, *orig_area_dst = gopts->area_dst;
++	char *aligned_src, *aligned_dst;
++	unsigned long src_offs, dst_offs, max_offs;
++	pthread_t uffd_mon;
++	struct uffd_args args = { 0 };
++	char c = '\0';
++	int pagemap_fd;
++
++	if (pmd_size <= gopts->page_size) {
++		uffd_test_skip("Could not detect PMD size");
++		return;
++	}
++	if (!detect_huge_zeropage()) {
++		uffd_test_skip("transparent huge zeropage disabled");
++		return;
++	}
++
++	nr_pages_per_pmd = pmd_size / gopts->page_size;
++	if (bytes < pmd_size) {
++		uffd_test_skip("not enough pages for one PMD-sized move");
++		return;
++	}
++
++	aligned_src = ALIGN_UP(orig_area_src, pmd_size);
++	aligned_dst = ALIGN_UP(orig_area_dst, pmd_size);
++	src_offs = (aligned_src - orig_area_src) / gopts->page_size;
++	dst_offs = (aligned_dst - orig_area_dst) / gopts->page_size;
++	max_offs = src_offs > dst_offs ? src_offs : dst_offs;
++	if (max_offs + nr_pages_per_pmd > gopts->nr_pages) {
++		uffd_test_skip("could not find aligned PMD-sized src/dst window");
++		return;
++	}
++
++	if (madvise(orig_area_dst, bytes, MADV_HUGEPAGE))
++		err("madvise(MADV_HUGEPAGE) failure");
++	if (madvise(orig_area_src, bytes, MADV_DONTFORK))
++		err("madvise(MADV_DONTFORK) failure");
++	if (madvise(aligned_src, pmd_size, MADV_DONTNEED))
++		err("madvise(MADV_DONTNEED) failure");
++
++	/* Fault in a PMD-sized huge zeropage mapping in the source. */
++	force_read_pages(aligned_src, nr_pages_per_pmd, gopts->page_size);
++
++	pagemap_fd = pagemap_open();
++	if (!pagemap_is_huge_zero(pagemap_fd, aligned_src)) {
++		close(pagemap_fd);
++		uffd_test_skip("could not fault in the huge zeropage");
++		return;
++	}
++	gopts->area_src = aligned_src;
++	gopts->area_dst = aligned_dst;
++
++	if (uffd_register(gopts->uffd, gopts->area_dst, pmd_size, true, false, false))
++		err("register failure");
++
++	args.gopts = gopts;
++	args.handle_fault = uffd_move_pmd_handle_fault;
++	if (pthread_create(&uffd_mon, NULL, uffd_poll_thread, &args))
++		err("uffd_poll_thread create");
++
++	/*
++	 * One fault on dst should trigger a single PMD-sized UFFDIO_MOVE from
++	 * the huge zeropage PMD we populated in the source.
++	 */
++	force_read_pages(gopts->area_dst, nr_pages_per_pmd, gopts->page_size);
++
++	if (write(gopts->pipefd[1], &c, sizeof(c)) != sizeof(c))
++		err("pipe write");
++	if (pthread_join(uffd_mon, NULL))
++		err("join() failed");
++
++	if (args.missing_faults != 1 || args.minor_faults != 0)
++		uffd_test_fail("stats check error");
++	else if (!pagemap_is_huge_zero(pagemap_fd, gopts->area_dst))
++		uffd_test_fail("moved destination is not a huge zeropage PMD");
++	else if (smaps_has_anon_huge_pages(gopts->area_dst))
++		uffd_test_fail("moved huge zeropage PMD counted as AnonHugePages");
++	else
++		uffd_test_pass();
++
++	gopts->area_src = orig_area_src;
++	gopts->area_dst = orig_area_dst;
++	close(pagemap_fd);
++}
++
+ static void uffd_move_pmd_split_test(uffd_global_test_opts_t *gopts, uffd_test_args_t *targs)
+ {
+ 	if (madvise(gopts->area_dst, gopts->nr_pages * gopts->page_size, MADV_NOHUGEPAGE))
+@@ -2523,6 +2614,13 @@ uffd_test_case_t uffd_tests[] = {
+ 		.mem_targets = MEM_ANON,
+ 		.uffd_feature_required = UFFD_FEATURE_MOVE,
+ 		.test_case_ops = &uffd_move_test_pmd_case_ops,
++	},
++	{
++		.name = "move-pmd-huge-zeropage",
++		.uffd_fn = uffd_move_pmd_huge_zeropage_test,
++		.mem_targets = MEM_ANON,
++		.uffd_feature_required = UFFD_FEATURE_MOVE,
++		.test_case_ops = &uffd_move_test_pmd_case_ops,
+ 	},
+ 	{
+ 		.name = "move-pmd-split",
+--- a/tools/testing/selftests/mm/vm_util.c~selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test
++++ a/tools/testing/selftests/mm/vm_util.c
+@@ -124,6 +124,18 @@ bool pagemap_is_populated(int fd, char *
+ 				PAGE_IS_PRESENT | PAGE_IS_SWAPPED);
+ }
+ 
++bool pagemap_is_huge_zero(int fd, char *start)
++{
++	const uint64_t expected = PAGE_IS_PRESENT | PAGE_IS_PFNZERO | PAGE_IS_HUGE;
++	uint64_t categories;
++
++	if (!pagemap_scan_supported(fd, start))
++		return false;
++
++	categories = pagemap_scan_get_categories(fd, start);
++	return (categories & expected) == expected;
++}
++
+ unsigned long pagemap_get_pfn(int fd, char *start)
+ {
+ 	uint64_t entry = pagemap_get_entry(fd, start);
+@@ -374,6 +386,23 @@ err_out:
+ 	return entry;
+ }
+ 
++bool smaps_has_anon_huge_pages(void *addr)
++{
++	char buf[MAX_LINE_LENGTH];
++	unsigned long anon_huge_kb;
++	char *entry, *end;
++
++	entry = __get_smap_entry(addr, "AnonHugePages:", buf, sizeof(buf));
++	if (!entry)
++		ksft_exit_fail_msg("could not find AnonHugePages\n");
++
++	anon_huge_kb = strtoul(entry, &end, 10);
++	if (end == entry)
++		ksft_exit_fail_msg("could not parse AnonHugePages\n");
++
++	return anon_huge_kb != 0;
++}
++
+ static bool check_large_folios(void *addr, size_t len, int nr_hpages,
+ 		uint64_t hpage_size)
+ {
+--- a/tools/testing/selftests/mm/vm_util.h~selftests-mm-add-uffdio_move-huge-zeropage-pmd-regression-test
++++ a/tools/testing/selftests/mm/vm_util.h
+@@ -102,6 +102,7 @@ uint64_t pagemap_get_entry(int fd, char
+ bool pagemap_is_softdirty(int fd, char *start);
+ bool pagemap_is_swapped(int fd, char *start);
+ bool pagemap_is_populated(int fd, char *start);
++bool pagemap_is_huge_zero(int fd, char *start);
+ unsigned long pagemap_get_pfn(int fd, char *start);
+ void clear_softdirty(void);
+ bool check_for_pattern(FILE *fp, const char *pattern, char *buf, size_t len);
+@@ -110,6 +111,7 @@ uint64_t pmd_psize(void);
+ #define read_pmd_pagesize() pmd_psize()
+ uint64_t pmd_pshift(void);
+ unsigned long rss_anon(void);
++bool smaps_has_anon_huge_pages(void *addr);
+ bool check_huge_anon(void *addr, size_t len, int nr_hpages, uint64_t hpage_size);
+ bool check_huge_file(void *addr, size_t len, int nr_hpages, uint64_t hpage_size);
+ int64_t allocate_transhuge(void *ptr, int pagemap_fd);
 _
 
-Patches currently in -mm which might be from dennylin0707@gmail.com are
+Patches currently in -mm which might be from chris@chrisdown.name are
 
+mm-use-softleaf_migration_mkreadable-in-change_protection.patch
 
