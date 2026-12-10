@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942323;
-	b=UZqVXzf31oOjS7W5GKsQR57d190+aoYtG5FkpWm+TsLQsocutUW4IfWn9M94zBhL1qlv
-	 iQpU78f5Qa2YqoJKgXJah4yfEaAI5w7H+m4LzTW6U/Lgeik5gt16owzrsCA9GpuPfjt8l
-	 rw9buqtwaLaMlrnLwlQr8ZatscH9ucr2Z5wKwKtMjGxxVcQIdc4bOEs3PqmP9gFn28Jhg
-	 dYe4LSVJFKvDmOA1NeN+fO40LnLBsA7Dj1ypzGQLZyWfisBOdP4RTz1EVfA0b22kUrBWG
-	 1awugex2l9LzD6k9TIMlb5cmDKi0Jzu1JgHoOYQ/PbdbubAp24sXhOrYg62E2CfJ47g==
+	t=1796942324;
+	b=mpPcCDx4F0Sae09Y8xAWSgiEPBDzFfDzN/aoi7zwdcsLhxt8bS23mj4r84Ifas4A7hwQ
+	 CbJGeeEgtvscsV0kZ39qu8WEJ8SzsbloS/QWHJvqRTeVEtdCy/HPWc38hudSQzWSaodTv
+	 aKf+kKiyhOJ6WlrBXpFan3LzBbu5HzNe3M34L4JIcK8/M6eCG8J8Gf9EMC0mRzciJXHBu
+	 HqB2Ba6ktS8QkVvDH5JanA0EPWcnKQo3goo7fpUAGb/y5vsCeXyWfbfyP5I5vAIBOvese
+	 2V2jbPdlKYsItAhapKsMpR/ArvIicaBZsXCL1frD0D+I6hF2tAuamtnVFv947HbzfKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942324;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Xm+py/2k0xtu2pgmabnafybw4GpZMg5v72VeKx3Dnfg=;
-	b=gOdXxEG3QCK7qViQprKTz0VpUP6JqyVJV9sPDLD3AKnM0WBKke0q1ft67B7aU+UfFtWV
-	 oh3NWVA0jxvMz1VTOv3IFaY5JqfawSlr9ptrdo4HWkcHgLE+IHy9I2OxFIj8Pt4bjAIKo
-	 xXoTi5PFwwX940H/btorEhJaqLCVliod3tXpxGTUqlMDSKgkAcUPRghjAH7NCsnSXpRkG
-	 qraeD7L0i2mkrH6pC3AvtkunbyyS8MFuii61t7eAavXxZiFWPuCTOxa0//RJquLT/jm13
-	 7r0K4+npl9bCOHJrQZr6dS0IbhnCHUn1+USdpsSlM762Bls18WfEeH7r3JhydldUkLw==
+	bh=ulLC2nueSkxoX3wBAxg7B+0BZvM9/HAkxE7vWP7QeUE=;
+	b=kNhWjbh5SWV+BeLoYCAn9uhci2nZfFV2QBgfzwfzvVTlofRXQDIa3yFstgMqQz8kgOM7
+	 V6d6ngn/5omo3lRHVQHiAwRCehhBrCH6Q9gCKxQARNGwjCXmNcTVeasoYq/nbfpuLjFFx
+	 j6fQmIVAlIh5KZfaUr+AOkw1JAUCYwJxxENQw8wKLi31fM74GUwn71XpZ8mZxaIFV0sBd
+	 GcyK+kBNL2PEvHhJV6HOK1x91cHGbK0ykaM0n3M8wTuyqd66s8gDHURx+Ir0MOSkhmTPN
+	 ECU8TkUC5L2SdWSa2Ey1mZzBwVdaUeoI/Ja9oUtSFuw5y86iB4BUqnvC9P+j+oibBDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ypNuFhtd;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j4JAJ4Ut;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F27606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:38:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79858606A325
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ypNuFhtd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBBD01F0092B;
-	Thu, 10 Dec 2026 22:38:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j4JAJ4Ut
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B4501F0092B;
+	Thu, 10 Dec 2026 22:38:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942323;
-	bh=Xm+py/2k0xtu2pgmabnafybw4GpZMg5v72VeKx3Dnfg=;
+	d=linux-foundation.org; s=korg; t=1796942324;
+	bh=ulLC2nueSkxoX3wBAxg7B+0BZvM9/HAkxE7vWP7QeUE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ypNuFhtdvSK9W1vY9nQVd19haUagSg3fnk2u28X44ndOMYtdlBHbRuOdpiAgDD3L0
-	 3ncL7agcneqn0RPK1PCcnBcebb9r0pl8BHOkdBUIJWEahM5Q0QhD54ks2q8zy2u+3O
-	 CczoHThopgUA9AT9TnGR9xCRwyoH040yD2/9pOXo=
-Date: Thu, 10 Dec 2026 14:38:42 -0800
+	b=j4JAJ4UtXnvUYRF7xVOGsj4k3VefpWqwiLId7+LakqwKaYbMES5wjHQuc/OMdUNFm
+	 sPcqcIjC51RXTDDvmcG97mUaW2y4TSs81qp2a6qpd2jPqlpoZ1BCJsMtr53+AE8b7P
+	 AFqOHAGShwPCYR/o1qKslp1pjpNvM/+f7pdr/y5o=
+Date: Thu, 10 Dec 2026 14:38:43 -0800
 To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	shakeel.butt@linux.dev,san55@wisc.edu,pfalcato@suse.de,liam@infradead.org,
-	lance.yang@linux.dev,kas@kernel.org,jannh@google.com,david@kernel.org,
-	ljs@kernel.org,akpm@linux-foundation.org
+	shakeel.butt@linux.dev,liam@infradead.org,ljs@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261110-vma-fixup-debug-asserts-v1-1-0b2e0680cd7e@kernel.org>
-References: <20261110-vma-fixup-debug-asserts-v1-1-0b2e0680cd7e@kernel.org>
-Subject: [merged mm-stable] mm-vma-predicate-vma_assert_stabilised-on-config_debug_vm.patch removed from -mm tree
-Message-Id: <20261210223842.EBBD01F0092B@smtp.kernel.org>
+In-Reply-To: <20261110-tame-vma-asserts-v1-1-be293ff499a7@kernel.org>
+References: <20261110-tame-vma-asserts-v1-1-be293ff499a7@kernel.org>
+Subject: [merged mm-stable] mm-only-assert-mmap-locks-if-config_debug_vm-or-lockdep-is-set.patch removed from -mm tree
+Message-Id: <20261210223844.3B4501F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,122 +56,97 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vma: predicate vma_assert_stabilised() on CONFIG_DEBUG_VM
+     Subject: mm: only assert mmap locks if CONFIG_DEBUG_VM or lockdep is set
 has been removed from the -mm tree.  Its filename was
-     mm-vma-predicate-vma_assert_stabilised-on-config_debug_vm.patch
+     mm-only-assert-mmap-locks-if-config_debug_vm-or-lockdep-is-set.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: mm/vma: predicate vma_assert_stabilised() on CONFIG_DEBUG_VM
-Date: Tue, 10 Nov 2026 15:10:40 +0000
+Subject: mm: only assert mmap locks if CONFIG_DEBUG_VM or lockdep is set
+Date: Tue, 10 Nov 2026 16:57:43 +0000
 
-I introduced commit 17fd82c3abe0 ("mm/vma: add and use
-vma_assert_stabilised()") with the intent of picking up programmatic bugs
-when debugging mm code, but kept the general practice of asserting even
-when CONFIG_DEBUG_VM is not set in line with existing code.
+Patch series "mm: only assert mmap and VMA locks if CONFIG_DEBUG_VM is
+set".
 
-However, it turns out doing so can cause performance regressions,
-especially when asserted in vma_has_anon_rmap() which is referenced in a
-number of hotpaths.
+Currently these asserts are all performed at runtime regardless of whether
+or not the kernel is intended for debugging mm code (i.e. whether or not
+CONFIG_DEBUG_VM is set).
 
-Since the intent was always a debug-only assertion, explicitly check for
-CONFIG_DEBUG_VM and do not assert if it isn't set.
+These are explicitly programmatic checks - that is, checking basic
+correctness in mm code which interacts with these locks.
 
-Really all of the assert paths need to be predicated on this, but start
-with this one only, out of caution.
+The problem with this is that checks like this are generally asserted in mm
+code using VM_WARN_ON_ONCE() and similar, and thus only checked if
+CONFIG_DEBUG_VM is set.
 
-Additionally, since a detached VMA is trivially stabilised (nothing to
-stabilise against), check for this case at the outset, and update
-vma_has_anon_rmap() to not explicitly need to check for this.
+So having some assertions which are unconditional and some not without it
+being clear, creates something of an unintended two-tier system.
 
-This also, importantly, avoids reading any VMA fields if CONFIG_DEBUG_VM is
-not set.
+Since what is being asserted in these cases is exactly the same kind of
+condition as those asserted in VM_WARN_ON_ONCE() assertions, simply
+predicate them on CONFIG_DEBUG_VM.
 
-Target the commit which introduced vma_has_anon_rmap() for the fix, as this
-is where the issue started manifesting in practice.
+Retain assertions for mmap lock asserts if CONFIG_LOCKDEP is specified in
+order that expected lockdep assertions continue to function.
 
-Link: https://patch.msgid.link/20261110-vma-fixup-debug-asserts-v1-1-0b2e0680cd7e@kernel.org
-Fixes: 38564710f443 ("mm: implement and use vma_has_anon_rmap(), silence KCSAN")
+The VMA lock implementation already performs lockdep tracking regardless of
+whether CONFIG_DEBUG_VM is set or not, so no changes are required there.
+
+
+This patch (of 3):
+
+For a long while we have asserted the mmap lock being held regardless of
+whether or not the kernel is a debug build or not.
+
+In general, given that these have been added as programmatic asserts that
+nobody did something stupid, production kernels are simply wasting their
+time checking for this.
+
+It also means there is a two tier system - where some programmatic
+asserts (e.g. VM_WARN_ON_ONCE()-checked conditions) are only checked for if
+CONFIG_DEBUG_VM is enabled, whereas others are checked unconditionally.
+
+If we genuinely want to unconditionally check for the mmap lock being held
+at runtime, then that should be made clear in the code doing it.
+
+Regardless, if CONFIG_LOCKDEP is enabled, ensure that the lockdep
+assertions are performed.
+
+Link: https://lore.kernel.org/20261110-tame-vma-asserts-v1-0-be293ff499a7@kernel.org
+Link: https://patch.msgid.link/20261110-tame-vma-asserts-v1-1-be293ff499a7@kernel.org
+Link: https://lore.kernel.org/linux-mm/20261110-vma-fixup-debug-asserts-v1-1-0b2e0680cd7e@kernel.org/ [0]
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Seunghyun An <san55@wisc.edu>
-Closes: https://lore.kernel.org/linux-mm/20261110000002.1834454-1-san55@wisc.edu/
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
 Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Tested-by: Seunghyun An <san55@wisc.edu>=0A=
-  Link: https://lore.kernel.org/MN2PR06MB6639D846B30A3357B01BC61DD2722@MN2PR06MB6639.namprd06.prod.outlook.com
 Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Jann Horn <jannh@google.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Kiryl Shutsemau <kas@kernel.org>
 
- include/linux/mmap_lock.h |   19 ++++++++++++++-----
- mm/vma.h                  |    3 +--
- 2 files changed, 15 insertions(+), 7 deletions(-)
+ include/linux/mmap_lock.h |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/include/linux/mmap_lock.h~mm-vma-predicate-vma_assert_stabilised-on-config_debug_vm
+--- a/include/linux/mmap_lock.h~mm-only-assert-mmap-locks-if-config_debug_vm-or-lockdep-is-set
 +++ a/include/linux/mmap_lock.h
-@@ -408,6 +408,11 @@ static inline void vma_assert_locked(con
- 	vma_assert_write_locked(vma);
+@@ -75,12 +75,14 @@ static inline void __mmap_lock_trace_rel
+ 
+ static inline void mmap_assert_locked(const struct mm_struct *mm)
+ {
+-	rwsem_assert_held(&mm->mmap_lock);
++	if (IS_ENABLED(CONFIG_DEBUG_VM) || IS_ENABLED(CONFIG_LOCKDEP))
++		rwsem_assert_held(&mm->mmap_lock);
  }
  
-+static inline bool vma_is_attached(const struct vm_area_struct *vma)
-+{
-+	return refcount_read(&vma->vm_refcnt);
-+}
-+
- /**
-  * vma_assert_stabilised() - assert that this VMA cannot be changed from
-  * underneath us either by having a VMA or mmap lock held.
-@@ -418,9 +423,18 @@ static inline void vma_assert_locked(con
-  *
-  * With lockdep disabled we may sometimes race with other threads acquiring the
-  * mmap read lock simultaneous with our VMA read lock.
-+ *
-+ * Assert only if CONFIG_DEBUG_VM is set.
-  */
- static inline void vma_assert_stabilised(const struct vm_area_struct *vma)
+ static inline void mmap_assert_write_locked(const struct mm_struct *mm)
  {
-+	if (!IS_ENABLED(CONFIG_DEBUG_VM))
-+		return;
-+
-+	/* Detached VMAs are trivially stabilised. */
-+	if (!vma_is_attached(vma))
-+		return;
-+
- 	/*
- 	 * If another thread owns an mmap lock, it may go away at any time, and
- 	 * thus is no guarantee of stability.
-@@ -454,11 +468,6 @@ static inline void vma_assert_stabilised
- 	vma_assert_locked(vma);
+-	rwsem_assert_held_write(&mm->mmap_lock);
++	if (IS_ENABLED(CONFIG_DEBUG_VM) || IS_ENABLED(CONFIG_LOCKDEP))
++		rwsem_assert_held_write(&mm->mmap_lock);
  }
  
--static inline bool vma_is_attached(const struct vm_area_struct *vma)
--{
--	return refcount_read(&vma->vm_refcnt);
--}
--
- /*
-  * WARNING: to avoid racing with vma_mark_attached()/vma_mark_detached(), these
-  * assertions should be made either under mmap_write_lock or when the object
---- a/mm/vma.h~mm-vma-predicate-vma_assert_stabilised-on-config_debug_vm
-+++ a/mm/vma.h
-@@ -278,8 +278,7 @@ static inline pgoff_t vmg_end_pgoff(cons
-  */
- static inline bool vma_has_anon_rmap(const struct vm_area_struct *vma)
- {
--	if (vma_is_attached(vma))
--		vma_assert_stabilised(vma);
-+	vma_assert_stabilised(vma);
- 	/* KCSAN gets confused about the optimistic check. Silence it. */
- 	return data_race(vma->anon_vma);
- }
+ #ifdef CONFIG_LOCKDEP
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
