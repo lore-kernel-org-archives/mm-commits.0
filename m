@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796863128;
-	b=zkOoROx6tt2jukSykEqAip+C8zlS6yCQynG032M3Y9jATRDE843XblmD11PPej+tYnxT
-	 bZAJlv7Jj1gT1ORw4zOYGGSzhBv4IpOGGC/jCR6cMW3M0ckXl/Qs7SJSvwyfDerv37hgt
-	 m1ia346sFWcfD1WqhiD27vWluPdjAzGIhzgrawakSdeGqx4NCP/Rf69HvwNji/x+aUPXG
-	 O9KaSWorXvKIKCr+mfpdtPVbplgyzr8JWYZeRNVFMFdrI5FUP0ZEdlyk5omej9fMgLQqz
-	 ulO81gnDM1M9m71p03RxYgYjIgPaguhm3pMFQoxbLCROuv2L/myttp4dvlU7txD/AvQ==
+	t=1796882152;
+	b=K6d7tKT1+DZ5f6Vt9pvv5uEoSLI+aNzgUMHYaOcSrTa5Hx5BuVu6JJamlXyfeoTHzNrs
+	 /VJgdsIT9dwtNIhZUe2pmweFYauxNOnWka+Rwoc8OpIi68WsO1G469hQszcVBtdRHMO2q
+	 /Agh1P5xBfGtJYA9RArwe/q6oRp0MkJZt1I0c6O1tLubkkoXL3UMXU5MS7jlX51kUq893
+	 XkmGqd61Cl4Eeu8LbVNcYTVuwjRHoRXPoDhNBfvVdpubLRtWc/qdLM6m/2dvuCLiq8r4z
+	 rqz9JbAB06RmESorUrO2YyxiU4aKSxPpZIoakJKumUevaIkfp2er8526LRfnU03+OZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796863128;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=XsmbMOIJyVndwVeasnKCKFKSeL13FLKKR0AtT8yMR9Y=;
-	b=VuPzgfJSqG6TdnpDaUm69nB/EnNjJ5qDI+re3MykAiUZzqCspvVQ9PK0WV4+dTMuSEww
-	 HUQAoBSSimcqDN/YYwXj9kyTXulttY/xrVt6VJBp28qs2nkkuUnczKx2dDCQ4XB+VTpDY
-	 EEfHpcBFHWFyIUjftZD8kHK2Z9BaH5PVcwnUk73WVeXFtesjary9GwusITg3059XPQIq2
-	 xBmVX5S8qtG54ZDbCoENkzwfUJ4vFVScl/QjKIpNiptnJPOz2PDjLnIEHgbuu/xwA5WKn
-	 kp5+ybkubzkRiELjoP9n8xk5I1CuIQwjIlZ+5QDZ/yBmhPwRRc9RtZUy8iF5knq0GXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882152;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=WfES4tZk50z3YoIUTZAi7m8leeEuP3ycZEQecSY2S+s=;
+	b=BSuk13J90rEU8VU1m4D+QTriyvaTUAGCjIsDM4/BRAjZkM05HAjTZhTtXCy/vHtnq6p8
+	 YexOC+w4l0AJHpaCT63lYcsESuPCqZkn1h7Pls2lYhWY75W4iOnDGb5ABMSKF+PiQnYv1
+	 VlT57cXabA+nhi1fALiPkZZ3q7F4VtscSU4mantJETfiPrliuTgGSAxKps5ojE0FqKbZF
+	 Oy2fQa4+a7yHGHZl1eRhvpKOEtZ7w9Kud/Db54mjoN2K3ETX2LuHK3INR262YPqf8H21G
+	 tabHshqiSeosfN0rGg2cuYbvRggp6DPJnJqKisxbCnDE2eWp9HFR4hKBM56zaiczMSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Skq+g3Zx;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WZn6nPue;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845EC606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 00:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7499E606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 05:55:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Skq+g3Zx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502631F0092B;
-	Thu, 10 Dec 2026 00:38:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WZn6nPue
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE1771F00A04;
+	Thu, 10 Dec 2026 05:55:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796863128;
-	bh=XsmbMOIJyVndwVeasnKCKFKSeL13FLKKR0AtT8yMR9Y=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Skq+g3Zxj6KKc+3s4v0esKe/snJRiaQI0i7XbCofVbMKotxBJsDPGXb8vpS/8gFne
-	 nkv5LBPCjNlkBDGo5fRZ3JHbjk+z0TnvxzLvzqolrvc6CsPIVKkHtB1yU3US0fROh2
-	 fxfAtJUD/NuAX5WU0ykeo+aj1zYv/OyoOmrW8DYE=
-Date: Wed, 09 Dec 2026 16:38:47 -0800
-To: mm-commits@vger.kernel.org,phillip@squashfs.org.uk,
-	christian.loehle@arm.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796882152;
+	bh=WfES4tZk50z3YoIUTZAi7m8leeEuP3ycZEQecSY2S+s=;
+	h=Date:To:From:Subject;
+	b=WZn6nPueRYaoP2YfS0S0Ple+nF0K86V2tMeWnbRGYSZFesRgKuzsuddFic59yN9Ro
+	 BvF59BISqxf2XKM+KoZxbC5xofVFIPwbUyHu6eUZsbiX9YEJp6+n70DNvgjGe6Ta5E
+	 lQx8P5DN5oPaoteJ7W6nKab8fZeo/05gpRetJf6Q=
+Date: Wed, 09 Dec 2026 21:55:51 -0800
+To: mm-commits@vger.kernel.org,ritesh.list@gmail.com,npiggin@gmail.com,
+	muchun.song@linux.dev,mpe@ellerman.id.au,maddy@linux.ibm.com,
+	donettom@linux.ibm.com,chleroy@kernel.org,aneesh.kumar@linux.ibm.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20260912145314.788588-1-christian.loehle@arm.com>
-References: <20260912145314.788588-1-christian.loehle@arm.com>
-Subject: + squashfs-identify-device-in-mount-errors.patch added to mm-nonmm-unstable branch
-Message-Id: <20261210003848.502631F0092B@smtp.kernel.org>
+Subject: + powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch added to mm-unstable branch
+Message-Id: <20261210055551.EE1771F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,14 +54,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: squashfs: identify device in mount errors
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     squashfs-identify-device-in-mount-errors.patch
+     Subject: powerpc/mm/radix: map only the requested vmemmap range with base pages
+has been added to the -mm mm-unstable branch.  Its filename is
+     powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/squashfs-identify-device-in-mount-errors.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
 
-This patch will later appear in the mm-nonmm-unstable branch at
+This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -78,183 +77,96 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Christian Loehle <christian.loehle@arm.com>
-Subject: squashfs: identify device in mount errors
-Date: Sat, 12 Sep 2026 15:53:14 +0100
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: powerpc/mm/radix: map only the requested vmemmap range with base pages
+Date: Wed, 09 Dec 2026 20:37:14 -0800
 
-Squashfs mount failures reported through fs_context do not identify the
-backing device, fix this by printing the block device.
+On powerpc64le (radix, 64K pages), a 1G-aligned device DAX namespace
+failed to probe after a neighbouring fsdax namespace had its PMD_SIZE
+vmemmap allocation fail, and kept failing after the fsdax namespace was
+destroyed:
 
-Repeated automount failures used to be ambiguous, for example:
-  Filesystem uses "xz" compression. This is not supported
+  WARNING: mm/sparse-vmemmap.c:268 at vmemmap_populate_basepages+0x42c/0x680, CPU#7: ndctl/470
 
-All of the affected errors occur after get_tree_bdev() has opened the
-block device and setup_bdev_super() has assigned sb->s_bdev.  Use it to
-identify the failing Squashfs image even when the mount is retried.  For
-example, the error above now reads:
-  Filesystem on loop0 uses "xz" compression. This is not supported
+If the PMD_SIZE allocation for a vmemmap block fails,
+radix__vmemmap_populate() falls back to base pages, starting from the
+PMD-aligned address rather than start.  That maps vmemmap pages outside
+the requested range.  A later hotplug overlapping that PMD finds PTEs
+already present and hits the WARN.  The device DAX namespace then fails to
+probe.  Skip addresses below start in the base page loop.
 
-Link: https://patch.msgid.link/20260912145314.788588-1-christian.loehle@arm.com
-Signed-off-by: Christian Loehle <christian.loehle@arm.com>
+The rounding came with f5164797284d, before "mm: Generalize HVO vmemmap
+population", which makes the left-over entries fatal.
+
+Fixes: f5164797284d ("book3s64/radix : Optimize vmemmap start alignment")
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Phillip Lougher <phillip@squashfs.org.uk>
+Cc: Donet Tom <donettom@linux.ibm.com>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
 
- fs/squashfs/super.c |   48 ++++++++++++++++++++++++------------------
- 1 file changed, 28 insertions(+), 20 deletions(-)
+ arch/powerpc/mm/book3s64/radix_pgtable.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/fs/squashfs/super.c~squashfs-identify-device-in-mount-errors
-+++ a/fs/squashfs/super.c
-@@ -151,26 +151,26 @@ static int squashfs_parse_param(struct f
- }
+--- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages
++++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
+@@ -1069,6 +1069,7 @@ int __meminit radix__vmemmap_populate(un
+ 	pmd_t *pmd;
+ 	pte_t *pte;
+ 	unsigned long pfn = page_to_pfn((struct page *)start);
++	unsigned long base_start = ALIGN_DOWN(start, PAGE_SIZE);
  
- static const struct squashfs_decompressor *supported_squashfs_filesystem(
--	struct fs_context *fc,
-+	struct super_block *sb, struct fs_context *fc,
- 	short major, short minor, short id)
- {
- 	const struct squashfs_decompressor *decompressor;
- 
- 	if (major < SQUASHFS_MAJOR) {
--		errorf(fc, "Major/Minor mismatch, older Squashfs %d.%d "
--		       "filesystems are unsupported", major, minor);
-+		errorf(fc, "Unsupported older Squashfs %d.%d filesystem on %pg",
-+		       major, minor, sb->s_bdev);
- 		return NULL;
- 	} else if (major > SQUASHFS_MAJOR || minor > SQUASHFS_MINOR) {
--		errorf(fc, "Major/Minor mismatch, trying to mount newer "
--		       "%d.%d filesystem", major, minor);
-+		errorf(fc, "Major/Minor mismatch, trying to mount newer %d.%d filesystem on %pg",
-+		       major, minor, sb->s_bdev);
- 		errorf(fc, "Please update your kernel");
- 		return NULL;
- 	}
- 
- 	decompressor = squashfs_lookup_decompressor(id);
- 	if (!decompressor->supported) {
--		errorf(fc, "Filesystem uses \"%s\" compression. This is not supported",
--		       decompressor->name);
-+		errorf(fc, "Filesystem on %pg uses \"%s\" compression. This is not supported",
-+		       sb->s_bdev, decompressor->name);
- 		return NULL;
- 	}
- 
-@@ -217,7 +217,8 @@ static int squashfs_fill_super(struct su
- 	TRACE("Entered squashfs_fill_superblock\n");
- 
- 	if (!devblksize) {
--		errorf(fc, "squashfs: unable to set blocksize\n");
-+		errorf(fc, "squashfs: unable to set blocksize on %pg\n",
-+		       sb->s_bdev);
- 		return -EINVAL;
- 	}
- 
-@@ -246,7 +247,8 @@ static int squashfs_fill_super(struct su
- 	sblk = squashfs_read_table(sb, SQUASHFS_START, sizeof(*sblk));
- 
- 	if (IS_ERR(sblk)) {
--		errorf(fc, "unable to read squashfs_super_block");
-+		errorf(fc, "unable to read squashfs_super_block on %pg",
-+		       sb->s_bdev);
- 		err = PTR_ERR(sblk);
- 		sblk = NULL;
- 		goto failed_mount;
-@@ -271,7 +273,7 @@ static int squashfs_fill_super(struct su
- 
- 	/* Check the MAJOR & MINOR versions and lookup compression type */
- 	msblk->decompressor = supported_squashfs_filesystem(
--			fc,
-+			sb, fc,
- 			le16_to_cpu(sblk->s_major),
- 			le16_to_cpu(sblk->s_minor),
- 			le16_to_cpu(sblk->compression));
-@@ -295,8 +297,8 @@ static int squashfs_fill_super(struct su
- 	 * block size (by default 128K).  This is currently not supported.
- 	 */
- 	if (PAGE_SIZE > msblk->block_size) {
--		errorf(fc, "Page size > filesystem block size (%d).  This is "
--		       "currently not supported!", msblk->block_size);
-+		errorf(fc, "Page size > filesystem block size (%d) on %pg is not supported",
-+		       msblk->block_size, sb->s_bdev);
- 		goto failed_mount;
- 	}
- 
-@@ -355,7 +357,8 @@ static int squashfs_fill_super(struct su
- 	msblk->read_page = squashfs_cache_init("data",
- 		SQUASHFS_READ_PAGES, msblk->block_size);
- 	if (IS_ERR(msblk->read_page)) {
--		errorf(fc, "Failed to allocate read_page block");
-+		errorf(fc, "Failed to allocate read_page block for %pg",
-+		       sb->s_bdev);
- 		err = PTR_ERR(msblk->read_page);
- 		goto failed_mount;
- 	}
-@@ -394,7 +397,8 @@ static int squashfs_fill_super(struct su
- 	err = squashfs_read_xattr_id_table(sb, msblk->xattr_id_table,
- 				&msblk->xattr_table, &msblk->xattr_ids);
- 	if (err < 0) {
--		errorf(fc, "unable to read xattr id index table");
-+		errorf(fc, "unable to read xattr id index table on %pg",
-+		       sb->s_bdev);
- 		if (err != -ENOTSUPP)
- 			goto failed_mount;
- 	}
-@@ -405,7 +409,7 @@ allocate_id_index_table:
- 	msblk->id_table = squashfs_read_id_index_table(sb,
- 		le64_to_cpu(sblk->id_table_start), next_table, msblk->ids);
- 	if (IS_ERR(msblk->id_table)) {
--		errorf(fc, "unable to read id index table");
-+		errorf(fc, "unable to read id index table on %pg", sb->s_bdev);
- 		err = PTR_ERR(msblk->id_table);
- 		msblk->id_table = NULL;
- 		goto failed_mount;
-@@ -421,13 +425,15 @@ allocate_id_index_table:
- 	err = squashfs_read_inode_lookup_table(sb, msblk->lookup_table,
- 			next_table, msblk->inodes);
- 	if (err < 0) {
--		errorf(fc, "unable to read inode lookup table");
-+		errorf(fc, "unable to read inode lookup table on %pg",
-+		       sb->s_bdev);
- 		goto failed_mount;
- 	}
- 
- 	err = squashfs_get_lookup_block(sb, 1);
- 	if (err < 0) {
--		errorf(fc, "unable to read inode lookup table");
-+		errorf(fc, "unable to read inode lookup table on %pg",
-+		       sb->s_bdev);
- 		goto failed_mount;
- 	}
- 	next_table = msblk->lookup_blocks_start = err;
-@@ -450,13 +456,15 @@ handle_fragments:
- 	err = squashfs_read_fragment_index_table(sb, msblk->fragment_table,
- 			next_table, fragments);
- 	if (err < 0) {
--		errorf(fc, "unable to read fragment index table");
-+		errorf(fc, "unable to read fragment index table on %pg",
-+		       sb->s_bdev);
- 		goto failed_mount;
- 	}
- 
- 	err = squashfs_get_fragment_block(sb, 0);
- 	if (err < 0) {
--		errorf(fc, "unable to read fragment index table");
-+		errorf(fc, "unable to read fragment index table on %pg",
-+		       sb->s_bdev);
- 		goto failed_mount;
- 	}
- 	next_table = msblk->fragment_blocks_start = err;
-@@ -502,7 +510,7 @@ check_directory_table:
- 	return 0;
- 
- insanity:
--	errorf(fc, "squashfs image failed sanity check");
-+	errorf(fc, "squashfs image on %pg failed sanity check", sb->s_bdev);
- failed_mount:
- 	squashfs_cache_delete(msblk->block_cache);
- 	squashfs_cache_delete(msblk->fragment_cache);
+ 	if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
+ 		return vmemmap_populate_hugepages(start, end, node, NULL);
+@@ -1149,6 +1150,14 @@ int __meminit radix__vmemmap_populate(un
+ 		}
+ base_mapping:
+ 		/*
++		 * Base pages below the requested range would map the
++		 * vmemmap of other sections and would never be freed.
++		 */
++		if (addr < base_start) {
++			next = base_start;
++			continue;
++		}
++		/*
+ 		 * Not able allocate higher order memory to back memmap
+ 		 * or we found a pointer to pte page. Allocate base page
+ 		 * size vmemmap
 _
 
-Patches currently in -mm which might be from christian.loehle@arm.com are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-squashfs-identify-device-in-mount-errors.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
+selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
+selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
+selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
+selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
+selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
+selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
+selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
+selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
+selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
+lib-test_hmm-serialize-chunk-removal-with-migration.patch
+mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
+mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix.patch
+powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
+ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
+selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
+lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
+nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
+percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
+lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
