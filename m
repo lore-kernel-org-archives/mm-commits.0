@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942436;
-	b=mFOrRsgycV6snW350Z3N0cj25oOmCg8qbzB97MSvSEVlNklNHsxuDKkYGS35b91xD77P
-	 IIhsP4RjtvwykadvH5LDlKMu0TB4ZaePnKsRhrbP9yymkAunIGEn5eRb3q8GK7KOBHote
-	 Pye1g+LuroP/jlW8ApQwt9VjbrK8PYt8avd5dyw5KjWeBWjE17/5E8jNvLaxPiNgqxm3s
-	 ntb6wjzJHRKeR44MigMF1Dqo9956KtgaX+a2Ij8QbRuKQM6jPXa1oA1Gzm6m4UZ70OsbV
-	 ohjQ2dQFXO11s61MlmqarUSUC32dmPFmUu2p62QwBEwfnK0EXz7ysOI/0McOoSgkBPA==
+	t=1796942437;
+	b=yyGf7QKxD+0QlpUzBrLljCwPxY4wDD/8hE3lpwqhvhl7YEZwn5T4yin7aR9xV2G0mjpS
+	 VUj28uNDrBsxN37xcwwaZh1NlDDGnv1mFTWeo3yD6FNBq/PbjVQ6LpApL0ges5q8RsDJM
+	 gNCcVUEFzL4RX+FJfLw5fcjNLgjZW5npuFWr4EehjoftEYQ0Pgr5BAl1YpvErPkSKFXCm
+	 zxch/3Mm2gJJxINpewv0Qx9uqCBTBVv4ecMPcaQbIH6adRc1lWmCBBNoXVjGhX8ICBb+d
+	 HV8mJo8TGRh/+pWBfe77kYgysYi+TlfHwsuqD17Njh0l8Kd5vdnQPh0DoBRrl1wVdIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942437;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=XC4oRHHAIsetmnAiBfhkyWSefE5hrsS1oHsws2iUw0o=;
-	b=4Pl+XfEkIpo8Wzcs5RvEonLBAg7Fc6inSCqxzQ43D7ks5ALD6CiJHCkchbXYBC1tdKwt
-	 Z3vXuA63PtBMbbEVCqazGnkqzxPllwtvrPjmhGmDMufBW08FGN/TQetGnFkaiiPjWFC4K
-	 P4K6YdwW2nXJQ9vCCaojIX6/QtzU0Ix7i7cGKtZzT/ppJn2GsIySiffyjsqQM1mO3uyny
-	 Ad/+CqZmj6WB6+TTK4CMUccUzP6I0aTMNRqTvl5hcjfnP/Wd9VRsq/nCrJA850hfokazd
-	 wBiqs7pvnx5R+d9C5GSyXXuqD8AsqqpOdw3Z/2VM5GSBCXN2pY6oTkN4wJtpULkpTKg==
+	bh=dALS8JTkYTg57gXJgKA/bvzSPnHQBR4AZFwXPOPoS2Q=;
+	b=mxvitpkEdUSWbaOSNv5nsAP0inZPG+Ayvp+UT97KYsiVQTJkm1zJ/EyBUrEqr54F0+tu
+	 yDt6lLyHMexZ/hktxwCdx08OsoqjiYoxWZPBx9FFUd2eSHRwaGgDqC8aJQK0ByEm4m38U
+	 Q6VWmvRENz0u/MuhhZrgyJRFjemma4xShd5b+cml/Ji74Yd+A0AZtSdu115CDYJOYiowo
+	 li2BhKk1pm2RR2X+APtHi1VhQvMDHvwEIiE28ulJiNTPFKh8qfdq/cQGCYTwOrwA1teEJ
+	 n3DyXh39O9AEeV7L5ac9dDmvaUaK+/7ZqsJR2NyMtXj8xGgJMBi9u0UFCIn18pOCUZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BRB9VHK2;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cawdNMLE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD30606A32F
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250BE606A33A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BRB9VHK2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B84C91F0092B;
-	Thu, 10 Dec 2026 22:40:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=cawdNMLE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2DC91F0092B;
+	Thu, 10 Dec 2026 22:40:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942435;
-	bh=XC4oRHHAIsetmnAiBfhkyWSefE5hrsS1oHsws2iUw0o=;
+	d=linux-foundation.org; s=korg; t=1796942437;
+	bh=dALS8JTkYTg57gXJgKA/bvzSPnHQBR4AZFwXPOPoS2Q=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=BRB9VHK2vKsHNq2s16jk6AdYljs/e4vecf7wpDdde/F3JZ0Uvy2xcAssqAQb+lRle
-	 5D6mGMa6ceDrTnDoEG+g9bnIftw9WdjtYjiJcvBJ7fz6kh9m5vDlWnkAvQCoCSbtVh
-	 jNGgzveaDqw0L9mauryQIQVN262BLT4GYbBqf3wA=
-Date: Thu, 10 Dec 2026 14:40:35 -0800
+	b=cawdNMLEn8pCAXRLn3Q3HK4f7W4kt0KhkStCKbXZ+XcmTQcPnW0ULm8iEZrQ3dgdm
+	 YEMeMCwKkI7jOVTu6Q36RVsJsoHSqN+op8bRITCuiapvk4pqrymZysvoMdiT2JZ2IZ
+	 iC5g8CUNgJH79GO9vt74IdBJxLr9sgxximAfmbvI=
+Date: Thu, 10 Dec 2026 14:40:36 -0800
 To: mm-commits@vger.kernel.org,sj@kernel.org,mattathias.pinchover@uber.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261123151309.82675-2-sj@kernel.org>
-References: <20261123151309.82675-2-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-core-introduce-sz_ops_filter_passed_last-stat.patch removed from -mm tree
-Message-Id: <20261210224035.B84C91F0092B@smtp.kernel.org>
+In-Reply-To: <20261123151309.82675-3-sj@kernel.org>
+References: <20261123151309.82675-3-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-sysfs-schemes-add-sz_ops_filter_passed_last-file.patch removed from -mm tree
+Message-Id: <20261210224036.E2DC91F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,163 +55,86 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/core: introduce sz_ops_filter_passed_last stat
+     Subject: mm/damon/sysfs-schemes: add sz_ops_filter_passed_last file
 has been removed from the -mm tree.  Its filename was
-     mm-damon-core-introduce-sz_ops_filter_passed_last-stat.patch
+     mm-damon-sysfs-schemes-add-sz_ops_filter_passed_last-file.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Mattathias Pinchover <mattathias.pinchover@uber.com>
-Subject: mm/damon/core: introduce sz_ops_filter_passed_last stat
-Date: Mon, 23 Nov 2026 07:13:02 -0800
+Subject: mm/damon/sysfs-schemes: add sz_ops_filter_passed_last file
+Date: Mon, 23 Nov 2026 07:13:03 -0800
 
-Patch series "mm/damon: add sz_ops_filter_passed_last DAMOS stat", v3.
+Introduce a new DAMON sysfs interface file for exposing the newly added
+DAMOS stat, sz_ops_filter_passed_last.  The file has the same
+name as the stat and is placed under the DAMOS stats directory.  Like
+other stats files, it is updated when the stats are refreshed via
+refresh_ms or the update_schemes_stats command.
 
-DAMOS stat sz_ops_filter_passed shows the total bytes that passed
-operations layer-handled DAMOS filters, accumulated from the beginning of
-the scheme's execution.  Users who want the amount for only the latest
-apply interval, e.g., the size of a workload's anonymous memory that is
-cold as of now, have to keep the previous value in user space and compute
-the difference.  To know how many apply intervals a difference covers,
-they have to rely on nr_snapshots.  But nr_snapshots is increased once per
-target per apply interval, so the computation is complicated for contexts
-having multiple targets.
-
-This series introduces a new DAMOS stat, sz_ops_filter_passed_last.  It
-shows the amount of sz_ops_filter_passed increase in the last apply
-interval of the scheme.  It is updated at the end of each apply interval,
-and kept unchanged until the next apply interval is completed.  Like the
-other DAMOS stats, it is exposed under the stats/ directory of the scheme
-in the DAMON sysfs interface, and refreshed together with the other stats
-when refresh_ms expires or update_schemes_stats is written.
-
-Patches sequence
-================
-
-Patch 1 introduces the stat to the DAMON core.  Patch 2 exposes it via
-the DAMON sysfs interface.  Patch 3 adds a kunit test.  Patches 4-6
-update the design, usage, and ABI documents, respectively.
-
-Tests
-=====
-
-I ran the DAMON kunit tests (all 50 pass, including the new one), built
-mm/damon/ with W=1 (no warnings), built htmldocs (no new warnings
-compared to mm-new), and ran checkpatch.pl --strict on the patches (it
-reports a warning and an error on each patch because it does not
-recognize the Assisted-by tag, and four alignment checks on patches 2
-and 3 for the continuation line alignment that the existing DAMON code
-uses).
-
-I also ran the DAMON selftests in a QEMU VM without KVM, on mm-new and
-on mm-new with this series.  On mm-new, 12 tests pass, 2 fail
-(sysfs_update_schemes_tried_regions_wss_estimation.py and
-damos_tried_regions.py), and 1 is skipped (sysfs_memcg_path_leak.sh,
-because kmemleak is not available).  With this series, 13 pass, 1 fails
-(the wss_estimation one), and the same one is skipped, so I saw no
-failure that mm-new does not also have.
-
-None of the selftests read the new stat, so I also checked it on a
-live kernel.  In the same kind of VM running this series, I started two
-Docker containers, each running a Python process that allocates 512 MiB
-and 2 GiB of anonymous memory and then holds it.  Each process was
-monitored by its own kdamond, using the vaddr operations set and a
-stat scheme with an anon operations layer filter, with refresh_ms set
-to 1000.  Output from sz_ops_filter_passed_last was correct:
-
-    # cd /sys/kernel/mm/damon/admin/kdamonds
-    # cat 0/contexts/0/schemes/0/stats/sz_ops_filter_passed_last
-    546385920
-    # cat 1/contexts/0/schemes/0/stats/sz_ops_filter_passed_last
-    2157043712
-
-Tool use
-========
-
-Claude (Anthropic) assisted with the code, kunit test, documents, and
-changelogs of this series.  I reviewed all of it and ran the tests listed
-above.
-
-
-This patch (of 6):
-
-DAMOS stat sz_ops_filter_passed shows the total bytes that passed
-operations layer-handled DAMOS filters, accumulated from the beginning of
-the scheme's execution.  Users who want the amount for only the latest
-apply interval, e.g., the size of a workload's anonymous memory that is
-cold as of now, need to keep the previous values in user space and
-compute the difference with the help of nr_snapshots.  Because
-nr_snapshots is increased once per target per apply interval, the
-computation is complicated and error-prone, especially for contexts
-having multiple targets.
-
-Introduce a new DAMOS stat, sz_ops_filter_passed_last.  It is
-updated at the end of each apply interval of the scheme with the amount
-of sz_ops_filter_passed increase in the interval.
-
-Link: https://lore.kernel.org/20261123151309.82675-1-sj@kernel.org
-Link: https://patch.msgid.link/20261123151309.82675-2-sj@kernel.org
+Link: https://patch.msgid.link/20261123151309.82675-3-sj@kernel.org
 Signed-off-by: Mattathias Pinchover <mattathias.pinchover@uber.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: SJ Park <sj@kernel.org>
 
- include/linux/damon.h |    6 ++++++
- mm/damon/core.c       |    5 +++++
- 2 files changed, 11 insertions(+)
+ mm/damon/sysfs-schemes.c |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
---- a/include/linux/damon.h~mm-damon-core-introduce-sz_ops_filter_passed_last-stat
-+++ a/include/linux/damon.h
-@@ -351,6 +351,9 @@ struct damos_watermarks {
-  * @sz_applied:	Total size of regions that the scheme is applied.
-  * @sz_ops_filter_passed:
-  *		Total bytes that passed ops layer-handled DAMOS filters.
-+ * @sz_ops_filter_passed_last:
-+ *		Bytes that passed ops layer-handled DAMOS filters in the last
-+ *		apply interval.
-  * @qt_exceeds: Total number of times the quota of the scheme has exceeded.
-  * @nr_snapshots:
-  *		Total number of DAMON snapshots that the scheme is completely
-@@ -379,6 +382,7 @@ struct damos_stat {
+--- a/mm/damon/sysfs-schemes.c~mm-damon-sysfs-schemes-add-sz_ops_filter_passed_last-file
++++ a/mm/damon/sysfs-schemes.c
+@@ -370,6 +370,7 @@ struct damon_sysfs_stats {
  	unsigned long nr_applied;
  	unsigned long sz_applied;
  	unsigned long sz_ops_filter_passed;
 +	unsigned long sz_ops_filter_passed_last;
  	unsigned long qt_exceeds;
  	unsigned long nr_snapshots;
- };
-@@ -578,6 +582,8 @@ struct damos {
- 	 * @action
- 	 */
- 	unsigned long next_apply_sis;
-+	/* @stat.sz_ops_filter_passed at the start of the current apply interval */
-+	unsigned long sz_ops_filter_passed_at_start;
- 	/* informs if ongoing DAMOS walk for this scheme is finished */
- 	bool walk_completed;
- 	/*
---- a/mm/damon/core.c~mm-damon-core-introduce-sz_ops_filter_passed_last-stat
-+++ a/mm/damon/core.c
-@@ -770,6 +770,7 @@ struct damos *damon_new_scheme(struct da
- 	 * or damon_attrs are updated.
- 	 */
- 	scheme->next_apply_sis = 0;
-+	scheme->sz_ops_filter_passed_at_start = 0;
- 	scheme->walk_completed = false;
- 	INIT_LIST_HEAD(&scheme->core_filters);
- 	INIT_LIST_HEAD(&scheme->ops_filters);
-@@ -3549,6 +3550,10 @@ static noinline_for_stack void kdamond_a
- 		if (time_before(c->passed_sample_intervals, s->next_apply_sis))
- 			continue;
- 		damos_walk_complete(c, s);
-+		s->stat.sz_ops_filter_passed_last =
-+			s->stat.sz_ops_filter_passed -
-+			s->sz_ops_filter_passed_at_start;
-+		s->sz_ops_filter_passed_at_start = s->stat.sz_ops_filter_passed;
- 		damos_set_next_apply_sis(s, c);
- 		s->last_applied = NULL;
- 		damos_trace_stat(c, s);
+ 	unsigned long max_nr_snapshots;
+@@ -425,6 +426,15 @@ static ssize_t sz_ops_filter_passed_show
+ 	return sysfs_emit(buf, "%lu\n", stats->sz_ops_filter_passed);
+ }
+ 
++static ssize_t sz_ops_filter_passed_last_show(struct kobject *kobj,
++		struct kobj_attribute *attr, char *buf)
++{
++	struct damon_sysfs_stats *stats = container_of(kobj,
++			struct damon_sysfs_stats, kobj);
++
++	return sysfs_emit(buf, "%lu\n", stats->sz_ops_filter_passed_last);
++}
++
+ static ssize_t qt_exceeds_show(struct kobject *kobj,
+ 		struct kobj_attribute *attr, char *buf)
+ {
+@@ -485,6 +495,9 @@ static struct kobj_attribute damon_sysfs
+ static struct kobj_attribute damon_sysfs_stats_sz_ops_filter_passed_attr =
+ 		__ATTR_RO_MODE(sz_ops_filter_passed, 0400);
+ 
++static struct kobj_attribute damon_sysfs_stats_sz_ops_filter_passed_last_attr =
++		__ATTR_RO_MODE(sz_ops_filter_passed_last, 0400);
++
+ static struct kobj_attribute damon_sysfs_stats_qt_exceeds_attr =
+ 		__ATTR_RO_MODE(qt_exceeds, 0400);
+ 
+@@ -500,6 +513,7 @@ static struct attribute *damon_sysfs_sta
+ 	&damon_sysfs_stats_nr_applied_attr.attr,
+ 	&damon_sysfs_stats_sz_applied_attr.attr,
+ 	&damon_sysfs_stats_sz_ops_filter_passed_attr.attr,
++	&damon_sysfs_stats_sz_ops_filter_passed_last_attr.attr,
+ 	&damon_sysfs_stats_qt_exceeds_attr.attr,
+ 	&damon_sysfs_stats_nr_snapshots_attr.attr,
+ 	&damon_sysfs_stats_max_nr_snapshots_attr.attr,
+@@ -3130,6 +3144,8 @@ void damon_sysfs_schemes_update_stats(
+ 		sysfs_stats->sz_applied = scheme->stat.sz_applied;
+ 		sysfs_stats->sz_ops_filter_passed =
+ 			scheme->stat.sz_ops_filter_passed;
++		sysfs_stats->sz_ops_filter_passed_last =
++			scheme->stat.sz_ops_filter_passed_last;
+ 		sysfs_stats->qt_exceeds = scheme->stat.qt_exceeds;
+ 		sysfs_stats->nr_snapshots = scheme->stat.nr_snapshots;
+ 	}
 _
 
 Patches currently in -mm which might be from mattathias.pinchover@uber.com are
