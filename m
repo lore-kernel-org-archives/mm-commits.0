@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942378;
-	b=E3YitThjVdZvCdG+6b2FceRDkQipGm3da21uO0aoGp+tFGWEUt/fcIHRWBCm5/MfnBrf
-	 Pld5yrjhoIlCJ3Fjut8NcyvCkLxS4owK+yB9tIboApGUT2U1NH0NuWABOf17Mv57O/djP
-	 35iFOdwiG+R8ik2YeUnsGVEpco+xvZ4uD9WDzvSYeVp1GlSwaP7XXgumYpQPKmvrHvLz6
-	 0dZfleqfg3hLFsjHUWHSx31PksKEKQuznKli8+ItMr933ajWch2Hrp5C5pCseNrEMCUTE
-	 FbYo9zyIXmZAL2ZXniskn20G6olvqJrhqwGp4KqSIchK0JiRn4aeyqqrGRcK5NwOakQ==
+	t=1796942379;
+	b=lloL32qoVg2bfO50TxVQt7+H/PWv3DNBlfzWoazvhGIAbnimY41q64CHcxRqoMrCBDH6
+	 sQNkC6UBTKsmw8KNfoVkyeH4iz0+b2SyryCQ/zAyNTXxIKKSWTJm2Kt65WVXlDBM/LQ1B
+	 4TBoQvHSx4S4m58aWLgo1Xh1Y5i1dM1bCUnql8ytD6y0WhcBEBg7WrHQmmPdN7tdV79Y/
+	 /LtzqA3kz4KstTn4eyxYXjXqgj45Ku1Mi4ZXvV0vTgMPTNBlpIRHxwyWswxLqBcq59pje
+	 epg4YRoFBkOe9ITXyHVJJOYCYs9rBRjDard4vbh1LDY6AhZPYL/wqU1QPeG4iMcOKiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942379;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=vfAys+7JOxCgICsF9EBgKcXVxdHDsXieQeAdYAoANGI=;
-	b=ZkvZzOiPZgoGZq5ngyimX69Rcrw6DJxxBOlrq8mNCiaPKmmOWwOO/5IPtuc/omBmXXSW
-	 9YM+NpV700bu+W8ECOBGRtOsgxuRa57M70hLQHBDFJyZBjyOHQ2Sq+LBOomFQFkyW0Gxz
-	 6rOqBgemm8AJ3t88uWXwnuETrAoUyvXahAQ6iZ1qmRsVUy16ZfiHuc/YaS5l5dV73q5vD
-	 I5YzAx7a7NEl7LUZ1tiJpz/506mOwzqv0PoEoEWirxb0g156HE6R/krsguQt2m1ykkwTn
-	 OkG3VanVgWclIt9XJl1u0Gi2f6t4CkTjJwOHvZSfDaucgPEJB/F0jtL9iyid1vMMNUg==
+	bh=nidFh3aam2xcTYDUU47JNM8E0fwbJDL4ZblLUHnKHTk=;
+	b=v2SD/hFNj6HzzCMFJ+9qeeY6TlQeoCEHKEvJ2LUI7IsP3KmWM7poPTMmmhe8T0Ijgn7j
+	 s2LWCuoCN86lSGzTmqMaE8z/w+tV2BVUTuUG1XW4t5x0oJmhv+Nki4hnMn4yTXk1SNEHo
+	 +gjyBP+KmOcopaNv3QkNd4wd1Lgq+0kru3rL5yECehBL47y8FEhaXKTo+Ywt4GeNbpUmP
+	 yzmnUCqjzD7gxgVIg+I2iboqIDJSOE5AaNPlpu3NRxKegISig+Deued0sb5m3jFLlu8Cz
+	 ZoKZV0vpptR3NK0/316y4Vhl5MAhInaY8A+Jdw7/7a8XQUmcErXGDqRKhi7V4S3Smdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nJLAbBcV;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=re6QIIVn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E07F6606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC469606A329
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nJLAbBcV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68561F0092B;
-	Thu, 10 Dec 2026 22:39:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=re6QIIVn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431D81F0092B;
+	Thu, 10 Dec 2026 22:39:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942377;
-	bh=vfAys+7JOxCgICsF9EBgKcXVxdHDsXieQeAdYAoANGI=;
+	d=linux-foundation.org; s=korg; t=1796942379;
+	bh=nidFh3aam2xcTYDUU47JNM8E0fwbJDL4ZblLUHnKHTk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=nJLAbBcVZL4s6VKgdpECXnbxD5Uu7yD8lZTEiO0lvsqN/xUjRZ8tAqv2yeqgwKfsb
-	 AyX/5chRSY0XuKqJ+ltlD91iBTsCxvCsxIkvAR8TFxzP2g1Ho5uGgW8Sz4WTNHsr1Z
-	 OB0dNm71fojkQVeMVi4haef6K4yoo87xxcGbgqsY=
-Date: Thu, 10 Dec 2026 14:39:37 -0800
-To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
-	shakeel.butt@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,
-	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
-	baohua@kernel.org,axelrasmussen@google.com,baolin.wang@linux.alibaba.com,
+	b=re6QIIVnDTyQFFtQM5NXcZZP9/ETchN2KBsP/RYcarZ57NXIh4fs7JNy+2hw0yvAW
+	 tR1YWupZf0Na/Hh41oc5BBOxmTZyVhsVVxsucQfyXz9tkUOkUsmBKO0WSIgocQdkKx
+	 vI8bwZt9oSWs/ggg5tFp3Yg0GZZZKMiWXAWdMZjA=
+Date: Thu, 10 Dec 2026 14:39:38 -0800
+To: mm-commits@vger.kernel.org,shuah@kernel.org,ljs@kernel.org,
+	cyphar@cyphar.com,cmllamas@google.com,aris@redhat.com,wakel@google.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <b2386c5da61f9a15e60daa421b033bc1e0bcdd41.1794481498.git.baolin.wang@linux.alibaba.com>
-References: <b2386c5da61f9a15e60daa421b033bc1e0bcdd41.1794481498.git.baolin.wang@linux.alibaba.com>
-Subject: [merged mm-stable] mm-mglru-use-pte_table_clamped_end-helper-to-calculate-the-end.patch removed from -mm tree
-Message-Id: <20261210223937.A68561F0092B@smtp.kernel.org>
+In-Reply-To: <20261105030843.3319056-1-wakel@google.com>
+References: <20261105030843.3319056-1-wakel@google.com>
+Subject: [merged mm-stable] selftests-memfd-rename-local-union-semun-to-avoid-bionic-clash.patch removed from -mm tree
+Message-Id: <20261210223939.431D81F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,54 +56,70 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: mglru: use pte_table_clamped_end() helper to calculate the end
+     Subject: selftests/memfd: rename local union semun to avoid bionic clash
 has been removed from the -mm tree.  Its filename was
-     mm-mglru-use-pte_table_clamped_end-helper-to-calculate-the-end.patch
+     selftests-memfd-rename-local-union-semun-to-avoid-bionic-clash.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-Subject: mm: mglru: use pte_table_clamped_end() helper to calculate the end
-Date: Thu, 12 Nov 2026 19:12:39 +0800
+From: Wake Liu <wakel@google.com>
+Subject: selftests/memfd: rename local union semun to avoid bionic clash
+Date: Thu,  5 Nov 2026 03:08:43 +0000
 
-Use pte_table_clamped_end() to clamp the range to the PTE table and VMA
-boundaries when batch-checking young flags, making the code more readable.
+Commit b24335521de9 ("selftests/memfd: use IPC semaphore instead of
+SIGSTOP/SIGCONT") added a local definition of union semun, since glibc and
+musl expect the caller to define it before calling semctl().  Bionic,
+however, already defines union semun in <sys/sem.h>, so memfd_test no
+longer builds against it:
 
-No functional changes intended.
+  memfd_test.c:45:7: error: redefinition of 'semun'
 
-Link: https://patch.msgid.link/b2386c5da61f9a15e60daa421b033bc1e0bcdd41.1794481498.git.baolin.wang@linux.alibaba.com
-Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Rename the local union to memfd_semun.  Its layout is unchanged, so it can
+still be passed as the variadic semctl() argument with any C library.
+
+Link: https://patch.msgid.link/20261105030843.3319056-1-wakel@google.com
+Fixes: b24335521de9 ("selftests/memfd: use IPC semaphore instead of SIGSTOP/SIGCONT")
+Signed-off-by: Wake Liu <wakel@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Aristeu Rozanski <aris@redhat.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Aleksa Sarai <cyphar@cyphar.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Carlos Llamas <cmllamas@google.com>
 
- mm/vmscan.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ tools/testing/selftests/memfd/memfd_test.c |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
---- a/mm/vmscan.c~mm-mglru-use-pte_table_clamped_end-helper-to-calculate-the-end
-+++ a/mm/vmscan.c
-@@ -4437,7 +4437,7 @@ bool lru_gen_look_around(struct page_vma
- 	walk = current->reclaim_state ? current->reclaim_state->mm_walk : NULL;
+--- a/tools/testing/selftests/memfd/memfd_test.c~selftests-memfd-rename-local-union-semun-to-avoid-bionic-clash
++++ a/tools/testing/selftests/memfd/memfd_test.c
+@@ -42,7 +42,13 @@
+ 		    F_SEAL_EXEC)
  
- 	start = max(addr & PMD_MASK, vma->vm_start);
--	end = min(addr | ~PMD_MASK, vma->vm_end - 1) + 1;
-+	end = pte_table_clamped_end(addr, vma->vm_end);
+ #define MFD_NOEXEC_SEAL	0x0008U
+-union semun {
++
++/*
++ * glibc and musl leave union semun for the caller to define, but bionic
++ * already provides it in <sys/sem.h>. Use a private name so the test
++ * builds against all of them.
++ */
++union memfd_semun {
+ 	int val;
+ 	struct semid_ds *buf;
+ 	unsigned short int *array;
+@@ -1387,7 +1393,7 @@ static void test_sysctl_sysctl2_failset(
+ static int sysctl_nested_child(void *arg)
+ {
+ 	int pid, sem;
+-	union semun semun;
++	union memfd_semun semun;
+ 	struct sembuf sembuf;
  
- 	if (end - start == PAGE_SIZE)
- 		return true;
+ 	printf("%s nested sysctl 0\n", memfd_str);
 _
 
-Patches currently in -mm which might be from baolin.wang@linux.alibaba.com are
+Patches currently in -mm which might be from wakel@google.com are
 
 
