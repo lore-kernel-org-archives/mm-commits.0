@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946212;
-	b=ef9DVcEJaeNtGXeY/4I5c+LlYYFgWomybkCFnjV8wo66PORjvJz33BWQrYIaurR+dJEx
-	 /rpjFCanzH01pdtv7ot75N9lefPZgYEigV8OMNFfo7QUAXGzsc0gKeofQrQApzhHCFVne
-	 hJtCiyCAbzeLLk+UOldhXc1EqWM3BhZKNoOcZC3fggkUc+2mdSvsZHtcMefeUt7YRc/am
-	 ranjJKwDk9eFvuahvyku4Sfjov8kB4vL348RRSqshG1msSl8nSs5GHcoeJd2Wl+qthCK9
-	 tHbSGHV4eZeiJxiu0jPe0ccnNvLDc0cVECifItCf/8nzzYjJuMX3F/HYB0JcQM05DCw==
+	t=1796946213;
+	b=r9iN4J50U+AAUc6asW0XHHs8uI56k1effGDTO3xf6+gzY1ClMB3YY0PuUO+N3EK82SoQ
+	 E+9fwS3Y1d1kZSwjSDFZ9bxf/Fy/A5beZbmgQoGAOIZhGt5148JrDaF8pf3zKIJ3xHwzC
+	 5hazSGpIhEAQNSBdbnjIBriFxPd4SIkcZb+n7GJ4nKar4A9ktgqE9wnP6WD8M8uayxov8
+	 3No97q2P+nyExEg99gwHQuWs9n9QWd4k59gy1ActsiGWMsX6we67YcbFCq6s1Jq35p8HJ
+	 DVNZROiObQHL63fAK36VJ5UIe0JNdeL0FUwQOwKhEgPmTE2TXmj/hkQSuP3+HbGVfFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946213;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=qVSaOFDhNtNpHL1WooNQZ1Vab/YRNWpn0OPhMkBX1gU=;
-	b=uom2Fch7vdjfFELJOvvW9pbgjAOZLc7kf70xvIU4jqmzlZDG8bKS/yTWi1lLqZR/4O/0
-	 KY8hQpG57Yi6wlMPG9WpuZ8msqWmc6H7B25DPqI2/3+dOI1vbaASSIzcUJrkLsCng99s4
-	 i3M1Qx1oqj1xlo4m495lyqJD8Mmu6ulaYcDzIi++5Joz8ueRPKpfVwye30P6tQTzinMN7
-	 n/pXrCN24h1x/CA8bqWjIfMPBdXQ/TRwjyvgJKyIyd4pXFarXYqkd0HunAdCQonlRhUvL
-	 FOU9faH02JSF+kyjg3gUvf4prIcelAbKWVOyZPygXcse/jKQ7M5nocKOtR+0RfyuLPQ==
+	bh=rTRYzOKAof7vVD1+CoaTZozdR1MXQ6S4ZNNCz1IjLKM=;
+	b=ufMsGCamfL5Qa71996JpvzBvs3jp0ZVLJ1Xj6iBmOLFUTc8dTIs06rhaZPP7Cn7drOXR
+	 wulwmEu3dypCpLJIq0S0UrW/47yi6+1+szV7xm2viIVvD2uTtrJ+KWjxpvuCLC2CBm4E4
+	 qu6EHFI4V+mFO/JdNKLtYdnLBVBTAqas6iCIdhXhU8cZd0qnQbsgIkfBn/p3LpA/nzS1P
+	 jY6KJeXL6lcJSe8yzSCn2ZuuDFvwHryUjmdI6OxVmsxpZVCwMHecDPg3ah5iQ+qQ/4afi
+	 ZnooPE2ziZziZxOs4M/ByJF1MLr2cZXn3Drvc1i58nGFiOnV6Bu1mNnKPVOvxpdF7aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=B2GEGOI6;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=h7GBFZH4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEBAB606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDF4606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=B2GEGOI6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391841F00936;
-	Thu, 10 Dec 2026 23:43:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=h7GBFZH4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68B591F00936;
+	Thu, 10 Dec 2026 23:43:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946212;
-	bh=qVSaOFDhNtNpHL1WooNQZ1Vab/YRNWpn0OPhMkBX1gU=;
+	d=linux-foundation.org; s=korg; t=1796946213;
+	bh=rTRYzOKAof7vVD1+CoaTZozdR1MXQ6S4ZNNCz1IjLKM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=B2GEGOI6qkUsLcduNx6QxwBRz8otEUAnY90Suv34fKbGPs5CZhfJXN7arJb7FGKZ5
-	 4ctnbct0HhyPwGir7anJnYkjiq5lY9O6tx8vlQa5bgRtH0hK58mWG0XwPXgdonYWUY
-	 JwdeIfKx5NsvDSpZtqxi5/sawYOo81UVJwzSACho=
-Date: Thu, 10 Dec 2026 15:43:31 -0800
-To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
-	jlbec@evilplan.org,heming.zhao@suse.com,zhiyuanzhang912@gmail.com,
+	b=h7GBFZH4T8IDb2cSCubDskc7KTvOdS+fBFMOiqWkkrUh9yOcK5HvEY21+rwACd4zZ
+	 nQnRTsWUvG7fFiJu7S7/ml9ncYfpmm23lkDH6OSuK9L2w86KK8zm7jK3CdibL4LtYl
+	 pqaXNPMpcPhLyY0pefLjJuOldujatXzLhKLtKXoM=
+Date: Thu, 10 Dec 2026 15:43:33 -0800
+To: mm-commits@vger.kernel.org,sudipm.mukherjee@gmail.com,blum@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117145830.59864-1-zhiyuanzhang912@gmail.com>
-References: <20261117145830.59864-1-zhiyuanzhang912@gmail.com>
-Subject: [merged mm-nonmm-stable] ocfs2-fix-local_alloc_bh-leak-in-ocfs2_shutdown_local_alloc.patch removed from -mm tree
-Message-Id: <20261210234332.391841F00936@smtp.kernel.org>
+In-Reply-To: <20261118181033.666623-3-blum@kernel.org>
+References: <20261118181033.666623-3-blum@kernel.org>
+Subject: [merged mm-nonmm-stable] parport-use-kstrdup-in-parse_data.patch removed from -mm tree
+Message-Id: <20261210234333.68B591F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,75 +55,54 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: fix local_alloc_bh leak in ocfs2_shutdown_local_alloc()
+     Subject: parport: use kstrdup() in parse_data()
 has been removed from the -mm tree.  Its filename was
-     ocfs2-fix-local_alloc_bh-leak-in-ocfs2_shutdown_local_alloc.patch
+     parport-use-kstrdup-in-parse_data.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
-Subject: ocfs2: fix local_alloc_bh leak in ocfs2_shutdown_local_alloc()
-Date: Tue, 17 Nov 2026 14:58:30 +0000
+From: Thorsten Blum <blum@kernel.org>
+Subject: parport: use kstrdup() in parse_data()
+Date: Wed, 18 Nov 2026 19:10:34 +0100
 
-ocfs2_shutdown_local_alloc() owns the buffer_head reference stored in
-osb->local_alloc_bh, but only its success path drops it: after clearing
-and journalling the local alloc inode it calls brelse() and clears the
-pointer.  Every error exit after the local allocator has been enabled
-returns with the reference still held:
+strcpy() has been deprecated [1] because it performs no bounds checking on
+the destination buffer, which can lead to buffer overflows.
 
-  - failure to look up the local alloc or global bitmap system inode
-  - ocfs2_inode_lock() failure on the global bitmap
-  - ocfs2_start_trans() failure, e.g. on an aborted journal
-  - kmemdup() of the local alloc dinode returning NULL
-  - ocfs2_journal_access_di() failure
+While the current code works correctly, replace kmalloc() and strcpy()
+with a single kstrdup() call to simplify the code.
 
-Nothing else releases it, so the buffer_head and its page stay pinned
-after the unmount.
-
-Drop the reference at the common out: label and clear the pointer there. 
-The success path has already set osb->local_alloc_bh to NULL before it
-reaches out:, so nothing is released twice.  The reservation path is not
-affected: it takes its own reference with get_bh() and drops it in
-ocfs2_free_ac_resource().  Also mark the local allocator unused when the
-buffer is dropped, so that a NULL local_alloc_bh is never left behind with
-the allocator still marked as in use.
-
-Link: https://patch.msgid.link/20261117145830.59864-1-zhiyuanzhang912@gmail.com
-Fixes: ccd979bdbce9 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Signed-off-by: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
+Link: https://patch.msgid.link/20261118181033.666623-3-blum@kernel.org
+Link: https://www.kernel.org/doc/html/latest/process/deprecated.html#strcpy [1]
+Signed-off-by: Thorsten Blum <blum@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Sudip Mukherjee <sudipm.mukherjee@gmail.com>
 
- fs/ocfs2/localalloc.c |   11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/parport/probe.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/fs/ocfs2/localalloc.c~ocfs2-fix-local_alloc_bh-leak-in-ocfs2_shutdown_local_alloc
-+++ a/fs/ocfs2/localalloc.c
-@@ -462,6 +462,17 @@ out_mutex:
- 	iput(main_bm_inode);
+--- a/drivers/parport/probe.c~parport-use-kstrdup-in-parse_data
++++ a/drivers/parport/probe.c
+@@ -52,7 +52,7 @@ static void pretty_print(struct parport
  
- out:
-+	/*
-+	 * The success path has already dropped the reference and cleared
-+	 * the pointer, so this is a no-op there.  Every error exit after
-+	 * the local allocator was enabled used to leak local_alloc_bh.
-+	 */
-+	if (osb->local_alloc_bh) {
-+		brelse(osb->local_alloc_bh);
-+		osb->local_alloc_bh = NULL;
-+		osb->local_alloc_state = OCFS2_LA_UNUSED;
-+	}
-+
- 	iput(local_alloc_inode);
- 
- 	kfree(alloc_copy);
+ static void parse_data(struct parport *port, int device, char *str)
+ {
+-	char *txt = kmalloc(strlen(str)+1, GFP_KERNEL);
++	char *txt = kstrdup(str, GFP_KERNEL);
+ 	char *p = txt, *q;
+ 	int guessed_class = PARPORT_CLASS_UNSPEC;
+ 	struct parport_device_info *info = &port->probe_info[device + 1];
+@@ -61,7 +61,6 @@ static void parse_data(struct parport *p
+ 		pr_warn("%s probe: memory squeeze\n", port->name);
+ 		return;
+ 	}
+-	strcpy(txt, str);
+ 	while (p) {
+ 		char *sep;
+ 		q = strchr(p, ';');
 _
 
-Patches currently in -mm which might be from zhiyuanzhang912@gmail.com are
+Patches currently in -mm which might be from blum@kernel.org are
 
 
