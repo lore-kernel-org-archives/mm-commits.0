@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946229;
-	b=UWxSbmjZ0SRW3U/niJccCmP3o5W37RKPCGLbnWIVLNHHNqOLpMbnRsk43GGIEAfG5pxT
-	 DypYyyAo6wLghCpjNt2b7xPK0NspjXX9oltSk8xvB+gaQi7k/jV2dYnMebQJ6s6EUSWxW
-	 T/n+CER+l37UbIOFTR/CkqL8stks8XAkre/SeR/hSP2H2UobNDAhbKaLBPK3MuK4NGYaq
-	 qxtfZrffvUdW06VnyfIRm5iWSZE/kKbntiwZYpsg2p50eC25/C4/sa27i0dh4cCVojs5H
-	 Pz0jMAD4IVmsZYttwrodX6tS+uG/ltdkzpHraHHBP2O3kTAFfU7tnKai2ocMn/Si7Kg==
+	t=1796946230;
+	b=0xd58JXc+qtqWV9JWjbR5wF9rdCjxBXF9InwyM0wUFFtBfLZLpXZIBSLTIhcsul175ax
+	 RSmYiTEwUH9EFN/ValbmX7bCfvKtNJoQhQZb7ZfLXsa68Cg/EOxOYYhWuqXlzELFzU9fR
+	 1sAbzAOP/YQXcOL2jLJBr4bgJt5PQ6b3mntxAhqyNnhl7RcffEqWNxsvHo1sVtbqR+gb4
+	 hE6n2PLrNObJCkXAnU7AE+et6l9iGrHR8Z34dMeJEkqzEcsfxrOtZghUK3gBrBFAP9ivi
+	 uP+T9iJFANBj4f200Q7UBTv1qE4bvDkw/fPmsJIw2t0wlRID7cxBidJhE3MutDRLlcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946230;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=vMISH4QBIElg+E+CVghGR7+YKo5HZ8QuDeczhFSqsCM=;
-	b=uDq7ISxFL6eDYKjVbw+8eqmKnaeXL2ZZHYx4gd3UMV/2+Evhfwx4rwG0mISp0ENPvNaS
-	 Mn63MYd+N/wbVsKM6EVzQMZBb7eLsxt5MsICAhdUeYPfBY9fV6SHgk91gXCE0n9zMfXwb
-	 YRR5o8AwRWyAbfXP1Tvi6nPUviKtdpB53ryaP9e7bHwA8qKArNQp5z6ekuWpLhQTqBKg8
-	 5zU7sm4loYvfxU5Xpfs0RR3aQoKgVSUqztdmBsJaK1/rNJ4FVA8+6j2ox/wkcu1G1mdcF
-	 sGnJOJGuUdu4wY78vPVqU+KA8qjqcTD6EhXC1U8eEMcJ5e6jJf/XsSfEcR720rDDVHQ==
+	bh=7VwffoS6HJ6ewG6Bx8hP2Bx8tCxkmBYfi0h21rYryrs=;
+	b=wTpLIc5ZaoUqfb3QUVngqo+jcQYpfQtAAZfUBAVbvc1gt5GyZqY5OiOrf8K+LppP68vN
+	 UOZG+F+kjkH5QdyCVVZ1oNC59MYQAx5H+YQzXtUCMdvfGs0SynSIgSvDCwfomjzst3Ftv
+	 2SCN7pfpPkBxnBLY9ZsMNH/AN4znnXm/N8Nx4dMmETeEweSE5TZ7IprHoFqQrMqWbg7W8
+	 ZzlH3MyNOl3gvG+Klfb3lsg2BNKna4ax/GlJSshFXU3RG6tfO2XQT5/Mozco93Oa/TPbg
+	 TGrnxahSB7gGZkSLjxEX6HAYArpvArn3CZtIly9xvOJYhjJCHkyNFOoL7bJEH6JJvmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mDwy+Xtj;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="HHeHGu/d";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43550606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BACC606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mDwy+Xtj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD33E1F0092B;
-	Thu, 10 Dec 2026 23:43:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HHeHGu/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D601F0092B;
+	Thu, 10 Dec 2026 23:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946228;
-	bh=vMISH4QBIElg+E+CVghGR7+YKo5HZ8QuDeczhFSqsCM=;
+	d=linux-foundation.org; s=korg; t=1796946230;
+	bh=7VwffoS6HJ6ewG6Bx8hP2Bx8tCxkmBYfi0h21rYryrs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=mDwy+Xtjv1sPHuPfIDpoKvBKAfmZIK7rzcvgWKLxCTuxw7QQra+Qrv2C6iuc5VBRr
-	 YozYFUnUkA0Muo/7+iUBMrtkkhc0lXkxl6MwtmX7Ej7CjmnfA5DYzFccVK7If/jeUP
-	 CfWqOiSa7gRaR1mmolS2LG+MW3OmPaD7cJsyx1kU=
-Date: Thu, 10 Dec 2026 15:43:48 -0800
+	b=HHeHGu/dkYDh4pkCYKLxC43SrW3TBmVH9uZJks6vG7/UlFHuZEEout7URvgcepeg3
+	 4GXPxHMdJ7Q9s/rvGIkLWduQ3BBQbI5XHfXEd1q2Ad2+FpnT0bGSLpRq4YdchNmrYt
+	 W7uuALAGsrrclzaql160trjwNI0OiSLvTmmIqkOk=
+Date: Thu, 10 Dec 2026 15:43:49 -0800
 To: mm-commits@vger.kernel.org,yukuai@fygo.io,xiao@kernel.org,song@kernel.org,
 	markus.stockhausen@collogia.de,magiclinan@didiglobal.com,hch@lst.de,
-	ebiggers@kernel.org,david.laight.linux@gmail.com,ardb@kernel.org,
-	antosha20xx@gmail.com,mc@raidlab.org,akpm@linux-foundation.org
+	ebiggers@kernel.org,david.laight.linux@gmail.com,mc@raidlab.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261109030805.25709-1-mc@raidlab.org>
-References: <20261109030805.25709-1-mc@raidlab.org>
-Subject: [merged mm-nonmm-stable] raid6-use-normal-stores-in-the-x86-x4-xor_syndrome-functions.patch removed from -mm tree
-Message-Id: <20261210234348.BD33E1F0092B@smtp.kernel.org>
+In-Reply-To: <20261122032933.2306875-2-mc@raidlab.org>
+References: <20261122032933.2306875-2-mc@raidlab.org>
+Subject: [merged mm-nonmm-stable] raid6-declare-the-avx-512-p-q-stores-as-asm-outputs.patch removed from -mm tree
+Message-Id: <20261210234349.F0D601F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,154 +57,146 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: raid6: use normal stores in the x86 x4 xor_syndrome functions
+     Subject: raid6: declare the AVX-512 P/Q stores as asm outputs
 has been removed from the -mm tree.  Its filename was
-     raid6-use-normal-stores-in-the-x86-x4-xor_syndrome-functions.patch
+     raid6-declare-the-avx-512-p-q-stores-as-asm-outputs.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Miroslav Cimerman <mc@raidlab.org>
-Subject: raid6: use normal stores in the x86 x4 xor_syndrome functions
-Date: Mon, 09 Nov 2026 03:08:05 +0000
+Subject: raid6: declare the AVX-512 P/Q stores as asm outputs
+Date: Sun, 22 Nov 2026 03:29:31 +0000
 
-xor_syndrome() updates P and Q in place for a read-modify-write.  md calls
-it twice on the same P/Q page per write, to remove the old data and to add
-the new data.  The x1 and x2 unrolled versions write P and Q with normal
-stores since commit a582564b24be ("md/raid6 algorithms: xor_syndrome() for
-SSE2"), which argued that non-temporal stores of less than a cache line
-are slow, but kept non-temporal stores in the x4 version, as it writes
-whole cache lines.  The AVX2 and AVX-512 versions followed the same
-pattern.
+Patch series "raid6: x86: asm constraints, sfence and prefetch in
+xor_syndrome".
 
-The non-temporal stores evict P and Q from the cache and the sfence waits
-until they are written to memory, just before the second call reads the
-same P and Q again, now from memory.
+This follows up on the review of "raid6: use normal stores in the x86 x4
+xor_syndrome functions" [1]. With that patch, none of the x86
+xor_syndrome() functions uses non-temporal stores, so their sfence
+orders nothing. Christoph suggested removing it [2]. Eric pointed out
+that the AVX-512 functions list P and Q as asm inputs only and rely on
+the "memory" clobber of that sfence, and suggested prefetcht0 for Q [3].
+1/3 fixes the constraints, 2/3 removes the sfence, and 3/3 changes the
+prefetch of Q.
 
-Use normal aligned stores in the x4 unrolled versions too, like the x1 and
-x2 versions and the other architectures.
+The patches and the tests were prepared with the help of an LLM. I
+reviewed everything.
 
-md RAID-6, 4 KiB random writes, md thread on one core, Xeon E5-2699 v3:
 
-  8+2 on null_blk (dm-raid):     85.6k -> 98.1k IOPS (+15%)
-  6+2 on 8 Intel Optane M10:     57.3k -> 62.1k IOPS (+8%)
+This patch (of 3):
 
-Change in time per write in md's pattern (both calls and the 4 KiB copy
-between them), kernel code built in userspace, one core, geometric
-mean over 2-24 data disks, data in cache / DRAM:
+The AVX-512 gen_syndrome() and xor_syndrome() functions store P and Q in
+inline asm that lists these memory operands as inputs only. The compiler
+may then assume that the asm does not change P and Q. Each function ends
+with an sfence whose asm has a "memory" clobber, and the constraints
+technically rely on it.
 
-  avx2x4 (Xeon E5-2699 v3):  -66% / -38%
-  avx512x4 (Xeon Gold 6130): -78% / -48%
-  sse2x4 (Core i5-2520M):    -37% / -19%
+Declare the stored P and Q as outputs: "=m" where the asm only writes
+them, and "+m" for Q in xor_syndrome(), which the same asm reads and
+writes back. The SSE2 and AVX2 functions already declare their stores as
+outputs.
 
-Link: https://patch.msgid.link/20261109030805.25709-1-mc@raidlab.org
+With clang the generated code does not change: it already loads the data
+pointers from ptrs[] inside the loop over the block. gcc 15.2 now does
+the same, because a byte store may alias the pointer array. Five of the
+six functions get one or two more instructions.
+
+Link: https://lore.kernel.org/20261122032933.2306875-1-mc@raidlab.org
+Link: https://patch.msgid.link/20261122032933.2306875-2-mc@raidlab.org
+Link: https://lore.kernel.org/linux-raid/20261109030805.25709-1-mc@raidlab.org/ [1]
+Link: https://lore.kernel.org/linux-raid/avqegZd_W0kce0UA@infradead.org/ [2]
 Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Tested-by: Anton Gavriliuk <antosha20xx@gmail.com>
-  Link: https://lore.kernel.org/CAAiJnjqrRo-75jg_Jrr0x2r85kY2g6_ZSH%2B8ukyJJ5UXyMb6pA@mail.gmail.com
+Suggested-by: Eric Biggers <ebiggers@kernel.org>
+Link: https://lore.kernel.org/linux-raid/20261116210440.GE229817@google.com/ [3]
 Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Cc: Song Liu <song@kernel.org>
 Cc: Yu Kuai <yukuai@fygo.io>
 Cc: Li Nan <magiclinan@didiglobal.com>
 Cc: Xiao Ni <xiao@kernel.org>
-Cc: Ard Biesheuvel <ardb@kernel.org>
 Cc: David Laight <david.laight.linux@gmail.com>
 Cc: Markus Stockhausen <markus.stockhausen@collogia.de>
 
- lib/raid/raid6/x86/avx2.c   |   16 ++++++++--------
- lib/raid/raid6/x86/avx512.c |   16 ++++++++--------
- lib/raid/raid6/x86/sse2.c   |   16 ++++++++--------
- 3 files changed, 24 insertions(+), 24 deletions(-)
+ lib/raid/raid6/x86/avx512.c |   30 ++++++++++++------------------
+ 1 file changed, 12 insertions(+), 18 deletions(-)
 
---- a/lib/raid/raid6/x86/avx2.c~raid6-use-normal-stores-in-the-x86-x4-xor_syndrome-functions
-+++ a/lib/raid/raid6/x86/avx2.c
-@@ -435,18 +435,18 @@ static void raid6_avx24_xor_syndrome(int
- 			asm volatile("vpxor %ymm13,%ymm12,%ymm12");
- 			asm volatile("vpxor %ymm15,%ymm14,%ymm14");
- 		}
--		asm volatile("vmovntdq %%ymm2,%0" : "=m" (p[d]));
--		asm volatile("vmovntdq %%ymm3,%0" : "=m" (p[d+32]));
--		asm volatile("vmovntdq %%ymm10,%0" : "=m" (p[d+64]));
--		asm volatile("vmovntdq %%ymm11,%0" : "=m" (p[d+96]));
-+		asm volatile("vmovdqa %%ymm2,%0" : "=m" (p[d]));
-+		asm volatile("vmovdqa %%ymm3,%0" : "=m" (p[d+32]));
-+		asm volatile("vmovdqa %%ymm10,%0" : "=m" (p[d+64]));
-+		asm volatile("vmovdqa %%ymm11,%0" : "=m" (p[d+96]));
- 		asm volatile("vpxor %0,%%ymm4,%%ymm4" : : "m" (q[d]));
- 		asm volatile("vpxor %0,%%ymm6,%%ymm6" : : "m" (q[d+32]));
- 		asm volatile("vpxor %0,%%ymm12,%%ymm12" : : "m" (q[d+64]));
- 		asm volatile("vpxor %0,%%ymm14,%%ymm14" : : "m" (q[d+96]));
--		asm volatile("vmovntdq %%ymm4,%0" : "=m" (q[d]));
--		asm volatile("vmovntdq %%ymm6,%0" : "=m" (q[d+32]));
--		asm volatile("vmovntdq %%ymm12,%0" : "=m" (q[d+64]));
--		asm volatile("vmovntdq %%ymm14,%0" : "=m" (q[d+96]));
-+		asm volatile("vmovdqa %%ymm4,%0" : "=m" (q[d]));
-+		asm volatile("vmovdqa %%ymm6,%0" : "=m" (q[d+32]));
-+		asm volatile("vmovdqa %%ymm12,%0" : "=m" (q[d+64]));
-+		asm volatile("vmovdqa %%ymm14,%0" : "=m" (q[d+96]));
+--- a/lib/raid/raid6/x86/avx512.c~raid6-declare-the-avx-512-p-q-stores-as-asm-outputs
++++ a/lib/raid/raid6/x86/avx512.c
+@@ -73,8 +73,7 @@ static void raid6_avx5121_gen_syndrome(i
+ 			     "vpxorq %%zmm2,%%zmm2,%%zmm2\n\t"
+ 			     "vmovntdq %%zmm4,%1\n\t"
+ 			     "vpxorq %%zmm4,%%zmm4,%%zmm4"
+-			     :
+-			     : "m" (p[d]), "m" (q[d]));
++			     : "=m" (p[d]), "=m" (q[d]));
+ 	}
+ 
+ 	asm volatile("sfence" : : : "memory");
+@@ -133,8 +132,7 @@ static void raid6_avx5121_xor_syndrome(i
+ 		/* Don't use movntdq for r/w memory area < cache line */
+ 			     "vmovdqa64 %%zmm4,%0\n\t"
+ 			     "vmovdqa64 %%zmm2,%1"
+-			     :
+-			     : "m" (q[d]), "m" (p[d]));
++			     : "+m" (q[d]), "=m" (p[d]));
+ 	}
+ 
+ 	asm volatile("sfence" : : : "memory");
+@@ -204,9 +202,8 @@ static void raid6_avx5122_gen_syndrome(i
+ 			     "vmovntdq %%zmm3,%1\n\t"
+ 			     "vmovntdq %%zmm4,%2\n\t"
+ 			     "vmovntdq %%zmm6,%3"
+-			     :
+-			     : "m" (p[d]), "m" (p[d+64]), "m" (q[d]),
+-			       "m" (q[d+64]));
++			     : "=m" (p[d]), "=m" (p[d+64]), "=m" (q[d]),
++			       "=m" (q[d+64]));
+ 	}
+ 
+ 	asm volatile("sfence" : : : "memory");
+@@ -289,9 +286,8 @@ static void raid6_avx5122_xor_syndrome(i
+ 			     "vmovdqa64 %%zmm6,%1\n\t"
+ 			     "vmovdqa64 %%zmm2,%2\n\t"
+ 			     "vmovdqa64 %%zmm3,%3"
+-			     :
+-			     : "m" (q[d]), "m" (q[d+64]), "m" (p[d]),
+-			       "m" (p[d+64]));
++			     : "+m" (q[d]), "+m" (q[d+64]), "=m" (p[d]),
++			       "=m" (p[d+64]));
+ 	}
+ 
+ 	asm volatile("sfence" : : : "memory");
+@@ -393,10 +389,9 @@ static void raid6_avx5124_gen_syndrome(i
+ 			     "vpxorq %%zmm12,%%zmm12,%%zmm12\n\t"
+ 			     "vmovntdq %%zmm14,%7\n\t"
+ 			     "vpxorq %%zmm14,%%zmm14,%%zmm14"
+-			     :
+-			     : "m" (p[d]), "m" (p[d+64]), "m" (p[d+128]),
+-			       "m" (p[d+192]), "m" (q[d]), "m" (q[d+64]),
+-			       "m" (q[d+128]), "m" (q[d+192]));
++			     : "=m" (p[d]), "=m" (p[d+64]), "=m" (p[d+128]),
++			       "=m" (p[d+192]), "=m" (q[d]), "=m" (q[d+64]),
++			       "=m" (q[d+128]), "=m" (q[d+192]));
+ 	}
+ 
+ 	asm volatile("sfence" : : : "memory");
+@@ -528,10 +523,9 @@ static void raid6_avx5124_xor_syndrome(i
+ 			     "vmovdqa64 %%zmm6,%5\n\t"
+ 			     "vmovdqa64 %%zmm12,%6\n\t"
+ 			     "vmovdqa64 %%zmm14,%7"
+-			     :
+-			     : "m" (p[d]),  "m" (p[d+64]), "m" (p[d+128]),
+-			       "m" (p[d+192]), "m" (q[d]),  "m" (q[d+64]),
+-			       "m" (q[d+128]), "m" (q[d+192]));
++			     : "=m" (p[d]), "=m" (p[d+64]), "=m" (p[d+128]),
++			       "=m" (p[d+192]), "+m" (q[d]), "+m" (q[d+64]),
++			       "+m" (q[d+128]), "+m" (q[d+192]));
  	}
  	asm volatile("sfence" : : : "memory");
  	asm volatile("vzeroupper");
---- a/lib/raid/raid6/x86/avx512.c~raid6-use-normal-stores-in-the-x86-x4-xor_syndrome-functions
-+++ a/lib/raid/raid6/x86/avx512.c
-@@ -516,18 +516,18 @@ static void raid6_avx5124_xor_syndrome(i
- 				     :
- 				     : );
- 		}
--		asm volatile("vmovntdq %%zmm2,%0\n\t"
--			     "vmovntdq %%zmm3,%1\n\t"
--			     "vmovntdq %%zmm10,%2\n\t"
--			     "vmovntdq %%zmm11,%3\n\t"
-+		asm volatile("vmovdqa64 %%zmm2,%0\n\t"
-+			     "vmovdqa64 %%zmm3,%1\n\t"
-+			     "vmovdqa64 %%zmm10,%2\n\t"
-+			     "vmovdqa64 %%zmm11,%3\n\t"
- 			     "vpxorq %4,%%zmm4,%%zmm4\n\t"
- 			     "vpxorq %5,%%zmm6,%%zmm6\n\t"
- 			     "vpxorq %6,%%zmm12,%%zmm12\n\t"
- 			     "vpxorq %7,%%zmm14,%%zmm14\n\t"
--			     "vmovntdq %%zmm4,%4\n\t"
--			     "vmovntdq %%zmm6,%5\n\t"
--			     "vmovntdq %%zmm12,%6\n\t"
--			     "vmovntdq %%zmm14,%7"
-+			     "vmovdqa64 %%zmm4,%4\n\t"
-+			     "vmovdqa64 %%zmm6,%5\n\t"
-+			     "vmovdqa64 %%zmm12,%6\n\t"
-+			     "vmovdqa64 %%zmm14,%7"
- 			     :
- 			     : "m" (p[d]),  "m" (p[d+64]), "m" (p[d+128]),
- 			       "m" (p[d+192]), "m" (q[d]),  "m" (q[d+64]),
---- a/lib/raid/raid6/x86/sse2.c~raid6-use-normal-stores-in-the-x86-x4-xor_syndrome-functions
-+++ a/lib/raid/raid6/x86/sse2.c
-@@ -432,18 +432,18 @@ static void raid6_sse24_xor_syndrome(int
- 			asm volatile("pxor %xmm13,%xmm12");
- 			asm volatile("pxor %xmm15,%xmm14");
- 		}
--		asm volatile("movntdq %%xmm2,%0" : "=m" (p[d]));
--		asm volatile("movntdq %%xmm3,%0" : "=m" (p[d+16]));
--		asm volatile("movntdq %%xmm10,%0" : "=m" (p[d+32]));
--		asm volatile("movntdq %%xmm11,%0" : "=m" (p[d+48]));
-+		asm volatile("movdqa %%xmm2,%0" : "=m" (p[d]));
-+		asm volatile("movdqa %%xmm3,%0" : "=m" (p[d+16]));
-+		asm volatile("movdqa %%xmm10,%0" : "=m" (p[d+32]));
-+		asm volatile("movdqa %%xmm11,%0" : "=m" (p[d+48]));
- 		asm volatile("pxor %0,%%xmm4" : : "m" (q[d]));
- 		asm volatile("pxor %0,%%xmm6" : : "m" (q[d+16]));
- 		asm volatile("pxor %0,%%xmm12" : : "m" (q[d+32]));
- 		asm volatile("pxor %0,%%xmm14" : : "m" (q[d+48]));
--		asm volatile("movntdq %%xmm4,%0" : "=m" (q[d]));
--		asm volatile("movntdq %%xmm6,%0" : "=m" (q[d+16]));
--		asm volatile("movntdq %%xmm12,%0" : "=m" (q[d+32]));
--		asm volatile("movntdq %%xmm14,%0" : "=m" (q[d+48]));
-+		asm volatile("movdqa %%xmm4,%0" : "=m" (q[d]));
-+		asm volatile("movdqa %%xmm6,%0" : "=m" (q[d+16]));
-+		asm volatile("movdqa %%xmm12,%0" : "=m" (q[d+32]));
-+		asm volatile("movdqa %%xmm14,%0" : "=m" (q[d+48]));
- 	}
- 	asm volatile("sfence" : : : "memory");
- 	kernel_fpu_end();
 _
 
 Patches currently in -mm which might be from mc@raidlab.org are
