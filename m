@@ -1,45 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946252;
-	b=TZTbT+hBXW+x0bS6MSGTQlN8ar5Hs7cd3JffN10Y62c/jLsXUFoo/4BXze9hiOZWbMEk
-	 k3BjZ3BMyglCZCzJIk7XjaXAcVWvndguihBbP517+1feZib4dnAzNTYwYzmEdp69FU41T
-	 Vjb7/ULpBH3FnRLInYxM4lHTqz1nyNCESXokA/P75x+DvsfYtrurobJiuFDT0WTETf4JW
-	 R8tYMeu+I+yzIR9SpX/yMClr9OghMSihPB5H5Nrwa1RUL9YK3h43jVWybVN7K4+GVW/JS
-	 jxRj7V+FRefXKiqy40jVIYAb6O+dxg+FH7kSV3okD7I2RZHOeBqj18QIt2UcfNdrTFw==
+	t=1796946254;
+	b=PY8VU0NlNjefrEgcyPxMPB59nzZWDYT39ft8duyXrYhG1J5d9xa88qEhMFQdS0YpaHSB
+	 U1zy+TLbZN+YEsxTlk9StXs6JQASPKlPmRSM6FCcUduZ0rFyhA/ysfYM9uhFwP27thzue
+	 rYSpyyqkVd+sauPE/RrDlz96bvuyWcUL52Pr2o3YvuhpirQvxChRQDbQVDUCNIO/Fbh6c
+	 cnK4YRacqF/sLD1Vl6ucDK7cM4DolXkq1pMfcwiiyGff7UxM1p2pVqXiIvT2ABua7LQKA
+	 MvIkhvvtp4xUaNv0TULH/HgTjU3mMz0Rn7HO8oZL1rmjJqsBPZxi9SaZFwXX7S0MWsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946254;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=UEY3krKAviy6UbptJI31r4jFUM/wrLtWiIwq7GU5Q00=;
-	b=V5k56PhRH7L9AUauytDb/iMLnugGz+y92bQACyXutpM5+Rbo68KbOgrTfifKCMnHmhNj
-	 fHL9+zHbz9U818oTzSP1W4grNj+AUHgCG8wykp9/0nOcha1vwBu7RJz0xVf5qko2weurL
-	 k00weIafvXIyIfTurJkTXiRZOzGk78is0PnsRUSk1mnUUAKaXseYAWt6ZwvEZ/KDUMoPp
-	 sOOd1yEAOfVB2PAod+CutCjCETR7UfhgIryMojMHaEuMLbv4UkAxTg4XXgCseouj23/yV
-	 RUqxl1LFMoerm+NhtlEioYlkt8J8RnnMW1ci/x3hoSlGqYf0D1tG6ctTJujhaJ0YW5Q==
+	bh=qr6AuN1of0zZZgZm9fRZ4SbGMNqz3tEXr5tPoR0Zi7U=;
+	b=bX+og8hD9gnGP+u+riiIphDTc8wnY24F8PhFnbi+ewTAKV9fDyR9R2lk4KeYsdkZsj4H
+	 BPUvTPjsor62OzJxYY5+YBvBT9uxF5MhBoay6uQHdOsmSgEeNIOT698JpYMYdPoMnqh/4
+	 lfqTGfqFBfS5FVlIyTldA53wjbFLTHURl0zKkyxZ8yjvadL4nzPRupqg8h00rAgiFiXRt
+	 yiUoDmmLhnBC2A//1ilzB8gX2+05+vsktF4n2uLtns3oJQhvKNWgbCP1Qn/INa8EMT0vV
+	 cb91jfxgq2YNceGbZzzNPDaHEA1k13bOJHKkY0B9+SgAUC+4s8g3kSEX5qhWK3PDS0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="08ULh/Tq";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TOou7+gY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4CB606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088C4606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=08ULh/Tq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97D601F00936;
-	Thu, 10 Dec 2026 23:44:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TOou7+gY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53D91F0092B;
+	Thu, 10 Dec 2026 23:44:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946252;
-	bh=UEY3krKAviy6UbptJI31r4jFUM/wrLtWiIwq7GU5Q00=;
+	d=linux-foundation.org; s=korg; t=1796946253;
+	bh=qr6AuN1of0zZZgZm9fRZ4SbGMNqz3tEXr5tPoR0Zi7U=;
 	h=Date:To:From:Subject;
-	b=08ULh/Tqb+UUJnlRuLhjKqmIxKwXfUQ1mNdcHjVFZVXYcrHq6E/0PbSY0aaTwfLqi
-	 UpVH6Dltq3kcEsF+XD9/tf4HaetIv7w9d8Pdu+fK6PSHbk89+bb9npLtXj7JyUXETf
-	 ClaVT4GwayYMYE3aWfwOzDojP+rc0Xx19hhvZHq0=
-Date: Thu, 10 Dec 2026 15:44:12 -0800
-To: mm-commits@vger.kernel.org,mark.rutland@arm.com,akpm@linux-foundation.org
+	b=TOou7+gYryDU9fk/Ckg2IZKkbjwx0WzEc0WI0csQMRjpQ4esxpH9c+9vgtVUp1kDu
+	 BIywUzpLpihFuySuMoX1osfblWzQjoAaMmwZSL0KkPyG5uVQYyu/SrjgnyyTws1bps
+	 mnECkGLu6Cd+phQZV+34OCzPQ95LwgVOAl8a+Cn4=
+Date: Thu, 10 Dec 2026 15:44:13 -0800
+To: mm-commits@vger.kernel.org,vishal.l.verma@intel.com,iweiny@kernel.org,
+	dave.jiang@intel.com,alison.schofield@intel.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-nonmm-stable] lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch removed from -mm tree
-Message-Id: <20261210234412.97D601F00936@smtp.kernel.org>
+Subject: [merged mm-nonmm-stable] nvdimm-btt-separate-map-locks-by-smp-cache-line.patch removed from -mm tree
+Message-Id: <20261210234413.C53D91F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -51,50 +52,63 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: lib/atomic64: separate hashed locks by SMP cache line
+     Subject: nvdimm/btt: separate map locks by SMP cache line
 has been removed from the -mm tree.  Its filename was
-     lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
+     nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: lib/atomic64: separate hashed locks by SMP cache line
+Subject: nvdimm/btt: separate map locks by SMP cache line
 Date: Sun, 29 Nov 2026 14:15:31 -0800
 
-On machines where SMP_CACHE_BYTES exceeds L1_CACHE_BYTES, two hashed
-atomic64 locks can occupy the same shared cache line.  Concurrent atomic64
-operations on unrelated values then cause avoidable cache-line transfers
-between CPUs.  This affects performance, not the correctness of the locks.
+Where SMP_CACHE_BYTES exceeds L1_CACHE_BYTES, BTT's map locks can share
+a cache line. Concurrent operations protected by different map locks
+then cause avoidable cache-line transfers between CPUs. This affects
+performance, not the correctness of the locks.
 
-The array is aligned to SMP_CACHE_BYTES, but each union is only
-L1_CACHE_BYTES long.  Align the element type to SMP_CACHE_BYTES and remove
-the redundant padding.  On affected ARC configurations using generic
-atomic64 operations, this separates the locks.  On !SMP, the type needs no
-cache-line padding, so the 16-element array also consumes less memory.
+struct aligned_lock pads each element to L1_CACHE_BYTES, but the shared
+cache line can be larger. Align the type to SMP_CACHE_BYTES on SMP and
+remove the redundant padding member. The array allocation size is a
+multiple of the element size; kmalloc() guarantees the corresponding
+alignment for that size. On !SMP, each element shrinks to the size of
+spinlock_t, reducing the memory consumed by the map-lock array.
 
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Vishal Verma <vishal.l.verma@intel.com>
+Cc: Dave Jiang <dave.jiang@intel.com>
+Cc: Alison Schofield <alison.schofield@intel.com>
+Cc: Ira Weiny <iweiny@kernel.org>
 
- lib/atomic64.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/nvdimm/btt.h |    8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
---- a/lib/atomic64.c~lib-atomic64-separate-hashed-locks-by-smp-cache-line
-+++ a/lib/atomic64.c
-@@ -24,10 +24,9 @@
- /*
-  * Ensure each lock is in a separate cacheline.
-  */
--static union {
-+static struct {
- 	arch_spinlock_t lock;
--	char pad[L1_CACHE_BYTES];
--} atomic64_lock[NR_LOCKS] __cacheline_aligned_in_smp = {
-+} ____cacheline_aligned_in_smp atomic64_lock[NR_LOCKS] __cacheline_aligned_in_smp = {
- 	[0 ... (NR_LOCKS - 1)] = {
- 		.lock =  __ARCH_SPIN_LOCK_UNLOCKED,
- 	},
+--- a/drivers/nvdimm/btt.h~nvdimm-btt-separate-map-locks-by-smp-cache-line
++++ a/drivers/nvdimm/btt.h
+@@ -7,6 +7,7 @@
+ #ifndef _LINUX_BTT_H
+ #define _LINUX_BTT_H
+ 
++#include <linux/cache.h>
+ #include <linux/types.h>
+ 
+ #define BTT_SIG_LEN 16
+@@ -122,11 +123,8 @@ struct free_entry {
+ };
+ 
+ struct aligned_lock {
+-	union {
+-		spinlock_t lock;
+-		u8 cacheline_padding[L1_CACHE_BYTES];
+-	};
+-};
++	spinlock_t lock;
++} ____cacheline_aligned_in_smp;
+ 
+ /**
+  * struct arena_info - handle for an arena
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
