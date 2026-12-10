@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796863074;
-	b=cEE+R+9XJLKTewjNc1YB2Xgfpr8LqD/YrO6NklfFzRR/AFxkX/CV3uUWxN91xUmNTvpW
-	 jkAObnMtk5sSpEDRSVwJcTlnBYwmbto4B6Z6q0DuY2gRoodosFYZse9PGXVzPqmHxvlvQ
-	 dwAepKlH7eZJMiaXTtsJ1KT/uJ6NCnp6np2Pvhq7yc+HL3AXdqmMM63dY/38/KxmZvkSe
-	 s+TXl85LTutZlgHh+pOTJ+CtgpRSBwA23B6+zbHDdDeTuyzSLU8HZM4uEYUB5ZK9deLf1
-	 xFEd9myfleshhWSah3VRNyJ9c1yN0Ap8b9UA+OQtP47gCLKHlmprG/QM6utmXdW4lDA==
+	t=1796863078;
+	b=WOp4v/ujBPiuG8r3U78k8uYCB7sGN+mdBStCl3iSyeFRkFUILGAezZeu8+f+nCTPSvbQ
+	 LipqMuTYeu5+sWvCQ5SZz4UA5I9ihJ6ElTcMX67vKOk0PbPOb7TSIUtpORoQYRPvBlubm
+	 EuE+q89b1SejVFMalILlxpFkoWQNcino8s85p5HzWAjTMMPXXI/pWIEnBHHzJLFLBCo3q
+	 Uyfr1bwzcWkXMemoyysFGUFlM4MUFWgWxx9tO/8n/yhIk7ldOy11gBPz8WKapyUKpU9go
+	 QHKzJoU2yFGOyERSNFafzgRJer2J93BmXWpbz8yxwFVibokKGf9LVq2QncqZZjLXhcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796863074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863078;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=tpC/3bZhwA6qFHnppxlXViUej8CHiafotWimuWqC4mo=;
-	b=fDHjYHfY1sjit5c35GtNpr+kPq+uaQ6jYZ1UHW33+EClXAtZAHjHp/JC3RTH/0ltD47a
-	 n/Vtp46iSM39W2/zVSvEVVWL/7CENwCxWVk5rM8s4c3qD4YUZ4QSbg8bMamVwpnd9sRQG
-	 Y3AeaLcIHolv2W4hxb2tITsK/MQakGk/jkEsM+m4x417SY0Z+RdUQwYHWkbXx4h1kZb7I
-	 4bT37lV53YorxptWkpr3lhQeh2ZMMk5+keBCUkXnwbEYpXfFJWar9I1/DLHohfFIByk3h
-	 E722rnEl1mY42RxvvN2TO4AbPy7IHE3C3gGkjDQr5wDp8SGYIZIe9zBTv2irqZKjhOw==
+	bh=cnXZ7J3DK4JJpWVdBkERb8mH27+pWO9tv6UqhOgkVCk=;
+	b=FAiUIPTdL21p7rkiyTrmCjxVkZrhcBvBrJ7giOkS1AdR0KNaVJAs+RQcZM5gjhXwwAUR
+	 3I7Lv63WPsULAlqv1p2C7eMNfzs1rF1jr1PtiCUcb4pgCoF5luq7v2kSn1ohJCY3AEels
+	 Ctdg6A8iWiuhhwkJjqkZGB5SuBYCgJyUz9C5jayW3CgVOKz6+ot4et/BLdNJ//R8JGaPl
+	 UzfnGYSHJL+O3Uzl7q6YaBKTxEU9gXzqhHpeCUyB/V+LTZaA/hV9n5Gr+dI66jeAMAeTw
+	 f9pC17x8fHiVfmGOdenlwr4zUEMNAmTxhwoXpipjqEiWqejk/N4v78Dem+aBrBOOFAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tEns0+k5;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xtmiQZ2j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784D8606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 00:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5EB0606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 00:37:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tEns0+k5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5601F0092B;
-	Thu, 10 Dec 2026 00:37:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xtmiQZ2j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 683A31F0092B;
+	Thu, 10 Dec 2026 00:37:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796863074;
-	bh=tpC/3bZhwA6qFHnppxlXViUej8CHiafotWimuWqC4mo=;
+	d=linux-foundation.org; s=korg; t=1796863077;
+	bh=cnXZ7J3DK4JJpWVdBkERb8mH27+pWO9tv6UqhOgkVCk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=tEns0+k5debLDU4HHVroKLwyvw7FPELvdkknSNIvIJvzyTIcJycShztsa95TJfTSe
-	 jtPutrDGX0f2i5YUEXhHB/NFs2VAMTDWsyDQnSgXQH7W875l4LjW3kuM7BEL/XnqFC
-	 JHq592NF5zoEnacexggXTgaeQPPcEmmqgS1YIsUo=
-Date: Wed, 09 Dec 2026 16:37:53 -0800
+	b=xtmiQZ2jeriBpVyoApLFi3bxFPDDr3DSiZuLh2kcYE82K0ksQNVwzsqsubZzbQSGu
+	 naELiaJrdbvNcClGhcWRpiQPLpKwrr28ihbI2HZHSqjh4VeGCAKQgfKkOz8k1HZnjO
+	 CstcsxqCgG9HbqqZTgv4aKIjUsvPEOL9COdvpUz0=
+Date: Wed, 09 Dec 2026 16:37:57 -0800
 To: mm-commits@vger.kernel.org,phillip@squashfs.org.uk,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209235049.821595-10-phillip@squashfs.org.uk>
-References: <20261209235049.821595-10-phillip@squashfs.org.uk>
-Subject: + squashfs-dont-compute-start-or-alloc-memory-on-empty-directory-or-index.patch added to mm-nonmm-unstable branch
-Message-Id: <20261210003754.2B5601F0092B@smtp.kernel.org>
+In-Reply-To: <20261209235049.821595-11-phillip@squashfs.org.uk>
+References: <20261209235049.821595-11-phillip@squashfs.org.uk>
+Subject: + squashfs-fix-fragment-bytes-overflow-on-32-bit-architectures.patch added to mm-nonmm-unstable branch
+Message-Id: <20261210003757.683A31F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: Squashfs: don't compute start or alloc memory on empty directory or index
+     Subject: Squashfs: fix fragment bytes overflow on 32-bit architectures
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     squashfs-dont-compute-start-or-alloc-memory-on-empty-directory-or-index.patch
+     squashfs-fix-fragment-bytes-overflow-on-32-bit-architectures.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/squashfs-dont-compute-start-or-alloc-memory-on-empty-directory-or-index.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/squashfs-fix-fragment-bytes-overflow-on-32-bit-architectures.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,192 +79,132 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Phillip Lougher <phillip@squashfs.org.uk>
-Subject: Squashfs: don't compute start or alloc memory on empty directory or index
-Date: Wed, 09 Dec 2026 23:50:35 +0000
+Subject: Squashfs: fix fragment bytes overflow on 32-bit architectures
+Date: Wed, 09 Dec 2026 23:50:36 +0000
 
-If a directory is empty (length equals 3), then there is no data to be
-read from the filesystem.
+In helper function squashfs_fragment_bytes() the u32 fragments
+variable is multiplied by sizeof(struct squashfs_fragment_enty).
 
-This means we can optimise directory reading and lookup with empty
-directories by skipping allocating memory to read data into, and
-also skip computing the start location.
+On a 32-bit architecture the type of sizeof() is a 32-bit unsigned
+integer, which means the computation will overflow for fragments
+values above 268435455.
 
-If the directory index is also empty, we can also skip allocating
-memory when reading the index.
+The knock-on effect is the size of the in memory fragment index
+table will be incorrectly computed, and a much smaller than expected
+index table will be allocated and read into memory.
 
-This commit also fixes the TRACE statements to display the start
-and offset of the directory data within the directory table,
-rather than the computed location on disk, or the incremented values
-after squashfs_read_metadata() has been called.
+Later when a fragment index beyond this is looked up in this table,
+this will produce an out of bounds access.
 
-It also adds sanity checks to ensure that the directory length is not
-less than 3 bytes.
+The fix is to explicitly widen the fragments variable to a long long
+in the squashfs_fragment_bytes() helper function.
 
-Link: https://patch.msgid.link/20261209235049.821595-10-phillip@squashfs.org.uk
+Reproducer
+=========
+
+The following script when run on a 32-bit x86 kernel (which lacks
+KASAN support) will produce an I/O error.  On a 32-bit ARM kernel
+with KASAN enabled, the out of bounds access will also produce a
+KASAN report.
+
+[  193.817260] ==================================================================
+[  193.818057] BUG: KASAN: slab-out-of-bounds in squashfs_frag_lookup+0x23c/0x264
+[  193.820408] Read of size 8 at addr cc126708 by task stat/357
+[  193.820720]
+[  193.821675] CPU: 3 UID: 0 PID: 357 Comm: stat Not tainted 7.2.0-13187-g66498c75b4f8 #113 VOLUNTARY
+
+=================================================================
+#!/bin/bash
+
+ARGS="-no-duplicates -no-sparse -no-hardlinks -quiet -no-progress"
+
+finish() {
+	popd 2>&1 > /dev/null
+	rm -rf $DIR
+	exit 1
+}
+
+# Create a Squashfs filesystem with 1026 files and 513 fragments.
+# This will create a two entry Squashfs fragment index table.
+#
+DIR=$(mktemp -d)
+
+pushd $DIR 2>&1 > /dev/null
+
+# Create a Squashfs pseudo file which is fed to Mksquashfs
+echo Create a Squashfs pseudo file which is fed to Mksquashfs
+
+dd if=/dev/urandom of=urandom bs=1024 count=50 status=none
+for i in $(seq 1 1026); do
+	echo "$i l urandom" >> pseudo
+done
+
+# Create the Squashfs filesystem
+echo Create the Squashfs filesystem
+
+if ! mksquashfs - img.sqsh -pf pseudo -p "/ d 0777 0 0" $ARGS; then
+	echo Failed to create Squashfs filesystem
+	finish
+
+fi
+
+# The fragments field (fragment count) in the superblock is at offset
+# 16 bytes.
+#
+# Over-write the fragments count with 268,435,457 little-endian.  On a
+# 32-bit architecture, this when multiplied by 16 will overflow, giving
+# the value 16.
+#
+# Ultimately this will cause the kernel code to create and read a single
+# entry index table (where in fact the table has two entries).
+#
+# Then stating file 999 which has a fragment id in the second index,
+# will cause an out of bounds access.
+
+# Write 268,435,457 in little-endian format to file
+/usr/bin/echo -en "\x01\x00\x00\x10" > file
+
+# Over-write the fragments count in the superblock
+echo Over-write the fragments count in the superblock
+
+dd bs=1 seek=16 if=file of=img.sqsh count=4 conv=notrunc status=none
+
+# Mount the filesystem to /mnt
+echo Mount the filesystem to /mnt
+
+if ! mount -t squashfs img.sqsh /mnt; then
+	echo Mount of Squashfs filesystem failed
+	finish
+fi
+
+# Stat file 999
+echo Stat file 999
+
+stat /mnt/999
+
+popd 2>&1 > /dev/null
+
+rm -rf $DIR
+=================================================================
+
+Link: https://patch.msgid.link/20261209235049.821595-11-phillip@squashfs.org.uk
 Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 
- fs/squashfs/dir.c   |   31 ++++++++++++++++++++-----------
- fs/squashfs/inode.c |   16 ++++++++++++++--
- fs/squashfs/namei.c |   32 +++++++++++++++++++-------------
- 3 files changed, 53 insertions(+), 26 deletions(-)
+ fs/squashfs/squashfs_helpers.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/squashfs/dir.c~squashfs-dont-compute-start-or-alloc-memory-on-empty-directory-or-index
-+++ a/fs/squashfs/dir.c
-@@ -99,19 +99,14 @@ static int squashfs_readdir(struct file
+--- a/fs/squashfs/squashfs_helpers.h~squashfs-fix-fragment-bytes-overflow-on-32-bit-architectures
++++ a/fs/squashfs/squashfs_helpers.h
+@@ -55,7 +55,7 @@ static inline s64 squashfs_mkinode(u32 s
+ /* fragment and fragment table defines */
+ static inline s64 squashfs_fragment_bytes(u32 fragments)
  {
- 	struct inode *inode = file_inode(file);
- 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
--	u64 block = squashfs_i(inode)->start + msblk->directory_table;
--	int offset = squashfs_i(inode)->offset, length, err;
-+	u64 block;
-+	int offset, length, err;
- 	unsigned int inode_number, dir_count, size, type;
- 	struct squashfs_dir_header dirh;
--	struct squashfs_dir_entry *dire;
-+	struct squashfs_dir_entry *dire = NULL;
- 
--	TRACE("Entered squashfs_readdir [%llx:%x]\n", block, offset);
--
--	dire = kmalloc(sizeof(*dire) + SQUASHFS_NAME_LEN + 1, GFP_KERNEL);
--	if (dire == NULL) {
--		ERROR("Failed to allocate squashfs_dir_entry\n");
--		goto finish;
--	}
-+	TRACE("Entered squashfs_readdir [%llx:%x]\n", squashfs_i(inode)->start,
-+			squashfs_i(inode)->offset);
- 
- 	/*
- 	 * Return "." and  ".." entries as the first two filenames in the
-@@ -142,6 +137,19 @@ static int squashfs_readdir(struct file
- 		ctx->pos += size;
- 	}
- 
-+	if (i_size_read(inode) == 3)
-+		/* The directory is empty, nothing more to do */
-+		goto finish;
-+
-+	dire = kmalloc(sizeof(*dire) + SQUASHFS_NAME_LEN + 1, GFP_KERNEL);
-+	if (dire == NULL) {
-+		ERROR("Failed to allocate squashfs_dir_entry\n");
-+		goto finish;
-+	}
-+
-+	block = squashfs_i(inode)->start + msblk->directory_table;
-+	offset = squashfs_i(inode)->offset;
-+
- 	length = get_dir_index_using_offset(inode->i_sb, &block, &offset,
- 				squashfs_i(inode)->dir_idx_start,
- 				squashfs_i(inode)->dir_idx_offset,
-@@ -211,7 +219,8 @@ finish:
- 	return 0;
- 
- failed_read:
--	ERROR("Unable to read directory block [%llx:%x]\n", block, offset);
-+	ERROR("Unable to read directory [%llx:%x]\n", squashfs_i(inode)->start,
-+			squashfs_i(inode)->offset);
- 	kfree(dire);
- 	return 0;
+-	return fragments * sizeof(struct squashfs_fragment_entry);
++	return (s64) fragments * sizeof(struct squashfs_fragment_entry);
  }
---- a/fs/squashfs/inode.c~squashfs-dont-compute-start-or-alloc-memory-on-empty-directory-or-index
-+++ a/fs/squashfs/inode.c
-@@ -257,8 +257,14 @@ int squashfs_read_inode(struct inode *in
- 		if (err < 0)
- 			goto failed_read;
  
--		set_nlink(inode, le32_to_cpu(sqsh_ino->nlink));
-+		/* The directory size must be 3 or larger, as it includes "." and ".." entries */
- 		inode->i_size = le16_to_cpu(sqsh_ino->file_size);
-+		if (inode->i_size < 3) {
-+			err = -EINVAL;
-+			goto failed_read;
-+		}
-+
-+		set_nlink(inode, le32_to_cpu(sqsh_ino->nlink));
- 		inode->i_op = &squashfs_dir_inode_ops;
- 		inode->i_fop = &squashfs_dir_ops;
- 		inode->i_mode |= S_IFDIR;
-@@ -282,9 +288,15 @@ int squashfs_read_inode(struct inode *in
- 		if (err < 0)
- 			goto failed_read;
- 
-+		/* The directory size must be 3 or larger, as it includes "." and ".." entries */
-+		inode->i_size = le32_to_cpu(sqsh_ino->file_size);
-+		if (inode->i_size < 3) {
-+			err = -EINVAL;
-+			goto failed_read;
-+		}
-+
- 		xattr_id = le32_to_cpu(sqsh_ino->xattr);
- 		set_nlink(inode, le32_to_cpu(sqsh_ino->nlink));
--		inode->i_size = le32_to_cpu(sqsh_ino->file_size);
- 		inode->i_op = &squashfs_dir_inode_ops;
- 		inode->i_fop = &squashfs_dir_ops;
- 		inode->i_mode |= S_IFDIR;
---- a/fs/squashfs/namei.c~squashfs-dont-compute-start-or-alloc-memory-on-empty-directory-or-index
-+++ a/fs/squashfs/namei.c
-@@ -72,6 +72,9 @@ static int get_dir_index_using_name(stru
- 
- 	TRACE("Entered get_dir_index_using_name, i_count %d\n", i_count);
- 
-+	if (i_count == 0)
-+		goto out;
-+
- 	index = kmalloc(sizeof(*index) + SQUASHFS_NAME_LEN + 1, GFP_KERNEL);
- 	if (index == NULL) {
- 		ERROR("Failed to allocate squashfs_dir_index\n");
-@@ -126,13 +129,20 @@ static struct dentry *squashfs_lookup(st
- 	struct inode *inode = NULL;
- 	struct squashfs_sb_info *msblk = dir->i_sb->s_fs_info;
- 	struct squashfs_dir_header dirh;
--	struct squashfs_dir_entry *dire;
--	u64 block = squashfs_i(dir)->start + msblk->directory_table;
--	int offset = squashfs_i(dir)->offset;
--	int err, length;
-+	struct squashfs_dir_entry *dire = NULL;
-+	u64 block;
-+	int offset, err, length;
- 	unsigned int dir_count, size;
- 
--	TRACE("Entered squashfs_lookup [%llx:%x]\n", block, offset);
-+	TRACE("Entered squashfs_lookup [%llx:%x]\n", squashfs_i(dir)->start,
-+			squashfs_i(dir)->offset);
-+
-+	if (len > SQUASHFS_NAME_LEN)
-+		return ERR_PTR(-ENAMETOOLONG);
-+
-+	if (i_size_read(dir) == 3)
-+		/* The directory is empty, and so there's nothing to do */
-+		goto exit_lookup;
- 
- 	dire = kmalloc(sizeof(*dire) + SQUASHFS_NAME_LEN + 1, GFP_KERNEL);
- 	if (dire == NULL) {
-@@ -140,10 +150,8 @@ static struct dentry *squashfs_lookup(st
- 		return ERR_PTR(-ENOMEM);
- 	}
- 
--	if (len > SQUASHFS_NAME_LEN) {
--		err = -ENAMETOOLONG;
--		goto failed;
--	}
-+	block = squashfs_i(dir)->start + msblk->directory_table;
-+	offset = squashfs_i(dir)->offset;
- 
- 	length = get_dir_index_using_name(dir->i_sb, &block, &offset,
- 				squashfs_i(dir)->dir_idx_start,
-@@ -218,10 +226,8 @@ data_error:
- 	err = -EIO;
- 
- read_failure:
--	ERROR("Unable to read directory block [%llx:%x]\n",
--		squashfs_i(dir)->start + msblk->directory_table,
--		squashfs_i(dir)->offset);
--failed:
-+	ERROR("Unable to read directory [%llx:%x]\n", squashfs_i(dir)->start,
-+			squashfs_i(dir)->offset);
- 	kfree(dire);
- 	return ERR_PTR(err);
- }
+ static inline s32 squashfs_fragment_index(u32 fragments)
 _
 
 Patches currently in -mm which might be from phillip@squashfs.org.uk are
