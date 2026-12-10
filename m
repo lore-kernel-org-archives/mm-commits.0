@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942518;
-	b=23yjxDE3tMO1w1lxt7+uBhhZgjts9iXo3eaSDIbS4DWduywtar9cpc/Ofhll0M1a7fCv
-	 1GJpSbRGZDzbejj0TnwxXswiIemR3XGh7JKzTGKP9bSovoZu/mwHkr72YcFETIs9MLRat
-	 xGrqY4Oo4tZBfLqaxx1uZn9IXV2yPoKMCF76hA/Nq0fzXABI5eGbNMBJaCZ7BPYznX4+V
-	 HTJZ84DbTGC4Bs13e/SJ8ciczxqyweHMI4e/h3DUo8gzHoGMuel/lYWv+nabiBWlJVe0L
-	 MVL+YV3xTNCaQxJwB8+Zum8Z9QfZReU9VDVWPAOCW31ipfz3Py+SzPHE0Pp1vcoETcg==
+	t=1796942519;
+	b=ASLob5jBDH1I5spR8Gi+MaAJnHWbShppkhfgD9hIBQ/Cw4KnU/AMucbrqvk4LChDRD1U
+	 yqhiPiCyrMs7Mdn06h9KmQkuxRZmasAPsXzh7omk/FtXccWhKf9C13pJVQPjT3ZcsRuze
+	 aVJQYCyMJTXalynxe1joibETL99hLfESBINJsUiWM55xZanXzYPvoGTvSUEYLt+fwnaTP
+	 /zk0v+R4NKqFjJgK1wUT4J5+AnulxuAvZEdM8qPdkLi8k8P+9ZlMPOHZ+2L5ioDZZUKJ/
+	 /q8beG4QeiLPZmu/a8cYa6pSw1EBVIOv6dHUPIU1XRwg1wp+R5j2whfRSqwS/b0MUNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942519;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=1+Lrwp4aQpM84/aeEyDixnWMbWXPWs2gySdKRm+nhDA=;
-	b=YchzePJHARY0JiuxbwiL03LrE81inB7NEgJpej7xrJnubMAg9mhqkSHGHyes2Bp7YLKZ
-	 VyTO0xfrM9ATH7975dMJjQeOAdN1cnZ1ThDDBcxxYSOvurI8yrRac39avZUXJCwrB/tcS
-	 8Q+57eUuE8SFNo9yVlFzpDqHWkchP5CXN8gvwkaF/+XNiwQkUFDt4xx/dpA4sJp3MjIvo
-	 L62r1LugC0eIDTOlgkXe46ke7GyfmHLGO8mef2UvVfewqEeQySEyBFyIIC76lwcqvnPUb
-	 gCf1FLejt8Wg8d46n5s1pZqF72oQ6Gu4Kpc3BQVRp8+TEanubCs7VtqXNWOLMvExK1A==
+	bh=qaEmImm8Mw/udy+lWsuMgdR0RADpDNJrzgU+/1sZKxk=;
+	b=m5kOz8T0hVbNrLF1g/vpJWP+fkcT6jr2LvKH4ESHCfLKnKPWsuEYLZLPVXAQexhCS44m
+	 PWxP7sC0peueqxJkdPk6viUebJnabRUMbx6RwfpSpUjFPmNdiuV8yJIzr/sIujq/G9l8j
+	 qNrjlLXR49JVcfIx2F2el9QFGuRHebTtd8Y4J9akCzkJniXwxsoqczcuAHLVBc1er8XPM
+	 ucSpcK9s8m7u+iTX3IjnWlR0gcN/V0gLi6fpjvf45yTIkKt52fQhFtGsfTPLDviwknBlo
+	 9McQeNhcKDnRtoIg+0WLe/VtKjBr+AGv7+mK8bhVVYHujRWx5EtbRjeqaLD4skY/ieA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sPL8pQvY;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NlSwk9t5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83763606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0261606A329
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sPL8pQvY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0D41F0092B;
-	Thu, 10 Dec 2026 22:41:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NlSwk9t5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 796541F00936;
+	Thu, 10 Dec 2026 22:41:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942518;
-	bh=1+Lrwp4aQpM84/aeEyDixnWMbWXPWs2gySdKRm+nhDA=;
+	d=linux-foundation.org; s=korg; t=1796942519;
+	bh=qaEmImm8Mw/udy+lWsuMgdR0RADpDNJrzgU+/1sZKxk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=sPL8pQvY1NBMkeqAto23Bvi8wnxgu0q0WPada5c+Ufyg46p9OjjVTvMPNd3enLnzu
-	 sn1jXx9ve6SENkk7B/z3YQUUJSzi6hP6/C0358BgK+KjFmtVZOiHpT5OUnLLbJc827
-	 8wyUTXkQOHIHha5mAEgX+s+GmC8TY7ZqRFyIUumQ=
-Date: Thu, 10 Dec 2026 14:41:57 -0800
+	b=NlSwk9t5jXx8ZpbKsOFr4lAJnBuM2Uz327VPcR4MwyBNB8vkh/Kd7S/FOs85IJVvL
+	 JzVxF3YUBYHGf4dFX5xtHflDJIpyrELzfxdv015zLzCDuReCWOE6Lx+JfWj6s0kcq2
+	 K1E0Z62as/AExfc4JT9D+bu3dQJUjGncUbHi1sEk=
+Date: Thu, 10 Dec 2026 14:41:59 -0800
 To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
 	tglx@kernel.org,sumit.garg@kernel.org,stephen.smalley.work@gmail.com,
 	sstabellini@kernel.org,sshegde@linux.ibm.com,scott.branden@broadcom.com,
@@ -45,19 +45,19 @@ To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
 	oleksandr_tyshchenko@epam.com,npiggin@gmail.com,mst@redhat.com,
 	mpe@ellerman.id.au,mingo@redhat.com,mhklinux@outlook.com,maddy@linux.ibm.com,
 	kuba@kernel.org,konradybcio@kernel.org,kameroncarr@linux.microsoft.com,
-	joel@jms.id.au,jgross@suse.com,jens.wiklander@oss.qualcomm.com,
-	jenswi@kernel.org,jasowangio@gmail.com,jarkko@kernel.org,jack@suse.cz,
-	hpa@zytor.com,haiyangz@microsoft.com,gregkh@linuxfoundation.org,
-	eperezma@redhat.com,edumazet@kernel.org,dwmw@amazon.co.uk,
-	decui@microsoft.com,davem@davemloft.net,dave.hansen@linux.intel.com,
-	chleroy@kernel.org,bp@alien8.de,billy_tsai@aspeedtech.com,arnd@arndb.de,
-	andrew+netdev@lunn.ch,andrew@codeconstruct.com.au,andersson@kernel.org,
-	abel.vesa@oss.qualcomm.com,ljs@kernel.org,akpm@linux-foundation.org
+	joel@jms.id.au,jgross@suse.com,jenswi@kernel.org,jasowangio@gmail.com,
+	jarkko@kernel.org,jack@suse.cz,hpa@zytor.com,haiyangz@microsoft.com,
+	gregkh@linuxfoundation.org,eperezma@redhat.com,edumazet@kernel.org,
+	dwmw@amazon.co.uk,decui@microsoft.com,davem@davemloft.net,
+	dave.hansen@linux.intel.com,chleroy@kernel.org,bp@alien8.de,
+	billy_tsai@aspeedtech.com,arnd@arndb.de,andrew+netdev@lunn.ch,
+	andrew@codeconstruct.com.au,andersson@kernel.org,abel.vesa@oss.qualcomm.com,
+	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-mmap_prepare-v2-10-0b0d99d655f9@kernel.org>
-References: <20261124-late-2026-mmap_prepare-v2-10-0b0d99d655f9@kernel.org>
-Subject: [merged mm-stable] tee-convert-shm-mmap-hook-to-mmap_prepare.patch removed from -mm tree
-Message-Id: <20261210224158.3F0D41F0092B@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-11-0b0d99d655f9@kernel.org>
+References: <20261124-late-2026-mmap_prepare-v2-11-0b0d99d655f9@kernel.org>
+Subject: [merged mm-stable] misc-bcm-vk-convert-mmap-hook-to-mmap_prepare.patch removed from -mm tree
+Message-Id: <20261210224159.796541F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -69,26 +69,24 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: tee: convert shm mmap hook to mmap_prepare
+     Subject: misc: bcm-vk: convert mmap hook to mmap_prepare
 has been removed from the -mm tree.  Its filename was
-     tee-convert-shm-mmap-hook-to-mmap_prepare.patch
+     misc-bcm-vk-convert-mmap-hook-to-mmap_prepare.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: tee: convert shm mmap hook to mmap_prepare
-Date: Tue, 24 Nov 2026 14:02:53 +0000
+Subject: misc: bcm-vk: convert mmap hook to mmap_prepare
+Date: Tue, 24 Nov 2026 14:02:54 +0000
 
 Move from the deprecated mmap hook to the new mmap_prepare hook, using the
-PFN remap mmap action to map the shared memory.
+I/O PFN remap mmap action to map the BAR.
 
-Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-10-0b0d99d655f9@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-11-0b0d99d655f9@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
-Acked-by: Arnd Bergmann <arnd@arndb.de>
 Cc: Juergen Gross <jgross@suse.com>
 Cc: Stefano Stabellini <sstabellini@kernel.org>
 Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
@@ -123,6 +121,7 @@ Cc: Konrad Dybcio <konradybcio@kernel.org>
 Cc: Jens Wiklander <jenswi@kernel.org>
 Cc: Sumit Garg <sumit.garg@kernel.org>
 Cc: Scott Branden <scott.branden@broadcom.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Richard Cochran <richardcochran@gmail.com>
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>
@@ -136,47 +135,57 @@ Cc: Kameron Carr <kameroncarr@linux.microsoft.com>
 Cc: Michael Kelley <mhklinux@outlook.com>
 Cc: David Woodhouse <dwmw@amazon.co.uk>
 
- drivers/tee/tee_shm.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/misc/bcm-vk/bcm_vk_dev.c |   22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
---- a/drivers/tee/tee_shm.c~tee-convert-shm-mmap-hook-to-mmap_prepare
-+++ a/drivers/tee/tee_shm.c
-@@ -567,10 +567,9 @@ static int tee_shm_fop_release(struct in
- 	return 0;
+--- a/drivers/misc/bcm-vk/bcm_vk_dev.c~misc-bcm-vk-convert-mmap-hook-to-mmap_prepare
++++ a/drivers/misc/bcm-vk/bcm_vk_dev.c
+@@ -1201,9 +1201,9 @@ err_exit:
+ 	return ret;
  }
  
--static int tee_shm_fop_mmap(struct file *filp, struct vm_area_struct *vma)
-+static int tee_shm_fop_mmap_prepare(struct vm_area_desc *desc)
+-static int bcm_vk_mmap(struct file *file, struct vm_area_struct *vma)
++static int bcm_vk_mmap_prepare(struct vm_area_desc *desc)
  {
--	struct tee_shm *shm = filp->private_data;
--	size_t size = vma->vm_end - vma->vm_start;
-+	struct tee_shm *shm = desc->file->private_data;
+-	struct bcm_vk_ctx *ctx = file->private_data;
++	struct bcm_vk_ctx *ctx = desc->file->private_data;
+ 	struct bcm_vk *vk = container_of(ctx->miscdev, struct bcm_vk, miscdev);
+ 	unsigned long pg_size;
  
- 	/* Refuse sharing shared memory provided by application */
- 	if (shm->flags & TEE_SHM_USER_MAPPED)
-@@ -580,17 +579,18 @@ static int tee_shm_fop_mmap(struct file
+@@ -1212,16 +1212,16 @@ static int bcm_vk_mmap(struct file *file
+ 
+ 	pg_size = ((pci_resource_len(vk->pdev, VK_MMAPABLE_BAR) - 1)
+ 		    >> PAGE_SHIFT) + 1;
+-	if (vma->vm_pgoff + vma_pages(vma) > pg_size)
++	if (desc->pgoff + vma_desc_pages(desc) > pg_size)
  		return -EINVAL;
  
- 	/* check for overflowing the buffer's size */
--	if (vma->vm_pgoff + vma_pages(vma) > shm->size >> PAGE_SHIFT)
-+	if (desc->pgoff + vma_desc_pages(desc) > shm->size >> PAGE_SHIFT)
- 		return -EINVAL;
- 
--	return remap_pfn_range(vma, vma->vm_start, shm->paddr >> PAGE_SHIFT,
--			       size, vma->vm_page_prot);
-+	mmap_action_remap_full(desc, shm->paddr >> PAGE_SHIFT);
+-	vma->vm_pgoff += (pci_resource_start(vk->pdev, VK_MMAPABLE_BAR)
+-			  >> PAGE_SHIFT);
+-	vma->vm_page_prot = pgprot_noncached(vma->vm_page_prot);
+-
+-	return io_remap_pfn_range(vma, vma->vm_start, vma->vm_pgoff,
+-				  vma->vm_end - vma->vm_start,
+-				  vma->vm_page_prot);
++	desc->pgoff += (pci_resource_start(vk->pdev, VK_MMAPABLE_BAR)
++			>> PAGE_SHIFT);
++	desc->page_prot = pgprot_noncached(desc->page_prot);
++
++	mmap_action_ioremap_full(desc, desc->pgoff);
 +
 +	return 0;
  }
  
- static const struct file_operations tee_shm_fops = {
- 	.owner = THIS_MODULE,
- 	.release = tee_shm_fop_release,
--	.mmap = tee_shm_fop_mmap,
-+	.mmap_prepare = tee_shm_fop_mmap_prepare,
+ static long bcm_vk_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+@@ -1262,7 +1262,7 @@ static const struct file_operations bcm_
+ 	.write = bcm_vk_write,
+ 	.poll = bcm_vk_poll,
+ 	.release = bcm_vk_release,
+-	.mmap = bcm_vk_mmap,
++	.mmap_prepare = bcm_vk_mmap_prepare,
+ 	.unlocked_ioctl = bcm_vk_ioctl,
  };
  
- /**
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
