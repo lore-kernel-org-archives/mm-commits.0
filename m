@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942536;
-	b=XDkmJOD8lAk/yaYZKGjrMzEpeZ9mteg9KYfyRLpNnZZPAE1JZHW56VTs4wU+XM+qf0St
-	 Ji7iKXzna5B5f9zyjyjOi2EQCO0VDZQTQGMRhZ3VXtt+V5fBAGm9U1r/EWwfvZ+7KtrKE
-	 Cdf+43C5G8NKKI1f9h4KnfqnXRpyJof5PfDGyEsfdDH58P5MnzpeQ+v1GwcfndZEqKfEr
-	 e1Wv6+7vIFVtzXM28eYq5ixiFn3QCyfoQVogEMMcrQvdw89gTE8gIMA/SSNYUB0t8rDYq
-	 YYRlg/TU0tj64u6ZUCNnuP8ohCrOohhDlCa8gXzDa19xl75Fx4CCjyuiAyYwo3Fo1ww==
+	t=1796942538;
+	b=iT/TW86ck9Pgl90s+Bqdqo7m3Sr8yCJJOJvqk20NwIZzYc4cvAvUMQPfM16+0TYQX88r
+	 0/S/5mMQ3cIxZG+k/HnIHPc9wq3qJ/wAimWmt7PsVkKnRrVdweTZyo43L4iw+583h7w2N
+	 r06K17dIOeXBZ3u5y9PEL6IpwsD7UcH9j5eDxIlq3jGtpAbnw2mrYIi2jU/UZf6KXaBcM
+	 N3fc4CiJuj3CaM+nLpkFnrUF5WkbFvz6upuSo/Gfl3dwWQ168Yn8tnr6016eDQt4lCnBw
+	 goJksKB7XcpSdq3oI/C4THt9hmD33iUCr9O/tfByr1fXGdrzXhYdKaq9KZxrR1b5b2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942538;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Xj/JIcyUfJ76A15vmtK8DIVv6WPtIh+30wLO1486dHk=;
-	b=nnwe525k/oACM9197xSn6zieogkqS7907lc/JivuiabKwApgDu2f2sNk6e0ShbHHWFyq
-	 nnbWeE48wIbRuZamI9KO5qLxGFgCvFaHTN0pd1S14axd8bng8PHH6x79MXqJX4S40f1Yn
-	 sAtaNZEqtwl9/AraH7WGztqf6IJuv7gFdPn0uybq3MedBFfCwcV3iVKAQZWTj6TCCcQEn
-	 ArpG+h397LTaFwXyGFBRB3bLMJFdmISJT69Sy35Kw+owdxvumyzN0EEL3VgYnFbZnOcND
-	 XDxpsQPWS7ywbvLvYtr6F2nQ1iR+xWLgaUuuz3AF99ngSBIcAsWNT+ALNxtXI0/SNkA==
+	bh=6sctE7dGH1/hFOxqSNLjsRrLTfs3RUj/DBP+pI/JVVs=;
+	b=elTP0mrBkdTprGj6yW8XFRiaYIQpQ+fA1s+NxcACiZaPFOPLYMTD/RKAzElbEyeI4rx4
+	 UeGlEjzbluB2VuXkPNxQNbvyg/OdSKTf7sp63qxjy2yTf4q4LnU2V++RrYzLeTCgvNusU
+	 LZlzm3+yp6p7r9HHBUx42d+dVE2eIHYQ+4/Ql+phuDUh2fqW+arPzijNpsQzaIaSM5f4B
+	 bzteAibIqI1fsg+ucMtokLzRZZWqX62Ybnns63ZQrTRocvFwsAoTpBBoARMCpuD6dTPE6
+	 yRdPRUqxthacQVEctWYWYH958TkMWO3H+ilHZ8g4+ayZujD23jcWZ4Fmdv63EOKqpOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TDURrHNm;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uAFMwHhN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829AE606A331;
-	Thu, 10 Dec 2026 22:42:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF41606A32D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TDURrHNm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50B211F0092B;
-	Thu, 10 Dec 2026 22:42:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uAFMwHhN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A722F1F0092B;
+	Thu, 10 Dec 2026 22:42:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942536;
-	bh=Xj/JIcyUfJ76A15vmtK8DIVv6WPtIh+30wLO1486dHk=;
+	d=linux-foundation.org; s=korg; t=1796942538;
+	bh=6sctE7dGH1/hFOxqSNLjsRrLTfs3RUj/DBP+pI/JVVs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TDURrHNm37HVHhnravtbqD6onWa9ZJvxx/eThatgwTT0tk4AXm+nzyTo23jNs8iTV
-	 G9Lj37SgLAllCKBrL58B3xjKOrEIiivBBqtqUFxjQMQ0gt1ja4E9DzP2/i69Rzw9ww
-	 JUbmR/S1JY8ycqZI+zJYsCQUnyUuUtB8CblCnn58=
-Date: Thu, 10 Dec 2026 14:42:15 -0800
+	b=uAFMwHhNboHXTa2eknWShygwlvvo80PBe23wlxy6RHhD7PnhhkBdoef53EHVCZhFT
+	 dDYNrRhP9TF98gmXU+Iv/ra74bl1fvB4YdWCbGoaTIPm0XW9pBzc1y+02huS8Ppqiu
+	 FiGZ7bOUR3dD+lPxyLwD8wlAdDyTz7BhhxkBZp94=
+Date: Thu, 10 Dec 2026 14:42:18 -0800
 To: mm-commits@vger.kernel.org,xu.xin@linux.dev,willy@infradead.org,
-	vbabka@kernel.org,surenb@google.com,stable@vger.kernel.org,
-	shakeel.butt@linux.dev,rppt@kernel.org,pfalcato@suse.de,mhocko@suse.com,
-	ljs@kernel.org,liam@infradead.org,kees@kernel.org,josef@toxicpanda.com,
-	joey.gouly@arm.com,jannh@google.com,hughd@google.com,gourry@gourry.net,
-	david@kernel.org,chengming.zhou@linux.dev,catalin.marinas@arm.com,
-	bunk@stusta.de,azpijr@gmail.com,a.p.zijlstra@chello.nl,aaw@google.com,
-	mason@kernel.org,akpm@linux-foundation.org
+	vbabka@kernel.org,surenb@google.com,shakeel.butt@linux.dev,rppt@kernel.org,
+	pfalcato@suse.de,mhocko@suse.com,ljs@kernel.org,liam@infradead.org,
+	kees@kernel.org,josef@toxicpanda.com,joey.gouly@arm.com,jannh@google.com,
+	hughd@google.com,gourry@gourry.net,david@kernel.org,chengming.zhou@linux.dev,
+	catalin.marinas@arm.com,bunk@stusta.de,azpijr@gmail.com,
+	a.p.zijlstra@chello.nl,aaw@google.com,mason@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261121-some-more-ai-fixes-v1-4-236e925d9b64@kernel.org>
-References: <20261121-some-more-ai-fixes-v1-4-236e925d9b64@kernel.org>
-Subject: [merged mm-stable] mm-vma-fix-uncharge-after-failed-stack-relocation.patch removed from -mm tree
-Message-Id: <20261210224216.50B211F0092B@smtp.kernel.org>
+In-Reply-To: <20261121-some-more-ai-fixes-v1-6-236e925d9b64@kernel.org>
+References: <20261121-some-more-ai-fixes-v1-6-236e925d9b64@kernel.org>
+Subject: [merged mm-stable] mm-mremap-respect-guard-gaps-on-in-place-expansion.patch removed from -mm tree
+Message-Id: <20261210224218.A722F1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,57 +61,43 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vma: fix uncharge after failed stack relocation
+     Subject: mm/mremap: respect guard gaps on in-place expansion
 has been removed from the -mm tree.  Its filename was
-     mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+     mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: mm/vma: fix uncharge after failed stack relocation
-Date: Sat, 21 Nov 2026 16:02:30 +0000
+Subject: mm/mremap: respect guard gaps on in-place expansion
+Date: Sat, 21 Nov 2026 16:02:32 +0000
 
-An execve() that fails to relocate its stack can underflow
-vm_committed_as, and the commit limit of vm.overcommit_memory=2 then no
-longer holds.
+Growing a mapping in place can let it use up the guard gap below a
+stack, so that the stack can't grow any further, or overflows into the
+mapping instead of faulting.
 
-exit_mmap() uncharges vma_pages() of each VMA with VMA_ACCOUNT_BIT, so
-the charge has to match the size of the VMA. relocate_vma_down() expands
-the stack VMA by the relocation distance without a charge, and relies on
-its vma_shrink() to make the two match again. But it returns with the
-VMA still expanded if move_page_tables() can't allocate a page table,
-for example at the memory cgroup limit, or if vma_shrink() fails:
+A mapping has to stay out of the gap of the next VMA unless the caller
+fixed its address. But vma_expandable() only checks that the new range
+doesn't intersect the next VMA, and it passes MAP_FIXED to
+get_unmapped_area(), which skips the gap check there.
 
-    relocate_vma_down()             charged    vma_pages()
-    ===================             =======    ===========
-                                    L          L
-    vma_expand()                    L          L + shift
-    move_page_tables() fails
-      return -ENOMEM
+Fix the issue by stopping in-place growth at the start of the gap.
 
-    exit_mmap()
-      tear_down_vmas()
-      vm_unacct_memory(L + shift)   -shift
+Growing a mapping into or within the gap of a stack or shadow stack now
+fails with ENOMEM without MREMAP_MAYMOVE, or if the mapping can't be
+moved.
 
-On x86-64 with 4-level page tables, the distance is up to 16 GiB for a
-64-bit program, and about 128 TiB for a 32-bit one.
-
-Fix the issue by giving back the charge of the stack VMA where its
-relocation fails, and excluding the VMA from what exit_mmap() uncharges.
-The argument pages of the dying task are then outside the commit charge
-until exit_mmap() frees them.
-
-Link: https://patch.msgid.link/20261121-some-more-ai-fixes-v1-4-236e925d9b64@kernel.org
-Fixes: b6a2fea39318 ("mm: variable length argument support")
+Link: https://patch.msgid.link/20261121-some-more-ai-fixes-v1-6-236e925d9b64@kernel.org
+Fixes: 1be7107fbe18 ("mm: larger stack guard gap, between vmas")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Suren Baghdasaryan <surenb@google.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179536262938.412063.9413830491196612418.b4-reply@b4
+  Link: https://lore.kernel.org/179536256259.412063.8859349312024671580.b4-reply@b4
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
@@ -131,57 +117,26 @@ Cc: Hugh Dickins <hughd@google.com>
 Cc: Joey Gouly <joey.gouly@arm.com>
 Cc: Catalin Marinas <catalin.marinas@arm.com>
 Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Cc: <stable@vger.kernel.org>
 
- mm/vma_exec.c |   22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ mm/mremap.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/mm/vma_exec.c~mm-vma-fix-uncharge-after-failed-stack-relocation
-+++ a/mm/vma_exec.c
-@@ -45,6 +45,7 @@ int relocate_vma_down(struct vm_area_str
- 	struct vm_area_struct *next;
- 	struct mmu_gather tlb;
- 	PAGETABLE_MOVE(pmc, vma, vma, old_start, new_start, length);
-+	int err;
+--- a/mm/mremap.c~mm-mremap-respect-guard-gaps-on-in-place-expansion
++++ a/mm/mremap.c
+@@ -1508,10 +1508,12 @@ static unsigned long mremap_to(struct vm
+ static int vma_expandable(struct vm_area_struct *vma, unsigned long delta)
+ {
+ 	unsigned long end = vma->vm_end + delta;
++	struct vm_area_struct *next;
  
- 	BUG_ON(new_start > new_end);
- 
-@@ -68,8 +69,10 @@ int relocate_vma_down(struct vm_area_str
- 	 * process cleanup to remove whatever mess we made.
- 	 */
- 	pmc.for_stack = true;
--	if (length != move_page_tables(&pmc))
--		return -ENOMEM;
-+	if (length != move_page_tables(&pmc)) {
-+		err = -ENOMEM;
-+		goto err_unacct;
-+	}
- 
- 	tlb_gather_mmu(&tlb, mm);
- 	next = vma_next(&vmi);
-@@ -93,7 +96,20 @@ int relocate_vma_down(struct vm_area_str
- 
- 	vma_prev(&vmi);
- 	/* Shrink the vma to just the new range */
--	return vma_shrink(&vmi, vma, new_end);
-+	err = vma_shrink(&vmi, vma, new_end);
-+	if (err)
-+		goto err_unacct;
-+
-+	return 0;
-+
-+err_unacct:
-+	/*
-+	 * The vma now spans more than was charged, so exit_mmap() must not
-+	 * derive the uncharge from its size.
-+	 */
-+	vm_unacct_memory(length >> PAGE_SHIFT);
-+	vma_clear_flags(vma, VMA_ACCOUNT_BIT);
-+	return err;
- }
- 
- /*
+ 	if (end < vma->vm_end) /* overflow */
+ 		return 0;
+-	if (find_vma_intersection(vma->vm_mm, vma->vm_end, end))
++	next = find_vma(vma->vm_mm, vma->vm_end);
++	if (next && end > vm_start_gap(next)) /* intersection, or in its gap */
+ 		return 0;
+ 	if (get_unmapped_area(NULL, vma->vm_start, end - vma->vm_start,
+ 			      0, MAP_FIXED) & ~PAGE_MASK)
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
