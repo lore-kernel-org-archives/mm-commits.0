@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946223;
-	b=CiGqqPO0cf/4NHeDacAxMxK6bFyTa4EtfVy1X+K389FM4DklDVIufcHwMZR3y95UJYny
-	 gclPsRpYIyQHut8VXI9BhrMqp+vqM9VFnxPrZH386a3HNhrRhYznDxlGFmcoz1m4mAm3w
-	 Hx0+swlxhUlGoQHqLIHd99B5Pu2wioSpI1WzmZfL5qHgLJ3p/w8esllSRZyo7VhD/ik6Z
-	 O4jL0VvbTUF/w38HnclyHExw8jFCPF6z5Lxfh4pj2m/ROdUJNsdLyrsXC8zTeSdK380mh
-	 PbiKn3qLGMYfGXMqdYmseqQ7IyHMFvnfPCJKAheBBerMLEiUIBTMJTV7GLbGPksFT6Q==
+	t=1796946224;
+	b=jv1KokKQodaDkD+jLmxBS5xqDZdoRGVWDNi6nDT83PcjRp68MQRPROXttnnETVyBJ97u
+	 GDaXJAYp0kEqKXWHITnoV/yGwDPo2h0+eo8I1xy6SDVLLVWGjN7WoG09OGNzFZq/DI0vn
+	 o92b7KryEWVnd6xeUug9TFCd/Bo+efD7vzspsnd+/pXiF8u3qMGytQHyCAaL3CIq2lJMp
+	 jxKqGYcjidGQ0NcJlTALqN37PpX/uyhJJ22GhLFDiR6ocVtOIX/sbw2iEnMxpTQZm8pD4
+	 T7Men6piyHCFJQkeyUj2z0tc/wR/pIlKUO7Q4fks4KN6R4zhcoOBp8B2g5y1GRypL+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946224;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=OBfOQUn5rKElE1RFnwaBvqvGsXTRDXvUunrrIpFCiIA=;
-	b=bUAlXP2wI8XnndecyfKr0WiYCxq329bEW65NDJ5hosGQn3o2AcSb7Hx6O6KpqWEXrdvU
-	 p/0yaJLrCOw0FiQqs3QvZ4suvFxJTtI76n4LGMH3RC0PCx6XKhOlDOeB+/AcAyPMf3rh7
-	 7fNlTwv6WdfNNpBdFKdcYCadrEf0/VcExS5eCKTyknPd3vuAWyFpdvI/0uIPPsRHErQGu
-	 Y8oqF61hRxHc5Mf+LMqpM0ClFu71h+jd6gkF3kJves1z9huTRtjpxgRwlkrQu5RTzyGE2
-	 QEvezws4OLldZhgJ+o0g4+KR6O9RGP4PPAYEpJC1cFEudFZgLU/8A8i4SBFCStm79xQ==
+	bh=YHS3XbaTPD/1IOw635JHyK0Ow0s04zSEqO1J5wo0m2c=;
+	b=Xd4DJxtsgMxY4OaXeXwLMgPQR8zN1bcZQPSjlMDU2Una3qRzzWbSQRajHJns7GjgcqsB
+	 LjOPLp0gRMPwcMbR6f9W2bjhwOAFE3ePyEHmd+quAuoyIiO8VVUNDe+4JcXqE4uKDROUo
+	 TmwHlG90UWU9InSYHTgyXO7iL+gb5/1/wT+cUjOz2SekbDkyJWikrELRdq0hI06gbAqUW
+	 I3apYDyp+qtFfyRg53BNpm9v2+2G4Sfiv6Lh+MQjzeBFCnPvTA6+tGAQkHLi86QlcLRwk
+	 VMwNbXFZvEtprCxeHdgCRKYDJjCtDbGYvMzb40in7rmb8fx0Qy0LKLJ46q3a3vS/ntA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jUsRbs4y;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r30HN5FO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183C7606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E83B606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jUsRbs4y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD521F00936;
-	Thu, 10 Dec 2026 23:43:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r30HN5FO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F0A51F00936;
+	Thu, 10 Dec 2026 23:43:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946222;
-	bh=OBfOQUn5rKElE1RFnwaBvqvGsXTRDXvUunrrIpFCiIA=;
+	d=linux-foundation.org; s=korg; t=1796946224;
+	bh=YHS3XbaTPD/1IOw635JHyK0Ow0s04zSEqO1J5wo0m2c=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=jUsRbs4yquh33l7g+A1eGhG0vpyMFVVmqPbcXbdYTgc0umHJc61OD8kkGZLqJtoal
-	 dsWFMC1XBpPviQGxJlhRZpIWfbOl1MZPUrrTvAE5tQzms0vPH6spZ4G+1mlb7ClLa9
-	 lICYp2EN8NTaaKjqVSgTPEWzDao1/CPT4Tu/yOZU=
-Date: Thu, 10 Dec 2026 15:43:42 -0800
+	b=r30HN5FOYUU0dHhACIkI6PNpa/Ud7vl7hrN2bYYfaFRay1E7TLxogHekglb4OizY8
+	 0mpzyZPRzVFrkbXWRlLJ2qMctzxITxtNy7j6UHLeVTKoKnPCj4O4vVyI9wWb7N5dA4
+	 ramGF64ihfP1vvdsFAJNO/oKOeXR+NRzYDu6R3zQ=
+Date: Thu, 10 Dec 2026 15:43:43 -0800
 To: mm-commits@vger.kernel.org,youngjun.park@lge.com,willy@infradead.org,
 	vbabka@kernel.org,shikemeng@huaweicloud.com,senozhatsky@chromium.org,
 	pfalcato@suse.de,nphamcs@gmail.com,minchan@kernel.org,ljs@kernel.org,
@@ -44,10 +44,10 @@ To: mm-commits@vger.kernel.org,youngjun.park@lge.com,willy@infradead.org,
 	dev.jain@arm.com,chrisl@kernel.org,baoquan.he@linux.dev,baohua@kernel.org,
 	shivankg@amd.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117-unused-sym-mm-v2-3-2f845e94dd50@amd.com>
-References: <20261117-unused-sym-mm-v2-3-2f845e94dd50@amd.com>
-Subject: [merged mm-nonmm-stable] mm-swap-remove-unused-folio_to_swp_tb.patch removed from -mm tree
-Message-Id: <20261210234342.DBD521F00936@smtp.kernel.org>
+In-Reply-To: <20261117-unused-sym-mm-v2-4-2f845e94dd50@amd.com>
+References: <20261117-unused-sym-mm-v2-4-2f845e94dd50@amd.com>
+Subject: [merged mm-nonmm-stable] mm-zsmalloc-remove-unused-zpdesc_lock.patch removed from -mm tree
+Message-Id: <20261210234344.0F0A51F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,27 +59,28 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/swap: remove unused folio_to_swp_tb()
+     Subject: mm/zsmalloc: remove unused zpdesc_lock()
 has been removed from the -mm tree.  Its filename was
-     mm-swap-remove-unused-folio_to_swp_tb.patch
+     mm-zsmalloc-remove-unused-zpdesc_lock.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Shivank Garg <shivankg@amd.com>
-Subject: mm/swap: remove unused folio_to_swp_tb()
-Date: Tue, 17 Nov 2026 07:16:50 +0000
+Subject: mm/zsmalloc: remove unused zpdesc_lock()
+Date: Tue, 17 Nov 2026 07:16:51 +0000
 
-Its last users were removed in commit 0d6af9bcf383 ("mm, swap: use the
-swap table to track the swap count").
+It was added in commit c1b3bb73d55e ("mm/zsmalloc: use zpdesc in
+trylock_zspage()/lock_zspage()") but has never had a caller.
 
-Link: https://patch.msgid.link/20261117-unused-sym-mm-v2-3-2f845e94dd50@amd.com
+Link: https://patch.msgid.link/20261117-unused-sym-mm-v2-4-2f845e94dd50@amd.com
 Signed-off-by: Shivank Garg <shivankg@amd.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
 Reviewed-by: Dev Jain <dev.jain@arm.com>
 Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 Cc: Jan Kara <jack@suse.cz>
 Cc: Christopher Li <chrisl@kernel.org>
@@ -88,30 +89,29 @@ Cc: Kemeng Shi <shikemeng@huaweicloud.com>
 Cc: Baoquan He <baoquan.he@linux.dev>
 Cc: Youngjun Park <youngjun.park@lge.com>
 Cc: Minchan Kim <minchan@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Jann Horn <jannh@google.com>
 Cc: Pedro Falcato <pfalcato@suse.de>
 
- mm/swap_table.h |    5 -----
+ mm/zpdesc.h |    5 -----
  1 file changed, 5 deletions(-)
 
---- a/mm/swap_table.h~mm-swap-remove-unused-folio_to_swp_tb
-+++ a/mm/swap_table.h
-@@ -126,11 +126,6 @@ static inline unsigned long pfn_to_swp_t
- 	return swp_tb | __flags_to_swp_tb(flags);
- }
+--- a/mm/zpdesc.h~mm-zsmalloc-remove-unused-zpdesc_lock
++++ a/mm/zpdesc.h
+@@ -107,11 +107,6 @@ static_assert(sizeof(struct zpdesc) <= s
+ 	const struct page *:		(const struct zpdesc *)(p),	\
+ 	struct page *:			(struct zpdesc *)(p)))
  
--static inline unsigned long folio_to_swp_tb(struct folio *folio, unsigned char flags)
+-static inline void zpdesc_lock(struct zpdesc *zpdesc)
 -{
--	return pfn_to_swp_tb(folio_pfn(folio), flags);
+-	folio_lock(zpdesc_folio(zpdesc));
 -}
 -
- static inline unsigned long shadow_to_swp_tb(void *shadow, unsigned char flags)
+ static inline bool zpdesc_trylock(struct zpdesc *zpdesc)
  {
- 	BUILD_BUG_ON((BITS_PER_XA_VALUE + 1) !=
+ 	return folio_trylock(zpdesc_folio(zpdesc));
 _
 
 Patches currently in -mm which might be from shivankg@amd.com are
