@@ -1,46 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942376;
-	b=ndfxsELUCQic9QeoKCTsQUh7jEE+GIn4VQ1mrA8c8oJPzwb9+QUm+pO7/Nwfqtnpr1ON
-	 pWGQiqCislxYSQFNqe26LNlciIl0CxTKvw8V6rtF+03mMfNyaQrHEIOsYJ5iixN6pUcbu
-	 LmVI+CwDvfjQsEol935flJc2VTMhfhQ8u7FpW6dW+gca6UQ5AWBPAo9W2ntQ+34I0+dda
-	 4W+z/ICKXh/7MdfBC1jShZscaFXQrP3YADaQdCbvRCEC8Q/VM+O70ARwqVx/BhXmxANgU
-	 QKX2f/Tq0eQjHfIvzHEyUY9OBOuN1WHndWQvbflZb565EmKe16PQYH8wvdJWp6GGyjw==
+	t=1796942378;
+	b=E3YitThjVdZvCdG+6b2FceRDkQipGm3da21uO0aoGp+tFGWEUt/fcIHRWBCm5/MfnBrf
+	 Pld5yrjhoIlCJ3Fjut8NcyvCkLxS4owK+yB9tIboApGUT2U1NH0NuWABOf17Mv57O/djP
+	 35iFOdwiG+R8ik2YeUnsGVEpco+xvZ4uD9WDzvSYeVp1GlSwaP7XXgumYpQPKmvrHvLz6
+	 0dZfleqfg3hLFsjHUWHSx31PksKEKQuznKli8+ItMr933ajWch2Hrp5C5pCseNrEMCUTE
+	 FbYo9zyIXmZAL2ZXniskn20G6olvqJrhqwGp4KqSIchK0JiRn4aeyqqrGRcK5NwOakQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942376;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=pXo1GAYV8gzxDpTFx9Dy3P7XBknbaNDsEdpivq3/Ub8=;
-	b=cKQeP0pdicV1jE4m5UFvo4JrttkHhJ53i2b8ahP7djQjDNkVR5UUeEsYnLwbgQOAHbs/
-	 cuS0EfVt79yaTHuY0sWrXtc+G9h0eyD/E8ZKGmVyhdrt3GmbJAKoy8p+5Mq0UNsAZeHaC
-	 bqmcKAPZtDPVhGlaIQaLkZ+EBvYRBmPvXAkjsHu+z1RkJ3rlh/sD03/EKWitxo2gTy+9F
-	 aQOVLXmibR9OrzlOfY4EJkTpXNGlP3WCt0AALPOFMX0Fjs244qRGRC55bDK2e/mlumEH5
-	 I3/4TsUf6ZNm2b25joyjQ9zE5aR9hH3QSBz+FQG9VWmIr5DkFGrUB/5N3wcy0LCRIcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942378;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=vfAys+7JOxCgICsF9EBgKcXVxdHDsXieQeAdYAoANGI=;
+	b=ZkvZzOiPZgoGZq5ngyimX69Rcrw6DJxxBOlrq8mNCiaPKmmOWwOO/5IPtuc/omBmXXSW
+	 9YM+NpV700bu+W8ECOBGRtOsgxuRa57M70hLQHBDFJyZBjyOHQ2Sq+LBOomFQFkyW0Gxz
+	 6rOqBgemm8AJ3t88uWXwnuETrAoUyvXahAQ6iZ1qmRsVUy16ZfiHuc/YaS5l5dV73q5vD
+	 I5YzAx7a7NEl7LUZ1tiJpz/506mOwzqv0PoEoEWirxb0g156HE6R/krsguQt2m1ykkwTn
+	 OkG3VanVgWclIt9XJl1u0Gi2f6t4CkTjJwOHvZSfDaucgPEJB/F0jtL9iyid1vMMNUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PNqlEwzq;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nJLAbBcV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7E7606A325
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E07F6606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PNqlEwzq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12FF61F00936;
-	Thu, 10 Dec 2026 22:39:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nJLAbBcV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A68561F0092B;
+	Thu, 10 Dec 2026 22:39:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942376;
-	bh=pXo1GAYV8gzxDpTFx9Dy3P7XBknbaNDsEdpivq3/Ub8=;
-	h=Date:To:From:Subject;
-	b=PNqlEwzqq7GmA2bzquLDvwCnC+2WD//mgwwtXrj2RmcBegi/2oTc/IUsWy2hFOg/B
-	 i17CmR/ea0AClBdus/St7eHFi/vUVUZNNXKUq3sKsnZieEzEx5WoKdga2PzpHWzCHO
-	 w5Wd8MNoiUsLY3kPurL/6kCtRB7pWoS9IurfSLZE=
-Date: Thu, 10 Dec 2026 14:39:35 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,ljs@kernel.org,
-	david@kernel.org,chenxionggui@lanxincomputing.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796942377;
+	bh=vfAys+7JOxCgICsF9EBgKcXVxdHDsXieQeAdYAoANGI=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=nJLAbBcVZL4s6VKgdpECXnbxD5Uu7yD8lZTEiO0lvsqN/xUjRZ8tAqv2yeqgwKfsb
+	 AyX/5chRSY0XuKqJ+ltlD91iBTsCxvCsxIkvAR8TFxzP2g1Ho5uGgW8Sz4WTNHsr1Z
+	 OB0dNm71fojkQVeMVi4haef6K4yoo87xxcGbgqsY=
+Date: Thu, 10 Dec 2026 14:39:37 -0800
+To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
+	shakeel.butt@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,
+	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
+	baohua@kernel.org,axelrasmussen@google.com,baolin.wang@linux.alibaba.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-stable] selftests-mm-handle-implicit-read-permissions-in-madv_populate.patch removed from -mm tree
-Message-Id: <20261210223936.12FF61F00936@smtp.kernel.org>
+In-Reply-To: <b2386c5da61f9a15e60daa421b033bc1e0bcdd41.1794481498.git.baolin.wang@linux.alibaba.com>
+References: <b2386c5da61f9a15e60daa421b033bc1e0bcdd41.1794481498.git.baolin.wang@linux.alibaba.com>
+Subject: [merged mm-stable] mm-mglru-use-pte_table_clamped_end-helper-to-calculate-the-end.patch removed from -mm tree
+Message-Id: <20261210223937.A68561F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -52,64 +58,54 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: handle implicit read permissions in madv_populate
+     Subject: mm: mglru: use pte_table_clamped_end() helper to calculate the end
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-handle-implicit-read-permissions-in-madv_populate.patch
+     mm-mglru-use-pte_table_clamped_end-helper-to-calculate-the-end.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Xionggui Chen <chenxionggui@lanxincomputing.com>
-Subject: selftests/mm: handle implicit read permissions in madv_populate
-Date: Tue, 17 Nov 2026 07:06:06 +0000
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+Subject: mm: mglru: use pte_table_clamped_end() helper to calculate the end
+Date: Thu, 12 Nov 2026 19:12:39 +0800
 
-The madv_populate selftest assumes that mmap(PROT_WRITE) creates a VMA
-without VM_READ and expects MADV_POPULATE_READ to fail with EINVAL.
+Use pte_table_clamped_end() to clamp the range to the PTE table and VMA
+boundaries when batch-checking young flags, making the code more readable.
 
-On RISC-V, commit 6c7559f22b6f ("riscv/mm: ensure PROT_WRITE leads to
-VM_READ | VM_WRITE") makes the kernel set VM_READ for mappings requested
-with PROT_WRITE.  MADV_POPULATE_READ checks this VMA permission, so it
-succeeds and the test fails incorrectly.
+No functional changes intended.
 
-Adjust the expected result for RISC-V using an architecture-specific
-conditional, while preserving the existing behavior on other
-architectures.
-
-On RISC-V with Linux 7.2.0, the original test fails 1 out of 16 tests,
-while the updated test passes all 16 tests.
-
-Link: https://lore.kernel.org/20261117070606.3752-1-evers_chen@163.com
-Link: https://lore.kernel.org/20261112031811.56500-1-evers_chen@163.com
-Fixes: 6c7559f22b6f ("riscv/mm: ensure PROT_WRITE leads to VM_READ | VM_WRITE")
-Signed-off-by: Xionggui Chen <chenxionggui@lanxincomputing.com>
+Link: https://patch.msgid.link/b2386c5da61f9a15e60daa421b033bc1e0bcdd41.1794481498.git.baolin.wang@linux.alibaba.com
+Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Michal Hocko <mhocko@kernel.org>
 
- tools/testing/selftests/mm/madv_populate.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ mm/vmscan.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/tools/testing/selftests/mm/madv_populate.c~selftests-mm-handle-implicit-read-permissions-in-madv_populate
-+++ a/tools/testing/selftests/mm/madv_populate.c
-@@ -81,8 +81,13 @@ static void test_prot_write(void)
- 		ksft_exit_fail_msg("mmap failed\n");
+--- a/mm/vmscan.c~mm-mglru-use-pte_table_clamped_end-helper-to-calculate-the-end
++++ a/mm/vmscan.c
+@@ -4437,7 +4437,7 @@ bool lru_gen_look_around(struct page_vma
+ 	walk = current->reclaim_state ? current->reclaim_state->mm_walk : NULL;
  
- 	ret = madvise(addr, SIZE, MADV_POPULATE_READ);
-+#ifdef __riscv
-+	ksft_test_result(ret == 0,
-+			 "MADV_POPULATE_READ with PROT_WRITE\n");
-+#else
- 	ksft_test_result(ret == -1 && errno == EINVAL,
- 			 "MADV_POPULATE_READ with PROT_WRITE\n");
-+#endif
+ 	start = max(addr & PMD_MASK, vma->vm_start);
+-	end = min(addr | ~PMD_MASK, vma->vm_end - 1) + 1;
++	end = pte_table_clamped_end(addr, vma->vm_end);
  
- 	ret = madvise(addr, SIZE, MADV_POPULATE_WRITE);
- 	ksft_test_result(!ret, "MADV_POPULATE_WRITE with PROT_WRITE\n");
+ 	if (end - start == PAGE_SIZE)
+ 		return true;
 _
 
-Patches currently in -mm which might be from chenxionggui@lanxincomputing.com are
+Patches currently in -mm which might be from baolin.wang@linux.alibaba.com are
 
-kcov-defer-pc-canonicalization-until-tracing-is-enabled.patch
 
