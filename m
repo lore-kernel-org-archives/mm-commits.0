@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942460;
-	b=JNZ60FQlidacNd0HTumD0RlUsvVqtFCtmhTPoic6l42FnZpLem4G91B7lW+HUXwP4QC/
-	 emgPuxTQUmWrD+6ddnk+RkVQc09du++PLiGf78Ph47qlR3M1noFssa9X2FZgEGnbwSPsP
-	 DaQLiplr1nRaaAnWEtthBUPYSUM+353UpifL/C7PVxUx9jQ9k8MmjgZwjDi/D2wL9OzPr
-	 RwQZ6ofP0tnIbLUkuy11MIYuvrbpZHRE/QC/gkSPR6pPe0ap9qBoNu1ArUZSIUgDD+21H
-	 AVSKWaVGlKEYAruK0WIKcolyTL7yhbpJw5vaz+dIeiGiVIHtBgLTRziwHyojxqwA8Lg==
+	t=1796942461;
+	b=Q+e6nLBnuylUu9wfOV0p/LFIOOxBnpw0eoSaY0b/iQBprCYp33Z+Dhk1vyeQ0YSc4nId
+	 jW0dDR2jZMkoX1uaNk6d5UVjcON5EhN5X/1SVhV3kmqlI3c7YiWqqFdJa23NMzYdTLsd5
+	 4V80OPz+9Ii0v1QNfSjyf7Kv8sYiS8hvrbLO16ggZlTWd4o2S103+l/jM/bE0F0Cjj+QO
+	 8qS6D86D+99VP+2brMJl8BY1mYkshA9/u2NGBYk2wwtoqs+pftXvvNgLB34ItuyzZ10zR
+	 o4vJco0hcYgeuyrUiNbLP5BuLqVXeqHF5Num5K3LieL+OmE+lHg1IVqndqwuIz+6LYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942461;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=xQga+U1RLk1SF2SB7AEARfFsX/qmyT+cQZw/Y67HbzI=;
-	b=HNqRoISxtSiJJOq1VkN4Py4H4uPeqlYvRkUaIx071JukqqezXd5CArKJ6juaWXpmiuRG
-	 NjIUAPwycTFrs4rOJZGr2rRaZsDhFXjuUgTOjyveEZf7LS/nc80aU/Glqn8QRGsLHfNq7
-	 PblK7ZOXV8V/q1rMMQvZNHVBvB8oXjSzBsWrLiaHi7gEFwObuOugs/SzW8GawZemUgd3o
-	 7uv1RqlA+nO1QtQG8d2Py3npgdJ3AYkNeeT+oX5H4vs5zEel2hU/XPmd5xi0r2yOzNFk/
-	 ueWShbx/z1bwcdxxh6F2B53yXtgQ6f5LiH2Ahilc8LMSHzElZPabR3rz9BgA0jEGT2Q==
+	bh=I+cgk3IHSM3lU+Pz7VRiDjrlVvnRsa2FvHtBeDraJeU=;
+	b=yXCyVaqeNGH1gGBrz2JIQHEtEqWkIFe99q8XRK0vZpspkHp6cEaZ0sx8Z0Iqj0rhbrCY
+	 KithWiZ0JbXUXuhxj9kSGtVauTJm7ynnRMca/5itGhwONK4xmuoOIcQYFNgK/91po6aoN
+	 sdPhuxHGEDxnrYU5C2bW4134av3L8EB6zcoCAHwN//nhX8+SsZy4cQOAt0/yf6193CTdw
+	 zeP2rNz7BvQkJkWRy8JvVdNxsN/tJyHE9Ga2B/1/nbfionQ9VCa8rNkvixDQ7s5d5A5BO
+	 0jwg8jAujKdRwJDUYNpewZSlgXo8pW00fnJVjkm/xUaXsrRbZN+u/n66TZZEwDQbNkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=blhX1aRs;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=e3CaagSR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 225A8606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 427E0606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=blhX1aRs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1B41F00936;
-	Thu, 10 Dec 2026 22:40:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=e3CaagSR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C14E1F0092B;
+	Thu, 10 Dec 2026 22:41:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942460;
-	bh=xQga+U1RLk1SF2SB7AEARfFsX/qmyT+cQZw/Y67HbzI=;
+	d=linux-foundation.org; s=korg; t=1796942461;
+	bh=I+cgk3IHSM3lU+Pz7VRiDjrlVvnRsa2FvHtBeDraJeU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=blhX1aRs5AnPrwaQQO7hMHSMGbPDCgJB98C5l0qEEoSojRuDLtLmg75PrDmQ9VdUo
-	 8uDo3Bn5QX/SG3vJ8srBPh8QUZVx5/5x7+l4kEYxhwVVx5m7fQnK90uBB6LHJj8Lhl
-	 slvT4XbDGdGzYUZOeY6GxEHTKZde5qvINLBYwBgw=
-Date: Thu, 10 Dec 2026 14:40:59 -0800
-To: mm-commits@vger.kernel.org,surenb@google.com,kent.overstreet@linux.dev,
-	hao.ge@linux.dev,ardb@kernel.org,akpm@linux-foundation.org
+	b=e3CaagSRIPX5H0iT3ZDQZzXLS6WrS12IiySLAPmAT+6a2iNZ32wXhXDE5JTzGGQtW
+	 OfYVnkfpAjMWluWxBqDaCn9+J9M4pXpCTCt6j23oIpKPEVOSQPba4NJEZE/HGoIBCM
+	 RzfWfLMikaVGfkSim8BEHnQjPD/n/W2TGzR9lc8Y=
+Date: Thu, 10 Dec 2026 14:41:00 -0800
+To: mm-commits@vger.kernel.org,roman.gushchin@linux.dev,qi.zheng@linux.dev,
+	muchun.song@linux.dev,david@fromorbit.com,wangxuewen@kylinos.cn,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261119170353.1835737-2-ardb+git@google.com>
-References: <20261119170353.1835737-2-ardb+git@google.com>
-Subject: [merged mm-stable] alloc_tag-use-__-prefixed-elf-section-names.patch removed from -mm tree
-Message-Id: <20261210224059.DC1B41F00936@smtp.kernel.org>
+In-Reply-To: <20261123055020.287151-1-wangxuewen_ky@163.com>
+References: <20261123055020.287151-1-wangxuewen_ky@163.com>
+Subject: [merged mm-stable] mm-shrinker-stop-counting-when-the-seq-buffer-overflows.patch removed from -mm tree
+Message-Id: <20261210224101.0C14E1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,161 +56,65 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: alloc_tag: use __ prefixed ELF section names
+     Subject: mm: shrinker: stop counting when the seq buffer overflows
 has been removed from the -mm tree.  Its filename was
-     alloc_tag-use-__-prefixed-elf-section-names.patch
+     mm-shrinker-stop-counting-when-the-seq-buffer-overflows.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Ard Biesheuvel <ardb@kernel.org>
-Subject: alloc_tag: use __ prefixed ELF section names
-Date: Thu, 19 Nov 2026 18:03:54 +0100
+From: Xuewen Wang <wangxuewen@kylinos.cn>
+Subject: mm: shrinker: stop counting when the seq buffer overflows
+Date: Mon, 23 Nov 2026 13:50:20 +0800
 
-The compiler will emit static relocations related to a section .foo into a
-separate section called .rela.foo, i.e., it just appends the section name
-to the string ".rela"
+The shrinker debugfs count file uses single_open(), so all memcg rows
+belong to one seq_file record.  When the buffer overflows, seq_file grows
+it and retries the entire record.  Queries for subsequent memcgs in an
+overflowing pass cannot contribute to the final output.
 
-When section names start with .  or __, this results in section names that
-are correctly matched by the various pattern rules in the various linker
-scripts across the tree.
+Stop the traversal once seq_has_overflowed() is true, using the existing
+mem_cgroup_iter_break() path to release the current memcg reference. 
+Check for pending signals first to preserve the existing -EINTR priority. 
+Leave the overflow state intact and return zero on overflow so seq_file
+can grow the buffer and retry.
 
-Without any such leading delimiter, it may lead to spurious warnings
-such as
+Tested in a single-node KVM guest with 1024 cgroups each caching 16
+ordinary files on ext4.  Output remained 8865 bytes with three show
+attempts.  Count callbacks fell from 3075 to 2472 (19.6%).  Six fresh
+guests per variant each performed 101 full reads with no probes
+registered.  The median of guest medians fell from 127.8 us to 114.0 us
+(10.7%, about 13.7 us per read).
 
-  >> ld: warning: orphan section `.relaalloc_tags' from `init/main.o' being placed in section `.rela.dyn'
-     ld: warning: dot moved backwards before `.rela.dyn'
-     ld: .tmp_vmlinux1: section `.rela.dyn' can't be allocated in segment 1
-
-Fix this by renaming the section to __alloc_tags.  While at it, tweak the
-headers so that the definition appears only a single time.
-
-Link: https://patch.msgid.link/20261119170353.1835737-2-ardb%2Bgit@google.com
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Link: https://patch.msgid.link/20261123055020.287151-1-wangxuewen_ky@163.com
+Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Suren Baghdasaryan <surenb@google.com>
-Cc: Kent Overstreet <kent.overstreet@linux.dev>
-Cc: Hao Ge <hao.ge@linux.dev>
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Cc: Dave Chinner <david@fromorbit.com>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
 
- include/asm-generic/codetag.lds.h |   14 +++++++++-----
- include/linux/alloc_tag.h         |   11 ++++++-----
- mm/alloc_tag.c                    |    6 +++---
- 3 files changed, 18 insertions(+), 13 deletions(-)
+ mm/shrinker_debug.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/include/asm-generic/codetag.lds.h~alloc_tag-use-__-prefixed-elf-section-names
-+++ a/include/asm-generic/codetag.lds.h
-@@ -2,6 +2,10 @@
- #ifndef __ASM_GENERIC_CODETAG_LDS_H
- #define __ASM_GENERIC_CODETAG_LDS_H
- 
-+#include <linux/compiler_types.h>
+--- a/mm/shrinker_debug.c~mm-shrinker-stop-counting-when-the-seq-buffer-overflows
++++ a/mm/shrinker_debug.c
+@@ -84,6 +84,11 @@ static int shrinker_debugfs_count_show(s
+ 			ret = -EINTR;
+ 			break;
+ 		}
 +
-+#define ALLOC_TAG_SECTION_NAME	__alloc_tags
-+
- #ifdef CONFIG_MEM_ALLOC_PROFILING
- #define IF_MEM_ALLOC_PROFILING(...) __VA_ARGS__
- #else
-@@ -10,15 +14,15 @@
++		if (seq_has_overflowed(m)) {
++			mem_cgroup_iter_break(NULL, memcg);
++			break;
++		}
+ 	} while ((memcg = mem_cgroup_iter(NULL, memcg, NULL)) != NULL);
  
- #define SECTION_WITH_BOUNDARIES(_name)	\
- 	. = ALIGN(8);			\
--	__start_##_name = .;		\
-+	__PASTE(__start_, _name) = .;	\
- 	KEEP(*(_name))			\
--	__stop_##_name = .;
-+	__PASTE(__stop_, _name) = .;
- 
- #define CODETAG_SECTIONS()		\
--	IF_MEM_ALLOC_PROFILING(SECTION_WITH_BOUNDARIES(alloc_tags))
-+	IF_MEM_ALLOC_PROFILING(SECTION_WITH_BOUNDARIES(ALLOC_TAG_SECTION_NAME))
- 
- #define MOD_SEPARATE_CODETAG_SECTION(_name)	\
--	.codetag.##_name 0 : {			\
-+	.codetag._name 0 : {			\
- 		SECTION_WITH_BOUNDARIES(_name)	\
- 	}
- 
-@@ -28,6 +32,6 @@
-  * unload them individually once unused.
-  */
- #define MOD_SEPARATE_CODETAG_SECTIONS()		\
--	IF_MEM_ALLOC_PROFILING(MOD_SEPARATE_CODETAG_SECTION(alloc_tags))
-+	IF_MEM_ALLOC_PROFILING(MOD_SEPARATE_CODETAG_SECTION(ALLOC_TAG_SECTION_NAME))
- 
- #endif /* __ASM_GENERIC_CODETAG_LDS_H */
---- a/include/linux/alloc_tag.h~alloc_tag-use-__-prefixed-elf-section-names
-+++ a/include/linux/alloc_tag.h
-@@ -15,6 +15,9 @@
- #include <linux/static_key.h>
- #include <linux/irqflags.h>
- 
-+/* for ALLOC_TAG_SECTION_NAME */
-+#include <asm-generic/codetag.lds.h>
-+
- struct alloc_tag_counters {
- 	u64 bytes;
- 	u64 calls;
-@@ -74,8 +77,6 @@ static inline void set_codetag_empty(uni
- 
- #ifdef CONFIG_MEM_ALLOC_PROFILING
- 
--#define ALLOC_TAG_SECTION_NAME	"alloc_tags"
--
- struct codetag_bytes {
- 	struct codetag *ct;
- 	s64 bytes;
-@@ -98,7 +99,7 @@ DECLARE_PER_CPU(struct alloc_tag_counter
- 
- #define DEFINE_ALLOC_TAG(_alloc_tag)						\
- 	static struct alloc_tag _alloc_tag __used __aligned(8)			\
--	__section(ALLOC_TAG_SECTION_NAME) = {					\
-+	__section(__stringify(ALLOC_TAG_SECTION_NAME)) = {			\
- 		.ct = CODE_TAG_INIT,						\
- 		.counters = &_shared_alloc_tag };
- 
-@@ -108,7 +109,7 @@ DECLARE_PER_CPU(struct alloc_tag_counter
- 
- #define DEFINE_ALLOC_TAG(_alloc_tag)						\
- 	static struct alloc_tag _alloc_tag __used __aligned(8)			\
--	__section(ALLOC_TAG_SECTION_NAME) = {					\
-+	__section(__stringify(ALLOC_TAG_SECTION_NAME)) = {			\
- 		.ct = CODE_TAG_INIT,						\
- 		.counters = NULL };
- 
-@@ -117,7 +118,7 @@ DECLARE_PER_CPU(struct alloc_tag_counter
- #define DEFINE_ALLOC_TAG(_alloc_tag)						\
- 	static DEFINE_PER_CPU(struct alloc_tag_counters, _alloc_tag_cntr);	\
- 	static struct alloc_tag _alloc_tag __used __aligned(8)			\
--	__section(ALLOC_TAG_SECTION_NAME) = {					\
-+	__section(__stringify(ALLOC_TAG_SECTION_NAME)) = {			\
- 		.ct = CODE_TAG_INIT,						\
- 		.counters = &_alloc_tag_cntr };
- 
---- a/mm/alloc_tag.c~alloc_tag-use-__-prefixed-elf-section-names
-+++ a/mm/alloc_tag.c
-@@ -23,8 +23,8 @@
- 
- #define ALLOCINFO_FILE_NAME		"allocinfo"
- #define MODULE_ALLOC_TAG_VMAP_SIZE	(100000UL * sizeof(struct alloc_tag))
--#define SECTION_START(NAME)		(CODETAG_SECTION_START_PREFIX NAME)
--#define SECTION_STOP(NAME)		(CODETAG_SECTION_STOP_PREFIX NAME)
-+#define SECTION_START(NAME)		(CODETAG_SECTION_START_PREFIX __stringify(NAME))
-+#define SECTION_STOP(NAME)		(CODETAG_SECTION_STOP_PREFIX __stringify(NAME))
- 
- #ifdef CONFIG_MEM_ALLOC_PROFILING_ENABLED_BY_DEFAULT
- static bool mem_profiling_support = true;
-@@ -1322,7 +1322,7 @@ static inline void sysctl_init(void) {}
- static int __init alloc_tag_init(void)
- {
- 	const struct codetag_type_desc desc = {
--		.section		= ALLOC_TAG_SECTION_NAME,
-+		.section		= __stringify(ALLOC_TAG_SECTION_NAME),
- 		.tag_size		= sizeof(struct alloc_tag),
- #ifdef CONFIG_MODULES
- 		.needs_section_mem	= needs_section_mem,
+ 	kfree(count_per_node);
 _
 
-Patches currently in -mm which might be from ardb@kernel.org are
+Patches currently in -mm which might be from wangxuewen@kylinos.cn are
 
+tools-mm-page-types-flush-pending-idle-bitmap-bits-after-walking.patch
+lib-test_vmalloc-check-vrealloc-page-counts-and-data-ranges.patch
 
