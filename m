@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942475;
-	b=nplq0/c8RcZZ6tB23gozTM+TutpFfBZjhqsNcpHEbK1eL1t+AIGd302eG8PicVVn1bix
-	 j95pw1wEqH83oLes/U+H8fLn8wkJiDHmGq8dtE9Qf+wdxOgwWVCQl4HaWCJj5o/J+2k/U
-	 Y3PP+QeD+jQeuBOOTzi6AnVkv0Y9pUVQJHCvAKyaYB4eAmwhDO3CLgajjUabJvCWO7oHN
-	 fZWyioYArqiDOZ32yWgiXq1MmQiKgWehqCwe2HjZM+kKzDwMK5FKD6A2+Bl9cMiT/r2YM
-	 BKu4VwRC939nxXaJQYhLwKRt5BT0zB662ZZvBZp2K7oZ3eacbzkE/WUGpCYT4620KSQ==
+	t=1796942477;
+	b=hth9SiUxDrqCnXhu8Lh1Oy5ifZcM3wPpnIgmW2LsBEGY7Tp4PiCHk5hySZCADanUZUgn
+	 i9UiRpKHjNTwCwER+Y/lp/c2TU+/ZrPJEc3/cbWcLus1k+b2PzjvVhocyXeC9omznCPsw
+	 Ffxxsoib6y/1tEB9eK4zUDmHH6eO2+y3GWaR1VE4GRte9zOSjC1kAJSDK0jYkUtBCn0bo
+	 regP4UoDhY6YTJoj6Nu8HYgFLaCV+X01pBS0p+0rMT027sYNqPoyWs5SmhdE09/Pe85E3
+	 JJ5m6IK5fotg53pNrstHrKk8gWz41fDNvhWph7V5fFH5nJdw9qhLw4x7vZg1LoB1jsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942477;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=CvsuXf4ggh/1V5s5UMT2mK9VYZlupmQCKcqyUzE+L3k=;
-	b=v34znrLtk8WDCsXT56BVK2iSFsGnGOsJGik4x3SHMsOm7pURnFuVIiX/TBKSA1Evpq8v
-	 QI8Sz/Szf6McQjeSmQ4NE5b0VD61kW0TVnLaBZBFePVn5rS1s/97UF2V1QNt2mwWWcWje
-	 MUfTxayUH8Dv8TE9/EdsTvKxy4xkIvfreoU7LJW0dDKjQe+6nqg7UjLJdci4/Uq4bLEaY
-	 2EVeBj05P+HZfc9K3I5+QxuYDrZtoqOpFvZondmnKFY0oixb+tLW3cbbNUGRVxiFqwVWp
-	 VNTe+LOLfL4b3j5MAazHsAgD2EDya2nLr9rx20Pzvkd9ZX+EsM8KpR6H7FTcf62QbUg==
+	bh=Njtws+cwhY6JFJkxHnfyjNf70sX+TwRzLyMwi2vhlSw=;
+	b=ulnfElPMQlf+D44ygLsBXPle8qNFiU8C7aA99ysJY5fSt1ZVS/UwP2VxhIcW4u6ZDJ2k
+	 /R4thqnipKasTCBdt7+ZoqIquSnV4QUWoXLr6+XHunEjaVapsHIqoy7eCW4g1FV/78tdk
+	 zqwYQwgCqr3MrCUJxSBJMhRki9Dc2gfDVWGLS+kDW2MQ9ZShCOzOW+eW+8hEcCOsySOms
+	 yLcGnW0wopsRqjsGoKEkEq27jgqvjdk2I1NxG3bnph7i+CZwpa7LjLfKczCUjQVauNs69
+	 u/q4GtTf7qaquMpdqcH1E1qtXJaoUa17S++/H2M95u45WDMR+Rl6fnewukd0XY2hX7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lyol542g;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1qLDjKr6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0D6606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B9D606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lyol542g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F0241F0092B;
-	Thu, 10 Dec 2026 22:41:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1qLDjKr6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C37CF1F00936;
+	Thu, 10 Dec 2026 22:41:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942475;
-	bh=CvsuXf4ggh/1V5s5UMT2mK9VYZlupmQCKcqyUzE+L3k=;
+	d=linux-foundation.org; s=korg; t=1796942476;
+	bh=Njtws+cwhY6JFJkxHnfyjNf70sX+TwRzLyMwi2vhlSw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=lyol542gUY0TeI/+n1xQCvmjQNlA/4v5PNk0dlbVf13C1Pbzh4TVa0TdPyGoVbPpZ
-	 xZDsqCh4IbOx48lsJPY/LNmc4fjff+GHRnObxAz9ClcPYECn12sMPzkQHl/9+yGz2U
-	 3POAbNIBgvH+IouvAvIc615KeRAZXy/334hRhTSA=
-Date: Thu, 10 Dec 2026 14:41:15 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
-	surenb@google.com,smostafa@google.com,skhan@linuxfoundation.org,
-	rppt@kernel.org,rdunlap@infradead.org,praan@google.com,mhocko@suse.com,
-	liam@infradead.org,ketan.kishore@oss.qualcomm.com,joerg.roedel@amd.com,
-	hannes@cmpxchg.org,glider@google.com,elver@google.com,ekffu200098@gmail.com,
-	dvyukov@google.com,david@kernel.org,corbet@lwn.net,chris@chrisdown.name,
-	brendan.jackman@linux.dev,baolu.lu@linux.intel.com,songmuchun@bytedance.com,
-	akpm@linux-foundation.org
+	b=1qLDjKr66engPIQ42DgzntkLG9WRF4R+RtChaUpjLJunw8ymbU7ZkJByFSmJakfjZ
+	 /YZrmrGyhi1cdEgdalOl4Z/jGUPD4YrgcVjShbi5s8Q351582m7AlZ5mD6vckHY0SE
+	 8cWNAFD464nzjAChUEh8fmN0e/75g4Y+7xcjx4Mk=
+Date: Thu, 10 Dec 2026 14:41:16 -0800
+To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
+	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261119065812.89959-8-songmuchun@bytedance.com>
-References: <20261119065812.89959-8-songmuchun@bytedance.com>
-Subject: [merged mm-stable] kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization.patch removed from -mm tree
-Message-Id: <20261210224115.9F0241F0092B@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-2-sj@kernel.org>
+References: <20261124153636.91854-2-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-api-introduce-struct-damon_report.patch removed from -mm tree
+Message-Id: <20261210224116.C37CF1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,283 +55,337 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: kmsan: fix metadata loss during HugeTLB struct page reinitialization
+     Subject: mm/damon/api: introduce struct damon_report
 has been removed from the -mm tree.  Its filename was
-     kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization.patch
+     mm-damon-api-introduce-struct-damon_report.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: kmsan: fix metadata loss during HugeTLB struct page reinitialization
-Date: Thu, 19 Nov 2026 14:58:12 +0800
+From: SJ Park <sj@kernel.org>
+Subject: mm/damon/api: introduce struct damon_report
+Date: Tue, 24 Nov 2026 07:36:07 -0800
 
-KMSAN stores each page's shadow and origin pointers in struct page.
-Boot-time gigantic HugeTLB pages are reinitialized after
-kmsan_init_shadow() installs these pointers, dropping the mappings and
-leaving the allocated metadata pages unreachable.
+Patch series "mm/damon: let users report their data attribute findings",
+v2.
 
-Move the pointers to page_ext, whose boot-time storage is available
-before kmsan_init_shadow() and survives struct page reinitialization.
-Use the inline unchecked lookup under notrace preemption so metadata
-lookup cannot recurse through instrumented hooks.
+TL;DR
+=====
 
-This shrinks struct page from 80 to 64 bytes on x86-64 KMSAN builds,
-making its size a power of two and allowing HugeTLB Vmemmap Optimization
-with KMSAN.
+Build a system for letting DAMON-external entities report their data
+attribute findings to DAMON.  Let users report their data attribute
+findings to DAMON using the report system.
 
-Link: https://patch.msgid.link/20261119065812.89959-8-songmuchun@bytedance.com
-Fixes: fde1c4ecf916 ("mm: hugetlb: skip initialization of gigantic tail struct pages if freed by HVO")
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+When DAMON Extension Becomes Challenging
+========================================
+
+DAMON's probe based data attributes monitoring system allows flexible
+extension of it for new types of information.  Such extensions are not
+always easy, though.  That's because DAMON is collecting the information
+on its own worker threads, kdamonds.  If the new information to extend
+for is not already stored in a data structure that kdamonds can read,
+the extension becomes difficult.
+
+For example, extending DAMON for hugepage size of the given memory was
+straightforward.  kdamonds can read that from folios.  Extending DAMON
+for accessors or writes-only accesses is challenging because there is no
+existing easy way to get that information from arbitrary threads like
+kdamonds.
+
+Extending DAMON for information that is not already available to
+kdamonds requires two works.  Finding DAMON-external kernel components
+that already have the information.  And modifying it to pass the
+information to DAMON.  Finding and modifying the components inherently
+need to be done for each of such extensions.  Building a universal way
+to report the information to DAMON could make it much easier.
+
+Modifying the component would be particularly challenging and even
+controversial depending on each case.  Some components wouldn't want to
+add a hacky change only for DAMON.  Having the universal report system
+that is well maintained will be useful at convincing the component, too.
+
+User Information
+================
+
+Users sometimes know some data attribute information more than what the
+kernel can know.  They could know frequently accessed data.  They could
+know that because they have access to the source code of the workload.
+They could know that using non-DAMON kernel features.  They could know
+that from some special tools and hardware.
+
+DAMON is not only for monitoring but also operations.  DAMON finds
+operation targets based on only its self monitoring results, though.
+Letting users report their data attribute information allows more
+flexible and effective control of the DAMON operations.  Users can make
+DAMON to find operation targets based on both its self monitoring and
+user-provided reports.
+
+DAMON is not providing such ways to let users report their information,
+though.
+
+Report System and User Report Support
+=====================================
+
+DAMON lacks efficient DAMON-external information report system and user
+report support.  Fill the gap.
+
+Introduce a system to report information from kdamond-external entities
+to DAMON.  Extend DAMON to monitor those reported information.  Build a
+user interface for letting users report their findings.
+
+Data Attribute Report System
+============================
+
+Introduce a system to report information from kdamond-external entities
+to DAMON.  The report system let any kernel components in any context
+including NMI context pass their data attribute finding to DAMON as a
+report.
+
+The system provides a data structure for such reports.  Using the report
+data structure, a flexible data attribute information for a given memory
+can be built.  The data structure also embeds a field for the type of
+the report.  The report producer can specify what data attribute type
+the report is providing, using the field.
+
+The system exposes an API function, damon_submit_report(), for
+submitting the report of the data type to DAMON.  The submit function
+can be called from any context including NMI context.
+
+DAMON Probe for Reports
+=======================
+
+Extend the DAMON probe filter to connect the report system with the
+existing monitoring part of DAMON.  Introduce a new DAMON probe filter
+type, report.  When the type is "report", it receives the report type
+argument.  Filters of the type match to a given memory if a report of
+the given type for the memory is made in the last sampling interval.
+Update DAMON sysfs ABI for probe filters setup to support the new filter
+type and the new argument for the report type.
+
+User Report Support
+===================
+
+Let users report their findings.  Introduce a report type for the users
+provided report.  Extend DAMON sysfs ABI to let users manually configure
+and submit such reports one by one.  Users can specify for what memory
+the report is made, with an arbitrary address range.
+
+Using the new support, users can control DAMON using their own
+information.  They can control DAMON using their information as only a
+source, or an additional source to existing ones.  For example, they can
+let DAMON do page table accessed-bit based access monitoring.  In
+addition to that, if they know some hot data that might not be found by
+the page table information, they can let DAMON know the hot data using
+the report system.
+
+Ongoing and Future Works
+========================
+
+This is a part of the "beyond page table accessed-bit DAMON extension"
+project [1] milestone 2.  This patch series provides the initial and
+essential part of the data attribute report system.
+
+I will implement a cpu cycle sampling based extension based on the
+report system that is implemented by this series.  It is for providing
+accessor and type-aware access monitoring.  Using it, users will be able
+to monitor access for given CPUs, tasks and types (read and/or write) of
+accesses.
+
+While doing that, the report system will also be advanced in a way that
+can be used for reports that are not manually produced by the user but
+by the kernel or hardware itself.  That will be the completion of the
+second milestone of the parent project.  After that, people will be able
+to build more extensions including AMD IBS-like hardware based
+monitoring, using the advanced report system.
+
+Patches Sequence
+================
+
+Introduce the data attribute report system with the first eleven patches
+(patches 1-11).  Define the data structure for each report and expose
+via DAMON core API, via patch 1.  Implement an internal data structure
+for saving the reports, struct damon_report, via patch 2.  Introduce
+another DAMON core API function for submitting each report,
+damon_submit_report(), via patch 3.  Implement reports/producers/
+sysfs directory next to the kdamonds/ directory, for controlling report
+producers, via patches 4-8.  Update the design, the usage and the ABI
+documents for the report system, with patches 9-11.
+
+Extend the DAMON probe filter for the reports, with the following eight
+patches (patches 12-19).  Introduce a new filter type, REPORT_MADE,
+which matches if a report for the probing memory is made in last
+sampling interval, via patch 12.  Implement and expose a DAMON core API
+function, damon_report_exist(), that returns if a report of given
+condition exist in the report queue, via patch 13.  Add support of the
+new filter type in paddr operation set, via patch 14.  Implement sysfs
+files for setting the new type of filter, via patches 15 and 16.  Update
+the design, the usage and the ABI documents for the new filter type and
+its user interface, via patches 17-19.
+
+Finally, implement user report support with the subsequent eight patches
+(patches 20-27).  Introduce a new report type DAMON core API,
+USER_REPORT, via patch 20.  Add a user keyword for the new report type
+to sysfs files, via patch 21.  Implement sysfs files for manually
+generating and submitting user reports, via patches 22 and 23.  Add a
+simple selftest for new sysfs files, via patch 24.  Update the design,
+the usage and the ABI documents for the new report type and its user
+interface, via patches 25-27.
+
+References
+==========
+
+[1] Beyond page table accessed bits DAMON extension roadmap:
+    https://lore.kernel.org/20260525225208.1179-1-sj@kernel.org/
+
+Tests
+=====
+
+Confirmed the user report is working like below.
+
+Submit report for [5 GiB, 6 GiB) address range for every 5 milliseconds.
+
+    # cd /sys/kernel/mm/damon/admin/reports/producers/
+    # echo 1 > nr_producers
+    # echo $((5*1024*1024)) > 0/addr_start
+    # echo $((6*1024*1024)) > 0/addr_end
+    # echo on > 0/producer_state
+    # while true; do echo submit > producer_state ; sleep 0.005; done
+
+On another terminal session, start DAMON in the attribute only
+monitoring mode, with user_report report_made probe filter type, using
+DAMON user-space tool, damo [1].
+
+    $ sudo ./damo start --probe \
+            --probe_filter allow report_made user_report \
+            --probe_weight 1
+
+Show the user report for the [5 GiB, 6 GiB) address range is detected:
+
+    $ sudo ./damo report attrs --sort_regions_by address
+    heatmap:
+    00000000000000000000000000000000000000000000000000069999999995111111100000000000
+    # min/max temperatures: -790,000,000, 80,001,900, column size: 99.800
+    MiB
+    probe allow report_made user_report (weight: 1)
+    intervals: sample 5 ms aggr 100 ms (max probe hits 20)
+    #   size         address       age           probe_hits
+    0   4.678 GiB    4.000 KiB     7.900 s       0
+    1   329.582 MiB  4.678 GiB     7.400 s       0
+    2   1024.000 MiB  5.000 GiB     800 ms        19
+    3   792.809 MiB  6.000 GiB     6.900 s       0
+    4   1.023 GiB    6.774 GiB     7.900 s       0
+    memory bw estimate: 0 B per second
+    total size: 7.797 GiB
+    record DAMON intervals: sample 5 ms, aggr 100 ms
+
+the region of index 2 is the region for the [5 GiB, 6 GiB) address
+range.  DAMON received the user report for nearly all sampling
+intervals, and therefore shows its probe_hits as 19.
+
+Stop user report submissions using Ctrl-C on the report submit terminal
+session. Show DAMON monitoring results showing no more reports are
+submitted.
+
+    $ sudo ./damo report attrs --sort_regions_by address
+    heatmap:
+    00000000000000000000000000000000000000000000000366666668999999822222221000000000
+    # min/max temperatures: -1,740,000,000, -740,000,000, column size:
+    99.800 MiB
+    probe allow report_made user_report (weight: 1)
+    intervals: sample 5 ms aggr 100 ms (max probe hits 20)
+    #   size         address       age           probe_hits
+    0   1.551 GiB    4.000 KiB     17.400 s      0
+    1   1.536 GiB    1.551 GiB     17.300 s      0
+    2   788.715 MiB  3.087 GiB     17.200 s      0
+    3   797.793 MiB  3.857 GiB     16.800 s      0
+    4   764.137 MiB  4.636 GiB     10.300 s      0
+    5   768.867 MiB  5.382 GiB     7.400 s       0
+    6   774.043 MiB  6.133 GiB     14.500 s      0
+    7   797.250 MiB  6.889 GiB     17 s          0
+    8   132.488 MiB  7.667 GiB     17.400 s      0
+    memory bw estimate: 0 B per second
+    total size: 7.797 GiB
+    record DAMON intervals: sample 5 ms, aggr 100 ms
+
+No more probe_hits for [5 GiB, 6 GiB) address range is shown, since the
+user report is stopped..
+
+
+This patch (of 27):
+
+Define a struct for data attribute report.  The struct provides public
+fields for the type and the memory address range.  The type field
+represents the type of the report itself.  The address range is for the
+memory of the reporting data.  Data attribute producers can format their
+report using those fields.
+
+It also has a private field representing when the report is submitted.
+
+Link: https://lore.kernel.org/20261124153636.91854-1-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-2-sj@kernel.org
+Link: https://github.com/damonitor/damo [1]
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-ac161ba4-30cc-4bd3-b93c-ab7af8a6f64f
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
-Cc: Alexander Potapenko <glider@google.com>
-Cc: Marco Elver <elver@google.com>
-Cc: Dmitry Vyukov <dvyukov@google.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Joerg Roedel <joerg.roedel@amd.com>
-Cc: Lu Baolu <baolu.lu@linux.intel.com>
-Cc: Pranjal Shrivastava <praan@google.com>
-Cc: Ketan <ketan.kishore@oss.qualcomm.com>
-Cc: Mostafa Saleh <smostafa@google.com>
-Cc: Sang-Heon Jeon <ekffu200098@gmail.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+Reviewed-by: Enze Li <lienze@kylinos.cn>
 
- Documentation/dev-tools/kmsan.rst |    8 +---
- include/linux/kmsan.h             |    2 +
- include/linux/mm.h                |   12 +------
- include/linux/mm_types.h          |   12 -------
- lib/Kconfig.kmsan                 |    1 
- mm/kmsan/shadow.c                 |   45 ++++++++++++++++++++++++----
- mm/page_ext.c                     |    4 ++
- 7 files changed, 52 insertions(+), 32 deletions(-)
+ include/linux/damon.h |   21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
---- a/Documentation/dev-tools/kmsan.rst~kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization
-+++ a/Documentation/dev-tools/kmsan.rst
-@@ -376,13 +376,11 @@ Metadata allocation
- 
- There are several places in the kernel for which the metadata is stored.
- 
--1. Each ``struct page`` instance contains two pointers to its shadow and
--origin pages::
-+1. Each page frame has a corresponding ``struct page_metadata`` entry containing
-+two pointers to its shadow and origin pages::
- 
--  struct page {
--    ...
-+  struct page_metadata {
-     struct page *shadow, *origin;
--    ...
-   };
- 
- At boot-time, the kernel allocates shadow and origin pages for every available
---- a/include/linux/kmsan.h~kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization
-+++ a/include/linux/kmsan.h
-@@ -15,12 +15,14 @@
- #include <linux/types.h>
- 
- struct page;
-+struct page_ext_operations;
- struct kmem_cache;
- struct task_struct;
- struct scatterlist;
- struct urb;
- 
- #ifdef CONFIG_KMSAN
-+extern struct page_ext_operations kmsan_ops;
- 
- /**
-  * kmsan_task_create() - Initialize KMSAN state for the task.
---- a/include/linux/mm.h~kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization
-+++ a/include/linux/mm.h
-@@ -134,7 +134,7 @@ extern int mmap_rnd_compat_bits __read_m
-  * define their own version of this macro in <asm/pgtable.h>
-  */
- #if BITS_PER_LONG == 64
--/* This function must be updated when the size of struct page grows above 96
-+/* This function must be updated when the size of struct page grows above 80
-  * or reduces below 56. The idea that compiler optimizes out switch()
-  * statement, and only leaves move/store instructions. Also the compiler can
-  * combine write statements if they are both assignments and can be reordered,
-@@ -145,18 +145,12 @@ static inline void __mm_zero_struct_page
- {
- 	unsigned long *_pp = (void *)page;
- 
--	 /* Check that struct page is either 56, 64, 72, 80, 88 or 96 bytes */
-+	/* Check that struct page is either 56, 64, 72 or 80 bytes */
- 	BUILD_BUG_ON(sizeof(struct page) & 7);
- 	BUILD_BUG_ON(sizeof(struct page) < 56);
--	BUILD_BUG_ON(sizeof(struct page) > 96);
-+	BUILD_BUG_ON(sizeof(struct page) > 80);
- 
- 	switch (sizeof(struct page)) {
--	case 96:
--		_pp[11] = 0;
--		fallthrough;
--	case 88:
--		_pp[10] = 0;
--		fallthrough;
- 	case 80:
- 		_pp[9] = 0;
- 		fallthrough;
---- a/include/linux/mm_types.h~kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization
-+++ a/include/linux/mm_types.h
-@@ -208,18 +208,6 @@ struct page {
- #ifdef LAST_CPUPID_NOT_IN_PAGE_FLAGS
- 	int _last_cpupid;
- #endif
--
--#ifdef CONFIG_KMSAN
--	/*
--	 * KMSAN metadata for this page:
--	 *  - shadow page: every bit indicates whether the corresponding
--	 *    bit of the original page is initialized (0) or not (1);
--	 *  - origin page: every 4 bytes contain an id of the stack trace
--	 *    where the uninitialized value was created.
--	 */
--	struct page *kmsan_shadow;
--	struct page *kmsan_origin;
--#endif
- } _struct_page_alignment;
- 
- /*
---- a/lib/Kconfig.kmsan~kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization
-+++ a/lib/Kconfig.kmsan
-@@ -10,6 +10,7 @@ config KMSAN
- 	depends on HAVE_ARCH_KMSAN && HAVE_KMSAN_COMPILER
- 	depends on DEBUG_KERNEL && !KASAN && !KCSAN
- 	depends on !PREEMPT_RT
-+	select PAGE_EXTENSION
- 	select STACKDEPOT
- 	select STACKDEPOT_ALWAYS_INIT
- 	help
---- a/mm/kmsan/shadow.c~kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization
-+++ a/mm/kmsan/shadow.c
-@@ -13,6 +13,7 @@
- #include <linux/cacheflush.h>
- #include <linux/memblock.h>
- #include <linux/mm_types.h>
-+#include <linux/page_ext.h>
- #include <linux/slab.h>
- #include <linux/smp.h>
- #include <linux/stddef.h>
-@@ -24,23 +25,55 @@
- #define KMSAN_META_MASK_SHADOW		BIT(0)
- #define KMSAN_META_MASK_ORIGIN		BIT(1)
- 
-+/*
-+ * KMSAN metadata for this page:
-+ *  - shadow page: every bit indicates whether the corresponding
-+ *    bit of the original page is initialized (0) or not (1);
-+ *  - origin page: every 4 bytes contain an id of the stack trace
-+ *    where the uninitialized value was created.
-+ */
- struct page_metadata {
- 	struct page *shadow;
- 	struct page *origin;
+--- a/include/linux/damon.h~mm-damon-api-introduce-struct-damon_report
++++ a/include/linux/damon.h
+@@ -758,6 +758,27 @@ struct damon_intervals_goal {
  };
  
-+static __init bool need_page_metadata(void)
-+{
-+	return true;
-+}
-+
-+struct page_ext_operations kmsan_ops = {
-+	.size	= sizeof(struct page_metadata),
-+	.need	= need_page_metadata,
+ /**
++ * enum damon_report_type - Type of &struct damon_report.
++ */
++enum damon_report_type {
++	NR_DAMON_REPORT_TYPES,
 +};
 +
- static inline struct page_metadata get_page_metadata(struct page *page)
- {
--	return (struct page_metadata) {
--		.shadow = page->kmsan_shadow,
--		.origin = page->kmsan_origin,
--	};
-+	struct page_metadata meta = {};
-+	struct page_ext *page_ext;
++/**
++ * struct damon_report - Data attribute report information.
++ *
++ * @type:	Type of the report.
++ * @addr_range:	The address range of the memory to report for.
++ */
++struct damon_report {
++	enum damon_report_type type;
++	struct damon_addr_range addr_range;
++/* private: */
++	/* when this report is generated */
++	unsigned long jiffies;
++};
 +
-+	/*
-+	 * Avoid instrumented preemption debug and tracing hooks while resolving
-+	 * KMSAN metadata, as they would recurse back into metadata lookup.
-+	 */
-+	preempt_disable_notrace();
-+	page_ext = __page_ext_lookup(page_to_pfn(page));
-+	if (page_ext)
-+		meta = *(struct page_metadata *)page_ext_data(page_ext, &kmsan_ops);
-+	preempt_enable_no_resched_notrace();
-+
-+	return meta;
- }
- 
- static inline void set_page_metadata(struct page *page, struct page_metadata meta)
- {
--	page->kmsan_shadow = meta.shadow;
--	page->kmsan_origin = meta.origin;
-+	struct page_ext *page_ext;
-+
-+	preempt_disable_notrace();
-+	page_ext = __page_ext_lookup(page_to_pfn(page));
-+	if (page_ext)
-+		*(struct page_metadata *)page_ext_data(page_ext, &kmsan_ops) = meta;
-+	preempt_enable_no_resched_notrace();
- }
- 
- static inline void *shadow_ptr_for(struct page_metadata meta)
---- a/mm/page_ext.c~kmsan-fix-metadata-loss-during-hugetlb-struct-page-reinitialization
-+++ a/mm/page_ext.c
-@@ -12,6 +12,7 @@
- #include <linux/rcupdate.h>
- #include <linux/pgalloc_tag.h>
- #include <linux/iommu-debug-pagealloc.h>
-+#include <linux/kmsan.h>
- #include <linux/slab.h>
- 
- /*
-@@ -87,6 +88,9 @@ static struct page_ext_operations *page_
- #ifdef CONFIG_PAGE_TABLE_CHECK
- 	&page_table_check_ops,
- #endif
-+#ifdef CONFIG_KMSAN
-+	&kmsan_ops,
-+#endif
- #ifdef CONFIG_IOMMU_DEBUG_PAGEALLOC
- 	&page_iommu_debug_ops,
- #endif
++/**
+  * enum damon_prep_action - DAMON probing preparation action.
+  *
+  * @DAMON_PREP_SET_PGIDLE:	Set the probing memory as idle page.
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from sj@kernel.org are
 
-mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
-mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
-mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
-mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
-mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
-mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
-mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
-mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
-xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
-mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
-mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
+mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp.patch
+mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch
+mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
+mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
+mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
+mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
+mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
+mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
+mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
+mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
+mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
+mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
+selftests-damon-damos_apply_interval-remove-unused-variables.patch
+selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
+mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
+mm-damon-core-expose-damon_has_probe_weights.patch
+mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch
+mm-damon-tests-core-kunit-drop-apply_scheme-internal-filter-tests.patch
+mm-damon-core-apply-damos-core-filter-in-__damos_valid_target.patch
+mm-damon-api-clarify-node_eligible_mem_bp-is-access-pattern-eligible.patch
 
