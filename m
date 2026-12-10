@@ -1,50 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884662;
-	b=30C8oh392AxvLaley41BvTL0DnSyMuCIb9eOA+w2aFWu322WGAyn2a+scawnPpH3WATR
-	 CKL0NutdpdDWdijueQ6HkFqDgtEPpMgqkRNZ6Tzov5GBRWDDyYD5fT4NFOZaI+No7NuAp
-	 ApXKBAWNN0WKFJxwT8Jo1a7ckY//wAOn2f0v5z/DMw/aa/NY9mMONg82KJk/PmnNGV7+b
-	 cPwzei9vVsNr2jm4rxix2T9T/MME05UdLOnCkAhTZp7sAV+XyIeuRg2wC2hM0MuSiyVY+
-	 mTRsMtDhj1q3BjP0virMqRp6s94VX1uFiz55evL2b7prdGoJtNwl8Fl6v4Qp5gfbiHA==
+	t=1796885857;
+	b=eQf5wde6vHRTEHlpDQ0g3qs0w7cVoZs7X2y0HczBrk8eUQHg2c9PrQynY3ipPcJhKT5i
+	 wJAF5oS1kY5BXsWV20rqObw4DWkR6tl6iaxPJFSBzFQuyo6soCQXpvRXIXGiMe3hWVD8g
+	 OLe8Xr5/8L6OsqEdtdQQuTVDe3nSC0+UrkJKLNpqP3ipl7PjMUydsy1BSQN03BLgjJNgD
+	 2/ogZnNVT67s/TrCsTlC0MYqHXtCwK77hkQ6sMAh5R0aamwB6s3aLyymyMetN5w3sOvbu
+	 N0O51Ipvk9G20nB1483RGRLVVTittoApPAkE9MURGbFcbQ/+ouxhuBtH/sg5BLR5S4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884662;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=G2pJMuWADv7cPOf3Xo4gAwtOulg1EX9gz1/cMwnN3KA=;
-	b=32nvjPUr+5Y0mJ/RaVUOoFTg8uhp6GTaCnRwdiyByeLpcelpWoeCbDw6lOzu5zC0ZYIS
-	 meVmWyngGZ+ajD8WxEqAd9ckdofbd0RY4DJyh+uCTR8Ry3VmxiaA3YMpWRcTgpTJFpp6g
-	 kvECNuJPxcquxTw7uHTZm2N1lclPSdPJRe0J5PrUSuguarHUV3LnjCKpwkYIE49N2IGW7
-	 JoQq3ny8qNwVF8u5CxINBVaXDePLdJYgzeq7O/kzlsT65P/pzyCaQjVC36hXOK+WBmo+g
-	 Nn5KrYRNWuYytMlf6+VCEPuh/6VYOFcHNgo89wTohcAG3sRw0+AwjIvl1kaRywI+gJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796885857;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:References:Content-Language:
+	 CC:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=4hXMfcMN9/tsOjcTyK9iXYITfZW5G/u30HhLGcbMI/c=;
+	b=Hx1K5qpQGho1xCIR+KFpaI4w+88N1ojfqgsZQBaOv1iRbQXjXFcW+tvpRg6CURJxQkFQ
+	 FQkn2M4FLl/QqDAqa9LZIdq8Ddj6i0hrNoPKy3ILAORed7Xj/2PELJrzyLCutfoHzZQdy
+	 jSU3itvwOXDXGF8LQfLPawt6Lr9v2pqoDOl5OvbrHG2rI7NuynhGUwQ0wN0434PnJmO6I
+	 vA7mRMrxxXTqINCdpuxaSwzTZQy4/UdP0uNLVoBvylqIp9j01dOOYCwsvSlaYDrwpbeGr
+	 E28/yOoBX3e+/+HohGx0sp+wTB1LcAOrXHhegNNk5cpWQ1nAj3ZuGLeALPaHcvupVGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EgWG3XZn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=b4Wx8pjR;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED85606A31A;
-	Thu, 10 Dec 2026 06:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDB9606A329
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 06:57:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDB9606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EgWG3XZn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D02CE1F00936;
-	Thu, 10 Dec 2026 06:37:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796884661;
-	bh=G2pJMuWADv7cPOf3Xo4gAwtOulg1EX9gz1/cMwnN3KA=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=EgWG3XZnf3p0MZDwDdbNxU+tbvxWYBmNRtBNfk1ZWgx+tKtlKfTRAiWeNe+KE8OBv
-	 hcDY+mT6QqHP+NrMKx5e35UjJcfN2pFN3GB5616nBTHxZLsYw6VJmHRrgzt4QD/h8+
-	 n0Lg+Gx2l7iCx/FZ+v+qE5C+y/uM+SZSInIeRQic=
-Date: Wed, 09 Dec 2026 22:37:41 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
-	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
-	petegeeg@gmail.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209193359.c112a36fd1763c69@gmail.com>
-References: <20261209193359.c112a36fd1763c69@gmail.com>
-Subject: + ocfs2-check-target-superblock-in-ocfs2_reflink_ioctl.patch added to mm-nonmm-unstable branch
-Message-Id: <20261210063741.D02CE1F00936@smtp.kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=b4Wx8pjR
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=4hXMfcMN9/tsOjcTyK9iXYITfZW5G/u30HhLGcbMI/c=;
+	b=b4Wx8pjRPHDTwxGpknBIQZIjSVGwT7bFq9esuzM+0szybeoSLpbtP+uC89rNNcepgzSDGupEv
+	aVfBcQAN5NrK8KyQTqx7dKav2szXAi9lcyNr/EK1k6kTFgILo49+MX7Xi6dMm+Y+x/Q8SFoxAo2
+	E2q59BODHiK2BNiV+caFNeQ=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jlNlK3vCZzRhWC;
+	Thu, 10 Dec 2026 14:55:57 +0800 (CST)
+Received: from whupemk100004.china.huawei.com (unknown [7.152.185.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 0537840572;
+	Thu, 10 Dec 2026 14:57:27 +0800 (CST)
+Received: from [10.173.98.82] (10.173.98.82) by whupemk100004.china.huawei.com
+ (7.152.185.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
+ 2026 14:57:24 +0800
+Message-ID: <eb76138b-1ae8-442a-918a-05c724baaa3a@huawei.com>
+Date: Thu, 10 Dec 2026 14:57:24 +0800
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,75 +61,71 @@ List-Subscribe: <mailto:mm-commits+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [folded-merged]
+ selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix.pat
+ ch removed from -mm tree
+To: Andrew Morton <akpm@linux-foundation.org>
+References: <20261208002340.D932E1F00A12@smtp.kernel.org>
+Content-Language: en-US
+CC: <mm-commits@vger.kernel.org>, <vgoyal@redhat.com>, <vbabka@kernel.org>,
+	<usama.anjum@arm.com>, <stefanha@redhat.com>, <shuah@kernel.org>,
+	<rppt@kernel.org>, <nao.horiguchi@gmail.com>, <miklos@szeredi.hu>,
+	<mhocko@suse.com>, <lylin1023@gmail.com>, <liam@infradead.org>,
+	<konishi.ryusuke@gmail.com>, <gmaglione@redhat.com>, <eperezma@redhat.com>,
+	<david@kernel.org>, <amir73il@gmail.com>
+From: Miaohe Lin <linmiaohe@huawei.com>
+In-Reply-To: <20261208002340.D932E1F00A12@smtp.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemk100004.china.huawei.com (7.152.185.74)
 
+On 12/8/2026 8:23 AM, Andrew Morton wrote:
+> 
+> The quilt patch titled
+>      Subject: selftests/mm/memory-failure: clean up page-cache files after failed assertions
+> has been removed from the -mm tree.  Its filename was
+>      selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix.patch
+> 
+> This patch was dropped because it was folded into selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
+> 
+> ------------------------------------------------------
+> From: Andrew Morton <akpm@linux-foundation.org>
+> Subject: selftests/mm/memory-failure: clean up page-cache files after failed assertions
+> Date: Sun, 29 Nov 2026 00:06:39 -0800
+> 
+> An assertion failure in either page-cache test skips its normal unlink.
+> The dirty test can also leave a poisoned folio in the file, so teardown's
+> unpoison_memory() fails and the next test reuses that file.
+> 
+> Truncate the dirty file while it is still linked, then remove both test
+> files in fixture teardown.  After a successful test these calls have no
+> effect because the files have already been removed.
+> 
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/patchset/1c93b263b19d4465899bb81efd62bcb3.1@linux-foundation.org?part=4
+> Cc: Kurt Lin <lylin1023@gmail.com>
+> Cc: Shuah Khan <shuah@kernel.org>
+> Cc: Muhammad Usama Anjum <usama.anjum@arm.com>
+> 
+>  tools/testing/selftests/mm/memory-failure.c |    3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> --- a/tools/testing/selftests/mm/memory-failure.c~selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup-fix
+> +++ a/tools/testing/selftests/mm/memory-failure.c
+> @@ -221,6 +221,9 @@ static void cleanup(struct __test_metada
+>  
+>  FIXTURE_TEARDOWN(memory_failure)
+>  {
+> +	truncate("./dirty-page-cache-test-file", 0);
+> +	unlink("./clean-page-cache-test-file");
+> +	unlink("./dirty-page-cache-test-file");
 
-The patch titled
-     Subject: ocfs2: check target superblock in ocfs2_reflink_ioctl()
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-check-target-superblock-in-ocfs2_reflink_ioctl.patch
+Would it be better to check if the file exists before unlinking it? Anyway, this patch looks good to me.
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-check-target-superblock-in-ocfs2_reflink_ioctl.patch
-
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Peter Graham <petegeeg@gmail.com>
-Subject: ocfs2: check target superblock in ocfs2_reflink_ioctl()
-Date: Wed, 09 Dec 2026 14:33:59 -0500
-
-ocfs2_reflink_ioctl() resolves the user-supplied oldname and newname paths
-and checks only that both reside on the same mount, without verifying that
-they belong to the OCFS2 superblock of the ioctl file descriptor.  On an
-OCFS2 mount with refcount support enabled, passing paths on another
-filesystem causes ocfs2_reflink() to interpret the foreign superblock's
-s_fs_info as struct ocfs2_super, resulting in a slab-out-of-bounds read in
-ocfs2_refcount_tree() (or further type-confused superblock and inode
-access if the refcount feature bit happens to be set).  Reject
-cross-superblock paths with -EXDEV by checking old_path.dentry->d_sb !=
-inode->i_sb alongside the mount check.
-
-Link: https://patch.msgid.link/20261209193359.c112a36fd1763c69@gmail.com
-Fixes: bd50873dc725 ("ocfs2: Add ioctl for reflink.")
-Signed-off-by: Peter Graham <petegeeg@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: <stable@vger.kernel.org>
-
- fs/ocfs2/refcounttree.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
---- a/fs/ocfs2/refcounttree.c~ocfs2-check-target-superblock-in-ocfs2_reflink_ioctl
-+++ a/fs/ocfs2/refcounttree.c
-@@ -4487,7 +4487,8 @@ int ocfs2_reflink_ioctl(struct inode *in
- 	}
- 
- 	error = -EXDEV;
--	if (old_path.mnt != new_path.mnt) {
-+	if (old_path.mnt != new_path.mnt ||
-+	    old_path.dentry->d_sb != inode->i_sb) {
- 		mlog_errno(error);
- 		goto out_dput;
- 	}
-_
-
-Patches currently in -mm which might be from petegeeg@gmail.com are
-
-ocfs2-check-target-superblock-in-ocfs2_reflink_ioctl.patch
+Thanks Andrew.
+.
 
