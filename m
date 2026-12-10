@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942454;
-	b=rK1fO8lknj2uWfeRhk4tsdq2TxxdzgXDdjvkyb7qb/4ra+Ho3oboRV0y5LnQFUPcqx4T
-	 +8sOfIGuPujNC/tr1Ul5D7KSRQ0ALimyKWjKBWystU1hRJErx4+au6lWAnlbHRebwZbeG
-	 IPmfKE7jrc5/pubAGk9rtvLqniK500wDvCcYqINfZ/2jT/3/244VUrtQA/l1Y/Go/gEyF
-	 ZBOgj6Wd6z1EvxyeIEib481lADlwzuToREvdyQctEWTX/ZyTnkxYrADH8GwLmzwGut/nR
-	 jOrQDSvk49i4rJ9ZJb5Po4xP89ELzvD1yjdfLIg9K2SHJYrAeT6EdaQ9wkuvShcCGNw==
+	t=1796942455;
+	b=q04EjDbCj7KobVLqHU4rko/SVI51F3X3y1JNjS7UFiWwD2ZX7ugU97jjopgQTd6N/zm1
+	 chu5hZvRyF+v2uHXo7ZXZfJJoNW6StlbXFbk6HTKkCwsz8YCWzJkTKk0BT+VcE6Fae9j7
+	 ZnYkOQdTQpQUNxvanXuaMLCQkLDLlD8BdTMxVCE5iLvUyV+dIIr7Cf2lc8JfN1+9QXLtk
+	 UeYGpQSBNp0qRlBmXD3zFAxORAoZ1nvtjN0IZ61j5AlCP6o9tfKI14hxU2qme2fYxQ1OL
+	 OLOe0eakyaEv3KvZYK1h0N4k4D4shgGUPXCBppm58+KCiB7BM5CcRj4gj66M8KN167Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942455;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=UoHAneS+CKWW3PkoPuAAcv1gzEQpT3dUTQRXe9lNXGw=;
-	b=kgno/A/67SWosmmAHdPX88lEtD1X3fmFAyZbY0BKjMZvyYzP1VglWH/um+OQtUtNryFb
-	 o3KYozSzcQnA1kYjwTM5j01y7yc3OJk4ttkNPOkN2A56Db0buUhJ//dSGQ7WbGUYnyk2S
-	 8xO+4tNjxtN0WisxX5FICf8OEggBqlKOJeUAGxA8yGgGVRS2Tj4+vpzRPjQ3kIam3i6RJ
-	 U3k547f7E4S+ptIWlvXD2OPxi7RODHKk5qF8/axe5Goyv8iXhG8O1YfJruL8GOLJQ+BdN
-	 StsqcwFS5l0FbTqlPYjxIsyQlfGttlGgXRy+/ozNrknaN+PA6oNBDoW1h/rxrPqytMA==
+	bh=rnZMA02opxXWybC9iRAAcp3DSaMhRImgdIm3AKIvxl0=;
+	b=L3RDwM5ufw4B71RSNqDvMMEJJ1pCw7X5XoUwsj8CRTV4kDXzAQuj4jPyIyP6S2AMBUIE
+	 7IaQx05cwZtE0rcOoWgp9P6RPOOansjZYvp6C/iyBVLKfo+mHjq6gx+c+OqgVXtaE8RJy
+	 W4zcYtQ9WkBtp0LwTotu/RLX/N4KzCVqqswPTjDtSYfHcF1s/b7LisbeCxSbEae2rEWHe
+	 Jl/SEKWY5S+N8TI7dr2qnp5A778o13YC7BLrfeS+zAVZWkxQ/g97NxkctDnQWYNuh+rOz
+	 CqDuv/O0zUgnBF0XaYmEo/u5WmIWx61NRobZcniY3enked7XLfNUyiwE7HXpdMi07Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HBIYSDPo;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nBzbm1NW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39085606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D20606A32D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HBIYSDPo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05FC91F0092B;
-	Thu, 10 Dec 2026 22:40:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nBzbm1NW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 325361F00936;
+	Thu, 10 Dec 2026 22:40:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942454;
-	bh=UoHAneS+CKWW3PkoPuAAcv1gzEQpT3dUTQRXe9lNXGw=;
+	d=linux-foundation.org; s=korg; t=1796942455;
+	bh=rnZMA02opxXWybC9iRAAcp3DSaMhRImgdIm3AKIvxl0=;
 	h=Date:To:From:Subject;
-	b=HBIYSDPoigVThqFauFqH6IFRkxD/xXHMvyAMbjgTJJVV+DWq6cDeRY5uiLf7zVsi1
-	 Xp2N/QPpfhmUY50st/fJ13FvY5gcVCKhhHXicK8GXRuY1G6qIu7NxdqpK+3K7SBZ2b
-	 MOzPfuIXU7wV69VXS6J+2Arrp5iVq4syFQKRaTw8=
-Date: Thu, 10 Dec 2026 14:40:53 -0800
+	b=nBzbm1NWUW/Edp4rVNQLDkGuRoRkfrHmpcNd5mpeskIA2gLQoQSwsR6T2bMBNuyUh
+	 SXn8DwOkRKpep5tl5r6qFLp5ebUDtLAlQWsQPnkAPjIo+l3n1LPD4IL9wGVPEp+IKB
+	 ub/qkFHO6gaklpCsjgvPCnZkJ8735ATUTfWtQEyY=
+Date: Thu, 10 Dec 2026 14:40:54 -0800
 To: mm-commits@vger.kernel.org,vgoyal@redhat.com,vbabka@kernel.org,
 	usama.anjum@arm.com,stefanha@redhat.com,shuah@kernel.org,rppt@kernel.org,
 	nao.horiguchi@gmail.com,miklos@szeredi.hu,mhocko@suse.com,
@@ -43,8 +43,8 @@ To: mm-commits@vger.kernel.org,vgoyal@redhat.com,vbabka@kernel.org,
 	konishi.ryusuke@gmail.com,gmaglione@redhat.com,eperezma@redhat.com,
 	david@kernel.org,amir73il@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-stable] selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch removed from -mm tree
-Message-Id: <20261210224054.05FC91F0092B@smtp.kernel.org>
+Subject: [merged mm-stable] selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch removed from -mm tree
+Message-Id: <20261210224055.325361F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,32 +56,27 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm/memory-failure: skip hard dirty page-cache test on CephFS
+     Subject: selftests/mm/memory-failure: close dirty page-cache files before unlinking them
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
+     selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests/mm/memory-failure: skip hard dirty page-cache test on CephFS
-Date: Mon, 23 Nov 2026 08:29:47 -0800
+Subject: selftests/mm/memory-failure: close dirty page-cache files before unlinking them
+Date: Mon, 23 Nov 2026 08:50:00 -0800
 
-CephFS loses the mapping error from a hard-poisoned dirty page:
-file_write_and_wait_range() returns -EIO and advances the file's
-writeback-error cursor, but ceph_fsync() overwrites that return value
-with a successful ceph_wait_on_async_create(). Its later error check
-finds nothing, so fsync() returns zero.
+OrangeFS writes dirty page-cache data from close(). In the soft-offline
+case, unlinking the file first removes its server-side handle. Writeback
+then returns -ENOENT, which makes close() fail even though soft offlining
+itself succeeded. The hard-poison case avoids this because it truncates
+the file before closing it.
 
-In a CephFS QEMU guest, the hard-dirty selftest then failed its fsync()
-assertion. The page remained poisoned, teardown returned -EBUSY, and
-the following soft-dirty test died on the file left behind by the
-failed hard-dirty test. The soft-dirty test passed on a fresh file.
-
-Skip only the CephFS hard-dirty case before poisoning the page. The
-other CephFS tests still run. Remove the skip when ceph_fsync() reports
-the writeback error.
+Close the file while it is still linked. Save the close() return value
+and unlink before asserting so a failed close does not leave the file
+behind for the next test.
 
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Miaohe Lin <linmiaohe@huawei.com>
@@ -102,27 +97,29 @@ Cc: Stefan Hajnoczi <stefanha@redhat.com>
 Cc: Vivek Goyal <vgoyal@redhat.com>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 
- tools/testing/selftests/mm/memory-failure.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ tools/testing/selftests/mm/memory-failure.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
---- a/tools/testing/selftests/mm/memory-failure.c~selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs
+--- a/tools/testing/selftests/mm/memory-failure.c~selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them
 +++ a/tools/testing/selftests/mm/memory-failure.c
-@@ -398,6 +398,15 @@ TEST_F(memory_failure, dirty_pagecache)
- 		close(fd);
- 		SKIP(return, "nilfs2 fsync() does not report poisoned dirty data\n");
+@@ -445,8 +445,16 @@ TEST_F(memory_failure, dirty_pagecache)
+ 		ASSERT_EQ(ftruncate(fd, 0), 0);
  	}
-+	/*
-+	 * ceph_fsync() loses the writeback error recorded for a poisoned
-+	 * dirty page. Remove this skip when it preserves that error.
-+	 */
-+	if (fs_type == CEPH_SUPER_MAGIC && variant->type == MADV_HARD) {
-+		unlink(fname);
-+		close(fd);
-+		SKIP(return, "cephfs fsync() does not report poisoned dirty data\n");
-+	}
  
- 	addr = mmap(0, self->page_size, PROT_READ | PROT_WRITE,
- 		    MAP_SHARED, fd, 0);
++	/*
++	 * OrangeFS writes dirty pages from close(). Unlinking first removes
++	 * the server's file handle, so writeback returns -ENOENT and close()
++	 * fails. Close while the file is still linked. Remove the name
++	 * before checking the result so a failed close cannot leave a file
++	 * for the next test.
++	 */
++	ret = close(fd);
+ 	unlink(fname);
+-	ASSERT_EQ(close(fd), 0);
++	ASSERT_EQ(ret, 0);
+ }
+ 
+ TEST_F(memory_failure, dirty_shmem)
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
