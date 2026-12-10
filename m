@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942530;
-	b=O/KGT81zo+N6c+VFDCphEItTTXTP72b4inl7EsmO8+mFupcPyctZbuPyyXHSf6PPbIRQ
-	 NV6foQlqCmXcujX7ddB/PA3keUGIcR6WqYQUVR2cy1RMYDJPmTdpzJoA4wiJLMPBlCYU1
-	 dLba2FIlmw72nWPnapsrPN+tPuLE0LipPSLmg3hccoSleG+pE0a6LLi33Qr10UHNSkmZd
-	 nBL8gkeSzQzhEMmuis+jmepj55ERJm89gg5HAi/fFwCUsHvrSPYYGjmpBydHvsNVCkZ/O
-	 w3A5PArnhivrMk0PS5eTPMS9L5+NmCHgZNxffnzAIuHmU8GMRfA6/PRcLLVvx+Dv12g==
+	t=1796942531;
+	b=CoCt7H9PSQt+U8ChbhP1XpNzG1oBUg8imXhZ3KtucvU26iPmhUU4veP/U1vRIt3CLjjY
+	 NQNJczBS13wCsKFioADG7NXfneJGkT5OtpCWh0oARwebTGV6xFlJL90BcTlueIovB2Bef
+	 SWPWJEbEaapCpx0TXY3ciJthNLCXkvv5k2Dr/ip/6Ja9JUgR4Fjd8wE+l7gWdDgDIPTJq
+	 bzdG/ia1tZ/yEA2/iJGhL+oi01mLiijUHPmZy2oLZjCPIxCH/DvzIH8m4DXDHQ/omRrmw
+	 3Te9OjCZnt8LEVtH8qqHKY/Z/1rmEnGydFnEAqKJS6u2X0b8H5apWlGqDU+32+pXssA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942531;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=udh8foBYCw3rltey/RNu3xnxxLPIaXPb3V8pFddGWyE=;
-	b=3ZXTXMLZraObaSJo/1K3aQr9ztNzfoXvPYtWIS0nOGGlywbTXytSWB8GFRiK0YoIwYCM
-	 61xhKFdAlXy3jFxR9ExWI0NMnxgxXRL1ycCwCkJPW7935x7VsnqZd2A6JEHgFgTDYKLGU
-	 iaO0KwwwcFh2hSxtP/oMjLZmONhRMrM/gqUBXFjUkIBmyrRPHyI+CEKwADHMjz9j+1//v
-	 g7pWxChAgSW+W2Y1SFeUnvXFlvLUir+pkhbMDq0x/8FAGEEeoB3lY2mstjD9pewYVUtAH
-	 en0m4epZJxHMsW4fn+tjHf9lIgXm4FaD81DDQGXrFsEowPg3AEzQukBWy86vj9wnOTw==
+	bh=yC8oLY82V1InHBq2jkBuVhLhZVuBPvk4QlP3XqKlQDI=;
+	b=UMQCdWsPVaNcTR/DMlOFFLPRTglEJzv0lQdC7m1+tjHyckItVk8hmHNPhawFmJaGqd0o
+	 L0CpmaU0253tGZRwWl6X/7/uKtFBOnhNIJpyUzZiWPOoI69V1V5FsG6w/6cSs5ednU2q0
+	 wCz8uT2uxBJui9wWJaPsrDYl2UkyO7t54qI/F7gq2Ik/SbPOKdq9KCtangj9ykAJ24+7P
+	 S4BOQEce4i6hnuiqQijejRlB+Tgq+GQePXFUg2nE55Tgyiml2LOuW7aAvBYBYbgk1fQgV
+	 BTMXlRsFwVJEu4GK8yYGrJSYsnlGu2Ar4+ePLyMhOb43VQ7YNqJDGNlmlTqjpZqY/5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KJHg1EX9;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oTOK0tjL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A8F1606A331
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C42606A327
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KJHg1EX9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53D0A1F00A10;
-	Thu, 10 Dec 2026 22:42:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oTOK0tjL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8195B1F0092B;
+	Thu, 10 Dec 2026 22:42:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942530;
-	bh=udh8foBYCw3rltey/RNu3xnxxLPIaXPb3V8pFddGWyE=;
+	d=linux-foundation.org; s=korg; t=1796942531;
+	bh=yC8oLY82V1InHBq2jkBuVhLhZVuBPvk4QlP3XqKlQDI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=KJHg1EX9cEYvyiO7Qziydx0+LnxZnHKpP3jtAi6i0GSSe9hoE4OgHZmbYsqeza/sX
-	 GX/rdlZspACm5lP3GKuKWvR81blFLSF9BUztp5NkkwbV5Ay8QgCuET+/qm19/lEPMR
-	 uo5kmMyNjXXW7kS4eTL41BAzodsGVuhkIp+vBz0Q=
-Date: Thu, 10 Dec 2026 14:42:09 -0800
+	b=oTOK0tjLv/bklpTo58U79Zn3Fv48vadNSvQf4C5olbLIPMH1NDiXxsGC8v6qJzuHO
+	 LQtlW76Q/9q+Zp18agh5F/dx1RqNUU4rnYpk7EQtfDm0/II5E+LZlvu+1C2yxunIoP
+	 1jyEjHGOpJKKJS1e738uyxBeFeUn2+KsM7ORGbpo=
+Date: Thu, 10 Dec 2026 14:42:11 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vbabka@kernel.org,usama.arif@linux.dev,usama.anjum@arm.com,surenb@google.com,
 	sfr@canb.auug.org.au,ryan.roberts@arm.com,rppt@kernel.org,pfalcato@suse.de,
@@ -50,10 +50,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	apopple@nvidia.com,aarcange@redhat.com,tz2294@columbia.edu,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117-uffd-state-fixes-v3-6-b617009d1a4a@columbia.edu>
-References: <20261117-uffd-state-fixes-v3-6-b617009d1a4a@columbia.edu>
-Subject: [merged mm-stable] mm-huge_memory-build-the-moved-huge-zero-pmd-from-the-destination-vma.patch removed from -mm tree
-Message-Id: <20261210224210.53D0A1F00A10@smtp.kernel.org>
+In-Reply-To: <20261117-uffd-state-fixes-v3-7-b617009d1a4a@columbia.edu>
+References: <20261117-uffd-state-fixes-v3-7-b617009d1a4a@columbia.edu>
+Subject: [merged mm-stable] mm-mremap-resolve-uffd-state-when-the-context-is-dropped-not-during-the-move.patch removed from -mm tree
+Message-Id: <20261210224211.8195B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -65,42 +65,48 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/huge_memory: build the moved huge zero PMD from the destination VMA
+     Subject: mm/mremap: resolve uffd state when the context is dropped, not during the move
 has been removed from the -mm tree.  Its filename was
-     mm-huge_memory-build-the-moved-huge-zero-pmd-from-the-destination-vma.patch
+     mm-mremap-resolve-uffd-state-when-the-context-is-dropped-not-during-the-move.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Tal Zussman <tz2294@columbia.edu>
-Subject: mm/huge_memory: build the moved huge zero PMD from the destination VMA
-Date: Tue, 17 Nov 2026 23:28:46 -0500
+Subject: mm/mremap: resolve uffd state when the context is dropped, not during the move
+Date: Tue, 17 Nov 2026 23:28:47 -0500
 
-move_pages_huge_pmd() builds the destination PMD for the huge zero page
-by copying the source PMD and clearing its uffd bit, so the destination
-keeps the protection of the source.
+Without UFFD_FEATURE_EVENT_REMAP, the new VMA of an mremap() is not
+registered with userfaultfd, so the uffd state of its entries is cleared
+while they are moved. If the move fails halfway, the entries are moved
+back into the old VMA, which is still registered, without their uffd
+state. Writes and accesses to them are then no longer reported.
 
-A source VMA registered for RWP can map the huge zero page with a
-PAGE_NONE PMD, and UFFDIO_MOVE does not check how the source is
-registered. The destination then gets a PAGE_NONE PMD without the uffd
-bit, although nothing asked for that in the destination VMA.
+To fix it, leave the entries alone during the move and clear the uffd
+state of the new VMA in mremap_userfaultfd_prep(), right before dropping
+the context, like unregistering does. This walks the page tables of the
+new VMA a second time.
 
-The next access fixes it up through the NUMA hinting fault path. Until
-then, the first access to the destination takes a spurious fault and GUP
-has to take the fault path. The impact on userspace is small.
+This is done with userfaultfd_clear_ptes(), which also makes the PTEs
+writable again where that is safe. That removes a spurious write fault
+per protected page on private anonymous memory, but adds spurious write
+faults on shmem and hugetlb, as change_protection() makes writable pages
+that were never protected read-only. UFFDIO_UNREGISTER and
+UFFDIO_WRITEPROTECT already behave this way. This will be fixed in
+change_protection() separately.
 
-The moved entry must have the protection of the destination VMA. To fix
-it, build the entry from the vm_page_prot of the destination VMA, as
-move_zeropage_pte() does for the small zero page, and keep marking it
-soft-dirty. A destination VMA registered for RWP still gets its PMD
-re-armed afterwards.
+The entries no longer need per-entry handling during the move, so drop
+uffd_supports_page_table_move() and clear_uffd_wp_pmd(). Whole page
+tables of these VMAs can be moved again.
 
-Link: https://patch.msgid.link/20261117-uffd-state-fixes-v3-6-b617009d1a4a@columbia.edu
+Link: https://patch.msgid.link/20261117-uffd-state-fixes-v3-7-b617009d1a4a@columbia.edu
+Fixes: 0cef0bb836e3 ("mm: clear uffd-wp PTE/PMD state on mremap()")
 Fixes: 763f43865fc4 ("mm: preserve RWP marker across PTE rewrites")
 Signed-off-by: Tal Zussman <tz2294@columbia.edu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
@@ -111,7 +117,6 @@ Cc: Andrea Arcangeli <aarcange@redhat.com>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Balbir Singh <balbirs@nvidia.com>
 Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Jann Horn <jannh@google.com>
 Cc: Pedro Falcato <pfalcato@suse.de>
@@ -139,24 +144,189 @@ Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Mikołaj Lenczewski <miko.lenczewski@arm.com>
 Cc: Breno Leitao <leitao@debian.org>
 
- mm/huge_memory.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ mm/huge_memory.c |   25 ------------------------
+ mm/hugetlb.c     |   27 --------------------------
+ mm/mremap.c      |   46 ---------------------------------------------
+ mm/userfaultfd.c |    1 
+ 4 files changed, 3 insertions(+), 96 deletions(-)
 
---- a/mm/huge_memory.c~mm-huge_memory-build-the-moved-huge-zero-pmd-from-the-destination-vma
+--- a/mm/huge_memory.c~mm-mremap-resolve-uffd-state-when-the-context-is-dropped-not-during-the-move
 +++ a/mm/huge_memory.c
-@@ -3015,9 +3015,9 @@ int move_pages_huge_pmd(struct mm_struct
- 		/* Follow mremap() behavior and treat the entry dirty after the move */
- 		_dst_pmd = pmd_mkwrite(pmd_mkdirty(_dst_pmd), dst_vma);
- 	} else {
--		src_pmdval = pmdp_huge_clear_flush(src_vma, src_addr, src_pmd);
--		_dst_pmd = move_soft_dirty_pmd(src_pmdval);
--		_dst_pmd = clear_uffd_wp_pmd(_dst_pmd);
-+		pmdp_huge_clear_flush(src_vma, src_addr, src_pmd);
-+		_dst_pmd = folio_mk_pmd(huge_zero_folio, dst_vma->vm_page_prot);
-+		_dst_pmd = move_soft_dirty_pmd(pmd_mkspecial(_dst_pmd));
+@@ -2650,18 +2650,6 @@ static pmd_t move_soft_dirty_pmd(pmd_t p
+ 	return pmd;
+ }
+ 
+-static pmd_t clear_uffd_wp_pmd(pmd_t pmd)
+-{
+-	if (pmd_none(pmd))
+-		return pmd;
+-	if (pmd_present(pmd))
+-		pmd = pmd_clear_uffd(pmd);
+-	else
+-		pmd = pmd_swp_clear_uffd(pmd);
+-
+-	return pmd;
+-}
+-
+ bool move_huge_pmd(struct vm_area_struct *vma, unsigned long old_addr,
+ 		  unsigned long new_addr, pmd_t *old_pmd, pmd_t *new_pmd)
+ {
+@@ -2697,19 +2685,6 @@ bool move_huge_pmd(struct vm_area_struct
+ 			pgtable_trans_huge_deposit(mm, new_pmd, pgtable);
+ 		}
+ 		pmd = move_soft_dirty_pmd(pmd);
+-		if (vma_has_uffd_without_event_remap(vma)) {
+-			/*
+-			 * See __copy_present_ptes(): normalise the RWP marker
+-			 * so the destination starts accessible instead of
+-			 * taking a numa-hinting fault on first access. Only the
+-			 * marker (protnone + uffd) needs it; leave other present
+-			 * PMDs in the VMA untouched.
+-			 */
+-			if (pmd_present(pmd) && userfaultfd_rwp(vma) &&
+-			    pmd_uffd(pmd))
+-				pmd = pmd_modify(pmd, vma->vm_page_prot);
+-			pmd = clear_uffd_wp_pmd(pmd);
+-		}
+ 		set_pmd_at(mm, new_addr, new_pmd, pmd);
+ 		if (force_flush)
+ 			flush_pmd_tlb_range(vma, old_addr, old_addr + PMD_SIZE);
+--- a/mm/hugetlb.c~mm-mremap-resolve-uffd-state-when-the-context-is-dropped-not-during-the-move
++++ a/mm/hugetlb.c
+@@ -5207,7 +5207,6 @@ static void move_huge_pte(struct vm_area
+ 			  unsigned long new_addr, pte_t *src_pte, pte_t *dst_pte,
+ 			  unsigned long sz)
+ {
+-	bool need_clear_uffd_wp = vma_has_uffd_without_event_remap(vma);
+ 	struct hstate *h = hstate_vma(vma);
+ 	struct mm_struct *mm = vma->vm_mm;
+ 	spinlock_t *src_ptl, *dst_ptl;
+@@ -5218,31 +5217,7 @@ static void move_huge_pte(struct vm_area
+ 	double_pt_lock(dst_ptl, src_ptl);
+ 
+ 	pte = huge_ptep_get_and_clear(mm, old_addr, src_pte, sz);
+-
+-	if (need_clear_uffd_wp && pte_is_uffd_wp_marker(pte)) {
+-		huge_pte_clear(mm, new_addr, dst_pte, sz);
+-	} else {
+-		if (need_clear_uffd_wp) {
+-			if (pte_present(pte)) {
+-				/*
+-				 * See __copy_present_ptes(): normalise the RWP
+-				 * marker so the destination starts accessible
+-				 * instead of taking a numa-hinting fault on
+-				 * first access. Only the marker (protnone + uffd)
+-				 * needs it; leave other present PTEs untouched.
+-				 */
+-				if (userfaultfd_rwp(vma) && huge_pte_uffd(pte)) {
+-					pte = huge_pte_modify(pte, vma->vm_page_prot);
+-					pte = arch_make_huge_pte(pte, huge_page_shift(h),
+-								 vma->vm_flags);
+-				}
+-				pte = huge_pte_clear_uffd(pte);
+-			} else {
+-				pte = pte_swp_clear_uffd(pte);
+-			}
+-		}
+-		set_huge_pte_at(mm, new_addr, dst_pte, pte, sz);
+-	}
++	set_huge_pte_at(mm, new_addr, dst_pte, pte, sz);
+ 
+ 	double_pt_unlock(dst_ptl, src_ptl);
+ }
+--- a/mm/mremap.c~mm-mremap-resolve-uffd-state-when-the-context-is-dropped-not-during-the-move
++++ a/mm/mremap.c
+@@ -198,7 +198,6 @@ static int move_ptes(struct pagetable_mo
+ 		unsigned long extent, pmd_t *old_pmd, pmd_t *new_pmd)
+ {
+ 	struct vm_area_struct *vma = pmc->old;
+-	bool need_clear_uffd_wp = vma_has_uffd_without_event_remap(vma);
+ 	struct mm_struct *mm = vma->vm_mm;
+ 	pte_t *old_ptep, *new_ptep;
+ 	pte_t old_pte, pte;
+@@ -290,27 +289,7 @@ static int move_ptes(struct pagetable_mo
+ 		pte = get_and_clear_ptes(mm, old_addr, old_ptep, nr_ptes);
+ 		pte = move_pte(pte, old_addr, new_addr);
+ 		pte = move_soft_dirty_pte(pte);
+-
+-		if (need_clear_uffd_wp && pte_is_uffd_wp_marker(pte))
+-			pte_clear(mm, new_addr, new_ptep);
+-		else {
+-			if (need_clear_uffd_wp) {
+-				if (pte_present(pte)) {
+-					/*
+-					 * See __copy_present_ptes(): normalise
+-					 * RWP PTEs so the destination starts
+-					 * accessible instead of taking a
+-					 * numa-hinting fault on first access.
+-					 */
+-					if (userfaultfd_rwp(vma) && pte_uffd(pte))
+-						pte = pte_modify(pte, vma->vm_page_prot);
+-					pte = pte_clear_uffd(pte);
+-				} else {
+-					pte = pte_swp_clear_uffd(pte);
+-				}
+-			}
+-			set_ptes(mm, new_addr, new_ptep, pte, nr_ptes);
+-		}
++		set_ptes(mm, new_addr, new_ptep, pte, nr_ptes);
  	}
  
- 	/* Re-arm RWP on the moved PMD if dst_vma is RWP-registered. */
+ 	lazy_mmu_mode_disable();
+@@ -334,25 +313,6 @@ static inline bool arch_supports_page_ta
+ }
+ #endif
+ 
+-static inline bool uffd_supports_page_table_move(struct pagetable_move_control *pmc)
+-{
+-	/*
+-	 * If we are moving a VMA that has uffd-wp registered but with
+-	 * remap events disabled (new VMA will not be registered with uffd), we
+-	 * need to ensure that the uffd-wp state is cleared from all pgtables.
+-	 * This means recursing into lower page tables in move_page_tables().
+-	 *
+-	 * We might get called with VMAs reversed when recovering from a
+-	 * failed page table move. In that case, the
+-	 * "old"-but-actually-"originally new" VMA during recovery will not have
+-	 * a uffd context. Recursing into lower page tables during the original
+-	 * move but not during the recovery move will cause trouble, because we
+-	 * run into already-existing page tables. So check both VMAs.
+-	 */
+-	return !vma_has_uffd_without_event_remap(pmc->old) &&
+-	       !vma_has_uffd_without_event_remap(pmc->new);
+-}
+-
+ #ifdef CONFIG_HAVE_MOVE_PMD
+ static bool move_normal_pmd(struct pagetable_move_control *pmc,
+ 			pmd_t *old_pmd, pmd_t *new_pmd)
+@@ -365,8 +325,6 @@ static bool move_normal_pmd(struct paget
+ 
+ 	if (!arch_supports_page_table_move())
+ 		return false;
+-	if (!uffd_supports_page_table_move(pmc))
+-		return false;
+ 	/*
+ 	 * The destination pmd shouldn't be established, free_pgtables()
+ 	 * should have released it.
+@@ -434,8 +392,6 @@ static bool move_normal_pud(struct paget
+ 
+ 	if (!arch_supports_page_table_move())
+ 		return false;
+-	if (!uffd_supports_page_table_move(pmc))
+-		return false;
+ 	/*
+ 	 * The destination pud shouldn't be established, free_pgtables()
+ 	 * should have released it.
+--- a/mm/userfaultfd.c~mm-mremap-resolve-uffd-state-when-the-context-is-dropped-not-during-the-move
++++ a/mm/userfaultfd.c
+@@ -3172,6 +3172,7 @@ void mremap_userfaultfd_prep(struct vm_a
+ 		up_write(&ctx->map_changing_lock);
+ 	} else {
+ 		/* Drop uffd context if remap feature not enabled */
++		userfaultfd_clear_ptes(vma, vma->vm_start, vma->vm_end);
+ 		userfaultfd_reset_ctx(vma);
+ 	}
+ }
 _
 
 Patches currently in -mm which might be from tz2294@columbia.edu are
