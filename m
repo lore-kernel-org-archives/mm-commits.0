@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946279;
-	b=lPLCvGQosQrviYWkBraNDV+JlJAzFDr5FqtzaWiI+CSTC8O357ODKKCToXfeSMg6ZEz7
-	 +u9pDfE+LNFG9DA724LFyiucLEr9cwG7wfrFOPk14KYVk+j/QI9uyHHWiR+6ElQ9OzLoU
-	 lC2pLJGhKPdhXyr76j4m/24wyOkizY8baCi5nojGQoNzVsqlndQDapZbDwa+QDv9H6N3g
-	 pRb+HVI6xBQGsQhEz8+3BvQHaJPP6Zrjx6PixS8wsnjxMaUJvy2SttgpQrp5WyWCi07go
-	 k5Hz1vgPSd7YNjesspEwKJOca7GizHdKHHt4nG/EeWLOip+o1yHscPmw0YlNb/v2DKQ==
+	t=1796946280;
+	b=UbccMQIdSzML0tigEodTT7b7qa5ARmD4DK18SZ7n08eAtYJ0hsEVN8xP1eugzV0RyFQ7
+	 OsTb9uT97mUEqxfyKiyczT/IEPq9WmdxYEjBiSyiXEIGbbHVd8VpaEnmjKXESJsQxh/3P
+	 9ww4rH3aqFODGDn/DMjNkOXRHTR/p/9MJzVhP+1r9bnG8mtHSxMa2q4ZIZFjDWnkbt32n
+	 GB2YxoFRfsa3sxe0Kw7SmyFA1ZODmnpHRovrROxxabgs9+cJvDtS134pcNzmhca/gyZyN
+	 J+mxbKaOxw0bd0H+4mn5o2ZoAtouhq2DW9lQJRCkMuuFF/RAYK5zQrOvfBa0k1mIGhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946280;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=QwBq7BP9rpDv21ldU1Rf9bu000ArwO1ZruFGegvHDEw=;
-	b=CilCvNQbaijs+rOAvZvYvI9tdx68tmM+SUf/7nrpKCnC1P9DvtYfCBRifvvmpZCXiMvF
-	 36QrGnOoJLquM0vYSFH+ZBI2Sn7owmPjvN5+7umQC0tNrkqcifh2pvHT8ti5geRSSVf2a
-	 O82fbQpjvVHI3Pw4tEp7w7HI2N0fhf1SlzUZSQu3sWmtCR5RL5w1udIxz5Q+/HAlK3ekw
-	 +k8KhwbEsMZSoAfgOevMyNYB/U+GZEvKP/3oYKxZOXjVClqKMMla3a6rw9UnI9iJke8HM
-	 R7hn7cB54Zn5Bgg8ejl2/VqHWRK1VM+2/CHTLFWf6T+VDbY00nnmRT6vOqeUzTBOLsg==
+	bh=EFY5U2kcXBv9DeasibGSn5E3CKyXwDv+0MzA/sqY0+Y=;
+	b=tylLi8J69t5fLeGbIlFSxN7lIt7bxECWlHD5t06riTzwolQ+kyTM0b/NnMpMMCpozoGl
+	 GfQnp/mZhImzFoeol5wCpB0fV+ej+Up8CV2+SmaxMFQohp26IfEv9e9gA8EHnRq7+rX3e
+	 zSW473BQRrOh1gkz9MchsdLbsFsPn0wLQEfcJRfLTlmu3TuFkeJQpy2ZtchQ9upaOt74v
+	 uLvFsCtKwUkWRWO6aaSZJSICDkZh4COCxF/L/0wguDSZ1OXGnUEPC0QNC/upeV4LPqTXL
+	 PmISLxegW/yEeolNfXBNXy92wobyifU9V6APTC9IcKdGV/hbzaeuF09HgT+7fqOly5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=S1FuRpA5;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y3BUMxAb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BC4606A325
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD5B3606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=S1FuRpA5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E7AA1F0092B;
-	Thu, 10 Dec 2026 23:44:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y3BUMxAb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6D051F0092B;
+	Thu, 10 Dec 2026 23:44:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946279;
-	bh=QwBq7BP9rpDv21ldU1Rf9bu000ArwO1ZruFGegvHDEw=;
+	d=linux-foundation.org; s=korg; t=1796946280;
+	bh=EFY5U2kcXBv9DeasibGSn5E3CKyXwDv+0MzA/sqY0+Y=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=S1FuRpA5f4rT+nJs6aadtllI8SEwOS++4Ue9J2w0LRZRkL0LbkkhDEw6Lv115WiVa
-	 +jpBZs0+sxxd9hOWprTQdRVjHtA6Xn3Ntp9ZImFazRyatM19bpaHkBtTL5X3IZ4uRZ
-	 IyL7vaaM0TrfADrwf+wiOjZH8O07GJx1SwUUkCEY=
-Date: Thu, 10 Dec 2026 15:44:39 -0800
-To: mm-commits@vger.kernel.org,void@manifault.com,vbabka@kernel.org,
-	tj@kernel.org,roman.gushchin@linux.dev,muchun.song@linux.dev,
-	mhocko@kernel.org,hannes@cmpxchg.org,dennis@kernel.org,cl@gentwo.org,
-	ast@kernel.org,shakeel.butt@linux.dev,akpm@linux-foundation.org
+	b=Y3BUMxAbNgGOJHsaGXOeZWadli5hI2uAVLb3BjWJVi3877kiQno+emesDsC0NnHQB
+	 /7AIWT96P/Egjn9cEAiILSr/2mr0zXLYE3mgf6NBrIq1FXNe/NnKCQk07phTiEZGoY
+	 l1Sr3SILXbVlXa0zi2kaRn8nhYjHhXsUG1FmqRls=
+Date: Thu, 10 Dec 2026 15:44:40 -0800
+To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
+	jlbec@evilplan.org,hch@lst.de,heming.zhao@suse.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261204224016.325944-3-shakeel.butt@linux.dev>
-References: <20261204224016.325944-3-shakeel.butt@linux.dev>
-Subject: [merged mm-nonmm-stable] percpu_ref-defer-the-release-function-when-the-last-put-is-in-nmi.patch removed from -mm tree
-Message-Id: <20261210234439.7E7AA1F0092B@smtp.kernel.org>
+In-Reply-To: <20261205143959.704982-2-joseph.qi@linux.alibaba.com>
+References: <20261205143959.704982-2-joseph.qi@linux.alibaba.com>
+Subject: [merged mm-nonmm-stable] ocfs2-add-new-ocfs2_map_blocks-to-introduce-iomap-feature.patch removed from -mm tree
+Message-Id: <20261210234440.A6D051F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,262 +55,355 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: percpu_ref: defer the release function when the last put is in NMI
+     Subject: ocfs2: add new ocfs2_map_blocks() to introduce iomap feature
 has been removed from the -mm tree.  Its filename was
-     percpu_ref-defer-the-release-function-when-the-last-put-is-in-nmi.patch
+     ocfs2-add-new-ocfs2_map_blocks-to-introduce-iomap-feature.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Shakeel Butt <shakeel.butt@linux.dev>
-Subject: percpu_ref: defer the release function when the last put is in NMI
-Date: Fri, 04 Dec 2026 14:40:16 -0800
+From: Heming Zhao <heming.zhao@suse.com>
+Subject: ocfs2: add new ocfs2_map_blocks() to introduce iomap feature
+Date: Sat, 05 Dec 2026 22:39:50 +0800
 
-The last put can happen in NMI, but release functions are not NMI safe. 
-css_release() calls queue_work().  obj_cgroup_release() takes a spinlock
-and frees memory.  If the NMI interrupted a holder of one of those locks
-on the same CPU, it deadlocks.
+Patch series "migrate ocfs2 DIO from buffer_head to iomap", v18.
 
-This can happen on any architecture, for example:
+This patch set migrates ocfs2 Direct I/O (DIO) from the legacy buffer_head
+path to iomap, so ocfs2 stops being a user of __blockdev_direct_IO() and
+LEGACY_DIRECT_IO can be dropped.
 
-- A BPF tracing program in NMI drops the last reference to a removed
-  cgroup with bpf_cgroup_release().
-- free_pages_nolock() or kfree_nolock() in NMI drops the last reference
-  to the objcg of an offline memcg.
-- refill_stock() in NMI evicts a memcg stock slot that holds the last
-  reference to an offline memcg. drain_all_stock() can leave such slots
-  behind. This one doesn't happen on PREEMPT_RT, where the stocks are
-  not used in NMI.
+Reads are served by ocfs2_iomap_begin() over ocfs2_map_blocks().  Writes
+get a mapping of as many clusters as one struct iomap can describe,
+allocate their whole contiguous range with a single ocfs2_add_inode_data()
+call, and convert the unwritten extents at completion.  The kiocb is the
+identity of the I/O across ->iomap_begin() and ->end_io(), so the unwritten
+records and the append-DIO orphan entry belong to a specific write instead
+of to a buffer_head.
 
-When the count drops to zero in NMI, add the ref to a per-CPU list and
-call its release function from irq_work.  The count is zero, so nobody can
-take a new reference in the meantime.  Puts outside NMI don't change, and
-the new check only runs when the count reaches zero.
+The overall design is as in v17:
 
-The list node shares memory with ->rcu, so struct percpu_ref_data does not
-grow.  This is safe because ->rcu is only used while switching to atomic
-mode, and the switch holds a reference while it uses ->rcu.
+patch 6/10 reworks the write context, the folio preparation and the
+unwritten extent tracking for multi-cluster mappings.  Unwritten extents
+become a range with an owner instead of one entry per cluster carrying a
+physical address; the physical cluster is looked up at conversion time
+with ocfs2_get_clusters_uncached().  The buffer_head path is ported onto
+this and still maps one cluster per call, so behaviour is unchanged.
 
-A user that can drop its last reference in NMI must wait for the release
-function before it frees, reinitializes or resurrects the ref.  The
-kernel-doc now says so.  css and objcg refs already work this way.
+patch 7/10 switches the write path to iomap.
+ocfs2_dio_wr_map_blocks() replaces ocfs2_dio_wr_get_block() and hands out
+a mapping of as many clusters as one struct iomap can describe, up to
+16MB, stopped at the first cluster of a different kind.  Completion
+converts the recorded ranges and updates i_size.  The orphan add and
+remove and the EOF gap zeroing move to ocfs2_file_write_iter(), where
+inode_lock() serializes the writers and IOMAP_DIO_FORCE_WAIT makes an
+extending write complete before the function returns.  The kiocb passed in
+iomap_iter.private is the identity of the I/O, so the unwritten records
+belong to a specific write.  ocfs2 no longer needs LEGACY_DIRECT_IO.
 
-Backport note: this adds a call to irq_work_queue().  SLUB selects
-IRQ_WORK since commit af92793e52c3 ("slab: Introduce kmalloc_nolock() and
-kfree_nolock().").  Older kernels can be built without IRQ_WORK, so
-backports may need to enable it.
+The mapping waits for unwritten records belonging to another dio before it
+takes the re-write fast path, and the unwritten check distinguishes its own
+records from a foreign one.  Those two arrive together: a completion that
+fails part way has already converted clusters and dropped the locks but
+still owns the records and is about to write the zeroed head/tail buffers
+over them, so the fast path must not hand them out first.
 
-Link: https://patch.msgid.link/20261204224016.325944-3-shakeel.butt@linux.dev
-Fixes: fda01efc6160 ("bpf: Enable cgroups to be used as kptrs")
-Fixes: e8d78dbd0199 ("mm, bpf: Use memcg in try_alloc_pages().")
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Every path that falls back to generic_perform_write() upgrades the rw lock
+to EX, including the -ENOTBLK / zero-length bounce inside the direct
+branch.  Under coherency=buffered a PR lock lets another node write the
+same range directly while this node does a read-modify-write in the page
+cache.  The upgrade releases PR and takes EX as two requests, because a
+single upgrade can deadlock in the cluster lock manager when two nodes
+upgrade at once; the inode is re-prepared after the drop.
+
+patch 8/10 keeps sub-page O_DIRECT overwrites of already-written blocks
+direct.  v12.1 demoted every non-page-aligned write when
+i_blocksize(inode) < PAGE_SIZE, which on 16K and 64K page kernels is every
+ocfs2 volume, so all sub-page overwrites took an exclusive rw lock and
+failed IOCB_NOWAIT.  Probe the partial blocks at both ends with a
+no-create lookup and demote only for a hole, an unwritten extent, or an
+extending write.  The probe runs after generic_write_checks() has resolved
+O_APPEND and clamped the length and ocfs2_prepare_inode_for_write() has
+refreshed the inode.
+
+patch 9/10 writes the zeroed head/tail buffers out at mapping time.  They
+can be wholly beyond i_size until completion, and
+__block_write_full_folio() clears their dirty bit without submitting them,
+so the zeroes never reach the disk and the converted cluster exposes stale
+blocks.  Submit every buffer first and wait in a second pass, so a cluster
+spanning many folios does not cost one round trip per folio.
+
+patch 10/10 makes buffered writes wait for in-flight direct writes before
+deferring zeroing and unwritten conversion to them.  A dio that fails or
+ends short leaves the cluster unwritten while the buffered data sits in a
+dirty folio, and it reads back as zeroes once that folio is evicted.
+
+Known limitations left open deliberately:
+
+ - ocfs2_page_mkwrite() still defers zeroing and unwritten conversion to an
+   in-flight dio without waiting for it.  A plain wait cannot be added
+   there: it holds the inode cluster lock and ip_alloc_sem that
+   ocfs2_dio_end_io_write() needs to convert, so waiting would deadlock
+   against any in-flight dio's completion, and it holds no i_rwsem, so the
+   unwritten set can grow while waiting.  It is also reachable through
+   get_user_pages() from bio_iov_iter_get_pages() when a direct read's
+   destination buffer is an mmap of the same file.
+ - a failed extending dio still leaves its orphan entry
+   (OCFS2_DIO_ORPHANED_FL) and the clusters it allocated beyond i_size for
+   recovery.  The in-memory ownership marker is given up, so the next
+   extending write recovers the entry through ocfs2_add_inode_to_orphan(),
+   which truncates to i_size.  An unlink before that still strands the
+   inode, since ocfs2_delete_inode() refuses to wipe an inode with the flag
+   set, until an unclean recovery.
+ - a direct write into a large hole on fragmented free space still allocates
+   a per-cluster descriptor array for the whole requested span before
+   trimming it to a single extent, and re-scans the remaining clusters on
+   each shortened mapping (up to 16MB, 4096 clusters with 4K clusters).
+   This is a performance limitation, not a correctness one; see the TODO in
+   ocfs2_alloc_write_ctxt().
+
+==========
+# test report
+
+Single node, o2cb cluster stack, on next-20261202, re-run on the v18 tip
+(7742103a974f).  The v18 changes are validation-ordering, errno and minor
+cleanups; all results are identical to v17.
+
+## ocfs2 testsuite
+
+single_run-WIP.sh -d /dev/vdb (40G), mkfs -b 4k -C 16k -N 4
+--fs-features=usrquota,grpquota.
+
+79 PASSED, 3 FAILED, total runtime 5936 seconds.  Two failures are
+buildkernel data=writeback and data=ordered, both failing in 0-1 seconds
+on a missing buildkernel log file, unrelated to the filesystem, as in the
+pre-series baseline.  The third, xattr_test, fails identically on the base
+kernel with this series removed (flistxattr ERANGE in the -b 512 -C 4096
+case), so it is not introduced by this series.
+
+## xfstests
+
+./check -E ocfs2.exclude <90 generic DIO tests>
+mkfs -b 4k -C 16k -N 4 --fs-features=usrquota,grpquota
+
+52 pass, 10 fail, 28 not run, about 3160 seconds.  Per-test verdicts
+identical to the pre-conversion baseline.  Failures: generic/091
+generic/094 generic/219 generic/263 generic/326 generic/328 generic/521
+generic/587 generic/617 generic/733 - all pre-existing.
+
+Also run on a 1M cluster volume, so clustersize > PAGE_SIZE and the
+head/tail folio paths actually execute: sub-cluster O_DIRECT zeroing reads
+back from disk correctly, and four concurrent O_DIRECT writers over a
+shared region complete without corruption.  A sub-page test on a 1K block
+volume confirms written-block sub-page O_DIRECT overwrites stay direct and
+a demoted IOCB_NOWAIT write returns -EAGAIN without touching mtime.
+
+No WARNING, BUG or hung task in any run.  One lockdep report is seen during
+generic/113, a mmap_lock -> ocfs2 inode cluster lock chain via
+ocfs2_mmap_prepare()/ocfs2_fiemap(); it does not fail the test and is in
+code this series does not change.
+
+Nico Schmidt also ran v14 on a two-node dm-multipath iSCSI SAN (mixed old
+and new DIO kernels): single-node fio/qemu-io O_DIRECT, two-node concurrent
+writes with crc32c cross-verification, and a SysRq-b crash/recovery test
+all passed with no data errors.
+
+=============
+patchset history
+
+v1 patch set:
+https://lore.kernel.org/ocfs2-devel/20260724052559.15409-1-heming.zhao@suse.com/
+v2 patch set:
+https://lore.kernel.org/ocfs2-devel/20260727061802.18485-1-heming.zhao@suse.com/
+v3 patch set:
+https://lore.kernel.org/ocfs2-devel/20261018143319.22329-1-heming.zhao@suse.com/
+v4 patch set:
+https://lore.kernel.org/ocfs2-devel/20261103135605.22943-1-heming.zhao@suse.com/
+v5 patch set:
+https://lore.kernel.org/ocfs2-devel/20261105071930.16399-1-heming.zhao@suse.com/
+v6 patch set:
+https://lore.kernel.org/ocfs2-devel/20261115154013.9379-1-heming.zhao@suse.com/
+v7 patch set:
+https://lore.kernel.org/ocfs2-devel/20261118002050.9019-1-heming.zhao@suse.com/
+v8 patch set:
+https://lore.kernel.org/ocfs2-devel/20261119064029.11910-1-heming.zhao@suse.com/
+v9 patch set:
+https://lore.kernel.org/ocfs2-devel/20261120060014.12087-1-heming.zhao@suse.com/
+v10 patch set:
+https://lore.kernel.org/ocfs2-devel/20261124045501.10281-1-heming.zhao@suse.com/
+v11 patch set:
+https://lore.kernel.org/ocfs2-devel/20261124152623.7838-1-heming.zhao@suse.com/
+v12 patch set:
+https://lore.kernel.org/ocfs2-devel/20261125154626.22335-1-heming.zhao@suse.com/
+v12.1 patch set:
+https://lore.kernel.org/ocfs2-devel/20261127033313.9169-1-heming.zhao@suse.com/
+v13 patch set:
+https://lore.kernel.org/ocfs2-devel/20261130100203.383093-1-joseph.qi@linux.alibaba.com/
+v14 patch set:
+https://lore.kernel.org/ocfs2-devel/20261201100724.2909559-1-joseph.qi@linux.alibaba.com/
+v15 patch set:
+https://lore.kernel.org/ocfs2-devel/20261202143507.1754776-1-joseph.qi@linux.alibaba.com/
+v16 patch set:
+https://lore.kernel.org/ocfs2-devel/20261203124037.4112319-1-joseph.qi@linux.alibaba.com/
+v17 patch set:
+https://lore.kernel.org/ocfs2-devel/20261205081923.4097763-1-joseph.qi@linux.alibaba.com/
+
+
+This patch (of 10):
+
+As part of migrating OCFS2 DIO read/write code paths towards the modern
+and performant iomap framework, here introduces ocfs2_map_blocks() to
+replace the legacy, high-overhead buffer_head based block mapping
+routines.
+
+In addition, OCFS2_MAP_* flags are defined to bridge OCFS2 internal block
+mapping flags with the iomap API requirements.
+
+Subsequent iomap integration patches will build on this core block mapping
+routine. The implementation draws inspiration from ext4_map_blocks().
+
+Link: https://lore.kernel.org/20261205143959.704982-1-joseph.qi@linux.alibaba.com
+Link: https://patch.msgid.link/20261205143959.704982-2-joseph.qi@linux.alibaba.com
+Signed-off-by: Heming Zhao <heming.zhao@suse.com>
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Dennis Zhou <dennis@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: David Vernet <void@manifault.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
 
- include/linux/percpu-refcount.h |   36 ++++++++++++++++--
- lib/percpu-refcount.c           |   59 +++++++++++++++++++++++++++---
- 2 files changed, 87 insertions(+), 8 deletions(-)
+ fs/ocfs2/aops.c  |   71 +++++++++++++++++++++++++++++++++++++++++++++
+ fs/ocfs2/aops.h  |    2 +
+ fs/ocfs2/ocfs2.h |   25 +++++++++++++++
+ 3 files changed, 97 insertions(+), 1 deletion(-)
 
---- a/include/linux/percpu-refcount.h~percpu_ref-defer-the-release-function-when-the-last-put-is-in-nmi
-+++ a/include/linux/percpu-refcount.h
-@@ -51,6 +51,7 @@
- #define _LINUX_PERCPU_REFCOUNT_H
- 
- #include <linux/atomic.h>
-+#include <linux/llist.h>
- #include <linux/percpu.h>
- #include <linux/preempt.h>
- #include <linux/rcupdate.h>
-@@ -112,7 +113,16 @@ struct percpu_ref_data {
- 	percpu_ref_func_t	*confirm_switch;
- 	bool			force_atomic:1;
- 	bool			allow_reinit:1;
--	struct rcu_head		rcu;
-+	union {
-+		/* used while switching to atomic mode */
-+		struct rcu_head		rcu;
-+		/*
-+		 * Queues the release when the last put is in NMI.  The count
-+		 * can't reach zero while ->rcu is in use, because a switch
-+		 * holds a reference until its RCU callback is done with it.
-+		 */
-+		struct llist_node	nmi_release_node;
-+	};
- 	struct percpu_ref	*ref;
- };
- 
-@@ -145,6 +155,7 @@ void percpu_ref_kill_and_confirm(struct
- void percpu_ref_resurrect(struct percpu_ref *ref);
- void percpu_ref_reinit(struct percpu_ref *ref);
- bool percpu_ref_is_zero(struct percpu_ref *ref);
-+void __percpu_ref_release_nmi(struct percpu_ref *ref);
- 
- /**
-  * percpu_ref_kill - drop the initial ref
-@@ -368,13 +379,29 @@ static inline bool percpu_ref_tryget_liv
+--- a/fs/ocfs2/aops.c~ocfs2-add-new-ocfs2_map_blocks-to-introduce-iomap-feature
++++ a/fs/ocfs2/aops.c
+@@ -126,6 +126,77 @@ static int ocfs2_lock_get_block(struct i
  	return ret;
  }
  
-+/*
-+ * Internal helper.  Call the release function of @ref, whose count just
-+ * dropped to zero.  Release functions are not written to run in NMI, so in
-+ * NMI the call is deferred to irq_work.
-+ */
-+static inline void __percpu_ref_release(struct percpu_ref *ref)
++/* ocfs2 never allocates in this function */
++int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
++		    int flags)
 +{
-+	if (unlikely(in_nmi()))
-+		__percpu_ref_release_nmi(ref);
-+	else
-+		ref->data->release(ref);
++	int err = 0;
++	unsigned int ext_flags;
++	u64 max_blocks = map->len;
++	u64 p_blkno, count, past_eof;
++	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
++	int create = flags & OCFS2_GET_BLOCKS_CREATE;
++
++	if (OCFS2_I(inode)->ip_flags & OCFS2_INODE_SYSTEM_FILE)
++		mlog(ML_NOTICE, "map_block on system inode 0x%p (%llu)\n",
++		     inode, inode->i_ino);
++
++	err = ocfs2_extent_map_get_blocks(inode, map->lblk, &p_blkno, &count,
++					  &ext_flags);
++	if (err) {
++		mlog(ML_ERROR, "get_blocks() failed, inode: 0x%p, "
++		     "block: %llu\n", inode, map->lblk);
++		goto bail;
++	}
++
++	if (max_blocks < count)
++		count = max_blocks;
++
++	map->pblk = p_blkno;
++	map->len = count;
++
++	/*
++	 * A truncate raced us and removed the cluster on a sparse file
++	 * system.  Bail with the flags clear: the read caller reports
++	 * IOMAP_HOLE, while the create caller (the direct-write re-write
++	 * probe) instead allocates the cluster, so a write is never handed
++	 * IOMAP_HOLE, which iomap_dio_iter() rejects.
++	 */
++	if (create && map->pblk == 0 && ocfs2_sparse_alloc(osb))
++		goto bail;
++
++	if (p_blkno) {
++		if (ext_flags & OCFS2_EXT_UNWRITTEN)
++			map->flags |= OCFS2_MAP_UNWRITTEN;
++		else
++			map->flags |= OCFS2_MAP_MAPPED;
++	}
++
++	if (!ocfs2_sparse_alloc(osb)) {
++		if (map->pblk == 0) {
++			err = -EIO;
++			mlog(ML_ERROR,
++			     "iblock = %llu p_blkno = %llu blkno=(%llu)\n",
++			     (unsigned long long)map->lblk,
++			     (unsigned long long)map->pblk,
++			     (unsigned long long)OCFS2_I(inode)->ip_blkno);
++			mlog(ML_ERROR, "Size %llu, clusters %u\n",
++			     (unsigned long long)i_size_read(inode),
++			     OCFS2_I(inode)->ip_clusters);
++			dump_stack();
++			goto bail;
++		}
++	}
++
++	past_eof = ocfs2_blocks_for_bytes(inode->i_sb, i_size_read(inode));
++
++	if (create && (map->lblk >= past_eof))
++		map->flags |= OCFS2_MAP_NEW;
++
++bail:
++	return err;
 +}
 +
- /**
-  * percpu_ref_put_many - decrement a percpu refcount
-  * @ref: percpu_ref to put
-  * @nr: number of references to put
-  *
-  * Decrement the refcount, and if 0, call the release function (which was passed
-- * to percpu_ref_init())
-+ * to percpu_ref_init()).  If the count drops to 0 in NMI, the release function
-+ * runs later from irq_work.  A user that can drop the last reference in NMI
-+ * must wait for its release function before it frees, reinitializes or
-+ * resurrects @ref.
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
-@@ -387,7 +414,7 @@ static inline void percpu_ref_put_many(s
- 	if (__ref_is_percpu(ref, &percpu_count))
- 		__percpu_ref_sub(ref, percpu_count, nr);
- 	else if (unlikely(atomic_long_sub_and_test(nr, &ref->data->count)))
--		ref->data->release(ref);
-+		__percpu_ref_release(ref);
+ int ocfs2_get_block(struct inode *inode, sector_t iblock,
+ 		    struct buffer_head *bh_result, int create)
+ {
+--- a/fs/ocfs2/aops.h~ocfs2-add-new-ocfs2_map_blocks-to-introduce-iomap-feature
++++ a/fs/ocfs2/aops.h
+@@ -42,6 +42,8 @@ int ocfs2_size_fits_inline_data(struct b
  
- 	rcu_read_unlock();
- }
-@@ -397,7 +424,8 @@ static inline void percpu_ref_put_many(s
-  * @ref: percpu_ref to put
-  *
-  * Decrement the refcount, and if 0, call the release function (which was passed
-- * to percpu_ref_init())
-+ * to percpu_ref_init()).  If the count drops to 0 in NMI, the release function
-+ * runs later from irq_work, see percpu_ref_put_many().
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
---- a/lib/percpu-refcount.c~percpu_ref-defer-the-release-function-when-the-last-put-is-in-nmi
-+++ a/lib/percpu-refcount.c
-@@ -3,6 +3,7 @@
+ int ocfs2_get_block(struct inode *inode, sector_t iblock,
+ 		    struct buffer_head *bh_result, int create);
++int ocfs2_map_blocks(struct inode *inode, struct ocfs2_map_block *map,
++		    int flags);
+ /* all ocfs2_dio_end_io()'s fault */
+ #define ocfs2_iocb_is_rw_locked(iocb) \
+ 	test_bit(0, (unsigned long *)&iocb->private)
+--- a/fs/ocfs2/ocfs2.h~ocfs2-add-new-ocfs2_map_blocks-to-introduce-iomap-feature
++++ a/fs/ocfs2/ocfs2.h
+@@ -515,7 +515,30 @@ struct ocfs2_super
+ 	struct ocfs2_filecheck_sysfs_entry osb_fc_ent;
+ };
  
- #include <linux/cache.h>
- #include <linux/hash.h>
-+#include <linux/irq_work.h>
- #include <linux/kernel.h>
- #include <linux/sched.h>
- #include <linux/wait.h>
-@@ -91,7 +92,8 @@ static unsigned long __percpu *percpu_co
-  * to 0.  See the definitions of PERCPU_REF_INIT_* flags for flag behaviors.
-  *
-  * Note that @release must not sleep - it may potentially be called from RCU
-- * callback context by percpu_ref_kill().
-+ * callback context by percpu_ref_kill(), or from irq_work if the last
-+ * reference is dropped in NMI.
-  */
- int percpu_ref_init(struct percpu_ref *ref, percpu_ref_func_t *release,
- 		    unsigned int flags, gfp_t gfp)
-@@ -445,7 +447,9 @@ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_co
-  * percpu_ref_is_zero - test whether a percpu refcount reached zero
-  * @ref: percpu_ref to test
-  *
-- * Returns %true if @ref reached zero.
-+ * Returns %true if @ref reached zero.  If the last reference was dropped in NMI,
-+ * this can return %true before the release function has run, see
-+ * percpu_ref_put_many().
-  *
-  * This function is safe to call as long as @ref is between init and exit.
-  */
-@@ -476,7 +480,9 @@ EXPORT_SYMBOL_GPL(percpu_ref_is_zero);
-  *
-  * Re-initialize @ref so that it's in the same state as when it finished
-  * percpu_ref_init() ignoring %PERCPU_REF_INIT_DEAD.  @ref must have been
-- * initialized successfully and reached 0 but not exited.
-+ * initialized successfully and reached 0 but not exited.  If the last
-+ * reference can be dropped in NMI, the release function must also have run,
-+ * see percpu_ref_put_many().
-  *
-  * Note that percpu_ref_tryget[_live]() are safe to perform on @ref while
-  * this function is in progress.
-@@ -498,7 +504,8 @@ EXPORT_SYMBOL_GPL(percpu_ref_reinit);
-  *
-  * If @ref->release() frees @ref then the caller is responsible for
-  * guaranteeing that @ref->release() does not get called while this
-- * function is in progress.
-+ * function is in progress.  That includes a release that
-+ * percpu_ref_put_many() deferred from NMI.
-  *
-  * Note that percpu_ref_tryget[_live]() are safe to perform on @ref while
-  * this function is in progress.
-@@ -521,3 +528,47 @@ void percpu_ref_resurrect(struct percpu_
- 	spin_unlock_irqrestore(lock, flags);
- }
- EXPORT_SYMBOL_GPL(percpu_ref_resurrect);
-+
+-#define OCFS2_SB(sb)	    ((struct ocfs2_super *)(sb)->s_fs_info)
 +/*
-+ * Release functions take locks, free memory and queue work, none of which is
-+ * safe in NMI.  When the last reference is dropped in NMI, the ref is queued
-+ * here and its release function is called from irq_work on the same CPU.
++ * Logical to physical block mapping, used by ocfs2_map_blocks()
++ *
++ * This structure is used to pass requests into ocfs2_map_blocks()
++ * as well as to store the information returned by ocfs2_map_blocks().
++ * It takes less room on the stack than a struct buffer_head.
 + */
-+struct percpu_ref_nmi_release {
-+	struct llist_head	refs;
-+	struct irq_work		work;
++#define OCFS2_MAP_NEW			BIT(BH_New)
++#define OCFS2_MAP_MAPPED		BIT(BH_Mapped)
++#define OCFS2_MAP_UNWRITTEN		BIT(BH_Unwritten)
++#define OCFS2_MAP_FLAGS		(OCFS2_MAP_NEW | OCFS2_MAP_MAPPED |\
++				 OCFS2_MAP_UNWRITTEN)
++
++struct ocfs2_map_block {
++	u64 pblk; /* physical block# */
++	u64 lblk; /* logical block# */
++	u64 len;  /* number of block */
++	unsigned int flags;
 +};
 +
-+static void percpu_ref_nmi_release_fn(struct irq_work *work);
++/* Flags used by ocfs2_map_blocks() */
++#define OCFS2_GET_BLOCKS_CREATE	(0x0001)
 +
-+static DEFINE_PER_CPU(struct percpu_ref_nmi_release, percpu_ref_nmi_release) = {
-+	.refs	= LLIST_HEAD_INIT(refs),
-+	.work	= IRQ_WORK_INIT(percpu_ref_nmi_release_fn),
-+};
-+
-+static void percpu_ref_nmi_release_fn(struct irq_work *work)
-+{
-+	struct percpu_ref_nmi_release *nmi_release =
-+		container_of(work, struct percpu_ref_nmi_release, work);
-+	struct percpu_ref_data *data, *next;
-+	struct llist_node *pos;
-+
-+	pos = llist_del_all(&nmi_release->refs);
-+	/* _safe because the release function may free @data */
-+	llist_for_each_entry_safe(data, next, pos, nmi_release_node)
-+		data->release(data->ref);
-+}
-+
-+/*
-+ * Called by percpu_ref_put_many() when the count of @ref drops to zero in
-+ * NMI.  Don't use outside percpu-refcount proper.
-+ */
-+void __percpu_ref_release_nmi(struct percpu_ref *ref)
-+{
-+	struct percpu_ref_nmi_release *nmi_release =
-+		this_cpu_ptr(&percpu_ref_nmi_release);
-+
-+	llist_add(&ref->data->nmi_release_node, &nmi_release->refs);
-+	irq_work_queue(&nmi_release->work);
-+}
-+EXPORT_SYMBOL_GPL(__percpu_ref_release_nmi);
++#define OCFS2_SB(sb)	((struct ocfs2_super *)(sb)->s_fs_info)
+ 
+ /* Useful typedef for passing around journal access functions */
+ typedef int (*ocfs2_journal_access_func)(handle_t *handle,
 _
 
-Patches currently in -mm which might be from shakeel.butt@linux.dev are
+Patches currently in -mm which might be from heming.zhao@suse.com are
 
-memcg-add-nmi-stat-deltas-before-marking-the-css-updated.patch
-memcg-make-memcg_uncharge_kmem-nmi-safe.patch
 
