@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942494;
-	b=4S2xdihJ27wUR7FEDY1nHHBLRiPDOLE/xlc1HOH8KMPDovbGzARrI2MjSefzRIIiPk+Y
-	 wZhuOSCLDQ3aTqUkCjbFoX923SXKCFhnixaMNCHXTDA1WVpHs9XPexLG1EIl7/maC4FU/
-	 CVzSemoSBOQw4RWhRNf+9v0hoLWHwE5DiB4jbbnpH2ICi+qTA59Tk7FCwefAo7acqMbx7
-	 xWQxlLCvrX4mfO4bT1VhUlk+j7Cvt0jXiZnF54VbRYq/DZt+KRflQyoPfAX94xbVyYFCJ
-	 lZc4VLTpKQpqUw47IdSk9+ztTA/EYFNpRUTclm1MlmOdI5J9f9yuKG17J7PyeA1uHYQ==
+	t=1796942496;
+	b=eiCOEaABHDuoWX0voL+Y445/uLKv7e4VheUAcH2aqhuLRkmI2bYq6H5i1ue3ERtKQtRC
+	 XST8a6nRQvL3bBp9gLrvZBaJl8rwTyhxiD3I3nk/gE41yCLV5pCl++obWGgn7lwZfO64X
+	 IHPr6lF0EU99tFC1H9rJroQMHj8rm7hDma9GUqoejJaUzurSaIK4X8xfHh0wdDwe0n0Xg
+	 kUXEkKtSouI1TR90PZBcXA7wv+E1j4UpNvFPt4CEzAiZkI3KFXvnRbxSiC2pUlV4WevVh
+	 K9lB/Zzqj4s5XO8kkQHN1nsF0uh7GoRAFqZUOFQPKHobEL0o1si+MOW8H4663Wk5H5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942494;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942496;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=C8RmvNUb9WmydYJsbgbN4bR/LjNEvxdVbjIDnpXmQAU=;
-	b=CF9Ku4pgbj6MzU3z2essJ3H7VBukmpocScT4I87eIA3VUMbodl6p9ydbsqGykPC1tVce
-	 fl/jljG6OXM3W7LWnjj8SW+7IBK7nMVQ6AliJho6IvHrh/iSBtKRGtL/sAf2Dw7azbNiM
-	 8Y/o93AyZlygs2Ue8ykNm3i2Vtha3Prmw8A9InDrsoA/9jQj4mgUTzXV5lbpEGu23hHEo
-	 metaFPQ4CRxzsEHhlRHIyDMkyUuItsAUfq0pF5DeskAWRZ3/jYZFJ+SANTCe/8lvofTW6
-	 YTw4Eb9LoCtb9jrZeZuH7wrrzVHrxTQLMJVtodMFH95zElRlmdNsSWgFX5CWmF7xTTA==
+	bh=3whPNEyOM7Q6X0lVP3HXeSU0aRNd2bcl/DNd8Q2hTYY=;
+	b=m7gN5s3NeDAkwwE4nZQvU0UBztKl/XsYQnt6VNC001ORAfLQMbdsjW+fWuc73oPvZZj2
+	 JtQ5qdz23ZRu0+4vz0OonqLwzfv7lfazTiKEDI76PRoxxC7piVL1rWqn8qPFzfV4jy86S
+	 wJ4lNpd7+FHah/1qa739qdWniYtddwoEZVySBE/NyhSOXD5XiWGf6AMThV4jVhDIrxrqb
+	 ZLMdQmxirfIiCbAvvtMe0BItniu93lrBTQ+LgGaSa6owPxsdu/SoJqeBa3Q/H4OuU000X
+	 LtkTVmJUvUuoZqav/dz35jzfWDTlJErOBWz8RQhUnrMpcyLJuLbzEBnOq9LubrhL7FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i11RjH8B;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CqXmAaP8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A8C606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1213A606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i11RjH8B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 603571F00936;
-	Thu, 10 Dec 2026 22:41:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CqXmAaP8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BD781F0092B;
+	Thu, 10 Dec 2026 22:41:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942494;
-	bh=C8RmvNUb9WmydYJsbgbN4bR/LjNEvxdVbjIDnpXmQAU=;
+	d=linux-foundation.org; s=korg; t=1796942495;
+	bh=3whPNEyOM7Q6X0lVP3HXeSU0aRNd2bcl/DNd8Q2hTYY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=i11RjH8BuMJ7nDyd5Dg6sb1B2MO9d/hXFAkYRISz4vCX5nYzHYNYbLHQqjShe+nOj
-	 LnO4jLxEAM98zjdjykDtIApvYoWwNeIfv88y9jVp/R0/UpzUkXtRt9e48ag4gO1iaM
-	 jK4uXGXKviE2XjhL3oq6HKNv0K2u3nwNzcb1CAZA=
-Date: Thu, 10 Dec 2026 14:41:33 -0800
-To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
-	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
+	b=CqXmAaP8g0MgEcWpgWe23U5O3X+sKwjdmqgkPlZ5QxFRPpZwljZ+8eTisuIu8ZGHf
+	 UTk5VH7HezV1kzbfD8cm/Nl5/974ZHPx4DS+qlDw7aFw2ZD9d7+Q//xebJTsEPSjou
+	 PgzfpjGLLJ47mWC4ah3JU/DW5zEvRjIGpqa+rGgs=
+Date: Thu, 10 Dec 2026 14:41:35 -0800
+To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,
+	rdunlap@infradead.org,lienze@kylinos.cn,lianux.mm@gmail.com,
+	jm5905938@gmail.com,corbet@lwn.net,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-17-sj@kernel.org>
-References: <20261124153636.91854-17-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch removed from -mm tree
-Message-Id: <20261210224134.603571F00936@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-18-sj@kernel.org>
+References: <20261124153636.91854-18-sj@kernel.org>
+Subject: [merged mm-stable] docs-mm-damon-design-update-for-report_made-probe-filter-type.patch removed from -mm tree
+Message-Id: <20261210224135.8BD781F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,54 +56,56 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/sysfs: support REPORT_MADE type probe filter setup
+     Subject: Docs/mm/damon/design: update for report_made probe filter type
 has been removed from the -mm tree.  Its filename was
-     mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
+     docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/sysfs: support REPORT_MADE type probe filter setup
-Date: Tue, 24 Nov 2026 07:36:22 -0800
+Subject: Docs/mm/damon/design: update for report_made probe filter type
+Date: Tue, 24 Nov 2026 07:36:23 -0800
 
-Accept user keyword "report_made" to probe filter type file.  Set the
-damon_filter->type as REPORT_MADE for the input.  Setup
-damon_filter->report_type with the filter_report_type user input.
+Update DAMON design document for the newly added data attribute report
+existence type probe filter.
 
-Link: https://patch.msgid.link/20261124153636.91854-17-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-18-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Lian Wang <lianux.mm@gmail.com>
 
- mm/damon/sysfs.c |    6 ++++++
+ Documentation/mm/damon/design.rst |    6 ++++++
  1 file changed, 6 insertions(+)
 
---- a/mm/damon/sysfs.c~mm-damon-sysfs-support-report_made-type-probe-filter-setup
-+++ a/mm/damon/sysfs.c
-@@ -1016,6 +1016,10 @@ damon_sysfs_filter_type_names[] = {
- 		.type = DAMON_FILTER_TYPE_ACTIVE,
- 		.name = "active",
- 	},
-+	{
-+		.type = DAMON_FILTER_TYPE_REPORT_MADE,
-+		.name = "report_made",
-+	},
- };
+--- a/Documentation/mm/damon/design.rst~docs-mm-damon-design-update-for-report_made-probe-filter-type
++++ a/Documentation/mm/damon/design.rst
+@@ -303,6 +303,8 @@ supported filter types.  Currently below
+ - ``hugepage_size``: Matches if the page for the memory is a part of a hugepage
+   of a given size range.
+ - ``active``: Same as that for DAMOS filters.
++- ``report_made``: Matches if a :ref:`report <damon_design_attr_reporting>` for
++  the memory is made in last sampling interval.
  
- static ssize_t type_show(struct kobject *kobj,
-@@ -2336,6 +2340,8 @@ static int damon_sysfs_set_filters(struc
- 		} else if (filter->type == DAMON_FILTER_TYPE_HUGEPAGE_SIZE) {
- 			filter->range_min = sys_filter->range_min;
- 			filter->range_max = sys_filter->range_max;
-+		} else if (filter->type == DAMON_FILTER_TYPE_REPORT_MADE) {
-+			filter->report_type = sys_filter->report_type;
- 		}
- 		damon_add_filter(probe, filter);
- 	}
+ If such probes are registered, DAMON executes the probes for each region's
+ sampling memory when it does the access :ref:`sampling
+@@ -382,6 +384,10 @@ depending on the type of the report.
+ 
+ For now, no report type is supported.
+ 
++The data attribute probe supports the reports.  The probes can be configured to
++hit for a given memory region if a specific type of valid reports that are
++associated with the probing memory exist in the reports queue.
++
+ Dynamic Target Space Updates Handling
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
