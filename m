@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942443;
-	b=dP1tVaxtJ2Sk+LoameYjhgH0H1a/Qd1i3DrSpPe05C9GceOTYyUG97aMCXcyjBCy8HnW
-	 o+3heoqM6zsseISZTjWtQV7ntHfkw8TeILqvNDgxnivz/rNB3c0/3vsobiVEbut0DR888
-	 ZaEnYr9mNNPbTtGJo5wBx1Hi5TJ3MRUKz8jTpRV8q4/wr+9x2PSQ1ijkK3VwCt+aqkiyg
-	 iUDPf2WsyFW6qxmII4c/OE9iZ8KWvZyS4bG+Mwm6wPTPqtxmQkptw6b9xNjuvMA/v8nJz
-	 DMzFnq+3g7SjoeTcdrmy1AnjObY5tOew9hWPjCeIZkoGIKofuxxhBEga86G52trP4Zg==
+	t=1796942446;
+	b=c4/LNFdCKUPYgtP/mXW5sIxYJ39CZlLhsXcn4StXKuU0nH15DGCxGdLxsPvW/N2wszxp
+	 prgeXgZIn2bXoeyo0VNGVfZDVOPJAWY27N526Ymm2m745CWgF9g67SHwmc3zsYU1SnLi+
+	 7wvoLzytijwqXA4sCxVrUsHB5FqfgjL6MV69alQSEQ069JFmey7qeSpPDclNw4IF+2BK6
+	 8UkV6mwfFqw/xkMU7aGN/I5Eq3YlFL6bIWzBmByhbPvfaBdCN4j1DAMgMV5noWKY4Ky5B
+	 I/zRSC7gcOG+sTcUOJtIB1AXWGQ/mOUOG6oAefyR744UijlEH8m1JZNA5+W4+WTNRCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942446;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=5fu19CkeCmmrRPFCmQKnmY0TraQsAoy3R1vZKZpvs4o=;
-	b=wjs2WuIokQYxGwV72I6Gg0O8c0//jRlf+o1GaCniN/0BsN+OJqVHmsQxY7OQNYAZpMpK
-	 QTM9mPuWYiexQZsff0pVlT6XseYwbXXvqIhHTp9s8hdQc2fmrMrTcRfk/a83PeSjOU+Em
-	 yY0PZy/504Q7Pi4s7sZcHWUPbl4AAy5d3e0ZRPSyI+n1HH3v+fBpMojI7bqBaIMnHFlsV
-	 UZYVHI1St2BacUfj1CqCm8LBzjrtc2nWTygqE8LFNr2zeklA2YDo+3k9fbM5OvWrqYbZJ
-	 biHFQR1vt1ElquymXdtqYcFwrwhJkGr8qQgtWo7fEG4LeqyLU/C89Xu99qAAFTNyG6w==
+	bh=ftLm75NdWfGb3LA7UX4CBPeOVjCmSptbdZzDQCN2m+g=;
+	b=D7hFTVCd6ydMNAZ7yWMF/3r21X3P32SXFL2vtTvlR5ULSXToksT76jtpSVeWcHu+xtTU
+	 VyvIfVS4J16+pKU7/28g8UaHJcyg4VCzEjhUf8igAYBgqo0HMQZ381xyXAWdKi7z7hx6y
+	 x+O6g5q4AWDD4v3YQOIHhsyP5W9te/g+QG4Ruk7T/OmY9KddojQ6U6NgPRrkui0+eZm0Z
+	 CwTmVXw12CYXuksN4/Bec5Bfo6ME4PPtxAWiCXv1iFDw4LHySWWkZO6FLEZ1wZIndWpXG
+	 WB1DgCb+61likzQD10Z5f16zwJPW2vO6AnWul2pkaO3HwobngwxWnKye2niGyVPMuBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wnjCG0Qw;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ctyHWitU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B92F606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB0E606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wnjCG0Qw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8B3D1F0092B;
-	Thu, 10 Dec 2026 22:40:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ctyHWitU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97881F0092B;
+	Thu, 10 Dec 2026 22:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942442;
-	bh=5fu19CkeCmmrRPFCmQKnmY0TraQsAoy3R1vZKZpvs4o=;
+	d=linux-foundation.org; s=korg; t=1796942445;
+	bh=ftLm75NdWfGb3LA7UX4CBPeOVjCmSptbdZzDQCN2m+g=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=wnjCG0Qwb8zRKkNa2KzH/K3N68n99rKUgvPHicoql68t6dcVPOcYXl89NFEF2gJR4
-	 ABkY0iGDKbnXiW3lI+7+MHYYujYIP0zTqjYoM9TQO884n718NKi/M1go0GA3r7Es25
-	 AFT/fi5DoZ3qceEPkoQQi5npqTn/B/40bDzskg3s=
-Date: Thu, 10 Dec 2026 14:40:42 -0800
+	b=ctyHWitUkskDr4saqYTExbVHt8ojzcSWpNV9NVb4FvoiteYlgLnXAJBjXzHUPXWKp
+	 rFDAiNw908phnQidIQGRSlH3DQKU2WHC+Sx8oP1fRpwniugPn2KbMHjoXJawLr1djr
+	 zj7nAKKE/I19JAJRyx5yrzXZCMUIhuvO1hVgUK0E=
+Date: Thu, 10 Dec 2026 14:40:45 -0800
 To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,
 	rdunlap@infradead.org,david@kernel.org,corbet@lwn.net,sj@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124160124.93482-2-sj@kernel.org>
-References: <20261124160124.93482-2-sj@kernel.org>
-Subject: [merged mm-stable] maintainers-change-damon-scm-tree-to-mm-damongit.patch removed from -mm tree
-Message-Id: <20261210224042.C8B3D1F0092B@smtp.kernel.org>
+In-Reply-To: <20261124160124.93482-3-sj@kernel.org>
+References: <20261124160124.93482-3-sj@kernel.org>
+Subject: [merged mm-stable] docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch removed from -mm tree
+Message-Id: <20261210224045.B97881F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,104 +56,65 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: MAINTAINERS: change DAMON SCM tree to mm/damon.git
+     Subject: Docs/mm/damon/maintainer-profile: use damon.git for patch baselines
 has been removed from the -mm tree.  Its filename was
-     maintainers-change-damon-scm-tree-to-mm-damongit.patch
+     docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: MAINTAINERS: change DAMON SCM tree to mm/damon.git
-Date: Tue, 24 Nov 2026 08:01:19 -0800
+Subject: Docs/mm/damon/maintainer-profile: use damon.git for patch baselines
+Date: Tue, 24 Nov 2026 08:01:20 -0800
 
-Patch series "mm/damon: update documents for mm-next onboarding".
+Right after 7.5-rc1, DAMON will onboard the mm-next transition [1].
+Update DAMON maintainer-profile document to suggest using damon.git [2]
+for-next and for-next-fixes trees as baselines, following the mm-next
+process guideline.  Together, update the DAMON section name to match
+that on the MAINTAINERS file.
 
-Right after the 7.5-rc1 release, DAMON will onboard the mm-next transition
-[1].  The major change is that it will use mm/damon.git [2] and
-mm/linux.git [3] instead of sj/linux.git [4] and akpm/mm.git [5].
-
-Update MAINTAINERS file to capture the change, via patch 1.  Further
-update DAMON maintainer-profile document for the change, step by step, via
-patches 2-4.
-
-
-This patch (of 4):
-
-Right after 7.5-rc1, DAMON will onboard the mm-next transition.  The
-major change is that it will use mm/damon.git [2] as its SCM tree.
-Update the DAMON subsystem SCM tree section on the MAINTAINERS file for
-that.  Together, rename the section to have 'MEMORY MANAGEMENT - '
-prefix, to be consistent with other mm components.  Because the name is
-changed, move the section on the file to be alphabetically sorted.
-
-Link: https://lore.kernel.org/20261124160124.93482-1-sj@kernel.org
-Link: https://patch.msgid.link/20261124160124.93482-2-sj@kernel.org
+Link: https://patch.msgid.link/20261124160124.93482-3-sj@kernel.org
 Link: https://lore.kernel.org/bed81e01-7303-4957-bd7d-38e3a094e96f@kernel.org/ [1]
 Link: https://git.kernel.org/pub/scm/linux/kernel/git/mm/damon.git/ [2]
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>
 Cc: Jonathan Corbet <corbet@lwn.net>
 Cc: Randy Dunlap <rdunlap@infradead.org>
 Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: David Hildenbrand <david@kernel.org>
 
- MAINTAINERS |   36 +++++++++++++++++-------------------
- 1 file changed, 17 insertions(+), 19 deletions(-)
+ Documentation/mm/damon/maintainer-profile.rst |   17 +++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
---- a/MAINTAINERS~maintainers-change-damon-scm-tree-to-mm-damongit
-+++ a/MAINTAINERS
-@@ -7367,25 +7367,6 @@ S:	Maintained
- W:	https://docs.dasharo.com/
- F:	drivers/platform/x86/dasharo-acpi.c
+--- a/Documentation/mm/damon/maintainer-profile.rst~docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines
++++ a/Documentation/mm/damon/maintainer-profile.rst
+@@ -3,13 +3,20 @@
+ DAMON Maintainer Entry Profile
+ ==============================
  
--DAMON
--M:	SJ Park <sj@kernel.org>
--L:	damon@lists.linux.dev
--L:	linux-mm@kvack.org
--S:	Maintained
--W:	https://damonitor.github.io
--P:	Documentation/mm/damon/maintainer-profile.rst
--T:	git git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
--T:	quilt git://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new
--T:	git git://git.kernel.org/pub/scm/linux/kernel/git/sj/linux.git damon/next
--F:	Documentation/ABI/testing/sysfs-kernel-mm-damon
--F:	Documentation/admin-guide/mm/damon/
--F:	Documentation/mm/damon/
--F:	include/linux/damon.h
--F:	include/trace/events/damon.h
--F:	mm/damon/
--F:	samples/damon/
--F:	tools/testing/selftests/damon/
--
- DAVICOM FAST ETHERNET (DMFE) NETWORK DRIVER
- L:	netdev@vger.kernel.org
- S:	Orphan
-@@ -17557,6 +17538,23 @@ F:	mm/vmstat.c
- F:	scripts/gdb/linux/mm.py
- N:	include\/linux\/page[-_][a-zA-Z]*
+-The DAMON subsystem covers the files that are listed in 'DAMON' section of
+-'MAINTAINERS' file.
++The DAMON subsystem covers the files that are listed in 'MEMORY MANAGEMENT -
++DAMON' section of 'MAINTAINERS' file.
  
-+MEMORY MANAGEMENT - DAMON
-+M:	SJ Park <sj@kernel.org>
-+L:	damon@lists.linux.dev
-+L:	linux-mm@kvack.org
-+S:	Maintained
-+W:	https://damonitor.github.io
-+P:	Documentation/mm/damon/maintainer-profile.rst
-+T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/damon.git for-next
-+F:	Documentation/ABI/testing/sysfs-kernel-mm-damon
-+F:	Documentation/admin-guide/mm/damon/
-+F:	Documentation/mm/damon/
-+F:	include/linux/damon.h
-+F:	include/trace/events/damon.h
-+F:	mm/damon/
-+F:	samples/damon/
-+F:	tools/testing/selftests/damon/
+ The mailing lists for the subsystem are damon@lists.linux.dev and
+-linux-mm@kvack.org.  Patches should be made against the `mm-new tree
+-<https://git.kernel.org/akpm/mm/h/mm-new>`_ whenever possible and posted to the
+-mailing lists.
++linux-mm@kvack.org.
 +
- MEMORY MANAGEMENT - EXECMEM
- M:	Andrew Morton <akpm@linux-foundation.org>
- M:	Mike Rapoport <rppt@kernel.org>
++Non-urgent patches should be made against the damon.git `for-next
++<https://git.kernel.org/mm/damon/h/for-next>`_ tree.  Urgent patches should be
++made against the damon.git `for-next-fixes
++<https://git.kernel.org/mm/damon/h/for-next-fixes>`_ tree.  If there is a
++reason to not use those branches as the baseline of the patch, please explain
++the reason and what baseline is used.
++
++Patches should be posted to the mailing lists whenever possible.
+ 
+ SCM Trees
+ ---------
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
