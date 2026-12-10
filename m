@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946218;
-	b=Q49M4jnB/Z7WQz/Eqe093KNiAeXvRomWVV4IkrJwAaYvNXej8yF5VvLz0qb5+BgJy5NR
-	 tLW1sCLQG/E8M/IlCpTqtTs/VwDpQRUd+d8vMqJ4DiDhF/+dC7ROTdpvgjcwow7Wy1Bv9
-	 BtELK4IAlUGn2PM4A6QxMQhSv44pHQW9UXRYC8Hh29Yr8YwdXBOq4dWhMMQwEQ45L4GpX
-	 qkS65We/cUBAZJF/r16goJVqTQfCg7fZWb6vvpQuExq4CFcau5TvBB+Sj2obfMLUzISYF
-	 UIvEUtjxfyZFo15+CkQgjikoQ4Mwlg01flbzLn+awAhgSfdhJqDObpGiehdVg4HeirA==
+	t=1796946219;
+	b=S+36HiczwzckKRMMHBoM0Mh4HIcvKqQA7T1kIrqTsTXbpl/U2xQ7jUypG2q5gr9Cwjp0
+	 Cl2yHMPxXu1ZUu2yTpgNeM/oBnN1dGDXJIaWlaHf9ypR0PgmsfZ85fPt4cCHWZiADTqSH
+	 It3KC2tjFWD1PtVbjt9uw06z0Glf4f/2/ItYzPYW/ESeB2RWm8SHWvXKsE37wsCmGG/+o
+	 AAsCxWm9wUpeactw9Ue12F1nuzOZzCa+0Zmig6Duv6uwlSfS+enIjaaRJWkD13mwPNfoK
+	 PP3eY0dz4EkLeWbH9RfHmIIe5gAUjkNB/P+VkmFl8qmb5RacW2Dr6xeVtWjXGL7JsNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946218;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946219;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=APCuyRVl//87krpXX5tvTRFTt0skkGvBpmO7YvBJNDk=;
-	b=i7lO5og/wsv0RR9YiipleK2wkO01oraaUSeiX0/iNTIkZDp9HJNBmlLOwMGhpNXTjys6
-	 02YsNNz3yLwoItybuP5w3WmEUE6732qrMM8QArOiX4Z/Wep11sssTs68eVCKC36ec69tn
-	 x4obbnqt+3xIJxLaBpBLxMQNuZUoL3zYEQwW5Y07grpSQiFkTg6eEb2pDUj9pY7wjtFxn
-	 4lNMwCW816I88S7Gndz2KUGI3LyJwCQdmMdePaw7bkC75ZwUJBXtexxJw7k8BsbAT8DTp
-	 JUIpuFhDBU27S+iprSXz3hoU3ratf1Qrz6IFMUKU98/zz1n3Gxu19yBdYoNJTovurmw==
+	bh=QOEfnj34xvwQmycvh+js8U5GZiCs7hc1S3E4o6Hw/R0=;
+	b=y0NE0MOWWXbAFaUclTUPCuO9OQWnNUtWkdsG6VtEXRJgOfHiwMXGvVpWNQz6cffDkP1F
+	 vhyxaOHXINc+zdIEKXUMvt19RAGVEcc1iIXOtByLnZrMC5PYQztLniBlaYOPagjwPT37E
+	 fT9T1evLaBSdu60dscZfqPKNN7hITy8c4F/YMpe4AGQqVxNb0k9v0kKWPWvbeh5jWmuGB
+	 zJWUsuZ521oDEta9V3mvr0mvROfE177Lp4evt6xJkhyaPLRaNClYL1r8KCKYlSFWiFbUw
+	 u+H9GOWlbdkbEHgLGjmZh9adS/Xn0Q6+9tnP9j7dSep9jTucPudNJdeOs6waLZUruKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="Oo/2qAP/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CDdAPX+Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A55B9606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946F5606A331
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Oo/2qAP/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 324C91F0092B;
-	Thu, 10 Dec 2026 23:43:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CDdAPX+Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3621F0092B;
+	Thu, 10 Dec 2026 23:43:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946218;
-	bh=APCuyRVl//87krpXX5tvTRFTt0skkGvBpmO7YvBJNDk=;
+	d=linux-foundation.org; s=korg; t=1796946219;
+	bh=QOEfnj34xvwQmycvh+js8U5GZiCs7hc1S3E4o6Hw/R0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Oo/2qAP/FQ/WJBXjSd1CLUMYk5+dUzvuNJR0ea+/zI24PXNoKhyU1GM3R4cgoNlE6
-	 LbJBItpCXdgnzM6puKOnxj+bwwmp5VCP/wp/QqfQV79Yqw9q9ikpwWmFLLOTDfe4XR
-	 nyLs7gJ5DR94FUgm4SV3ao2vrPrHL39vOLwuJmCo=
-Date: Thu, 10 Dec 2026 15:43:37 -0800
+	b=CDdAPX+YZu4BWA3U8zj3uUUirXlI2X47OO2hrZXFEvtdk8XtP3xFosNEXp9kpwDAb
+	 MO74CXVrC7qPz3RZx63QIif5dNDnnNoZEkGafC9FyPEAQRA1C2SH0+T9HNsG1XUSlI
+	 chGrhbWU0O/H8Ap64hywB5VqMP4Ck+WXxImg6G/w=
+Date: Thu, 10 Dec 2026 15:43:38 -0800
 To: mm-commits@vger.kernel.org,minchan@kernel.org,senozhatsky@chromium.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <39f6056e0c8834fc3eca2001fcb44f3b6048f74d.1795061575.git.senozhatsky@chromium.org>
-References: <39f6056e0c8834fc3eca2001fcb44f3b6048f74d.1795061575.git.senozhatsky@chromium.org>
-Subject: [merged mm-nonmm-stable] zsmalloc-fix-spdx-license-identifier.patch removed from -mm tree
-Message-Id: <20261210234338.324C91F0092B@smtp.kernel.org>
+In-Reply-To: <80d88d3679dd0b67afe634562e1520aac6686a91.1795061575.git.senozhatsky@chromium.org>
+References: <80d88d3679dd0b67afe634562e1520aac6686a91.1795061575.git.senozhatsky@chromium.org>
+Subject: [merged mm-nonmm-stable] zram-use-spdx-license-identifier.patch removed from -mm tree
+Message-Id: <20261210234339.5E3621F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,71 +55,68 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zsmalloc: fix SPDX license identifier
+     Subject: zram: use SPDX license identifier
 has been removed from the -mm tree.  Its filename was
-     zsmalloc-fix-spdx-license-identifier.patch
+     zram-use-spdx-license-identifier.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zsmalloc: fix SPDX license identifier
-Date: Thu, 19 Nov 2026 13:13:51 +0900
+Subject: zram: use SPDX license identifier
+Date: Thu, 19 Nov 2026 13:13:52 +0900
 
-zsmalloc is released under MODULE_LICENSE("Dual BSD/GPL") so the existing
-SPDX license identifier is incorrect.
+Replace the license text with the matching SPDX identifier, (GPL-2.0-only
+OR BSD-3-Clause).  The copyright notices stay as they are.
 
-Use the matching identifier, (GPL-2.0-only OR BSD-3-Clause), and drop the
-license text that it replaces.  The copyright notices stay as they are.
-
-Link: https://patch.msgid.link/39f6056e0c8834fc3eca2001fcb44f3b6048f74d.1795061575.git.senozhatsky@chromium.org
+Link: https://patch.msgid.link/80d88d3679dd0b67afe634562e1520aac6686a91.1795061575.git.senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Minchan Kim <minchan@kernel.org>
 
- include/linux/zsmalloc.h |    7 +------
- mm/zsmalloc.c            |    8 +-------
- 2 files changed, 2 insertions(+), 13 deletions(-)
+ drivers/block/zram/zram_drv.c |    8 +-------
+ drivers/block/zram/zram_drv.h |    8 +-------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
 
---- a/include/linux/zsmalloc.h~zsmalloc-fix-spdx-license-identifier
-+++ a/include/linux/zsmalloc.h
-@@ -1,14 +1,9 @@
+--- a/drivers/block/zram/zram_drv.c~zram-use-spdx-license-identifier
++++ a/drivers/block/zram/zram_drv.c
+@@ -1,15 +1,9 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+ /*
+  * Compressed RAM block device
+  *
+  * Copyright (C) 2008, 2009, 2010  Nitin Gupta
+  *               2012, 2013 Minchan Kim
+- *
+- * This code is released using a dual license strategy: BSD/GPL
+- * You can choose the licence that better fits your requirements.
+- *
+- * Released under the terms of 3-clause BSD License
+- * Released under the terms of GNU General Public License Version 2.0
+- *
+  */
+ 
+ #define pr_fmt(fmt) "zram: " fmt
+--- a/drivers/block/zram/zram_drv.h~zram-use-spdx-license-identifier
++++ a/drivers/block/zram/zram_drv.h
+@@ -1,15 +1,9 @@
 +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause) */
  /*
-  * zsmalloc memory allocator
+  * Compressed RAM block device
   *
-  * Copyright (C) 2011  Nitin Gupta
-  * Copyright (C) 2012, 2013 Minchan Kim
+  * Copyright (C) 2008, 2009, 2010  Nitin Gupta
+  *               2012, 2013 Minchan Kim
 - *
 - * This code is released using a dual license strategy: BSD/GPL
-- * You can choose the license that better fits your requirements.
+- * You can choose the licence that better fits your requirements.
 - *
 - * Released under the terms of 3-clause BSD License
 - * Released under the terms of GNU General Public License Version 2.0
+- *
   */
  
- #ifndef _ZS_MALLOC_H_
---- a/mm/zsmalloc.c~zsmalloc-fix-spdx-license-identifier
-+++ a/mm/zsmalloc.c
-@@ -1,16 +1,10 @@
--// SPDX-License-Identifier: GPL-2.0-or-later
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
- 
- /*
-  * zsmalloc memory allocator
-  *
-  * Copyright (C) 2011  Nitin Gupta
-  * Copyright (C) 2012, 2013 Minchan Kim
-- *
-- * This code is released using a dual license strategy: BSD/GPL
-- * You can choose the license that better fits your requirements.
-- *
-- * Released under the terms of 3-clause BSD License
-- * Released under the terms of GNU General Public License Version 2.0
-  */
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ #ifndef _ZRAM_DRV_H_
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
