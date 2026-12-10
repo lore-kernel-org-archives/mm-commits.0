@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925450;
-	b=lKpCCwNyd3JFdCI1j2l+7DSS2NZ7btOP+pEzgOd+IvA+ZmU4YBUCv1p71HrIKC7R+7dk
-	 C0h1O3ejDDRG9DkJu7kyQwoTZuQT2FtYfxqhjyuArzhrkr+hcFcAgcIwI87gp1P/hA8NT
-	 xhOwTI1Z/sCdkWXwr1Qc+UxXQQNEZKM8TyP4bfWWZH6zuNUKtS9oXVG8diHRxGaD9hRDR
-	 xI8zOVVOzIq17p/Lfp8FkM+6Hdx8ujTUjftvcsC7iJyN2n633JQYhSiJfQovhGhi/yuW5
-	 fjabkAj/oKZ7zksfz0YCQGrpR9ymegi9IHo+fj6pDsAXYm0GYmKhPkv/25b+HhTuqwg==
+	t=1796926544;
+	b=rctIGIOk3isHou3KhSzk0rZSfSWm4TGHvOcnGe+T+FlDeJVjDa52+f6FDL2Au9d7jrou
+	 8JLcOaBICUGj02gHa6HHXl2HvhFlkqN1qTzzQrO+wPgmrUyl28ZwIWwV2jilvt70p8cgK
+	 PYXc1bTI9u69PcU5yjOT8FpOrhizAKyVzmzuN8eUmIJn6Gy49dA/FEIHdOaLIDIEGvSL9
+	 yMfyKC3gPHL572yseHViTbjEvh9tE3Rvh8068nGkEspPo66wJIt/g4Yuf7mvAYRRU+SR7
+	 zlcwfQl5vmb3qK6ChSliKjeSauRwebdDtnQsfjcfIEUxHkq4Z7jrzNkXzy35LCn4tBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926544;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=yWT+mQUTGnNfETycaXufpj3D1OOmDZpPmuM+d69zoBs=;
-	b=E93kcjleCxqMZfp+YjEeBMNUjlBfYtPpIQpMx4YzYLsYLMSmRB5NzVEdjbwi8n70iLij
-	 +/Fi5GuTUoM4pEHt5psMoAf7xlfEJFqVzKe2tB1OLsAjpR3N7h5Ip/uQ4TUUqMDzYycSk
-	 pE5VUQAuKbnjekZhyfC6ComsUf3FQy6sp00LR0mrUtRCXULZb6upVbehnoqEC0cE1XH9d
-	 LO64WuGy3hHUygdOkPdmm7FKIqzDipYr3DYrbYlCDBrQ5Nw0xtyk84WxnVTH3jcHe+yWN
-	 O8q23pGU9Ejfs5UIZrYef+uxvA7yTazHoCkhvOufvC8h22G8/QWimdzDxEh5ETFs/vg==
+	bh=yvIwU3kXBGoUUA5hOtUk9TuHam1xFyTbRaBX6tlAjc4=;
+	b=CUMYqwcLwNdXWLWDdWMKYSw/yOqVH1Yorqu/gqiwjrAPqfSm4wTqck+6PpdQAi3VWPdk
+	 gIzIOFAXzJeK2YUAVNAUJUMgtDUqdsP9fbiV/sUVB+/dRSG+kFwjWUVubUNi5/BvEqvze
+	 9GkzgyIF4lTd/abqwKpgBTfxTM9lXOAdlyPpKvEpAxBqsihVP4Vza0pQ/a9TJZ9cVviQd
+	 omJfGm86TY5Rgz/TOc9ERdzC7SlQpFqUmMZ6IvMUms1qY/yrSNxwdOhYB3tDOgJdEhd0m
+	 ZEHfnHl5WnGAuiDgVSlfQUxTAEeF3xqNqKb/D6GAzYG4lEFaHQCWSIalwFIpnGBjrKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="pNcq/fqz";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="dO/91fUj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51905606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 17:57:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDA5606A681
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 18:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pNcq/fqz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97D71F0092B;
-	Thu, 10 Dec 2026 17:57:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dO/91fUj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD42B1F0092B;
+	Thu, 10 Dec 2026 18:15:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796925450;
-	bh=yWT+mQUTGnNfETycaXufpj3D1OOmDZpPmuM+d69zoBs=;
+	d=linux-foundation.org; s=korg; t=1796926544;
+	bh=yvIwU3kXBGoUUA5hOtUk9TuHam1xFyTbRaBX6tlAjc4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=pNcq/fqz26Fv/mF869v8DgF2skfrKE7ePPN0NZr19W6eTTpJf3ZVBjr4We5hlGQvJ
-	 8lWCEmUVNSJsBTHyZHXYP45cvOvID9yK3nq19L/mdIz+rWj2lhp4o5eEp3wsa1oECU
-	 COzMsv1eUQHdmMpHlxFFYCssnnt5/5ykZbPlU3zw=
-Date: Thu, 10 Dec 2026 09:57:29 -0800
-To: mm-commits@vger.kernel.org,osalvador@suse.de,nao.horiguchi@gmail.com,
-	muchun.song@linux.dev,manfred@colorfullife.com,hannes@cmpxchg.org,
-	david@kernel.org,dave@stgolabs.net,yanglincheng@kylinos.cn,
+	b=dO/91fUjk6/w7RMYZtJcGNlkKRUeyhkevD8Nc/7MAvhYhYBmJgSZMEgxGn4WouQ2m
+	 +KaG3IK+FOTgcBsTCX1oN/mo9WLGS7OfA2AhlsahkLncV4dv8rI6jwX+XJMFU+5PA/
+	 4XD1IYDD865BlMdSHSDt3t+tuuixBzlziu0j5wpM=
+Date: Thu, 10 Dec 2026 10:15:43 -0800
+To: mm-commits@vger.kernel.org,wujianyue000@gmail.com,ljs@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261210150743.613959-1-vernon2gm@gmail.com>
-References: <20261210150743.613959-1-vernon2gm@gmail.com>
-Subject: + ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch added to mm-nonmm-unstable branch
-Message-Id: <20261210175729.D97D71F0092B@smtp.kernel.org>
+In-Reply-To: <20261209004300.110088-1-wujianyue000@gmail.com>
+References: <20261209004300.110088-1-wujianyue000@gmail.com>
+Subject: [folded-merged] mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix.patch removed from -mm tree
+Message-Id: <20261210181543.DD42B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,82 +54,78 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: ipc/shm: fix SHM_HUGETLB size overflow in newseg()
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
+The quilt patch titled
+     Subject: mm/hugetlb: use vma_test() for reservation flag checks
+has been removed from the -mm tree.  Its filename was
+     mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
-
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because it was folded into mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
 
 ------------------------------------------------------
-From: Vernon Yang <yanglincheng@kylinos.cn>
-Subject: ipc/shm: fix SHM_HUGETLB size overflow in newseg()
-Date: Thu, 10 Dec 2026 23:07:43 +0800
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/hugetlb: use vma_test() for reservation flag checks
+Date: Tue, 08 Dec 2026 19:26:55 -0800
 
-Two missing size overflow checks on the SHM_HUGETLB path in newseg()
-allow shmget() to create invalid shared memory segments:
+Use the VMA flag API for the VM_MAYSHARE checks added by Jianyue Wu's
+HPAGE_RESV_UNMAPPED fix.  The conditions and behaviour are unchanged.
 
-1. hugesize = ALIGN(size, huge_page_size(hs)) can wrap to 0 when
-   huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
-   This creates an unattachable segment backed by a 0-byte inode with
-   no reserved hugepages while charging ns->shm_tot.
-
-2. hugesize is passed to hugetlb_file_setup() and assigned to signed
-   loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
-   SHM_NORESERVE and hugesize > LLONG_MAX, hugetlb_reserve_pages()
-   succeeds and leaves an inode with a negative i_size.
-
-So check for ALIGN() wraparound and (u64)hugesize > MAX_LFS_FILESIZE in
-newseg(), returning -EINVAL for both.
-
-Link: https://patch.msgid.link/20261210150743.613959-1-vernon2gm@gmail.com
-Fixes: af73e4d9506d ("hugetlbfs: fix mmap failure in unaligned size request")
-Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
+Link: https://lore.kernel.org/r/20261209004300.110088-1-wujianyue000@gmail.com
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-839d5886-6759-40eb-860b-64bf7599f112
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Manfred Spraul <manfred@colorfullife.com>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Jianyue Wu <wujianyue000@gmail.com>
+Cc: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
- ipc/shm.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ mm/hugetlb.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/ipc/shm.c~ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg
-+++ a/ipc/shm.c
-@@ -748,6 +748,10 @@ static int newseg(struct ipc_namespace *
- 			goto no_file;
- 		}
- 		hugesize = ALIGN(size, huge_page_size(hs));
-+		if (hugesize < size || (u64)hugesize > MAX_LFS_FILESIZE) {
-+			error = -EINVAL;
-+			goto no_file;
-+		}
+--- a/mm/hugetlb.c~mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix
++++ a/mm/hugetlb.c
+@@ -4982,7 +4982,7 @@ void hugetlb_split(struct vm_area_struct
+ 	 * The reservation owner can unmap folios after vm_area_dup().
+ 	 * Copy the source VMA's flag while holding the file rmap lock.
+ 	 */
+-	if (!(vma->vm_flags & VM_MAYSHARE) &&
++	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
+ 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
+ 		set_vma_resv_flags(new, HPAGE_RESV_UNMAPPED);
  
- 		/* hugetlb_file_setup applies strict accounting */
- 		if (has_no_reserve)
+@@ -5369,7 +5369,7 @@ unsigned long move_hugetlb_page_tables(s
+ 	hugetlb_vma_lock_write(vma);
+ 	i_mmap_lock_write(mapping);
+ 	/* Copy the source VMA's flag even if its PTEs are empty. */
+-	if (!(vma->vm_flags & VM_MAYSHARE) &&
++	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
+ 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
+ 		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
+ 	if (anon_vma)
 _
 
-Patches currently in -mm which might be from yanglincheng@kylinos.cn are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
+selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
+selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
+selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
+selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
+selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
+selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
+selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
+selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
+selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
+selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
+lib-test_hmm-serialize-chunk-removal-with-migration.patch
+mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
+mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
+powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
+ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
+selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
+lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
+nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
+percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
+lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
