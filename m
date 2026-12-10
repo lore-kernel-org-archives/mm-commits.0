@@ -1,48 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946251;
-	b=Y6A9RYunawEyUde8j8kyQzveqU6PVWx19eSEasOECaTXCKatfKWyoLpJFJKE5QJtXkPe
-	 j2+5YtVQLWmq00tch+I7U9foSH3jK3RlwgiiOkyQwh8DoA0LiDvXT+fLPuSq4wsjWWF5R
-	 ZX/oLMTiw3LspYCzKBO2kcy28zg4qKBx3TEXNRyQb8dLWUhqFj0hbTaGdfJNYMMF1z6xU
-	 u3Mc5pHtouQ8qylTpajAu80iyTqMXgJfE+wnr8ZyEK5JL42sKxannyHQqrb5uxfHcwrsj
-	 YKGlQaVQ4dO319Kr996Nqmm8wCd/nFR9157NyViqi7bOcTY2+ew3sPOjnOgpHYLsKCw==
+	t=1796946252;
+	b=TZTbT+hBXW+x0bS6MSGTQlN8ar5Hs7cd3JffN10Y62c/jLsXUFoo/4BXze9hiOZWbMEk
+	 k3BjZ3BMyglCZCzJIk7XjaXAcVWvndguihBbP517+1feZib4dnAzNTYwYzmEdp69FU41T
+	 Vjb7/ULpBH3FnRLInYxM4lHTqz1nyNCESXokA/P75x+DvsfYtrurobJiuFDT0WTETf4JW
+	 R8tYMeu+I+yzIR9SpX/yMClr9OghMSihPB5H5Nrwa1RUL9YK3h43jVWybVN7K4+GVW/JS
+	 jxRj7V+FRefXKiqy40jVIYAb6O+dxg+FH7kSV3okD7I2RZHOeBqj18QIt2UcfNdrTFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946251;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=O6W0w8t3nKW9Ipso4N2pwqA+bwRes3IE3398FDG9XVM=;
-	b=d1X1tHhN/iSBMK2Gf80sZeyrxRp1mWuzKgIQNSeO1SsP/75YndMNTFRg2FRZx9qGQ1SP
-	 LHvuiX16fMAZ/hnjW574WDkvXpzEH+BHtWcyvp2oVkal9T0Qq2TQro4FnsrFILlunDNBN
-	 VGrlELpXnHxAQU39hkQ4rGUU3rGxMQ8LJMG0CWwfww2kUj+L5OFoYUvnass0zIwr7AMZY
-	 EYvD/uPxcNHvYqLfF2RkgGieRP3a54D2eQ94WAxjgVqqctL+bZoWuRFICfbokTJJoCCY5
-	 MctZ5zY1FV3wtHVnm0fACC6dp66EoTh+hA/Ir3bdqqVJDXLxclfTzVRwaR2gIeMSzQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946252;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=UEY3krKAviy6UbptJI31r4jFUM/wrLtWiIwq7GU5Q00=;
+	b=V5k56PhRH7L9AUauytDb/iMLnugGz+y92bQACyXutpM5+Rbo68KbOgrTfifKCMnHmhNj
+	 fHL9+zHbz9U818oTzSP1W4grNj+AUHgCG8wykp9/0nOcha1vwBu7RJz0xVf5qko2weurL
+	 k00weIafvXIyIfTurJkTXiRZOzGk78is0PnsRUSk1mnUUAKaXseYAWt6ZwvEZ/KDUMoPp
+	 sOOd1yEAOfVB2PAod+CutCjCETR7UfhgIryMojMHaEuMLbv4UkAxTg4XXgCseouj23/yV
+	 RUqxl1LFMoerm+NhtlEioYlkt8J8RnnMW1ci/x3hoSlGqYf0D1tG6ctTJujhaJ0YW5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tJP6j6dO;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="08ULh/Tq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D45E606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4CB606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tJP6j6dO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6770C1F00936;
-	Thu, 10 Dec 2026 23:44:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=08ULh/Tq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97D601F00936;
+	Thu, 10 Dec 2026 23:44:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946251;
-	bh=O6W0w8t3nKW9Ipso4N2pwqA+bwRes3IE3398FDG9XVM=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=tJP6j6dOMUNfEp03G8PkB82hWLdrMkEIcOi4fR61Cq/yft/kQ82jRK9+o2tq8ZVvI
-	 Wr5IeEEOETdybzw3MiBnogr8cXOjZnXJIj4LWX+lcUumDH0ak4CbH79p8Zeg626Zck
-	 zeMREBg7hmyW9U6hmwa06wuxoTXuXZ8Y7UvVnT1Q=
-Date: Thu, 10 Dec 2026 15:44:11 -0800
-To: mm-commits@vger.kernel.org,listdansp@mail.ru,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796946252;
+	bh=UEY3krKAviy6UbptJI31r4jFUM/wrLtWiIwq7GU5Q00=;
+	h=Date:To:From:Subject;
+	b=08ULh/Tqb+UUJnlRuLhjKqmIxKwXfUQ1mNdcHjVFZVXYcrHq6E/0PbSY0aaTwfLqi
+	 UpVH6Dltq3kcEsF+XD9/tf4HaetIv7w9d8Pdu+fK6PSHbk89+bb9npLtXj7JyUXETf
+	 ClaVT4GwayYMYE3aWfwOzDojP+rc0Xx19hhvZHq0=
+Date: Thu, 10 Dec 2026 15:44:12 -0800
+To: mm-commits@vger.kernel.org,mark.rutland@arm.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261128004018.135865-1-listdansp@mail.ru>
-References: <20261128004018.135865-1-listdansp@mail.ru>
-Subject: [merged mm-nonmm-stable] lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint.patch removed from -mm tree
-Message-Id: <20261210234411.6770C1F00936@smtp.kernel.org>
+Subject: [merged mm-nonmm-stable] lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch removed from -mm tree
+Message-Id: <20261210234412.97D601F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,91 +51,63 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: lib: interval_tree_test: fix division by zero on a zero endpoint
+     Subject: lib/atomic64: separate hashed locks by SMP cache line
 has been removed from the -mm tree.  Its filename was
-     lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint.patch
+     lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Danila Chernetsov <listdansp@mail.ru>
-Subject: lib: interval_tree_test: fix division by zero on a zero endpoint
-Date: Sat, 28 Nov 2026 00:40:18 +0000
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: lib/atomic64: separate hashed locks by SMP cache line
+Date: Sun, 29 Nov 2026 14:15:31 -0800
 
-The test draws an interval endpoint with
+On machines where SMP_CACHE_BYTES exceeds L1_CACHE_BYTES, two hashed
+atomic64 locks can occupy the same shared cache line.  Concurrent atomic64
+operations on unrelated values then cause avoidable cache-line transfers
+between CPUs.  This affects performance, not the correctness of the locks.
 
-  last = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
+The array is aligned to SMP_CACHE_BYTES, but each union is only
+L1_CACHE_BYTES long.  Align the element type to SMP_CACHE_BYTES and remove
+the redundant padding.  On affected ARC configurations using generic
+atomic64 operations, this separates the locks.  On !SMP, the type needs no
+cache-line padding, so the 16-element array also consumes less memory.
 
-so last is in [0, max_endpoint), and then draws the start with
-
-  start = (prandom_u32_state(&rnd) >> 4) % last;
-
-When last is zero this is a division by zero. The result is undefined,
-and on x86 it triggers a divide error and causes a kernel oops during
-module initialization.
-
-Commit c1fff9794a16 ("lib: interval_tree_test: validate benchmark
-parameters") rejects max_endpoint values below 2, so the case where
-every endpoint is zero is already excluded. It does not prevent an
-individual draw from being zero. With max_endpoint=2 about half of the
-draws are zero, and with the default max_endpoint of ~0 it takes a
-shifted random value of zero, roughly 1 in 2^28 per draw.
-
-The same two-statement pattern is used in init() to generate the nodes
-and in intersection_range_check() and span_iteration_check() to
-generate search ranges, so all three are affected.
-
-The only interval whose last endpoint is 0 is the point [0, 0], and the
-tree allows start == last. When last is zero, use that point and skip
-the modulo. Behavior for last > 0 is unchanged.
-
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
-
-Link: https://patch.msgid.link/20261128004018.135865-1-listdansp@mail.ru
-Fixes: a8ec14d4f6aa ("lib/interval_tree_test.c: allow users to limit scope of endpoint")
-Fixes: 82114e45131f ("lib/interval_tree: add test case for interval_tree_iter_xxx() helpers")
-Fixes: ccaf3efceefc ("lib/interval_tree: add test case for span iteration")
-Signed-off-by: Danila Chernetsov <listdansp@mail.ru>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
 
- lib/interval_tree_test.c |    9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ lib/atomic64.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/lib/interval_tree_test.c~lib-interval_tree_test-fix-division-by-zero-on-a-zero-endpoint
-+++ a/lib/interval_tree_test.c
-@@ -48,7 +48,8 @@ static void init(void)
- 
- 	for (i = 0; i < nnodes; i++) {
- 		u32 b = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
--		u32 a = (prandom_u32_state(&rnd) >> 4) % b;
-+		/* A zero endpoint is the point [0, 0], not a divisor. */
-+		u32 a = b ? (prandom_u32_state(&rnd) >> 4) % b : 0;
- 
- 		nodes[i].start = a;
- 		nodes[i].last = b;
-@@ -165,7 +166,8 @@ static int intersection_range_check(void
- 				last = ULONG_MAX;
- 			} else {
- 				last = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
--				start = (prandom_u32_state(&rnd) >> 4) % last;
-+				/* A zero endpoint is the point [0, 0], not a divisor. */
-+				start = last ? (prandom_u32_state(&rnd) >> 4) % last : 0;
- 			}
- 
- 			/* Walk nodes to mark intersection nodes */
-@@ -272,7 +274,8 @@ static int span_iteration_check(void)
- 				last = ULONG_MAX;
- 			} else {
- 				last = (prandom_u32_state(&rnd) >> 4) % max_endpoint;
--				start = (prandom_u32_state(&rnd) >> 4) % last;
-+				/* A zero endpoint is the point [0, 0], not a divisor. */
-+				start = last ? (prandom_u32_state(&rnd) >> 4) % last : 0;
- 			}
- 
- 			mas_span.first_index = start;
+--- a/lib/atomic64.c~lib-atomic64-separate-hashed-locks-by-smp-cache-line
++++ a/lib/atomic64.c
+@@ -24,10 +24,9 @@
+ /*
+  * Ensure each lock is in a separate cacheline.
+  */
+-static union {
++static struct {
+ 	arch_spinlock_t lock;
+-	char pad[L1_CACHE_BYTES];
+-} atomic64_lock[NR_LOCKS] __cacheline_aligned_in_smp = {
++} ____cacheline_aligned_in_smp atomic64_lock[NR_LOCKS] __cacheline_aligned_in_smp = {
+ 	[0 ... (NR_LOCKS - 1)] = {
+ 		.lock =  __ARCH_SPIN_LOCK_UNLOCKED,
+ 	},
 _
 
-Patches currently in -mm which might be from listdansp@mail.ru are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
+selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
+lib-test_hmm-serialize-chunk-removal-with-migration.patch
+mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
+powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
