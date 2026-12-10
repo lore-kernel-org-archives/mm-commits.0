@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796882918;
-	b=Texv1+/kQ/0s2F1NUB9GA6BV4NVGcmK+s3i2d9KcnOAch3DqF660+wcvNBMz39O+agr3
-	 ohhcWmC645DomL91pohIkmiqNZdYoG2I6vDo5wiXxg9oTd0KHGthk5cbA9MU00e6srVSp
-	 LTVW/07OMsiiDTk5zB+i8/qdYOjGcAjJr0osuZDOxqmkYW6FfZTpN18FMmYWiPtY0dydg
-	 0hMiz6xPM8MtOZ+Kqi+wFq5Lq0wQ0pSM8MVbC3MkRP9+EXVQQoKDi01gAE150RtlCR6v9
-	 5Ko9vQSq2wDkwhQj0E26dm+RpZZRl900mAxsLtqoUMin67o8j81Pqa/Zr7TGjcX/cZg==
+	t=1796883018;
+	b=UuPK9YuvzOSUVV88RuBXnI+CPa29xgI66fPMyPPj2sPXov+5NoQ2MbXbBb4YgxcHBPTy
+	 g4YpWlAVJglTa4RuD8eO9TJMI7YGNOJuj8yXhRBBeSbsE12TTN4Y+MeqH6fK7Uly/qr59
+	 jtBmYqwM4eZnfqhTDstEoGQVb3kP16KZYYKRy+WaAM2WqGEEG311BKiGyYmO9fzEnGTnt
+	 lio48qCdKSH05s/dbUd2s4iTycmes8JWH1pnvyfYbJ6QUoPZ3zUrw+lEiuOrBMZhPrZF6
+	 mT0emh7e2Q0nCBrlzvJRtVQKl0hvBSFuOzDjcOXAa+vgoLYkSEMVtDox6URXl1N0Qtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796883018;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=YC7bBqGWF20YYC7m5d+ocOB1hLacSVB1aIQq5i6neNQ=;
-	b=FscWSMcbpFZxpAfvlr5gCPFEWfgQ10nnoqg60jUkAwn0BfuNqoi7zdwxqV939V5hHoeR
-	 Dkk78pZ1i+hZ5aKoZQ+renZh5mKx7HYnZVJfQcdPm2dYs+Xl7ZoMP6YFOgFQxMwv40Gj1
-	 XJitWMoZwCSAD6UeBXygE/IvX2aVn0RRq13EbrSFtss3TozCyPExgJpkKIm+q354cmeJA
-	 ry0cb8h58ZNK8Whg0YBc4MwvLnkAE36qEbwtMWz/7a2Cng+DkaW1i2nFqXUK7uroqNQN2
-	 NOYpFZA1pydGjvfPopNh04DyfvEUWQ/XxV9RTyqP8egt2Obfs54tsr453Aj36WVQDCA==
+	bh=lWdTKOvB9+2sVVomLeS+R/xRCC3ILI4PcMVfOquV9is=;
+	b=QAyDNNNryHFkidfZ3A4jhOf8bqDx1hCTzBVHsAFP0pSfQM5ESDek3UBGZqPX9uIdWQ5s
+	 gWCRu+rI7G7slvi4Z9UhG8Fe7sCrM/ZV/N8xcQIICnjQBRw7BSAstoeGeIminsD24lW8q
+	 UqtITW+ZQiYlIE57c06jIh9jcI0n0OY2EsZJ7yky/AEQYVa70UtLN4itDYTPxj6ckthqE
+	 XxSJtymp/nHJChm2B3OTgcb1bEZ2QvgtLKDBD2Cs+R/OusnkvVbbGcytxLT+JjAbx2wpM
+	 GByZuSNBOaFIy9apaxs8YeTZ8jE/ifHE7E+5D10RMKxuWo4aOvQzP7BqKKiIGhWjuxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yj0jiqzh;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Q1Om4R3U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BCA606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 06:08:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF6E606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 06:10:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yj0jiqzh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF66D1F00936;
-	Thu, 10 Dec 2026 06:08:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Q1Om4R3U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 160211F0092B;
+	Thu, 10 Dec 2026 06:10:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796882918;
-	bh=YC7bBqGWF20YYC7m5d+ocOB1hLacSVB1aIQq5i6neNQ=;
+	d=linux-foundation.org; s=korg; t=1796883018;
+	bh=lWdTKOvB9+2sVVomLeS+R/xRCC3ILI4PcMVfOquV9is=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=yj0jiqzhqo2mxn3BCZcy5DXzx+jMw3EEZlFb+3egZMzmld0QIhGJ1Ob0Rik44mgdu
-	 dIDPBaYoLeezYy7wy3A4x/bkgwEjxoXI1+PjfJLUA9tVxXp/HwUmj1PCsMbzdAu30c
-	 ofymkXbstt5IJV9YE3wb8sgs4mLC843xbgAj7UPM=
-Date: Wed, 09 Dec 2026 22:08:37 -0800
-To: mm-commits@vger.kernel.org,zenghui.yu@linux.dev,yujiacheng3@huawei.com,
-	shashank.mahadasyam@sony.com,samitolvanen@google.com,petr.pavlu@suse.com,
-	da.gomez@samsung.com,atomlin@atomlin.com,wangxiaolei01@kaihong.com,
-	akpm@linux-foundation.org
+	b=Q1Om4R3Uy4FFnS0CA/pFyhjvpBi7kiql+e0C2eN/gtkfSTA0gCXMPlTaKAVQO71tl
+	 14bInvjhuNlGli0Q65b34y6wkq/OgLrn/a+cKniBiuL6PaSf8SzEWHier3iDBrlQ0j
+	 8s8oXAxzpFVHneXzbx+JimyQHoDoZdJWIOs0RT2w=
+Date: Wed, 09 Dec 2026 22:10:17 -0800
+To: mm-commits@vger.kernel.org,osalvador@suse.de,muchun.song@linux.dev,
+	david@kernel.org,wujianyue000@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261210014522.332727-1-xiaoleiwangxiaolei@gmail.com>
-References: <20261210014522.332727-1-xiaoleiwangxiaolei@gmail.com>
-Subject: + params-reject-command-line-values-for-parameters-without-a-setter.patch added to mm-nonmm-unstable branch
-Message-Id: <20261210060837.DF66D1F00936@smtp.kernel.org>
+In-Reply-To: <20261210001916.129189-1-wujianyue000@gmail.com>
+References: <20261210001916.129189-1-wujianyue000@gmail.com>
+Subject: + mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2.patch added to mm-unstable branch
+Message-Id: <20261210061018.160211F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,14 +55,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: params: reject command-line values for parameters without a setter
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     params-reject-command-line-values-for-parameters-without-a-setter.patch
+     Subject: mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix
+has been added to the -mm mm-unstable branch.  Its filename is
+     mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/params-reject-command-line-values-for-parameters-without-a-setter.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2.patch
 
-This patch will later appear in the mm-nonmm-unstable branch at
+This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -80,72 +78,51 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Subject: params: reject command-line values for parameters without a setter
-Date: Thu, 10 Dec 2026 09:45:22 +0800
+From: Jianyue Wu <wujianyue000@gmail.com>
+Subject: mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix
+Date: Thu, 10 Dec 2026 08:19:14 +0800
 
-parse_one() calls kp->ops->set() whenever a value is supplied on the
-command line, assuming every kernel_param_ops has a setter.  The API
-allows .set to be absent: a parameter registered read-only through
-module_param_cb() with an ops that implements only .get is legal, and the
-sysfs store path checks for it and returns -EPERM.  parse_one() does not,
-so the same parameter is rejected cleanly on a sysfs write but
-dereferences a NULL function pointer when it is given as "name=value"
-instead.  Both the boot path and the module load path go through
-parse_args(), so the missing check is reachable from either:
+make comments explain why-not-what, per Muchun
 
- Unable to handle kernel NULL pointer dereference at virtual address
-   ESR = 0x0000000086000004
-   EC = 0x21: IABT (current EL), IL = 32 bits
-   FSC = 0x04: level 0 translation fault
- Internal error: Oops: 0000000086000004 [#1]  SMP
- Modules linked in: dmatest(+) [last unloaded: dmatest]
- CPU: 3 UID: 0 PID: 1769 Comm: insmod
-   Tainted: G    B            N  7.4.0-rc6-...-dirty #18 PREEMPT_{RT,(full)}
- pc : 0x0
- lr : parse_args+0x454/0x5f0
- Call trace:
-  0x0 (P)
-  load_module+0x5078/0x5be0
-  init_module_from_file+0x15c/0x180
-  idempotent_init_module+0x2e0/0x578
-  ...
-  el0t_64_sync+0x198/0x1a0
- ---[ end trace 0000000000000000 ]---
-
-Handle the case before the call: if the parameter has no setter, return
--EPERM as param_attr_store() does.  parse_args() then reports the
-parameter as invalid and the value is ignored, and load_module() fails
-cleanly instead of dereferencing NULL.
-
-Link: https://patch.msgid.link/20261210014522.332727-1-xiaoleiwangxiaolei@gmail.com
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Link: https://patch.msgid.link/20261210001916.129189-1-wujianyue000@gmail.com
+Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Petr Pavlu <petr.pavlu@suse.com>
-Cc: Sami Tolvanen <samitolvanen@google.com>
-Cc: Aaron Tomlin <atomlin@atomlin.com>
-Cc: Daniel Gomez <da.gomez@samsung.com>
-Cc: Zenghui Yu <zenghui.yu@linux.dev>
-Cc: Shashank Balaji <shashank.mahadasyam@sony.com>
-Cc: Jiacheng Yu <yujiacheng3@huawei.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
 
- kernel/params.c |    2 ++
- 1 file changed, 2 insertions(+)
+ mm/hugetlb.c |    9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
---- a/kernel/params.c~params-reject-command-line-values-for-parameters-without-a-setter
-+++ a/kernel/params.c
-@@ -143,6 +143,8 @@ static int parse_one(char *param,
- 			if (!val &&
- 			    !(params[i].ops->flags & KERNEL_PARAM_OPS_FL_NOARG))
- 				return -EINVAL;
-+			if (!params[i].ops->set)
-+				return -EPERM;
- 			pr_debug("handling %s with value '%s'\n", param,
- 				val ? val : "no-arg");
- 			kernel_param_lock(params[i].mod);
+--- a/mm/hugetlb.c~mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2
++++ a/mm/hugetlb.c
+@@ -4979,8 +4979,8 @@ void hugetlb_split(struct vm_area_struct
+ 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
+ 
+ 	/*
+-	 * The reservation owner can unmap folios after vm_area_dup().
+-	 * Copy the source VMA's flag while holding the file rmap lock.
++	 * The reservation owner can unmap a folio after vm_area_dup(),
++	 * leaving the new VMA without the flag that makes faults fail.
+ 	 */
+ 	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
+ 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
+@@ -5368,7 +5368,10 @@ unsigned long move_hugetlb_page_tables(s
+ 	/* Prevent race with file truncation */
+ 	hugetlb_vma_lock_write(vma);
+ 	i_mmap_lock_write(mapping);
+-	/* Copy the source VMA's flag even if its PTEs are empty. */
++	/*
++	 * The reservation owner can unmap the source folio before the
++	 * move. Preserve SIGBUS on later faults in the destination VMA.
++	 */
+ 	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
+ 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
+ 		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
 _
 
-Patches currently in -mm which might be from wangxiaolei01@kaihong.com are
+Patches currently in -mm which might be from wujianyue000@gmail.com are
 
-params-reject-command-line-values-for-parameters-without-a-setter.patch
+mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
+mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2.patch
 
