@@ -1,48 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796882152;
-	b=K6d7tKT1+DZ5f6Vt9pvv5uEoSLI+aNzgUMHYaOcSrTa5Hx5BuVu6JJamlXyfeoTHzNrs
-	 /VJgdsIT9dwtNIhZUe2pmweFYauxNOnWka+Rwoc8OpIi68WsO1G469hQszcVBtdRHMO2q
-	 /Agh1P5xBfGtJYA9RArwe/q6oRp0MkJZt1I0c6O1tLubkkoXL3UMXU5MS7jlX51kUq893
-	 XkmGqd61Cl4Eeu8LbVNcYTVuwjRHoRXPoDhNBfvVdpubLRtWc/qdLM6m/2dvuCLiq8r4z
-	 rqz9JbAB06RmESorUrO2YyxiU4aKSxPpZIoakJKumUevaIkfp2er8526LRfnU03+OZw==
+	t=1796882918;
+	b=Texv1+/kQ/0s2F1NUB9GA6BV4NVGcmK+s3i2d9KcnOAch3DqF660+wcvNBMz39O+agr3
+	 ohhcWmC645DomL91pohIkmiqNZdYoG2I6vDo5wiXxg9oTd0KHGthk5cbA9MU00e6srVSp
+	 LTVW/07OMsiiDTk5zB+i8/qdYOjGcAjJr0osuZDOxqmkYW6FfZTpN18FMmYWiPtY0dydg
+	 0hMiz6xPM8MtOZ+Kqi+wFq5Lq0wQ0pSM8MVbC3MkRP9+EXVQQoKDi01gAE150RtlCR6v9
+	 5Ko9vQSq2wDkwhQj0E26dm+RpZZRl900mAxsLtqoUMin67o8j81Pqa/Zr7TGjcX/cZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882152;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=WfES4tZk50z3YoIUTZAi7m8leeEuP3ycZEQecSY2S+s=;
-	b=BSuk13J90rEU8VU1m4D+QTriyvaTUAGCjIsDM4/BRAjZkM05HAjTZhTtXCy/vHtnq6p8
-	 YexOC+w4l0AJHpaCT63lYcsESuPCqZkn1h7Pls2lYhWY75W4iOnDGb5ABMSKF+PiQnYv1
-	 VlT57cXabA+nhi1fALiPkZZ3q7F4VtscSU4mantJETfiPrliuTgGSAxKps5ojE0FqKbZF
-	 Oy2fQa4+a7yHGHZl1eRhvpKOEtZ7w9Kud/Db54mjoN2K3ETX2LuHK3INR262YPqf8H21G
-	 tabHshqiSeosfN0rGg2cuYbvRggp6DPJnJqKisxbCnDE2eWp9HFR4hKBM56zaiczMSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882918;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=YC7bBqGWF20YYC7m5d+ocOB1hLacSVB1aIQq5i6neNQ=;
+	b=FscWSMcbpFZxpAfvlr5gCPFEWfgQ10nnoqg60jUkAwn0BfuNqoi7zdwxqV939V5hHoeR
+	 Dkk78pZ1i+hZ5aKoZQ+renZh5mKx7HYnZVJfQcdPm2dYs+Xl7ZoMP6YFOgFQxMwv40Gj1
+	 XJitWMoZwCSAD6UeBXygE/IvX2aVn0RRq13EbrSFtss3TozCyPExgJpkKIm+q354cmeJA
+	 ry0cb8h58ZNK8Whg0YBc4MwvLnkAE36qEbwtMWz/7a2Cng+DkaW1i2nFqXUK7uroqNQN2
+	 NOYpFZA1pydGjvfPopNh04DyfvEUWQ/XxV9RTyqP8egt2Obfs54tsr453Aj36WVQDCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WZn6nPue;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yj0jiqzh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7499E606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 05:55:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BCA606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 06:08:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WZn6nPue
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE1771F00A04;
-	Thu, 10 Dec 2026 05:55:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yj0jiqzh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF66D1F00936;
+	Thu, 10 Dec 2026 06:08:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796882152;
-	bh=WfES4tZk50z3YoIUTZAi7m8leeEuP3ycZEQecSY2S+s=;
-	h=Date:To:From:Subject;
-	b=WZn6nPueRYaoP2YfS0S0Ple+nF0K86V2tMeWnbRGYSZFesRgKuzsuddFic59yN9Ro
-	 BvF59BISqxf2XKM+KoZxbC5xofVFIPwbUyHu6eUZsbiX9YEJp6+n70DNvgjGe6Ta5E
-	 lQx8P5DN5oPaoteJ7W6nKab8fZeo/05gpRetJf6Q=
-Date: Wed, 09 Dec 2026 21:55:51 -0800
-To: mm-commits@vger.kernel.org,ritesh.list@gmail.com,npiggin@gmail.com,
-	muchun.song@linux.dev,mpe@ellerman.id.au,maddy@linux.ibm.com,
-	donettom@linux.ibm.com,chleroy@kernel.org,aneesh.kumar@linux.ibm.com,
+	d=linux-foundation.org; s=korg; t=1796882918;
+	bh=YC7bBqGWF20YYC7m5d+ocOB1hLacSVB1aIQq5i6neNQ=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=yj0jiqzhqo2mxn3BCZcy5DXzx+jMw3EEZlFb+3egZMzmld0QIhGJ1Ob0Rik44mgdu
+	 dIDPBaYoLeezYy7wy3A4x/bkgwEjxoXI1+PjfJLUA9tVxXp/HwUmj1PCsMbzdAu30c
+	 ofymkXbstt5IJV9YE3wb8sgs4mLC843xbgAj7UPM=
+Date: Wed, 09 Dec 2026 22:08:37 -0800
+To: mm-commits@vger.kernel.org,zenghui.yu@linux.dev,yujiacheng3@huawei.com,
+	shashank.mahadasyam@sony.com,samitolvanen@google.com,petr.pavlu@suse.com,
+	da.gomez@samsung.com,atomlin@atomlin.com,wangxiaolei01@kaihong.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: + powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch added to mm-unstable branch
-Message-Id: <20261210055551.EE1771F00A04@smtp.kernel.org>
+In-Reply-To: <20261210014522.332727-1-xiaoleiwangxiaolei@gmail.com>
+References: <20261210014522.332727-1-xiaoleiwangxiaolei@gmail.com>
+Subject: + params-reject-command-line-values-for-parameters-without-a-setter.patch added to mm-nonmm-unstable branch
+Message-Id: <20261210060837.DF66D1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,14 +57,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: powerpc/mm/radix: map only the requested vmemmap range with base pages
-has been added to the -mm mm-unstable branch.  Its filename is
-     powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
+     Subject: params: reject command-line values for parameters without a setter
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     params-reject-command-line-values-for-parameters-without-a-setter.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/params-reject-command-line-values-for-parameters-without-a-setter.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -77,96 +80,72 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: powerpc/mm/radix: map only the requested vmemmap range with base pages
-Date: Wed, 09 Dec 2026 20:37:14 -0800
+From: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Subject: params: reject command-line values for parameters without a setter
+Date: Thu, 10 Dec 2026 09:45:22 +0800
 
-On powerpc64le (radix, 64K pages), a 1G-aligned device DAX namespace
-failed to probe after a neighbouring fsdax namespace had its PMD_SIZE
-vmemmap allocation fail, and kept failing after the fsdax namespace was
-destroyed:
+parse_one() calls kp->ops->set() whenever a value is supplied on the
+command line, assuming every kernel_param_ops has a setter.  The API
+allows .set to be absent: a parameter registered read-only through
+module_param_cb() with an ops that implements only .get is legal, and the
+sysfs store path checks for it and returns -EPERM.  parse_one() does not,
+so the same parameter is rejected cleanly on a sysfs write but
+dereferences a NULL function pointer when it is given as "name=value"
+instead.  Both the boot path and the module load path go through
+parse_args(), so the missing check is reachable from either:
 
-  WARNING: mm/sparse-vmemmap.c:268 at vmemmap_populate_basepages+0x42c/0x680, CPU#7: ndctl/470
+ Unable to handle kernel NULL pointer dereference at virtual address
+   ESR = 0x0000000086000004
+   EC = 0x21: IABT (current EL), IL = 32 bits
+   FSC = 0x04: level 0 translation fault
+ Internal error: Oops: 0000000086000004 [#1]  SMP
+ Modules linked in: dmatest(+) [last unloaded: dmatest]
+ CPU: 3 UID: 0 PID: 1769 Comm: insmod
+   Tainted: G    B            N  7.4.0-rc6-...-dirty #18 PREEMPT_{RT,(full)}
+ pc : 0x0
+ lr : parse_args+0x454/0x5f0
+ Call trace:
+  0x0 (P)
+  load_module+0x5078/0x5be0
+  init_module_from_file+0x15c/0x180
+  idempotent_init_module+0x2e0/0x578
+  ...
+  el0t_64_sync+0x198/0x1a0
+ ---[ end trace 0000000000000000 ]---
 
-If the PMD_SIZE allocation for a vmemmap block fails,
-radix__vmemmap_populate() falls back to base pages, starting from the
-PMD-aligned address rather than start.  That maps vmemmap pages outside
-the requested range.  A later hotplug overlapping that PMD finds PTEs
-already present and hits the WARN.  The device DAX namespace then fails to
-probe.  Skip addresses below start in the base page loop.
+Handle the case before the call: if the parameter has no setter, return
+-EPERM as param_attr_store() does.  parse_args() then reports the
+parameter as invalid and the value is ignored, and load_module() fails
+cleanly instead of dereferencing NULL.
 
-The rounding came with f5164797284d, before "mm: Generalize HVO vmemmap
-population", which makes the left-over entries fatal.
-
-Fixes: f5164797284d ("book3s64/radix : Optimize vmemmap start alignment")
+Link: https://patch.msgid.link/20261210014522.332727-1-xiaoleiwangxiaolei@gmail.com
+Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Donet Tom <donettom@linux.ibm.com>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Petr Pavlu <petr.pavlu@suse.com>
+Cc: Sami Tolvanen <samitolvanen@google.com>
+Cc: Aaron Tomlin <atomlin@atomlin.com>
+Cc: Daniel Gomez <da.gomez@samsung.com>
+Cc: Zenghui Yu <zenghui.yu@linux.dev>
+Cc: Shashank Balaji <shashank.mahadasyam@sony.com>
+Cc: Jiacheng Yu <yujiacheng3@huawei.com>
 
- arch/powerpc/mm/book3s64/radix_pgtable.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ kernel/params.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages
-+++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
-@@ -1069,6 +1069,7 @@ int __meminit radix__vmemmap_populate(un
- 	pmd_t *pmd;
- 	pte_t *pte;
- 	unsigned long pfn = page_to_pfn((struct page *)start);
-+	unsigned long base_start = ALIGN_DOWN(start, PAGE_SIZE);
- 
- 	if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
- 		return vmemmap_populate_hugepages(start, end, node, NULL);
-@@ -1149,6 +1150,14 @@ int __meminit radix__vmemmap_populate(un
- 		}
- base_mapping:
- 		/*
-+		 * Base pages below the requested range would map the
-+		 * vmemmap of other sections and would never be freed.
-+		 */
-+		if (addr < base_start) {
-+			next = base_start;
-+			continue;
-+		}
-+		/*
- 		 * Not able allocate higher order memory to back memmap
- 		 * or we found a pointer to pte page. Allocate base page
- 		 * size vmemmap
+--- a/kernel/params.c~params-reject-command-line-values-for-parameters-without-a-setter
++++ a/kernel/params.c
+@@ -143,6 +143,8 @@ static int parse_one(char *param,
+ 			if (!val &&
+ 			    !(params[i].ops->flags & KERNEL_PARAM_OPS_FL_NOARG))
+ 				return -EINVAL;
++			if (!params[i].ops->set)
++				return -EPERM;
+ 			pr_debug("handling %s with value '%s'\n", param,
+ 				val ? val : "no-arg");
+ 			kernel_param_lock(params[i].mod);
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from wangxiaolei01@kaihong.com are
 
-selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
-selftests-mm-memory-failure-truncate-poisoned-fuse-page-cache-before-teardown.patch
-selftests-mm-memory-failure-skip-poisoned-dirty-page-cache-on-nilfs2.patch
-selftest-mm-memory-failure-keep-page-cache-files-linked-until-cleanup.patch
-selftests-mm-memory-failure-skip-hard-dirty-page-cache-test-on-cephfs.patch
-selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
-selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
-selftests-mm-memory-failure-write-the-whole-page-cache-test-file-for-omfs.patch
-selftests-mm-memory-failure-accept-eio-from-close-after-poisoning-dirty-data.patch
-selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
-lib-test_hmm-serialize-chunk-removal-with-migration.patch
-mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
-mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix.patch
-powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
-ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
-selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
-lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
-nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
-percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
-lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+params-reject-command-line-values-for-parameters-without-a-setter.patch
 
