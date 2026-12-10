@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942349;
-	b=wViCmyBLq7ClCohu4d3gxdilk1KLCqolqw8vkaKfBEf0v4TpOUOtk2sJd+9U1qtvgS2n
-	 YzKk+pkFzxloV2JJYkmviuOCnudARkbnVuzNoGq6U9oD+0W4J/S6+K3AL+QY/jXO7V5st
-	 msFjnzwgkD/WYh2IoYF1s1x/ZCSC8Giai93a9Fl965gaIUaOi5ilhlGDTtLUDHPtYJz06
-	 pZR9dlZTT26N2s7CtJ/3PHD6yZMYzOXeHEcJqy82LFdTS68dqXKYSemZ3K1DE4mibvNas
-	 3XThRZ8XgsDVlxk1aUpJgOrhHDjtFX7GYfLoUfOsCX2d9THkWeBME3kwiKJhWXA5zlA==
+	t=1796942350;
+	b=glNe4vohGzqOi2zfzNzhy+KtemcMfm1uyfAiDzu/MQFrHAPssIH9Fi1RExOGRl5qg+I1
+	 wpI4ibjWKTlBNebEmJtD5hXGcUAbsepYPCV2v0ppw/HQRAtA5BwO/lSc5x9COI/8EvoZw
+	 BAbKmXxN4hFzcaW1fmtVxTMmrGQTp8w0cySUDkB+8HuPWH3DfSdMQLRObkbVdYzfP4l7/
+	 7lMfYv48XJ3xmQbPy/LjIyIei/0zIrdwrCOqzPrrwYeyFnqbYVhVW8KmsuAATRB1hgtWN
+	 zXgRtAyVylG0qDYBDCsAxmo1At+n2fIYF+0OCLS3Pil7GU666h3FLb9y/5r83Ed+r3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942349;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=kvs8VN4h6GhXqgGg1bSNJeV788Lw/42TP3zH3RA2Wlc=;
-	b=pOfwsBh0xyw9dM1QHbRkl5TYNHWozlkvDIgWauu6Ib0nIA6fYMiAFxXaNv+CYOgtOHFl
-	 LcKKhU3rPLRONY4Bb+9J4j7mI/A4Xmf6UEd90qAfF9x47MP9DdA0Gh8vunMJUdRQtz2lg
-	 4aaT+7ZCs6gQurrSV1EgVfh9nKssK/qdrwES/90ble55auuEWxJQSvHvA7ICwP2jkG8aM
-	 jpERETOlmIBAXM6OJJTuB6FNvRl6WSVoZM7Nrdw//7sWBIzusqAu6e0AcNztvmumNqasz
-	 gI418a4hDoXNKEOpDvIXhe7Qp7jTNiupCgd9+Z2KZq2LA6twWsXPH5Gr2JeLybbPWRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942350;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=8Ec0paPN0ERRwATCDgT3e14EY3dQsQ9szy2QKE6BbPE=;
+	b=eLu8/G1/bwH2nGLAy6X9d5fTDs1P19UiVSf+3GfXK6d43uEWvWO7Y5mjLVYPjGEgJIUv
+	 YTBtAC/NKY1TKNJzEY1l6E02HlLpuuVj4kHHOxFhd4n4g6kqnJw3rLAYBXIzt9MqWKttg
+	 8rhnIYvZA8n3hiVk5/5NIbB+rxuGjGFBplD/BTNTvrMDqj/QBRBeYF6G8ENpMjqsy3lmV
+	 G+rcSDEyzW4Cp3T/lhf288xhnCYrUy7hiP7qlqOfA0teNMahk2ZPUVQjXetOTBeJPfHW4
+	 7pIYoUzSjfK8zFUiRNC0vNT8yn2pT7n1xPnkwEE4JR9uozKXsAhCIkHDickd5159hEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kagcJy9i;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=C7yCgrGU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0526E606A329;
-	Thu, 10 Dec 2026 22:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D386606A327
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kagcJy9i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41C41F0092B;
-	Thu, 10 Dec 2026 22:39:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=C7yCgrGU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 169CD1F00A04;
+	Thu, 10 Dec 2026 22:39:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942348;
-	bh=kvs8VN4h6GhXqgGg1bSNJeV788Lw/42TP3zH3RA2Wlc=;
-	h=Date:To:From:Subject;
-	b=kagcJy9iOThu9q3pTJeTTeE1RWNpFGZpDVulhlsaubIhrJx5pn6sKYOUItIsqmopF
-	 go34FRpjaUFgjdfn1mpqej0MlXUHEYM0fT18bnyH5td6u9VGoq6F1xsxwwy17+gv5K
-	 F9dhcRKEAAFsPgOyP0CHeQmxpBuY33tWd6Vg0E4g=
-Date: Thu, 10 Dec 2026 14:39:08 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
-	ljs@kernel.org,leon@kernel.org,kas@kernel.org,jgg@ziepe.ca,jgg@nvidia.com,
-	david@kernel.org,dave.hansen@linux.intel.com,bp@alien8.de,apopple@nvidia.com,
-	gourry@gourry.net,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796942350;
+	bh=8Ec0paPN0ERRwATCDgT3e14EY3dQsQ9szy2QKE6BbPE=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=C7yCgrGUOfBthTvBOPCqDFywNRdZ4p/zHhKI4QsudswkoXYm1eykiIOGd4Y+7LLhN
+	 qDJAwaoX9VG9dYhPph0rR613DmEWy8gKE+kVfN/UgetKTDvcLEcViI9CVvxvPMWJv2
+	 PB6/kZKPgbRiMdSBe+BAqRDw58jO6paaz2H8/hJw=
+Date: Thu, 10 Dec 2026 14:39:09 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,rdunlap@infradead.org,
+	lienze@kylinos.cn,jm5905938@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-stable] mm-hmm-reject-shadow-stack-mappings.patch removed from -mm tree
-Message-Id: <20261210223908.C41C41F0092B@smtp.kernel.org>
+In-Reply-To: <20261116151057.81692-2-sj@kernel.org>
+References: <20261116151057.81692-2-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion.patch removed from -mm tree
+Message-Id: <20261210223910.169CD1F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,71 +55,165 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hmm: reject shadow-stack mappings
+     Subject: mm/damon/paddr: add KUnit tests for addr_unit conversion
 has been removed from the -mm tree.  Its filename was
-     mm-hmm-reject-shadow-stack-mappings.patch
+     mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-Subject: mm/hmm: reject shadow-stack mappings
-Date: Fri, 13 Nov 2026 14:55:36 -0500
+From: Aveline Noir <jm5905938@gmail.com>
+Subject: mm/damon/paddr: add KUnit tests for addr_unit conversion
+Date: Mon, 16 Nov 2026 07:10:51 -0800
 
-On x86, a shadow-stack PTE has its ordinary write bit clear.  The CPU
-rejects ordinary stores, but pte_write() reports it writable because
-shadow-stack instructions can write it.  HMM consequently sets
-HMM_PFN_WRITE.  Nouveau uses that flag for GPU write permission, and
-RDMA on-demand paging can use it to grant device write permission to a
-registered memory region.  A device, or an RDMA peer with write access
-to that region, can then overwrite the process's shadow stack,
-potentially corrupting return addresses or bypassing that protection.
+Patch series "mm/damon: add paddr kunit and replace weird "same to" uses in
+design doc".
 
-Reject shadow-stack VMAs in hmm_vma_walk_test(), including read access.
-A requested fault returns -EFAULT; a snapshot records HMM_PFN_ERROR.
+Add kunit tests for physical address space DAMON operation set, via
+patch 1 from Avelin Noir.  Use idiomatic "same as" instead of weird
+"same to" in design doc, via patch 2 from Enze Li.
 
-Link: https://lore.kernel.org/20261113195536.2660763-1-gourry@gourry.net
-Link: https://lore.kernel.org/linux-mm/20261111-mason-migrate-et-al-fixes-v1-10-3d2454362e8d@kernel.org/
-Fixes: 54007f818206 ("mm: Introduce VM_SHADOW_STACK for shadow stack memory")
-Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+This is a batched reposting of DAMON patches for mm.git merge request.
+Refer to changelog in each patch for their real changelog.
+
+
+This patch (of 2):
+
+damon_pa_phys_addr() and damon_pa_core_addr() convert between DAMON core
+addresses and physical addresses using addr_unit.  addr_unit lets 32-bit
+kernels with a 64-bit phys_addr_t monitor physical memory above 4 GiB,
+but no test covers the conversions.
+
+Add a KUnit suite for both helpers, including a case for addresses above
+4 GiB that is skipped when phys_addr_t is 32-bit.
+
+[jm5905938@gmail.com: avoid truncation warning in high-address KUnit test]
+  Link: https://patch.msgid.link/20261118-fix-damon-paddr-sparse-20261118-v1-1-3a0e943406d5@gmail.com
+Link: https://lore.kernel.org/20261116151057.81692-1-sj@kernel.org
+Link: https://patch.msgid.link/20261116151057.81692-2-sj@kernel.org
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: <stable@vger.kernel.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: Enze Li <lienze@kylinos.cn>
+Cc: Randy Dunlap <rdunlap@infradead.org>
 
- mm/hmm.c |    3 +++
- 1 file changed, 3 insertions(+)
+ mm/damon/Kconfig             |   12 +++++++
+ mm/damon/paddr.c             |    2 +
+ mm/damon/tests/.kunitconfig  |    4 ++
+ mm/damon/tests/paddr-kunit.h |   56 +++++++++++++++++++++++++++++++++
+ 4 files changed, 74 insertions(+)
 
---- a/mm/hmm.c~mm-hmm-reject-shadow-stack-mappings
-+++ a/mm/hmm.c
-@@ -597,6 +597,7 @@ static int hmm_vma_walk_test(unsigned lo
- 	struct vm_area_struct *vma = walk->vma;
+--- a/mm/damon/Kconfig~mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion
++++ a/mm/damon/Kconfig
+@@ -65,6 +65,18 @@ config DAMON_VADDR_KUNIT_TEST
  
- 	if (!(vma->vm_flags & (VM_IO | VM_PFNMAP)) &&
-+	    !vma_test_single_mask(vma, VMA_SHADOW_STACK) &&
- 	    vma->vm_flags & VM_READ)
- 		return 0;
+ 	  If unsure, say N.
  
-@@ -608,6 +609,8 @@ static int hmm_vma_walk_test(unsigned lo
- 	 * allow write access either. HMM does not support architectures that
- 	 * allow write without read.
- 	 *
-+	 * Devices must not gain ordinary write access to shadow stacks.
-+	 *
- 	 * If a fault is requested for an unsupported range then it is a hard
- 	 * failure.
- 	 */
++config DAMON_PADDR_KUNIT_TEST
++	bool "Tets for DAMON physical address operations" if !KUNIT_ALL_TESTS
++	depends on DAMON_PADDR && KUNIT=y
++	default KUNIT_ALL_TESTS
++	help
++	  This builds the DAMON physical address operations Kunit test suite.
++
++	  For more information on KUnit and unit tests in general, please refer
++	  to the KUnit documentation.
++
++	  If unsure, say N.
++
+ config DAMON_SYSFS
+ 	bool "DAMON sysfs interface"
+ 	depends on DAMON && SYSFS
+--- a/mm/damon/paddr.c~mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion
++++ a/mm/damon/paddr.c
+@@ -479,3 +479,5 @@ static int __init damon_pa_initcall(void
+ }
+ 
+ subsys_initcall(damon_pa_initcall);
++
++#include "tests/paddr-kunit.h"
+--- a/mm/damon/tests/.kunitconfig~mm-damon-paddr-add-kunit-tests-for-addr_unit-conversion
++++ a/mm/damon/tests/.kunitconfig
+@@ -9,6 +9,10 @@ CONFIG_PAGE_IDLE_FLAG=y
+ CONFIG_DAMON_VADDR=y
+ CONFIG_DAMON_VADDR_KUNIT_TEST=y
+ 
++# for DAMON paddr ops
++CONFIG_DAMON_PADDR=y
++CONFIG_DAMON_PADDR_KUNIT_TEST=y
++
+ # for DAMON sysfs interface
+ CONFIG_SYSFS=y
+ CONFIG_DAMON_SYSFS=y
+diff --git a/mm/damon/tests/paddr-kunit.h a/mm/damon/tests/paddr-kunit.h
+new file mode 100644
+--- /dev/null
++++ a/mm/damon/tests/paddr-kunit.h
+@@ -0,0 +1,56 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Data Access Monitor Unit Tests
++ */
++
++#ifdef CONFIG_DAMON_PADDR_KUNIT_TEST
++
++#ifndef _DAMON_PADDR_TEST_H
++#define _DAMON_PADDR_TEST_H
++
++#include <kunit/test.h>
++
++static void damon_test_pa_phys_addr(struct kunit *test)
++{
++	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(0x1000, 1), 0x1000);
++	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(0x40000, 0x1000), 0x40000000);
++}
++
++static void damon_test_pa_core_addr(struct kunit *test)
++{
++	KUNIT_EXPECT_EQ(test, damon_pa_core_addr(0x1000000, 0x1000), 0x1000);
++	/* The conversion rounds down. */
++	KUNIT_EXPECT_EQ(test, damon_pa_core_addr(0x1fff, 0x1000), 1);
++	KUNIT_EXPECT_EQ(test, damon_pa_core_addr(0xfff, 0x1000), 0);
++}
++
++static void damon_test_pa_addr_over_4g(struct kunit *test)
++{
++#ifdef CONFIG_PHYS_ADDR_T_64BIT
++	unsigned long addr = 0xffffffffUL;
++	unsigned long addr_unit = 0x1000;
++	u64 pa = 0xffffffff000ULL;
++
++	KUNIT_EXPECT_EQ(test, damon_pa_phys_addr(addr, addr_unit), pa);
++	KUNIT_EXPECT_EQ(test, damon_pa_core_addr(pa, addr_unit), addr);
++#else
++	kunit_skip(test, "phys_addr_t is 32-bit");
++#endif
++}
++
++static struct kunit_case damon_paddr_test_cases[] = {
++	KUNIT_CASE(damon_test_pa_phys_addr),
++	KUNIT_CASE(damon_test_pa_core_addr),
++	KUNIT_CASE(damon_test_pa_addr_over_4g),
++	{},
++};
++
++static struct kunit_suite damon_paddr_test_suite = {
++	.name = "damon-paddr",
++	.test_cases = damon_paddr_test_cases,
++};
++kunit_test_suite(damon_paddr_test_suite);
++
++#endif /* _DAMON_PADDR_TEST_H */
++
++#endif	/* CONFIG_DAMON_PADDR_KUNIT_TEST */
 _
 
-Patches currently in -mm which might be from gourry@gourry.net are
+Patches currently in -mm which might be from jm5905938@gmail.com are
 
+mm-damon-paddr-skip-non-lru-folios-as-a-whole-in-pageout.patch
+mm-damon-core-skip-apply_probes-when-no-probes-are-installed.patch
+selftests-damon-damos_quota-skip-the-last-sample-when-counting-exceeds.patch
+mm-hugetlb-serialize-subpool-release-with-folio-reserve-restoration.patch
 
