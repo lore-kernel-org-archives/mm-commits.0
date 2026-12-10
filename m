@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942504;
-	b=NHR0PTuwXuwf02CFdL5J+/XaXJtCfabPMlaan3BcdsoI0oxJRNX/KLVi1ARg6uHA+XRl
-	 XTPGO2Hv8FV7GxIarwJ5gi3uU06LnjR8Dpl178fWgcsXBBIodJrsnKnwrV1pZwbS5646u
-	 SmMLI9M3svlTua7gNLW6knRotnOzHDmYy9o7yWMIH+NKhRnJ8noLJ5G5WuBHiU1YdxnOR
-	 q8LgEvaOBsaNprIuIhQZXXps11F3X3P9gJHM9ntg6Y6RrZRL1JC7FWUFqviJcMCtNUj1u
-	 jp8mKK45ToCVMWXWQJRVab+cfVUg75QvcMvijwnLlnDCr5IaWPgsFGkrOY7lL0ADQAw==
+	t=1796942505;
+	b=D0Oegx4z+vXHFim5RhhqwVVQW1AIgjWn55WY38WdSfMlCxJIO0P7to7H9DnQQAQmUQ/P
+	 gzAHKGOKoxs/2I8yoBdjFNVaJBI1Tye4zmZZTb3aqM7/TaaSXAeV2IWIrWfPsTlI/fGW3
+	 fGlkYcOzrosBlYfhlRQH9fQYSfXAUBluxNGZWQDkynwMMk84Ax64kb+KSHMDrJ/jNg6jo
+	 PJ6HMVi4/I8KayEcRTQWqGMh/jAda9Hn/jpDb0j7JxN171C+8gyA1IiByQyy3OZPmyRqp
+	 6q0CJFrsiFgOWd0c8gu22Uo6H4zheo0sTas/QQ+8HNXukdLqkdiVo4TRwXSmNIoqkYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942505;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=n2ihcWcBN9B7+RYoeZb918ma4QFbBT0bQ/7Ep58VFfw=;
-	b=x1yxmabP99W2fbPJL5nfBP0B8ZKvy2IKqETpJAyY873SkraepLa5kzNQcuE6kB1lwArB
-	 t4lgog6jzacWoH+GtwNQaVXGUu8aj1RpFKN5xHit2TSw3F1hed0KZ9+cUEJN87pKDokJ/
-	 VKl2wSQDaCv1DOBqEifKwjbNWi+y0TF0QBmG3ioMwOy6iP+II0GU2ZeYssSex5FbvekNS
-	 ZLNyK8nzmpofckOQzGvdRNbqvM3Sk17pL77WbcVrbX/fqdPUb5PwzYWpsGAEWW7Qn8AGR
-	 L/TPhAccdsjced3eZn9gnOUoC3yywlL62LCtJ3w2WK+1kaVjs22tzR3sNCKQH+NraGQ==
+	bh=hOiqeXHNNJEvc5WvzP5qDVVA0i/XBT9RwP4yj6CykaY=;
+	b=X64jSEmsFzMz6MhInifiMrspXzC72xP90ETbMt7wP7eoba861naa1LAVUQo18Z9J1eZw
+	 t/aoY2HQrULpTOgyy120n/cJIUfWEGJUn6DSr5I0MhcJUgJnxjtUeiW1tnfvhSEjvzvGu
+	 4W5qX57C2lWULJJUnNNPlOsckK++CY0uwvVTn4DwDAnhKWVF0VXqcKen8JAosd80fw5Jx
+	 IdB0SI/UQ1bzoaEkjT6SIrPI95fOQos1tlTO25XFqw8H32HTe6oGLPguDImqV7FmIrTay
+	 PTQFeuW4RxQkDCzmaiInZbBA/usfUOi4+X2qPDi2JDvjUwkrsnEgRIfq92EXwE6lYmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MemH9h7R;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="F+/9Qv6s";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E22606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAAF606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MemH9h7R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA051F0092B;
-	Thu, 10 Dec 2026 22:41:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=F+/9Qv6s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04A341F0092B;
+	Thu, 10 Dec 2026 22:41:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942503;
-	bh=n2ihcWcBN9B7+RYoeZb918ma4QFbBT0bQ/7Ep58VFfw=;
+	d=linux-foundation.org; s=korg; t=1796942505;
+	bh=hOiqeXHNNJEvc5WvzP5qDVVA0i/XBT9RwP4yj6CykaY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=MemH9h7RzelIea4EW7L9ClSfiGvdRtK9DnCIOSraB2XzuqoX5j3k8TLjpM1r4/w/j
-	 FWEpYKrUiQPCvA5TLsMBWh+2gJ2HsdAAeAhHj32ZLjlCFDLPIkUXxz9j4M3FFOgxUM
-	 Yq+3at7At4afv9UPrnyduxiZoV/k6JNhMM6iyXms=
-Date: Thu, 10 Dec 2026 14:41:43 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,lienze@kylinos.cn,
-	lianux.mm@gmail.com,jm5905938@gmail.com,sj@kernel.org,
-	akpm@linux-foundation.org
+	b=F+/9Qv6sKTfMvzC6gmDMtFsBvNC74FNJzO8Cd8PjbNGbNQpb6ARpIYEeRvXA4E7j4
+	 3+U7eT+3I8MlfH5ozhHFDq4yyAS4xyMFGyi4kDPiMXHoZcKeaSKerLhj5esB9/iCwi
+	 oGxOg+GLLJMIsQfIXBEovYUDyhp20AT4OPHBuYtI=
+Date: Thu, 10 Dec 2026 14:41:44 -0800
+To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,
+	rdunlap@infradead.org,lienze@kylinos.cn,lianux.mm@gmail.com,
+	jm5905938@gmail.com,corbet@lwn.net,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-25-sj@kernel.org>
-References: <20261124153636.91854-25-sj@kernel.org>
-Subject: [merged mm-stable] selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch removed from -mm tree
-Message-Id: <20261210224143.CBA051F0092B@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-26-sj@kernel.org>
+References: <20261124153636.91854-26-sj@kernel.org>
+Subject: [merged mm-stable] docs-mm-damon-design-update-for-user-report-support.patch removed from -mm tree
+Message-Id: <20261210224145.04A341F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,102 +56,63 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/damon/sysfs.sh: add basic tests for admin/reports/
+     Subject: Docs/mm/damon/design: update for user report support
 has been removed from the -mm tree.  Its filename was
-     selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
+     docs-mm-damon-design-update-for-user-report-support.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: selftests/damon/sysfs.sh: add basic tests for admin/reports/
-Date: Tue, 24 Nov 2026 07:36:30 -0800
+Subject: Docs/mm/damon/design: update for user report support
+Date: Tue, 24 Nov 2026 07:36:31 -0800
 
-Update sysfs.sh DAMON selftest to cover basic file operations for the
-sysfs files under the admin/reports/ directory.
+Update DAMON design document for the newly aded user_report type data
+attribute reports.
 
-Link: https://patch.msgid.link/20261124153636.91854-25-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-26-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-Tested-by: Enze Li <lienze@kylinos.cn>
-  Link: https://lore.kernel.org/2913d329-5c12-4643-9463-aea18aa44722@linux.dev
 Reviewed-by: Enze Li <lienze@kylinos.cn>
-Cc: Shuah Khan <shuah@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
 
- tools/testing/selftests/damon/sysfs.sh |   52 +++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
+ Documentation/mm/damon/design.rst |   15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
---- a/tools/testing/selftests/damon/sysfs.sh~selftests-damon-sysfssh-add-basic-tests-for-admin-reports
-+++ a/tools/testing/selftests/damon/sysfs.sh
-@@ -510,6 +510,57 @@ test_kdamonds()
- 	ensure_dir "$kdamonds_dir/1" "not_exist"
- }
+--- a/Documentation/mm/damon/design.rst~docs-mm-damon-design-update-for-user-report-support
++++ a/Documentation/mm/damon/design.rst
+@@ -382,12 +382,25 @@ can generate and submit reports of the g
+ submissions could be done automatically by the kernel or manually by the user,
+ depending on the type of the report.
  
-+test_producer()
-+{
-+	producer_dir=$1
-+	ensure_file "$producer_dir/report_type" "exist" "600"
-+	ensure_write_succ "$producer_dir/report_type" "user_report" \
-+		"valid input"
-+	ensure_write_fail "$producer_dir/report_type" "foo" "invlid input"
+-For now, no report type is supported.
++Below report types are supported.
 +
-+	ensure_file "$producer_dir/producer_state" "exist" "600"
-+	ensure_write_succ "$producer_dir/producer_state" "on" "valid input"
-+	ensure_write_succ "$producer_dir/producer_state" "submit" "valid input"
-+	ensure_write_succ "$producer_dir/producer_state" "off" "valid input"
-+	ensure_write_fail "$producer_dir/producer_state" "foo" "invalid input"
-+
-+	ensure_file "$producer_dir/addr_start" "exist" "600"
-+	ensure_write_succ "$producer_dir/addr_start" 123 "valid input"
-+	ensure_write_fail "$producer_dir/addr_start" foo "uinvalid input"
-+	ensure_write_fail "$producer_dir/addr_start" "1.23" "uinvalid input"
-+
-+	ensure_file "$producer_dir/addr_end" "exist" "600"
-+	ensure_write_succ "$producer_dir/addr_end" 123 "valid input"
-+	ensure_write_fail "$producer_dir/addr_end" foo "uinvalid input"
-+	ensure_write_fail "$producer_dir/addr_end" "1.23" "uinvalid input"
-+}
-+
-+test_producers()
-+{
-+	producers_dir=$1
-+	ensure_dir "$producers_dir" "exist"
-+
-+	ensure_file "$producers_dir/nr_producers" "exist" "600"
-+
-+	ensure_write_succ "$producers_dir/nr_producers" "1" "valid input"
-+	test_producer "$producers_dir/0"
-+
-+	ensure_write_succ "$producers_dir/nr_producers" "2" "valid input"
-+	test_producer "$producers_dir/0"
-+	test_producer "$producers_dir/1"
-+
-+	ensure_write_succ "$producers_dir/nr_producers" "0" "valid input"
-+	ensure_dir "$producers_dir/0" "not_exist"
-+	ensure_dir "$producers_dir/1" "not_exist"
-+}
-+
-+test_reports()
-+{
-+	reports_dir=$1
-+	ensure_dir "$reports_dir" "exist"
-+	test_producers "$reports_dir/producers"
-+}
-+
- test_damon_sysfs()
- {
- 	damon_sysfs=$1
-@@ -520,6 +571,7 @@ test_damon_sysfs()
- 	fi
++- ``user_report``: User-provided report.  To use this, the user should set the
++  address range of the memory to report for.  This type of report is not
++  automatically generated and submitted to DAMON.  The user should manually
++  generate and submit each report using the interface.
  
- 	test_kdamonds "$damon_sysfs/kdamonds"
-+	test_reports "$damon_sysfs/reports"
- }
+ The data attribute probe supports the reports.  The probes can be configured to
+ hit for a given memory region if a specific type of valid reports that are
+ associated with the probing memory exist in the reports queue.
  
- check_dependencies
++For example, users can run DAMON in the classical page table accessed bits
++based access monitoring.  In addition to that, users could find hot data that
++might not be able to found by DAMON.  DAMON might not able to find that due to
++limitations in page table accessed bits or its overhead control mechanism.
++Users may be able to find that using their access to workload source code,
++experiment results or other tools.  Users can complement monitoring results by
++feeding the information as user reports.
++
+ Dynamic Target Space Updates Handling
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
