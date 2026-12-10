@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946181;
-	b=le4d99ZmTwLlzJkP0u9AMHpdBnHgMxlmyg9kCj8VHqJBsNBFD0mJvCBV6cylcjtwzn87
-	 F3JLIeXLK0G50BfML4e2Pp0+0HvoSNtOyRRL6fWfDMzZLafxd0QTHJ/uuUB6ewi6Uas0Q
-	 PrXG/ZDN3w0FQNIGKz+8uL6cUTrYzIYmaYKHy4ZD8+e4IcdJQ3fasqWcgnB4B0fYszxol
-	 bJzTSdIyED54MaiTigjY7NyNbUqyhWhYH/6UVSppm6gnfK7JRxCqMB7YnycUrMRTpPyfw
-	 frvof6dEMp6UC/YePT5q6qNJ7NWNl6H9+uykxsda7TY87jYt0oC7+sxOdBK1FoYIveA==
+	t=1796946183;
+	b=U23ubb9KXZ2jmVM4u7qlgQE9lZJMzsAHVWS8Ga/kmTHGeACpPkNfwHhoqsw+3xvGacyT
+	 7SOQiS0T4Auy3aA/UnSIxcy9seLF5xhK2P48RE4gFAfIqheM2Z53pWCgNhZfdLL4m6fiz
+	 39tV1SA5ZXivXJdTHRP8AHo0245jVE4ZdW0mJo+nko0XIK4F4gV8eHoFiWqdYN6MHIk85
+	 azasulFgiCjIeH/zgH568P47XjNLgtmDTQ78x6kazgshFZpWE7s9iAqYdfgrSp3DqHJXp
+	 NkIS47YfyOSzdfsEeADb7iT6+ISfjo1R+JSZP/N8AEq3ZcxEBorzCwtcRes8PmlGo/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946181;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=cliMu8c+liVpKh2BNojcULGQMRHsZXOITzXuEUKOApE=;
-	b=ljsncbQuTPjEkTOm0oIxmR4hTFaz+3gkof+V/34173MfB+cWcpO3lhnQNQnPzaM+Y/XV
-	 NFCUsxlDQ/Y1bbmqptMLv7oK5Ad93wfu3E7WYuLto1puQb5WZYJssz9drzV7gFs/lwlNx
-	 q+KUAjeCB+C895Bn32qmx4oJiHo6Y76QReF0y2V2WHpKcYAizbToahI49aRUiZ1PB+A1Z
-	 fe1CTahkVB4xofiRDIq6QzFrII8cEvQVhPXKGqCHx3xbYYosgSTdUyzA6DwRNZUPI5FdJ
-	 0HK8QtxFesgXKpvB5oCrKVTuUyjxcqJ5dFyN4EXUS1DPFZFzLOgbuq1mXpfTYnDfkmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946183;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=aXFswDtLu503GzYB8rRmC9k1v+iBDxmUH+36hOB3h4g=;
+	b=MaPGpdZpMxK3qeJqPTaqox5xcgZqPGxvDAdQUDKDCrTWVcGiHtDYglPLw3Tb65yehdO8
+	 LfeZ2+J/cVPw8hWy/6/cy92XD/sxCiM/4qj8DOh+gFGY1LAdoDHbI+bjEEORf8zPADBdv
+	 Pn9RjQ7lnoKNm5HXCnpXw3jlTQkwcTJ33ZpGgqF3hqwJKsnz0a2rbj0EtBGPNXntHIiPi
+	 81m39GImDL+Q5x2iUMaoAefpMV30P8fzP5LacpRyjTQ+ytL61ulqVMyEc2BWCxnFKJK9H
+	 9qCtwtsXsNQRYhYvAeoTKM8AQcANjw77JchD08zBsSItVmTMarm8vT97VD3KgXjVM+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J0PgpNdi;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fWx6vpGR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E77606A31A;
-	Thu, 10 Dec 2026 23:43:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1469C606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J0PgpNdi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4882A1F00A15;
-	Thu, 10 Dec 2026 23:43:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fWx6vpGR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90E2E1F00936;
+	Thu, 10 Dec 2026 23:43:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946181;
-	bh=cliMu8c+liVpKh2BNojcULGQMRHsZXOITzXuEUKOApE=;
-	h=Date:To:From:Subject;
-	b=J0PgpNdi2xxXZ4cnq8TjsLlIJbqgPe6q4xhctK9IVqHxXvybsQyl35HzPOl6PBTvt
-	 kD5gVS64beiUybUBKub/g/gRXjBpN4Q81pPyF7ij73Yidttsgja1N6PkCj9bcVXpFP
-	 xEPsro7T9rjbV3qRKd/oK05SVU7EEWMsDkHjyD6U=
-Date: Thu, 10 Dec 2026 15:43:00 -0800
-To: mm-commits@vger.kernel.org,
-	syzbot+8fdf0d8e10bdde1c2e88@syzkaller.appspotmail.com,stable@vger.kernel.org,
-	peterz@infradead.org,oleg@redhat.com,npiggin@gmail.com,
-	matthias.bgg@gmail.com,ebiederm@xmission.com,bradley.morgan@linux.dev,
-	angelogioacchino.delregno@collabora.com,leitao@debian.org,
-	akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796946182;
+	bh=aXFswDtLu503GzYB8rRmC9k1v+iBDxmUH+36hOB3h4g=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=fWx6vpGRnz/R9KhqGXF3JTy77PFCzz50pHmoVwIVmAsnIOyFDAth8lytTgeGJdYsw
+	 aoCQiyuCu2HtZtO5Rg/S1ghUHNCGm25YVNchZIBedvQ4m52YE/rBMZsGEuC1xp3EFI
+	 H+wm0USAYYFRhFhjS9N4djKNDHmGVl3RAFkChOVI=
+Date: Thu, 10 Dec 2026 15:43:02 -0800
+To: mm-commits@vger.kernel.org,wfelipe@google.com,ryan.roberts@arm.com,
+	rppt@kernel.org,mhiramat@kernel.org,leitao@debian.org,ekffu200098@gmail.com,
+	brauner@kernel.org,blum@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-nonmm-stable] reboot-halt-when-power-off-fails.patch removed from -mm tree
-Message-Id: <20261210234301.4882A1F00A15@smtp.kernel.org>
+In-Reply-To: <20261113202321.91770-2-blum@kernel.org>
+References: <20261113202321.91770-2-blum@kernel.org>
+Subject: [merged mm-nonmm-stable] init-reject-bare-rodata-parameter-before-architecture-parsing.patch removed from -mm tree
+Message-Id: <20261210234302.90E2E1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,95 +56,66 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: reboot: halt when power off fails
+     Subject: init: reject bare rodata parameter before architecture parsing
 has been removed from the -mm tree.  Its filename was
-     reboot-halt-when-power-off-fails.patch
+     init-reject-bare-rodata-parameter-before-architecture-parsing.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Breno Leitao <leitao@debian.org>
-Subject: reboot: halt when power off fails
-Date: Tue, 10 Nov 2026 07:24:34 -0800
+From: Thorsten Blum <blum@kernel.org>
+Subject: init: reject bare rodata parameter before architecture parsing
+Date: Fri, 13 Nov 2026 21:23:19 +0100
 
-The reboot syscall calls do_exit(0) when kernel_power_off() returns.  That
-happens when no power off handler takes the machine down, since
-machine_power_off() returns to its caller on x86, arm, arm64 and sh.
+When a bare rodata parameter is specified on the kernel command line
+without the '=' separator, early parameter parsing passes NULL to
+set_debug_rodata().
 
-For example, an x86 kernel built with CONFIG_ACPI_REDUCED_HARDWARE_ONLY
-cannot power off QEMU's pc and q35 machines.  Their FADT is not
-hardware-reduced, so acpi_power_off() is still registered.  But the legacy
-sleep code is compiled out and the FADT has no sleep control register, so
-acpi_enter_sleep_state() returns AE_NOT_EXIST.
+Current hooks already handle NULL safely.  Reject NULL before calling
+arch_parse_debug_rodata() so architecture hooks always receive a non-NULL
+string.
 
-On x86, arm and arm64, interrupts are disabled by then, and do_exit()
-warns. syzbot hit this on a GCE VM:
+Return -EINVAL to report the malformed option instead of falling through
+to the existing warning.  Also remove the now-redundant NULL checks from
+the "on" and "off" comparisons.
 
-  ACPI: PM: Preparing to enter system sleep state S5
-  kvm: exiting hardware virtualization
-  reboot: Power down
-  ------------[ cut here ]------------
-  irqs_disabled()
-  WARNING: kernel/exit.c:930 at do_exit+0x1cf7/0x2ae0 kernel/exit.c:930, CPU#0: init/6193
-  CPU: 0 UID: 0 PID: 6193 Comm: init Tainted: G             L      syzkaller #0 PREEMPT(full)
-  Call Trace:
-   <TASK>
-   __do_sys_reboot+0x36e/0x400 kernel/reboot.c:784
-   do_syscall_64+0x115/0x840 arch/x86/entry/syscall_64.c:94
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
-
-If the caller is init, do_exit() then panics. Exiting does not help
-the other callers either: the devices are already shut down, and the
-task still holds system_transition_mutex.
-
-Halt instead, as the syscall already does when no power off handler is
-registered, and as most other architectures do in machine_power_off().
-
-Use machine_halt() rather than kernel_halt(). kernel_power_off() has
-already run the shutdown sequence, and kernel_halt() would call the
-reboot notifiers again with interrupts disabled.
-
-Keep the fallback in the syscall.  hw_failure_emergency_action_func()
-relies on kernel_power_off() returning, so that it can try an emergency
-restart.
-
-Link: https://lore.kernel.org/20261110-reboot-make-task-dead-v1-1-af88a3f37bf7@debian.org
-Link: https://lore.kernel.org/all/20260713062332.21131-1-include@grrlz.net/
-Fixes: 001c28e57187 ("exit: Detect and fix irq disabled state in oops")
-Signed-off-by: Breno Leitao <leitao@debian.org>
+Link: https://patch.msgid.link/20261113202321.91770-2-blum@kernel.org
+Signed-off-by: Thorsten Blum <blum@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+8fdf0d8e10bdde1c2e88@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=8fdf0d8e10bdde1c2e88
-Suggested-by: Oleg Nesterov <oleg@redhat.com>
-Link: https://lore.kernel.org/all/20250404152006.GF3720@redhat.com/
-Acked-by: Oleg Nesterov <oleg@redhat.com>
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Eric W. Biederman <ebiederm@xmission.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: Konrad Dybcio <angelogioacchino.delregno@collabora.com>
-Cc: <stable@vger.kernel.org>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Breno Leitao <leitao@debian.org>
+Cc: Sang-Heon Jeon <ekffu200098@gmail.com>
+Cc: Wilson Felipe Pereira <wfelipe@google.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
 
- kernel/reboot.c |    3 +++
- 1 file changed, 3 insertions(+)
+ init/main.c |    7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
---- a/kernel/reboot.c~reboot-halt-when-power-off-fails
-+++ a/kernel/reboot.c
-@@ -791,6 +791,9 @@ SYSCALL_DEFINE4(reboot, int, magic1, int
+--- a/init/main.c~init-reject-bare-rodata-parameter-before-architecture-parsing
++++ a/init/main.c
+@@ -1579,12 +1579,15 @@ static inline bool arch_parse_debug_roda
  
- 	case LINUX_REBOOT_CMD_POWER_OFF:
- 		kernel_power_off();
-+		pr_emerg("Power off failed: System halted instead\n");
-+		/* kernel_power_off() already ran the shutdown, only halt. */
-+		machine_halt();
- 		do_exit(0);
- 		break;
+ static int __init set_debug_rodata(char *str)
+ {
++	if (!str)
++		return -EINVAL;
++
+ 	if (arch_parse_debug_rodata(str))
+ 		return 0;
  
+-	if (str && !strcmp(str, "on"))
++	if (!strcmp(str, "on"))
+ 		rodata_enabled = true;
+-	else if (str && !strcmp(str, "off"))
++	else if (!strcmp(str, "off"))
+ 		rodata_enabled = false;
+ 	else
+ 		pr_warn("Invalid option string for rodata: '%s'\n", str);
 _
 
-Patches currently in -mm which might be from leitao@debian.org are
+Patches currently in -mm which might be from blum@kernel.org are
 
 
