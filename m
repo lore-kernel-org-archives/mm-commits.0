@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942542;
-	b=z0ilplSbZ62Ny3RuqOr+UP1ZXExmyZMTNwP8mocsxfmdbR3PbsAhZIW4YkfsDBxIhKRc
-	 mIrKj4BWKwZrcIfHSWrR6u2F0mOvFWiQRWdnC5on9es3zIAZDjBLKBCaZatcgWbvluFLE
-	 q3HZQ3MMUTLyACa9FcBJxFU/XI6mijq8twWxPJ/WhA5errU+zgi3KkaiFKUUMxM76zgBO
-	 zp8V+mv1OOjxRIwaPE0+NbIVAiQG+KIq1cF7ai5RIwNTUaZ9Q7aLLlFUdQICCZsj3fY24
-	 huDmc1cdnLMzQnqgMFyO0LW2/MmS238boKX7S4BiinWdw8Qht7glh0r8698H6u7pOBg==
+	t=1796942543;
+	b=F4aLc+v1D8qEclmthAn9n6v1JsEqASNTwx7onzyliBiNlbIZ9SF5H8NHmZCp6VYm8kYH
+	 qUGQr0Lu94/rq+c0r4tHgF7s49lQQsqg5vj6wKJFDWznC2/QI+EA6FBcSxA41n4Y6NBJ+
+	 5OCGyOK8uAPvd+6GJKC2COnqK4XFFmEnQXlO2GcszsP4ysMLZzsH+KmnqOpNTfzXMPfnN
+	 aahKrloxJCAeRz/v5Dg9DqrwUwHcASZ7IsbI0jLyFx66gCiguZbdOC9s9q4Di/xj/oayI
+	 sPst63dV774Idrbu1iLjGWTM55vfLckQYFdMDfURiF/DoC9zJlhZD0gOnwOAhlej5Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942543;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=1EqjPkBa0pR5GKG0H8vgr295xNukUWbkVUbCPYSvGF0=;
-	b=m7WCTKQst/qptEOWNsluVfXHZNXzYmAj3AvONqzbbhh4/Kw8nkV9gEzJIXExxvmtRCpT
-	 PbJgkqvAReMmie6VrgNCp+tZpjSx3KbPEbqXGV/B3fmROOLDPqgCum9LZKDQTI/p+hvxG
-	 HZcx3Vja2tGyg3ICJoZB1CG+OPysOV08keUVA7YkyxajY4oSJsAFY9svdxCbwi90GB9Tn
-	 UcAPYNLnGc/XNc0+JbuKh+UWNZvxuKoTPSKRrJmVUyNp1Pbo/oQpfWRu/E2Y+AYqCEvgy
-	 gq1i/cdOLHBP4hV3XZ1BRMCaGXULKQtii8aoN2B5Cxp/jsBMrArkAiAuEriYnu3C2Gw==
+	bh=O+GFHUOPEUlLJ8qA12ouyXFS5Hv4Lc32HHDPITqCX+I=;
+	b=nEDOtED4dIcG9NsaA0QvQ3taeAFYxb9db5KUN5EhJj7iR76gf6utDCauGJTTu7HsuJzk
+	 z0ZN88BVGv3u3Ql9BSK8mqtSri1DcrWvkBQcpXVb0r8c2eHi8441u2XPbUpICmj4fS+CC
+	 DuuxcTTVEJPmxi0fUtdIwpfNs2VjA/iZRzKDepX/JtiF5tXwfOLBWCNVrLXTZnjaGd74t
+	 xOQzM9VJejcdAKojBlm214JVasFdOXxqrd3TfFAVTDwRHe4WdfJAY9cEtNeuRe9M8CM5C
+	 GGXUMfVNWqmsotpezooZL3A+2GUGk2YLjhUXeykIjaS9tLhAqukn56n8EdSypEPRNbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=peOH7+8m;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kEAvlaOD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B357A606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:42:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97F37606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:42:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=peOH7+8m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36BD01F0092B;
-	Thu, 10 Dec 2026 22:42:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kEAvlaOD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623F91F00A04;
+	Thu, 10 Dec 2026 22:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942542;
-	bh=1EqjPkBa0pR5GKG0H8vgr295xNukUWbkVUbCPYSvGF0=;
+	d=linux-foundation.org; s=korg; t=1796942543;
+	bh=O+GFHUOPEUlLJ8qA12ouyXFS5Hv4Lc32HHDPITqCX+I=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=peOH7+8me9lUFgm11LNFz1cqRa6hGtlQqal0iWBzPeGjRLk22yB/S7KU9F5tqkmTr
-	 g1rJHVMfh6rxmSxSm8+HGRBIikoujP2ZUB6fRjuTjt0FysycBPaeJlEa76nx+U/nSS
-	 GDNsQ0gKuJBPXeIMfUNM1ik3LP3JmflSDp3q9l+I=
-Date: Thu, 10 Dec 2026 14:42:21 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	shuah@kernel.org,ryan.roberts@arm.com,rppt@kernel.org,peterx@redhat.com,
-	mhocko@suse.com,lokeshgidra@google.com,ljs@kernel.org,liam@infradead.org,
-	david@kernel.org,kaleshsingh@google.com,akpm@linux-foundation.org
+	b=kEAvlaODImiInXcVDbSzmtUHxxRSbAvSVUMCeG5okw/CkPtLkCfHAWteqoAsEC5tg
+	 38z+dxcB7MH/uywglBnEA/vC7Rygy5hFmm2IID7q0xhnYxW6Qpq/VNFnlS/8VQI94N
+	 f87q/FJeYeTjZMhc4o+PPBTPNrnGJ+O0Vtn2ziik=
+Date: Thu, 10 Dec 2026 14:42:23 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,tz2294@columbia.edu,
+	surenb@google.com,skhan@linuxfoundation.org,rppt@kernel.org,
+	rdunlap@infradead.org,peterx@redhat.com,mhocko@suse.com,liam@infradead.org,
+	kas@kernel.org,david@kernel.org,corbet@lwn.net,azpijr@gmail.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261122082020.1255434-3-kaleshsingh@google.com>
-References: <20261122082020.1255434-3-kaleshsingh@google.com>
-Subject: [merged mm-stable] selftests-mm-uffd-unit-tests-filter-required-features-per-memory-type.patch removed from -mm tree
-Message-Id: <20261210224222.36BD01F0092B@smtp.kernel.org>
+In-Reply-To: <20261117210423.11598-1-azpijr@gmail.com>
+References: <20261117210423.11598-1-azpijr@gmail.com>
+Subject: [merged mm-stable] documentation-userfaultfd-document-rwp-behavior-when-the-pte-is-dropped.patch removed from -mm tree
+Message-Id: <20261210224223.623F91F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,132 +58,178 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: uffd-unit-tests: filter required features per memory type
+     Subject: Documentation/userfaultfd: document RWP behavior when the PTE is dropped
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-uffd-unit-tests-filter-required-features-per-memory-type.patch
+     documentation-userfaultfd-document-rwp-behavior-when-the-pte-is-dropped.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Kalesh Singh <kaleshsingh@google.com>
-Subject: selftests/mm: uffd-unit-tests: filter required features per memory type
-Date: Sun, 22 Nov 2026 08:20:18 +0000
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Documentation/userfaultfd: document RWP behavior when the PTE is dropped
+Date: Tue, 17 Nov 2026 22:04:10 +0100
 
-CONFIG_PTE_MARKER_UFFD_WP defaults to y but can be turned off, and
-userfaultfd write protection then works only on anonymous memory.  The
-kernel still reports UFFD_FEATURE_PAGEFAULT_FLAG_WP but no longer
-UFFD_FEATURE_WP_HUGETLBFS_SHMEM.
+"Scope of protection" lists only the PTE drops requested by the user and
+says the range has to be re-armed afterwards.  On shmem the kernel can
+drop the PTE at any time (page reclaim and collapse are examples), and RWP
+has no marker by design: the next access is a minor or a missing fault,
+and the user is expected to register for those.  Document this, together
+with the modes that sync and async tracking need.
 
-uffd-unit-tests checks a test's whole feature mask for every memory type,
-so the tests that run on all memory types and require
-UFFD_FEATURE_WP_HUGETLBFS_SHMEM (register-ioctls, the wp-fork tests,
-rwp-wp-exclusive, sigbus-wp and events-wp) skip their anonymous runs too. 
-Check and request only the features that apply to the memory type under
-test, and make minor-wp require UFFD_FEATURE_WP_HUGETLBFS_SHMEM, as it
-write-protects shmem and hugetlbfs.
+The VMM example registers guest_mem with RWP and MISSING only, so a vCPU
+write to an offset that is not mapped there can be lost during eviction. 
+Add MINOR to the registration, describe how the handler treats faults on
+offsets that are being evicted, and fix the step 1 comment, since minor
+faults block even in async mode.
 
-Link: https://patch.msgid.link/20261122082020.1255434-3-kaleshsingh@google.com
-Signed-off-by: Kalesh Singh <kaleshsingh@google.com>
+Link: https://patch.msgid.link/20261117210423.11598-1-azpijr@gmail.com
+Link: https://lore.kernel.org/linux-mm/856cdf21-7982-475a-b244-a7ceff4eb6aa@kernel.org/
+Link: https://lore.kernel.org/linux-mm/avWnaR7VVEGa7yNp@thinkstation/
+Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
-Cc: Lokesh Gidra <lokeshgidra@google.com>
+Suggested-by: Tal Zussman <tz2294@columbia.edu>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
 
- tools/testing/selftests/mm/uffd-unit-tests.c |   42 ++++++++++++++---
- 1 file changed, 37 insertions(+), 5 deletions(-)
+ Documentation/admin-guide/mm/userfaultfd.rst |   89 +++++++++++++----
+ 1 file changed, 71 insertions(+), 18 deletions(-)
 
---- a/tools/testing/selftests/mm/uffd-unit-tests.c~selftests-mm-uffd-unit-tests-filter-required-features-per-memory-type
-+++ a/tools/testing/selftests/mm/uffd-unit-tests.c
-@@ -176,15 +176,44 @@ out:
- }
+--- a/Documentation/admin-guide/mm/userfaultfd.rst~documentation-userfaultfd-document-rwp-behavior-when-the-pte-is-dropped
++++ a/Documentation/admin-guide/mm/userfaultfd.rst
+@@ -384,17 +384,54 @@ normal missing path (``do_anonymous_page
+ the population itself, co-register the range with
+ ``UFFDIO_REGISTER_MODE_MISSING``.
  
- 
--static bool uffd_feature_supported(uffd_test_case_t *test)
-+/*
-+ * Filter test->uffd_feature_required down to the features needed for @mem_type.
-+ * For example, UFFD_FEATURE_WP_HUGETLBFS_SHMEM (gated on
-+ * CONFIG_PTE_MARKER_UFFD_WP) only applies to shmem and hugetlbfs, so anonymous
-+ * subtests should still run when it is absent.
-+ */
-+static uint64_t uffd_test_features(const uffd_test_case_t *test,
-+				   const mem_type_t *mem_type)
-+{
-+	const uint64_t shmem = UFFD_FEATURE_MISSING_SHMEM |
-+			       UFFD_FEATURE_MINOR_SHMEM;
-+	const uint64_t hugetlb = UFFD_FEATURE_MISSING_HUGETLBFS |
-+				 UFFD_FEATURE_MINOR_HUGETLBFS;
-+	uint64_t features = test->uffd_feature_required;
+-Protection is preserved across page reclaim: a page swapped out while
+-RWP-protected carries the marker on its swap entry, and swap-in restores
+-the PROT_NONE state so the first access after swap-in still faults. The
+-same applies to pages temporarily replaced by migration entries.
+-
+-Operations that drop the PTE entirely — ``MADV_DONTNEED`` on anonymous
+-memory, hole-punch on shmem, truncation of a file mapping — also drop the
+-RWP marker: the next access re-populates the range without protection.
++Protection is preserved while a page is temporarily replaced by a
++migration entry: the migration entry keeps the uffd bit, and the PROT_NONE
++state is restored when migration completes. This holds for anonymous,
++shmem and hugetlbfs memory alike.
 +
-+	switch (mem_type->mem_flag) {
-+	case MEM_ANON:
-+		return features & ~(shmem | hugetlb |
-+				    UFFD_FEATURE_WP_HUGETLBFS_SHMEM);
-+	case MEM_SHMEM:
-+	case MEM_SHMEM_PRIVATE:
-+		return features & ~hugetlb;
-+	case MEM_HUGETLB:
-+	case MEM_HUGETLB_PRIVATE:
-+		return features & ~shmem;
-+	default:
-+		return features;
-+	}
-+}
++Protection of anonymous memory is also preserved across page reclaim: a
++page swapped out while RWP-protected keeps the uffd bit on its swap entry,
++and swap-in restores the PROT_NONE state so the first access after swap-in
++still faults.
 +
-+static bool uffd_feature_supported(uint64_t required)
- {
- 	uint64_t features;
++Any operation that drops the PTE also drops the RWP protection. On shmem
++the kernel can drop the PTE at any time while the page stays in the page
++cache or in swap; page reclaim and collapse into a huge page are examples.
+ Unlike WP (which persists via ``PTE_MARKER_UFFD_WP``), there is no
+-persistent RWP marker today. The user needs to re-arm the range with
+-``UFFDIO_RWPROTECT`` after any operation that explicitly frees PTEs.
++persistent RWP marker, and this is intentional: once the PTE is gone, the
++next access takes a page fault that userfaultfd can deliver, and that fault
++is the notification. Which fault it is depends on what happened to the
++page:
++
++- The page is still in the page cache or in swap: the access is a minor
++  fault, delivered if the range is co-registered with
++  ``UFFDIO_REGISTER_MODE_MINOR``.
++
++- The page is gone: the access is a missing fault, delivered if the range
++  is co-registered with ``UFFDIO_REGISTER_MODE_MISSING``.
++
++WP cannot use the same scheme — a minor fault would trap reads as well as
++writes — which is why it needs a marker.
++
++Without the matching mode the page is mapped back silently and without
++protection, so what to co-register depends on the tracking mode:
++
++- Sync mode: the access would be lost. Co-register shmem and hugetlbfs
++  ranges with ``UFFDIO_REGISTER_MODE_MINOR`` (and
++  ``UFFDIO_REGISTER_MODE_MISSING`` if the file can have holes), and
++  anonymous ranges, where minor faults are not available, with
++  ``UFFDIO_REGISTER_MODE_MISSING``.
++
++- Async mode: neither is needed. A page faulted back in is mapped without
++  the uffd bit, so ``PAGEMAP_SCAN`` reports it as accessed.
++
++The registration does not follow the tracking mode: a context that
++switches to sync mode with ``UFFDIO_SET_MODE``, as the workflow below
++does, needs ``UFFDIO_REGISTER_MODE_MINOR`` while it is in sync mode.
++Minor faults are always synchronous, so keeping it registered makes
++them block in async mode as well. Re-registering the range to add
++``UFFDIO_REGISTER_MODE_MINOR`` before switching to sync, and to drop
++it after switching back, avoids that.
  
- 	if (uffd_get_features(&features))
- 		return false;
+ **Fault Handling:**
  
--	return (features & test->uffd_feature_required) ==
--	    test->uffd_feature_required;
-+	return (features & required) == required;
- }
+@@ -484,17 +521,24 @@ never traps on its own ::
+         .features = UFFD_FEATURE_RWP | UFFD_FEATURE_RWP_ASYNC,
+     };
+     ioctl(uffd, UFFDIO_API, &api);
+-    if (!(api.features & UFFD_FEATURE_RWP))
++    if (!(api.features & UFFD_FEATURE_RWP)) {
+         /* RWP unavailable on this kernel/arch -- fall back. */
++    }
++    /*
++     * MINOR: an offset in the page cache but not mapped in guest_mem
++     * would be mapped back without a fault, and a vCPU write between
++     * the pwrite() and the hole punch in step 4 would be lost.
++     */
+     ioctl(uffd, UFFDIO_REGISTER, &(struct uffdio_register){
+         .range = { guest_mem, guest_size },
+         .mode = UFFDIO_REGISTER_MODE_RWP |
+-                UFFDIO_REGISTER_MODE_MISSING,
++                UFFDIO_REGISTER_MODE_MISSING |
++                UFFDIO_REGISTER_MODE_MINOR,
+     });
  
- static int pagemap_open(void)
-@@ -2742,6 +2771,7 @@ uffd_test_case_t uffd_tests[] = {
- 		.uffd_feature_required =
- 		UFFD_FEATURE_MINOR_HUGETLBFS | UFFD_FEATURE_MINOR_SHMEM |
- 		UFFD_FEATURE_PAGEFAULT_FLAG_WP |
-+		UFFD_FEATURE_WP_HUGETLBFS_SHMEM |
- 		/*
- 		 * HACK: here we leveraged WP_UNPOPULATED to detect whether
- 		 * minor mode supports wr-protect.  There's no feature flag
-@@ -2961,6 +2991,7 @@ int main(int argc, char *argv[])
- 	mem_type_t *mem_type;
- 	uffd_test_args_t args;
- 	const char *errmsg;
-+	uint64_t features;
- 	int i, j, opt;
+     /* Tracking loop */
+     while (vm_running) {
+-        /* 1. Detection phase (async -- no vCPU stalls) */
++        /* 1. Detection phase (RWP faults async, minor faults still block) */
+         ioctl(uffd, UFFDIO_RWPROTECT, &(struct uffdio_rwprotect){
+             .range = full_range,
+             .mode = UFFDIO_RWPROTECT_MODE_RWP });
+@@ -544,11 +588,20 @@ never traps on its own ::
+                   .enable = UFFD_FEATURE_RWP_ASYNC });
+     }
  
- 	while ((opt = getopt(argc, argv, "f:hl")) != -1) {
-@@ -3036,11 +3067,12 @@ int main(int argc, char *argv[])
- 			/* Initialize test arguments */
- 			args.mem_type = mem_type;
+-During step 4, a vCPU that accesses a ``guest_mem`` offset being evicted
+-blocks with a ``UFFD_PAGEFAULT_FLAG_RWP`` fault while the eviction is in
+-progress. After ``fallocate()`` punches the page out and ``UFFDIO_WAKE``
+-fires, the vCPU retries the access, faults as ``MISSING``, and the
+-handler resolves it with ``UFFDIO_COPY`` from storage.
++During step 4, a vCPU that accesses an offset this pass will evict blocks
++with a ``UFFD_PAGEFAULT_FLAG_RWP`` fault, or with a
++``UFFD_PAGEFAULT_FLAG_MINOR`` fault if the offset is not mapped in
++``guest_mem``. The handler leaves the fault pending until that offset has
++been punched out, even if step 4 has not reached it yet: resolving it
++earlier would let a vCPU write land between the ``pwrite()`` and the hole
++punch, and the write would be lost. After ``fallocate()`` punches the page
++out and ``UFFDIO_WAKE`` fires, the vCPU retries the access, faults as
++``MISSING``, and the handler resolves it with ``UFFDIO_COPY`` from storage.
++
++Faults on any other offset are resolved right away: RWP faults with
++``UFFDIO_RWPROTECT``, minor faults with ``UFFDIO_CONTINUE``. A page mapped
++by ``UFFDIO_CONTINUE`` does not carry the uffd bit, so the next scan reports
++it as accessed.
  
--			if (!uffd_feature_supported(test)) {
-+			features = uffd_test_features(test, mem_type);
-+			if (!uffd_feature_supported(features)) {
- 				uffd_test_skip("feature missing");
- 				continue;
- 			}
--			if (uffd_test_ctx_init(&gopts, test->uffd_feature_required, &errmsg)) {
-+			if (uffd_test_ctx_init(&gopts, features, &errmsg)) {
- 				uffd_test_skip(errmsg);
- 				continue;
- 			}
+ This workflow targets shmem and hugetlbfs (both support a private
+ ``io_mem`` mapping over the same fd). Anonymous-memory backings need a
 _
 
-Patches currently in -mm which might be from kaleshsingh@google.com are
+Patches currently in -mm which might be from azpijr@gmail.com are
 
+mm-mlock-make-a-zero-length-request-a-no-op-whatever-the-alignment.patch
+mm-mlock-reject-ranges-that-cannot-be-represented.patch
+selftests-mm-test-mlock-and-munlock-range-normalisation.patch
 
