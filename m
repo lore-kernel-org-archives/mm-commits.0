@@ -1,52 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942543;
-	b=F4aLc+v1D8qEclmthAn9n6v1JsEqASNTwx7onzyliBiNlbIZ9SF5H8NHmZCp6VYm8kYH
-	 qUGQr0Lu94/rq+c0r4tHgF7s49lQQsqg5vj6wKJFDWznC2/QI+EA6FBcSxA41n4Y6NBJ+
-	 5OCGyOK8uAPvd+6GJKC2COnqK4XFFmEnQXlO2GcszsP4ysMLZzsH+KmnqOpNTfzXMPfnN
-	 aahKrloxJCAeRz/v5Dg9DqrwUwHcASZ7IsbI0jLyFx66gCiguZbdOC9s9q4Di/xj/oayI
-	 sPst63dV774Idrbu1iLjGWTM55vfLckQYFdMDfURiF/DoC9zJlhZD0gOnwOAhlej5Yg==
+	t=1796942986;
+	b=U5jYjYIYW1rR38V3DaDnpn3gFLfwSKumknlJaEAKib/7LhZNPbt0mmZQ7w7chtZthCTZ
+	 M0+TPp/xiLohXgmzBh4ik78SB67H2BfL5nr27AxceqRy45F0VkW1Gs9zYYambk1wKJ7bl
+	 u/yMkVhnWCYL08UnL1L9x5EhbTOMCHJ6T94NKveLZ64Q06bikISqAe8SXUQATRkI9dmYr
+	 N/NbSzh96zYkwMKN4kEXJ/ijld1GUnaCAbspxw0tKGeI5UH6l7T/kc1++1MerpnzO30XM
+	 m+XhhsJTfFen+u7rhquIvmFCEsq+xXPcvkWb0pt4CL/qkHYifoNwg/0fe5VvxAnQ+/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942543;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=O+GFHUOPEUlLJ8qA12ouyXFS5Hv4Lc32HHDPITqCX+I=;
-	b=nEDOtED4dIcG9NsaA0QvQ3taeAFYxb9db5KUN5EhJj7iR76gf6utDCauGJTTu7HsuJzk
-	 z0ZN88BVGv3u3Ql9BSK8mqtSri1DcrWvkBQcpXVb0r8c2eHi8441u2XPbUpICmj4fS+CC
-	 DuuxcTTVEJPmxi0fUtdIwpfNs2VjA/iZRzKDepX/JtiF5tXwfOLBWCNVrLXTZnjaGd74t
-	 xOQzM9VJejcdAKojBlm214JVasFdOXxqrd3TfFAVTDwRHe4WdfJAY9cEtNeuRe9M8CM5C
-	 GGXUMfVNWqmsotpezooZL3A+2GUGk2YLjhUXeykIjaS9tLhAqukn56n8EdSypEPRNbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942986;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=pPIbAJC3DhoQQk0HlV/IGs2awNyB5A8KsdcalnXUMQY=;
+	b=is0LIqEKoSwkrpjNtsPlA+dUL4T5QlzaPNnZLSh1ZTz4FAnczn5pT0NkWhYNFDSLRhZl
+	 yDF8JG30qiAn/sw2LuJBI9bPtJKQ/LnVEkLjPN08OiH0UnLgPRh78aZhxb3BpNlvpvuz9
+	 Vwl/OWIbUCZqsVzES2G5i1QgUeMA2GFKRUHNer2MzM/i8p9NfVKwO/vC6TppmAs4msrxY
+	 3cHNT0so2RIdWIXeE1ZjwJwNKuRc5aQK5KDekjX/LU7TN3N8hdhYHqhDIkb+h5EWS9a28
+	 rbvB2qCikjAYFvzrveLTn8RM+t27ziyssuaFPBtzo+YpHkEDEGMyN2JJg6rDkXhVB4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kEAvlaOD;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SdVgaMLj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97F37606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BBF606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:49:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kEAvlaOD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623F91F00A04;
-	Thu, 10 Dec 2026 22:42:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SdVgaMLj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840711F00936;
+	Thu, 10 Dec 2026 22:49:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942543;
-	bh=O+GFHUOPEUlLJ8qA12ouyXFS5Hv4Lc32HHDPITqCX+I=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=kEAvlaODImiInXcVDbSzmtUHxxRSbAvSVUMCeG5okw/CkPtLkCfHAWteqoAsEC5tg
-	 38z+dxcB7MH/uywglBnEA/vC7Rygy5hFmm2IID7q0xhnYxW6Qpq/VNFnlS/8VQI94N
-	 f87q/FJeYeTjZMhc4o+PPBTPNrnGJ+O0Vtn2ziik=
-Date: Thu, 10 Dec 2026 14:42:23 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,tz2294@columbia.edu,
-	surenb@google.com,skhan@linuxfoundation.org,rppt@kernel.org,
-	rdunlap@infradead.org,peterx@redhat.com,mhocko@suse.com,liam@infradead.org,
-	kas@kernel.org,david@kernel.org,corbet@lwn.net,azpijr@gmail.com,
+	d=linux-foundation.org; s=korg; t=1796942985;
+	bh=pPIbAJC3DhoQQk0HlV/IGs2awNyB5A8KsdcalnXUMQY=;
+	h=Date:To:From:Subject;
+	b=SdVgaMLjebNvsblpM39Up85tm1J0mXN3vmKY2X5enyNErayqQGOwfYgrLPjlasoZ2
+	 JjWPJpNu9tiGIeBrBbFzTd2t1Cw6dblUiBK+YmiHBunC7eqNqTO7JfIEQYO0xIpa4R
+	 OtuJKAVY9yZkUWyqk4584xPK8aISa3p46Jb9Lyr8=
+Date: Thu, 10 Dec 2026 14:49:45 -0800
+To: mm-commits@vger.kernel.org,joseph.qi@linux.alibaba.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117210423.11598-1-azpijr@gmail.com>
-References: <20261117210423.11598-1-azpijr@gmail.com>
-Subject: [merged mm-stable] documentation-userfaultfd-document-rwp-behavior-when-the-pte-is-dropped.patch removed from -mm tree
-Message-Id: <20261210224223.623F91F00A04@smtp.kernel.org>
+Subject: [folded-merged] ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch removed from -mm tree
+Message-Id: <20261210224945.840711F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,178 +52,68 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Documentation/userfaultfd: document RWP behavior when the PTE is dropped
+     Subject: ocfs2: skip network flush when no domain handlers are registered
 has been removed from the -mm tree.  Its filename was
-     documentation-userfaultfd-document-rwp-behavior-when-the-pte-is-dropped.patch
+     ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
 
-This patch was dropped because it was merged into the mm-stable branch
-of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+This patch was dropped because it was folded into ocfs2-drain-domain-handlers-before-destroying-the-dlm-worker.patch
 
 ------------------------------------------------------
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: Documentation/userfaultfd: document RWP behavior when the PTE is dropped
-Date: Tue, 17 Nov 2026 22:04:10 +0100
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: ocfs2: skip network flush when no domain handlers are registered
+Date: Sun, 15 Nov 2026 06:55:10 -0800
 
-"Scope of protection" lists only the PTE drops requested by the user and
-says the range has to be re-armed afterwards.  On shmem the kernel can
-drop the PTE at any time (page reclaim and collapse are examples), and RWP
-has no marker by design: the next access is a minor or a missing fault,
-and the user is expected to register for those.  Document this, together
-with the modes that sync and async tracking need.
+Cen's domain-handler cleanup drains the o2net workqueue before destroying
+dlm_worker.  The handler list can be empty on registration failure before
+the first handler is installed.  A partial registration failure can also
+call dlm_unregister_domain_handlers() twice: once in the registration
+error path and again in the join error path.  The second call finds an
+empty list.
 
-The VMM example registers guest_mem with RWP and MISSING only, so a vCPU
-write to an offset that is not mapped there can be lost during eviction. 
-Add MINOR to the registration, describe how the handler treats faults on
-offsets that are being evicted, and fix the step 1 comment, since minor
-faults block even in async mode.
+An empty list has no domain handlers left to drain.  Avoid taking
+o2net_wq_mutex and flushing unrelated receive work in these cases, as
+Joseph Qi requested [1].  Keep the unregister-and-flush operation for a
+nonempty list so in-flight handlers finish before dlm_worker is destroyed.
 
-Link: https://patch.msgid.link/20261117210423.11598-1-azpijr@gmail.com
-Link: https://lore.kernel.org/linux-mm/856cdf21-7982-475a-b244-a7ceff4eb6aa@kernel.org/
-Link: https://lore.kernel.org/linux-mm/avWnaR7VVEGa7yNp@thinkstation/
-Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Link: https://lore.kernel.org/r/88281285-5b3e-4266-88d9-784dfea5ebe7@linux.alibaba.com [1]
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Tal Zussman <tz2294@columbia.edu>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
+Suggested-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 
- Documentation/admin-guide/mm/userfaultfd.rst |   89 +++++++++++++----
- 1 file changed, 71 insertions(+), 18 deletions(-)
+ fs/ocfs2/dlm/dlmdomain.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/Documentation/admin-guide/mm/userfaultfd.rst~documentation-userfaultfd-document-rwp-behavior-when-the-pte-is-dropped
-+++ a/Documentation/admin-guide/mm/userfaultfd.rst
-@@ -384,17 +384,54 @@ normal missing path (``do_anonymous_page
- the population itself, co-register the range with
- ``UFFDIO_REGISTER_MODE_MISSING``.
+--- a/fs/ocfs2/dlm/dlmdomain.c~ocfs2-skip-network-flush-when-no-domain-handlers-are-registered
++++ a/fs/ocfs2/dlm/dlmdomain.c
+@@ -1708,7 +1708,8 @@ static void dlm_unregister_domain_handle
+ {
+ 	o2hb_unregister_callback(dlm->name, &dlm->dlm_hb_up);
+ 	o2hb_unregister_callback(dlm->name, &dlm->dlm_hb_down);
+-	o2net_unregister_and_flush_handler_list(&dlm->dlm_domain_handlers);
++	if (!list_empty(&dlm->dlm_domain_handlers))
++		o2net_unregister_and_flush_handler_list(&dlm->dlm_domain_handlers);
+ }
  
--Protection is preserved across page reclaim: a page swapped out while
--RWP-protected carries the marker on its swap entry, and swap-in restores
--the PROT_NONE state so the first access after swap-in still faults. The
--same applies to pages temporarily replaced by migration entries.
--
--Operations that drop the PTE entirely — ``MADV_DONTNEED`` on anonymous
--memory, hole-punch on shmem, truncation of a file mapping — also drop the
--RWP marker: the next access re-populates the range without protection.
-+Protection is preserved while a page is temporarily replaced by a
-+migration entry: the migration entry keeps the uffd bit, and the PROT_NONE
-+state is restored when migration completes. This holds for anonymous,
-+shmem and hugetlbfs memory alike.
-+
-+Protection of anonymous memory is also preserved across page reclaim: a
-+page swapped out while RWP-protected keeps the uffd bit on its swap entry,
-+and swap-in restores the PROT_NONE state so the first access after swap-in
-+still faults.
-+
-+Any operation that drops the PTE also drops the RWP protection. On shmem
-+the kernel can drop the PTE at any time while the page stays in the page
-+cache or in swap; page reclaim and collapse into a huge page are examples.
- Unlike WP (which persists via ``PTE_MARKER_UFFD_WP``), there is no
--persistent RWP marker today. The user needs to re-arm the range with
--``UFFDIO_RWPROTECT`` after any operation that explicitly frees PTEs.
-+persistent RWP marker, and this is intentional: once the PTE is gone, the
-+next access takes a page fault that userfaultfd can deliver, and that fault
-+is the notification. Which fault it is depends on what happened to the
-+page:
-+
-+- The page is still in the page cache or in swap: the access is a minor
-+  fault, delivered if the range is co-registered with
-+  ``UFFDIO_REGISTER_MODE_MINOR``.
-+
-+- The page is gone: the access is a missing fault, delivered if the range
-+  is co-registered with ``UFFDIO_REGISTER_MODE_MISSING``.
-+
-+WP cannot use the same scheme — a minor fault would trap reads as well as
-+writes — which is why it needs a marker.
-+
-+Without the matching mode the page is mapped back silently and without
-+protection, so what to co-register depends on the tracking mode:
-+
-+- Sync mode: the access would be lost. Co-register shmem and hugetlbfs
-+  ranges with ``UFFDIO_REGISTER_MODE_MINOR`` (and
-+  ``UFFDIO_REGISTER_MODE_MISSING`` if the file can have holes), and
-+  anonymous ranges, where minor faults are not available, with
-+  ``UFFDIO_REGISTER_MODE_MISSING``.
-+
-+- Async mode: neither is needed. A page faulted back in is mapped without
-+  the uffd bit, so ``PAGEMAP_SCAN`` reports it as accessed.
-+
-+The registration does not follow the tracking mode: a context that
-+switches to sync mode with ``UFFDIO_SET_MODE``, as the workflow below
-+does, needs ``UFFDIO_REGISTER_MODE_MINOR`` while it is in sync mode.
-+Minor faults are always synchronous, so keeping it registered makes
-+them block in async mode as well. Re-registering the range to add
-+``UFFDIO_REGISTER_MODE_MINOR`` before switching to sync, and to drop
-+it after switching back, avoids that.
- 
- **Fault Handling:**
- 
-@@ -484,17 +521,24 @@ never traps on its own ::
-         .features = UFFD_FEATURE_RWP | UFFD_FEATURE_RWP_ASYNC,
-     };
-     ioctl(uffd, UFFDIO_API, &api);
--    if (!(api.features & UFFD_FEATURE_RWP))
-+    if (!(api.features & UFFD_FEATURE_RWP)) {
-         /* RWP unavailable on this kernel/arch -- fall back. */
-+    }
-+    /*
-+     * MINOR: an offset in the page cache but not mapped in guest_mem
-+     * would be mapped back without a fault, and a vCPU write between
-+     * the pwrite() and the hole punch in step 4 would be lost.
-+     */
-     ioctl(uffd, UFFDIO_REGISTER, &(struct uffdio_register){
-         .range = { guest_mem, guest_size },
-         .mode = UFFDIO_REGISTER_MODE_RWP |
--                UFFDIO_REGISTER_MODE_MISSING,
-+                UFFDIO_REGISTER_MODE_MISSING |
-+                UFFDIO_REGISTER_MODE_MINOR,
-     });
- 
-     /* Tracking loop */
-     while (vm_running) {
--        /* 1. Detection phase (async -- no vCPU stalls) */
-+        /* 1. Detection phase (RWP faults async, minor faults still block) */
-         ioctl(uffd, UFFDIO_RWPROTECT, &(struct uffdio_rwprotect){
-             .range = full_range,
-             .mode = UFFDIO_RWPROTECT_MODE_RWP });
-@@ -544,11 +588,20 @@ never traps on its own ::
-                   .enable = UFFD_FEATURE_RWP_ASYNC });
-     }
- 
--During step 4, a vCPU that accesses a ``guest_mem`` offset being evicted
--blocks with a ``UFFD_PAGEFAULT_FLAG_RWP`` fault while the eviction is in
--progress. After ``fallocate()`` punches the page out and ``UFFDIO_WAKE``
--fires, the vCPU retries the access, faults as ``MISSING``, and the
--handler resolves it with ``UFFDIO_COPY`` from storage.
-+During step 4, a vCPU that accesses an offset this pass will evict blocks
-+with a ``UFFD_PAGEFAULT_FLAG_RWP`` fault, or with a
-+``UFFD_PAGEFAULT_FLAG_MINOR`` fault if the offset is not mapped in
-+``guest_mem``. The handler leaves the fault pending until that offset has
-+been punched out, even if step 4 has not reached it yet: resolving it
-+earlier would let a vCPU write land between the ``pwrite()`` and the hole
-+punch, and the write would be lost. After ``fallocate()`` punches the page
-+out and ``UFFDIO_WAKE`` fires, the vCPU retries the access, faults as
-+``MISSING``, and the handler resolves it with ``UFFDIO_COPY`` from storage.
-+
-+Faults on any other offset are resolved right away: RWP faults with
-+``UFFDIO_RWPROTECT``, minor faults with ``UFFDIO_CONTINUE``. A page mapped
-+by ``UFFDIO_CONTINUE`` does not carry the uffd bit, so the next scan reports
-+it as accessed.
- 
- This workflow targets shmem and hugetlbfs (both support a private
- ``io_mem`` mapping over the same fd). Anonymous-memory backings need a
+ static int dlm_register_domain_handlers(struct dlm_ctxt *dlm)
 _
 
-Patches currently in -mm which might be from azpijr@gmail.com are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-mm-mlock-make-a-zero-length-request-a-no-op-whatever-the-alignment.patch
-mm-mlock-reject-ranges-that-cannot-be-represented.patch
-selftests-mm-test-mlock-and-munlock-range-normalisation.patch
+selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
+lib-test_hmm-serialize-chunk-removal-with-migration.patch
+mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
+powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
+ocfs2-drain-domain-handlers-before-destroying-the-dlm-worker.patch
+selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
+lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
+nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
+percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
+lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
