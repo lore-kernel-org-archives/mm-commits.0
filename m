@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884508;
-	b=uQsc+4CbjxKukI2N1OHrtKBr3ipqkzgLiz7U9QmwcLTZc7f+n4AXASWeUsziPfFR4oCy
-	 9lZF9/zr9fFYFdjsNFkB9yIp0E8p/cEDcOSD92K72sulP/EjKAb6d36VJk7t34LIk1hrW
-	 jBI0IfdzX8kET+s2XKMEAX+xVoAaNGMpHFNEVC9+knHeri6HjeIbA3cRgyIAO0J/2pc4S
-	 Ijr7zYg7VO7G2ehOQ5rjD5CGrJXYzoR2GVSVVfgEAnCaZ+AoYXXlelGriWnFU8QnRLTop
-	 1nxNlx3ARyBqLFfwJ4zVHFFDedOMQL3hqR3QKVEu1+O03+esZr+iYTxjJ4x/JxuWaQQ==
+	t=1796884608;
+	b=riDfiTk8OEuB2LsZz/8Q23Jj+JWRDvtDD0//PGVQqJFWRvPmmLTarCCz7iKu3XSQBTSz
+	 RVDy+PL+jSMP8k3xNXbJP6XAyltYsbTkhcR5mMwUqfUcPLHJmUlp4uYJ6WIT6lD7IKEE8
+	 Eu5YWL5/jBej0v06QAZZjHHa9Z+G0X9STK+f5kAHdf7vUfaTXYDPchmjkoRG3Vk76kJzq
+	 sFWXmv8SVhMKsCArxrmet6pwgFx2OmwptH2Re293Q0KbUuB2niNfD5Y+tOk595awKbF3Z
+	 57v5kA/Gma9Wq+oAzLiT8bv9VoEm+JcNqBZxbK2D8ttG/LG2a4fBSGePliEWySqccBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884608;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7Ux4C2d+QaJg3np98jl+yXAHFaVs8l3e2djOhZRjeg0=;
-	b=NeZyjmhiw39MmzcPTpeRdn7/3ln7ENwC34XXxW7oFzMHnnQ/9m4OOgWkaBw8pyDb2jej
-	 ddpzzlNlzj2wJH4NGLCf0o1g4hLSXC4fmbmtnZFa++qKY+KpEbCnBxG9/jQbhRZeydXp0
-	 w5ZGQ92pzMqAgHxa70C0yKiQMECJD8n+hhVnVGaCdXFCd33PqMStTNQ9LgcbCUMvHTvXf
-	 4fOOKRgiuWycqgc8ZlRqIhwt8C112LnI06tjZbdbKz/26vn2uTho8ZcJPbpu9/GLq7x0e
-	 HhjWUK4Qm0dIyvduzLJfUfuhFRsHgcVBsRonXcDENj/LhTG2+Xy91hjjmbv5UTCPReA==
+	bh=Jzl23JHN9ME/4pqcd3Nh4ZxY1j0IIxDvOmiGobl8fZA=;
+	b=PdRg7RNjGYCu0J+WbKzqgsJtu07V6gpxWHJYFbqAgG/9mKqbq7cXLrBudpYxmkZK+N3v
+	 j+PsaJtUBKBCIayUaCG/GMyWhLGhx4VQ8JaYmMYYw4KE4KuixJuZWlC1/YPvYzDjP7pm5
+	 tXd4wGv+YE3l5mpQJkNX+TIRSv3CUnyHkfVS36tUnF3xlOcaFmePQ0XtdtGydfe3WBeLN
+	 1KU2HVLSCHGjf6NPDftuQsvBkOlrBTvuiPJ1B0aYieoONRmHqFHzPrxDrVM41F5GCOPxU
+	 eBKpkmN2lWJjadg7F5oMDCsETcE37AW9DNwJXHvF+JiO/l55KPnoYAult4RchcgDI6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DlmCVkWe;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Z16QCZsV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A954606A325;
-	Thu, 10 Dec 2026 06:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEDB606A31A;
+	Thu, 10 Dec 2026 06:36:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DlmCVkWe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04FA11F0092B;
-	Thu, 10 Dec 2026 06:35:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Z16QCZsV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30F3B1F0092B;
+	Thu, 10 Dec 2026 06:36:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796884508;
-	bh=7Ux4C2d+QaJg3np98jl+yXAHFaVs8l3e2djOhZRjeg0=;
+	d=linux-foundation.org; s=korg; t=1796884608;
+	bh=Jzl23JHN9ME/4pqcd3Nh4ZxY1j0IIxDvOmiGobl8fZA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=DlmCVkWeyiqtmIMglr2J0ZVOaaKlOlbO6c0ABFxV8OYGJSjW7UBH+rpZYvhEhGgj/
-	 u+Oz0rSXsm2Dt3AuajtlW06WTZ0JogQffhXX/Ybtfjj3J5Aaf21xmL6X+WK1XNNta2
-	 DE9wyQ3KROxhZE9A3/PcIsLtZ6XpgTDGlwWyOMHw=
-Date: Wed, 09 Dec 2026 22:35:07 -0800
+	b=Z16QCZsVtsasV+eoRMc2qI6kBiEEDebz/yoPqUh7g9nr3voPLhJAX6WlwZLWUp6a+
+	 p8QAyseUbklFbwyQ5UuhQR516kaYKAx38CNc16Nh1klHn5JBL5+XguYt79dIYZcl3u
+	 o7cGuuiFAE4CMhNkhm9lxdA6EzzfxENsdLR5V7/8=
+Date: Wed, 09 Dec 2026 22:36:47 -0800
 To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
 	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
-	djwong@kernel.org,anhnh.4work@gmail.com,akpm@linux-foundation.org
+	nico.schmidt@pegaprox.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
-References: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
-Subject: + ocfs2-respect-the-destination-layout-when-remapping-inline-data.patch added to mm-nonmm-unstable branch
-Message-Id: <20261210063508.04FA11F0092B@smtp.kernel.org>
+In-Reply-To: <20261209171146.3492957-1-nico.schmidt@pegaprox.com>
+References: <20261209171146.3492957-1-nico.schmidt@pegaprox.com>
+Subject: + ocfs2-cluster-clear-a-removed-regions-bit-in-the-failed-region-bitmap.patch added to mm-nonmm-unstable branch
+Message-Id: <20261210063648.30F3B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2: respect the destination layout when remapping inline data
+     Subject: ocfs2/cluster: clear a removed region's bit in the failed region bitmap
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-respect-the-destination-layout-when-remapping-inline-data.patch
+     ocfs2-cluster-clear-a-removed-regions-bit-in-the-failed-region-bitmap.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-respect-the-destination-layout-when-remapping-inline-data.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-cluster-clear-a-removed-regions-bit-in-the-failed-region-bitmap.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,129 +79,67 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Subject: ocfs2: respect the destination layout when remapping inline data
-Date: Sun, 06 Dec 2026 21:39:34 -0600
+From: Nico Schmidt <nico.schmidt@pegaprox.com>
+Subject: ocfs2/cluster: clear a removed region's bit in the failed region bitmap
+Date: Wed, 09 Dec 2026 18:11:59 +0100
 
-A whole-file remap from an inline-data file calls
-ocfs2_duplicate_inline_data() on the existing destination.  That helper is
-meant for a new reflink target.  It sets id_count to the source's value
-and copies id_count bytes.  If the destination has inline xattrs and the
-source has none, the destination loses them and is left with an id_count
-above its limit.  If the destination has allocated clusters, its extent
-list is overwritten.
+In global heartbeat mode o2hb_write_timeout() fences the node once the
+failed regions reach half of the quorum regions.  A region that times out
+gets its bit set in o2hb_failed_region_bitmap, and the bit is cleared
+again only when that region arms its write timeout after a successful
+heartbeat.
 
-On a default mkfs.ocfs2 volume, a plain cp of a 12-byte file into a
-directory with a default ACL succeeds.  After a remount, the copy fails
-validation and the volume goes read-only:
+o2hb_heartbeat_group_drop_item() clears the bit of a removed region in the
+region, live and quorum bitmaps, but not in the failed bitmap.  So when
+the admin removes a region whose device has failed, its failed bit stays
+behind: the node counts one failed region more than it runs, and the next
+timeout of any remaining region can fence the node although a majority of
+its regions is alive.  With four regions, one failed and then removed, the
+node runs three regions with failed = 1; one more timeout gives failed = 2
+against quorum = 3, and it fences.  The stale bit also applies to the next
+region that gets the same region number, until that region arms its write
+timeout.
 
-  Invalid dinode #17944: inline data id_count 3896 exceeds max 3640
+Reproduced on v7.4-rc5 with two QEMU nodes, four global heartbeat regions
+and a mounted volume: after the device of one region failed (SCSI device
+state "offline") and that region timed out and was removed the way o2cb
+does it, /sys/kernel/debug/o2hb/failed_regions still listed its number
+with three quorum regions left, and the timeout of a second region fenced
+the node.  With this change failed_regions was empty after the removal and
+the second timeout left failed = 1 of 3, without a fence.
 
-Copy only i_size bytes and keep the destination's id_count.  If the
-destination is not inline-data and has no clusters, make it inline first. 
-If the data does not fit or the destination has clusters, return
--EOPNOTSUPP and do not log it as an error.
+Clear the bit together with the others when the region is dropped, as
+commit ffee223a9af4 ("ocfs2/cluster: Remove dropped region from o2hb
+quorum region bitmap") did for the quorum bitmap.  The analysis, the
+reproduction and this patch were prepared with the help of an AI coding
+assistant (Claude Code).
 
-Found by a static analysis tool.
-
-Link: https://patch.msgid.link/20261206-kbug-l1981-v1-1-88598e038644@gmail.com
-Fixes: 29ac8e856cb3 ("ocfs2: implement the VFS clone_range, copy_range, and dedupe_range features")
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Link: https://patch.msgid.link/20261209171146.3492957-1-nico.schmidt@pegaprox.com
+Fixes: b1c5ebfbe398 ("ocfs2/cluster: Maintain bitmap of failed regions")
+Signed-off-by: Nico Schmidt <nico.schmidt@pegaprox.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Darrick J. Wong <djwong@kernel.org>
 Cc: <stable@vger.kernel.org>
 
- fs/ocfs2/file.c         |    3 +-
- fs/ocfs2/refcounttree.c |   52 ++++++++++++++++++++++++++++++++++++--
- 2 files changed, 52 insertions(+), 3 deletions(-)
+ fs/ocfs2/cluster/heartbeat.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/fs/ocfs2/file.c~ocfs2-respect-the-destination-layout-when-remapping-inline-data
-+++ a/fs/ocfs2/file.c
-@@ -3119,7 +3119,8 @@ static loff_t ocfs2_remap_file_range(str
- 		up_write(&OCFS2_I(inode_out)->ip_alloc_sem);
- 	if (remapped < 0) {
- 		ret = remapped;
--		mlog_errno(ret);
-+		if (ret != -EOPNOTSUPP)
-+			mlog_errno(ret);
- 		goto out_unlock;
- 	}
- 
---- a/fs/ocfs2/refcounttree.c~ocfs2-respect-the-destination-layout-when-remapping-inline-data
-+++ a/fs/ocfs2/refcounttree.c
-@@ -4656,6 +4656,54 @@ out:
- 	return remapped_bytes > 0 ? remapped_bytes : ret;
- }
- 
-+/* Copy inline data to t_inode, which keeps its own layout. */
-+static int ocfs2_remap_inline_data(struct buffer_head *s_bh,
-+				   struct inode *t_inode,
-+				   struct buffer_head *t_bh,
-+				   loff_t len)
-+{
-+	int ret;
-+	handle_t *handle;
-+	struct ocfs2_super *osb = OCFS2_SB(t_inode->i_sb);
-+	struct ocfs2_inode_info *t_oi = OCFS2_I(t_inode);
-+	struct ocfs2_dinode *s_di = (struct ocfs2_dinode *)s_bh->b_data;
-+	struct ocfs2_dinode *t_di = (struct ocfs2_dinode *)t_bh->b_data;
-+	bool t_inline = t_oi->ip_dyn_features & OCFS2_INLINE_DATA_FL;
-+
-+	if (t_inline) {
-+		if (len > le16_to_cpu(t_di->id2.i_data.id_count))
-+			return -EOPNOTSUPP;
-+	} else if (t_oi->ip_clusters != 0 ||
-+		   len > ocfs2_max_inline_data_with_xattr(t_inode->i_sb, t_di)) {
-+		return -EOPNOTSUPP;
-+	}
-+
-+	handle = ocfs2_start_trans(osb, OCFS2_INODE_UPDATE_CREDITS);
-+	if (IS_ERR(handle)) {
-+		ret = PTR_ERR(handle);
-+		mlog_errno(ret);
-+		goto out;
-+	}
-+
-+	ret = ocfs2_journal_access_di(handle, INODE_CACHE(t_inode), t_bh,
-+				      OCFS2_JOURNAL_ACCESS_WRITE);
-+	if (ret) {
-+		mlog_errno(ret);
-+		goto out_commit;
-+	}
-+
-+	if (!t_inline)
-+		ocfs2_set_inode_data_inline(t_inode, t_di);
-+	memcpy(t_di->id2.i_data.id_data, s_di->id2.i_data.id_data, len);
-+
-+	ocfs2_journal_dirty(handle, t_bh);
-+
-+out_commit:
-+	ocfs2_commit_trans(osb, handle);
-+out:
-+	return ret;
-+}
-+
- /* Set up refcount tree and remap s_inode to t_inode. */
- loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
- 				  struct buffer_head *s_bh,
-@@ -4683,8 +4731,8 @@ loff_t ocfs2_reflink_remap_blocks(struct
- 	if (pos_in == pos_out && pos_in == 0 && len == i_size_read(s_inode) &&
- 	    i_size_read(t_inode) <= len &&
- 	    (OCFS2_I(s_inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL)) {
--		ret = ocfs2_duplicate_inline_data(s_inode, s_bh, t_inode, t_bh);
--		if (ret)
-+		ret = ocfs2_remap_inline_data(s_bh, t_inode, t_bh, len);
-+		if (ret && ret != -EOPNOTSUPP)
- 			mlog_errno(ret);
- 		goto out;
- 	}
+--- a/fs/ocfs2/cluster/heartbeat.c~ocfs2-cluster-clear-a-removed-regions-bit-in-the-failed-region-bitmap
++++ a/fs/ocfs2/cluster/heartbeat.c
+@@ -2262,6 +2262,7 @@ static void o2hb_heartbeat_group_drop_it
+ 		if (test_bit(reg->hr_region_num, o2hb_quorum_region_bitmap))
+ 			quorum_region = 1;
+ 		clear_bit(reg->hr_region_num, o2hb_quorum_region_bitmap);
++		clear_bit(reg->hr_region_num, o2hb_failed_region_bitmap);
+ 		spin_unlock(&o2hb_live_lock);
+ 		printk(KERN_NOTICE "o2hb: Heartbeat %s on region %s (%pg)\n",
+ 		       ((atomic_read(&reg->hr_steady_iterations) == 0) ?
 _
 
-Patches currently in -mm which might be from anhnh.4work@gmail.com are
+Patches currently in -mm which might be from nico.schmidt@pegaprox.com are
 
-ocfs2-respect-the-destination-layout-when-remapping-inline-data.patch
+ocfs2-cluster-clear-a-removed-regions-bit-in-the-failed-region-bitmap.patch
 
