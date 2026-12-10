@@ -1,49 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942507;
-	b=XslUEdKG20Ve+E4ePGxQ4OAfZctvw9p965iZ0kAx4Rsu9YeQiLthIvyVMJJ+gwfa8KC0
-	 QcECoMpIvYs19pDW1fnrrfpybusUEDI1/vZqh18IT8lpYgnGgZ5tbblc7TIcqEGnlC00u
-	 51C+IxxCtIrVAnX/Y5asFDb7FyBtGfWO++yRL6G5XnQnQO6QpicECyqYXFfqGLir//Uqt
-	 7FexjJFxu5opLf/SV1MVoZEUK3DwT7OLXrVhi1dfzV01mal0COngYCp+KzVeZf7wMnRy8
-	 VXneklIjnRFIluaHDJR8aepAp0DgmaToVrGDRBwcykO+gjgiEA3BrpbJZ91bceJpoWA==
+	t=1796942508;
+	b=FtyqtvjiS/jQq9lpVrecfspyPwmAU4dInq9QPHoSa0nMZjDp8oVQ4IhOjKLEPvlGqenl
+	 X5aiHGDyJ3bReOpnfp4tq51PgNdqrwlMzv25Ga+9vIv/K6zBgoebP1V0LcsZ3r6AUfi6z
+	 3EYX4c+RRM7IXJqFBUijn6CmzCkiGLpEjWBdPIG7DQyQvVF+TuViDecGOf0WOOTs7Zf0V
+	 8OY1jlr5KPfWcrOyPzwT1o+giTCf2aHztTfuQW/fa5A9mDhYvAP4LUYlBXkM6TofzYGuS
+	 XYBlEiNoMYe1y2H1errlhw9hIHkEJOyHCtuh90X+aTwDR/CK8MvYPb5XK9Eqnhwfa3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942508;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=q/Nch4xqaoYsCQ2T0GPGEioWWRnqEmnYTdhJazwhUhs=;
-	b=MPsq+CM18hDIQAE5J+tqwtRIwEv/5PevXdC43bLfHBv16bVTIjnKhePLVssv2Sbfcg/C
-	 ThPd195tdhjNs2X5lV6+Hafw/PfejI8Zy69vP8abYoaM4oHY8svfRUgwn8JISnv4uYOIa
-	 tm596DDQWLvJFziX5a+C6Ca0CCDTjwZ2hzNbbx+RHcx4X7u5CoL+9JWnaccat4CDwcshd
-	 i4pU9vOPb6cb7rcueX9E/obpScppREXj2KtZSAcCp7YEW4u7ITGVD/yu+ykOa1u7DWzOS
-	 pUxXWV0ngPGWkJj90AvG9yt0PDmBUAJMPJbHbBgaZw5fxEq5IpDEKUkdM9goZ6RIF5w==
+	bh=HAMapIPMyyw+AxxuXkLLsnargSBFJ/sYIZsPs6wVr5I=;
+	b=aaQBDa9PMsdxV69h0/xBkptDw/wWND+RDlxYLzuBfXNwoIR6fAZwmyTZRL96UQ2hbxVA
+	 JEVES6B2wQOk3bLz2vs1qnLgYSpQAJJv7SWe6rJT1oiJNui5CX2ozDM/2ykFci0NJJJ7j
+	 gTQexOXhEWY7r3lfJK94i+isS0OmXw2/UWqfqOfQToNiVtZhfQFBUqKH38vBfoMdH8Far
+	 teTrFxijXSLvFWVdHXJEltmKEVztzj0Fknor5KzZRI0rBoBsZlGl16Btyydb8vWl2bNDR
+	 7n7FZoOVM46ap36LezbxwV4+Rf30wXMRk0jp936Acf/9bEv4UE2M4dn3J2Urj3lqsnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TsORUwK5;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Yf6hoV8m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6DDC606A325
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A3C606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TsORUwK5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DB731F0092B;
-	Thu, 10 Dec 2026 22:41:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Yf6hoV8m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A0F01F0092B;
+	Thu, 10 Dec 2026 22:41:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942507;
-	bh=q/Nch4xqaoYsCQ2T0GPGEioWWRnqEmnYTdhJazwhUhs=;
+	d=linux-foundation.org; s=korg; t=1796942508;
+	bh=HAMapIPMyyw+AxxuXkLLsnargSBFJ/sYIZsPs6wVr5I=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TsORUwK5c5zdDAb3lo2l0iSHhz6krlrAX+LEhzqZho2cfEQWjcDCzBcLiTQy/Pv4f
-	 g7Lw0G8DHps3UlbNtt1KHFOJnKNIL/j97eV2LoiEZ5E+ASaJGBnWYKmtsjsuJ2agKR
-	 gr6d52wBPdLEehfEXNblOuobnTeIjansPIgMQN8s=
-Date: Thu, 10 Dec 2026 14:41:46 -0800
-To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
-	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
+	b=Yf6hoV8mENsjnMe3Z4VZy2WWcGBQYWR7EQ5ClcmEbESAkgG2Ct/Uqu1uVPjmdIhXo
+	 r8S/DkM0iiXajeqdvoTY2ImJWxB/ndXPIxxTdx2mFmHTOPOv6SuHDwqRJOFgSdHp6U
+	 DdbbbN4uJXFjLllAVRcwKxRTZuuYtiEFolm5EvMQ=
+Date: Thu, 10 Dec 2026 14:41:48 -0800
+To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
+	tglx@kernel.org,sumit.garg@kernel.org,stephen.smalley.work@gmail.com,
+	sstabellini@kernel.org,sshegde@linux.ibm.com,scott.branden@broadcom.com,
+	ryan_chen@aspeedtech.com,ritesh.list@gmail.com,richardcochran@gmail.com,
+	paul@paul-moore.com,pabeni@redhat.com,omosnacek@gmail.com,
+	oleksandr_tyshchenko@epam.com,npiggin@gmail.com,mst@redhat.com,
+	mpe@ellerman.id.au,mingo@redhat.com,mhklinux@outlook.com,maddy@linux.ibm.com,
+	kuba@kernel.org,konradybcio@kernel.org,kameroncarr@linux.microsoft.com,
+	joel@jms.id.au,jgross@suse.com,jenswi@kernel.org,jasowangio@gmail.com,
+	jarkko@kernel.org,jack@suse.cz,hpa@zytor.com,haiyangz@microsoft.com,
+	gregkh@linuxfoundation.org,eperezma@redhat.com,edumazet@kernel.org,
+	dwmw@amazon.co.uk,decui@microsoft.com,davem@davemloft.net,
+	dave.hansen@linux.intel.com,chleroy@kernel.org,bp@alien8.de,
+	billy_tsai@aspeedtech.com,arnd@arndb.de,andrew+netdev@lunn.ch,
+	andrew@codeconstruct.com.au,andersson@kernel.org,abel.vesa@oss.qualcomm.com,
+	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-28-sj@kernel.org>
-References: <20261124153636.91854-28-sj@kernel.org>
-Subject: [merged mm-stable] docs-abi-damon-update-for-user_report-report-support.patch removed from -mm tree
-Message-Id: <20261210224147.5DB731F0092B@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-1-0b0d99d655f9@kernel.org>
+References: <20261124-late-2026-mmap_prepare-v2-1-0b0d99d655f9@kernel.org>
+Subject: [merged mm-stable] xen-privcmd-convert-mmap-hook-to-mmap_prepare.patch removed from -mm tree
+Message-Id: <20261210224148.8A0F01F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,75 +69,138 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Docs/ABI/damon: update for user_report report support
+     Subject: xen/privcmd: convert mmap hook to mmap_prepare
 has been removed from the -mm tree.  Its filename was
-     docs-abi-damon-update-for-user_report-report-support.patch
+     xen-privcmd-convert-mmap-hook-to-mmap_prepare.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: Docs/ABI/damon: update for user_report report support
-Date: Tue, 24 Nov 2026 07:36:33 -0800
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Subject: xen/privcmd: convert mmap hook to mmap_prepare
+Date: Tue, 24 Nov 2026 14:02:44 +0000
 
-Update DAMON ABI document for the newly added user_report type data
-attribute report support.
+Patch series "mm: convert further simple mmap hooks to mmap_prepare", v2.
 
-Link: https://patch.msgid.link/20261124153636.91854-28-sj@kernel.org
-Signed-off-by: SJ Park <sj@kernel.org>
+Continue the conversion of users of the deprecated f_op->mmap callback to
+f_op->mmap_prepare. Keep things gentle this cycle by targeting simple
+cases.
+
+No functional change intended.
+
+
+This patch (of 13):
+
+Move from the deprecated mmap hook to the new mmap_prepare hook.
+
+The hook only sets VMA flags and operations. The VMA private data is
+already NULL at this point, so we no longer explicitly clear it.
+
+Link: https://lore.kernel.org/20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-1-0b0d99d655f9@kernel.org
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Reviewed-by: Enze Li <lienze@kylinos.cn>
-Cc: Lian Wang <lianux.mm@gmail.com>
+Acked-by: Juergen Gross <jgross@suse.com>
+Cc: Stefano Stabellini <sstabellini@kernel.org>
+Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Christophe Leroy <chleroy@kernel.org>
+Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>
+Cc: Wei Liu <wei.liu@kernel.org>
+Cc: Dexuan Cui <decui@microsoft.com>
+Cc: Michael S. Tsirkin <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>
+Cc: Eugenio Pérez <eperezma@redhat.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: H. Peter Anvin <hpa@zytor.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: Ondrej Mosnáček <omosnacek@gmail.com>
+Cc: Joel Stanley <joel@jms.id.au>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>
+Cc: Jens Wiklander <jenswi@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>
+Cc: Scott Branden <scott.branden@broadcom.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Richard Cochran <richardcochran@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>
+Cc: David S. Miller <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
+Cc: Paolo Abeni <pabeni@redhat.com>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: Kameron Carr <kameroncarr@linux.microsoft.com>
+Cc: Michael Kelley <mhklinux@outlook.com>
+Cc: David Woodhouse <dwmw@amazon.co.uk>
 
- Documentation/ABI/testing/sysfs-kernel-mm-damon |   16 ++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/xen/privcmd.c |   11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
---- a/Documentation/ABI/testing/sysfs-kernel-mm-damon~docs-abi-damon-update-for-user_report-report-support
-+++ a/Documentation/ABI/testing/sysfs-kernel-mm-damon
-@@ -729,3 +729,19 @@ Contact:	SJ Park <sj@kernel.org>
- Description:	A file for requesting actions including enablement and
- 		disablement of the producer.  Refer to
- 		Documentation/admin-guide/mm/damon/usage.rst for more details.
-+
-+What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/addr_start
-+Date:		Nov 2026
-+Contact:	SJ Park <sj@kernel.org>
-+Description:	Writing an integer to and reading from this file sets and gets
-+		the start address of the report to manually generate and
-+		submit, depending on the type of the report producer.  Note
-+		that the start address is inclusive.
-+
-+What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/addr_end
-+Date:		Nov 2026
-+Contact:	SJ Park <sj@kernel.org>
-+Description:	Writing an integer to and reading from this file sets and gets
-+		the end address of the report to manually generate and submit,
-+		depending on the type of the report producer.  Note that the
-+		end address is exclusive.
+--- a/drivers/xen/privcmd.c~xen-privcmd-convert-mmap-hook-to-mmap_prepare
++++ a/drivers/xen/privcmd.c
+@@ -1645,14 +1645,13 @@ static const struct vm_operations_struct
+ 	.fault = privcmd_fault
+ };
+ 
+-static int privcmd_mmap(struct file *file, struct vm_area_struct *vma)
++static int privcmd_mmap_prepare(struct vm_area_desc *desc)
+ {
+ 	/* DONTCOPY is essential for Xen because copy_page_range doesn't know
+ 	 * how to recreate these mappings */
+-	vm_flags_set(vma, VM_IO | VM_PFNMAP | VM_DONTCOPY |
+-			 VM_DONTEXPAND | VM_DONTDUMP);
+-	vma->vm_ops = &privcmd_vm_ops;
+-	vma->vm_private_data = NULL;
++	vma_desc_set_flags(desc, VMA_IO_BIT, VMA_PFNMAP_BIT, VMA_DONTCOPY_BIT,
++			   VMA_DONTEXPAND_BIT, VMA_DONTDUMP_BIT);
++	desc->vm_ops = &privcmd_vm_ops;
+ 
+ 	return 0;
+ }
+@@ -1681,7 +1680,7 @@ const struct file_operations xen_privcmd
+ 	.unlocked_ioctl = privcmd_ioctl,
+ 	.open = privcmd_open,
+ 	.release = privcmd_release,
+-	.mmap = privcmd_mmap,
++	.mmap_prepare = privcmd_mmap_prepare,
+ };
+ EXPORT_SYMBOL_GPL(xen_privcmd_fops);
+ 
 _
 
-Patches currently in -mm which might be from sj@kernel.org are
+Patches currently in -mm which might be from ljs@kernel.org are
 
-mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp.patch
-mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch
-mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
-mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
-mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
-mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
-mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
-mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
-mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
-mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
-selftests-damon-damos_apply_interval-remove-unused-variables.patch
-selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
-mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
-mm-damon-core-expose-damon_has_probe_weights.patch
-mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch
-mm-damon-tests-core-kunit-drop-apply_scheme-internal-filter-tests.patch
-mm-damon-core-apply-damos-core-filter-in-__damos_valid_target.patch
-mm-damon-api-clarify-node_eligible_mem_bp-is-access-pattern-eligible.patch
+coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch
+fs-proc-task_mmu-write-protect-only-with-ptrace-attach.patch
+mm-vma-fix-mk_vma_flags-failing-to-constant-fold.patch
+mm-vma-ensure-constant-folding-of-vma-flag-operations.patch
+mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch
+percpu-fix-contig-hints-that-are-too-low.patch
+percpu-search-the-whole-reserved-chunk.patch
+mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch
+mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch
+mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch
+fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch
+fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch
+uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
+perf-convert-vma-flag-tests-to-use-vma_flags_t.patch
+apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch
+ima-convert-vma-flag-tests-to-use-vma_flags_t.patch
+ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch
 
