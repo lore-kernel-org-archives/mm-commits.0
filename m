@@ -1,56 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928332;
-	b=i1s2ES9S4QMgrdUPgO6+0glsj1YhUa1pjRJOMXxRqTXQX5LqflAQQYJzaH2xv/5wD3o7
-	 SiL5SYCQgt+jUSNjrWrOF72f2IuYBYZQ+KnGoD6QJjgPM3wlkL+if580cFZDNR0C2CrKU
-	 616/MlUsnoiBtNEtu45O/U0UFIEUTUC+wBwW4AdmtANcdzUJOb1AS1lWU933/sW+xhEeu
-	 +Cqf6ePZpU90OzR/Xa4uoHkb4GwnO9jM8m8XiJTlu2pe7HyNrASpTNF9EXhjWzBTvN2bY
-	 CPCPlzlT1qu6NLR3tL83l7/lg60bTJyZW6i0cUe5xiofzfFPMvD3S4FxkPugFVAYfJA==
+	t=1796929115;
+	b=iK3giVreJmtJtrUDItFh40rPJEQw5+VBL4jQyotDoHDBHSbsrJ7kFCmwPbohKOwuU/mW
+	 u4JSG6fglgvqUBYXocpBUx2KpcRpVICFzABQ8zUg4IXW6oHdMrmkdIpZaTd68UrMvO+fX
+	 KzqO650iz1bDKYCKgW39kstTNRwHK93McZs9/s2Z+C0IoFXpnzzY3G91kwVza2ec9zhYZ
+	 XTNKtHcOHblO0Rz5Ht1OUDzfwD5k5CWG2mnwFPtjJf/tTolViVrehbD9y50C8kYRPDYDm
+	 EQf13Ws7Z3cy4wpY7i9l0HlKsgzIL3s3GuStaadQtwQb41ACZFNQJAmJtAHgwIYBxow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929115;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=zoPs87yQ/bcXrvaWwXvIlSsAATT+S9VS64dUMp9Zdqc=;
-	b=jahLAMJtzzcVhOrjAEqM0AM8psMbrjpkbWC6Csjrx8Yr1GPsag81VE0QoXxe7mTXwSnF
-	 8QrMxBeNPyMwCTVyZUxjTBU/FiT2944CEa51dByAJ13ihY554dAt5VkE3j/qkE8TibBZe
-	 Qa8mLwMDdr5fGVdrBT5224WLispTKMJxIdf7ec+f4rShhJ2eN19QPS0RGi9YOc7xqwGs6
-	 An0ER1MArZIoN/iEGTyNbCAZC+M508lQPxO5vIz68Oh6uD2rLm/ALbrJ7/YpWYYuGqAVR
-	 LZmKZ1lGeytgkJ76DTF357NhOsvbfnJeY/ugrEq534bp0/VY3Em5dcKlNWFGBDT2fKQ==
+	bh=kHssvqNUiyG8LzBRISCSm5vRAamjJaK2lJVcjNxHHRo=;
+	b=OhyK2qNIS2491sV2K2WaWRW8zMfDaGwAMtl5gg73Pi1GGc3LyL62/JujfpAz8ejqcMLk
+	 IkNVNCQ6xFSITyhP81tqXO6VoaWj0PmKNetHk1qWZsO9R7errv+qtKt2Q2BCScKcSPvPi
+	 DtSQahulv3m7CcIMuXgm20p8tzcvEXjK9bKFjwxWpnbD1Mp5yhq95SsAD1m10yjUX9cN4
+	 AeGYEka912FYVFKUlJojRLEcxu5L/lG5r77RuGyMDN+jd8u7DEDMq1btISf6UM+7WC4pR
+	 R0N588wAxNJxlNSB7y6L5SLzc0DPpXdAkYnLaHVJWfoPlZMx6q3uh+5N66lZV7UpzNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ephn2i+n;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BpcBzxNq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC585606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 18:45:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D324606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 18:58:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ephn2i+n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 867011F00936;
-	Thu, 10 Dec 2026 18:45:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BpcBzxNq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56CF1F00936;
+	Thu, 10 Dec 2026 18:58:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796928332;
-	bh=zoPs87yQ/bcXrvaWwXvIlSsAATT+S9VS64dUMp9Zdqc=;
+	d=linux-foundation.org; s=korg; t=1796929115;
+	bh=kHssvqNUiyG8LzBRISCSm5vRAamjJaK2lJVcjNxHHRo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Ephn2i+nNnWCJ4PTXiUsHhRJrZfNBeHLrh45WC2k+0wY9hVCpHsQtcIiB8TNQipYL
-	 nIiMRWOrDYkqnNcTiCGlhMqZud+PqFv5tRA6g63pEFC0upFdNVg8qdub8EBQVtV/hJ
-	 YE8efdDHkud2s575JqgWL+cuKnmM/uMSNAjmuHU4=
-Date: Thu, 10 Dec 2026 10:45:32 -0800
-To: mm-commits@vger.kernel.org,vschneid@redhat.com,vincent.guittot@linaro.org,
-	vbabka@kernel.org,tglx@kernel.org,surenb@google.com,shakeel.butt@linux.dev,
-	rppt@kernel.org,rostedt@goodmis.org,pfalcato@suse.de,peterz@infradead.org,
-	oleg@redhat.com,ning.sun@intel.com,mingo@redhat.com,mhocko@suse.com,
-	mgorman@suse.de,ljs@kernel.org,liam@infradead.org,kprateek.nayak@amd.com,
-	kees@kernel.org,juri.lelli@redhat.com,jannh@google.com,
-	ilias.apalodimas@linaro.org,hpa@zytor.com,dietmar.eggemann@arm.com,
-	david@kernel.org,dave.hansen@linux.intel.com,bsegall@google.com,bp@alien8.de,
-	ardb@kernel.org,mason@kernel.org,akpm@linux-foundation.org
+	b=BpcBzxNqeWBEQ6gaKw6qU/i6b6in8sYFvLhnVuaaGumE6EsA8FQ8FcGqlfMX4gldo
+	 K/IcuEhx3Q1FAM3bqSKbqBN2oE0IO7QJ+Mtr6CYuT01nQK4RQeUqFcLgwCt+mEUc1u
+	 HcEVJBNwc2W5jjsjB9OeTgWGeAZYEb+K1hgbDrRo=
+Date: Thu, 10 Dec 2026 10:58:34 -0800
+To: mm-commits@vger.kernel.org,osalvador@kernel.org,muchun.song@linux.dev,
+	lihongbo22@huawei.com,david@kernel.org,brauner@kernel.org,
+	studyjinhuang@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
-References: <20261209214808.21440-1-mason@kernel.org>
-Subject: + mm-make-mm_count-an-atomic_long_t.patch added to mm-unstable branch
-Message-Id: <20261210184532.867011F00936@smtp.kernel.org>
+In-Reply-To: <20261210111950.852198-1-studyjinhuang@gmail.com>
+References: <20261210111950.852198-1-studyjinhuang@gmail.com>
+Subject: + hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint.patch added to mm-unstable branch
+Message-Id: <20261210185834.E56CF1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -62,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm: make mm_count an atomic_long_t
+     Subject: hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode tracepoint
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-make-mm_count-an-atomic_long_t.patch
+     hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-make-mm_count-an-atomic_long_t.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -85,270 +79,50 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm: make mm_count an atomic_long_t
-Date: Wed, 09 Dec 2026 17:00:14 -0500
+From: Jin Huang <studyjinhuang@gmail.com>
+Subject: hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode tracepoint
+Date: Thu, 10 Dec 2026 04:19:50 -0700
 
-Once an mm_struct has more than 2^32 references, mmdrop() frees it while
-it's still in use.
+If security_inode_alloc() fails in inode_init_always(), e.g.  because the
+LSM inode blob cannot be allocated, alloc_inode() passes the inode
+straight to ->destroy_inode().  hugetlbfs_destroy_inode() then emits the
+hugetlbfs_destroy_inode event, which records i_mode, but nothing has set
+i_mode yet: hugetlbfs_get_inode() sets it only after new_inode() returns,
+and inode_init_always() does not reset it.  The event thus reports the
+mode of the hugetlbfs inode that last used the slab object, next to ino 0:
 
-mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow. 
-Files like /proc/<pid>/mem hold a reference to the mm while open:
+  hugetlbfs_destroy_inode: dev 0,62 ino 0 mode 0100751 size 0 nlink 1 ...
 
-    open 2^32 such files
-      proc_mem_open()
-        mmgrab()               /* mm_count wraps back to 1 */
-    close one of them
-      mem_release()
-        mmdrop()               /* mm_count drops to 0 */
-          __mmdrop()           /* frees the mm while it's in use */
+Zero i_mode in hugetlbfs_alloc_inode(), as xfs_inode_alloc() does.
 
-The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
-
-Link: https://patch.msgid.link/20261209214808.21440-1-mason@kernel.org
-Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Link: https://patch.msgid.link/20261210111950.852198-1-studyjinhuang@gmail.com
+Fixes: 014ad7c42a69 ("hugetlbfs: use tracepoints in hugetlbfs functions.")
+Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Michal Hocko <mhocko@suse.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Benjamin Segall <bsegall@google.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Valentin Schneider <vschneid@redhat.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: H. Peter Anvin <hpa@zytor.com>
-Cc: Ning Sun <ning.sun@intel.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-e475efcf-eddb-4811-8c0f-aa346aae02fc
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Hongbo Li <lihongbo22@huawei.com>
+Cc: Christian Brauner <brauner@kernel.org>
 
- arch/x86/kernel/tboot.c    |    2 +-
- drivers/firmware/efi/efi.c |    2 +-
- fs/proc/task_nommu.c       |    4 ++--
- include/linux/mm_types.h   |    5 ++++-
- include/linux/sched/mm.h   |    8 ++++----
- kernel/fork.c              |    2 +-
- mm/debug.c                 |    4 ++--
- mm/init-mm.c               |    2 +-
- mm/mmap_lock.c             |    2 +-
- mm/mmu_notifier.c          |    4 ++--
- 10 files changed, 19 insertions(+), 16 deletions(-)
+ fs/hugetlbfs/inode.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/arch/x86/kernel/tboot.c~mm-make-mm_count-an-atomic_long_t
-+++ a/arch/x86/kernel/tboot.c
-@@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
- 	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
- 	.pgd            = swapper_pg_dir,
- 	.mm_users       = ATOMIC_INIT(2),
--	.mm_count       = ATOMIC_INIT(1),
-+	.mm_count       = ATOMIC_LONG_INIT(1),
- 	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(init_mm)
- 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
---- a/drivers/firmware/efi/efi.c~mm-make-mm_count-an-atomic_long_t
-+++ a/drivers/firmware/efi/efi.c
-@@ -62,7 +62,7 @@ extern unsigned long primary_display_tab
- struct mm_struct efi_mm = {
- 	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
- 	.mm_users		= ATOMIC_INIT(2),
--	.mm_count		= ATOMIC_INIT(1),
-+	.mm_count		= ATOMIC_LONG_INIT(1),
- 	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(efi_mm)
- 	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
---- a/fs/proc/task_nommu.c~mm-make-mm_count-an-atomic_long_t
-+++ a/fs/proc/task_nommu.c
-@@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct
- 			size = vma->vm_end - vma->vm_start;
- 		}
- 
--		if (atomic_read(&mm->mm_count) > 1 ||
-+		if (atomic_long_read(&mm->mm_count) > 1 ||
- 		    is_nommu_shared_mapping(vma->vm_flags)) {
- 			sbytes += size;
- 		} else {
-@@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct
- 		}
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint
++++ a/fs/hugetlbfs/inode.c
+@@ -1208,6 +1208,7 @@ static struct inode *hugetlbfs_alloc_ino
+ 		hugetlbfs_inc_free_inodes(sbinfo);
+ 		return NULL;
  	}
- 
--	if (atomic_read(&mm->mm_count) > 1)
-+	if (atomic_long_read(&mm->mm_count) > 1)
- 		sbytes += kobjsize(mm);
- 	else
- 		bytes += kobjsize(mm);
---- a/include/linux/mm_types.h~mm-make-mm_count-an-atomic_long_t
-+++ a/include/linux/mm_types.h
-@@ -1223,8 +1223,11 @@ struct mm_struct {
- 			 *
- 			 * Use mmgrab()/mmdrop() to modify. When this drops to
- 			 * 0, the &struct mm_struct is freed.
-+			 *
-+			 * User space can take more references than fit in an
-+			 * int, for example by opening files in /proc/<pid>/.
- 			 */
--			atomic_t mm_count;
-+			atomic_long_t mm_count;
- 		} ____cacheline_aligned_in_smp;
- 
- 		struct maple_tree mm_mt;
---- a/include/linux/sched/mm.h~mm-make-mm_count-an-atomic_long_t
-+++ a/include/linux/sched/mm.h
-@@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
-  */
- static inline void mmgrab(struct mm_struct *mm)
- {
--	atomic_inc(&mm->mm_count);
-+	atomic_long_inc(&mm->mm_count);
++	p->vfs_inode.i_mode = 0;
+ 	return &p->vfs_inode;
  }
  
- static inline void smp_mb__after_mmgrab(void)
-@@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *m
- static inline void mmdrop(struct mm_struct *mm)
- {
- 	/*
--	 * The implicit full barrier implied by atomic_dec_and_test() is
-+	 * The implicit full barrier implied by atomic_long_dec_and_test() is
- 	 * required by the membarrier system call before returning to
- 	 * user-space, after storing to rq->curr.
- 	 */
--	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
-+	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
- 		__mmdrop(mm);
- }
- 
-@@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(stru
- static inline void mmdrop_sched(struct mm_struct *mm)
- {
- 	/* Provides a full memory barrier. See mmdrop() */
--	if (atomic_dec_and_test(&mm->mm_count))
-+	if (atomic_long_dec_and_test(&mm->mm_count))
- 		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
- }
- #else
---- a/kernel/fork.c~mm-make-mm_count-an-atomic_long_t
-+++ a/kernel/fork.c
-@@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct
- 	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
- 	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
- 	atomic_set(&mm->mm_users, 1);
--	atomic_set(&mm->mm_count, 1);
-+	atomic_long_set(&mm->mm_count, 1);
- 	seqcount_init(&mm->write_protect_seq);
- 	mmap_init_lock(mm);
- 	INIT_LIST_HEAD(&mm->mmlist);
---- a/mm/debug.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/debug.c
-@@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
- {
- 	pr_emerg("mm %px task_size %lu\n"
- 		"mmap_base %lu mmap_legacy_base %lu\n"
--		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
-+		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
- 		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
- 		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
- 		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
-@@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
- 		mm, mm->task_size,
- 		mm->mmap_base, mm->mmap_legacy_base,
- 		mm->pgd, atomic_read(&mm->mm_users),
--		atomic_read(&mm->mm_count),
-+		atomic_long_read(&mm->mm_count),
- 		mm_pgtables_bytes(mm),
- 		mm->map_count,
- 		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
---- a/mm/init-mm.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/init-mm.c
-@@ -33,7 +33,7 @@ struct mm_struct init_mm = {
- 	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
- 	.pgd		= swapper_pg_dir,
- 	.mm_users	= ATOMIC_INIT(2),
--	.mm_count	= ATOMIC_INIT(1),
-+	.mm_count	= ATOMIC_LONG_INIT(1),
- 	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(init_mm)
- 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
---- a/mm/mmap_lock.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/mmap_lock.c
-@@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_
- 
- void mmdrop_async(struct mm_struct *mm)
- {
--	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
-+	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
- 		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
- 		schedule_work(&mm->async_put_work);
- 	}
---- a/mm/mmu_notifier.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/mmu_notifier.c
-@@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destro
- void mmu_notifier_unregister(struct mmu_notifier *subscription,
- 			     struct mm_struct *mm)
- {
--	BUG_ON(atomic_read(&mm->mm_count) <= 0);
-+	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
- 
- 	if (!hlist_unhashed(&subscription->hlist)) {
- 		/*
-@@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_
- 	 */
- 	synchronize_srcu(&srcu);
- 
--	BUG_ON(atomic_read(&mm->mm_count) <= 0);
-+	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
- 
- 	mmdrop(mm);
- }
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from studyjinhuang@gmail.com are
 
-hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
-mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
-mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
-mm-vma-fix-uncharge-after-failed-stack-relocation.patch
-mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
-mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
-mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-mm-filemap-update-the-folio-order-range-atomically.patch
-mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
-mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
-mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
-mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
-mm-list_lru-fix-xarray-node-leak-at-destroy.patch
-mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
-mm-make-mm_count-an-atomic_long_t.patch
+hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint.patch
 
