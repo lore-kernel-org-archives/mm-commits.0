@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946236;
-	b=YqhfauB8m9HeFSPPmg29LVgT5LxYNGl6VCP9C2mNthY/ZVxmCyPHerteUEk76/dZQI0g
-	 a2/DxRsZPJY1DcCrT3VD3CsC9ouqR1PK0fPHY/22AWpvuXV0iGyFyYfR8nzXrZVDlKrLy
-	 lCmMiE/o9kuuKOCkDOnHuYEB7ahCHnZs+Vr2yd0+NxYCzM0b1dYIfI8LH0tF0UDzYzarN
-	 JD7HbSuZ/1+U3g8Ah6dPBUI7O7pmGxPbjoZhWW1YJxzqGib5FNzQ/haUqatBJcHjGT5RL
-	 t2fp7ofVhWKSALHVHWv5sBm5AWVnupE6JPQQHvfqF4hCkb/DC5QU6zphL687VHqljXw==
+	t=1796946237;
+	b=h2hGhr07zbIu00VVtXm2kerHyU46kSOT9tV90vP8lBviAlNnSBfG4+4uBvAOxnWetEXL
+	 C0Kv0s8q9hS3Y++zEr2ELP0BpTvji4p+ZDpTj+1/LWlTQ9POVk1pBhDdeWJwuFTV0YR6l
+	 GXblDISZo4Fiy+Y+90UJRk1LZbaoZDQkz8b+Bs00GRIdsLWYiTN8fCnNpeygw6nBD8eid
+	 kdMI32X7LVfBmop1g+J0RgbrubKjL+7YM6/uG7cIaURfmHYRlG0qh2eImYLndsa733WRe
+	 jahPwKkNNS4KqoQ3xxYL6qbf3nmQ+jhIX7JHKu5lYXp0w348/ktwa8UYUKm8+Ts6dWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946237;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=sFo8Om2iwWMOabmsvO3PYuW0Jlltw9UIRTGW4Wtc2DM=;
-	b=0YUtWhAYQCojlyIfsI4IqEQeqL1dBKQzJFvkAwZkIIxUmppc1MtaZ6TrK+lGxLPD26hP
-	 2igWlECg2oXlH8/4SVMdLj8mDPxE6kbAtjA8Vxs9PVUrNQkbgKe3Phd1aYparJJxD/ClO
-	 HwLy2OSPChiPVmfRC/DuVDa3GLwHw3rS9lsZc9F2DSy97DeDa2sGeyUbbNM3rKmzETK3m
-	 JW+Mu9ErmM6UWMkZPSjfRTpMdWqmczM7PmdJRbVY0jQSnB2AE06m6y05X6ZN+9kJgUN3k
-	 +JC1TAxwXdo4KM8VavFJpqUlCVcDMztQ7sMtNFL1u9kC1/2wkIFpUzGPomWfvBUveQQ==
+	bh=QlMTU7j14rzvso9RWQA3ZGm022bClrhLf6PfC2zkDWI=;
+	b=5OjtNi12ytrbfgZzZiZ2WZxTLhGcLxNeBSgOEwvjTFHqpykBGn6VdmNmIk8tECkXCDf6
+	 LZpdX/j37sMtjufAgN2RJM+V+Wg5HSbF/3LoDAjpxm1Wsp43o5cJb4DcM5/RaJyM3fKTA
+	 GBIMu8IagYJliadfAqaTBD0H5m7OJj24UMQbu1+iURLTh2qQD1T0LqnyB1UeOje8SOIzF
+	 75ZqL6/b9Sx7PZTgvV47ZaRDrebe1UuPtjwYLvyc9XfdBmfO262+TZ9++imKpf4e9dImm
+	 6Npsi8Z1Ve7xX0BUKK/SMYarr0iPf2/XxAfASxejBwPaJnwoBSnZzDThPZhNUr+bHZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="JFU/A96O";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZRXwebVJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3216B606A327;
-	Thu, 10 Dec 2026 23:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D5B606A32F
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JFU/A96O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF1E11F0092B;
-	Thu, 10 Dec 2026 23:43:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZRXwebVJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283841F0092B;
+	Thu, 10 Dec 2026 23:43:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946236;
-	bh=sFo8Om2iwWMOabmsvO3PYuW0Jlltw9UIRTGW4Wtc2DM=;
+	d=linux-foundation.org; s=korg; t=1796946237;
+	bh=QlMTU7j14rzvso9RWQA3ZGm022bClrhLf6PfC2zkDWI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=JFU/A96OtZyz++7LOrWx5EELDgQtuYECEDmDjpjxfXNgED3skR8s4rYYybIvUvWQj
-	 aNtjFmx2iCEXrHuajaxQ5sC/mQv24oIXm5c573zRFm7M88tcWWAHqy5qcOrX4J2bVi
-	 fp5TWC4Z8e1aGMfBp/pfrgs1QdJRmgecTUhwrKv8=
-Date: Thu, 10 Dec 2026 15:43:55 -0800
-To: mm-commits@vger.kernel.org,wakel@google.com,w@1wt.eu,
-	stable@vger.kernel.org,shuah@kernel.org,linux@weissschuh.net,
-	sashal@kernel.org,akpm@linux-foundation.org
+	b=ZRXwebVJFm9GXfKGSXgm1uBziNvIirp7OVE90BGMWXK5AomflbpNbgDD1mYvB7iD2
+	 vkTX6pYZkOlVM+ke6Q5jcWaJOYBFRwIzmH45TBslT/MYmUV5Vg3g3pOBP5GA6eyxNA
+	 H0hOVkR2N62Dpq5YM2f4KfshJ8MQUv/XZ2YKPk40=
+Date: Thu, 10 Dec 2026 15:43:56 -0800
+To: mm-commits@vger.kernel.org,pmladek@suse.com,mcroce@microsoft.com,
+	bradley.morgan@linux.dev,thnkslprpt@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261105125701.1605281-4-sashal@kernel.org>
-References: <20261105125701.1605281-4-sashal@kernel.org>
-Subject: [merged mm-nonmm-stable] selftests-size-use-nolibc-startup-and-syscall-wrappers.patch removed from -mm tree
-Message-Id: <20261210234355.EF1E11F0092B@smtp.kernel.org>
+In-Reply-To: <20261124082914.564587-1-thnkslprpt@gmail.com>
+References: <20261124082914.564587-1-thnkslprpt@gmail.com>
+Subject: [merged mm-nonmm-stable] reboot-validate-reboot-cpu-against-the-possible-mask.patch removed from -mm tree
+Message-Id: <20261210234357.283841F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,152 +55,75 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/size: use nolibc startup and syscall wrappers
+     Subject: reboot: validate reboot CPU against the possible mask
 has been removed from the -mm tree.  Its filename was
-     selftests-size-use-nolibc-startup-and-syscall-wrappers.patch
+     reboot-validate-reboot-cpu-against-the-possible-mask.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Sasha Levin <sashal@kernel.org>
-Subject: selftests/size: use nolibc startup and syscall wrappers
-Date: Thu, 05 Nov 2026 07:57:01 -0500
+From: Avi Weiss <thnkslprpt@gmail.com>
+Subject: reboot: validate reboot CPU against the possible mask
+Date: Tue, 24 Nov 2026 10:29:14 +0200
 
-get_size provides its own _start and is linked statically against the C
-library with -nostartfiles.  That combination assumes startup and TLS
-details that vary between architectures and C library versions: errno
-lives in thread-local storage that is never set up, and the static link
-expects symbols from the skipped startup files.  CI builds have failed
-with undefined _init/_fini on ARM with clang and an undefined _DYNAMIC on
-LoongArch.
+reboot_setup() and cpu_store() compare CPU IDs with num_possible_cpus(),
+which is a count rather than an upper bound.  With a sparse possible mask,
+this rejects valid CPUs and accepts impossible IDs.  reboot_setup() also
+narrows the parsed CPU number to int before checking it, allowing large
+values to be truncated.
 
-Build the test with the in-tree nolibc instead.  nolibc provides the
-startup code, so the test returns from main(), and it provides the write()
-and syscall() wrappers without the TLS errno problem.  A failing sysinfo()
-is now reported as a TAP failure instead of crashing the test.  Keep the
-static link and the existing TAP output.
+Validate against nr_cpu_ids and cpu_possible() in both interfaces.  Use
+simple_strtoull() and unsigned long long for the boot option, so the value
+is not narrowed before validation on 32- or 64-bit kernels.  Preserve the
+comma-separated reboot= syntax.
 
-Since the test no longer uses the system C library headers, the kernel
-UAPI headers have to be installed before it is built.  Add the headers
-target as an order-only prerequisite, as nolibc-test does, so that a
-standalone build installs them.  Link libgcc only when the selected
-compiler is GCC, which needs it for division helpers on ARM, and detect
-that from the compiler rather than from LLVM so that CC=clang builds do
-not try to link a libgcc that clang does not provide.
-
-nolibc does not support arc, csky, microblaze, nios2 or xtensa, so the
-test can no longer be built for those architectures.  This conversion also
-makes the separate i386 vDSO workaround proposed for get_size unnecessary.
-
-Link: https://patch.msgid.link/20261105125701.1605281-4-sashal@kernel.org
-Link: https://lore.kernel.org/r/20260929043637.1917707-1-wakel@google.com
-Fixes: 3ce51050fadd ("selftest: size: Add size test for Linux kernel")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261124082914.564587-1-thnkslprpt@gmail.com
+Fixes: df5b0ab3e08a ("reboot: fix overflow parsing reboot cpu number")
+Fixes: 2c622ed0eaa3 ("reboot: allow to specify reboot mode via sysfs")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Thomas Weißschuh <linux@weissschuh.net>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Willy Tarreau <w@1wt.eu>
-Cc: Wake Liu <wakel@google.com>
-Cc: <stable@vger.kernel.org> # 6.18.x
+Reported-by: Bradley Morgan <bradley.morgan@linux.dev>
+Closes: https://lore.kernel.org/r/20260622154216.10064-1-include@grrlz.net
+Suggested-by: Bradley Morgan <bradley.morgan@linux.dev>
+Link: https://lore.kernel.org/r/D92156F5-5924-45CD-BCFE-AF385BDD15CF@mainlining.org
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: Matteo Croce <mcroce@microsoft.com>
+Cc: Petr Mladek <pmladek@suse.com>
 
- tools/testing/selftests/size/Makefile   |    9 +++++-
- tools/testing/selftests/size/get_size.c |   33 ++++++----------------
- 2 files changed, 17 insertions(+), 25 deletions(-)
+ kernel/reboot.c |   11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
---- a/tools/testing/selftests/size/get_size.c~selftests-size-use-nolibc-startup-and-syscall-wrappers
-+++ a/tools/testing/selftests/size/get_size.c
-@@ -11,26 +11,12 @@
-  * own execution.  It also attempts to have as few dependencies
-  * on kernel features as possible.
-  *
-- * It should be statically linked, with startup libs avoided.  It uses
-- * no library calls except the syscall() function for the following 3
-- * syscalls:
-- *   sysinfo(), write(), and _exit()
-- *
-- * For output, it avoids printf (which in some C libraries
-- * has large external dependencies) by  implementing it's own
-- * number output and print routines, and using __builtin_strlen()
-- *
-- * The test may crash if any of the above syscalls fails because in some
-- * libc implementations (e.g. the GNU C Library) errno is saved in
-- * thread-local storage, which does not get initialized due to avoiding
-- * startup libs.
-+ * It is statically linked with nolibc startup and syscall wrappers.
-+ * For output, it avoids printf by implementing its own print routines.
-  */
+--- a/kernel/reboot.c~reboot-validate-reboot-cpu-against-the-possible-mask
++++ a/kernel/reboot.c
+@@ -1147,12 +1147,11 @@ static int __init reboot_setup(char *str
+ 			str += str[1] == 'm' && str[2] == 'p' ? 3 : 1;
  
--#include <sys/sysinfo.h>
--#include <unistd.h>
--#include <sys/syscall.h>
--
--#define STDOUT_FILENO 1
-+#include <nolibc.h>
-+#include <linux/sysinfo.h>
+ 			if (isdigit(str[0])) {
+-				int cpu = simple_strtoul(str, NULL, 0);
++				unsigned long long cpu = simple_strtoull(str, NULL, 0);
  
- static int print(const char *s)
- {
-@@ -39,7 +25,7 @@ static int print(const char *s)
- 	while (s[len] != '\0')
- 		len++;
+-				if (cpu >= num_possible_cpus()) {
+-					pr_err("Ignoring the CPU number in reboot= option. "
+-					"CPU %d exceeds possible cpu number %d\n",
+-					cpu, num_possible_cpus());
++				if (cpu >= nr_cpu_ids || !cpu_possible(cpu)) {
++					pr_err("Ignoring invalid CPU %llu in reboot= option\n",
++					       cpu);
+ 					break;
+ 				}
+ 				reboot_cpu = cpu;
+@@ -1354,7 +1353,7 @@ static ssize_t cpu_store(struct kobject
+ 	if (rc)
+ 		return rc;
  
--	return syscall(SYS_write, STDOUT_FILENO, s, len);
-+	return write(STDOUT_FILENO, s, len);
- }
+-	if (cpunum >= num_possible_cpus())
++	if (cpunum >= nr_cpu_ids || !cpu_possible(cpunum))
+ 		return -ERANGE;
  
- static inline char *num_to_str(unsigned long num, char *buf, int len)
-@@ -80,8 +66,7 @@ static int print_k_value(const char *s,
- 	return ccode;
- }
- 
--/* this program has no main(), as startup libraries are not used */
--void _start(void)
-+int main(void)
- {
- 	int ccode;
- 	struct sysinfo info;
-@@ -91,12 +76,12 @@ void _start(void)
- 	print("TAP version 13\n");
- 	print("# Testing system size.\n");
- 
--	ccode = syscall(SYS_sysinfo, &info);
-+	ccode = syscall(__NR_sysinfo, &info);
- 	if (ccode < 0) {
- 		print("not ok 1");
- 		print(test_name);
- 		print(" ---\n reason: \"could not get sysinfo\"\n ...\n");
--		syscall(SYS_exit, ccode);
-+		return 1;
- 	}
- 	print("ok 1");
- 	print(test_name);
-@@ -112,5 +97,5 @@ void _start(void)
- 	print(" ...\n");
- 	print("1..1\n");
- 
--	syscall(SYS_exit, 0);
-+	return 0;
- }
---- a/tools/testing/selftests/size/Makefile~selftests-size-use-nolibc-startup-and-syscall-wrappers
-+++ a/tools/testing/selftests/size/Makefile
-@@ -1,6 +1,13 @@
- # SPDX-License-Identifier: GPL-2.0-only
--CFLAGS := -static -ffreestanding -nostartfiles -s
-+CFLAGS = -Os -static -nostdlib -nostdinc -ffreestanding -fno-stack-protector -s
-+CFLAGS += -isystem $(top_srcdir)/tools/include/nolibc $(KHDR_INCLUDES)
- 
- TEST_GEN_PROGS := get_size
- 
- include ../lib.mk
-+
-+CC_IS_GCC := $(shell printf '\043if defined(__GNUC__) && !defined(__clang__)\nGCC\n\043endif\n' | \
-+	$(CC) $(CFLAGS) -E -P -x c - 2>/dev/null)
-+LDLIBS += $(if $(filter GCC,$(CC_IS_GCC)),-lgcc)
-+
-+$(OUTPUT)/get_size: | headers
+ 	reboot_default = 0;
 _
 
-Patches currently in -mm which might be from sashal@kernel.org are
+Patches currently in -mm which might be from thnkslprpt@gmail.com are
 
 
