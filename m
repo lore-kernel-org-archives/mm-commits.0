@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942448;
-	b=nyTs7BixNF1LQR9zY5KcgKCBIPHPHVXXwKMlK6yy5UY11K490jNVY5+ZNYsrWyfoZ/2F
-	 NMEC6WA+GcZ8hrbbscPceGzuWo2O0LSUdMPp++Dj5PH/e3MGF3PEVJ0HAeUrvfM0v1eKD
-	 DbaJ3Gzg17QrxifRyUPgC3FUNfLVJritf+s/eowBaXqcdLt9PKgKmWN3GVHyZ2R6sMc3H
-	 eo9qi0lgAlH0Tbp8f+MM2RXUJmTJXiJjFI93VqgV2rBtESET8H54zvzJRfetEokACa2wM
-	 305dk2ljj+sIH498Z6IR3ifYQyChCJsTf3hGqz4Y5B9hojZBI2QrGQ9hrlfFyDfM7mg==
+	t=1796942449;
+	b=RXWYZPTGJQxH35MpRrIH3d99SVNnJuL0nV2tpnHUK4AWMUGtHm7wzTCAAUkkWCpDnzRG
+	 mKMUXK+I19VdusujY1QL8+ijgL5XoJ93nAyRdT6MbkUoINAzG6ssfBlP6cK1GdoREm5hS
+	 eYVYRrjpvFl182o+qZLH23a/MG/TazOr7Hpiq6i43h/aCR/ZH2gLI1Da5wDuLK+x861og
+	 tQapi7bspUZUKPy5hXZq+8C8OSX4P33poagYMlvNihDtCBCX7eKGhXbl+4K6QEfXQLbSv
+	 I5dAbfMBoUpVgDUxeAVGmXIyVrdpXVvnGHz5OxbS+2FvCdOxDdptXUFpwjdsLo1Ojdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942448;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=YsR0PAEz7OeNiIgO1n12dtXFE1HIKuPQ5syPbafnsKk=;
-	b=nteG4iso7+0vBx925JQxJqsGcWsgz47TnN70qkWM41Acb44wUKNfS0Y5NV4CQspKw107
-	 /OAszkKBxtm+UuY2L+7tvQkaCMilXCJFlKPVtfSjWTM0JkKvUh3TcAvG/WT49yX1l8eVU
-	 zPQjeViG9xcRK+xicMxzsmbCkShYrMpm80adNH8CTPRIgOA6OJJD+IbkJpd87kaKR47pR
-	 a6hiEdk/nzh81mokLh3aI08VLhzbqEkJ1+zFzClHJNd+w8TEyLDCyXEZimXj2WVjeN0JK
-	 wzWV5uod5g5fooV8I/e/pQb+222X6otawECI5tNmakCe/2t88V9rnkz+mJvn/BZJYBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942449;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=Fk4eqGOTJmxkZhTRlWOBMkLKstKIDC2jejKlxoEEGq0=;
+	b=g5HpBeYjnhlJnzl002uIcXdWZBeLxeyHzZ89t+oP6nqYCqWrSC3Sikq5vd1XH8g1ZSN5
+	 UmS9RG6p9WRkp+vMWfxsTt7HwB+tT3yA+pa32279KjKmew4LMGSIGQtQOyO+uqP8+MmW6
+	 MppZ246wG8oL7bIn/v/4+kY6tjXNkOX8ty6HDS+tkb+dNO3gGkfp1rIsFXmY0/vAKdYJI
+	 x3Io1y1sneE0gC/l2ij+lmxM89Xl2EwKbXyZf5XJtoZyct6BExSsnnH5H1QkCbLCuCQNE
+	 Q+z7Oj0o0WwdPkdZcnoidFdvKl7Dr/I8UxLCVVx4IuOsoUfRbmYBGphaInGeGH+LR3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="v/XgoqXn";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kJFUUzFH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578A9606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84885606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=v/XgoqXn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21AF61F0092B;
-	Thu, 10 Dec 2026 22:40:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kJFUUzFH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F3B61F00936;
+	Thu, 10 Dec 2026 22:40:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942448;
-	bh=YsR0PAEz7OeNiIgO1n12dtXFE1HIKuPQ5syPbafnsKk=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=v/XgoqXn/YMyequ9nq5xnRBx16N8r1LUpu0G5ryyY/17JU/IUPVue/Kv4mrAgcHs9
-	 m7iqoj/I+CZ+L1IQw/Zfe77DgPNmLq7t7M27NkbbleHrAxJcXIvAPPMLX7HZvCMbMH
-	 6YHHl0UNiSY/hsh4tsROnNKlo8d+GhRT1qHKLRgQ=
-Date: Thu, 10 Dec 2026 14:40:47 -0800
-To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,
-	rdunlap@infradead.org,david@kernel.org,corbet@lwn.net,sj@kernel.org,
-	akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796942449;
+	bh=Fk4eqGOTJmxkZhTRlWOBMkLKstKIDC2jejKlxoEEGq0=;
+	h=Date:To:From:Subject;
+	b=kJFUUzFHkBzpE2Whqq9go97TIQxlicUWW7VDbNXqPbe1yOJTLgPLjj73lvgLKFoU3
+	 DtYScGIdyaEhuwPDc6bSV+/FWlLyXSX/dIzserEESnwDN3Jy9ZqjAD5BOOIYi6YS8J
+	 +/s09WWoLyxMik1qRw+tLOq4D8rkHIKbx5Xx0sWo=
+Date: Thu, 10 Dec 2026 14:40:48 -0800
+To: mm-commits@vger.kernel.org,vgoyal@redhat.com,vbabka@kernel.org,
+	usama.anjum@arm.com,stefanha@redhat.com,shuah@kernel.org,rppt@kernel.org,
+	nao.horiguchi@gmail.com,miklos@szeredi.hu,mhocko@suse.com,
+	lylin1023@gmail.com,linmiaohe@huawei.com,liam@infradead.org,
+	konishi.ryusuke@gmail.com,gmaglione@redhat.com,eperezma@redhat.com,
+	david@kernel.org,amir73il@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124160124.93482-5-sj@kernel.org>
-References: <20261124160124.93482-5-sj@kernel.org>
-Subject: [merged mm-stable] docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch removed from -mm tree
-Message-Id: <20261210224048.21AF61F0092B@smtp.kernel.org>
+Subject: [merged mm-stable] selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch removed from -mm tree
+Message-Id: <20261210224049.4F3B61F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,89 +56,145 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Docs/mm/damon/maintainer-profile: update key cycle dates for damon.git
+     Subject: selftests/mm/memory-failure: check that fsync() reports hard-poisoned dirty page-cache
 has been removed from the -mm tree.  Its filename was
-     docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
+     selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: Docs/mm/damon/maintainer-profile: update key cycle dates for damon.git
-Date: Tue, 24 Nov 2026 08:01:22 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: selftests/mm/memory-failure: check that fsync() reports hard-poisoned dirty page-cache
+Date: Mon, 23 Nov 2026 23:18:44 -0800
 
-Right after 7.5-rc1, DAMON will onboard the mm-next transition [1].  It
-will make a few changes to the expected timeline for patches.  Update
-'key cycle dates' to align with the changes.
+MADV_HWPOISON on a dirty page-cache page records -EIO in the mapping.  The
+test currently requires close() to succeed but never checks whether the
+error was reported.  Filesystems with ->flush() may return EIO from
+close(), while those without it can leave the error unnoticed.
 
-Link: https://patch.msgid.link/20261124160124.93482-5-sj@kernel.org
-Link: https://lore.kernel.org/bed81e01-7303-4957-bd7d-38e3a094e96f@kernel.org/ [1]
-Signed-off-by: SJ Park <sj@kernel.org>
+Require fsync() to return EIO after hard poisoning.  It consumes the
+mapping error before close(), allowing the NFS skip to go.  The clean and
+dirty page-cache cases also skip tmpfs, ramfs and hugetlbfs because they
+have no backing store from which to reread a poisoned clean page.
+
+With the complete selftest patch stack under x86_64 QEMU, ext4, FUSE and
+NFSv4.2 reported 10 passes; NILFS2 reported 9 passes and 1 skip.  The FUSE
+server used for this test was a minimal server, not virtiofs.
+
+Fixes: d51b5076c746 ("selftests/mm: add memory failure dirty pagecache test")
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
+Reported-by: Kurt Lin <lylin1023@gmail.com>
+Closes: https://lore.kernel.org/20261123-memory-failure-fuse-skip-v1-1-19dcbda6e2e8@gmail.com
+Tested-by: Kurt Lin <lylin1023@gmail.com>
+  https://lore.kernel.org/20261128183611.2993152-1-lylin1023@gmail.com
+Acked-by: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
 Cc: David Hildenbrand <david@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Muhammad Usama Anjum <usama.anjum@arm.com>
+Cc: Amir Goldstein <amir73il@gmail.com>
+Cc: Eugenio Pérez <eperezma@redhat.com>
+Cc: German Maglione <gmaglione@redhat.com>
+Cc: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+Cc: Stefan Hajnoczi <stefanha@redhat.com>
+Cc: Vivek Goyal <vgoyal@redhat.com>
 
- Documentation/mm/damon/maintainer-profile.rst |   24 ++++++++++++----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ tools/testing/selftests/mm/memory-failure.c |   38 ++++++++++++++----
+ 1 file changed, 30 insertions(+), 8 deletions(-)
 
---- a/Documentation/mm/damon/maintainer-profile.rst~docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit
-+++ a/Documentation/mm/damon/maintainer-profile.rst
-@@ -41,11 +41,25 @@ Further doing below and putting the resu
- Key cycle dates
- ---------------
+--- a/tools/testing/selftests/mm/memory-failure.c~selftests-mm-check-that-fsync-reports-hard-poisoned-dirty-page-cache
++++ a/tools/testing/selftests/mm/memory-failure.c
+@@ -300,6 +300,29 @@ static int get_fs_type(int fd)
+ 	return ret ? 0 : (int)fs.f_type;
+ }
  
--Patches can be sent anytime.  Key cycle dates of the `mm-new
--<https://git.kernel.org/akpm/mm/h/mm-new>`_, `mm-unstable
--<https://git.kernel.org/akpm/mm/h/mm-unstable>`_ and `mm-stable
--<https://git.kernel.org/akpm/mm/h/mm-stable>`_ trees depend on the memory
--management subsystem maintainer.
-+Patches can be sent to and reviewed on the mailing lists anytime.
++/*
++ * The page-cache tests need a filesystem which keeps its data on backing
++ * store.  When a clean page is poisoned the kernel drops it and the data is
++ * read back in.  When a dirty page is poisoned the data is lost, and the
++ * kernel records -EIO in the mapping for fsync() to report.
++ *
++ * tmpfs and ramfs keep their data only in the page cache.  The poisoned
++ * page cannot be dropped and read back, and their fsync() does nothing, so
++ * neither expectation holds.  hugetlbfs is the same, and it also poisons a
++ * whole huge page.  shmem has its own tests below.
++ */
++static bool fs_has_backing_store(int fs_type)
++{
++	switch ((unsigned int)fs_type) {
++	case 0:
++	case TMPFS_MAGIC:
++	case RAMFS_MAGIC:
++	case HUGETLBFS_MAGIC:
++		return false;
++	}
++	return true;
++}
 +
-+Patches that are sufficiently reviewed will be merged into damon.git
-+``for-next`` or ``for-next-fixes`` trees.  The destination tree is decided
-+based on the urgency of the patches.  Non-urgent patches are merged into
-+``for-next``.  Urgent patches are merged into ``for-next-fixes``.  Being merged
-+into damon.git is only for additional review and testing.  All patches in
-+damon.git can be reviewed, modified and dropped at any time.
-+
-+Patches in ``for-next-fixes`` tree stay there for at least one week, for
-+additional review and testing.  After that, those would be pull-requested to
-+the mainline.
-+
-+Patches in ``for-next`` tree stay there at least two weeks, for additional
-+review and testing.  After that, those would be pull-requested to the mainline,
-+in the next merge window.
-+
-+``for-next`` tree is closed for new patches from -rc6 release to next -rc1
-+release.
+ TEST_F(memory_failure, clean_pagecache)
+ {
+ 	int fd;
+@@ -311,7 +334,7 @@ TEST_F(memory_failure, clean_pagecache)
+ 	if (fd < 0)
+ 		SKIP(return, "failed to open test file.\n");
+ 	fs_type = get_fs_type(fd);
+-	if (!fs_type || fs_type == TMPFS_MAGIC) {
++	if (!fs_has_backing_store(fs_type)) {
+ 		close(fd);
+ 		SKIP(return, "unsupported filesystem :%x\n", fs_type);
+ 	}
+@@ -353,13 +376,7 @@ TEST_F(memory_failure, dirty_pagecache)
+ 	if (fd < 0)
+ 		SKIP(return, "failed to open test file.\n");
+ 	fs_type = get_fs_type(fd);
+-	/*
+-	 * MADV_HARD poisoning of dirty page-cache data records an expected
+-	 * -EIO in the file mapping. NFS reports this error on close(), so
+-	 * skip this variant.
+-	 */
+-	if (!fs_type || fs_type == TMPFS_MAGIC ||
+-	    (fs_type == NFS_SUPER_MAGIC && variant->type == MADV_HARD)) {
++	if (!fs_has_backing_store(fs_type)) {
+ 		close(fd);
+ 		SKIP(return, "unsupported filesystem :%x\n", fs_type);
+ 	}
+@@ -386,6 +403,11 @@ TEST_F(memory_failure, dirty_pagecache)
  
- Review cadence
- --------------
+ 	ASSERT_EQ(munmap(addr, self->page_size), 0);
+ 
++	if (variant->type == MADV_HARD) {
++		ASSERT_EQ(fsync(fd), -1);
++		ASSERT_EQ(errno, EIO);
++	}
++
+ 	ASSERT_EQ(close(fd), 0);
+ }
+ 
 _
 
-Patches currently in -mm which might be from sj@kernel.org are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp.patch
-mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch
-mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
-mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
-mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
-mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
-mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
-mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
-mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
-mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
-selftests-damon-damos_apply_interval-remove-unused-variables.patch
-selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
-mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
-mm-damon-core-expose-damon_has_probe_weights.patch
-mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch
-mm-damon-tests-core-kunit-drop-apply_scheme-internal-filter-tests.patch
-mm-damon-core-apply-damos-core-filter-in-__damos_valid_target.patch
-mm-damon-api-clarify-node_eligible_mem_bp-is-access-pattern-eligible.patch
+selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
+lib-test_hmm-serialize-chunk-removal-with-migration.patch
+mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
+powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
+ocfs2-skip-network-flush-when-no-domain-handlers-are-registered.patch
+selftests-ptrace-check-that-ptrace_set_syscall_info-rejects-invalid-error-values-fix.patch
+lib-atomic64-separate-hashed-locks-by-smp-cache-line.patch
+nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
+percpu_ref-replace-the-global-switch-lock-with-hashed-locks-fix.patch
+lib-tests-add-kunit-test-for-nested-objpool-pushes-fix.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
