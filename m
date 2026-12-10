@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946313;
-	b=uxWeI8wY9g1qqR247NUVv+rPpngQcn9rWyaK7KgQKR7mp6gI+Oz3+VWdgvcSJL9gSYXw
-	 XG92gWGyezhLUbCDmVMngAlDqfGmTrII9OmVV8qJQyBAlLoYF7lpQe3Zy0nJ41LVud2Aw
-	 u7yMrfBPMOZNeh+YApLv0/QTLtx/3cjAsHHOzNSEDSNP5wi8716mAZbV4obs6TeqUZm+Y
-	 3jYCpcz5BtMmItvbzoUIc+vgalkOZKT7arE3l3Sy8vltmzg5bmMP0FwmCOIDfULMKRSPG
-	 GqwgTXmqZBODen+w+rMTjVgm6YttWJDl1WtdNVQynPW09TbdQtjOQBVWgkQ3+IUHweA==
+	t=1796946318;
+	b=YM0L4xnE4ty3x6Mi6yWhRUy/uiHNCDKfNY/t3LVYqSKLr0l8FGakM7Q9PTL1xzu9VcKI
+	 JZ0WHogiqAthDFPil7aXJTqvGl8xvTAqFanpsjGk8yF0qVRZtNN7jqnR5/SXP47R+DJGI
+	 JDhxGs8mEniMpULV+zLUrI5vwYquXuIpZ+3TOKRIvzzjlNJkaL2qicLUWm/DSqfNNwgND
+	 aUhJTSCHGFOFqBDVfU5y0iXWHPQurlh72M9MiSBKaSlNla7lmosTcW527V5LX2pubp/rW
+	 hQ29s2xhUmNuZ/MJwHWMcGJLcnC1AYuKDxcie8Rf193J/jOzrKqfcEqquZ9ETyQYncg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946318;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=xoSV/PWwvkXC3PA9enPgwg2la8wDeCDv8Yb24KMFaSc=;
-	b=rP2+EwkJYs3t61pEt07/zp3QUs1sRUnxrPgDfCgDMYzxwlNGNf12zXPUjV2MjEHVrPZ4
-	 JowP+8Xnnr9LEpJSG1cOHnADuYrvin5VPe2PO5TgxjPuQGWThkltwM5RDLOJ1Y1MQOSdI
-	 xnxGtwNl2Z/PSF9inyPt4hOgRhtZbeOpkF/Mlh7w0KZwREsYITGLb3KHk5o9QvprkZwPC
-	 8A+NR5nNri0ENdcugd4HpfVnm6++A9h//w03X20eDOtnA0g/UW/DC10WPnCZ29t1ZbNQV
-	 qXYSmezn+OfSPTegffMCMampNVxTjr0TTnCvKHk3mVSoEhYJfRBRd6ckdwE/v8aCMTw==
+	bh=OjzIEdLrGpjckXT9YVk8mzD58j02GhNdU7ZcpSr8Mj4=;
+	b=D0+AUJv7ZUGlHVA4yDJShzjxGjx8YkG7n70zk2fKMaTfm+vXRsr53fpmgcfqPzZgCUwq
+	 uE0kmLsmfbGG8UAzo+GHjK6GsgROG53kZN81TReJ3Ufo+4fThsfRMJrHCiwUgMYWxL3Dr
+	 +ouSWCgnvkae+yVmBlGDDEsS3NzrjxEBeLOI/3tbeVYq4LUU9dmdd8TeSx/Tqc0B96qy1
+	 8y7W6V0guMVgvpSAEdJLcpCakxbK5SR8HZyUrCk9HcdhszTFawJVffnpKFIOm4oPhwawh
+	 j2rEREGKFC83e2cwVXp2PpqMJT7GZhqyjBzszqeubrYzkeXC8N+K4PV2Q8riR7c3L3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AOyBrc0U;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lAb4Atvp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A763606A329
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:45:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA42606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:45:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AOyBrc0U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416111F00936;
-	Thu, 10 Dec 2026 23:45:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lAb4Atvp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349F61F0092B;
+	Thu, 10 Dec 2026 23:45:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946313;
-	bh=xoSV/PWwvkXC3PA9enPgwg2la8wDeCDv8Yb24KMFaSc=;
+	d=linux-foundation.org; s=korg; t=1796946318;
+	bh=OjzIEdLrGpjckXT9YVk8mzD58j02GhNdU7ZcpSr8Mj4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=AOyBrc0Ux2uI97TntO8W6DJsTXgZ2qWWvxrz9yPqBC/Hz4i9d/rGwf+2gp/GHZ4+/
-	 sUk5nAx5Pwbz+09gC/G16TLo+MxG+Qxc+YD0txcYqvXGjxTp3gVIpiKO7D+0zVc7M6
-	 XsyVQBlj4OWk286YM6dlF/Tjf2KqUqGsEcMU7Xus=
-Date: Thu, 10 Dec 2026 15:45:12 -0800
+	b=lAb4AtvpGOhS362guOPZVBvWBYty2XW/201Bm6e8wwBMjsf2IhEKftyObT+JcV5Ya
+	 /ksW56sdOvNAFxZ8aI1TxsitPzpWL2cJA1x3by77G8lPNDcfgq8B2a0/m/d5ksZN8p
+	 7PWmMRtX2I0cfvQncnClWdZAe+rI9WeEXxez/tYI=
+Date: Thu, 10 Dec 2026 15:45:17 -0800
 To: mm-commits@vger.kernel.org,svens@linux.ibm.com,pjw@kernel.org,
 	palmer@dabbelt.com,maze@google.com,hca@linux.ibm.com,gor@linux.ibm.com,
 	borntraeger@linux.ibm.com,arnd@arndb.de,aou@eecs.berkeley.edu,alex@ghiti.fr,
 	agordeev@linux.ibm.com,wfelipe@google.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20260818231646.804507-2-wfelipe@google.com>
-References: <20260818231646.804507-2-wfelipe@google.com>
-Subject: [merged mm-nonmm-stable] init-arch-make-config_command_line_size-globally-configurable.patch removed from -mm tree
-Message-Id: <20261210234513.416111F00936@smtp.kernel.org>
+In-Reply-To: <20260818231646.804507-3-wfelipe@google.com>
+References: <20260818231646.804507-3-wfelipe@google.com>
+Subject: [merged mm-nonmm-stable] init-kconfig-make-config-init_env_arg_limit-user-configurable.patch removed from -mm tree
+Message-Id: <20261210234518.349F61F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,53 +57,52 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: init, arch: make CONFIG_COMMAND_LINE_SIZE globally configurable
+     Subject: init/Kconfig: make config INIT_ENV_ARG_LIMIT user-configurable
 has been removed from the -mm tree.  Its filename was
-     init-arch-make-config_command_line_size-globally-configurable.patch
+     init-kconfig-make-config-init_env_arg_limit-user-configurable.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Wilson Felipe Pereira <wfelipe@google.com>
-Subject: init, arch: make CONFIG_COMMAND_LINE_SIZE globally configurable
-Date: Tue, 18 Aug 2026 23:16:32 +0000
+Subject: init/Kconfig: make config INIT_ENV_ARG_LIMIT user-configurable
+Date: Tue, 18 Aug 2026 23:16:33 +0000
 
-Currently, s390 has the ability to configure the maximum kernel command
-line size via Kconfig (CONFIG_COMMAND_LINE_SIZE).  Other architectures
-define a hardcoded COMMAND_LINE_SIZE macro in their setup.h headers.
+Patch series "init, arch: make command line size and init arg limit
+configurable", v2.
 
-In some use cases, such as netboot kernels, rootfs configurations, or
-larger initramfs setups, a larger command line size is required.  While
-for embedded workloads, it can be reduced to save memory.
+This patch series promotes COMMAND_LINE_SIZE from arch/s390/Kconfig to
+init/Kconfig to be generally available to other architectures.
 
-Move CONFIG_COMMAND_LINE_SIZE out of arch/s390/Kconfig and into
-init/Kconfig under General setup, and update every architecture's setup.h
-header to define COMMAND_LINE_SIZE as CONFIG_COMMAND_LINE_SIZE.
+In some use cases, such as netboot kernels, rootfs configurations, larger
+initramfs setups, require larger sizes.  While for embedded workloads, it
+can be reduced to save memory.
 
-For user-space API (uapi) headers, wrap the definition in an `#ifdef
-__KERNEL__` guard and retain the historical hardcoded default in the
-`#else` block.  When user-space headers are installed via `make
-headers_install`, unifdef strips out the kernel section, ensuring the same
-value as before for user-space applications including `<asm/setup.h>`.
+Since COMMAND_LINE_SIZE can be larger, it also makes sense to allow
+INIT_ENV_ARG_LIMIT to be configured.
 
-For S390, the range is kept the same, but other architectures have varying
-constraints.  S390 requires a minimum of 896 bytes to protect legacy
-bootloaders from overwriting the .text section.  ARM, M68K, and NIOS2
-allocate the command line directly on severely constrained decompressor
-stacks, so their ranges are strictly capped at 2048 bytes to prevent
-deterministic stack exhaustion and boot panics.  PowerPC (PPC) boot
-wrappers silently truncate arguments past 2048 bytes, so it is also capped
-at 2048 to prevent silent parameter loss.
 
-The SuperH (SUPERH) boot parameter page allocates exactly PAGE_SIZE
-(typically 4096 bytes), and placing a 4096-byte command line starting at
-offset 256 would cause strscpy() to read out of bounds; it is capped at
-3840 bytes.  Alpha physically limits its boot parameter block to 256
-bytes, so its limit is strictly locked to 256.  All other architectures
-are capped at 4096 bytes to prevent unreasonable allocations.
+This patch (of 2):
 
-Link: https://patch.msgid.link/20260818231646.804507-2-wfelipe@google.com
+INIT_ENV_ARG_LIMIT is defined without a prompt string (`int`), making it a
+hidden Kconfig symbol that defaults to 32 (or 128 for UML) and cannot be
+configured in `make menuconfig`.
+
+Now that CONFIG_COMMAND_LINE_SIZE is configurable across all
+architectures, users who select larger kernel command lines (e.g., 4096
+bytes) may pass more than 32 command-line arguments or environment
+variables (`foo=bar`) to `/sbin/init`.  If INIT_ENV_ARG_LIMIT remains
+hardcoded at 32, any argument after the 32nd sets the panic_later flag and
+causes a hard kernel panic on boot.
+
+Add a prompt string ("Maximum number of kernel command line arguments")
+and a `range 32 4096` to `config INIT_ENV_ARG_LIMIT` so that users can
+configure their init argument and environment variable limit when needed,
+while preserving the existing default of 32 for standard builds.
+
+Link: https://lore.kernel.org/20260818231646.804507-1-wfelipe@google.com
+Link: https://patch.msgid.link/20260818231646.804507-3-wfelipe@google.com
 Signed-off-by: Maciej Żenczykowski <maze@google.com>
 Signed-off-by: Wilson Felipe Pereira <wfelipe@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
@@ -119,280 +118,23 @@ Cc: Paul Walmsley <pjw@kernel.org>
 Cc: Sven Schnelle <svens@linux.ibm.com>
 Cc: Vasily Gorbik <gor@linux.ibm.com>
 
- arch/alpha/include/uapi/asm/setup.h      |    4 ++++
- arch/arc/include/asm/setup.h             |    2 +-
- arch/arm/include/uapi/asm/setup.h        |    6 +++++-
- arch/arm64/include/uapi/asm/setup.h      |    4 ++++
- arch/loongarch/include/uapi/asm/setup.h  |    4 ++++
- arch/m68k/include/uapi/asm/setup.h       |    6 +++++-
- arch/microblaze/include/uapi/asm/setup.h |    4 ++++
- arch/mips/include/uapi/asm/setup.h       |    4 ++++
- arch/parisc/include/uapi/asm/setup.h     |    4 ++++
- arch/powerpc/include/uapi/asm/setup.h    |    4 ++++
- arch/riscv/include/uapi/asm/setup.h      |    4 ++++
- arch/s390/Kconfig                        |    8 --------
- arch/sparc/include/uapi/asm/setup.h      |   10 +++++++---
- arch/um/include/asm/setup.h              |    2 +-
- arch/x86/include/asm/setup.h             |    2 +-
- arch/xtensa/include/uapi/asm/setup.h     |    4 ++++
- include/uapi/asm-generic/setup.h         |    4 ++++
- init/Kconfig                             |   16 ++++++++++++++++
- 18 files changed, 76 insertions(+), 16 deletions(-)
+ init/Kconfig |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/arch/alpha/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/alpha/include/uapi/asm/setup.h
-@@ -2,6 +2,10 @@
- #ifndef _UAPI__ALPHA_SETUP_H
- #define _UAPI__ALPHA_SETUP_H
- 
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
- #define COMMAND_LINE_SIZE	256
-+#endif
- 
- #endif /* _UAPI__ALPHA_SETUP_H */
---- a/arch/arc/include/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/arc/include/asm/setup.h
-@@ -9,7 +9,7 @@
- #include <linux/types.h>
- #include <uapi/asm/setup.h>
- 
--#define COMMAND_LINE_SIZE 256
-+#define COMMAND_LINE_SIZE CONFIG_COMMAND_LINE_SIZE
- 
- /*
-  * Data structure to map a ID to string
---- a/arch/arm64/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/arm64/include/uapi/asm/setup.h
-@@ -22,6 +22,10 @@
- 
- #include <linux/types.h>
- 
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
- #define COMMAND_LINE_SIZE	2048
-+#endif
- 
- #endif
---- a/arch/arm/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/arm/include/uapi/asm/setup.h
-@@ -17,7 +17,11 @@
- 
- #include <linux/types.h>
- 
--#define COMMAND_LINE_SIZE 1024
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
-+#define COMMAND_LINE_SIZE	1024
-+#endif
- 
- /* The list ends with an ATAG_NONE node. */
- #define ATAG_NONE	0x00000000
---- a/arch/loongarch/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/loongarch/include/uapi/asm/setup.h
-@@ -3,6 +3,10 @@
- #ifndef _UAPI_ASM_LOONGARCH_SETUP_H
- #define _UAPI_ASM_LOONGARCH_SETUP_H
- 
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
- #define COMMAND_LINE_SIZE	4096
-+#endif
- 
- #endif /* _UAPI_ASM_LOONGARCH_SETUP_H */
---- a/arch/m68k/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/m68k/include/uapi/asm/setup.h
-@@ -12,6 +12,10 @@
- #ifndef _UAPI_M68K_SETUP_H
- #define _UAPI_M68K_SETUP_H
- 
--#define COMMAND_LINE_SIZE 256
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
-+#define COMMAND_LINE_SIZE	256
-+#endif
- 
- #endif /* _UAPI_M68K_SETUP_H */
---- a/arch/microblaze/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/microblaze/include/uapi/asm/setup.h
-@@ -12,6 +12,10 @@
- #ifndef _UAPI_ASM_MICROBLAZE_SETUP_H
- #define _UAPI_ASM_MICROBLAZE_SETUP_H
- 
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
- #define COMMAND_LINE_SIZE	256
-+#endif
- 
- #endif /* _UAPI_ASM_MICROBLAZE_SETUP_H */
---- a/arch/mips/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/mips/include/uapi/asm/setup.h
-@@ -2,7 +2,11 @@
- #ifndef _UAPI_MIPS_SETUP_H
- #define _UAPI_MIPS_SETUP_H
- 
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
- #define COMMAND_LINE_SIZE	4096
-+#endif
- 
- 
- #endif /* _UAPI_MIPS_SETUP_H */
---- a/arch/parisc/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/parisc/include/uapi/asm/setup.h
-@@ -2,6 +2,10 @@
- #ifndef _PARISC_SETUP_H
- #define _PARISC_SETUP_H
- 
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
- #define COMMAND_LINE_SIZE	1024
-+#endif
- 
- #endif /* _PARISC_SETUP_H */
---- a/arch/powerpc/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/powerpc/include/uapi/asm/setup.h
-@@ -2,6 +2,10 @@
- #ifndef _UAPI_ASM_POWERPC_SETUP_H
- #define _UAPI_ASM_POWERPC_SETUP_H
- 
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
- #define COMMAND_LINE_SIZE	2048
-+#endif
- 
- #endif /* _UAPI_ASM_POWERPC_SETUP_H */
---- a/arch/riscv/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/riscv/include/uapi/asm/setup.h
-@@ -3,6 +3,10 @@
- #ifndef _UAPI_ASM_RISCV_SETUP_H
- #define _UAPI_ASM_RISCV_SETUP_H
- 
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
- #define COMMAND_LINE_SIZE	2048
-+#endif
- 
- #endif /* _UAPI_ASM_RISCV_SETUP_H */
---- a/arch/s390/Kconfig~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/s390/Kconfig
-@@ -519,14 +519,6 @@ endchoice
- config 64BIT
- 	def_bool y
- 
--config COMMAND_LINE_SIZE
--	int "Maximum size of kernel command line"
--	default 4096
--	range 896 1048576
--	help
--	  This allows you to specify the maximum length of the kernel command
--	  line.
--
- config SMP
- 	def_bool y
- 
---- a/arch/sparc/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/sparc/include/uapi/asm/setup.h
-@@ -6,10 +6,14 @@
- #ifndef _UAPI_SPARC_SETUP_H
- #define _UAPI_SPARC_SETUP_H
- 
--#if defined(__sparc__) && defined(__arch64__)
--# define COMMAND_LINE_SIZE 2048
-+#ifdef __KERNEL__
-+# define COMMAND_LINE_SIZE CONFIG_COMMAND_LINE_SIZE
- #else
--# define COMMAND_LINE_SIZE 256
-+# if defined(__sparc__) && defined(__arch64__)
-+#  define COMMAND_LINE_SIZE 2048
-+# else
-+#  define COMMAND_LINE_SIZE 256
-+# endif
- #endif
- 
- 
---- a/arch/um/include/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/um/include/asm/setup.h
-@@ -6,6 +6,6 @@
-  * command line, so this choice is ok.
-  */
- 
--#define COMMAND_LINE_SIZE 4096
-+#define COMMAND_LINE_SIZE CONFIG_COMMAND_LINE_SIZE
- 
- #endif		/* SETUP_H_INCLUDED */
---- a/arch/x86/include/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/x86/include/asm/setup.h
-@@ -4,7 +4,7 @@
- 
- #include <uapi/asm/setup.h>
- 
--#define COMMAND_LINE_SIZE 2048
-+#define COMMAND_LINE_SIZE CONFIG_COMMAND_LINE_SIZE
- 
- #include <linux/linkage.h>
- #include <asm/page_types.h>
---- a/arch/xtensa/include/uapi/asm/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/arch/xtensa/include/uapi/asm/setup.h
-@@ -12,6 +12,10 @@
- #ifndef _XTENSA_SETUP_H
- #define _XTENSA_SETUP_H
- 
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
- #define COMMAND_LINE_SIZE	256
-+#endif
- 
- #endif
---- a/include/uapi/asm-generic/setup.h~init-arch-make-config_command_line_size-globally-configurable
-+++ a/include/uapi/asm-generic/setup.h
-@@ -2,6 +2,10 @@
- #ifndef __ASM_GENERIC_SETUP_H
- #define __ASM_GENERIC_SETUP_H
- 
-+#ifdef __KERNEL__
-+#define COMMAND_LINE_SIZE	CONFIG_COMMAND_LINE_SIZE
-+#else
- #define COMMAND_LINE_SIZE	512
-+#endif
- 
- #endif	/* __ASM_GENERIC_SETUP_H */
---- a/init/Kconfig~init-arch-make-config_command_line_size-globally-configurable
+--- a/init/Kconfig~init-kconfig-make-config-init_env_arg_limit-user-configurable
 +++ a/init/Kconfig
-@@ -1422,6 +1422,22 @@ config CMDLINE_FROM_BOOTCONFIG
+@@ -36,9 +36,10 @@ config BROKEN_ON_SMP
+ 	default y
  
- 	  If unsure, say N.
- 
-+config COMMAND_LINE_SIZE
-+	int "Maximum size of kernel command line"
-+	default 4096 if S390 || LOONGARCH || MIPS || UML
-+	default 2048 if X86 || ARM64 || PPC || SPARC64 || RISCV
-+	default 1024 if ARM || PARISC
-+	default 256 if ALPHA || ARC || M68K || MICROBLAZE || SPARC32 || XTENSA
-+	default 512
-+	range 896 1048576 if S390
-+	range 256 2048 if ARM || M68K || NIOS2 || PPC
-+	range 256 3840 if SUPERH
-+	range 256 256 if ALPHA
-+	range 256 4096
-+	help
-+	  This allows you to specify the maximum length of the kernel command
-+	  line.
-+
- config CMDLINE_LOG_WRAP_IDEAL_LEN
- 	int "Length to try to wrap the cmdline when logged at boot"
- 	default 1021
+ config INIT_ENV_ARG_LIMIT
+-	int
++	int "Maximum number of kernel command line arguments"
+ 	default 32 if !UML
+ 	default 128 if UML
++	range 32 4096
+ 	help
+ 	  Maximum of each of the number of arguments and environment
+ 	  variables passed to init from the kernel command line.
 _
 
 Patches currently in -mm which might be from wfelipe@google.com are
