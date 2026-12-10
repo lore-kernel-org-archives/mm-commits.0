@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942485;
-	b=hFDJakyI6K11+wxAxC/x2zGifuZNH/dt+Fru27Xhm8357SEdGXyg3liGK62qzlHC4T+u
-	 8unyCELAL7Zx37df0h4hiKWaRNpK/OxPVvw0LGff0ZOH/A4iRGU2g4UAef+0cWo935ETq
-	 6LOgtMuqNlyfwt8DJ80LxZ3HCsFmHr/AvMWK4IMc78Ua/2Kt2CdwQ6VviEazpdO0TOptj
-	 5R+AnlCzCYu8qM553hB1suTO/EO7FF6lVdO8bIVtQEnGrDU6J7VAoc1kJRIx7Gf8DwW1k
-	 TxqeSj+uLzZgVPuTBF6zqQ70ngR630tl4YYuXZeBYhunDcfhjZDinxkaBepiy71HbjA==
+	t=1796942486;
+	b=4mkFFdEhUHZ9BGb7dvPAcSkONF+epABxmXR+cXypSSP99ni6syt971n9qWct7/2b6zoM
+	 0KgWtZ4AsHgoegIvL/uM/ZDeV9G0AkXew18/4eWUvOYuWYt0G3ObeLpX3ERvh0fNwg4a4
+	 m8+tCfhus3YDzYDbuynd8QViYRQFlTdVrsyYknMle487DOAQPXaJhEix4UbHnrVrS9Gvc
+	 dLiAhQ6jXvNTXTOfzqCnSsnCNu6m0Ws4MFPzLmZ2fmCIxyif27XZXmGvPhOT8maN2N2nN
+	 MWPTAA0MRI3L1TMnqG+dKagOuuG7y0K6L/YHypIloGzVA/TJBHXBzRs89yLx3rJpSkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942486;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ref3Xem/k//p14E4xTeK/zyyJQ1F1nwJPY9hEz3YgDI=;
-	b=hwYc1965bccE8Ru9aqMAdyxGg7OBi6D1LJWLZ+BD5mdWRwI9ossjmLe7sYN20Y8vBex5
-	 2h20IQHFN7DfM0J/HL8lNm2MPB7S5f8g+zq/hx63UioKEpmaaK6XmfT3TP0Gl3lx42V4h
-	 ao40CvvZZPp1MYUEOKLRAodBH6YkL49hxv3PQHVOVO7eOzCOvZFa67eEiGVIsVMJUt0CB
-	 cNdYD2Fp6nTWI3EHjSU6wPF9AJHKakVp4chucAyWmZf1PBzwW92STrDbKMhrwQsBvx9FG
-	 efxjd6WXHATwhS8+ymyNzt2JsbJ5xrVFo1jR3D1QEwnAFtUf6Q1d4bAZ2g4ktK5iH5w==
+	bh=hwH91soPyM+iJepP6DVnT3nEy6FafZaj30YkvN/WrNk=;
+	b=VW2SkRFbLZn2C/pGBHZKsGRrmVkAHnqLqE1lBq0YiC5IHqy5nV+xHUHEkWVoeajU12si
+	 6o7DXhh+AxSDfo+gsmT8rQMedlkqfyH08EVQXtUxlthpfxLxYPTNwbAJdOrN8cwqTXD/M
+	 N05bUqYlXN0YfN00Z70ZOczdIdL+uSxzevUPZbeQw2coFLBVXNdR+qDlHhq2EQqDxHPF7
+	 WCZLWdOugyaMUueUITqZsKj26e1ifvj2xzU3ml9kQBZIBXmogMmOsVZV1MBqjs3s3kThv
+	 31CzZq4ED9YUZwvsKD37SY9XKG0YWOdr6aipoBssHyHy6l4Zmlubego1IOUhAR9MOJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mnQKRKKn;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gSgqDcsK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3239A606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFB3606A325
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mnQKRKKn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFCD31F00936;
-	Thu, 10 Dec 2026 22:41:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gSgqDcsK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272D01F0092B;
+	Thu, 10 Dec 2026 22:41:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942485;
-	bh=ref3Xem/k//p14E4xTeK/zyyJQ1F1nwJPY9hEz3YgDI=;
+	d=linux-foundation.org; s=korg; t=1796942486;
+	bh=hwH91soPyM+iJepP6DVnT3nEy6FafZaj30YkvN/WrNk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=mnQKRKKnvGpdn6Dm18V1sH3nk6ZSIOdUsGV8WwwpgdKPb774WszCqY+ACQRjr00Px
-	 iTkd9dx5iszCBUedFUuozvctUtxeFyrF6k8LB813byLbIdqwNG4YmSIxaXTJvIlaDH
-	 YapSXN0EIEW7QuyTcMMBqg96L7v62tI74zpbGtzQ=
-Date: Thu, 10 Dec 2026 14:41:24 -0800
-To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
-	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
+	b=gSgqDcsKQvKcs7w49VmshybddNiB18amqgP0zZaI6C9hNE1kzcnj6UB/iB6RmioBB
+	 cB8QE+mPnU1/uzWeABEAyI9abiVndLjTIltYIGbCYRkAKH3mmhFKGSS9vzUA4JUZgX
+	 F8j6PrAYPvZWLA5F7jzKkUhF85RK9hp8G6m95iFY=
+Date: Thu, 10 Dec 2026 14:41:25 -0800
+To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,
+	rdunlap@infradead.org,lienze@kylinos.cn,lianux.mm@gmail.com,
+	jm5905938@gmail.com,corbet@lwn.net,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-9-sj@kernel.org>
-References: <20261124153636.91854-9-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-sysfs-implement-report-producer-type-and-state-files.patch removed from -mm tree
-Message-Id: <20261210224124.EFCD31F00936@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-10-sj@kernel.org>
+References: <20261124153636.91854-10-sj@kernel.org>
+Subject: [merged mm-stable] docs-mm-damon-design-update-for-report-system.patch removed from -mm tree
+Message-Id: <20261210224126.272D01F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,137 +56,68 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/sysfs: implement report producer type and state files
+     Subject: Docs/mm/damon/design: update for report system
 has been removed from the -mm tree.  Its filename was
-     mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
+     docs-mm-damon-design-update-for-report-system.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/sysfs: implement report producer type and state files
-Date: Tue, 24 Nov 2026 07:36:14 -0800
+Subject: Docs/mm/damon/design: update for report system
+Date: Tue, 24 Nov 2026 07:36:15 -0800
 
-Implement report_type and producer_state files under the report producer
-directory.  The type file receives the type of the reports that the
-producer will generate and submit to DAMON.  The producer_state file
-enables and disables the producer.
+Update DAMON design for the data attribute report system.
 
-Link: https://patch.msgid.link/20261124153636.91854-9-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-10-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
 
- mm/damon/sysfs.c |   80 +++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
+ Documentation/mm/damon/design.rst |   26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
---- a/mm/damon/sysfs.c~mm-damon-sysfs-implement-report-producer-type-and-state-files
-+++ a/mm/damon/sysfs.c
-@@ -2983,6 +2983,8 @@ static const struct kobj_type damon_sysf
+--- a/Documentation/mm/damon/design.rst~docs-mm-damon-design-update-for-report-system
++++ a/Documentation/mm/damon/design.rst
+@@ -356,6 +356,32 @@ monitoring.
+ Refer to the :ref:`admin guide <damon_usage_sysfs_probes>` to know how users
+ can use the mode.
  
- struct damon_sysfs_producer {
- 	struct kobject kobj;
-+	enum damon_report_type report_type;
-+	bool enabled;
- };
++.. _damon_design_attr_reporting:
++
++Data Attributes Reporting
++~~~~~~~~~~~~~~~~~~~~~~~~~
++
++DAMON-external entities such as other kernel components and users may have
++special data attribute information.  DAMON provides a system that let them
++report such information to DAMON.
++
++DAMON provides the kernel API for submitting a report of data attribute
++information to DAMON.  A report describes what type of the report is,
++representing the reporting data attribute type.  A report also describes the
++address range of the memory that the report is made for.  Depending on the
++report type, the report can have additional information.  The report is saved
++in DAMON's internal queue.  The queue is automatically managed by DAMON with
++its best effort.
++
++DAMON provides the user :ref:`ABI <damon_usage_sysfs_reports_producers>` for
++configuring report producers.  Each producer is configured for a specific
++report type.  Users can dynamically enable and disable those.  When enabled, it
++can generate and submit reports of the given type.  The generations and
++submissions could be done automatically by the kernel or manually by the user,
++depending on the type of the report.
++
++For now, no report type is supported.
++
+ Dynamic Target Space Updates Handling
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  
- static struct damon_sysfs_producer *damon_sysfs_producer_alloc(void)
-@@ -2990,6 +2992,77 @@ static struct damon_sysfs_producer *damo
- 	return kzalloc_obj(struct damon_sysfs_producer);
- }
- 
-+struct damon_sysfs_report_type_name {
-+	enum damon_report_type type;
-+	char *name;
-+};
-+
-+static const struct damon_sysfs_report_type_name
-+damon_sysfs_report_type_names[] = {
-+};
-+
-+static ssize_t report_type_show(struct kobject *kobj,
-+		struct kobj_attribute *attr, char *buf)
-+{
-+	struct damon_sysfs_producer *producer = container_of(kobj,
-+			struct damon_sysfs_producer, kobj);
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(damon_sysfs_report_type_names); i++) {
-+		const struct damon_sysfs_report_type_name *type_name;
-+
-+		type_name = &damon_sysfs_report_type_names[i];
-+		if (type_name->type == producer->report_type)
-+			return sysfs_emit(buf, "%s\n", type_name->name);
-+	}
-+	return -EINVAL;
-+}
-+
-+static ssize_t report_type_store(struct kobject *kobj,
-+		struct kobj_attribute *attr, const char *buf, size_t count)
-+{
-+	struct damon_sysfs_producer *producer = container_of(kobj,
-+			struct damon_sysfs_producer, kobj);
-+	ssize_t ret = -EINVAL;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(damon_sysfs_report_type_names); i++) {
-+		const struct damon_sysfs_report_type_name *type_name;
-+
-+		type_name = &damon_sysfs_report_type_names[i];
-+		if (sysfs_streq(buf, type_name->name)) {
-+			producer->report_type = type_name->type;
-+			ret = count;
-+			break;
-+		}
-+	}
-+	return ret;
-+}
-+
-+static ssize_t producer_state_show(struct kobject *kobj,
-+		struct kobj_attribute *attr, char *buf)
-+{
-+	struct damon_sysfs_producer *producer = container_of(kobj,
-+			struct damon_sysfs_producer, kobj);
-+
-+	return sysfs_emit(buf, "%s\n", producer->enabled ? "on" : "off");
-+}
-+
-+static ssize_t producer_state_store(struct kobject *kobj,
-+		struct kobj_attribute *attr, const char *buf, size_t count)
-+{
-+	struct damon_sysfs_producer *producer = container_of(kobj,
-+			struct damon_sysfs_producer, kobj);
-+
-+	if (sysfs_streq(buf, "on"))
-+		producer->enabled = true;
-+	else if (sysfs_streq(buf, "off"))
-+		producer->enabled = false;
-+	else
-+		return -EINVAL;
-+	return count;
-+}
-+
- static void damon_sysfs_producer_release(struct kobject *kobj)
- {
- 	struct damon_sysfs_producer *producer = container_of(kobj,
-@@ -2997,7 +3070,14 @@ static void damon_sysfs_producer_release
- 	kfree(producer);
- }
- 
-+static struct kobj_attribute damon_sysfs_producer_report_type_attr =
-+		__ATTR_RW_MODE(report_type, 0600);
-+static struct kobj_attribute damon_sysfs_producer_producer_state_type_attr =
-+		__ATTR_RW_MODE(producer_state, 0600);
-+
- static struct attribute *damon_sysfs_producer_attrs[] = {
-+	&damon_sysfs_producer_report_type_attr.attr,
-+	&damon_sysfs_producer_producer_state_type_attr.attr,
- 	NULL,
- };
- ATTRIBUTE_GROUPS(damon_sysfs_producer);
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
