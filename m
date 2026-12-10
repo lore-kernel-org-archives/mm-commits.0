@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942512;
-	b=Gsc7rSfeBHTqQV70djbygEt+c9FVE/n3R5cl/sgRwg/ZPbQIfJRogL3L0mCOfCDg3F8l
-	 BQJ7shNpUWbmsRYcViroofEdytDBTxS194VyLpbz3hDGqXnlOlyhoif1TPfzL5uZaBUzd
-	 Jj1vhPoUq0UxOGLdKrAzIJbqhHxOjrBssbJhl9u0yka+36WIAK7qeF1pIyV+gValKdrKb
-	 80pgELye+Y91tO/rMfanpn5hM2tadXZYavXn5FmPRyozZTi+t2KrrNSvJQ6Eu/8PzRka4
-	 lpyuhKVq5ZLMCSAtObT+GEV4AtfvbbK9W5Lt87R8Qz7+J70eZytLNeDyEhxu4HMu9xA==
+	t=1796942513;
+	b=jM6pUmEcWnQwPt0nMNfYJc+obcOyZgfbNbJXs7hIhklhGyDmDsxt1AqJwDVt4UVviRrR
+	 MojmEwWJ4RAx2wPJQflBiJe4f1L8uFCBrZPzJHyLap44FkpOAvI5O19ebDkHA5CtzQYLv
+	 7P1Po+aZMx8cuyq0VVayJqYGJyb7UVY4TRl4PQaAo4VkcW2vvsCYNykWzwGyHOCocGFbv
+	 1r2NuDXM8zXsK+CbuXWYKu7W8gEk/prrQ7qL3ucI1mKPr7TN/UqSi4sN+ozFBKJeiuHMg
+	 YcNUQ1mtd5bzaPAJuRtzW/015/pHK9273nrGGnGtZ+g7h2ioVsQvwM24PVRDQnqR4RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942513;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=WcLo+3FRsFpeV2BC8eG86BSDGTbB0yGoIajlNSQaz0g=;
-	b=S7HHcLvY0TKShcKuoZh9SRIKRZ+S/JienoMYHKkJH6oEAkaqrhR5FvcTcTQGsNb5I1JY
-	 U7+XNle04mpMvXn6+4wmCcU90ul/1zOsPQD27G7SvRDFgyEBpzAjsXXSUQnhOgw9X4A2/
-	 Qz7WAFF9hMj1mYvBtJggfGo64BjxxYSXZBNCgx3hMsLuW5ZQynoUabjrNT0mXyToqs7Rj
-	 d4FfthAuiBrUfGpPJ2cedRBZg/sfkUwRp3PNg91yDANoIiqoAuXH+gJHiDiFG/YrkSgR9
-	 I4oOhg8Mjh5t4bMW0d04c+7fyFua6uAVzex/bUrCvqYGCcYxapCXpoQruyRm7HY7haQ==
+	bh=l8/aEYrnhDKJRUiefo+xWfLYehDGGsbTINREJ7BzNWg=;
+	b=JSsLUsqI3JdTSSHG3wsaPwBjz1J2yVnOnEdUKouzeDC2ocWd0OBj25RP3cUtL61O3Rz2
+	 5rol9PnG96GaIvc3eiDCIAzFVppVOK0pVap5JcArPAjhODkLyanLYDo972KagYCPSsXPb
+	 8Zdxfi71xy2X4QBFbO55H10kQXorA7dQ3FxCNpN34SKKdQHQlPRNJdIvDLBb+88bA1Uaa
+	 UpUC96wh0Nj2kmDe7JM09mFluxF7AnMG0Ex8sQHw9/UzyW333NLMibPoxZ5UZGlZntqOf
+	 M+iYXJAzmSAMJ6vk+UfN10wf9VGDAB1N7nxTTt4KIPrR0EVEs7unTdlv9SonPptsVlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eCOwy3qG;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TdbWqoU9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D8BD606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA21606A32D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eCOwy3qG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FD421F0092B;
-	Thu, 10 Dec 2026 22:41:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TdbWqoU9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E091F0092B;
+	Thu, 10 Dec 2026 22:41:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942512;
-	bh=WcLo+3FRsFpeV2BC8eG86BSDGTbB0yGoIajlNSQaz0g=;
+	d=linux-foundation.org; s=korg; t=1796942513;
+	bh=l8/aEYrnhDKJRUiefo+xWfLYehDGGsbTINREJ7BzNWg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=eCOwy3qGjzbS7TTajpWkZd04Uy10T5bf30mTjheMS193jqOmGe5vzyAsGNDmoetuV
-	 aaDKaftMC8Re/KgI8K7kmKaa+lPt+IZ5e8M7P0oZV3UPLK/rAeRHXBa2VFs52dSz1F
-	 N6uIddU34U8jMyHmSlchS73yox7W48Vb8t/jbfAs=
-Date: Thu, 10 Dec 2026 14:41:51 -0800
+	b=TdbWqoU95N5gIpXl1mSGgxZEh7zMnZGIp+CP9JhcCJw1tNafYp9iVDTkjmTt07W/u
+	 BV9vd7kedw7idXZ9L2w3BRWJwmaFi2OlgBE7sMSdmQfQx12XOZvBjO5lf+18tw3vZG
+	 Kaj4wS02Qk5WRaQfgleyo+2ogPlzhKD+YSY2Kgjg=
+Date: Thu, 10 Dec 2026 14:41:52 -0800
 To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
 	tglx@kernel.org,sumit.garg@kernel.org,stephen.smalley.work@gmail.com,
 	sstabellini@kernel.org,sshegde@linux.ibm.com,scott.branden@broadcom.com,
@@ -46,18 +46,18 @@ To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
 	mpe@ellerman.id.au,mingo@redhat.com,mhklinux@outlook.com,maddy@linux.ibm.com,
 	kuba@kernel.org,konradybcio@kernel.org,kameroncarr@linux.microsoft.com,
 	joel@jms.id.au,jgross@suse.com,jenswi@kernel.org,jasowangio@gmail.com,
-	jarkko@kernel.org,jack@suse.cz,hpa@zytor.com,haiyangz@microsoft.com,
-	gregkh@linuxfoundation.org,eperezma@redhat.com,edumazet@kernel.org,
-	dwmw@amazon.co.uk,decui@microsoft.com,davem@davemloft.net,
-	dave.hansen@linux.intel.com,dave.hansen@intel.com,chleroy@kernel.org,
+	jarkko@kernel.org,jack@suse.cz,jack@suse.com,hpa@zytor.com,
+	haiyangz@microsoft.com,gregkh@linuxfoundation.org,eperezma@redhat.com,
+	edumazet@kernel.org,dwmw@amazon.co.uk,decui@microsoft.com,
+	davem@davemloft.net,dave.hansen@linux.intel.com,chleroy@kernel.org,
 	bp@alien8.de,billy_tsai@aspeedtech.com,arnd@arndb.de,andrew+netdev@lunn.ch,
 	andrew@codeconstruct.com.au,andersson@kernel.org,abel.vesa@oss.qualcomm.com,
 	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-mmap_prepare-v2-4-0b0d99d655f9@kernel.org>
-References: <20261124-late-2026-mmap_prepare-v2-4-0b0d99d655f9@kernel.org>
-Subject: [merged mm-stable] x86-sgx-convert-vepc-mmap-hook-to-mmap_prepare.patch removed from -mm tree
-Message-Id: <20261210224152.1FD421F0092B@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-5-0b0d99d655f9@kernel.org>
+References: <20261124-late-2026-mmap_prepare-v2-5-0b0d99d655f9@kernel.org>
+Subject: [merged mm-stable] udf-convert-mmap-hook-to-mmap_prepare.patch removed from -mm tree
+Message-Id: <20261210224153.58E091F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -69,27 +69,25 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: x86/sgx: convert vepc mmap hook to mmap_prepare
+     Subject: udf: convert mmap hook to mmap_prepare
 has been removed from the -mm tree.  Its filename was
-     x86-sgx-convert-vepc-mmap-hook-to-mmap_prepare.patch
+     udf-convert-mmap-hook-to-mmap_prepare.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: x86/sgx: convert vepc mmap hook to mmap_prepare
-Date: Tue, 24 Nov 2026 14:02:47 +0000
+Subject: udf: convert mmap hook to mmap_prepare
+Date: Tue, 24 Nov 2026 14:02:48 +0000
 
 Move from the deprecated mmap hook to the new mmap_prepare hook. The hook
-only checks that the mapping is shared and sets VMA flags, operations and
-private data.
+only updates the access time and sets the VMA operations.
 
-Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-4-0b0d99d655f9@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-5-0b0d99d655f9@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Acked-by: Dave Hansen <dave.hansen@linux.intel.com> # x86 bits
+Reviewed-by: Jan Kara <jack@suse.cz>
 Cc: Juergen Gross <jgross@suse.com>
 Cc: Stefano Stabellini <sstabellini@kernel.org>
 Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
@@ -106,10 +104,13 @@ Cc: Michael S. Tsirkin <mst@redhat.com>
 Cc: Jason Wang <jasowangio@gmail.com>
 Cc: Eugenio Pérez <eperezma@redhat.com>
 Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
 Cc: Thomas Gleixner <tglx@kernel.org>
 Cc: Ingo Molnar <mingo@redhat.com>
 Cc: Borislav Petkov <bp@alien8.de>
 Cc: H. Peter Anvin <hpa@zytor.com>
+Cc: Jan Kara <jack@suse.com>
 Cc: Paul Moore <paul@paul-moore.com>
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
 Cc: Ondrej Mosnáček <omosnacek@gmail.com>
@@ -130,52 +131,39 @@ Cc: David S. Miller <davem@davemloft.net>
 Cc: Eric Dumazet <edumazet@kernel.org>
 Cc: Jakub Kicinski <kuba@kernel.org>
 Cc: Paolo Abeni <pabeni@redhat.com>
-Cc: Jan Kara <jack@suse.cz>
 Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>
 Cc: Kameron Carr <kameroncarr@linux.microsoft.com>
 Cc: Michael Kelley <mhklinux@outlook.com>
 Cc: David Woodhouse <dwmw@amazon.co.uk>
-Cc: Dave Hansen <dave.hansen@intel.com>
 
- arch/x86/kernel/cpu/sgx/virt.c |   15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ fs/udf/file.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/arch/x86/kernel/cpu/sgx/virt.c~x86-sgx-convert-vepc-mmap-hook-to-mmap_prepare
-+++ a/arch/x86/kernel/cpu/sgx/virt.c
-@@ -98,17 +98,18 @@ static const struct vm_operations_struct
- 	.fault = sgx_vepc_fault,
- };
+--- a/fs/udf/file.c~udf-convert-mmap-hook-to-mmap_prepare
++++ a/fs/udf/file.c
+@@ -190,10 +190,10 @@ static int udf_release_file(struct inode
+ 	return 0;
+ }
  
--static int sgx_vepc_mmap(struct file *file, struct vm_area_struct *vma)
-+static int sgx_vepc_mmap_prepare(struct vm_area_desc *desc)
+-static int udf_file_mmap(struct file *file, struct vm_area_struct *vma)
++static int udf_file_mmap_prepare(struct vm_area_desc *desc)
  {
--	struct sgx_vepc *vepc = file->private_data;
-+	struct sgx_vepc *vepc = desc->file->private_data;
- 
--	if (!(vma->vm_flags & VM_SHARED))
-+	if (!vma_desc_test(desc, VMA_SHARED_BIT))
- 		return -EINVAL;
- 
--	vma->vm_ops = &sgx_vepc_vm_ops;
-+	desc->vm_ops = &sgx_vepc_vm_ops;
- 	/* Don't copy VMA in fork() */
--	vm_flags_set(vma, VM_PFNMAP | VM_IO | VM_DONTDUMP | VM_DONTCOPY);
--	vma->vm_private_data = vepc;
-+	vma_desc_set_flags(desc, VMA_PFNMAP_BIT, VMA_IO_BIT, VMA_DONTDUMP_BIT,
-+			   VMA_DONTCOPY_BIT);
-+	desc->private_data = vepc;
+-	file_accessed(file);
+-	vma->vm_ops = &udf_file_vm_ops;
++	file_accessed(desc->file);
++	desc->vm_ops = &udf_file_vm_ops;
  
  	return 0;
  }
-@@ -315,7 +316,7 @@ static const struct file_operations sgx_
- 	.unlocked_ioctl	= sgx_vepc_ioctl,
- 	.compat_ioctl	= sgx_vepc_ioctl,
- 	.release	= sgx_vepc_release,
--	.mmap		= sgx_vepc_mmap,
-+	.mmap_prepare	= sgx_vepc_mmap_prepare,
- };
- 
- static struct miscdevice sgx_vepc_dev = {
+@@ -202,7 +202,7 @@ const struct file_operations udf_file_op
+ 	.read_iter		= generic_file_read_iter,
+ 	.unlocked_ioctl		= udf_ioctl,
+ 	.open			= generic_file_open,
+-	.mmap			= udf_file_mmap,
++	.mmap_prepare		= udf_file_mmap_prepare,
+ 	.write_iter		= udf_file_write_iter,
+ 	.release		= udf_release_file,
+ 	.fsync			= simple_fsync,
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
