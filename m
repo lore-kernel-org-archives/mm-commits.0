@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946244;
-	b=OfLy+VUS/B8vPRkK+5E4xgs+F0mKih1ySrZ3ZOCrg7mjOn8xmnxPtTVrerQsKh4m/P33
-	 XFSXEdE52LmboAxZsHK2v05l/bspLVGmg2mErvyK4jcL8WrP/9FKlt+vEjHZ6wr5KHu+c
-	 Prh1pGVJDjAViUhEdhQ+ZwXDG4EKPffuIJNPX+p0ERY4/yaPkiSa19sTEVO6126CfgyCW
-	 AORZ2Fs9rgWnY1dXv5958QgD9C5cs3SvBSkz8ai6pSXQI4LKm7wzt+a3llkDUptERrOKo
-	 3qT+OtjwTPzos9jxgcNgLhrmoanPKrhpIcFH3U3z7djknTlCD/a5iVWb+zNfMRnBHZA==
+	t=1796946246;
+	b=vBlI99JBKefW4w5TwwNBIVGv6NWqlwwiO9IuqB+XZnB9FUvWJ4kNNcMVgNhhGT71FfgC
+	 jhQ55ZeJaOrw981SB//3Usc2CWYLeL30/P4mhpNe6Ny2vapRCsXN16MEl7lBroa+p2QtV
+	 gHgpsoBonKOe2DJJxxLzJ1DmXopp3QcECdmHbb4nC3qkQewd+OSgLk4tEJUOe74RRgfFM
+	 LjTvclp5xU+VbGkGx+IMoMB6/B3LRuCfKybr+v0a95WORFNoD1nfMjRjoUIY3AbdjsWLG
+	 M9PM/Ie2rpxyJqlGOaNZE4x0B91MiB1RNxLv8uQj1QodX3WEDJb4ZZBPWHM1eP/YzNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946246;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=yj3LC13j0ZF5LMFhNVIhn8Pzi78DulcEssfC0wbOGpQ=;
-	b=nC7+W1Ydc07trZYw8na0DeKfAC0qdkufIZ4eiuKawsTn1sRQF+/LVaMnDrC6m+hupSdC
-	 IbMBiLRHIh46IBqe9QR/vSRYphOCUphap0vORf58/EytAdX4GYS9rNRau44nsMfY3ZhxL
-	 FHabHNpY08n06goNvmQ/+q35PuCa9gXifXF5/XsAHNZVZKVDw0R2+zzerO5y6qJimnUSD
-	 VwkTsKE6uYBoOym+5CS2tjKBdovmHx6zvpiYxudAB6wJV5dHhPKCsO48GeQ1l0C/tHy+p
-	 xi4247xHjUOqpjMzkZVT6pB9FxuWqybhqEpN/R78O6xzoU+t0el0upaqH1XwMJ5+ztA==
+	bh=lMnXSpB2r5hW+GFntfpSxXxycAstx8rQa5vLpCr8fCM=;
+	b=4nkYV71t7UKImOF0i9/0rmeu13ahQ/2v0fXP/zUx1HCg3k+nrmPr3dDbUf8dh5qQCDUW
+	 /o2KMG+H0faGhazb+JCwsv6InZOcQfyYb3aGqFdHykj/YhhdzlufU/QEJxt+YZibsid5h
+	 KL8xRDVcYmheAagFKJdZY/oeAievolrzGfWtAORQ5JJ25KOgT91IEVDm6wo/Oo52tSURJ
+	 5gde7eFqVn+Y8pB8COxHtozoGZsqKirGb3IhDdKasyTmfu15owcW8nmrpleim6iHuF24T
+	 FwfpgsJYEzMwYQeSDgAmqdB1PZqPCaYpGzlGVlVusK5oQDmZWPHAGTBhHTP5KfM+7iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rb+JyoRf;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Hn7x0Aij;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B80606A330
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02DD606A330
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rb+JyoRf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 512191F00A10;
-	Thu, 10 Dec 2026 23:44:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Hn7x0Aij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BCD31F00936;
+	Thu, 10 Dec 2026 23:44:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946244;
-	bh=yj3LC13j0ZF5LMFhNVIhn8Pzi78DulcEssfC0wbOGpQ=;
+	d=linux-foundation.org; s=korg; t=1796946245;
+	bh=lMnXSpB2r5hW+GFntfpSxXxycAstx8rQa5vLpCr8fCM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=rb+JyoRfD7BuTUKdyRcjvZ2MUd/UDmBBTj95wIobj1dclWYDmkPnlCAUDnd4J8AV3
-	 C5e8c5UpLJahsM2/dwFEmPHwp+Pe6hBaq+XWvPX4ITmV96SeTSV/jbYTGtoh4Zt+G/
-	 2IeptzGRkLxdxL0spYbkZZSGKrs06BJurvqSxGyA=
-Date: Thu, 10 Dec 2026 15:44:03 -0800
-To: mm-commits@vger.kernel.org,ycistak@gmail.com,linux@roeck-us.net,
-	asafbertizlioglu@gmail.com,akpm@linux-foundation.org
+	b=Hn7x0AijJZRKAujZ9q+xX8OnXi354cBxCmnNLfdpfMynWbtWDg5dhY4cgkPTxNUOH
+	 UVKAzi4jTDohp4ea5yXAQLqVPTidgEyERCKPCsumhDJiJUZC/wl/iu68bae0AiEHtV
+	 s/tQCogPNVbCvUb1jXUsMVQHxUla+H9et6r1NSX8=
+Date: Thu, 10 Dec 2026 15:44:05 -0800
+To: mm-commits@vger.kernel.org,ynorov@nvidia.com,vkoskiv@gmail.com,
+	edumazet@kernel.org,mfo@igalia.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261126170501.49888-1-asafbertizlioglu@gmail.com>
-References: <20261126170501.49888-1-asafbertizlioglu@gmail.com>
-Subject: [merged mm-nonmm-stable] mailmap-add-entry-for-asaf-nuri-bertizlioglu.patch removed from -mm tree
-Message-Id: <20261210234404.512191F00A10@smtp.kernel.org>
+In-Reply-To: <20261126-bloat-o-meter-help-v1-1-fb0785c94bbf@igalia.com>
+References: <20261126-bloat-o-meter-help-v1-1-fb0785c94bbf@igalia.com>
+Subject: [merged mm-nonmm-stable] scripts-bloat-o-meter-describe-output-fields-in-help-text.patch removed from -mm tree
+Message-Id: <20261210234405.7BCD31F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,43 +55,75 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mailmap: add entry for Asaf Nuri Bertizlioğlu
+     Subject: scripts/bloat-o-meter: describe output fields in help text
 has been removed from the -mm tree.  Its filename was
-     mailmap-add-entry-for-asaf-nuri-bertizlioglu.patch
+     scripts-bloat-o-meter-describe-output-fields-in-help-text.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
-Subject: mailmap: add entry for Asaf Nuri Bertizlioğlu
-Date: Thu, 26 Nov 2026 20:05:01 +0300
+From: Mauricio Faria de Oliveira <mfo@igalia.com>
+Subject: scripts/bloat-o-meter: describe output fields in help text
+Date: Thu, 26 Nov 2026 19:13:00 -0300
 
-Map my old address to my new one.  The old address appears in existing
-Tested-by and Signed-off-by tags; I will use the new address for all
-future contributions.
+First time users of the bloat-o-meter script might not understand what
+its output fields mean (add/remove, grow/shrink, up/down, Before/After),
+and even occasional users might eventually forget.
 
-Link: https://patch.msgid.link/20261126170501.49888-1-asafbertizlioglu@gmail.com
-Signed-off-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
+Describe the output fields in the help text, so it is quick to find out.
+
+RawTextHelpFormatter is used in order to keep line breaks in place.
+
+Link: https://patch.msgid.link/20261126-bloat-o-meter-help-v1-1-fb0785c94bbf@igalia.com
+Signed-off-by: Mauricio Faria de Oliveira <mfo@igalia.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Guenter Roeck <linux@roeck-us.net>
-Cc: Asaf Nuri Bertizlioğlu <ycistak@gmail.com>
+Cc: Yury Norov <ynorov@nvidia.com>
+Cc: Valtteri Koskivuori <vkoskiv@gmail.com>
+Cc: Eric Dumazet <edumazet@kernel.org>
 
- .mailmap |    1 +
- 1 file changed, 1 insertion(+)
+ scripts/bloat-o-meter |   24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
---- a/.mailmap~mailmap-add-entry-for-asaf-nuri-bertizlioglu
-+++ a/.mailmap
-@@ -128,6 +128,7 @@ Ard Biesheuvel <ardb@kernel.org> <ard.bi
- Arnaud Patard <arnaud.patard@rtp-net.org>
- Arnd Bergmann <arnd@arndb.de>
- Arun Kumar Neelakantam <quic_aneela@quicinc.com> <aneela@codeaurora.org>
-+Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com> <ycistak@gmail.com>
- Asahi Lina <lina+kernel@asahilina.net> <lina@asahilina.net>
- Ashok Raj Nagarajan <quic_arnagara@quicinc.com> <arnagara@codeaurora.org>
- Ashwin Chaugule <quic_ashwinc@quicinc.com> <ashwinc@codeaurora.org>
+--- a/scripts/bloat-o-meter~scripts-bloat-o-meter-describe-output-fields-in-help-text
++++ a/scripts/bloat-o-meter
+@@ -9,10 +9,32 @@
+ 
+ import sys, os, re, argparse
+ from signal import signal, SIGPIPE, SIG_DFL
++from argparse import RawTextHelpFormatter
+ 
+ signal(SIGPIPE, SIG_DFL)
+ 
+-parser = argparse.ArgumentParser(description="Simple script used to compare the symbol sizes of 2 object files")
++description = \
++"""
++Simple script used to compare the symbol sizes of 2 object files
++
++fields:
++  add/remove:   number of symbols added in the new file / removed from the old file.
++  grow/shrink:  number of symbols in both files that had a size increase / decrease.
++  up/down:      size of symbols added plus size increase / removed plus size decrease.
++  (change):     difference between up and down sizes.
++
++  Symbol lines: symbol name, old size, new size, and size delta;
++                '-' means symbol added/removed;
++                '0' delta symbols not included.
++
++  Before:       size of all symbols in old file.
++  After:        size of all symbols in new file.
++  chg:          percent change.
++
++  Symbols in both files with the same size are only counted in Before/After/chg.
++"""
++
++parser = argparse.ArgumentParser(description=description, formatter_class=RawTextHelpFormatter)
+ group = parser.add_mutually_exclusive_group()
+ group.add_argument('-c', help='categorize output based on symbol type', action='store_true')
+ group.add_argument('-d', help='Show delta of Data Section', action='store_true')
 _
 
-Patches currently in -mm which might be from asafbertizlioglu@gmail.com are
+Patches currently in -mm which might be from mfo@igalia.com are
 
+mm-page_owner-document-shell-usage-of-page_owner-filters.patch
 
