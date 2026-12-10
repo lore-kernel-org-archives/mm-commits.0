@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796863126;
-	b=f1ONnvgT2I4FN608CcSMkmYmKrH0SXMmrlOLOeNP7QjNm1RaZv9xZlvzAnbbCPGQ6/XX
-	 yC8yUA/lIJqUmeCHHzYL3OJJ7E2BK0npA+5w7zgDe/6I0/yyj76MB3f44JDMxRt2usAey
-	 mJYI7GSHWOQmM9MYP42bxYafwWQSJlI464ou6Lo3TiM8Mm6uNshGwne6uPlDgs10H5csh
-	 Fi8hqtdYc6VRBHmHfEUX+qqwYYVb4DjYkEJ0pqMQKlhR8JnrTd/0TaXuabeOu4kxmkUcr
-	 R+B/4t2bHynYpvPYQljVSF4aRYrgDpRDt7xHRJAoYsAVQNkmBwWCjaVm6fL8EmeaEtA==
+	t=1796863128;
+	b=zkOoROx6tt2jukSykEqAip+C8zlS6yCQynG032M3Y9jATRDE843XblmD11PPej+tYnxT
+	 bZAJlv7Jj1gT1ORw4zOYGGSzhBv4IpOGGC/jCR6cMW3M0ckXl/Qs7SJSvwyfDerv37hgt
+	 m1ia346sFWcfD1WqhiD27vWluPdjAzGIhzgrawakSdeGqx4NCP/Rf69HvwNji/x+aUPXG
+	 O9KaSWorXvKIKCr+mfpdtPVbplgyzr8JWYZeRNVFMFdrI5FUP0ZEdlyk5omej9fMgLQqz
+	 ulO81gnDM1M9m71p03RxYgYjIgPaguhm3pMFQoxbLCROuv2L/myttp4dvlU7txD/AvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796863126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796863128;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ZVk6LkFcF/VgJPMRdiihFTbISD5z+KC4LcMfkWr2ZGM=;
-	b=U3LgCHrpF3Fx5IkpJee/E4ZZBrKDYvt6+GGYe/URt0TVkBJe1+oquOw3p27LZpKKuxBL
-	 o7phO3DmGvfG1iX5aUWfDIYk0Kr87FP1iSTB2Pv9i1LFN/A1T0Plt4uhPyuuV5sLJMb7B
-	 BEf+t9APcxcNOh0T8KCHWpkAy/r9gjbv1MLchS1HDT7aEWeQHldG6x8kQdJNkagQqaBGW
-	 eI+mqXouGzhSipUsmFVr//YimUU7j6JxqdGMO6E7+oDAYvaRnve/oh4kU2HW0HaLTPGdq
-	 6vszIn5KzFjaSOlTLzpHeMImcP8Yq11UypWhfp4k2TobGd1EdLC3VxICjuAhzDoiHOw==
+	bh=XsmbMOIJyVndwVeasnKCKFKSeL13FLKKR0AtT8yMR9Y=;
+	b=VuPzgfJSqG6TdnpDaUm69nB/EnNjJ5qDI+re3MykAiUZzqCspvVQ9PK0WV4+dTMuSEww
+	 HUQAoBSSimcqDN/YYwXj9kyTXulttY/xrVt6VJBp28qs2nkkuUnczKx2dDCQ4XB+VTpDY
+	 EEfHpcBFHWFyIUjftZD8kHK2Z9BaH5PVcwnUk73WVeXFtesjary9GwusITg3059XPQIq2
+	 xBmVX5S8qtG54ZDbCoENkzwfUJ4vFVScl/QjKIpNiptnJPOz2PDjLnIEHgbuu/xwA5WKn
+	 kp5+ybkubzkRiELjoP9n8xk5I1CuIQwjIlZ+5QDZ/yBmhPwRRc9RtZUy8iF5knq0GXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mhbrwaoa;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Skq+g3Zx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B50606A323
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 00:38:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845EC606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 00:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mhbrwaoa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20EFD1F00936;
-	Thu, 10 Dec 2026 00:38:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Skq+g3Zx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 502631F0092B;
+	Thu, 10 Dec 2026 00:38:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796863126;
-	bh=ZVk6LkFcF/VgJPMRdiihFTbISD5z+KC4LcMfkWr2ZGM=;
+	d=linux-foundation.org; s=korg; t=1796863128;
+	bh=XsmbMOIJyVndwVeasnKCKFKSeL13FLKKR0AtT8yMR9Y=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=mhbrwaoaO1eXfWSl5VAkgQDpL9bJ6yG+0iPk8tGkZ2zLCB/5Q165cLa7Pc+Z8cRt+
-	 qtlf1GSeIacGjSsICSPkoBDqC/j0GLmtNZSVnSMuZynAoG/BQJ1GXTN7uMEaGdzD04
-	 u6tnrcGt8pFYI//l8QJyDnG6PX1kla8047PXPyhY=
-Date: Wed, 09 Dec 2026 16:38:45 -0800
+	b=Skq+g3Zxj6KKc+3s4v0esKe/snJRiaQI0i7XbCofVbMKotxBJsDPGXb8vpS/8gFne
+	 nkv5LBPCjNlkBDGo5fRZ3JHbjk+z0TnvxzLvzqolrvc6CsPIVKkHtB1yU3US0fROh2
+	 fxfAtJUD/NuAX5WU0ykeo+aj1zYv/OyoOmrW8DYE=
+Date: Wed, 09 Dec 2026 16:38:47 -0800
 To: mm-commits@vger.kernel.org,phillip@squashfs.org.uk,
-	akpm@linux-foundation.org
+	christian.loehle@arm.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209235049.821595-24-phillip@squashfs.org.uk>
-References: <20261209235049.821595-24-phillip@squashfs.org.uk>
-Subject: + squashfs-check-index-isnt-greater-than-s64_max-in-squashfs_read_data.patch added to mm-nonmm-unstable branch
-Message-Id: <20261210003846.20EFD1F00936@smtp.kernel.org>
+In-Reply-To: <20260912145314.788588-1-christian.loehle@arm.com>
+References: <20260912145314.788588-1-christian.loehle@arm.com>
+Subject: + squashfs-identify-device-in-mount-errors.patch added to mm-nonmm-unstable branch
+Message-Id: <20261210003848.502631F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: Squashfs: check index isn't greater than S64_MAX in squashfs_read_data()
+     Subject: squashfs: identify device in mount errors
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     squashfs-check-index-isnt-greater-than-s64_max-in-squashfs_read_data.patch
+     squashfs-identify-device-in-mount-errors.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/squashfs-check-index-isnt-greater-than-s64_max-in-squashfs_read_data.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/squashfs-identify-device-in-mount-errors.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,65 +78,183 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Phillip Lougher <phillip@squashfs.org.uk>
-Subject: Squashfs: check index isn't greater than S64_MAX in squashfs_read_data()
-Date: Wed, 09 Dec 2026 23:50:49 +0000
+From: Christian Loehle <christian.loehle@arm.com>
+Subject: squashfs: identify device in mount errors
+Date: Sat, 12 Sep 2026 15:53:14 +0100
 
-The previous commits in this patch-set now sanity check index before
-squashfs_read_data() is called.  However, it is always wise to take
-a belts and braces approach and sanity check at the lowest level to
-trap any values that could slip through.
+Squashfs mount failures reported through fs_context do not identify the
+backing device, fix this by printing the block device.
 
-Link: https://patch.msgid.link/20261209235049.821595-24-phillip@squashfs.org.uk
-Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
+Repeated automount failures used to be ambiguous, for example:
+  Filesystem uses "xz" compression. This is not supported
+
+All of the affected errors occur after get_tree_bdev() has opened the
+block device and setup_bdev_super() has assigned sb->s_bdev.  Use it to
+identify the failing Squashfs image even when the mount is retried.  For
+example, the error above now reads:
+  Filesystem on loop0 uses "xz" compression. This is not supported
+
+Link: https://patch.msgid.link/20260912145314.788588-1-christian.loehle@arm.com
+Signed-off-by: Christian Loehle <christian.loehle@arm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Phillip Lougher <phillip@squashfs.org.uk>
 
- fs/squashfs/block.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ fs/squashfs/super.c |   48 ++++++++++++++++++++++++------------------
+ 1 file changed, 28 insertions(+), 20 deletions(-)
 
---- a/fs/squashfs/block.c~squashfs-check-index-isnt-greater-than-s64_max-in-squashfs_read_data
-+++ a/fs/squashfs/block.c
-@@ -297,6 +297,15 @@ int squashfs_read_data(struct super_bloc
- 	int res;
- 	int offset;
+--- a/fs/squashfs/super.c~squashfs-identify-device-in-mount-errors
++++ a/fs/squashfs/super.c
+@@ -151,26 +151,26 @@ static int squashfs_parse_param(struct f
+ }
  
-+	/*
-+	 * Reject index values greater than possible filesystem size (S64_MAX).
-+	 * This also ensures the index variable doesn't overflow in the function.
-+	 */
-+	if (index > S64_MAX) {
-+		res = -EIO;
-+		goto out;
-+	}
-+
- 	if (length) {
- 		/*
- 		 * Datablock.
+ static const struct squashfs_decompressor *supported_squashfs_filesystem(
+-	struct fs_context *fc,
++	struct super_block *sb, struct fs_context *fc,
+ 	short major, short minor, short id)
+ {
+ 	const struct squashfs_decompressor *decompressor;
+ 
+ 	if (major < SQUASHFS_MAJOR) {
+-		errorf(fc, "Major/Minor mismatch, older Squashfs %d.%d "
+-		       "filesystems are unsupported", major, minor);
++		errorf(fc, "Unsupported older Squashfs %d.%d filesystem on %pg",
++		       major, minor, sb->s_bdev);
+ 		return NULL;
+ 	} else if (major > SQUASHFS_MAJOR || minor > SQUASHFS_MINOR) {
+-		errorf(fc, "Major/Minor mismatch, trying to mount newer "
+-		       "%d.%d filesystem", major, minor);
++		errorf(fc, "Major/Minor mismatch, trying to mount newer %d.%d filesystem on %pg",
++		       major, minor, sb->s_bdev);
+ 		errorf(fc, "Please update your kernel");
+ 		return NULL;
+ 	}
+ 
+ 	decompressor = squashfs_lookup_decompressor(id);
+ 	if (!decompressor->supported) {
+-		errorf(fc, "Filesystem uses \"%s\" compression. This is not supported",
+-		       decompressor->name);
++		errorf(fc, "Filesystem on %pg uses \"%s\" compression. This is not supported",
++		       sb->s_bdev, decompressor->name);
+ 		return NULL;
+ 	}
+ 
+@@ -217,7 +217,8 @@ static int squashfs_fill_super(struct su
+ 	TRACE("Entered squashfs_fill_superblock\n");
+ 
+ 	if (!devblksize) {
+-		errorf(fc, "squashfs: unable to set blocksize\n");
++		errorf(fc, "squashfs: unable to set blocksize on %pg\n",
++		       sb->s_bdev);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -246,7 +247,8 @@ static int squashfs_fill_super(struct su
+ 	sblk = squashfs_read_table(sb, SQUASHFS_START, sizeof(*sblk));
+ 
+ 	if (IS_ERR(sblk)) {
+-		errorf(fc, "unable to read squashfs_super_block");
++		errorf(fc, "unable to read squashfs_super_block on %pg",
++		       sb->s_bdev);
+ 		err = PTR_ERR(sblk);
+ 		sblk = NULL;
+ 		goto failed_mount;
+@@ -271,7 +273,7 @@ static int squashfs_fill_super(struct su
+ 
+ 	/* Check the MAJOR & MINOR versions and lookup compression type */
+ 	msblk->decompressor = supported_squashfs_filesystem(
+-			fc,
++			sb, fc,
+ 			le16_to_cpu(sblk->s_major),
+ 			le16_to_cpu(sblk->s_minor),
+ 			le16_to_cpu(sblk->compression));
+@@ -295,8 +297,8 @@ static int squashfs_fill_super(struct su
+ 	 * block size (by default 128K).  This is currently not supported.
+ 	 */
+ 	if (PAGE_SIZE > msblk->block_size) {
+-		errorf(fc, "Page size > filesystem block size (%d).  This is "
+-		       "currently not supported!", msblk->block_size);
++		errorf(fc, "Page size > filesystem block size (%d) on %pg is not supported",
++		       msblk->block_size, sb->s_bdev);
+ 		goto failed_mount;
+ 	}
+ 
+@@ -355,7 +357,8 @@ static int squashfs_fill_super(struct su
+ 	msblk->read_page = squashfs_cache_init("data",
+ 		SQUASHFS_READ_PAGES, msblk->block_size);
+ 	if (IS_ERR(msblk->read_page)) {
+-		errorf(fc, "Failed to allocate read_page block");
++		errorf(fc, "Failed to allocate read_page block for %pg",
++		       sb->s_bdev);
+ 		err = PTR_ERR(msblk->read_page);
+ 		goto failed_mount;
+ 	}
+@@ -394,7 +397,8 @@ static int squashfs_fill_super(struct su
+ 	err = squashfs_read_xattr_id_table(sb, msblk->xattr_id_table,
+ 				&msblk->xattr_table, &msblk->xattr_ids);
+ 	if (err < 0) {
+-		errorf(fc, "unable to read xattr id index table");
++		errorf(fc, "unable to read xattr id index table on %pg",
++		       sb->s_bdev);
+ 		if (err != -ENOTSUPP)
+ 			goto failed_mount;
+ 	}
+@@ -405,7 +409,7 @@ allocate_id_index_table:
+ 	msblk->id_table = squashfs_read_id_index_table(sb,
+ 		le64_to_cpu(sblk->id_table_start), next_table, msblk->ids);
+ 	if (IS_ERR(msblk->id_table)) {
+-		errorf(fc, "unable to read id index table");
++		errorf(fc, "unable to read id index table on %pg", sb->s_bdev);
+ 		err = PTR_ERR(msblk->id_table);
+ 		msblk->id_table = NULL;
+ 		goto failed_mount;
+@@ -421,13 +425,15 @@ allocate_id_index_table:
+ 	err = squashfs_read_inode_lookup_table(sb, msblk->lookup_table,
+ 			next_table, msblk->inodes);
+ 	if (err < 0) {
+-		errorf(fc, "unable to read inode lookup table");
++		errorf(fc, "unable to read inode lookup table on %pg",
++		       sb->s_bdev);
+ 		goto failed_mount;
+ 	}
+ 
+ 	err = squashfs_get_lookup_block(sb, 1);
+ 	if (err < 0) {
+-		errorf(fc, "unable to read inode lookup table");
++		errorf(fc, "unable to read inode lookup table on %pg",
++		       sb->s_bdev);
+ 		goto failed_mount;
+ 	}
+ 	next_table = msblk->lookup_blocks_start = err;
+@@ -450,13 +456,15 @@ handle_fragments:
+ 	err = squashfs_read_fragment_index_table(sb, msblk->fragment_table,
+ 			next_table, fragments);
+ 	if (err < 0) {
+-		errorf(fc, "unable to read fragment index table");
++		errorf(fc, "unable to read fragment index table on %pg",
++		       sb->s_bdev);
+ 		goto failed_mount;
+ 	}
+ 
+ 	err = squashfs_get_fragment_block(sb, 0);
+ 	if (err < 0) {
+-		errorf(fc, "unable to read fragment index table");
++		errorf(fc, "unable to read fragment index table on %pg",
++		       sb->s_bdev);
+ 		goto failed_mount;
+ 	}
+ 	next_table = msblk->fragment_blocks_start = err;
+@@ -502,7 +510,7 @@ check_directory_table:
+ 	return 0;
+ 
+ insanity:
+-	errorf(fc, "squashfs image failed sanity check");
++	errorf(fc, "squashfs image on %pg failed sanity check", sb->s_bdev);
+ failed_mount:
+ 	squashfs_cache_delete(msblk->block_cache);
+ 	squashfs_cache_delete(msblk->fragment_cache);
 _
 
-Patches currently in -mm which might be from phillip@squashfs.org.uk are
+Patches currently in -mm which might be from christian.loehle@arm.com are
 
-squashfs-fix-regression-in-squashfs_copy_cache.patch
-squashfs-convert-squashfs_compressed_-to-inline-functions.patch
-squashfs-convert-squashfs_inode_-and-squashfs_mkinode-to-inline-functions.patch
-squashfs-convert-squashfs_fragment_-to-inline-functions.patch
-squashfs-convert-squashfs_lookup_-to-inline-functions.patch
-squashfs-convert-squashfs_id_-to-inline-functions.patch
-squashfs-convert-squashfs_xattr_-to-inline-functions.patch
-squashfs-fix-offset-in-squashfs_read_inode-trace-statements.patch
-squashfs-dont-compute-start-or-alloc-memory-on-empty-directory-or-index.patch
-squashfs-fix-fragment-bytes-overflow-on-32-bit-architectures.patch
-squashfs-fix-fragment-index-table-length-too-large-exploit.patch
-squashfs-sanity-check-inode-metadata-block-location.patch
-squashfs-sanity-check-directory-metadata-block-location.patch
-squashfs-widen-xattr-count-variables-and-add-sanity-check.patch
-squashfs-very-large-files-can-exceed-an-int-or-size_t.patch
-squashfs-add-more-sanity-checking-to-squashfs_block_size.patch
-squashfs-sanity-check-fragment-block-location-and-range.patch
-squashfs-sanity-check-block-list-sizes-and-range.patch
-squashfs-dont-store-large-export-table-indexes-in-memory.patch
-squashfs-dont-store-large-fragment-table-indexes-in-memory.patch
-squashfs-dont-store-large-xattr-id-table-indexes-in-memory.patch
-squashfs-fix-variables-in-directory-code-and-add-more-sanity-checks.patch
-squashfs-check-index-isnt-greater-than-s64_max-in-squashfs_read_data.patch
+squashfs-identify-device-in-mount-errors.patch
 
