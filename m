@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942525;
-	b=374sxPulec5uFeuOvZaGE91oc1CvtMt2zdqhQ7WgDPc1msYcr2GkUdrnlhRsTApnM5vK
-	 xeVvU7jhmiCIw92aM7k5yEKrJbvjPqcICC5yrRCjxxxyBOE0lV6tagvR6naebpJaA/DGp
-	 yfr9hr/bOb26R0qR6ONTaIDeP2Nrwi/Bpweo3dkfVNkzihwS0g2DwjYsZzXjq9pCK4gCr
-	 SJLMAtTUb3x5EjUsdCUHVjMhcjIqxsSmN754mei+/YvsunGDvj/nUIgY9KOLeUu3dUN2V
-	 VmcTyOKdM6/qUs5VkTm1AFxMomflnYRgGyCS3+QxoBWtnYJCnwbf+StoqfcMYw9bzQA==
+	t=1796942527;
+	b=E8LtT9FhItCrbuWnNtwo0FMXBx8LIld/QGUcxIuUqBVzrYr+X9g4BIH94FMwqLr8kz9p
+	 dfM0ab6k0yJyI5oF/89KDTGyW75RWBJJdFPR/BJcLYv8fxrVp9mnE45ZK1M4PFgYpMVmw
+	 xzyrLre+2/Xzeb7NKFHxk8RTqbGQwuiZwFU0lVW/lBR3XSLUjgilutod1+D8x2Oso2jn5
+	 BSzGeBdjwUbvzs/0Oh99EnNto+5YBDMbjmWXq8pOxPizm2kxCJ/E9+BtVP8W9HAtcOkI1
+	 mHspCBIo0bES5Lw4udeyTxPyritNAkQxH4YIe6WP0oyVksqmreDgpB/uGPCsRVxpU6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942527;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/VsrLw1Z5vILitYXIosM6wSh5HS9mUvxDDi2DeQU5vI=;
-	b=tTzPnGsTcTKxKvh65y5bagjbp5Xp/VhenJnWm3WTV25lSsGTWDOXd/SKz2bhy0ZHFrJi
-	 Pvan5Aqbgr6VlpwWDqSUKXZ/B5affGMtcZ80sFZIpAbCe03A3HY4JiV5vnGjjqjlkRZ7o
-	 HNFw5oxdTCFM63r8zNaXe7e8rqWgkEcvu01p/7uBQ+hAJOSZKreRQN+O5SJOMZu8+xJod
-	 K9tZk3SiFFoWtzedoziXiV3E9rBGqUgGFrozuZxKpcYlQbOX0/adtznX4KvkZlKqB4xYD
-	 8UbhhUjKVvAtVWmfBSwDuE3e8Aba5RNuV/6kngPLWCyH8YIA3SDpm8tXq5h/qyYeQAA==
+	bh=NUxWO4goSo3q8Mdoy1W5Q55WwcnmWvDtDBFnaI0SSjQ=;
+	b=GK0KK0qu3wS4vJxOMq50Ve6NgoXpEgt7f/01Rg7aMNZWtpvbgPTqMvddWOzeMGL0NFWO
+	 hv5SKRaPV6zhQm2QFeE/uTdRdGbvAqNjEOcF0QX1NsIaruXO8yIUFyKM0EmL8cf0wul+Z
+	 SGTdIwfUKRUIiWgZ51TGoL/shYCmQ7XqiUxw8fowC39qAV9hEQlq/C+c+K9n47JiXk3/R
+	 CRibHAzmzmfkOunFuHZvB01FfdW07Zpg4h+qyA5of8TnBkG6aqTqFjgb4hfpFEAcTt3xF
+	 L29Iaqpaz1mQNkkHtJpFU7E4OR03OxM1u5jpt5if77gwYcxwIrenuA1wJeRSh8wJ1SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2dbNEB+f;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wuQSLkS+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC79D606A327;
-	Thu, 10 Dec 2026 22:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 008B3606A330;
+	Thu, 10 Dec 2026 22:42:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2dbNEB+f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 944C41F00936;
-	Thu, 10 Dec 2026 22:42:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wuQSLkS+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6361F00A04;
+	Thu, 10 Dec 2026 22:42:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942525;
-	bh=/VsrLw1Z5vILitYXIosM6wSh5HS9mUvxDDi2DeQU5vI=;
+	d=linux-foundation.org; s=korg; t=1796942526;
+	bh=NUxWO4goSo3q8Mdoy1W5Q55WwcnmWvDtDBFnaI0SSjQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2dbNEB+fqQ3RdtckfRRQgFHc/U9HGln8kqHW21anW0EAmnB+rt53Jy90cmiJL/SQ3
-	 IgRQntyMXZm6DKPq7KvgixAyJrg4Iwjipa0U5KbqEn7TKBi9oKV3OwUgR9GW1CJVeX
-	 DAckDiuOQ8p7PstXyplEEdHTxkjcaWpT6Yu8vV6U=
-Date: Thu, 10 Dec 2026 14:42:05 -0800
+	b=wuQSLkS+GD0FnERaP3zB47rvNl5esKujf4/c972l2FWqibwkF7uVueP9vj0C8gyZ8
+	 XJw6+j+gEEPTAroI5NaDbYJ4ZkkshaH5oi7YocimTd12UT7Ou86ojIM05BeL3pxCYe
+	 lwwmN7pFZD0F3Y+gzOfb4I3rsO3GHesaO7e0kOW4=
+Date: Thu, 10 Dec 2026 14:42:06 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vbabka@kernel.org,usama.arif@linux.dev,usama.anjum@arm.com,surenb@google.com,
 	stable@vger.kernel.org,sfr@canb.auug.org.au,ryan.roberts@arm.com,
@@ -50,10 +50,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	balbirs@nvidia.com,avagin@gmail.com,arnd@arndb.de,apopple@nvidia.com,
 	aarcange@redhat.com,tz2294@columbia.edu,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117-uffd-state-fixes-v3-1-b617009d1a4a@columbia.edu>
-References: <20261117-uffd-state-fixes-v3-1-b617009d1a4a@columbia.edu>
-Subject: [merged mm-stable] userfaultfd-use-anonymous-memory-for-uffdio_zeropage-on-private-file-mappings.patch removed from -mm tree
-Message-Id: <20261210224205.944C41F00936@smtp.kernel.org>
+In-Reply-To: <20261117-uffd-state-fixes-v3-2-b617009d1a4a@columbia.edu>
+References: <20261117-uffd-state-fixes-v3-2-b617009d1a4a@columbia.edu>
+Subject: [merged mm-stable] userfaultfd-refuse-uffdio_move-into-a-non-present-huge-destination-pmd.patch removed from -mm tree
+Message-Id: <20261210224206.BE6361F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -65,93 +65,49 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: userfaultfd: use anonymous memory for UFFDIO_ZEROPAGE on private file mappings
+     Subject: userfaultfd: refuse UFFDIO_MOVE into a non-present huge destination PMD
 has been removed from the -mm tree.  Its filename was
-     userfaultfd-use-anonymous-memory-for-uffdio_zeropage-on-private-file-mappings.patch
+     userfaultfd-refuse-uffdio_move-into-a-non-present-huge-destination-pmd.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Tal Zussman <tz2294@columbia.edu>
-Subject: userfaultfd: use anonymous memory for UFFDIO_ZEROPAGE on private file mappings
-Date: Tue, 17 Nov 2026 23:28:41 -0500
+Subject: userfaultfd: refuse UFFDIO_MOVE into a non-present huge destination PMD
+Date: Tue, 17 Nov 2026 23:28:42 -0500
 
-Patch series "userfaultfd: assorted fixes (part 1)", v3.
+move_pages() refuses to move into a destination PMD that already maps a
+THP, but checks for that with pmd_trans_huge(), which is only true for a
+present THP. A device-private THP or a THP under migration is a PMD
+softleaf entry and is not refused.
 
-This is a first batch of userfaultfd fixes, with more to come.
+The destination PMD is then treated as if it pointed to a PTE table. It
+is not empty, so pte_alloc() leaves it alone, and move_pages_ptes()
+fails to map a PTE table from it and returns -EAGAIN. move_pages()
+retries on -EAGAIN, with both VMA read locks held. If the source is a
+THP, it is split first for nothing.
 
-These were found by a mix of regular old LLM review and by having an LLM
-write a TLA+ model of uffd interactions with PTE bits and other state and
-seeing what issues fell out.
+For a THP under migration, the loop ends once the migration finishes.
+A device-private THP can remain in device memory indefinitely, so the
+caller of UFFDIO_MOVE hangs until it receives a fatal signal, and
+anything in the mm that needs to write-lock one of the VMAs blocks along
+with it. This requires a driver that migrates THPs to device memory.
 
-Most of these fix places where mm code loses uffd-wp or RWP protection
-while moving or migrating an entry. Userspace then either misses writes
-and accesses, or gets pages reported that nobody touched.
-There is also a hang in UFFDIO_MOVE, and UFFDIO_ZEROPAGE modifying a
-file through a private mapping.
+To fix it, check the destination with pmd_is_huge(), which is true for
+a present THP and for a PMD softleaf entry. UFFDIO_MOVE now fails with
+-EEXIST in these cases, as it already does for a present THP.
 
-A few of the fixes change what userspace sees:
-
- - UFFDIO_ZEROPAGE on a private file mapping no longer fails with
-   -EEXIST where the file already has a page, on an mm that cannot use
-   the zero page (patch 1)
- - UFFDIO_MOVE returns -EEXIST for any huge destination PMD, not only
-   for a present THP (patch 2)
- - UFFDIO_UNREGISTER with a misaligned hugetlb end fails before
-   unregistering anything, also if that hugetlb VMA is not registered
-   (patch 9)
- - UFFDIO_REGISTER and UFFDIO_UNREGISTER accept a misaligned start that
-   lies in a gap before the first hugetlb VMA of the range (patch 9)
- - UFFDIO_REGISTER returns -EINVAL rather than -EPERM for a misaligned
-   end in a hugetlb VMA without VM_MAYWRITE (patch 9)
-
-
-This patch (of 7):
-
-If the mm cannot map the shared zero page, UFFDIO_ZEROPAGE falls back to
-mfill_atomic_pte_zeroed_folio(), which allocates a zeroed folio and
-installs it through vma_uffd_ops(), no matter what kind of mapping it
-is. An s390 KVM guest with storage keys or protected virtualization is
-such an mm.
-
-For a MAP_PRIVATE shmem mapping, that adds the zeroed folio to the page
-cache of the file. That is wrong: a private mapping must never modify
-the file it maps, and the file might even be mapped from a read-only fd.
-
-The ioctl can also fail where it should succeed. A missing fault is only
-delivered for a hole in the file, but UFFDIO_ZEROPAGE can be called on
-an address that did not fault, or can race with a write to the file. If
-the file has a page at that offset by then, inserting the zeroed folio
-fails and the ioctl returns -EEXIST although nothing is mapped at the
-destination address.
-
-What we want is what UFFDIO_ZEROPAGE does on a private mapping when the
-shared zero page can be used, and what UFFDIO_COPY does: only check that
-nothing is mapped at the destination address, map zeroed memory there,
-and leave the page cache alone. The zeroed folio path did that before it
-was moved to vm_uffd_ops.
-
-To fix it, pick the ops in the common folio path, as
-mfill_atomic_pte_copy() did for UFFDIO_COPY: anon_uffd_ops for a private
-mapping, the ops of the VMA otherwise. That makes
-mfill_atomic_pte_copy() and mfill_atomic_pte_zeroed_folio() redundant,
-so remove them and rename __mfill_atomic_pte() to
-mfill_atomic_pte_folio().
-
-While at it, use vma_is_cow_mapping() to check for a private mapping.
-
-UFFDIO_ZEROPAGE no longer modifies the file, and only fails with -EEXIST
-if something is already mapped at the destination address.
-
-Link: https://lore.kernel.org/20261117-uffd-state-fixes-v3-0-b617009d1a4a@columbia.edu
-Link: https://patch.msgid.link/20261117-uffd-state-fixes-v3-1-b617009d1a4a@columbia.edu
-Fixes: f74991b4e383 ("shmem, userfaultfd: implement shmem uffd operations using vm_uffd_ops")
+Link: https://patch.msgid.link/20261117-uffd-state-fixes-v3-2-b617009d1a4a@columbia.edu
+Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
 Signed-off-by: Tal Zussman <tz2294@columbia.edu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Cc: Peter Xu <peterx@redhat.com>
 Cc: James Houghton <jthoughton@google.com>
 Cc: Andrea Arcangeli <aarcange@redhat.com>
@@ -171,7 +127,6 @@ Cc: Zi Yan <ziy@nvidia.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
 Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
 Cc: Ying Huang <ying.huang@linux.alibaba.com>
 Cc: Alistair Popple <apopple@nvidia.com>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
@@ -188,92 +143,30 @@ Cc: Mikołaj Lenczewski <miko.lenczewski@arm.com>
 Cc: Breno Leitao <leitao@debian.org>
 Cc: <stable@vger.kernel.org>
 
- mm/userfaultfd.c |   46 +++++++++++++++------------------------------
- 1 file changed, 16 insertions(+), 30 deletions(-)
+ mm/userfaultfd.c |   11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
---- a/mm/userfaultfd.c~userfaultfd-use-anonymous-memory-for-uffdio_zeropage-on-private-file-mappings
+--- a/mm/userfaultfd.c~userfaultfd-refuse-uffdio_move-into-a-non-present-huge-destination-pmd
 +++ a/mm/userfaultfd.c
-@@ -535,15 +535,27 @@ static int mfill_copy_folio_retry(struct
- 	return 0;
- }
+@@ -2036,12 +2036,13 @@ static ssize_t move_pages(struct userfau
  
--static int __mfill_atomic_pte(struct mfill_state *state,
--			      const struct vm_uffd_ops *ops)
-+static int mfill_atomic_pte_folio(struct mfill_state *state)
- {
-+	const struct vm_uffd_ops *ops = vma_uffd_ops(state->vma);
- 	unsigned long dst_addr = state->dst_addr;
- 	unsigned long src_addr = state->src_addr;
- 	uffd_flags_t flags = state->flags;
- 	struct folio *folio;
- 	int ret;
- 
-+	/*
-+	 * The normal page fault path for a MAP_PRIVATE mapping in a
-+	 * file-backed VMA will invoke the fault, fill the hole in the file and
-+	 * COW it right away. The result generates plain anonymous memory.
-+	 * So when we are asked to fill a hole in a MAP_PRIVATE mapping, we'll
-+	 * generate anonymous memory directly without actually filling the
-+	 * hole. For the MAP_PRIVATE case the robustness check only happens in
-+	 * the pagetable (to verify it's still none) and not in the page cache.
-+	 */
-+	if (vma_is_cow_mapping(state->vma))
-+		ops = &anon_uffd_ops;
-+
- 	if (!ops) {
- 		VM_WARN_ONCE(1, "UFFDIO_COPY for unsupported VMA");
- 		return -EOPNOTSUPP;
-@@ -601,32 +613,6 @@ err_folio_put:
- 	return ret;
- }
- 
--static int mfill_atomic_pte_copy(struct mfill_state *state)
--{
--	const struct vm_uffd_ops *ops = vma_uffd_ops(state->vma);
--
--	/*
--	 * The normal page fault path for a MAP_PRIVATE mapping in a
--	 * file-backed VMA will invoke the fault, fill the hole in the file and
--	 * COW it right away. The result generates plain anonymous memory.
--	 * So when we are asked to fill a hole in a MAP_PRIVATE mapping, we'll
--	 * generate anonymous memory directly without actually filling the
--	 * hole. For the MAP_PRIVATE case the robustness check only happens in
--	 * the pagetable (to verify it's still none) and not in the page cache.
--	 */
--	if (!(state->vma->vm_flags & VM_SHARED))
--		ops = &anon_uffd_ops;
--
--	return __mfill_atomic_pte(state, ops);
--}
--
--static int mfill_atomic_pte_zeroed_folio(struct mfill_state *state)
--{
--	const struct vm_uffd_ops *ops = vma_uffd_ops(state->vma);
--
--	return __mfill_atomic_pte(state, ops);
--}
--
- static int mfill_atomic_pte_zeropage(struct mfill_state *state)
- {
- 	struct vm_area_struct *dst_vma = state->vma;
-@@ -638,7 +624,7 @@ static int mfill_atomic_pte_zeropage(str
- 
- 	if (mm_forbids_zeropage(dst_vma->vm_mm) ||
- 	    (dst_vma->vm_flags & VM_SHARED))
--		return mfill_atomic_pte_zeroed_folio(state);
-+		return mfill_atomic_pte_folio(state);
- 
- 	_dst_pte = pte_mkspecial(pfn_pte(zero_pfn(dst_addr),
- 					 dst_vma->vm_page_prot));
-@@ -931,7 +917,7 @@ static __always_inline ssize_t mfill_ato
- 	if (uffd_flags_mode_is(flags, MFILL_ATOMIC_POISON))
- 		return mfill_atomic_pte_poison(state);
- 	if (uffd_flags_mode_is(flags, MFILL_ATOMIC_COPY))
--		return mfill_atomic_pte_copy(state);
-+		return mfill_atomic_pte_folio(state);
- 	if (uffd_flags_mode_is(flags, MFILL_ATOMIC_ZEROPAGE))
- 		return mfill_atomic_pte_zeropage(state);
- 
+ 		dst_pmdval = pmdp_get_lockless(dst_pmd);
+ 		/*
+-		 * If the dst_pmd is mapped as THP don't override it and just
+-		 * be strict. If dst_pmd changes into TPH after this check, the
+-		 * move_pages_huge_pmd() will detect the change and retry
+-		 * while move_pages_pte() will detect the change and fail.
++		 * If the dst_pmd is a huge leaf, present or not, don't
++		 * override it and just be strict. If dst_pmd changes into a
++		 * leaf after this check, move_pages_huge_pmd() will detect the
++		 * change and retry while move_pages_ptes() will fail to map
++		 * the PTE table and the next iteration will see the leaf.
+ 		 */
+-		if (unlikely(pmd_trans_huge(dst_pmdval))) {
++		if (unlikely(pmd_is_huge(dst_pmdval))) {
+ 			err = -EEXIST;
+ 			break;
+ 		}
 _
 
 Patches currently in -mm which might be from tz2294@columbia.edu are
