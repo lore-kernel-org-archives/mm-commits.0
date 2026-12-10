@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942471;
-	b=hjXzxgeCo/mvb3whaiJ5M6aejZw6V4CBMDX57XD5A+IjG2TlHo6LFKFGX8WYc1J/G056
-	 yWNELKNV1xhubQr/DiZ8xHomMzsGyD6n67ujU/ERF+Xkl5Djy/tGFL4ioAQ03p8g9W47t
-	 LaPBGtNvBWiEJsGqvwDS7q3UM53/5tF5U57MDkbFt8bgl1Pyrjsg+g8++n+1ATb8dV+xn
-	 pHlCafKds/jJFhEaeewrzDJ12UeSVnxXQp2p4c/FO5evpHUi1MXn6ukLunENnJFBjR5wj
-	 qf0fAJBDtF1A/5C0fcAXaoyTlscxsnYstJRN0oRPr7J6aSIP6d142Kw19nsRKNiVioQ==
+	t=1796942472;
+	b=vHYxxhRnoyCH4KyJfk4JJwISo1LXMZy5Cw7w8oAlWLiO+ct1ZZyeJ1/scHUsMVfmmkwD
+	 KUXP0hyVAgSCw0aBZJnG6QBV0tbLQatzN5Rf9wIIIUr4TgGY2zmvCNulwH4eut8OoBXuF
+	 D7a5lqBJstAUCmUuyeH9DgQWMm+EnpuNGnZ/g9axEzs7YMYxg1zeeaWijEJtj8t6iTNZu
+	 jIQaJbG5qoLCIT5kwTpWgZbf/ZrmuXESWF6NSCMUw2V5Nb9vkVUgaX5YeagWK0WBtq53K
+	 vGtHrIocoPxpNdVNWh88BFGv+AXasIOMoaRplJ3JtJkJsEdHf30eAaOMaE5+aP7iEyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942472;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Bz+m0xQlQrVpr2V/x6+QMcbcyPTA/GZdjLrhie7QoL8=;
-	b=Kw4XC39ENhCIqL/gndkN8NWGfjTavfeYv3cKMTJ9cL4vqWW6b11BXd33rc3mUPOr5JvI
-	 iR7gb5EMquLQdVjf7kTxYSRJQutodejl6KSXlHH1wLQpWURUSsPv+R17sOoXI1p4lVSEn
-	 T/HfNpILTgpl+MLhfiNWfsOqrOqa+9xuNNgJYyJjm+oAmWJcY6MaLNBmY13TZAiAxFBXW
-	 FCOdWvc83b1Q0RGzOLu3BzMX6jqXB+229XCtB4eoRfo055j3fAy5ZFT7A+1fJyNh6iWz6
-	 fRcRixIlN1m9WgX/NX4LB162fF39BBqagy1oTsDRLfFQhYVyDzu8+0OCwLH0rLMk5Rg==
+	bh=dXMUFmvwC26vEfWS1TM4DieY4x1wDqYJiWRCy0ljxjM=;
+	b=0JUS+iFoz3VeUxciimM+ki170sPtDmSFdjEMHAOlCMWHclG9kI5Alt8JJZQqm3uzrDVG
+	 S9aZ1e5fgTUayBvVts1Sf45BEqbQbd2Qys+p8Il+GvsyCSA5hMQ2SmP3MCdIIJlHHD6Kq
+	 yxsvwuFBKaihEZhO62JoNQX4PK+U+sfS6muKU7KW6ujYrs46YqK7jMgH5MKizWDI9i2yo
+	 YchFajdZVlE/1AQ3QC2TrHc5BLHKqnRWuKPNd4E0Osda0+CBLhhAgBvcHgUF9nc5wkfyJ
+	 XceQ7VpbFMlMnjEJIBmChD5wgS2efvt5y4xgUJ0tuemr+J5+UH23YJd+0uSI/zTig4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2okM9m8W;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KRJinZn6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24DBB606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B12606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2okM9m8W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E94771F0092B;
-	Thu, 10 Dec 2026 22:41:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=KRJinZn6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207FC1F0092B;
+	Thu, 10 Dec 2026 22:41:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942471;
-	bh=Bz+m0xQlQrVpr2V/x6+QMcbcyPTA/GZdjLrhie7QoL8=;
+	d=linux-foundation.org; s=korg; t=1796942472;
+	bh=dXMUFmvwC26vEfWS1TM4DieY4x1wDqYJiWRCy0ljxjM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2okM9m8Wouf7nsajeJdFV6YRRZGF16hQ3Umm4PLJMU0SBA6RegJA/s47l/eQn7fSK
-	 sULz6UWt4gGQUbH3IXgf++u2YfWPYOjNPsDE3tTVM1ZLI3qJ1yB18B3wLZZfaPxcZK
-	 kHDVQE+S41yu54TeDMA5n4zD7Qa3+gmYXPKQSXig=
-Date: Thu, 10 Dec 2026 14:41:10 -0800
+	b=KRJinZn6LgM+vLUeJKqEqmxjbyfWRorPvLhFII+mffLlvmRFUb4YCSmFFe0kcQn1T
+	 RHSIc0Ap88Wt2XUex7CxZJJBz32qjuY9nYOf+n7Uu9jrTtgBFV1Z/y1LEAA1xzFIfx
+	 c8phvK6iSE7h6lietfo9UMwBvda/g8KiB38BTlwE=
+Date: Thu, 10 Dec 2026 14:41:11 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
 	surenb@google.com,smostafa@google.com,skhan@linuxfoundation.org,
 	rppt@kernel.org,rdunlap@infradead.org,praan@google.com,mhocko@suse.com,
@@ -46,10 +46,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
 	brendan.jackman@linux.dev,baolu.lu@linux.intel.com,songmuchun@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261119065812.89959-4-songmuchun@bytedance.com>
-References: <20261119065812.89959-4-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-page_ext-always-use-vmalloc-for-section-page-extensions.patch removed from -mm tree
-Message-Id: <20261210224110.E94771F0092B@smtp.kernel.org>
+In-Reply-To: <20261119065812.89959-5-songmuchun@bytedance.com>
+References: <20261119065812.89959-5-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-page_ext-use-common-allocation-and-initialization-entry-points.patch removed from -mm tree
+Message-Id: <20261210224112.207FC1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,29 +61,35 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/page_ext: always use vmalloc for section page extensions
+     Subject: mm/page_ext: use common allocation and initialization entry points
 has been removed from the -mm tree.  Its filename was
-     mm-page_ext-always-use-vmalloc-for-section-page-extensions.patch
+     mm-page_ext-use-common-allocation-and-initialization-entry-points.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/page_ext: always use vmalloc for section page extensions
-Date: Thu, 19 Nov 2026 14:58:08 +0800
+Subject: mm/page_ext: use common allocation and initialization entry points
+Date: Thu, 19 Nov 2026 14:58:09 +0800
 
-SPARSEMEM currently tries to allocate each section's page extensions
-from the buddy allocator before falling back to vmalloc.  Boot-time
-section allocation happens after vmalloc is available, and memory
-hotplug allocations do not require physically contiguous backing.
+FLATMEM uses separate page_ext_init_flatmem() and
+page_ext_init_flatmem_late() entry points, while SPARSEMEM performs its
+work through page_ext_init().  This exposes the memory model in the
+generic boot sequence and obscures the allocation and client
+initialization phases.
 
-Use vzalloc_node() directly and remove the buddy-specific allocation,
-free, and kmemleak bookkeeping.  This leaves one runtime backing type
-and lets a later change add memblock as the distinct boot-time path
-to simplify the code.
+Rename the early entry point to page_ext_alloc() and use
+page_ext_init() for client callbacks in both memory models.  SPARSEMEM
+keeps its existing late allocation behavior for now; its
+page_ext_alloc() remains an empty configuration stub.
 
-Link: https://patch.msgid.link/20261119065812.89959-4-songmuchun@bytedance.com
+This also moves FLATMEM client callbacks from immediately after
+kmem_cache_init() to after vmalloc_init().  The callbacks still run
+after the buddy and slab allocators are available, as required by
+page_owner.
+
+Link: https://patch.msgid.link/20261119065812.89959-5-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
@@ -110,50 +116,101 @@ Cc: Jonathan Corbet <corbet@lwn.net>
 Cc: Shuah Khan <skhan@linuxfoundation.org>
 Cc: Randy Dunlap <rdunlap@infradead.org>
 
- mm/page_ext.c |   21 +++------------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
+ include/linux/page_ext.h |   20 +++++---------------
+ mm/mm_init.c             |    7 +------
+ mm/page_ext.c            |    5 ++---
+ 3 files changed, 8 insertions(+), 24 deletions(-)
 
---- a/mm/page_ext.c~mm-page_ext-always-use-vmalloc-for-section-page-extensions
-+++ a/mm/page_ext.c
-@@ -290,15 +290,9 @@ static struct page_ext *lookup_page_ext(
- 
- static void *__meminit alloc_page_ext(size_t size, int nid)
- {
--	gfp_t flags = GFP_KERNEL | __GFP_ZERO | __GFP_NOWARN;
--	void *addr = NULL;
--
--	addr = alloc_pages_exact_nid(nid, size, flags);
--	if (addr)
--		kmemleak_alloc(addr, size, 1, flags);
--	else
--		addr = vzalloc_node(size, nid);
-+	void *addr;
- 
-+	addr = vzalloc_node(size, nid);
- 	if (addr)
- 		memmap_pages_add(DIV_ROUND_UP(size, PAGE_SIZE));
- 
-@@ -344,19 +338,10 @@ static int __meminit init_section_page_e
- static void free_page_ext(void *addr)
- {
- 	size_t table_size;
--	struct page *page;
- 
- 	table_size = page_ext_size * PAGES_PER_SECTION;
- 	memmap_pages_add(-1L * (DIV_ROUND_UP(table_size, PAGE_SIZE)));
--
--	if (is_vmalloc_addr(addr)) {
--		vfree(addr);
--	} else {
--		page = virt_to_page(addr);
--		BUG_ON(PageReserved(page));
--		kmemleak_free(addr);
--		free_pages_exact(addr, table_size);
--	}
-+	vfree(addr);
+--- a/include/linux/page_ext.h~mm-page_ext-use-common-allocation-and-initialization-entry-points
++++ a/include/linux/page_ext.h
+@@ -62,13 +62,10 @@ static inline bool early_page_ext_enable
  }
  
- static void __free_page_ext(unsigned long pfn)
+ #ifdef CONFIG_SPARSEMEM
+-static inline void page_ext_init_flatmem(void)
+-{
+-}
+-extern void page_ext_init(void);
+-static inline void page_ext_init_flatmem_late(void)
++static inline void page_ext_alloc(void)
+ {
+ }
++void page_ext_init(void);
+ 
+ static inline bool page_ext_iter_next_fast_possible(unsigned long next_pfn)
+ {
+@@ -79,11 +76,8 @@ static inline bool page_ext_iter_next_fa
+ 	return next_pfn % PAGES_PER_SECTION;
+ }
+ #else
+-extern void page_ext_init_flatmem(void);
+-extern void page_ext_init_flatmem_late(void);
+-static inline void page_ext_init(void)
+-{
+-}
++void page_ext_alloc(void);
++void page_ext_init(void);
+ 
+ static inline bool page_ext_iter_next_fast_possible(unsigned long next_pfn)
+ {
+@@ -205,11 +199,7 @@ static inline void page_ext_init(void)
+ {
+ }
+ 
+-static inline void page_ext_init_flatmem_late(void)
+-{
+-}
+-
+-static inline void page_ext_init_flatmem(void)
++static inline void page_ext_alloc(void)
+ {
+ }
+ 
+--- a/mm/mm_init.c~mm-page_ext-use-common-allocation-and-initialization-entry-points
++++ a/mm/mm_init.c
+@@ -2648,7 +2648,7 @@ void __init mm_core_init(void)
+ 	 * page_ext requires contiguous pages,
+ 	 * bigger than MAX_PAGE_ORDER unless SPARSEMEM.
+ 	 */
+-	page_ext_init_flatmem();
++	page_ext_alloc();
+ 	mem_debugging_and_hardening_init();
+ 	kfence_alloc_pool_and_metadata();
+ 	report_meminit();
+@@ -2664,11 +2664,6 @@ void __init mm_core_init(void)
+ 	memblock_free_all();
+ 	mem_init();
+ 	kmem_cache_init();
+-	/*
+-	 * page_owner must be initialized after buddy is ready, and also after
+-	 * slab is ready so that stack_depot_init() works properly
+-	 */
+-	page_ext_init_flatmem_late();
+ 	kmemleak_init();
+ 	ptlock_cache_init();
+ 	pgtable_cache_init();
+--- a/mm/page_ext.c~mm-page_ext-use-common-allocation-and-initialization-entry-points
++++ a/mm/page_ext.c
+@@ -185,7 +185,7 @@ static inline struct page_ext *get_entry
+ }
+ 
+ #ifndef CONFIG_SPARSEMEM
+-void __init page_ext_init_flatmem_late(void)
++void __init page_ext_init(void)
+ {
+ 	invoke_init_callbacks();
+ }
+@@ -243,9 +243,8 @@ static int __init alloc_node_page_ext(in
+ 	return 0;
+ }
+ 
+-void __init page_ext_init_flatmem(void)
++void __init page_ext_alloc(void)
+ {
+-
+ 	int nid, fail;
+ 
+ 	if (!invoke_need_callbacks())
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
