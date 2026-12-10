@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942499;
-	b=QIxj4ATNvqZ32rFAe7WuctTS08Lgp6TqDTK6FczN96tDIBmEBL7YLgyd6fGjAUDW393V
-	 +tFBEZlqOiFRbgWpb8u5I0oqDJgHHifY5A9k2KC/Qx37u+FqEUsCzemtgGK3GT0SmWCuF
-	 p9+iah5w/HmQ9ljI3Ds4TxLuXVJqPWmvUVJaAxl0LncRcFhKKWwsOnl8DXtX8qyDlYJlV
-	 sTl+ea8RONvmaksMr32QKmmj/Y4j6k8xhvVg7DmpxcDxe1aBaWpHniHtaEW6+66YkNP5o
-	 1RuKLVUIOfuI5Q0sz0PGKTSxM4z67Kf8F+2vGXXisfljUesAG7aHRTAbkpP/MHuyGtA==
+	t=1796942500;
+	b=P32NXGp2cmPp12N8uvO3KH4XZX9I7PeNJFvC42N0tYNXQBdMjX7vk2iOpbhAU+zUbS4K
+	 HRZjWFrWea5W+qVO+Ab4Ty4EwG2hd02ZWbESihRp6OPR55zPbxVEeC/5zIsCKOEtnDG07
+	 G5AC6XH9Spla6mrV9PZpIjqjvg1j631wBQr7iTYYR66WMgEsINyud412hlWe34t85rLH9
+	 j8mshyonsUiuUTFdZMrniDsm8gFShE5W5oBVQgW4qW7bpOAFQn8tUIqc1CrhC8Y0cpd00
+	 tEjSMtZQQoHZY2e3OGrp9j2RjlO1cnhyiCdBFMyPgVYUFDXPTUFg+TAcocgiZU+1Q2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942500;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=gEsCPXNzKVMBDTnzmf6BaiHcBIUkg3F849Ezg+utCqg=;
-	b=RFREq2VXLtytH6QDDwH0YYODSFAYKXDr16uEC0k29oRYcq8yUtvZ0Xwmdk9hEfCgK/7l
-	 fKHXdLJ06hdtSTQGgZ3aGFEv+jQmfwn7ZbRNshKbC5qjrF7Hk3Kc3q2yzn+gcLGBC7ZFz
-	 EL1D8drpOIrpSgTxFDdehY5t/4X1X2VZHE4TBm5LzXDw4ydvBj7O8+hLwXzEifoTIxFaq
-	 Uv3QDobAtS1knyc8upbLooJLIOkcA4zJF13hyU9yjkJqT2AzW5j2PQmBrOaUsymBFOjIm
-	 Nytn0Slp+IX3zB4tkbnJg6kpRxh+NFNelCvFlHwtf8lLkadIBfYPCSIFpd7MFD4bboA==
+	bh=bRxPvO+7olAxl4zob3/5yNKWlisZ0tEBTyJUrINyGY0=;
+	b=0W9j6b/aN8apabclTgnfwYN/ib5FPolpStxGLPh7NT1f/mFTOaDCaUfOEjPrhT1BmwGX
+	 HUHtNxYZ4Ot3mH9wzioQrsP3W/MdB97tsSgdo2mZdHv1yJYPZr1ge/r9w5Rvoeg8LuimQ
+	 gaj02AakJ9comN2uIzzgWfYk+0rtU+Q1fuWanYfpliuB49yj1FtwV+cfZp1DoodhKTSKt
+	 oglqml7vs4NPNG0kDsUFbsRi+kQDFqNsMEDJE5OPHtEk/BgdjHkOJ/GF8Ok8FiYr5ZY7+
+	 h1HHuVGwCuCDgI6KgVQdH0jkU6KTRc7naqa2fL+xs24PwgDGZ71yc9wonOP+xpSBz1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oAJJKkq8;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ukyr8oHT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57505606A325
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8424E606A325
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oAJJKkq8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F51D1F0092B;
-	Thu, 10 Dec 2026 22:41:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ukyr8oHT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6441F0092B;
+	Thu, 10 Dec 2026 22:41:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942499;
-	bh=gEsCPXNzKVMBDTnzmf6BaiHcBIUkg3F849Ezg+utCqg=;
+	d=linux-foundation.org; s=korg; t=1796942500;
+	bh=bRxPvO+7olAxl4zob3/5yNKWlisZ0tEBTyJUrINyGY0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=oAJJKkq8gDsyK369QHv/bCVqJ1m+oqZyEiSqweS9WWKsSnBdto0VDUSg5Fw5n/ShW
-	 le4uZGf/TNMdLf2XilG0KC2USZGsVsousbClS3lL3xkub2mvSjGt+e9dosHK7qwNKA
-	 E3ExhzWY6shkrMGgmHB8JuGBuaQVE4/w/cLIRC5I=
-Date: Thu, 10 Dec 2026 14:41:38 -0800
+	b=ukyr8oHTr7niMwICX/LcNVN6k+99H2VyW4xnjQ2ZF3PxM9ehExspZOBjxCLXe+kZH
+	 8vYcHmAT1LUJ36qQft58WyNCxdnmZD1s1hAvfWgysDlcj/F5lKLSacCldR9EKzlWPp
+	 NXy9nb3vKoZMPzy3DsmO+bCBogAdT8r9uqaRdkgA=
+Date: Thu, 10 Dec 2026 14:41:39 -0800
 To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
 	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-21-sj@kernel.org>
-References: <20261124153636.91854-21-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-api-introduce-user_report-report-type.patch removed from -mm tree
-Message-Id: <20261210224139.1F51D1F0092B@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-22-sj@kernel.org>
+References: <20261124153636.91854-22-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-sysfs-add-user_report-support-for-report-type-input.patch removed from -mm tree
+Message-Id: <20261210224140.4D6441F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,47 +55,45 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/api: introduce user_report report type
+     Subject: mm/damon/sysfs: add user_report support for report type input
 has been removed from the -mm tree.  Its filename was
-     mm-damon-api-introduce-user_report-report-type.patch
+     mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/api: introduce user_report report type
-Date: Tue, 24 Nov 2026 07:36:26 -0800
+Subject: mm/damon/sysfs: add user_report support for report type input
+Date: Tue, 24 Nov 2026 07:36:27 -0800
 
-Users could know some data attribute information and willing to provide
-that to DAMON.  Introduce a new damon_report_type,
-DAMON_REPORT_TYPE_USER_REPORT, for such user-provided reports.
+Extend the mapping list for data attribute report types and user
+keywords, for the USER_REPORT report type.  Use "user_report" as the
+matching user keyword.
 
-Link: https://patch.msgid.link/20261124153636.91854-21-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-22-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
 
- include/linux/damon.h |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ mm/damon/sysfs.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/include/linux/damon.h~mm-damon-api-introduce-user_report-report-type
-+++ a/include/linux/damon.h
-@@ -759,9 +759,11 @@ struct damon_intervals_goal {
+--- a/mm/damon/sysfs.c~mm-damon-sysfs-add-user_report-support-for-report-type-input
++++ a/mm/damon/sysfs.c
+@@ -1187,6 +1187,10 @@ struct damon_sysfs_report_type_name {
  
- /**
-  * enum damon_report_type - Type of &struct damon_report.
-+ *
-+ * @DAMON_REPORT_TYPE_USER_REPORT:	User-generated report.
-  */
- enum damon_report_type {
--	NR_DAMON_REPORT_TYPES,
-+	DAMON_REPORT_TYPE_USER_REPORT,
+ static const struct damon_sysfs_report_type_name
+ damon_sysfs_report_type_names[] = {
++	{
++		.type = DAMON_REPORT_TYPE_USER_REPORT,
++		.name = "user_report",
++	},
  };
  
- /**
+ static ssize_t filter_report_type_show(struct kobject *kobj,
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
