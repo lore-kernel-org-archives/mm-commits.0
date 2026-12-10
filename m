@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942420;
-	b=lYA0p47QNLB9bYCb33JpzFbiTyQpGBQQiTnySBUYJBjp+ARCo2mr9XLCwJOBpZoakFTC
-	 /BLjsx25RvpxfsoQD6tH41RT+FTx1OnRS0mgv55TE01ID0ZwyTnHGkABZqe4m1q/l1XD4
-	 p2zk3whLNS/wFKlwIJJyp++fjA4WIcCnW9hCHZdW/qZT+iQdJ4U6f97ICrlnxNoEewLhp
-	 RsuhoaI6i4Lc0b684OVlm7KQ8G/K7BFetsCAmqoE4GIwRfzin55zw0e8JAEuK055sm5v+
-	 ibZPMrkm5ZuQ72F+P8NiU8Tc2G5WB0o1C8gWjJzHd2rlZDJiDCzwaczb0JOWmrdA+cg==
+	t=1796942416;
+	b=UINsPOCzz0CIWQGxnTmKE5ANrJkfNssj6tT5fbdcJqNoZyDVP9NTTtA23k/pCm4/d/ep
+	 eaocSWog6Z1URC7xO3oPTqa5yZveYFDvgu5iNoQh+9F/YcCWN2hOL1Zg7+6TS4MSuB6yE
+	 Y8Z/h3zBgzfFecH1na/vYM4fDjWgoI4C6svzJNV40kK2/AeqWvnBYFE1TpaHNfx1lJkhn
+	 Mb3unxNHKqqzG96DcIpM0tmpxooPm4fMMz5BNEZQKgJAsTPJ4MjeTDDMJdH/qIYULq4NG
+	 cK/osBuL7TkARKh6CjLeMniSpDPYo1HRpesd1ieNuwsVMPbDYbjmHW0TrKmwS+KhyDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942416;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=4LHsVAmGnWvZlEvLo7ap4cf+wxQYcpvELP3iRTpoUuw=;
-	b=gZPd9hnAphGEEqw2e4vpRVf4yfBnwGadDRO/A0W7JDFjoptdaB+ykQ0XytTU9n6lj3t+
-	 pjSaG0yTKHDCg2BmMdDs6GAmJpRtTsYTXbAlfQtN+1sdG3qbfeLCHkiVBvcOzS4jYJ6SW
-	 QwZMlqA4jjDKLU0hC13GrYrgsgc2VAQICqfwBYgWdX9iEp8ybUR3ot68oSCIVIGa8fWWu
-	 5f3a4n0hXUGYSXmIQOEwFh7YeKLixrJUW+Z/XNW+PzVo1IseHw5rZyE3au0KXpXo9Rz+v
-	 XYW6M+9PSBJIQfThOsy91Qgz3GseWkqyQo0jTDYK9JeuZxeN7FeFJPGWINmzZyHoPdg==
+	bh=Y0fpS1Oxuz7bHk+kdOQaAUw4aaFoeh1yjPAImhU28L4=;
+	b=123zHA3q1SS5gv02x0qr+cqk5XzRl+a6xlGqXRhz88K9bg0O6/OfTy/6rmZcX5b9x0AH
+	 L2y8inDEaALkw9u54XKKF4f2CCCXMlyastc1GONrsjDRRC/TmE7jpbQL6wuXd62q8WW2S
+	 rT0IE/uUxVlESaQgdQVSzxJ3CbTRLlbK7MpZVLtLd0LhXSfcZQRfu9jsTv1a9dhgmYOMu
+	 MwzdToa8vusqp+RH8sVde4bf5POcS/DRDD2Hub2LAZ8r9skC3nbY90qz2O2OL4jGV9lhN
+	 k+PlhJg4oM4WOqoLYJAv4WST5OFdVqELx+FAwPkMkbk2165EahCP/WLcju4IR1NPIvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=t1u4B2Jk;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=R3sNjoE8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978A9606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E61FA606A31A;
+	Thu, 10 Dec 2026 22:40:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=t1u4B2Jk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61F4A1F0092B;
-	Thu, 10 Dec 2026 22:40:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=R3sNjoE8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF54A1F00A04;
+	Thu, 10 Dec 2026 22:40:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942420;
-	bh=4LHsVAmGnWvZlEvLo7ap4cf+wxQYcpvELP3iRTpoUuw=;
+	d=linux-foundation.org; s=korg; t=1796942415;
+	bh=Y0fpS1Oxuz7bHk+kdOQaAUw4aaFoeh1yjPAImhU28L4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=t1u4B2Jkm8pt1mP4c7r8wKestUA7GCMk9JdELgOSAvbMy1Y9gLWiZ+bJosphkgWsp
-	 LguIjZ4Ii1yx1umVa1OA8a4EIJv0CzSZNM2FpnoQeEOBLHHv6IsnSDShAsBfrco4dF
-	 uDTmsSb6u2bA4fNYgmuYk04KoPHDWgGCYWKgRixg=
-Date: Thu, 10 Dec 2026 14:40:19 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	rppt@kernel.org,qi.zheng@linux.dev,osalvador@suse.de,osalvador@kernel.org,
-	mhocko@suse.com,ljs@kernel.org,lizhe.67@bytedance.com,liam@infradead.org,
-	lance.yang@linux.dev,jthoughton@google.com,david@kernel.org,
-	balbirs@nvidia.com,apopple@nvidia.com,songmuchun@bytedance.com,
-	akpm@linux-foundation.org
+	b=R3sNjoE8gQ5lcKuOOb7vzNgXp46X5pbqFn7d67OacEw65+GlXA8yGs35V6PwQPT9U
+	 OlXSrZqae85T0SOhbkaBFm6yq30yGlTgjSWkbi1rHT4o6M2h61GtNRTzMz/Um3lfsv
+	 WoBPlJBt1h8zK3k6hxKB8RSNIQ00wXfZUzPy437s=
+Date: Thu, 10 Dec 2026 14:40:15 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
+	muchun.song@linux.dev,fvdl@google.com,david@kernel.org,azpijr@gmail.com,
+	zhengqi.arch@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261120100856.16929-4-songmuchun@bytedance.com>
-References: <20261120100856.16929-4-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-mm_init-simplify-zone-device-page-initialization.patch removed from -mm tree
-Message-Id: <20261210224020.61F4A1F0092B@smtp.kernel.org>
+In-Reply-To: <20261122065527.33123-1-qi.zheng@linux.dev>
+References: <20261122065527.33123-1-qi.zheng@linux.dev>
+Subject: [merged mm-stable] mm-hugetlb-allocate-larger-early-cma-pages-first.patch removed from -mm tree
+Message-Id: <20261210224015.AF54A1F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,199 +56,111 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mm_init: simplify zone device page initialization
+     Subject: mm: hugetlb: allocate larger early CMA pages first
 has been removed from the -mm tree.  Its filename was
-     mm-mm_init-simplify-zone-device-page-initialization.patch
+     mm-hugetlb-allocate-larger-early-cma-pages-first.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/mm_init: simplify zone device page initialization
-Date: Fri, 20 Nov 2026 18:08:48 +0800
+From: Qi Zheng <zhengqi.arch@bytedance.com>
+Subject: mm: hugetlb: allocate larger early CMA pages first
+Date: Sun, 22 Nov 2026 14:55:26 +0800
 
-memmap_init_zone_device() currently seeds its reusable head and tail
-templates by fully initializing the first real struct page and copying
-it back into a stack object. This keeps the first page outside the
-common loops and leaves __init_zone_device_page() only for template
-construction.
+With hugetlb_cma_only=1, early HugeTLB CMA allocations follow hstate
+registration order, which can depend on the order of hugepagesz= and
+default_hugepagesz= parameters.  cma_reserve_early() advances early_pfn by
+the requested size without aligning the start of each allocation.
 
-Build both templates directly from the PFN-independent state. Add the
-head-specific pgmap and refcount state to the head template and the
-compound metadata to the tail template, then initialize every page
-through zone_device_page_init_from_template().
+On arm64 with 4 KiB base pages, 32 MiB and 1 GiB pages share a CMA pool
+aligned to 1 GiB.  In a 2 GiB CMA range starting at 4 GiB, allocating a 32
+MiB page followed by a 1 GiB page places the latter at 4 GiB + 32 MiB,
+violating its required 1 GiB physical alignment.
 
-This removes the special handling for the first head and tail pages
-without changing their final state.
+Simply rounding early_pfn up before the 1 GiB allocation would leave a 992
+MiB gap and advance the cursor to 6 GiB.  cma_activate_area() marks the
+entire prefix below early_pfn as allocated and only frees pageblocks after
+it.  The gap would remain reserved with its bitmap bits set, and releasing
+the two HugeTLB folios would not reclaim it, permanently losing 992 MiB of
+usable CMA capacity.  An alignment-only fix would therefore also need to
+track and reclaim such gaps.
 
-Link: https://patch.msgid.link/20261120100856.16929-4-songmuchun@bytedance.com
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+The same alignment issue can affect non-LPAR PowerPC64 hash MMU systems
+supporting 16 MiB and 16 GiB pages, with 64 KiB base pages and
+CONFIG_ARCH_FORCE_MAX_ORDER=7.  The 16 MiB size then has order 8 and is
+also gigantic, sharing the 16 GiB-aligned CMA pool.
+
+Allocate early CMA hstates in descending order.  Each range starts aligned
+to the largest supported size, so this preserves alignment for subsequent
+smaller allocations without creating gaps.
+
+Link: https://patch.msgid.link/20261122065527.33123-1-qi.zheng@linux.dev
+Fixes: d2d786714080 ("mm/hugetlb: enable bootmem allocation from CMA areas")
+Signed-off-by: Qi Zheng <zhengqi.arch@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Li Zhe <lizhe.67@bytedance.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Balbir Singh <balbirs@nvidia.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: James Houghton <jthoughton@google.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Frank van der Linden <fvdl@google.com>
+Cc: <stable@vger.kernel.org>
 
- mm/mm_init.c |   94 +++++++------------------------------------------
- 1 file changed, 14 insertions(+), 80 deletions(-)
+ mm/hugetlb.c |   29 ++++++++++++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
 
---- a/mm/mm_init.c~mm-mm_init-simplify-zone-device-page-initialization
-+++ a/mm/mm_init.c
-@@ -1036,48 +1036,6 @@ static void __init memmap_init(void)
+--- a/mm/hugetlb.c~mm-hugetlb-allocate-larger-early-cma-pages-first
++++ a/mm/hugetlb.c
+@@ -4669,8 +4669,25 @@ void __init hugetlb_bootmem_set_nodes(vo
+ 		node_set(nid, hugetlb_bootmem_nodes);
  }
  
- #ifdef CONFIG_ZONE_DEVICE
--static void __ref __init_zone_device_page(struct page *page, unsigned long pfn,
--					  unsigned long zone_idx, int nid,
--					  struct dev_pagemap *pgmap)
--{
--
--	__init_single_page(page, pfn, zone_idx, nid);
--
--	/*
--	 * Mark page reserved as it will need to wait for onlining
--	 * phase for it to be fully associated with a zone.
--	 *
--	 * We can use the non-atomic __set_bit operation for setting
--	 * the flag as we are still initializing the pages.
--	 */
--	__SetPageReserved(page);
--
--	/*
--	 * ZONE_DEVICE pages union ->lru with a ->pgmap back pointer
--	 * and zone_device_data.  It is a bug if a ZONE_DEVICE page is
--	 * ever freed or placed on a driver-private list.
--	 */
--	page_folio(page)->pgmap = pgmap;
--	page->zone_device_data = NULL;
--
--	/*
--	 * MEMORY_DEVICE_GENERIC pages regain a refcount of 1 in the free
--	 * path. The remaining ZONE_DEVICE types start from 0 here and raise
--	 * the count again when the allocator or driver hands the page out.
--	 */
--	switch (pgmap->type) {
--	case MEMORY_DEVICE_FS_DAX:
--	case MEMORY_DEVICE_PRIVATE:
--	case MEMORY_DEVICE_COHERENT:
--	case MEMORY_DEVICE_PCI_P2PDMA:
--		set_page_count(page, 0);
--		break;
--
--	case MEMORY_DEVICE_GENERIC:
--		break;
--	}
--}
--
- static void zone_device_page_init_from_template(struct page *page,
- 		unsigned long pfn, struct page *template)
++/* Return the largest early-CMA hstate below the given order. */
++static struct hstate *__init hugetlb_next_early_cma_hstate(unsigned int order)
++{
++	struct hstate *h, *next = NULL;
++
++	for_each_hstate(h) {
++		if (!hugetlb_early_cma(h) || huge_page_order(h) >= order)
++			continue;
++
++		if (!next || huge_page_order(h) > huge_page_order(next))
++			next = h;
++	}
++
++	return next;
++}
++
+ void __init hugetlb_bootmem_alloc(void)
  {
-@@ -1118,30 +1076,13 @@ static void __ref memmap_init_compound(s
- 	unsigned long pfn, end_pfn = head_pfn + nr_pages;
- 	unsigned int order = pgmap->vmemmap_shift;
- 	struct page template;
--	struct page *page;
++	unsigned int order;
+ 	struct hstate *h;
+ 	int i;
  
--	/*
--	 * We have to initialize the pages, including setting up page links.
--	 * prep_compound_page() does not take care of that, so instead we
--	 * open-code prep_compound_page() so we can take care of initializing
--	 * the pages in the same go.
--	 */
--	__SetPageHead(head);
-+	memmap_init_page(&template, zone_idx, nid);
-+	prep_compound_tail(&template, head, order);
+@@ -4684,9 +4701,19 @@ void __init hugetlb_bootmem_alloc(void)
+ 	for_each_hstate(h) {
+ 		h->next_nid_to_alloc = first_online_node;
  
--	/*
--	 * All tails of the same compound page share the state established by
--	 * prep_compound_tail(). Reuse one tail template for the whole range and
--	 * refresh only the PFN-dependent fields in that template before each copy.
--	 */
--	pfn = head_pfn + 1;
--	page = pfn_to_page(pfn);
--	__init_zone_device_page(page, pfn, zone_idx, nid, pgmap);
--	prep_compound_tail(page, head, order);
--	set_page_count(page, 0);
--	memcpy(&template, page, sizeof(*page));
--
--	/* Initialize the remaining tail pages from template. */
--	for (pfn = head_pfn + 2; pfn < end_pfn; pfn++)
-+	__SetPageHead(head);
-+	/* Initialize the tail pages from template. */
-+	for (pfn = head_pfn + 1; pfn < end_pfn; pfn++)
- 		zone_device_page_init_from_template(pfn_to_page(pfn), pfn,
- 						    &template);
- 	prep_compound_head(head, order);
-@@ -1175,27 +1116,20 @@ void __ref memmap_init_zone_device(struc
- 		nr_pages = end_pfn - start_pfn;
+-		if (hstate_is_gigantic(h))
++		if (hstate_is_gigantic(h) && !hugetlb_early_cma(h))
+ 			hugetlb_hstate_alloc_pages(h);
  	}
++
++	/*
++	 * CMA ranges are aligned to the largest supported size. Allocate larger
++	 * sizes first to keep the early reservation cursor aligned without gaps.
++	 */
++	order = MAX_FOLIO_ORDER + 1;
++	while ((h = hugetlb_next_early_cma_hstate(order))) {
++		hugetlb_hstate_alloc_pages(h);
++		order = huge_page_order(h);
++	}
+ }
  
--	if (!nr_pages)
--		return;
--
- 	VM_WARN_ON(!IS_ALIGNED(start_pfn | nr_pages, pfns_per_compound));
- 
-+	memmap_init_page(&template, zone_idx, nid);
-+	page_folio(&template)->pgmap = pgmap;
- 	/*
--	 * Seed the reusable head-page template from the first real struct
--	 * page. The normal page-init and refcount helpers must operate on
--	 * a real memmap entry rather than a stack object.
-+	 * MEMORY_DEVICE_GENERIC pages regain a refcount of one in the free
-+	 * path. The remaining ZONE_DEVICE types start from zero here and raise
-+	 * the count again when the allocator or driver hands the page out.
- 	 */
--	pfn = start_pfn;
--	page = pfn_to_page(pfn);
--	__init_zone_device_page(page, pfn, zone_idx, nid, pgmap);
--	memcpy(&template, page, sizeof(*page));
--	if (pfns_per_compound != 1)
--		memmap_init_compound(page, pfn, zone_idx, nid, pgmap,
--				     compound_nr_pages(pfn, pgmap));
--	pfn += pfns_per_compound;
-+	if (pgmap->type == MEMORY_DEVICE_GENERIC)
-+		atomic_set(&template._refcount, 1);
- 
--	/* Initialize the remaining head pages from template. */
--	for (; pfn < end_pfn; pfn += pfns_per_compound) {
-+	/* Initialize the head pages from template. */
-+	for (pfn = start_pfn; pfn < end_pfn; pfn += pfns_per_compound) {
- 		page = pfn_to_page(pfn);
- 
- 		zone_device_page_init_from_template(page, pfn, &template);
+ /*
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from zhengqi.arch@bytedance.com are
 
-mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
-mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
-mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
-mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
-mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
-mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
-mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
-mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
-xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
-mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
-mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
 
