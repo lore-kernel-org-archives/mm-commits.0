@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946185;
-	b=MXwkrACdRv6g92+BLH5jXb1eTuzVRattw5QIG1ac/sx62FD83eN3fsh4QVzC7n/pwsPM
-	 lDgQgU3sBm4JmmtbK5HKAaF7ROr/Jn8DIFCQUX+3oX1m4D7mF+bt1LQ54KpNQdW24eqCb
-	 wq5PNYjjjbZwliB7npUvYR9KuFtnm5qf6DfoHrbK2XiVcEB/mA15mtL0vh1PKfD6sCUqH
-	 KAxolrryre6jrLu7NfXrHooUcw6Gt3ddca+Tzbea1PnqfAKC9DeRrFHCruDgt3gJ9Wzd6
-	 BfpaYHkUAFYbqolPPqnCEf7saYEv6xTgwzwfWak9NO+JFCdMCsNMpoot7jN6bZ7i/gQ==
+	t=1796946187;
+	b=JDmwmd5Z6765PHFGE0C1FTF5ZGXrJsoMNTzP/a6K0h0WJ5O+zMhyuUJ5u5kxJvi8Bqgh
+	 ro+DXO1gtlNHWai6WvtjsbhW43r0qF4QHo5xpyYxzlHtQNZI5JX4Gvo/wIYsK9x4I+5hF
+	 t2jFUehpH9uDOeGCynqGOerdaFyv+TfmWDZ8jkYm3K3HPNHzkHTSj3T+/xaX8HUPxMhh6
+	 ftr38Cspo00D0mmb1iOEkuOWJ7l1IimqwEkN95FIpTED3XISDRP00Y/DqGWP/soIT9HWg
+	 puUZwCbOeMTh5Ww+H8DdckoTlyo8dJ903Z+5ZaKKLlIspEte875OS/81lozjVubH4hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946187;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=sN0TJbiCO+qjr1WoKyQZYkFsTnb1jNd3x0Kootjn/9I=;
-	b=SIG+aGjaU0wnhjbSZ2RJrahaet+toBlv9wN7ibZeiMkhZzzgq+QSZnbS6UYLE3Upp/P+
-	 tbOFekVYWyvw78zI5eVEpGfC5TPhC8Vi3lNR+fx4688pUSChHZQ5PfoZGkfmyCYWzNBUA
-	 kDNS4zkUfdpWA0VIy+FTI8oVNVHm16ifBPu/LD5vuLqV/P1qepRr3ocQXq19s0GYPznO7
-	 Ixm35BG+L4to4dly/7HoA/hjYKbFzUkdgjR92jWk3229gnwd9FkXJR0zdHURgUBxxqSFl
-	 3B+VIFp3jwx/oihdqzUchpHGU9ko6TVcZD5On4MCGv005qvOWyiWN/hi+vHdJXakXmw==
+	bh=j4jYBUCBQI5jcZLQ3QFhU1PVEM5f4H3tAoJLb8rSens=;
+	b=BAMnJ59fPIdYD+Nn3U7QL4nyqUjiBkVQWZg5YSXD+GpokvfDKwsHTn3MelSRBZ7yxBDU
+	 V8+oOy1bFqKY9rsR7qxhu7WUJipvZz1/eNe01+lm8+CBZSpkNBaxMgtEIyJJFzCZULW7Y
+	 63aNku5SFYtVzMUs8arajHj8nvTRoxSwzPFMU0eOzYsAEhXrMVSHQeEanPuZKNdgaW6Fw
+	 D04gM/aIZe77qLdrF9O+wPEYsntu+UKPFiCN8Ld0zQ933bxQtzpCNOrNvKYKxlmnIFIpj
+	 NI2Q420ookoCa3arekyIIibJ2lNZpHEAn1a8DSNkX43bd5Yxc9s6+kiApZpMXK6maTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GsJNDxvA;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s4vq9gwD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB65C606A31A;
-	Thu, 10 Dec 2026 23:43:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B6C606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GsJNDxvA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DC681F0092B;
-	Thu, 10 Dec 2026 23:43:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s4vq9gwD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E44E71F0092B;
+	Thu, 10 Dec 2026 23:43:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946185;
-	bh=sN0TJbiCO+qjr1WoKyQZYkFsTnb1jNd3x0Kootjn/9I=;
+	d=linux-foundation.org; s=korg; t=1796946187;
+	bh=j4jYBUCBQI5jcZLQ3QFhU1PVEM5f4H3tAoJLb8rSens=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=GsJNDxvAH23WP8wHb1tixV+ey0GPwTBPFG82we68zUxOWtOU2tB1vghX8+vEtspwM
-	 eNkAOJtEr4hkl8VY1OKGR+42FQS4BY1XNDurp0to69n6I4KMR5MxS8Nc3EiV0lfbrR
-	 yeLzgIYAX88SAv7xl7rnBiMEF0dL+IC2lor8ZCpA=
-Date: Thu, 10 Dec 2026 15:43:04 -0800
-To: mm-commits@vger.kernel.org,wangyang.guo@intel.com,
-	tim.c.chen@linux.intel.com,tianyou.li@intel.com,tglx@kernel.org,
-	stable@vger.kernel.org,dan.liang@intel.com,bp@alien8.de,
-	Vishal.Badole@amd.com,akpm@linux-foundation.org
+	b=s4vq9gwDF4v7xbTMkTAjEz6wTsg73A4p0zLlDxWa496Vuwa+a1qaCVlTvkQQw3rUS
+	 5/NjgRwFIA3Hyiu6+Y84sPwc3WL3cGuq7PuFz5xXxe0soSVmiz0JcnyRB/p4LLWh7c
+	 anMTBEiOAShZi3/hTCA6ck3OnHNBLXhkaUVjU6Uc=
+Date: Thu, 10 Dec 2026 15:43:06 -0800
+To: mm-commits@vger.kernel.org,wfelipe@google.com,ryan.roberts@arm.com,
+	rppt@kernel.org,mhiramat@kernel.org,leitao@debian.org,ekffu200098@gmail.com,
+	brauner@kernel.org,blum@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261114151403.1379591-1-Vishal.Badole@amd.com>
-References: <20261114151403.1379591-1-Vishal.Badole@amd.com>
-Subject: [merged mm-nonmm-stable] lib-group_cpus-snapshot-cluster-masks-to-keep-grouping-hotplug-invariant.patch removed from -mm tree
-Message-Id: <20261210234305.2DC681F0092B@smtp.kernel.org>
+In-Reply-To: <20261114115230.30345-3-blum@kernel.org>
+References: <20261114115230.30345-3-blum@kernel.org>
+Subject: [merged mm-nonmm-stable] init-use-strscpy-in-do_initcalls.patch removed from -mm tree
+Message-Id: <20261210234306.E44E71F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,316 +56,49 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: lib/group_cpus: snapshot cluster masks to keep grouping hotplug invariant
+     Subject: init: use strscpy() in do_initcalls()
 has been removed from the -mm tree.  Its filename was
-     lib-group_cpus-snapshot-cluster-masks-to-keep-grouping-hotplug-invariant.patch
+     init-use-strscpy-in-do_initcalls.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Vishal Badole <Vishal.Badole@amd.com>
-Subject: lib/group_cpus: snapshot cluster masks to keep grouping hotplug invariant
-Date: Sat, 14 Nov 2026 20:44:03 +0530
+From: Thorsten Blum <blum@kernel.org>
+Subject: init: use strscpy() in do_initcalls()
+Date: Sat, 14 Nov 2026 12:52:29 +0100
 
-group_cpus_evenly() builds the managed-IRQ affinity spread used by
-multi-queue devices such as NVMe.  That spread is meant to be a property
-of the static CPU topology: it walks cpu_present_mask and then
-cpu_possible_mask so every hardware queue owns a fixed set of CPUs,
-including CPUs that are offline at the time.  A driver depends on that
-partition staying stable across re-computation - the CPUs a queue is given
-at probe must still describe the same queue after the device is later
-reset and its affinity recomputed.
+Replace the deprecated strcpy() [1] with strscpy() to bound the copy to
+the allocated buffer size.
 
-On an AMD system that stability breaks across an s2idle cycle.  CPUs 3-11
-are offlined before suspend, leaving only CPUs 0-2 online.  s2idle itself
-does not offline secondary CPUs.  The NVMe controller uses the
-simple-suspend quirk, so resume fully re-initialises it and recomputes the
-affinity spread while CPUs 3-11 remain offline.  The system then hangs for
-roughly two minutes and stays sluggish afterwards, the controller only
-making progress through its command-timeout poll:
-
-  nvme nvme0: I/O tag 898 (3382) QID 9 timeout, completion polled
-  nvme nvme0: I/O tag 398 (618e) QID 11 timeout, completion polled
-
-QID 9 and QID 11 are the queues whose CPUs were offline when the spread
-was recomputed.  "completion polled" means the commands did finish in
-hardware, but their interrupts were never delivered to a CPU that was
-watching the queue, so nothing reaped them until the timeout fired.
-
-It happens because commit 89802ca36c96 ("lib/group_cpus: make group CPU
-cluster aware") derives the cluster groups from
-topology_cluster_cpumask(), which lists only the cluster siblings that are
-online when it is called.  The resulting partition therefore depends on
-the transient online mask rather than on the topology alone.  Recomputed
-on resume while CPUs 3-11 remain offline, it no longer matches the
-boot-time partition, and a queue is left with an affinity that does not
-cover the CPU it is meant to serve once that CPU comes back online.  The
-dependence is on the online mask, not on any AMD-specific behaviour, so
-the same stall is reproducible on Intel platforms as well.
-
-Fix this by snapshotting cluster and SMT masks together under
-cpus_read_trylock() when all present CPUs are online.  Latch the first
-capture attempt, permanently using CPU-order grouping if it fails, and
-propagate later allocation errors instead of switching algorithms.  This
-keeps successful spreads stable across CPU offline/online cycles for an
-unchanged group count, present/possible CPU sets and NUMA topology.
-
-Link: https://patch.msgid.link/20261114151403.1379591-1-Vishal.Badole@amd.com
-Fixes: 89802ca36c96 ("lib/group_cpus: make group CPU cluster aware")
-Signed-off-by: Vishal Badole <Vishal.Badole@amd.com>
+Link: https://patch.msgid.link/20261114115230.30345-3-blum@kernel.org
+Link: https://www.kernel.org/doc/html/latest/process/deprecated.html#strcpy [1]
+Signed-off-by: Thorsten Blum <blum@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Wangyang Guo <wangyang.guo@intel.com>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: Tianyou Li <tianyou.li@intel.com>
-Cc: Tim Chen <tim.c.chen@linux.intel.com>
-Cc: Dan Liang <dan.liang@intel.com>
-Cc: <stable@vger.kernel.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Breno Leitao <leitao@debian.org>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Sang-Heon Jeon <ekffu200098@gmail.com>
+Cc: Wilson Felipe Pereira <wfelipe@google.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Mike Rapoport <rppt@kernel.org>
 
- lib/group_cpus.c |  125 ++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 106 insertions(+), 19 deletions(-)
+ init/main.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/lib/group_cpus.c~lib-group_cpus-snapshot-cluster-masks-to-keep-grouping-hotplug-invariant
-+++ a/lib/group_cpus.c
-@@ -6,11 +6,14 @@
- #include <linux/kernel.h>
- #include <linux/slab.h>
- #include <linux/cpu.h>
-+#include <linux/mutex.h>
- #include <linux/sort.h>
- #include <linux/group_cpus.h>
+--- a/init/main.c~init-use-strscpy-in-do_initcalls
++++ a/init/main.c
+@@ -1506,7 +1506,7 @@ static void __init do_initcalls(void)
  
- #ifdef CONFIG_SMP
- 
-+static cpumask_var_t *sibling_snapshot;
-+
- static void grp_spread_init_one(struct cpumask *irqmsk, struct cpumask *nmsk,
- 				unsigned int cpus_per_grp)
- {
-@@ -29,7 +32,7 @@ static void grp_spread_init_one(struct c
- 		cpus_per_grp--;
- 
- 		/* If the cpu has siblings, use them first */
--		siblmsk = topology_sibling_cpumask(cpu);
-+		siblmsk = sibling_snapshot ? sibling_snapshot[cpu] : cpumask_of(cpu);
- 		for (sibl = -1; cpus_per_grp > 0; ) {
- 			sibl = cpumask_next(sibl, siblmsk);
- 			if (sibl >= nr_cpu_ids)
-@@ -286,6 +289,84 @@ static void assign_cpus_to_groups(unsign
+ 	for (level = 0; level < ARRAY_SIZE(initcall_levels) - 1; level++) {
+ 		/* Parser modifies command_line, restore it each time */
+-		strcpy(command_line, saved_command_line);
++		strscpy(command_line, saved_command_line, len);
+ 		do_initcall_level(level, command_line);
  	}
- }
- 
-+/*
-+ * Cluster and SMT sibling masks change when CPUs go offline. Snapshot both
-+ * on the first spread if every present CPU is online. Latch the attempt even
-+ * on failure, so later spreads cannot enable a different grouping algorithm.
-+ *
-+ * Without a snapshot, use CPU order without cluster or SMT preference.
-+ * Successful spreads remain stable for the same group count, present/possible
-+ * CPU sets and NUMA topology. The snapshot is not refreshed for CPU hot-add.
-+ */
-+static cpumask_var_t *cluster_snapshot;
-+static bool cluster_snapshot_initialized;
-+static DEFINE_MUTEX(cluster_snapshot_lock);
-+
-+static void capture_cluster_snapshot(void)
-+{
-+	cpumask_var_t *snapshot, *siblings;
-+	unsigned int cpu;
-+
-+	/* Pairs with the smp_store_release() below. */
-+	if (smp_load_acquire(&cluster_snapshot_initialized))
-+		return;
-+
-+	mutex_lock(&cluster_snapshot_lock);
-+	if (cluster_snapshot_initialized)
-+		goto out;
-+
-+	/* Only capture when all present CPUs are online. */
-+	if (!data_race(cpumask_equal(cpu_present_mask, cpu_online_mask)))
-+		goto done;
-+
-+	snapshot = kcalloc(nr_cpu_ids, sizeof(*snapshot), GFP_KERNEL);
-+	if (!snapshot)
-+		goto done;
-+	siblings = kcalloc(nr_cpu_ids, sizeof(*siblings), GFP_KERNEL);
-+	if (!siblings)
-+		goto free_snapshot;
-+
-+	for_each_possible_cpu(cpu)
-+		if (!zalloc_cpumask_var(&snapshot[cpu], GFP_KERNEL) ||
-+		    !zalloc_cpumask_var(&siblings[cpu], GFP_KERNEL))
-+			goto free_snapshot;
-+
-+	/* Trylock: a caller may hold a lock the hotplug writer needs. */
-+	if (!cpus_read_trylock())
-+		goto free_snapshot;
-+
-+	/* Recheck with CPU hotplug excluded before copying the masks. */
-+	if (!data_race(cpumask_equal(cpu_present_mask, cpu_online_mask))) {
-+		cpus_read_unlock();
-+		goto free_snapshot;
-+	}
-+
-+	for_each_possible_cpu(cpu) {
-+		cpumask_copy(snapshot[cpu], topology_cluster_cpumask(cpu));
-+		cpumask_copy(siblings[cpu], topology_sibling_cpumask(cpu));
-+	}
-+	cpus_read_unlock();
-+
-+	cluster_snapshot = snapshot;
-+	sibling_snapshot = siblings;
-+	goto done;
-+
-+free_snapshot:
-+	/* Unallocated entries are NULL, which free_cpumask_var() ignores. */
-+	for_each_possible_cpu(cpu) {
-+		free_cpumask_var(snapshot[cpu]);
-+		if (siblings)
-+			free_cpumask_var(siblings[cpu]);
-+	}
-+	kfree(snapshot);
-+	kfree(siblings);
-+done:
-+	/* Publish the capture outcome, including failure, before grouping. */
-+	smp_store_release(&cluster_snapshot_initialized, true);
-+out:
-+	mutex_unlock(&cluster_snapshot_lock);
-+}
-+
- static int alloc_cluster_groups(unsigned int ncpus,
- 				unsigned int ngroups,
- 				struct cpumask *node_cpumask,
-@@ -307,7 +388,7 @@ static int alloc_cluster_groups(unsigned
- 		if (cpu >= nr_cpu_ids)
- 			break;
- 
--		cluster_mask = topology_cluster_cpumask(cpu);
-+		cluster_mask = cluster_snapshot[cpu];
- 		if (!cpumask_weight(cluster_mask))
- 			goto no_cluster;
- 		/* Clean out CPUs on the same cluster. */
-@@ -322,7 +403,7 @@ static int alloc_cluster_groups(unsigned
- 	/* Allocate memory based on cluster number. */
- 	clusters = kzalloc_objs(*clusters, ncluster);
- 	if (!clusters)
--		goto no_cluster;
-+		return -ENOMEM;
- 	cluster_groups = kzalloc_objs(struct node_groups, ncluster);
- 	if (!cluster_groups)
- 		goto fail_cluster_groups;
-@@ -331,7 +412,7 @@ static int alloc_cluster_groups(unsigned
- 	cpumask_copy(msk, node_cpumask);
- 	for (n = 0; n < ncluster; n++) {
- 		cpu = cpumask_first(msk);
--		cluster_mask = topology_cluster_cpumask(cpu);
-+		cluster_mask = cluster_snapshot[cpu];
- 		nc = cpumask_weight_and(cluster_mask, node_cpumask);
- 		clusters[n] = cluster_mask;
- 		cluster_groups[n].id = n;
-@@ -347,6 +428,7 @@ static int alloc_cluster_groups(unsigned
- 
-  fail_cluster_groups:
- 	kfree(clusters);
-+	return -ENOMEM;
-  no_cluster:
- 	return 0;
- }
-@@ -354,9 +436,9 @@ static int alloc_cluster_groups(unsigned
- /*
-  * Try group CPUs evenly for cluster locality within a NUMA node.
-  *
-- * Return: true if success, false otherwise.
-+ * Return: cluster count on success, 0 if inapplicable, or -ENOMEM on failure.
-  */
--static bool __try_group_cluster_cpus(unsigned int ncpus,
-+static int __try_group_cluster_cpus(unsigned int ncpus,
- 				     unsigned int ngroups,
- 				     struct cpumask *node_cpumask,
- 				     struct cpumask *masks,
-@@ -365,18 +447,20 @@ static bool __try_group_cluster_cpus(uns
- {
- 	struct node_groups *cluster_groups;
- 	const struct cpumask **clusters;
--	unsigned int ncluster;
--	bool ret = false;
-+	int ncluster;
- 	cpumask_var_t nmsk;
- 	unsigned int i, nc;
- 
-+	if (!cluster_snapshot)
-+		return 0;
-+
- 	if (!zalloc_cpumask_var(&nmsk, GFP_KERNEL))
--		goto fail_nmsk_alloc;
-+		return -ENOMEM;
- 
- 	ncluster = alloc_cluster_groups(ncpus, ngroups, node_cpumask, nmsk,
- 					&clusters, &cluster_groups);
- 
--	if (ncluster == 0)
-+	if (ncluster <= 0)
- 		goto fail_no_clusters;
- 
- 	for (i = 0; i < ncluster; i++) {
-@@ -392,13 +476,11 @@ static bool __try_group_cluster_cpus(uns
- 		assign_cpus_to_groups(nc, nmsk, nv, masks, curgrp, last_grp);
- 	}
- 
--	ret = true;
- 	kfree(cluster_groups);
- 	kfree(clusters);
-  fail_no_clusters:
- 	free_cpumask_var(nmsk);
-- fail_nmsk_alloc:
--	return ret;
-+	return ncluster;
- }
- 
- static int __group_cpus_evenly(unsigned int startgrp, unsigned int numgrps,
-@@ -442,6 +524,7 @@ static int __group_cpus_evenly(unsigned
- 	for (i = 0; i < nr_node_ids; i++) {
- 		unsigned int ncpus;
- 		struct node_groups *nv = &node_groups[i];
-+		int ret;
- 
- 		if (nv->ngroups == UINT_MAX)
- 			continue;
-@@ -454,14 +537,16 @@ static int __group_cpus_evenly(unsigned
- 
- 		WARN_ON_ONCE(nv->ngroups > ncpus);
- 
--		if (__try_group_cluster_cpus(ncpus, nv->ngroups, nmsk,
--					     masks, &curgrp, last_grp)) {
--			done += nv->ngroups;
--			continue;
-+		ret = __try_group_cluster_cpus(ncpus, nv->ngroups, nmsk,
-+					       masks, &curgrp, last_grp);
-+		if (ret < 0) {
-+			kfree(node_groups);
-+			return ret;
- 		}
- 
--		assign_cpus_to_groups(ncpus, nmsk, nv, masks, &curgrp,
--				      last_grp);
-+		if (!ret)
-+			assign_cpus_to_groups(ncpus, nmsk, nv, masks, &curgrp,
-+					      last_grp);
- 		done += nv->ngroups;
- 	}
- 	kfree(node_groups);
-@@ -496,6 +581,8 @@ struct cpumask *group_cpus_evenly(unsign
- 	if (numgrps == 0)
- 		return NULL;
- 
-+	capture_cluster_snapshot();
-+
- 	if (!zalloc_cpumask_var(&nmsk, GFP_KERNEL))
- 		return NULL;
  
 _
 
-Patches currently in -mm which might be from Vishal.Badole@amd.com are
+Patches currently in -mm which might be from blum@kernel.org are
 
 
