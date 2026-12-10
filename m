@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942502;
-	b=nHnix/TiIVpYGpxzjiv1nKx+Ks6qSqy8uhzdUE7tU8saoinZwIch95jepHLSuljWZZw/
-	 mS8a1P/xn3g3gpVGzyg5S6Sn0cO9wacdr4VzG/vw6YK3mLJ7mNkKNcuM2ZCrlGJCBCGN+
-	 Bcrw6/MbWbCfXR/0ddvGFZKlocpW+l0s70p+slEyqwPEmSwcYpn4xBHxvTy2Zy1BRNsUY
-	 0/3aKVxqIQ9doFGvWzCVi5AP4arGWSvQanKgM8kmxRFqOpqDBYWFPfmieax2uszQZ9fvg
-	 2TwAln0JaKnXZGyyNigjAKkNCFOpBHn0SfKD9iIQt1rHeC1eZRNmQ1olvWHejnEhx4A==
+	t=1796942504;
+	b=NHR0PTuwXuwf02CFdL5J+/XaXJtCfabPMlaan3BcdsoI0oxJRNX/KLVi1ARg6uHA+XRl
+	 XTPGO2Hv8FV7GxIarwJ5gi3uU06LnjR8Dpl178fWgcsXBBIodJrsnKnwrV1pZwbS5646u
+	 SmMLI9M3svlTua7gNLW6knRotnOzHDmYy9o7yWMIH+NKhRnJ8noLJ5G5WuBHiU1YdxnOR
+	 q8LgEvaOBsaNprIuIhQZXXps11F3X3P9gJHM9ntg6Y6RrZRL1JC7FWUFqviJcMCtNUj1u
+	 jp8mKK45ToCVMWXWQJRVab+cfVUg75QvcMvijwnLlnDCr5IaWPgsFGkrOY7lL0ADQAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942504;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Ech1c3yWXEj6zBMkCwwNCYdNKOxvf25i7aVGX8gHf1Q=;
-	b=VbDZ/QL898H1Y94aZ0GQdx2VK8fj9yAZj6sRLqlKOJSlq6iTcBjlQeNCvqwuOjhK1Tap
-	 LnDaQVvVlCxtGVF4dU9wX5LS4k/eV/vvvkQXjLrewxgy8mTEpAXHVFB7xdGAqr+GyFeG0
-	 HUWzX4+HVtj5DpQ4oZs7XyYxAqfuS71QAte5LESBzWGWJdwrYZsJyngkaaMrfomJfI5MO
-	 edQIHwEby8at+q+WHqH+F3b/ipUzXIunKrOoMnyBNks8+dWOPbZH1x0l2p8XT589l2i/0
-	 eEVAGKUfFmoCV+YIWpLfdtDBNl5XezrbqvIE2dF4OCzg6x/li9JGo8eOK+xcN8w/4fw==
+	bh=n2ihcWcBN9B7+RYoeZb918ma4QFbBT0bQ/7Ep58VFfw=;
+	b=x1yxmabP99W2fbPJL5nfBP0B8ZKvy2IKqETpJAyY873SkraepLa5kzNQcuE6kB1lwArB
+	 t4lgog6jzacWoH+GtwNQaVXGUu8aj1RpFKN5xHit2TSw3F1hed0KZ9+cUEJN87pKDokJ/
+	 VKl2wSQDaCv1DOBqEifKwjbNWi+y0TF0QBmG3ioMwOy6iP+II0GU2ZeYssSex5FbvekNS
+	 ZLNyK8nzmpofckOQzGvdRNbqvM3Sk17pL77WbcVrbX/fqdPUb5PwzYWpsGAEWW7Qn8AGR
+	 L/TPhAccdsjced3eZn9gnOUoC3yywlL62LCtJ3w2WK+1kaVjs22tzR3sNCKQH+NraGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jbC7cLtz;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MemH9h7R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6892606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E22606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jbC7cLtz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A046F1F0092B;
-	Thu, 10 Dec 2026 22:41:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MemH9h7R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA051F0092B;
+	Thu, 10 Dec 2026 22:41:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942502;
-	bh=Ech1c3yWXEj6zBMkCwwNCYdNKOxvf25i7aVGX8gHf1Q=;
+	d=linux-foundation.org; s=korg; t=1796942503;
+	bh=n2ihcWcBN9B7+RYoeZb918ma4QFbBT0bQ/7Ep58VFfw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=jbC7cLtzK6jpPV37AhIYh7fr3XxPO0a+yl+W5rbkApzpj8DeqdYwDyoCSmEioOmb1
-	 GqC4Om2ZA0uDWw9zx89qpLqKocR9PlRSKs7nIdbiumxBp+PuwYYxMEVd45im2aTEV8
-	 rkl7mvSFEzo6nQRlHOAPVHV5ZvwfYUiYaxNi34wQ=
-Date: Thu, 10 Dec 2026 14:41:42 -0800
-To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
-	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
+	b=MemH9h7RzelIea4EW7L9ClSfiGvdRtK9DnCIOSraB2XzuqoX5j3k8TLjpM1r4/w/j
+	 FWEpYKrUiQPCvA5TLsMBWh+2gJ2HsdAAeAhHj32ZLjlCFDLPIkUXxz9j4M3FFOgxUM
+	 Yq+3at7At4afv9UPrnyduxiZoV/k6JNhMM6iyXms=
+Date: Thu, 10 Dec 2026 14:41:43 -0800
+To: mm-commits@vger.kernel.org,shuah@kernel.org,lienze@kylinos.cn,
+	lianux.mm@gmail.com,jm5905938@gmail.com,sj@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-24-sj@kernel.org>
-References: <20261124153636.91854-24-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-sysfs-implement-submit-command-for-report-producer.patch removed from -mm tree
-Message-Id: <20261210224142.A046F1F0092B@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-25-sj@kernel.org>
+References: <20261124153636.91854-25-sj@kernel.org>
+Subject: [merged mm-stable] selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch removed from -mm tree
+Message-Id: <20261210224143.CBA051F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,66 +56,102 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/sysfs: implement submit command for report producer
+     Subject: selftests/damon/sysfs.sh: add basic tests for admin/reports/
 has been removed from the -mm tree.  Its filename was
-     mm-damon-sysfs-implement-submit-command-for-report-producer.patch
+     selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/sysfs: implement submit command for report producer
-Date: Tue, 24 Nov 2026 07:36:29 -0800
+Subject: selftests/damon/sysfs.sh: add basic tests for admin/reports/
+Date: Tue, 24 Nov 2026 07:36:30 -0800
 
-Let users manually submit a report of a data attribute for a given
-address range of memory.  Let producer_state receive "submit" input for
-that.  For the input, generate the report based on user inputs that are
-written to the appropriate sysfs files and submit to DAMON using the
-core API, damon_submit_report().
+Update sysfs.sh DAMON selftest to cover basic file operations for the
+sysfs files under the admin/reports/ directory.
 
-Link: https://patch.msgid.link/20261124153636.91854-24-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-25-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+Tested-by: Enze Li <lienze@kylinos.cn>
+  Link: https://lore.kernel.org/2913d329-5c12-4643-9463-aea18aa44722@linux.dev
 Reviewed-by: Enze Li <lienze@kylinos.cn>
-Cc: Lian Wang <lianux.mm@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>
 
- mm/damon/sysfs.c |   19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ tools/testing/selftests/damon/sysfs.sh |   52 +++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
---- a/mm/damon/sysfs.c~mm-damon-sysfs-implement-submit-command-for-report-producer
-+++ a/mm/damon/sysfs.c
-@@ -3107,13 +3107,26 @@ static ssize_t producer_state_store(stru
- {
- 	struct damon_sysfs_producer *producer = container_of(kobj,
- 			struct damon_sysfs_producer, kobj);
-+	struct damon_report report;
-+	int err;
- 
--	if (sysfs_streq(buf, "on"))
-+	if (sysfs_streq(buf, "on")) {
- 		producer->enabled = true;
--	else if (sysfs_streq(buf, "off"))
-+	} else if (sysfs_streq(buf, "off")) {
- 		producer->enabled = false;
--	else
-+	} else if (sysfs_streq(buf, "submit")) {
-+		if (!producer->enabled)
-+			return -EINVAL;
-+		if (producer->report_type != DAMON_REPORT_TYPE_USER_REPORT)
-+			return -EINVAL;
-+		report.type = DAMON_REPORT_TYPE_USER_REPORT;
-+		report.addr_range = producer->addr_range;
-+		err = damon_submit_report(&report);
-+		if (err)
-+			return err;
-+	} else {
- 		return -EINVAL;
-+	}
- 	return count;
+--- a/tools/testing/selftests/damon/sysfs.sh~selftests-damon-sysfssh-add-basic-tests-for-admin-reports
++++ a/tools/testing/selftests/damon/sysfs.sh
+@@ -510,6 +510,57 @@ test_kdamonds()
+ 	ensure_dir "$kdamonds_dir/1" "not_exist"
  }
  
++test_producer()
++{
++	producer_dir=$1
++	ensure_file "$producer_dir/report_type" "exist" "600"
++	ensure_write_succ "$producer_dir/report_type" "user_report" \
++		"valid input"
++	ensure_write_fail "$producer_dir/report_type" "foo" "invlid input"
++
++	ensure_file "$producer_dir/producer_state" "exist" "600"
++	ensure_write_succ "$producer_dir/producer_state" "on" "valid input"
++	ensure_write_succ "$producer_dir/producer_state" "submit" "valid input"
++	ensure_write_succ "$producer_dir/producer_state" "off" "valid input"
++	ensure_write_fail "$producer_dir/producer_state" "foo" "invalid input"
++
++	ensure_file "$producer_dir/addr_start" "exist" "600"
++	ensure_write_succ "$producer_dir/addr_start" 123 "valid input"
++	ensure_write_fail "$producer_dir/addr_start" foo "uinvalid input"
++	ensure_write_fail "$producer_dir/addr_start" "1.23" "uinvalid input"
++
++	ensure_file "$producer_dir/addr_end" "exist" "600"
++	ensure_write_succ "$producer_dir/addr_end" 123 "valid input"
++	ensure_write_fail "$producer_dir/addr_end" foo "uinvalid input"
++	ensure_write_fail "$producer_dir/addr_end" "1.23" "uinvalid input"
++}
++
++test_producers()
++{
++	producers_dir=$1
++	ensure_dir "$producers_dir" "exist"
++
++	ensure_file "$producers_dir/nr_producers" "exist" "600"
++
++	ensure_write_succ "$producers_dir/nr_producers" "1" "valid input"
++	test_producer "$producers_dir/0"
++
++	ensure_write_succ "$producers_dir/nr_producers" "2" "valid input"
++	test_producer "$producers_dir/0"
++	test_producer "$producers_dir/1"
++
++	ensure_write_succ "$producers_dir/nr_producers" "0" "valid input"
++	ensure_dir "$producers_dir/0" "not_exist"
++	ensure_dir "$producers_dir/1" "not_exist"
++}
++
++test_reports()
++{
++	reports_dir=$1
++	ensure_dir "$reports_dir" "exist"
++	test_producers "$reports_dir/producers"
++}
++
+ test_damon_sysfs()
+ {
+ 	damon_sysfs=$1
+@@ -520,6 +571,7 @@ test_damon_sysfs()
+ 	fi
+ 
+ 	test_kdamonds "$damon_sysfs/kdamonds"
++	test_reports "$damon_sysfs/reports"
+ }
+ 
+ check_dependencies
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
