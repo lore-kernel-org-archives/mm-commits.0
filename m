@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926546;
-	b=JD+nYadIXvG3lZSDjg6GLxjt/trM9beCFUsogTmB0jBT+CJP6RSYaGqi/3g+al7foZ2t
-	 hQP8XJ/aXpYY1i0oqMhGZtWTP/2rDGkiwZD6glUcUdHpPeBeEHqiDRSIupoWhjhs/hkQU
-	 7SJYWAoCuLnAeFBXxuIGLiRO89nQL3tmeiWERagkOyUJoxadoyXDlhBDOkqLma/vKteYm
-	 jAJGA84TkqUZX7Oi0a88DZRnsM2+91ii+b1Hd9UP+VQLcM49ibvguR3Hx041iJIhLqGTS
-	 qQuo22zVipSDOn8tpQqfowdicgUsQYruxTj9pRC6gJwVPizPXpI1owtIAB9cit8qZRw==
+	t=1796926660;
+	b=GhmIuniTlIZ+zpFCIODuYIXE7srm2GAqxHicKYHtjAFOOMICZmUGqhbSfu9oZ+9HtTQc
+	 J181CCi1ihb7JBiCRbK0eeLtln5QJNzYpMUd/nDEbktpxWr/DnD+LB/gjAPAkwFz52gWv
+	 k4xzDkqUvzN30yDztTrvamiyAa2j3vAzmKMF/Q4xUe88KkAUJX451vzyZZJUTbFtwgWKT
+	 4wsc1hXD/C14F+ek9taEVRy/NN9petXXNlK6+Ll+oGUFqOsvvojHVmZzjYr7lGJtJwLKN
+	 PcbHiEFm6Bcqhew7wCMFCogYtZhfO5EoFtld+hC/t/CwuDI2sYdqGmAS2rlSkzmfAMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926660;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=vLu/md+G1+LESro6oVeAHZd//yaxDdTREGAg7L4N0g0=;
-	b=qvfh5DdF/9+ml1kBM2SLYD822iiGVkuSq6A23kLKRwECfCVD0Z6nw7EJaN3um6jO0JP5
-	 G4hC8VE2qZfLO9paXcKVOCJkwlhIiWj+Imb976YGD9mA8OJ3/7qDxKVQlp+KyLTv9SpTg
-	 hh6IHw6c9ZVrNa51gTicXA32qc/tknADrX6R0gyUin1W3ZlbkWN8iE5DAnsBMDvItIaGO
-	 t1b3ska05KkIn4LkAAW+dcW5HRdPbtGGvKAVoMn4lmtsYm7ymCaRScO2S8vn88eHuGItK
-	 fWAcmj5kP7qq+MFyQCQkBDt8aKnvKAlbhEr/41EUXrp66hcs309nCawuo/xPLIiSuNg==
+	bh=PuzLGxeEjCBP6GNG4fhrRu1HRXQcWTCNDPq63h6Z42k=;
+	b=PJIGBS/8SF148Aj6jsZjfaPmvQRBjxMkWZHFoXU4P6YSDBoTARsM7G8pQsQIgp0mcmMa
+	 KLIkp1j8uW/zwVmt1t1njcxZaN+QSqQHd1zH1Yv0UIuPLuc9DxsLj78JLSYwSKiUPrV0L
+	 V/uBcfd0ojlh9rizAAlDUWkE8fiazu3YGqG6hPaESzHcSJH5ZRB8f4Z0vcE6ZekKjyOHX
+	 4Q3zcT1/pZ/C1sm5rFRWPUIKbvwzkEt36aihs0wHcXXhIEbxLynzt18l6jqQS+jZvQ9oG
+	 XSoVQAxocDbDwG+qV2SLp4Sd7HjL0pcGAqXUDEm39baLtkXWK0ObJdoa6s6Mp6EpvdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xVDJRjyg;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xYGJ5AxE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A03B9606A335
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 18:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA98606A33E
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 18:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xVDJRjyg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EA311F0092B;
-	Thu, 10 Dec 2026 18:15:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xYGJ5AxE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 164171F00936;
+	Thu, 10 Dec 2026 18:17:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796926546;
-	bh=vLu/md+G1+LESro6oVeAHZd//yaxDdTREGAg7L4N0g0=;
+	d=linux-foundation.org; s=korg; t=1796926660;
+	bh=PuzLGxeEjCBP6GNG4fhrRu1HRXQcWTCNDPq63h6Z42k=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=xVDJRjygpP37J6aU0Csq55gpsMyJ1kYPmNGOsZj2mW+n2Logw9pfxllI/GuQf8CRh
-	 gpahQvXES+8OnvYhw28sN3gV8+xlfHcxn/SwhblUi2jwMasvIutLW6Kq+204ZdZWi+
-	 bnWx/T4zWfhc1qHdN2Woh0CC3BEZlgsGBMI/ShYE=
-Date: Thu, 10 Dec 2026 10:15:45 -0800
+	b=xYGJ5AxEW86TF5wQsTatEwfrQhjSAUwP2pmABVvgWo3kg9NfdHo9ViE44I8se/Zuw
+	 Q7LakKp9vANj3L9QOqPRBJLG0TVB1jIwx60VYO4uQyDNMxYWzLmuz0mw6IPeZyiSKu
+	 BbAdHk7ilsx0o178pWjGOuRLbH0F66gguyW1jf9I=
+Date: Thu, 10 Dec 2026 10:17:39 -0800
 To: mm-commits@vger.kernel.org,osalvador@suse.de,muchun.song@linux.dev,
 	david@kernel.org,wujianyue000@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261210001916.129189-1-wujianyue000@gmail.com>
-References: <20261210001916.129189-1-wujianyue000@gmail.com>
-Subject: [folded-merged] mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2.patch removed from -mm tree
-Message-Id: <20261210181546.1EA311F0092B@smtp.kernel.org>
+In-Reply-To: <20261209004300.110088-1-wujianyue000@gmail.com>
+References: <20261209004300.110088-1-wujianyue000@gmail.com>
+Subject: [to-be-updated] mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch removed from -mm tree
+Message-Id: <20261210181740.164171F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,57 +55,90 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix
+     Subject: mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2.patch
+     mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
 
-This patch was dropped because it was folded into mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
+This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
 From: Jianyue Wu <wujianyue000@gmail.com>
-Subject: mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix
-Date: Thu, 10 Dec 2026 08:19:14 +0800
+Subject: mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
+Date: Wed,  9 Dec 2026 08:43:00 +0800
 
-make comments explain why-not-what, per Muchun
+When the reservation owner cannot allocate a CoW folio, it unmaps that
+folio from other private VMAs. It sets HPAGE_RESV_UNMAPPED on those VMAs
+so later faults return SIGBUS instead of silently replacing their data.
 
-Link: https://patch.msgid.link/20261210001916.129189-1-wujianyue000@gmail.com
+A VMA split copies vm_private_data before it takes the file rmap lock.
+If the owner unmaps a folio in that interval, it marks only the source
+VMA. The new VMA can cover the unmapped address without the flag.
+
+The same problem occurs when mremap() copies a VMA. The owner can unmap
+the source after the VMA copy but before the page-table move. The move
+then skips the empty source PTE and leaves the destination without the
+flag. A later fault can silently return a zeroed folio.
+
+Both races can cause silent data loss.  If a reservation owner fails to
+allocate a HugeTLB CoW folio, it unmaps that folio from other private
+VMAs.  A concurrent VMA split or mremap() can leave the affected address
+in a VMA without HPAGE_RESV_UNMAPPED.  A later fault can then supply a
+zeroed folio instead of failing with SIGBUS.
+
+Copy HPAGE_RESV_UNMAPPED from the source VMA in hugetlb_split() and
+move_hugetlb_page_tables(). Both helpers hold the file rmap write lock,
+which also protects unmap_ref_private(). Copy the flag before completing
+the split or moving the PTEs. If the owner unmaps the folio later, it can
+find the destination mapping.
+
+[akpm@linux-foundation.org: use vma_test() for reservation flag checks]
+[wujianyue000@gmail.com: make comments explain why-not-what, per Muchun]
+  Link: https://patch.msgid.link/20261210001916.129189-1-wujianyue000@gmail.com
+Link: https://patch.msgid.link/20261209004300.110088-1-wujianyue000@gmail.com
+Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
 Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Closes: https://sashiko.dev/bug/linux-b89ccaf3-004c-438f-993c-41b1dce2da11
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: David Hildenbrand <david@kernel.org>
 
- mm/hugetlb.c |    9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ mm/hugetlb.c |   15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2
+--- a/mm/hugetlb.c~mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap
 +++ a/mm/hugetlb.c
-@@ -4979,8 +4979,8 @@ void hugetlb_split(struct vm_area_struct
+@@ -4978,6 +4978,14 @@ void hugetlb_split(struct vm_area_struct
+ 	vma_assert_write_locked(new);
  	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
  
- 	/*
--	 * The reservation owner can unmap folios after vm_area_dup().
--	 * Copy the source VMA's flag while holding the file rmap lock.
++	/*
 +	 * The reservation owner can unmap a folio after vm_area_dup(),
 +	 * leaving the new VMA without the flag that makes faults fail.
- 	 */
- 	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
- 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
-@@ -5368,7 +5368,10 @@ unsigned long move_hugetlb_page_tables(s
++	 */
++	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
++	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
++		set_vma_resv_flags(new, HPAGE_RESV_UNMAPPED);
++
+ 	/* Shared PMDs require a hugetlb VMA lock. */
+ 	if (!__vma_shareable_lock(vma))
+ 		return;
+@@ -5360,6 +5368,13 @@ unsigned long move_hugetlb_page_tables(s
  	/* Prevent race with file truncation */
  	hugetlb_vma_lock_write(vma);
  	i_mmap_lock_write(mapping);
--	/* Copy the source VMA's flag even if its PTEs are empty. */
 +	/*
 +	 * The reservation owner can unmap the source folio before the
 +	 * move. Preserve SIGBUS on later faults in the destination VMA.
 +	 */
- 	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
- 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
- 		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
++	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
++	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
++		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
+ 	if (anon_vma)
+ 		anon_vma_lock_write(anon_vma);
+ 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
 _
 
 Patches currently in -mm which might be from wujianyue000@gmail.com are
 
-mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
 
