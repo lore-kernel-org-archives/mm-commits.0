@@ -1,52 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942364;
-	b=nblnhwl1F9x4lWCPaHracsFfZb+T9QvWFLRLtL8gQnSRw8E4sQ2SiFOszLfZf1K/ex5l
-	 hlECkZMBk1LocaS5gr+xMZCUp0LucioeyneA//Djee+Fuqv4lrXZIQId2ox/YZaHEBsq9
-	 IE1HBUyB4L7Az+z9mf7U77Ey/IY1i3Qh1264ftJQKMZP4fHJ/1w4ScZiO7ctv6TMxjyjF
-	 I5uoeLDWyCveAIuWr2ZZVK9GCd873u5gvdc8M/DJCZ4ySpDOqbyOW9npWIudGp5U+Msws
-	 3HesbR/PY/39U+63ssSjP79drD3baR//R7v5AprSRTr69sstsY3rsbiJ4Tr8pLuslrA==
+	t=1796942371;
+	b=FhdoiNggbbzoW1EWfXg6laVLT55wUJcrddcewIJrMZARY4e1Hm+I/B11WZuCC+NobqoL
+	 pFfZyUfik4MFF9kBcfuJmSaFupQ0G7mfM9g5APSZ95lyX45KCG7tQe+5/R6E14iNUu+3G
+	 VOsncswD8YZP4FNv04uQLafZ2Os8ub0fR2/cI6harcJ+uE/05ygEwiv8+Mni9tdBfBOUE
+	 cRRqVz20G2GG78DKCliaoui1gQVzTNwab0/jy7tg5d2aOTME8o0y/5/jPd5NZ4XDwlErZ
+	 OmwptLXKUnLyR0BeCedMfVI7RJvUryyKMuDFDaJPKXeJ7V1Sm14JmdpAsMGqPQ6vp+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942364;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=qMTcV77R/eQYltZs9nI0zg6bI9dRdnQzs8RqDdEZRPs=;
-	b=M4NCPtxDgAHjFpd56+ggZ4/0E1L47j4ZLV4hximFwmVUv+RD5IoKvV4Hog9qShGcGElS
-	 qtHC7JuRBfA9CkFbMtUofu3pCnoJxmg426vhZsYXrGAC4BRLJDfJIQloleTXVJp1wNqy9
-	 18lSzAGjfGu1DKHV4EQKpyGkThC6nKFZ/q8ZJUWmNCAIMupHRoPrBGwSfL2Pvyzh/ncyQ
-	 zBGA7M6aLsrCSC+ELOQz5cV6mRcMZYZfLCmD1CzqHevnSW/yeoB1fPiM7O7eXXHViwmc9
-	 aBfCPconIZDTARp9fSqgNUKkvPF9qd2g5Do5fLJ3Mm+x3vqutPo2fOvHsIA95pG1asA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942371;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=EO4rzbqMyrqER5ntFZN2K5pygYA4bbCvcBUfaj0cJ58=;
+	b=5cwLjzfO+FTPwSVQOEPXk2FTNuQTu+gUIga+bJECmStULWWarR/4b968pCeQLZK9qBWN
+	 BQ9Qci2z7TjP7nXkLOtbwYmzU5uDcL9WR9UVqdKC4zKBJ5e2eeUPajTYaaESle6Kx2L92
+	 /apdL4HXh1ZsPQBd6LsuJFa6GbNWAoId6g/ocPcoLlVhNUfiwVqipbguuXBPcB+KmAFrU
+	 /i3jUEu26K9UQhvwnF8PeNvLPcQAjOBYYiimP61tSvTwdclhuHBCuDWTJZV5InDJuV9NV
+	 IdtWhtc+gfuPOCK3n8CdsuiWrQABinGm1JxB0P33H6beVQfR8qwi3OjSNSPqSSdaokA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HKnXn3uY;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kF1UK4Lc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6D3606A32E;
-	Thu, 10 Dec 2026 22:39:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFB7606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HKnXn3uY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A40BE1F00A06;
-	Thu, 10 Dec 2026 22:39:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kF1UK4Lc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 142181F00936;
+	Thu, 10 Dec 2026 22:39:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942364;
-	bh=qMTcV77R/eQYltZs9nI0zg6bI9dRdnQzs8RqDdEZRPs=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=HKnXn3uY03eq36l6ldjR6P3wTHtI7xT5zLig8AI1dz1GEWiMTZBMfLTYMEykuyIom
-	 cSxo0Qm9JgdZT8jwX6MOYnXBvEIOirYVtdWOA+VNWwnGN+l1YdeNtP2kdOdjyAizHC
-	 k8n3DxUiIBs5IiHP4PXwPoxaIBfriObq3KVb8FIw=
-Date: Thu, 10 Dec 2026 14:39:24 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
-	osalvador@suse.de,osalvador@kernel.org,nao.horiguchi@gmail.com,
-	ljs@kernel.org,linmiaohe@huawei.com,joao.m.martins@oracle.com,
-	jiaqiyan@google.com,david@kernel.org,azpijr@gmail.com,
-	akpm@linux-foundation.org,songmuchun@bytedance.com
+	d=linux-foundation.org; s=korg; t=1796942371;
+	bh=EO4rzbqMyrqER5ntFZN2K5pygYA4bbCvcBUfaj0cJ58=;
+	h=Date:To:From:Subject;
+	b=kF1UK4LcpIXPHFfyNg8KCnf8X2t38G7o8l/Zc4SSdaRT7pdhhpOCIvpBz/OwqrOzj
+	 FdTJbqSr7oRbGJD0SkdvcVPo9ScBtxtdSCurBoBNYbNVittiKmbNvIXl23uQnzOrAN
+	 yveWtpAaiP7Si78BGpjksQzVpXBvxIH1aBQmrd2k=
+Date: Thu, 10 Dec 2026 14:39:30 -0800
+To: mm-commits@vger.kernel.org,surenb@google.com,rppt@kernel.org,
+	peterx@redhat.com,lokeshgidra@google.com,kasong@tencent.com,david@kernel.org,
+	azpijr@gmail.com,nakixii@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261114112523.75208-4-songmuchun@bytedance.com>
-References: <20261114112523.75208-4-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb_vmemmap-fix-deadlock-during-pmd-split.patch removed from -mm tree
-Message-Id: <20261210223924.A40BE1F00A06@smtp.kernel.org>
+Subject: [merged mm-stable] mm-userfaultfd-check-exclusivity-of-the-page-being-moved.patch removed from -mm tree
+Message-Id: <20261210223931.142181F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,104 +53,111 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb_vmemmap: fix deadlock during PMD split
+     Subject: mm/userfaultfd: check exclusivity of the page being moved
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_vmemmap-fix-deadlock-during-pmd-split.patch
+     mm-userfaultfd-check-exclusivity-of-the-page-being-moved.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/hugetlb_vmemmap: fix deadlock during PMD split
-Date: Sat, 14 Nov 2026 19:25:23 +0800
+From: Eric Li <nakixii@gmail.com>
+Subject: mm/userfaultfd: check exclusivity of the page being moved
+Date: Wed, 18 Nov 2026 05:24:00 +0800
 
-vmemmap_remap_range() currently walks vmemmap page tables under
-init_mm.mmap_lock. If the walk reaches a leaf PMD, vmemmap_split_pmd()
-allocates a PTE table with GFP_KERNEL and can enter direct reclaim:
+move_pages_ptes() gets the folio of a present source PTE and then checks
+PageAnonExclusive() on the first page of that folio.  PG_anon_exclusive is
+per page, so for a PTE-mapped large folio this can give the wrong answer
+for the page that is actually being moved.
 
-hugetlb_vmemmap_optimize_folio()
-  vmemmap_remap_range()
-    mmap_read_lock(&init_mm)  <-- outer read lock
-    ...
-      vmemmap_split_pmd()
-        pte_alloc_one_kernel(&init_mm)  /* GFP_KERNEL */
-          <direct reclaim>
-            ttm_pool_shrinker_scan()
-              ...
-                change_page_attr_set_clr()
-                  mmap_read_lock(&init_mm)  <-- self-deadlock
+This happens after fork().  fork() clears the flag on every page of the
+folio.  Once the child exits, a write fault in the parent can reuse the
+large folio, and do_wp_page() sets the flag again only on the faulting
+page.  This case only exists since commit 1da190f4d0a6 ("mm: Copy-on-Write
+(COW) reuse support for PTE-mapped THP").  Before that, the same state
+could already come from fork() after MADV_DONTFORK on part of the folio,
+or from reclaim when try_to_unmap() replaces the earlier pages with swap
+entries and then fails on a later one.
 
-Since commit d5d8b8662e6e ("x86/mm/pat: Acquire init_mm read lock on
-attribute changes to avoid UAF"), reclaim through TTM can enter CPA,
-which also takes init_mm.mmap_lock. If a writer is pending, the nested
-read blocks behind it while the outer read cannot be released, causing a
-self-deadlock.
+Moving that page with UFFDIO_MOVE then fails with -EBUSY, even though the
+folio could be split and the page moved.  Callers that fall back to
+UFFDIO_COPY on -EBUSY end up copying instead.  It also goes wrong the
+other way: if the first page is exclusive and the page being moved is not,
+the folio is split for nothing before the retry sees the shared page and
+returns -EBUSY.
 
-HVO walks vmemmap ranges whose intermediate page tables remain present.
-vmemmap_split_pmd() revalidates the PMD under init_mm.page_table_lock
-before installing the PTE table. Use the lockless page-table walker so the
-allocation no longer runs under init_mm.mmap_lock.
+Check the flag on the page mapped by the source PTE and get the folio from
+that page.  Locking, refcounting and the split-and-retry path stay the
+same.  The batched path only handles small folios and the PMD path already
+checks the page the PMD maps, so they don't need this.
 
-Link: https://patch.msgid.link/20261114112523.75208-4-songmuchun@bytedance.com
-Fixes: d5d8b8662e6e ("x86/mm/pat: Acquire init_mm read lock on attribute changes to avoid UAF")
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Tested in an x86_64 KVM guest on mm-unstable with only 64K anonymous mTHP
+enabled: map a 64K-aligned region backed by one large folio, fork, let the
+child exit, write to the sixth page and move it.  Without this patch all
+20 moves failed with -EBUSY.  With it all 20 worked and the data was
+correct.  Moving the first page right after fork() still fails with
+-EBUSY, as it should.  Writing to the first page instead and moving the
+sixth fails with -EBUSY either way, but without this patch the folio was
+also split all 20 times.  The move tests in uffd-unit-tests pass with and
+without the patch (the two swap tests were skipped, there is no swap in
+the guest).  I didn't reproduce the MADV_DONTFORK or reclaim cases and
+didn't test arm64.
+
+I found this with Claude Code while debugging an out-of-tree swap backend,
+and it wrote the first version of the fix.  This version, the changelog
+and the reproducer were also done with AI help.  I've reviewed all of it.
+
+Link: https://lore.kernel.org/20261117212400.1890820-1-nakixii@gmail.com
+Link: https://lore.kernel.org/all/20261116110122.309748-1-nakixii@gmail.com/
+Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+Signed-off-by: Eric Li <nakixii@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/sashiko-outbox-206969@kernel.org/
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-  Link: https://lore.kernel.org/20261119090050.6858fd2871d2756c6d3c809a@linux-foundation.org
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Joao Martins <joao.m.martins@oracle.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jiaqi Yan <jiaqiyan@google.com>
-Cc: <stable@vger.kernel.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Lokesh Gidra <lokeshgidra@google.com>
+Cc: Kairui Song <kasong@tencent.com>
 
- mm/hugetlb_vmemmap.c |    6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ mm/userfaultfd.c |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-fix-deadlock-during-pmd-split
-+++ a/mm/hugetlb_vmemmap.c
-@@ -161,10 +161,8 @@ static int vmemmap_remap_range(unsigned
+--- a/mm/userfaultfd.c~mm-userfaultfd-check-exclusivity-of-the-page-being-moved
++++ a/mm/userfaultfd.c
+@@ -1564,6 +1564,7 @@ retry:
+ 		 */
+ 		if (!src_folio) {
+ 			struct folio *folio;
++			struct page *page;
+ 			bool locked;
  
- 	VM_BUG_ON(!PAGE_ALIGNED(start | end));
+ 			/*
+@@ -1577,13 +1578,20 @@ retry:
+ 				goto out;
+ 			}
  
--	mmap_read_lock(&init_mm);
--	ret = walk_kernel_page_table_range(start, end, &vmemmap_remap_ops,
--				    NULL, walk);
--	mmap_read_unlock(&init_mm);
-+	ret = walk_kernel_page_table_range_lockless(start, end, &vmemmap_remap_ops,
-+						    NULL, walk);
- 	if (ret)
- 		return ret;
+-			folio = vm_normal_folio(src_vma, src_addr, orig_src_pte);
+-			if (!folio || !PageAnonExclusive(&folio->page)) {
++			/*
++			 * PG_anon_exclusive is per page. The first page of a
++			 * large folio can be shared while the page mapped here
++			 * is still exclusive, so check the page being moved.
++			 */
++			page = vm_normal_page(src_vma, src_addr, orig_src_pte);
++			if (!page || !PageAnonExclusive(page)) {
+ 				spin_unlock(src_ptl);
+ 				ret = -EBUSY;
+ 				goto out;
+ 			}
  
++			folio = page_folio(page);
++
+ 			locked = folio_trylock(folio);
+ 			/*
+ 			 * We avoid waiting for folio lock with a raised
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from nakixii@gmail.com are
 
-mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
-mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
-mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
-mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
-mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
-mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
-mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
-mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
-xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
-mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
-mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
 
