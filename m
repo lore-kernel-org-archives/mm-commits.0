@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942534;
-	b=ozYE+qrNVIS6dKjmnipjINcERTC08ivNiC7XDcO6Vxr5Nwhl9Pwz9i6qXEe0qtAYDiUX
-	 hZzRmafl9aP1YyzQbpFcT6XssHfAq5y92El7YXMiV4bXLvqhTdJJK2MnX6XwIVKWrQFjg
-	 o4Uw+CviPFkhWlwEFDA3POnYCieDzEV68ixFy66WLCZkry6RputjqS8Js9WaN9PSaLa8O
-	 6P6l5XeSxnDmZ01SFrASmiWhUwB9xeTy2gykhOI6KizRamYhjGf4FRiYY3Rj5aV8051C+
-	 6vSAeCfA3dpujVkxAv3fUrE8x36ERMw1+KXcHAQ3J1IP59S2IpmogjW9tHDg5CwnecA==
+	t=1796942540;
+	b=e3KxWXXYfsOjGiLVCcKPgwKPtLUDrVjLiPs1hWBoxCnVTKmf4qFR5JPvxTPnzQ4baUkA
+	 8Ovz2aPqsavqKUDuvMsd0Pz1TAQdIs/gtLaeGDy+vuXIRxBZhlKqVjd63N/QH1P5nEbn4
+	 k3nib5KScVI33bE8b9iMCPtftRbLa3QaiDQmwwk1rpfA2aGfGWbnCoChmvBFoJsNJCdUM
+	 5aRFKYI1aWdp2i7fAi+17VarMaINe8ZKr3yvG4wCGMVE0SqqAOAGzwpqimWet6m9e9B4O
+	 hXLJ/JMRVi3cBFky153wTOpOuwtU9NIEtooaYO18yF/hpFRb2JxBnx0fyW8gb708SeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942540;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=EtHR2MZpU+WogOCRuVfN+3GCbEAqcyh9BWTNAf1U4Mo=;
-	b=u7OrdvJU96ZJijUPp7EysbjeLHNAQVzFXXYK2EHGidNBkGbvVLRRRECy0JTEXkTSCtUE
-	 DAGYOqWcFOdj9lFGBVJqT0TH6jeW3GP/5zzrbT4jkgs3wgLaRzlILssrSN4UJUzocCVRB
-	 Wfo2EUGzxQ8KAUd9o6NvvDcoF6CGo6NVDJfFR25UFxO9ftoPCEtegl3v1b+RiHbS1s/LM
-	 6d/JGsm4TZoEIXYZPk+qm7jWLWFwO2zoovverSsffpnUIFu1ebL7FWLm5/j9ABc+XUBIO
-	 gJX9h1tiYJlSn6YWgeEHXkAQYZtIr3cFUR2egVB/glhbJKR8rOVBPzyG3AzyYm6f1Wg==
+	bh=IUZtL/cioaTFG2WaVqa1W+/VwZQLgsuGqDJotEAWnDY=;
+	b=u9QayRJzMvvNWYomjliH+h0rltYfCfPTTv5iZGlDzJMpheieRRTcB+HC+Rd6pUL+daFk
+	 autf7P+FsXnawGaz1JMDFJHFiUyxW/xEdHX7oVJ40ARnglFHaNEkDXx1VNn3beUUOyof3
+	 wwb3l0EZUN0/+WauK4XQgpXr9JdxUTOP2b9CsufqtrOwRnaBkExXd+QFgtrbdveJMrh44
+	 fhD6a1W/g6JDjP4yLs8vXODkx0DghBWc/JFCx9eOhuhazgsQ1gE+lKYWrN86ULNrTb4jy
+	 hSSm+tm6MkkbYIMuHmQtzY1lBn8FwpwmXGCkxuQm1wliVOQDFU7+VHYt4DJiu2DtZnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="gctzXgf/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XSdtW8pj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFBE606A31A;
-	Thu, 10 Dec 2026 22:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1475E606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gctzXgf/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCEB91F00936;
-	Thu, 10 Dec 2026 22:42:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XSdtW8pj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5C2F1F00936;
+	Thu, 10 Dec 2026 22:42:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942534;
-	bh=EtHR2MZpU+WogOCRuVfN+3GCbEAqcyh9BWTNAf1U4Mo=;
+	d=linux-foundation.org; s=korg; t=1796942539;
+	bh=IUZtL/cioaTFG2WaVqa1W+/VwZQLgsuGqDJotEAWnDY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=gctzXgf/NsKr9IbFf8xt5SEpYvMGblGNHG+S/PaXljIFlPSDwT5nGC+LVYqTUBJzJ
-	 +DP0ZVVhuGHx8C8oKAYKqZ+fLU+8OOmX16kVtz7vHW8T1vi0IgKdkmYxe7hSYA8Qw3
-	 n0IMoz73qfDAZrdW/DkAxFpPWmBXgUxrzTL3Wkz8=
-Date: Thu, 10 Dec 2026 14:42:13 -0800
+	b=XSdtW8pjLA1iHskBntOlzt9tOwsBKn7RcKJ5gMrp40YIwdtPrnIxGDXu2n4Gt7oap
+	 it1zUKpAPLKYIaktoKxwF3Q/YEsRab7o/lNUypMA/QCkZcOwudxl5C8hjMopve6/eb
+	 /MNwTzCVmVbA7wlMDQVQIqJIx0i3dI+sT/xy8XaA=
+Date: Thu, 10 Dec 2026 14:42:19 -0800
 To: mm-commits@vger.kernel.org,xu.xin@linux.dev,willy@infradead.org,
-	vbabka@kernel.org,surenb@google.com,stable@vger.kernel.org,
-	shakeel.butt@linux.dev,rppt@kernel.org,pfalcato@suse.de,mhocko@suse.com,
-	mason@kernel.org,liam@infradead.org,kees@kernel.org,josef@toxicpanda.com,
-	joey.gouly@arm.com,jannh@google.com,hughd@google.com,gourry@gourry.net,
-	david@kernel.org,chengming.zhou@linux.dev,catalin.marinas@arm.com,
-	bunk@stusta.de,azpijr@gmail.com,a.p.zijlstra@chello.nl,aaw@google.com,
-	ljs@kernel.org,akpm@linux-foundation.org
+	vbabka@kernel.org,surenb@google.com,shakeel.butt@linux.dev,rppt@kernel.org,
+	pfalcato@suse.de,mhocko@suse.com,ljs@kernel.org,liam@infradead.org,
+	kees@kernel.org,josef@toxicpanda.com,joey.gouly@arm.com,jannh@google.com,
+	hughd@google.com,gourry@gourry.net,david@kernel.org,chengming.zhou@linux.dev,
+	catalin.marinas@arm.com,bunk@stusta.de,azpijr@gmail.com,
+	a.p.zijlstra@chello.nl,aaw@google.com,mason@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261121-some-more-ai-fixes-v1-1-236e925d9b64@kernel.org>
-References: <20261121-some-more-ai-fixes-v1-1-236e925d9b64@kernel.org>
-Subject: [merged mm-stable] mm-vma-error-out-on-invalid-bounds-in-unmapped_area_topdown.patch removed from -mm tree
-Message-Id: <20261210224213.DCEB91F00936@smtp.kernel.org>
+In-Reply-To: <20261121-some-more-ai-fixes-v1-7-236e925d9b64@kernel.org>
+References: <20261121-some-more-ai-fixes-v1-7-236e925d9b64@kernel.org>
+Subject: [merged mm-stable] mm-vma-make-brk-mappings-non-executable-under-mdwe.patch removed from -mm tree
+Message-Id: <20261210224219.D5C2F1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,110 +61,54 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vma: error out on invalid bounds in unmapped_area_topdown()
+     Subject: mm/vma: make brk mappings non-executable under MDWE
 has been removed from the -mm tree.  Its filename was
-     mm-vma-error-out-on-invalid-bounds-in-unmapped_area_topdown.patch
+     mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: mm/vma: error out on invalid bounds in unmapped_area_topdown()
-Date: Sat, 21 Nov 2026 16:02:27 +0000
+From: Chris Mason <mason@kernel.org>
+Subject: mm/vma: make brk mappings non-executable under MDWE
+Date: Sat, 21 Nov 2026 16:02:33 +0000
 
-Patch series "mm: reworked AI-generated VMA and mremap fixes".
+With PR_SET_MDWE in effect, brk() and the ELF loader can still create
+anonymous mappings that are both writable and executable.
 
-I have reordered the patches here by priority, David - the first 2 should
-be prioritised as hotfixes, the rest can go in 7.5:
+MDWE only holds if every path that decides the flags of a VMA asks
+map_deny_write_exec(). mmap_region() and do_mprotect_pkey() do, but
+do_brk_flags() does not. It always sets VMA_WRITE_BIT, and it gets
+VMA_EXEC_BIT in any of these cases:
 
-== Critical ==
+    VMA_DATA_DEFAULT_FLAGS is
+      VMA_DATA_FLAGS_TSK_EXEC    the personality has READ_IMPLIES_EXEC
+                                 (e.g. x86, arm, arm64, mips)
+      VMA_DATA_FLAGS_EXEC        always
+                                 (the default, e.g. m68k, sh, sparc)
+    vm_brk_flags(is_exec)        elf_load() of a PT_LOAD with PF_X and
+                                 p_memsz > p_filesz
 
-1. unmapped_area_topdown() invalid bounds - possible memory corruption,
-   triggerable by any local user.
-2. Lock VMAs before mm_all_locks_mutex - system-wide unkillable hang,
-   triggerable by a local user with FUSE.
+Fix the issue by dropping VMA_EXEC_BIT if MDWE is in effect, so that
+brk() and execve() keep working where the bit is only a default.
 
-== Need fixing ==
+Under MDWE, a task that runs code from its heap, or from the part of an
+executable PT_LOAD beyond p_filesz, now gets SIGSEGV in the cases above.
 
-3. Uncharge after failed stack relocation - strict overcommit limit
-   defeated system-wide.
-4. mmap() offset limits on mremap() expansion - invalid file offset
-   reaches the DAX fault handler.
+mprotect(PROT_READ | PROT_EXEC) on these mappings now fails with
+-EACCES. While the personality has READ_IMPLIES_EXEC, so does
+mprotect(PROT_READ), as on any other anonymous mapping that is not
+executable.
 
-== Hardening (no need for Cc: stable) ==
-
-5. Guard gaps on in-place mremap() expansion.
-6. Non-executable brk mappings under MDWE.
-
-As usual, please go through and check these carefully for correctness,
-
-
-This patch (of 6):
-
-unmapped_area_topdown() suffers from a class of bug arising from a mismatch
-between how maple tree functions and VMA iterator functions express ranges
-- the former inclusively, the latter exclusively.
-
-This is problematic with an exclusive upper bound of 0, as it translates
-to an inclusive upper bound of ULONG_MAX, that is a range which extends to
-the end of the address space, and start < end or equivalent comparisons
-evaluate false in a situation where in fact the expression should evaluate
-true.
-
-unmapped_area_topdown() calls vma_iter_area_highest() to position the VMA
-iterator into the next highest empty range spanning [low_limit,
-high_limit), iteratively reducing high_limit without checking whether it
-has reached 0.
-
-This can result in a [low_limit, 0) pair being passed to
-vma_iter_area_highest() and thus unexpected underflow. Consider:
-
-    vm_start        = 0x30000
-    stack_guard_gap = 0x100000
-    info->length    = 0x1000
-    high_limit      = vm_start_gap() = 0
-    high_limit - 1  = ULONG_MAX
-    window          = [low_limit, ULONG_MAX]
-    vma_iter_end()  = ULONG_MAX + 1 = 0
-    gap             = 0 - info->length = 0xfffffffffffff000
-
-The result is page aligned and below the IS_ERR_VALUE() range, so it
-does not look like an error. What follows depends on the caller:
-
- - mmap() with no hint can fail with -ENOMEM while space is free. The
-   bottom-up fallback is skipped, and __get_unmapped_area() refuses the
-   address as above TASK_SIZE.
- - On x86-64, find_nearest_trampoline() can pick the address for the
-   uprobe trampoline. _install_special_mapping() then inserts a VMA
-   whose vm_end is 0, and exit_mmap() frees kernel page tables that
-   every mm shares.
- - On powerpc64 with the hash MMU, slice_get_unmapped_area() can pass
-   the address to alloc_extended_context(), which then writes out of
-   bounds of mm->context.extended_id[].
-
-mmap() can succeed with an address from the wrapped window where the
-range above TASK_SIZE is too short for the request and its alignment
-padding. On s390 that range is one page, so this takes no more than the
-default stack_guard_gap.
-
-Fix the issue by converting the loop into one that explicitly tests
-low_limit < high_limit.
-
-Additionally, simplify the logic by declaring the VMA iterator in the
-loop (it is reset on each iteration anyway) and exiting with the correct
-output value on success rather than performing a goto when an iteration is
-required.
-
-Link: https://lore.kernel.org/20261121-some-more-ai-fixes-v1-0-236e925d9b64@kernel.org
-Link: https://patch.msgid.link/20261121-some-more-ai-fixes-v1-1-236e925d9b64@kernel.org
-Fixes: 58c5d0d6d522 ("mm/mmap: regression fix for unmapped_area{_topdown}")
+[ljs@kernel.org: switched to MMF_HAS_MDWE test, tweaked commit msg]
+Link: https://patch.msgid.link/20261121-some-more-ai-fixes-v1-7-236e925d9b64@kernel.org
+Fixes: b507808ebce2 ("mm: implement memory-deny-write-execute as a prctl")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Suren Baghdasaryan <surenb@google.com>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179536291280.412063.6169498898856535364.b4-reply@b4
+  Link: https://lore.kernel.org/179536252140.412063.16869457803147347876.b4-reply@b4
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Liam R. Howlett <liam@infradead.org>
@@ -186,93 +130,50 @@ Cc: Hugh Dickins <hughd@google.com>
 Cc: Joey Gouly <joey.gouly@arm.com>
 Cc: Catalin Marinas <catalin.marinas@arm.com>
 Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: <stable@vger.kernel.org>
 
- mm/vma.c |   42 ++++++++++++++++++++----------------------
- 1 file changed, 20 insertions(+), 22 deletions(-)
+ mm/vma.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/mm/vma.c~mm-vma-error-out-on-invalid-bounds-in-unmapped_area_topdown
+--- a/mm/vma.c~mm-vma-make-brk-mappings-non-executable-under-mdwe
 +++ a/mm/vma.c
-@@ -3369,8 +3369,6 @@ unsigned long unmapped_area_topdown(stru
- {
- 	unsigned long length, gap, gap_end;
- 	unsigned long low_limit, high_limit;
--	struct vm_area_struct *tmp;
--	VMA_ITERATOR(vmi, current->mm, 0);
+@@ -3235,6 +3235,10 @@ int do_brk_flags(struct vma_iterator *vm
+ 	vma_flags_set(&vma_flags, VMA_ACCOUNT_BIT);
+ 	vma_flags_set_mask(&vma_flags, mm->def_vma_flags);
  
- 	/* Adjust search length to account for worst case alignment overhead */
- 	length = info->length + info->align_mask + info->start_gap;
-@@ -3381,31 +3379,31 @@ unsigned long unmapped_area_topdown(stru
- 	if (low_limit < mmap_min_addr)
- 		low_limit = mmap_min_addr;
- 	high_limit = info->high_limit;
--retry:
--	if (vma_iter_area_highest(&vmi, low_limit, high_limit, length))
--		return -ENOMEM;
- 
--	gap = vma_iter_end(&vmi) - info->length;
--	gap -= (gap - info->align_offset) & info->align_mask;
--	gap_end = vma_iter_end(&vmi);
--	tmp = vma_next(&vmi);
--	 /* Avoid prev check if possible */
--	if (tmp && vma_test_any_mask(tmp, VMA_STARTGAP_FLAGS)) {
--		if (vm_start_gap(tmp) < gap_end) {
-+	while (low_limit < high_limit) {
-+		VMA_ITERATOR(vmi, current->mm, 0);
-+		struct vm_area_struct *tmp;
++	/* The flags are implied, so under MDWE drop exec rather than fail. */
++	if (mm_flags_test(MMF_HAS_MDWE, mm))
++		vma_flags_clear(&vma_flags, VMA_EXEC_BIT);
 +
-+		if (vma_iter_area_highest(&vmi, low_limit, high_limit, length))
-+			break;
-+
-+		gap = vma_iter_end(&vmi) - info->length;
-+		gap -= (gap - info->align_offset) & info->align_mask;
-+		gap_end = vma_iter_end(&vmi);
-+		tmp = vma_next(&vmi);
-+		/* Avoid prev check if possible */
-+		if (tmp && vma_test_any_mask(tmp, VMA_STARTGAP_FLAGS)) {
-+			if (vm_start_gap(tmp) >= gap_end)
-+				return gap;
- 			high_limit = vm_start_gap(tmp);
--			vma_iter_reset(&vmi);
--			goto retry;
--		}
--	} else {
--		tmp = vma_prev(&vmi);
--		if (tmp && vm_end_gap(tmp) > gap) {
-+		} else {
-+			tmp = vma_prev(&vmi);
-+			if (!tmp || vm_end_gap(tmp) <= gap)
-+				return gap;
- 			high_limit = tmp->vm_start;
--			vma_iter_reset(&vmi);
--			goto retry;
- 		}
- 	}
--
--	return gap;
-+	return -ENOMEM;
- }
- 
- /*
+ 	vma_flags = ksm_vma_flags(mm, NULL, vma_flags);
+ 	if (!may_expand_vm(mm, &vma_flags, len >> PAGE_SHIFT))
+ 		return -ENOMEM;
 _
 
-Patches currently in -mm which might be from ljs@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch
-fs-proc-task_mmu-write-protect-only-with-ptrace-attach.patch
-mm-vma-fix-mk_vma_flags-failing-to-constant-fold.patch
-mm-vma-ensure-constant-folding-of-vma-flag-operations.patch
-mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch
-percpu-fix-contig-hints-that-are-too-low.patch
-percpu-search-the-whole-reserved-chunk.patch
-mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch
-mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch
-mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch
-fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch
-fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch
-uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
-perf-convert-vma-flag-tests-to-use-vma_flags_t.patch
-apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ima-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-filemap-update-the-folio-order-range-atomically.patch
+mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
+mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
+mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
+mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
+mm-list_lru-fix-xarray-node-leak-at-destroy.patch
+mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+mm-make-mm_count-an-atomic_long_t.patch
 
