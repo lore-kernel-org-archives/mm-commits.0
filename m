@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946241;
-	b=oWpV6lCnmUsSbHdNSYO+tAaMl0eP0ECmaP/A0agaIZ7K9r5scGaEuJ5nkcR2Hk95RsYw
-	 0gebDU9xh7FfhZzOmATTDY9mNPf6ZRYOQQwtTUclLJfHfLo6IfaDCMfe10+wuQeBTC7er
-	 phVroSNKSWuISnmKmIU8XLbB9w1e0/u4tbc4NrByvAGyRXP0WajvRWrjyol0+POczS9mR
-	 eG64TMuwRwJXiU+OTikatCSIP+ob8EYfhV5m2i7Ezak10jKDbMLSQMNiQVW/kqlMD7B7t
-	 z2TSqj7y/uaSC+MwQE3wwxgv7L4dx61SRL1r7Siw/UTFRs0AHacAWpm2L7zNqPqMtFQ==
+	t=1796946242;
+	b=z6GfuBv5wOlUmJQHLN30JRPI3Z4IVLHAdCm1Nt8MHYicEHUONWguiEcXRHtpJSOWDeaw
+	 cFNfPpZtUzHLSLtdiP44ZeltgpnMZ0hWvP7Eq1FJzG4q1gfXq81VmjOpaiETssc70plf2
+	 EaErmw2U2zA3/6j9nQpp6PD/qxbhx4j+HZ2VvLYFJleqCKWxL8vrSDLFMCmB6dIF7lLC+
+	 vl64pJwZkfksRnl25KSsbWyGx5bybzhaRgUciuvWrChvUTyFytFP2mr8tTY84d05DsDgI
+	 VUOVoOr+R8WahxDu+0c5CcZKGJNZD1H+LtI6aVqWWwQu7y3PD0vnwxOVVBFeV1YvYzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946242;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=rEEY0lpGaCpiakYcxRfDGCUA3wIFFfa2KmtKDg+1W1o=;
-	b=RgRIK9ObYov1u8i6MwMjO5ODtzsxs3vcXb1SVYY7yInXLrr8fH/GeE0zMfHl7T65GNSD
-	 ARV698i9hAvMwk1g/MLGaCIZzMTjd8SNyeEiin7suBrzRPODlxhx3RO+CoMZ0tS3SEGG/
-	 U7FEJ45AfLLXvhsg+/Ux4sSZK8v0mztI2zoucfNt/g0diw0dujIPS4NIMmeFQAxJJhWNx
-	 fiN9yY7++0ua18dSrjqkQ9D/+ZSFRuBMei7Nu4rMNkvdlpxelkjnJrb1GwJ7w+ihSPO+Z
-	 Ehh1E5QP6K6b1kX3QWYuoQI87SXoxK2+GLvozoG1mPwSCNbhZUg4vP7zNtRBe7AfrUQ==
+	bh=vPcF3ew/DbjyjY1P2aXpQY+7FzUVq7x48JLksY/PmTk=;
+	b=m9eo0vaTxXlJJY5jyAiVY46UIgxHZWEXoyYeLJqaeGGKXxzSecB9gBNJ2qn1H0lse16v
+	 PvEorlXHdyFNcNpj3oYa+ll+0RYxlnn9KO+A/OkkIcTRusV2PtVyweQr5I6E+97gGCauo
+	 SFfEfy6U1tS3Lt2P7qMt/86104yBWSugE3VEcE5dM9uAjQLaKAmbtIG6GeCaAmMOUS+1O
+	 VeLzA+x9IHRJMiWb7fakpLGsOkQJ5r7tvQvRprKG3b9S9vYSzaGDd2k8TgK5PdY/cpwaG
+	 94U1KEI1CfkcGRHMhSSeOcTpSQH2Q0dq7r2oFVSR2trO5tYprHpM/Hu/ePMXzxVfD/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kx9RPm2G;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CQmriAH1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E92606A327
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC87606A338
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kx9RPm2G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFFE71F0092B;
-	Thu, 10 Dec 2026 23:44:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CQmriAH1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA2261F00A06;
+	Thu, 10 Dec 2026 23:44:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946240;
-	bh=rEEY0lpGaCpiakYcxRfDGCUA3wIFFfa2KmtKDg+1W1o=;
+	d=linux-foundation.org; s=korg; t=1796946242;
+	bh=vPcF3ew/DbjyjY1P2aXpQY+7FzUVq7x48JLksY/PmTk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=kx9RPm2GgGdKwIWhFRZjqYVKeXV9ZhyFvKNJ5LVrbtudLoW5NLEsULfqw6zhkg8Xw
-	 /egH5+L8OVDuguzLReDdli5HU85F39MYjEFdbP5jzIpHbwu/hPu7rN1+s8rgBHKmj+
-	 3jDYCq3RVUB0wbYfx3zyT3IUzFrFNSJJWAtEiTkE=
-Date: Thu, 10 Dec 2026 15:44:00 -0800
-To: mm-commits@vger.kernel.org,mark@fasheh.com,jlbec@evilplan.org,
-	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
+	b=CQmriAH1zxGJ2c+6dDuwQMYOnQTNsGjiAfv5K3LxKq51gFSZHmdwPx2uCPdUJtgm3
+	 jD3n3bQCqG4x0DLPjKQvwAMiUphbXRC2UHrMhC97sHkOksdQxfgm0Ovmu73DLQRS5i
+	 WaoDDI1Hl/WYq88aykdaKQQv3dcsfyhkCE73/WvE=
+Date: Thu, 10 Dec 2026 15:44:01 -0800
+To: mm-commits@vger.kernel.org,shuah@kernel.org,joe@perches.com,
+	apw@canonical.com,akpm@linux-foundation.org,adobriyan@gmail.com,
+	fuqingshuang@kylinos.cn
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125025505.343454-3-joseph.qi@linux.alibaba.com>
-References: <20261125025505.343454-3-joseph.qi@linux.alibaba.com>
-Subject: [merged mm-nonmm-stable] ocfs2-check-chain-allocator-clusters-per-group-in-online-filecheck.patch removed from -mm tree
-Message-Id: <20261210234400.AFFE71F0092B@smtp.kernel.org>
+In-Reply-To: <20261120062933.3169112-1-fuqingshuang@kylinos.cn>
+References: <20261120062933.3169112-1-fuqingshuang@kylinos.cn>
+Subject: [merged mm-nonmm-stable] selftests-proc-skip-fd-003-kthread-if-run-as-non-root.patch removed from -mm tree
+Message-Id: <20261210234401.EA2261F00A06@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,58 +56,75 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: check chain allocator clusters per group in online filecheck
+     Subject: selftests/proc: skip fd-003-kthread if run as non-root
 has been removed from the -mm tree.  Its filename was
-     ocfs2-check-chain-allocator-clusters-per-group-in-online-filecheck.patch
+     selftests-proc-skip-fd-003-kthread-if-run-as-non-root.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: check chain allocator clusters per group in online filecheck
-Date: Wed, 25 Nov 2026 10:55:05 +0800
+From: Qingshuang Fu <fuqingshuang@kylinos.cn>
+Subject: selftests/proc: skip fd-003-kthread if run as non-root
+Date: Fri, 20 Nov 2026 14:29:33 +0800
 
-The online filecheck validator reports every dinode condition that
-ocfs2_validate_inode_block() checks, with its own message and an
--OCFS2_FILECHECK_ERR_INVALIDINO code instead of ocfs2_error().
+/proc/$KERNEL_THREAD/fd can only be opened with ptrace access, so
+openat() on the "fd" directory of a kernel thread returns EACCES
+when the test is run as non-root.  kernel_thread_fd() conflates this
+with "process is userspace process", the scan over /proc runs to
+completion without finding a usable descriptor and the test exits
+with 1 (KSFT_FAIL) instead of 4 (KSFT_SKIP):
 
-Add the clusters per group check there too, so a corrupt cl_cpg is
-reported by the filecheck interface as well rather than only being
-discovered when the suballocator extends the allocator.  As for the
-other chain list conditions this is not repairable, so it reports
-INVALIDINO and leaves the block untouched.
+  $ ./fd-003-kthread; echo $?
+  1
 
-Link: https://patch.msgid.link/20261125025505.343454-3-joseph.qi@linux.alibaba.com
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Distinguish the two cases and skip the test like the rest of
+selftests/proc does when privileges are missing, so that unprivileged
+runs report "skip" instead of a false failure.
+
+Link: https://patch.msgid.link/20261120062933.3169112-1-fuqingshuang@kylinos.cn
+Fixes: b2f5de0334f0 ("tools/testing/selftests/proc: test /proc/*/fd a bit (+ PF_KTHREAD is ABI!)")
+Signed-off-by: Qingshuang Fu <fuqingshuang@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
+Reviewed-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Joe Perches <joe@perches.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Alexey Dobriyan <adobriyan@gmail.com>
 
- fs/ocfs2/inode.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ tools/testing/selftests/proc/fd-003-kthread.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/fs/ocfs2/inode.c~ocfs2-check-chain-allocator-clusters-per-group-in-online-filecheck
-+++ a/fs/ocfs2/inode.c
-@@ -2221,6 +2221,15 @@ static int ocfs2_filecheck_validate_inod
- 			rc = -OCFS2_FILECHECK_ERR_INVALIDINO;
- 			goto bail;
- 		}
-+
-+		if (ocfs2_dinode_has_bad_chain_cpg(sb, di)) {
-+			mlog(ML_ERROR,
-+			     "Filecheck: invalid dinode #%llu: clusters per group %u\n",
-+			     (unsigned long long)bh->b_blocknr,
-+			     le16_to_cpu(cl->cl_cpg));
-+			rc = -OCFS2_FILECHECK_ERR_INVALIDINO;
-+			goto bail;
-+		}
+--- a/tools/testing/selftests/proc/fd-003-kthread.c~selftests-proc-skip-fd-003-kthread-if-run-as-non-root
++++ a/tools/testing/selftests/proc/fd-003-kthread.c
+@@ -36,6 +36,7 @@
+  *
+  * Return /proc/$PID/fd descriptor if process is kernel thread.
+  * Return -1 if a process is userspace process.
++ * Return -EACCES if run as non-root.
+  */
+ static int kernel_thread_fd(unsigned int pid)
+ {
+@@ -88,6 +89,8 @@ static int kernel_thread_fd(unsigned int
+ 	fd = -1;
+ 	if (flags & PF_KHTREAD) {
+ 		fd = openat(dir_fd, "fd", O_RDONLY|O_DIRECTORY);
++		if (fd == -1 && errno == EACCES)
++			fd = -EACCES;
  	}
+ 	close(dir_fd);
+ 	return fd;
+@@ -168,6 +171,8 @@ int main(void)
+ 		pid++;
+ 	}
+ 	/* EACCES if run as non-root. */
++	if (fd == -EACCES)
++		return 4;
+ 	if (pid >= 1024)
+ 		return 1;
  
- 	if (ocfs2_dinode_has_refcount_without_loc(di)) {
 _
 
-Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
+Patches currently in -mm which might be from fuqingshuang@kylinos.cn are
 
 
