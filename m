@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942332;
-	b=kFCi8dntUfC212NDXzfC5X4Sji0wqrCgb27nephl9/hBEt8bK9T5DLOxY4IyNragdmHe
-	 q3wL4O28ADX8VW4sfwFZzv/NcTB3LxdxCJLHzvrBHrkQPK4qkJ/N96AxXmDDiXo2yQOwo
-	 suDpR20sJ/mcDVXJ+4EAqONc49arFwfYR/M7tfXOpAabrXvtvhPj+V9bAJEj6+40hJQhg
-	 UnMS1+g8h+3hOt7XbKU1baUDpzfaG7N/CudXsJlpEoDsabEaWb431RAp/qwefvuFSlvpl
-	 eJa35T2Nkq3xQ9b15/O9DLmkz5cWsJB3Q4BnJMvbEF3CzG5Rkm+qMPi4BKDGbus/70A==
+	t=1796942334;
+	b=pONVOn9uMrxokZURc8jFh5eLVMbZuZCySRIYtBFaTqn4UVFVUa2AgNu9UxLvSZzEhm2Q
+	 lf5n0xNM6VgJQkwd3gfrnJ3gR8SajPqxJ6TJ02JlYrpMIYGG2evmKxEgzD9brnbeVZjL4
+	 QVa6LhMfNwXohDhnK73iJfc346FAE55V3LWTdsCiTKtBk3Tnbot1i6ncDGnvNDToBTtft
+	 Md7um5YX3KCOjbGfPJsmfyu8HCLP6qJdAAm43FZBuzZogmyw3UPLDXU6FlKHjvodLtWi8
+	 WpQj3PK316o1ykoJ+WbsjQs3YmWu8YuePdOVPn5EGGATPHOhpQuYuaKGIHeMmUQq8Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942334;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Tl772BFHOArXVAw9fmRfHj9WYXK6/IOV3prpDdaq5yU=;
-	b=MzfqX6244DvJa4bpSv2LWXNZwQ9eOuL0D5H3p0iGHr5krKdC4KK8eT84lUrD3SHJlV3+
-	 QiwFRPm780Oy96N4ZEPCKCz5IPhcaw4OGAFnye6P3F4P20YBmt8EajFswC4FgRdFCrnw3
-	 VJcHn2sBDzphQ65b6F77P9KAduegDZRtrW9Mun7qrigZbskaVt6vlxWWOXNiUGax/xi4r
-	 kf44oKSCvGdqmjjL8dk9+GqKXMHDsUZsj5L2vlCkodPUQcNy2viHEUz1CHElFUrQat1LJ
-	 nJQWq329Lpkj6PGppaMTnhjhJat54PGo7hpHssjvzbrvH0KiSFoD5BcV450Wd24i+YA==
+	bh=EIsr9tvuJTLd446V4a8kestOVs7xPdv9JmbRePu1on0=;
+	b=cV5z+1beW0WGGG7Kl1ONGm8U6L18cinNIemKfZFxMSL6AfY/fcVihQ2boh25D0OZ/69+
+	 WeCXKWaTYEq+/0bVUmthAy9XCVntGyYoFVv7xVifcp05HZwJjPEdZCR5qw1keFmXRl7D+
+	 rti+g3pBxzBF9YJ7u3g8SvJtmyQiV1MWutSAPAfTWGI0o1Bkt4CCsgDrYhj1t9MUeJxId
+	 QxBjToHlZEuS6AlzLWjM7a76lHh2WQd/H4LFsVMdQ8En1UxrJwWzZkERBFOtGknrR9F4q
+	 BLd0uwpzQ1XfOttD05tNSBEKZ1719ya2ePLkC+izzTBoIACzNfm6Rvtzadz4CAnKZiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=c76LD5+5;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JN6nY7Xn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FF5606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3DD8606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=c76LD5+5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DD111F0092B;
-	Thu, 10 Dec 2026 22:38:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JN6nY7Xn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90A2F1F0092B;
+	Thu, 10 Dec 2026 22:38:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942332;
-	bh=Tl772BFHOArXVAw9fmRfHj9WYXK6/IOV3prpDdaq5yU=;
+	d=linux-foundation.org; s=korg; t=1796942333;
+	bh=EIsr9tvuJTLd446V4a8kestOVs7xPdv9JmbRePu1on0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=c76LD5+5XVs2jmItpstqwGNunz5nRDq1/9WSu9ILRmOgD6D1qKq5NwGOg9nMYEOAM
-	 odQ/VYBcR8f3M8PY/Y/v26uHEgPeBFYM0MVED6BH55eQ38Ti81BhRaXz34ZwBoDVvl
-	 vBRMqjGJimkbn0Xbm6cWf2vlp2+G70u29Wyy6YVk=
-Date: Thu, 10 Dec 2026 14:38:51 -0800
-To: mm-commits@vger.kernel.org,jm5905938@gmail.com,sj@kernel.org,
-	akpm@linux-foundation.org
+	b=JN6nY7Xn6lZZiAz24Zf+IcrysAm9T5IEgSDhW+2zKy4wCfLU2jMziZ/Q9c1mCE5qF
+	 3blp2T7DX2K3jN1B+dzRLMnBtlNhhgGXLU7XQjIvQdGJrxT8bb5pO0G1RtddHpF/V+
+	 jP0ZI4zPhmLXG2p2nXxJndp8k1lFim//NbiRnVjI=
+Date: Thu, 10 Dec 2026 14:38:53 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261113051711.89274-2-sj@kernel.org>
-References: <20261113051711.89274-2-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-api-define-damon_filter_type_active.patch removed from -mm tree
-Message-Id: <20261210223852.4DD111F0092B@smtp.kernel.org>
+In-Reply-To: <20261113051711.89274-3-sj@kernel.org>
+References: <20261113051711.89274-3-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-ops-common-implement-damon_filter_type_active-operation.patch removed from -mm tree
+Message-Id: <20261210223853.90A2F1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,124 +54,46 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/api: define DAMON_FILTER_TYPE_ACTIVE
+     Subject: mm/damon/ops-common: implement DAMON_FILTER_TYPE_ACTIVE operation
 has been removed from the -mm tree.  Its filename was
-     mm-damon-api-define-damon_filter_type_active.patch
+     mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/api: define DAMON_FILTER_TYPE_ACTIVE
-Date: Thu, 12 Nov 2026 21:17:07 -0800
+Subject: mm/damon/ops-common: implement DAMON_FILTER_TYPE_ACTIVE operation
+Date: Thu, 12 Nov 2026 21:17:08 -0800
 
-Patch series "mm/damon: add lru-active probe filter type".
+Implement DAMON_FILTER_TYPE_ACTIVE operation.  Use folio_test_active()
+to show if the folio of the given memory is on an active LRU list.  The
+implementation is made on ops-common, so both vaddr and paddr gain the
+support of the filter type.
 
-The LRU-activeness of folios is useful information for understanding and
-optimizing the system.  DAMOS ops filter therefore supports filtering
-memory based on the information.  Using it, the information can be
-extracted in the folio granularity.  It is precise but expensive.  DAMON
-probe filter is the complementary way for getting the information in
-region granularity with much cheaper cost.  DAMON filter does not
-support LRU-activeness based filtering, though.  Add the support.
-
-Define new DAMON filter type, DAMON_FILTER_TYPE_ACTIVE, on core API
-(patch 1).  Add support for it on both vaddr and paddr operation set
-(patch 2).  Extend DAMON filter sysfs ABI to let users configure DAMON
-filters of the type using a new keyword, "active" (patch 3).  Finally,
-update the DAMON design document to explain the new type (patch 4).
-
-Test
-====
-
-Confirmed the functionality like below.
-
-First, start masim [1] to generate a ~476 MiB hot memory region.
-
-    $ ./masim.py run --config_file ./configs/stairs-500mb.cfg --repeat 10
-
-Second, start DAMON to monitor data access and active memory ratio of
-each region using DAMON user-space tool (damo) [2].
-
-    $ sudo ./damo start --target_pid $(pidof masim) \
-            --probe --probe_prep set_pgidle \
-                --probe_filter allow pgidle_unset \
-            --probe --probe_filter allow active \
-            --probe_weight 1 0
-
-Show the monitoring results.
-
-    $ sudo ./damo report attrs
-    heatmap: 00008[...]82222222222222222222222222222222222222222222222257777789999998888888874444445[...]8
-    # min/max temperatures: -1,580,000,000, 100,002,000, column size: 62.841 MiB
-    probes
-    - prep: set_pgidle, filter: allow pgidle_unset (weight: 1)
-    - allow active (weight: 0)
-    intervals: sample 5 ms aggr 100 ms (max probe hits 20)
-    #   size         address       age           probe_hits
-    0   253.047 MiB  85.984 TiB    15.800 s      0 0
-    1   4.000 KiB    127.984 TiB   15.400 s      0 20
-    2   120.000 KiB  127.984 TiB   15.300 s      0 0
-    3   1.450 GiB    127.407 TiB   11.300 s      0 0
-    4   498.738 MiB  127.409 TiB   11.200 s      0 0
-    5   500.273 MiB  127.409 TiB   11.100 s      0 0
-    6   502.055 MiB  127.409 TiB   10.900 s      0 0
-    7   461.926 MiB  127.411 TiB   6.500 s       0 0
-    8   351.754 MiB  127.410 TiB   1.600 s       0 0
-    9   497.930 MiB  127.411 TiB   0 ns          1 0
-    10  8.000 KiB    127.984 TiB   0 ns          6 0
-    11  476.340 MiB  127.410 TiB   1 s           20 0
-    memory bw estimate: 0 B per second
-    total size: 4.909 GiB
-    record DAMON intervals: sample 5 ms, aggr 100 ms
-
-The second (idx 1) 4 KiB memory region is not accessed for 15 seconds
-and the page for the region is on an active LRU list.  The last 476.340
-MiB memory region is accessed for each sample for the last one second as
-expected.  And nearly all pages of the region are not on an active LRU
-list.
-
-
-This patch (of 4):
-
-Knowing which memory is on Active LRU lists is useful for understanding
-and optimally operating systems.  Extend the DAMON core layer to be
-ready for support of that.  For that, define a new damon_filter_type,
-DAMON_FILTER_TYPE_ACTIVE.  It has no additional arguments and therefore
-no additional change in the core layer is needed.  Testing if a given
-memory is on an LRU list for the type of filter should be implemented in
-the operation set layer.
-
-Link: https://lore.kernel.org/20261113051711.89274-1-sj@kernel.org
-Link: https://patch.msgid.link/20261113051711.89274-2-sj@kernel.org
-Link: https://github.com/sjp38/masim [1]
-Link: https://github.com/damonitor/damo [2]
+Link: https://patch.msgid.link/20261113051711.89274-3-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
- include/linux/damon.h |    2 ++
- 1 file changed, 2 insertions(+)
+ mm/damon/ops-common.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/include/linux/damon.h~mm-damon-api-define-damon_filter_type_active
-+++ a/include/linux/damon.h
-@@ -780,6 +780,7 @@ struct damon_prep {
-  * @DAMON_FILTER_TYPE_PGIDLE_UNSET:	Pgidle is unset.
-  * @DAMON_FILTER_TYPE_PGIDLE_SET:	Pgidle is set.
-  * @DAMON_FILTER_TYPE_HUGEPAGE_SIZE:	Page is part of a hugepage.
-+ * @DAMON_FILTER_TYPE_ACTIVE:		LRU-active pages.
-  */
- enum damon_filter_type {
- 	DAMON_FILTER_TYPE_ANON,
-@@ -787,6 +788,7 @@ enum damon_filter_type {
- 	DAMON_FILTER_TYPE_PGIDLE_UNSET,
- 	DAMON_FILTER_TYPE_PGIDLE_SET,
- 	DAMON_FILTER_TYPE_HUGEPAGE_SIZE,
-+	DAMON_FILTER_TYPE_ACTIVE,
- };
- 
- /**
+--- a/mm/damon/ops-common.c~mm-damon-ops-common-implement-damon_filter_type_active-operation
++++ a/mm/damon/ops-common.c
+@@ -574,6 +574,13 @@ bool damon_ops_filter_match(struct damon
+ 		matched = filter->range_min <= folio_sz &&
+ 			folio_sz <= filter->range_max;
+ 		break;
++	case DAMON_FILTER_TYPE_ACTIVE:
++		if (!folio) {
++			matched = false;
++			break;
++		}
++		matched = folio_test_active(folio);
++		break;
+ 	default:
+ 		break;
+ 	}
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
