@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796883018;
-	b=UuPK9YuvzOSUVV88RuBXnI+CPa29xgI66fPMyPPj2sPXov+5NoQ2MbXbBb4YgxcHBPTy
-	 g4YpWlAVJglTa4RuD8eO9TJMI7YGNOJuj8yXhRBBeSbsE12TTN4Y+MeqH6fK7Uly/qr59
-	 jtBmYqwM4eZnfqhTDstEoGQVb3kP16KZYYKRy+WaAM2WqGEEG311BKiGyYmO9fzEnGTnt
-	 lio48qCdKSH05s/dbUd2s4iTycmes8JWH1pnvyfYbJ6QUoPZ3zUrw+lEiuOrBMZhPrZF6
-	 mT0emh7e2Q0nCBrlzvJRtVQKl0hvBSFuOzDjcOXAa+vgoLYkSEMVtDox6URXl1N0Qtg==
+	t=1796883449;
+	b=FfIQkLJ+vjmPxYPFoeW0cL5lDMel5sAeevlR3j3jRdwYENm8xDn3U/QZJ7WItqKUQECl
+	 jlqPAL/drFc/OFB7doZaUxHJjRkLBIDmfgNPnRW0zdD/Hrc5COdE9qpFZdIX3yUeLCD+X
+	 VKoh6/ubxguMiGyCHlzWzUzvSokf/T/XKyyHSJCmHWLgmV3uWkWP9VSNeDcZNcNprv11w
+	 4mGSGvS+0MAmbrZPs6r7gClFzbvavU43IiMP5/C7swVYstOn0Sd2XeogL8jz9P6RxAZ2D
+	 lBfiTSTtmBECWmzLUF5RCIMLM3Xh+e4ZZd1BtULvvVzdFxPs71IX93TBtcvLkF3nRJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796883018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796883449;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=lWdTKOvB9+2sVVomLeS+R/xRCC3ILI4PcMVfOquV9is=;
-	b=QAyDNNNryHFkidfZ3A4jhOf8bqDx1hCTzBVHsAFP0pSfQM5ESDek3UBGZqPX9uIdWQ5s
-	 gWCRu+rI7G7slvi4Z9UhG8Fe7sCrM/ZV/N8xcQIICnjQBRw7BSAstoeGeIminsD24lW8q
-	 UqtITW+ZQiYlIE57c06jIh9jcI0n0OY2EsZJ7yky/AEQYVa70UtLN4itDYTPxj6ckthqE
-	 XxSJtymp/nHJChm2B3OTgcb1bEZ2QvgtLKDBD2Cs+R/OusnkvVbbGcytxLT+JjAbx2wpM
-	 GByZuSNBOaFIy9apaxs8YeTZ8jE/ifHE7E+5D10RMKxuWo4aOvQzP7BqKKiIGhWjuxg==
+	bh=eGRS/DlX+AuD/upYR+L2sOi46DkojXAmx4gsIbFUFZw=;
+	b=arpnpFyMvbhvR/gcY/xkAzVQqkplmAZJl9CstIrfoSXTXWCZw6AMTKseOMsOITnXPJsf
+	 mgMIp6n3hzW3+KlBLdpIM+TAbzJidGRGslzqdYyYW/xzArlPsj9g9UGXQqyiKlthjI2JJ
+	 CRnt/yyatGvHfS5zRKtwXZp+5Zxn7XlM8/5/tipLA9/ucQJg9S6ot/CmEw/yThEKD7+4U
+	 sMuY7Bf/9x7Sv5Lc6ilqvBoSUyR/D6yehqoUZ9eOPoNDSp8Qw9JyWHchx7iPdxpdiz07P
+	 jbOHdkTYpPA/hO1qvvUa6854UEceH1iK7u5cxh54fAPVy1ikURmWUl5scgkM+vzZIQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Q1Om4R3U;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mMYR3ufJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF6E606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 06:10:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3983E606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 06:17:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Q1Om4R3U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 160211F0092B;
-	Thu, 10 Dec 2026 06:10:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mMYR3ufJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4BD11F0092B;
+	Thu, 10 Dec 2026 06:17:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796883018;
-	bh=lWdTKOvB9+2sVVomLeS+R/xRCC3ILI4PcMVfOquV9is=;
+	d=linux-foundation.org; s=korg; t=1796883449;
+	bh=eGRS/DlX+AuD/upYR+L2sOi46DkojXAmx4gsIbFUFZw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Q1Om4R3Uy4FFnS0CA/pFyhjvpBi7kiql+e0C2eN/gtkfSTA0gCXMPlTaKAVQO71tl
-	 14bInvjhuNlGli0Q65b34y6wkq/OgLrn/a+cKniBiuL6PaSf8SzEWHier3iDBrlQ0j
-	 8s8oXAxzpFVHneXzbx+JimyQHoDoZdJWIOs0RT2w=
-Date: Wed, 09 Dec 2026 22:10:17 -0800
-To: mm-commits@vger.kernel.org,osalvador@suse.de,muchun.song@linux.dev,
-	david@kernel.org,wujianyue000@gmail.com,akpm@linux-foundation.org
+	b=mMYR3ufJ27jtKKrfykrqQeORFFIFbh9KzmflBYD/xcHFAEgfpCOXc40oTEPOx5Q1x
+	 8au1VEhuZT7DZ8MSog2dBmNPDGFhbUPsxsbjJ7/Kz5iFSUB4jW5w06PPQ9HDtX72Lw
+	 I2nO5AhoC22wMMl1VCfy7WbC8OHlMJe+Fe58f+2E=
+Date: Wed, 09 Dec 2026 22:17:28 -0800
+To: mm-commits@vger.kernel.org,kuba@kernel.org,hawk@kernel.org,
+	tianyi.gao@linux.dev,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261210001916.129189-1-wujianyue000@gmail.com>
-References: <20261210001916.129189-1-wujianyue000@gmail.com>
-Subject: + mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2.patch added to mm-unstable branch
-Message-Id: <20261210061018.160211F0092B@smtp.kernel.org>
+In-Reply-To: <20261209144620.23733-1-tianyi.gao@linux.dev>
+References: <20261209144620.23733-1-tianyi.gao@linux.dev>
+Subject: + mailmap-add-entry-for-tianyi-gao.patch added to mm-nonmm-unstable branch
+Message-Id: <20261210061728.E4BD11F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,14 +55,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2.patch
+     Subject: mailmap: add entry for Tianyi Gao
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     mailmap-add-entry-for-tianyi-gao.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mailmap-add-entry-for-tianyi-gao.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -78,51 +78,37 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Jianyue Wu <wujianyue000@gmail.com>
-Subject: mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix
-Date: Thu, 10 Dec 2026 08:19:14 +0800
+From: Tianyi Gao <tianyi.gao@linux.dev>
+Subject: mailmap: add entry for Tianyi Gao
+Date: Wed,  9 Dec 2026 14:46:17 +0000
 
-make comments explain why-not-what, per Muchun
+Map my employer address to my linux.dev address.  I am leaving my current
+employer and will use the linux.dev address for kernel work from 18
+December 2026, so get_maintainer.pl should pick it instead of the employer
+one.
 
-Link: https://patch.msgid.link/20261210001916.129189-1-wujianyue000@gmail.com
-Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
+Link: https://patch.msgid.link/20261209144620.23733-1-tianyi.gao@linux.dev
+Signed-off-by: Tianyi Gao <tianyi.gao@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
+Acked-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
 
- mm/hugetlb.c |    9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .mailmap |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2
-+++ a/mm/hugetlb.c
-@@ -4979,8 +4979,8 @@ void hugetlb_split(struct vm_area_struct
- 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
- 
- 	/*
--	 * The reservation owner can unmap folios after vm_area_dup().
--	 * Copy the source VMA's flag while holding the file rmap lock.
-+	 * The reservation owner can unmap a folio after vm_area_dup(),
-+	 * leaving the new VMA without the flag that makes faults fail.
- 	 */
- 	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
- 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
-@@ -5368,7 +5368,10 @@ unsigned long move_hugetlb_page_tables(s
- 	/* Prevent race with file truncation */
- 	hugetlb_vma_lock_write(vma);
- 	i_mmap_lock_write(mapping);
--	/* Copy the source VMA's flag even if its PTEs are empty. */
-+	/*
-+	 * The reservation owner can unmap the source folio before the
-+	 * move. Preserve SIGBUS on later faults in the destination VMA.
-+	 */
- 	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
- 	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
- 		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
+--- a/.mailmap~mailmap-add-entry-for-tianyi-gao
++++ a/.mailmap
+@@ -977,6 +977,7 @@ Thomas Körper <socketcan@esd.eu> <thoma
+ Thomas Pedersen <twp@codeaurora.org>
+ Thorsten Blum <blum@kernel.org> <thorsten.blum@toblux.com>
+ Thorsten Blum <blum@kernel.org> <thorsten.blum@linux.dev>
++Tianyi Gao <tianyi.gao@linux.dev> <tianyi@cloudflare.com>
+ Tiezhu Yang <yangtiezhu@loongson.cn> <kernelpatch@126.com>
+ Tingwei Zhang <quic_tingwei@quicinc.com> <tingwei@codeaurora.org>
+ Tirupathi Reddy <quic_tirupath@quicinc.com> <tirupath@codeaurora.org>
 _
 
-Patches currently in -mm which might be from wujianyue000@gmail.com are
+Patches currently in -mm which might be from tianyi.gao@linux.dev are
 
-mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
-mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap-fix-2.patch
+mailmap-add-entry-for-tianyi-gao.patch
 
