@@ -1,48 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946260;
-	b=QV4xfUu5pqOmb6msskBfvOQDnGjvxG3TkBXtkjfV3JrtUSgzuJRCbZRFJ3KdVySj9oKv
-	 lJsv3RxdB+hA+yiy0rVmtO66LnYqAXuo0bxQjUz3RIOmuhF0kzjIX0F/M6Qom4ZQLOc8P
-	 Kg7T6CN9idN69jV5JBkeq+w5lZOhg83aphjf0/QC03uvOzRONpKHeFP87fpnnnED2vc2D
-	 Rx+xTQine2NWPCoKQweJ6EnuGPmpMipDzd1ViPuN4/IAnEejqAullStjxMZlXyKrk4ZmE
-	 PsSIOJzna6BPNEZl+wmCJvPaccwT9J0hnFJiT4iHa2rYSFaH6eEa2NMm9Cv+wYLhn8A==
+	t=1796946261;
+	b=YONclMBuakzLIx16q6UWxLVTAXqJTBMWpIhs8qHBe/Y+m1UkNGPJjPQRJCAABRyWgolo
+	 +TJ5x4YyLX0F/J4McfxjvaTXzcUt+ayyXN8QIzsHhR/k2wa9sQQIXH7swiBSMbG4gSIfR
+	 w7S3gY56RkSJe1UHyPJOEZfilw5c3lXNrTM+5jiMbnAvIaloTaKN5xu1IxqP32R+VYFUm
+	 K/TUhcp70TGvTtFOT+hZESeZgKOcKGzPYD+iscZCzQS0zigBbohowGszPVUyBiykAuZvC
+	 Rn3ltQ9szvKv9G8WwzDzU8mN+FDz4OwfWXhEpzUaIpG3pMhcYbTl2LF8ttNyb5v74Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946260;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946261;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=5TD+pybUMutVa9DbKMEj8Lk/U/bkx2NbEb0HZRCFxxs=;
-	b=DbHM79S3rt/MNcRofY+7uYmPvXJl7ibk4e2Kp5d02eeROdYkBwlx0QtYTZmzxnqa4wrB
-	 8DFLXcGXAFXvz7aQXMJD894jUNEEde0pVrTdpazXtClnaGu0bvFeSfwqtNvUtbD+A51Wm
-	 s1t9iF3i0M7nUV3j2eDX91miMCO6dcPji3Mx/D8O6CO6B0va+pjeksNpXWa3hMSLONXuH
-	 RWfNXwktPn8d6SYVVHOl2dDhyOj1aJ5kD2Uihs9ZSBqpOMBV4SZvt4k0Jbr6I6aa/wQUB
-	 Pj0SLVPgfCdefAVzZmkgm7hD7xv1wANVy4demlbajiW+W/yX4wcuWaTZI15DXKFf5nA==
+	bh=RjuegS0iKUNVSfBb/aGt1gSlNP6yc9Ua1wLALZ8g71Q=;
+	b=JoCf1lNlefNxcxzoyhRcWntesQ83j4jHDW3PpJu/o//dWKv3CobFswmOZaJBgn8MrLo7
+	 21FZFIL7RI6VFrUed35cGbRXFcm9tXGJkDCwL3rzyjUzDntpeAlWG/BmTZyMlCYDmlVaM
+	 JP75BN/Jl32icGAeESP7eHl74tE88IjIEDz9sXxD/IKk/9gg3oMSgKnCth4NNPKquXULQ
+	 fdt3VNf2FDmPdxp7gc3GJYEKYfIOS5a78vYyIuPXqcAbcVadjfPtyjp6zx1wy6QHf6ObK
+	 gtVUC2NkZzJvIw2jtQNtb5a5g5fQG8iLE1dYlauGON1H1OX60MYty2ZzZ0b9ZvCoWTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=N4CgRpqz;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mBqEtASy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059E5606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A4C606A325
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=N4CgRpqz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D851F00A04;
-	Thu, 10 Dec 2026 23:44:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mBqEtASy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFA991F0092B;
+	Thu, 10 Dec 2026 23:44:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946259;
-	bh=5TD+pybUMutVa9DbKMEj8Lk/U/bkx2NbEb0HZRCFxxs=;
+	d=linux-foundation.org; s=korg; t=1796946261;
+	bh=RjuegS0iKUNVSfBb/aGt1gSlNP6yc9Ua1wLALZ8g71Q=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=N4CgRpqzs21N63ZGieNYqZCSK7L68lKLpocmm8eApdWAeQEHMKzdrOnjn01xq9Csc
-	 zampxezj8U0+6jUsP4VKFq7NRoo+NWcQSHuTgy5Zj1w7iEsEE7PtXowT2m3R4vhyao
-	 5wiz9mavycGW4IuOajI8E4Z7Usidgyf/OCJtYI+w=
-Date: Thu, 10 Dec 2026 15:44:19 -0800
-To: mm-commits@vger.kernel.org,j4g8y7@gmail.com,akpm@linux-foundation.org
+	b=mBqEtASy7rSNldFtHaEfSAjOAhiERAa8Ldrr1NPgQpdwlJKzVhiLHK5VH6I52DKhK
+	 QqMEmbPYbt+Y1yYEw7OokzFRk2qKiDLzdAdknrxdLWd8i3j6bVYUGQo8yQhCS+Znt0
+	 CCmW21UYGdJ3q0kSTbJjRkCsRD6IprJKxPx+0OiM=
+Date: Thu, 10 Dec 2026 15:44:20 -0800
+To: mm-commits@vger.kernel.org,simona.vetter@ffwll.ch,paulmck@kernel.org,
+	nilay@linux.ibm.com,elver@google.com,ecree@solarflare.com,
+	dhowells@redhat.com,david@davidgow.net,corbet@lwn.net,
+	andriy.shevchenko@linux.intel.com,ajordanr@google.com,zhangcoder@yeah.net,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261130-nmi-backtrace-fix-typos-v1-1-1ef84a82593d@gmail.com>
-References: <20261130-nmi-backtrace-fix-typos-v1-1-1ef84a82593d@gmail.com>
-Subject: [merged mm-nonmm-stable] lib-nmi_backtrace-fix-two-typos-in-log-messages.patch removed from -mm tree
-Message-Id: <20261210234419.C3D851F00A04@smtp.kernel.org>
+In-Reply-To: <20261130032224.15372-2-zhangcoder@yeah.net>
+References: <20261130032224.15372-2-zhangcoder@yeah.net>
+Subject: [merged mm-nonmm-stable] list-add-missing-empty-list-check-to-list_cut_before.patch removed from -mm tree
+Message-Id: <20261210234420.EFA991F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,53 +58,73 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: lib/nmi_backtrace: fix two typos in log messages
+     Subject: list: add missing empty list check to list_cut_before()
 has been removed from the -mm tree.  Its filename was
-     lib-nmi_backtrace-fix-two-typos-in-log-messages.patch
+     list-add-missing-empty-list-check-to-list_cut_before.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Gabor Juhos <j4g8y7@gmail.com>
-Subject: lib/nmi_backtrace: fix two typos in log messages
-Date: Mon, 30 Nov 2026 20:47:22 +0100
+From: Ziran Zhang <zhangcoder@yeah.net>
+Subject: list: add missing empty list check to list_cut_before()
+Date: Mon, 30 Nov 2026 11:22:23 +0800
 
-Both messages in the nmi_trigger_cpumask_backtrace() are contains typos. 
-In the first message, the colon is misplaced, it should be printed before
-the bitmask.  In the second message, 'CPUS' should be written as 'CPUs'.
+Patch series "list: add missing empty list check to list_cut_before()", v4.
 
-Fix both.
+Patch 1 adds the missing list_empty() guard; patch 2 adds a KUnit
+test case.
 
-Link: https://patch.msgid.link/20261130-nmi-backtrace-fix-typos-v1-1-1ef84a82593d@gmail.com
-Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
+
+This patch (of 2):
+
+list_cut_before() lacks the list_empty() guard present in
+list_cut_position().  With an empty head, the function falls through
+to the pointer updates instead of returning early.
+
+Both helpers share the same kernel-doc wording:
+
+  'You should pass on @entry an element you know is on @head.'
+
+Nevertheless, list_cut_position() returns early for an empty head,
+and list_splice() also checks its source list before doing any
+pointer updates.  Make list_cut_before() consistent with them for
+the empty-list case.
+
+Link: https://lore.kernel.org/20261130032224.15372-1-zhangcoder@yeah.net
+Link: https://patch.msgid.link/20261130032224.15372-2-zhangcoder@yeah.net
+Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: David Gow <david@davidgow.net>
+Cc: Paul E. McKenney <paulmck@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Jordan R Abrahams-Whitehead <ajordanr@google.com>
+Cc: Marco Elver <elver@google.com>
+Cc: Nilay Shroff <nilay@linux.ibm.com>
+Cc: Edward Cree <ecree@solarflare.com>
+Cc: Simona Vetter <simona.vetter@ffwll.ch>
 
- lib/nmi_backtrace.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/linux/list.h |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/lib/nmi_backtrace.c~lib-nmi_backtrace-fix-two-typos-in-log-messages
-+++ a/lib/nmi_backtrace.c
-@@ -66,7 +66,7 @@ void nmi_trigger_cpumask_backtrace(const
- 		nmi_cpu_backtrace(NULL);
- 
- 	if (!cpumask_empty(to_cpumask(backtrace_mask))) {
--		pr_info("Sending NMI from CPU %d to CPUs %*pbl:\n",
-+		pr_info("Sending NMI from CPU %d to CPUs: %*pbl\n",
- 			this_cpu, nr_cpumask_bits, to_cpumask(backtrace_mask));
- 		nmi_backtrace_stall_snap(to_cpumask(backtrace_mask));
- 		raise(to_cpumask(backtrace_mask));
-@@ -81,7 +81,7 @@ void nmi_trigger_cpumask_backtrace(const
- 	}
- 
- 	if (!cpumask_empty(to_cpumask(backtrace_mask))) {
--		pr_warn("After " __stringify(NMI_BT_TIMEOUT_SEC) " seconds, these CPUS still haven't responded to the NMI: %*pbl\n",
-+		pr_warn("After " __stringify(NMI_BT_TIMEOUT_SEC) " seconds, these CPUs still haven't responded to the NMI: %*pbl\n",
- 			cpumask_pr_args(to_cpumask(backtrace_mask)));
- 
- 		nmi_backtrace_stall_check(to_cpumask(backtrace_mask));
+--- a/include/linux/list.h~list-add-missing-empty-list-check-to-list_cut_before
++++ a/include/linux/list.h
+@@ -555,6 +555,11 @@ static inline void list_cut_before(struc
+ 				   struct list_head *head,
+ 				   struct list_head *entry)
+ {
++	if (list_empty(head)) {
++		INIT_LIST_HEAD(list);
++		return;
++	}
++
+ 	if (head->next == entry) {
+ 		INIT_LIST_HEAD(list);
+ 		return;
 _
 
-Patches currently in -mm which might be from j4g8y7@gmail.com are
+Patches currently in -mm which might be from zhangcoder@yeah.net are
 
 
