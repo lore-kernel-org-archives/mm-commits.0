@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946232;
-	b=5tq2YS+HpaKZwnEEy/MIcaLVwLNDC0cZ9Jw4plL41kxD+Yf9MIS0wMnSJFluqFGu1xvj
-	 NhevfdpTxtBW2RhtKOWxZFOmA5nAsQ6HR3wYNu3LL4fvbGrtJTjRsEfFE4AwVYxr9QcFA
-	 8UOtLbuiGjk3L7+co0euS/Uzw/WWlEGanmJFMw0DTmnwyhCmNFFk1oWnC1+CCtSHUWcLN
-	 dGlcjGkJLPdAquWqXMPZd12IQoRA/2BTXx6sfZKjGFGQxNwrgeKZlkBpop0ca/KIAdtOp
-	 WAb24cVKvhrXmP+syJSTjnRZlnGAbhLgghAqISbNBc/sP27G6aH6LDkWCclzlbbXUlw==
+	t=1796946234;
+	b=EmJVzQC2KSZfVQSFuKuFoDMPNuWiJ/jdcAGNabzsBe8hWBBRVa0baRtcH+d83+bDBJss
+	 Zk+9/QtKee4FIB9wb5YVZoD6zn1DDtZBDx23ldehIxOlVmWALLEGJP9c2jjUn4S5Tt6fr
+	 YLMGlj5KNRdmUNHJjcKWII7xpC6RpbfVjI1uQs00lGv7hqATZHHyqSjLzbbXzkzJsILQb
+	 16t6isitQgSoZEEQbkEekLri7/f5d//O/O3w/CHyJ2fDnbOQ9RO+2VNzeNbr/eP1q98FP
+	 D+iak0LSrhNPukciXT4gGrbvbPXfysmJOjTqIbZvWpRiHLhld6FVZjvts8qminDMdUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946234;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=1C1jfDdLoiDgq20B+PSQW/drudTIvh0+AoN0b7YNbkE=;
-	b=qymXtCz7Zf3WNdqbJnaYfAP52EqNlL7tqld97OFAVA06+/SNtcPFcSZul5cshCrXBkne
-	 OlTE+Rlm9V92LrdEXC6XAsyV/sJf8ffqtsNxV6XEr3QJ9z61UCzwVQRhlle8uY5K8Gu+E
-	 Wfnb6RdnXODfXnaZVmneed+VkyV6ScDt6YLMpXYMFRnKFxd6+HW3LJ68BWmXdl7hlroJz
-	 JZ+ywQE1CYEXr5QRnQudfba0cYjUuoX/1o3HjZZziCGYQ0nBbMg3ZfTzGYkaJXL1+VSgp
-	 4g/8SSNGleUEtnX5Lsc514+aEHUD5vH3z5iQq0qwqKY5QVVmp2PdjzS1QK3Ct5Z1uEA==
+	bh=Zy9waZcrrk2HxJJ9DiKNgAg1EimGkqCGrSFgyIHF6Fg=;
+	b=q3yY2qDnmLcpF/cUSdzdhpbue89txDJub9cGCszq+0VNvTvxfT8CeK2m4NtNAgc1a1eB
+	 zbUjApfSf9tuXz0kXaIglK/kuRv6Pjbv4QGgdH0QuiEZxVEiFV51YhCV2aH9O+lR7PGcN
+	 a4XSx9BpAA84tZlk+do3HY45GSR080LMwB1yalS5xMaqfXcudByPIRJh8X6EQLe37kkjo
+	 k+IOsJmlTvuL4sZJfdCB54i/3AoOqmdWAJYpyyKzwCVEPT37o+4dtu7zXh64PT72taVG7
+	 ev2M9OXJTSuTZ+sRkVj1Hb0HHrUctzi7AzL9Eb2BrujPRA9aqNWFSNLPl5ta23YNqAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j8hmF7sa;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bNW8W2E9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C40B5606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10341606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j8hmF7sa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595C81F00936;
-	Thu, 10 Dec 2026 23:43:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bNW8W2E9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A1C01F0092B;
+	Thu, 10 Dec 2026 23:43:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946232;
-	bh=1C1jfDdLoiDgq20B+PSQW/drudTIvh0+AoN0b7YNbkE=;
+	d=linux-foundation.org; s=korg; t=1796946233;
+	bh=Zy9waZcrrk2HxJJ9DiKNgAg1EimGkqCGrSFgyIHF6Fg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=j8hmF7sa43aoZ8eWasCYn3sOLyakxxhksZr9+ugCQqdSD166jyzA2PZ9O60GaP2v5
-	 AtGL8BC7J31UFu2hDYFFoHDAiQsYOoRM8UUsc2Gpxa8wsUtCgsMRzZb1L27JIVv+Wr
-	 2l1K2hV/l3N3g45pAGKJPknDkcVjds518JH++PJE=
-Date: Thu, 10 Dec 2026 15:43:51 -0800
-To: mm-commits@vger.kernel.org,yukuai@fygo.io,xiao@kernel.org,song@kernel.org,
-	markus.stockhausen@collogia.de,magiclinan@didiglobal.com,hch@lst.de,
-	ebiggers@kernel.org,david.laight.linux@gmail.com,mc@raidlab.org,
-	akpm@linux-foundation.org
+	b=bNW8W2E9AV8tgQ7FBUqoPNcmHs7/1NIHLFQODccQtKWvYBzkDoM4Tth+dHbvVaHAV
+	 BrxekjNuUq0aGd/RKUBhsghNmTJadjaihwdyixB7DzSEyR0wJ0480O4fa6tG6yYb4S
+	 3gc7824FDNCs/260vO2CvsDiwx+OuLJzI7HimBxY=
+Date: Thu, 10 Dec 2026 15:43:53 -0800
+To: mm-commits@vger.kernel.org,shuah@kernel.org,linux@weissschuh.net,
+	ivan.orlov0322@gmail.com,sashal@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261122032933.2306875-4-mc@raidlab.org>
-References: <20261122032933.2306875-4-mc@raidlab.org>
-Subject: [merged mm-nonmm-stable] raid6-prefetch-q-with-prefetcht0-in-the-x86-x4-xor_syndrome-functions.patch removed from -mm tree
-Message-Id: <20261210234352.595C81F00936@smtp.kernel.org>
+In-Reply-To: <20261105125701.1605281-2-sashal@kernel.org>
+References: <20261105125701.1605281-2-sashal@kernel.org>
+Subject: [merged mm-nonmm-stable] selftests-prctl-skip-the-anonymous-vma-naming-test-when-unsupported.patch removed from -mm tree
+Message-Id: <20261210234353.8A1C01F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,98 +55,77 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: raid6: prefetch Q with prefetcht0 in the x86 x4 xor_syndrome functions
+     Subject: selftests/prctl: skip the anonymous VMA naming test when unsupported
 has been removed from the -mm tree.  Its filename was
-     raid6-prefetch-q-with-prefetcht0-in-the-x86-x4-xor_syndrome-functions.patch
+     selftests-prctl-skip-the-anonymous-vma-naming-test-when-unsupported.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Miroslav Cimerman <mc@raidlab.org>
-Subject: raid6: prefetch Q with prefetcht0 in the x86 x4 xor_syndrome functions
-Date: Sun, 22 Nov 2026 03:29:33 +0000
+From: Sasha Levin <sashal@kernel.org>
+Subject: selftests/prctl: skip the anonymous VMA naming test when unsupported
+Date: Thu, 05 Nov 2026 07:56:59 -0500
 
-The x4 xor_syndrome() functions for SSE2, AVX2 and AVX-512 prefetch Q
-with prefetchnta. That hint is meant for data that is used once. Q is
-read, updated and written back with normal stores, and md calls
-xor_syndrome() twice on the same P/Q page for each write.
+Patch series "selftests: target selection fixes for cross and LLVM builds".
 
-Prefetch Q with prefetcht0, which keeps it in all cache levels. The data
-blocks are read once and keep prefetchnta.
+A few suites select their tests from the build host instead of the
+target, or depend on the host C library in ways that break cross
+builds:
 
-Time per write measured in a userspace harness in md's read-modify-write
-pattern (two xor_syndrome() calls on the same P/Q page), avx512x4 on a
-Xeon Gold 6130, 2-24 data disks, write to the first, middle and last
-data disk, median of 10 passes:
+ - set-anon-vma-name-test fails instead of skipping on kernels built
+   without CONFIG_ANON_VMA_NAME.
 
-  P and Q in DRAM:      -2.2% (geometric mean), up to -5.7%
-  P and Q in L3:        +0.2%
-  P and Q in L1/L2:     +0.3%
+ - kexec only recognizes the ppc64le spelling of PowerPC and decides
+   about the x86-64 jump test from the build host.
 
-The gain comes with 2-8 data disks, where Q is a larger part of the
-work. The SSE2 and AVX2 versions were not measured.
+ - size links a custom _start against the static C library, which
+   fails on ARM with clang and on LoongArch; it now uses nolibc.
 
-Link: https://patch.msgid.link/20261122032933.2306875-4-mc@raidlab.org
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
+The patches are independent of each other and apply on
+mm-nonmm-unstable.
+
+
+This patch (of 3):
+
+PR_SET_VMA_ANON_NAME is only implemented when CONFIG_ANON_VMA_NAME is
+enabled. Without it, set_anon_vma_name() returns -EINVAL for every
+request, so set-anon-vma-name-test reports a failure on kernels that
+simply do not provide the feature:
+
+  # renaming: Expected rename_vma(...) (-22) >= 0
+  not ok 1 vma.renaming
+
+Probe the interface in the fixture setup by clearing the name of the
+anonymous mapping, which succeeds whenever the feature is available,
+and skip the test when the kernel rejects the request with EINVAL.
+
+Link: https://lore.kernel.org/20261105125701.1605281-1-sashal@kernel.org
+Link: https://patch.msgid.link/20261105125701.1605281-2-sashal@kernel.org
+Fixes: 5290586186d2 ("selftests: prctl: Add new prctl test for PR_SET_VMA action")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Eric Biggers <ebiggers@kernel.org>
-Link: https://lore.kernel.org/linux-raid/20261116210440.GE229817@google.com/
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Cc: Song Liu <song@kernel.org>
-Cc: Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>
-Cc: Xiao Ni <xiao@kernel.org>
-Cc: David Laight <david.laight.linux@gmail.com>
-Cc: Markus Stockhausen <markus.stockhausen@collogia.de>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Ivan Orlov <ivan.orlov0322@gmail.com>
+Cc: Thomas Weißschuh <linux@weissschuh.net>
 
- lib/raid/raid6/x86/avx2.c   |    4 ++--
- lib/raid/raid6/x86/avx512.c |    4 ++--
- lib/raid/raid6/x86/sse2.c   |    4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ tools/testing/selftests/prctl/set-anon-vma-name-test.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/lib/raid/raid6/x86/avx2.c~raid6-prefetch-q-with-prefetcht0-in-the-x86-x4-xor_syndrome-functions
-+++ a/lib/raid/raid6/x86/avx2.c
-@@ -408,8 +408,8 @@ static void raid6_avx24_xor_syndrome(int
- 			asm volatile("vpxor %ymm13,%ymm12,%ymm12");
- 			asm volatile("vpxor %ymm15,%ymm14,%ymm14");
- 		}
--		asm volatile("prefetchnta %0" :: "m" (q[d]));
--		asm volatile("prefetchnta %0" :: "m" (q[d+64]));
-+		asm volatile("prefetcht0 %0" :: "m" (q[d]));
-+		asm volatile("prefetcht0 %0" :: "m" (q[d+64]));
- 		/* P/Q left side optimization */
- 		for (z = start-1 ; z >= 0 ; z--) {
- 			asm volatile("vpxor %ymm5,%ymm5,%ymm5");
---- a/lib/raid/raid6/x86/avx512.c~raid6-prefetch-q-with-prefetcht0-in-the-x86-x4-xor_syndrome-functions
-+++ a/lib/raid/raid6/x86/avx512.c
-@@ -476,8 +476,8 @@ static void raid6_avx5124_xor_syndrome(i
- 				       "m" (dptr[z][d+128]),
- 				       "m" (dptr[z][d+192]));
- 		}
--		asm volatile("prefetchnta %0\n\t"
--			     "prefetchnta %1\n\t"
-+		asm volatile("prefetcht0 %0\n\t"
-+			     "prefetcht0 %1\n\t"
- 			     :
- 			     : "m" (q[d]), "m" (q[d+128]));
- 		/* P/Q left side optimization */
---- a/lib/raid/raid6/x86/sse2.c~raid6-prefetch-q-with-prefetcht0-in-the-x86-x4-xor_syndrome-functions
-+++ a/lib/raid/raid6/x86/sse2.c
-@@ -405,8 +405,8 @@ static void raid6_sse24_xor_syndrome(int
- 			asm volatile("pxor %xmm13,%xmm12");
- 			asm volatile("pxor %xmm15,%xmm14");
- 		}
--		asm volatile("prefetchnta %0" :: "m" (q[d]));
--		asm volatile("prefetchnta %0" :: "m" (q[d+32]));
-+		asm volatile("prefetcht0 %0" :: "m" (q[d]));
-+		asm volatile("prefetcht0 %0" :: "m" (q[d+32]));
- 		/* P/Q left side optimization */
- 		for ( z = start-1 ; z >= 0 ; z-- ) {
- 			asm volatile("pxor %xmm5,%xmm5");
+--- a/tools/testing/selftests/prctl/set-anon-vma-name-test.c~selftests-prctl-skip-the-anonymous-vma-naming-test-when-unsupported
++++ a/tools/testing/selftests/prctl/set-anon-vma-name-test.c
+@@ -93,6 +93,9 @@ FIXTURE_SETUP(vma) {
+ 					MAP_PRIVATE, self->fd_not_anon, 0);
+ 	ASSERT_NE(self->ptr_not_anon, MAP_FAILED);
+ 	close(self->fd_not_anon);
++
++	if (rename_vma((unsigned long)self->ptr_anon, AREA_SIZE, NULL) == -EINVAL)
++		SKIP(return, "PR_SET_VMA_ANON_NAME is not supported");
+ }
+ 
+ FIXTURE_TEARDOWN(vma) {
 _
 
-Patches currently in -mm which might be from mc@raidlab.org are
+Patches currently in -mm which might be from sashal@kernel.org are
 
 
