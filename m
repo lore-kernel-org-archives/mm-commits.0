@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942398;
-	b=PDXihgrbXj/0l8AMdrHF2XuukuPbawfAJtUYpLH6xpALM0VFZUZXHk9swGLZoV3q6J1w
-	 ajiBnPgXGrgX2RUwo80J7usJRv0fDGkPh9qSwCKfih2yEOmbHgiSop6f4L1p3U5l4hKxo
-	 rx9oUBNtvU1e1Uvt1THH7DPK1knxfP2yokx3K2heV0UZoSXcd6CS31Sn+OpGPN219v+Gj
-	 yJuG7Mlj21Aca+tzl4vM+f3bateAPkhF/JL3ZFt818AzCFVmeGP8yJPQnM2aaRvDpLn8T
-	 QGTGsAuUOWwWFidECZrdWtdH0js1k0f4aUsztAK+qwgCSZWbgvFjFYR8RpyCLr+usAA==
+	t=1796942399;
+	b=bqElgF+6uRR/Sh+HLhWck6sxij5WLSyXog1nAqaqGhNCKqnBpmFl9koVr1/SU8gzA82C
+	 RPFHWLOb2HlbdM+2sRfZJsgJAf5VXM1Ptq/7qfQMOMoiEgsURLV0JG1K4EvUV/1Rge+FG
+	 /a6oVufJpatSZJuxTCaMHbvUgii5P9SbWmLNkeIq9PT+U3iYay4tY8MlvYOmJT98ybnqR
+	 AmzBrEIjlIhq+PtmY2EBSfWq9m4Ku5rnfpxqnwYTKGr7DIKHiI6qCtnPormkIt0jHfWaO
+	 jXEtgsiOO82tqoVq3JKTM6x/22oBW/iDSkM2CgrXfF5PLkIWueFntUYdTrQhqMP7Wtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942399;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=cL5usIMRG+AXD+2tBzYqyi5zqsdBDy3ZBweQAb+Ejfc=;
-	b=l9as1Xh8ilSGiH48Bpy/K+KOoHZiE+EAtUu0VfHKjzVyb/ZaFOLCH/tSba4WQRbHC/1W
-	 B9qISrWQph2SCMjYNNcC1Qal42oThMbAlggzc9a88HBBw/2qoanmjeREjOmbuj+mQJAOY
-	 vWa2ivmFU15L2bhJFMnc1QFkpsnGGGqt5waolHA0PN367zQ2ASAsOs4iM1wrP07KX9GHO
-	 cyMCNHd8uxWGhpjTtLrFsokiA3BGJQQGDgLUpbiow7pPdJYrfcmloPEGK50PLYXeqg3mM
-	 oJ3oRmUPASXlsk/FeY5gHQt3Sj1/BGlOK9leTXfReJV/X+ZxnHEw8yvF4JH8RojtH/A==
+	bh=FDWJpJNqGWbZ/AmU0aiTdBh6e/KPD/pc9CDQzB1nokM=;
+	b=o+GpxVNzIvpssyEZQYRUhVdA+crnR54O6miXEQgBnF7ZOfLrBljvruRJLeN6cL6f5nWk
+	 A+Oy5Hx63EIHmgq4PhkseLiUjT7r2jvUFAkt5D41u5uVnEdJnqPqb5llI1VV3hfhA0AdS
+	 Q6zfNnThwxw5yUx4138ndm3AngGx8oW0+3C6aeCwr6sVmK2T/dA9mwGuXs6okkVXtLKjw
+	 T6dksnqqlcVCPM7EKXQTj0FOsWh0l5RIH4vzWOcS3SGapr56t/VDU3dShX4RuTHHgBPf5
+	 nyZp6I+uBrmIjHfZxKSsUphWcq2HUdtxXDxkDvL/7SkX1XIEaUV+SlpXPN5tR549h7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Dq306veK;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="wOMc/Rv/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D65606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BDA606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Dq306veK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753E81F00A04;
-	Thu, 10 Dec 2026 22:39:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wOMc/Rv/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D45E1F00A06;
+	Thu, 10 Dec 2026 22:39:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942398;
-	bh=cL5usIMRG+AXD+2tBzYqyi5zqsdBDy3ZBweQAb+Ejfc=;
+	d=linux-foundation.org; s=korg; t=1796942399;
+	bh=FDWJpJNqGWbZ/AmU0aiTdBh6e/KPD/pc9CDQzB1nokM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Dq306veKB2dsrzws7AgHnjQtfb8KLvAWOVi7hYPiKnA8qz/29EJKmayPhRkZbnuuo
-	 tB9gEROLL/1irs+dHSmr6AIZAS9A2De2nrFk8DiXYnCrHDmNk/WKslrSmJaU/OoN0y
-	 Xpgz1OQ5YBCDHsSka4BrtqE851rfDPQ9gvaIfx7Y=
-Date: Thu, 10 Dec 2026 14:39:58 -0800
-To: mm-commits@vger.kernel.org,yuanchu@google.com,ycshark.kim@samsung.com,
-	weixugc@google.com,shakeel.butt@linux.dev,roman.gushchin@linux.dev,
-	qi.zheng@linux.dev,muchun.song@linux.dev,mkoutny@suse.com,mhocko@kernel.org,
-	ljs@kernel.org,kasong@tencent.com,jason.sim@samsung.com,
-	jaewon31.kim@samsung.com,hannes@cmpxchg.org,dskiba@google.com,
-	david@kernel.org,david@fromorbit.com,baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
-	tjmercier@google.com,akpm@linux-foundation.org
+	b=wOMc/Rv/MNgFQwCAkAV+yqcspOXt1AjYHkEWKVM+1UOVZXTnecMY+2hJKZUt9bkk4
+	 skvPGDq+5MKbuhr6WxXafG7ymnS9BS2M4o6A9qgs0uXuJeg56AiuLwkY8vLjIoIYYD
+	 Cm3YLAFnt/R9s56hyDuuPmN3IbWvZVOPss7Yrnko=
+Date: Thu, 10 Dec 2026 14:39:59 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	rppt@kernel.org,mhocko@suse.com,ljs@kernel.org,liam@infradead.org,
+	elkin@google.com,david@kernel.org,irogers@google.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261106235904.1092712-1-tjmercier@google.com>
-References: <20261106235904.1092712-1-tjmercier@google.com>
-Subject: [merged mm-stable] mm-workingset-compare-shadow-nodes-node-wide-without-kmem-accounting.patch removed from -mm tree
-Message-Id: <20261210223958.753E81F00A04@smtp.kernel.org>
+In-Reply-To: <20261119170517.1515872-1-irogers@google.com>
+References: <20261119170517.1515872-1-irogers@google.com>
+Subject: [merged mm-stable] mm-backing-dev-pass-%s-format-string-to-device_create-in-bdi_register_va.patch removed from -mm tree
+Message-Id: <20261210223959.9D45E1F00A06@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,98 +57,62 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: workingset: compare shadow nodes node-wide without kmem accounting
+     Subject: mm/backing-dev: pass "%s" format string to device_create() in bdi_register_va()
 has been removed from the -mm tree.  Its filename was
-     mm-workingset-compare-shadow-nodes-node-wide-without-kmem-accounting.patch
+     mm-backing-dev-pass-%s-format-string-to-device_create-in-bdi_register_va.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "T.J. Mercier" <tjmercier@google.com>
-Subject: mm: workingset: compare shadow nodes node-wide without kmem accounting
-Date: Fri,  6 Nov 2026 15:59:04 -0800
+From: Ian Rogers <irogers@google.com>
+Subject: mm/backing-dev: pass "%s" format string to device_create() in bdi_register_va()
+Date: Thu, 19 Nov 2026 09:05:17 -0800
 
-count_shadow_nodes() limits the number of xarray nodes holding shadow
-entries to 1/8th of the pages that could be using them.  For a memcg, it
-counts the LRU and slab pages local to that memcg.
+bdi_register_va() formats (fmt, args) into bdi->dev_name via vsnprintf()
+and then passes bdi->dev_name directly as the format string argument to
+device_create(), causing vsnprintf() to run a second time on the already
+formatted device name with no variadic arguments.  If a caller formats an
+identifier containing '%', device_create() interprets it as format
+specifiers and reads arbitrary stack slots.
 
-With kmem accounting disabled (cgroup.memory=nokmem), shadow nodes are not
-charged to any memcg and __list_lru_init() makes the shadow_nodes list_lru
-non-memcg-aware, so all shadow nodes of a NUMA node are on a single list. 
-shrinker_alloc() falls back to a non-memcg-aware shadow node shrinker,
-which shrink_slab() only invokes for the root memcg.  count_shadow_nodes()
-therefore compares every shadow node on the NUMA node against the pages
-local to the root memcg.
+Pass "%s", bdi->dev_name to device_create().
 
-When most tasks run in child memcgs, the root memcg only holds a small
-fraction of all pages, so the shadow node limit derived from the root
-memcg page count is far below the number of shadow nodes on the NUMA node.
-Since the shrinker has seeks == 0, every root shrink_slab() call trims
-about half of the "excess" shadow nodes.  Most refault information is
-thrown away, so refaults of recently evicted file folios are not detected.
-Refaulted folios lose PG_workingset and the workingset_refault and
-workingset_restore stats drop.
+Found via an x86_64 LLVM=1 (Clang 21.1.8) allyesconfig audit with
+-Wformat-security enabled; fix and changelog drafted with an AI coding
+assistant.  Build-tested under LLVM=1 W=1 and -Wformat-security; not
+runtime-tested with '%' in backing-device names.
 
-In testing on devices with kmem accounting disabled, moving tasks from the
-root memcg into per-application memcgs dropped workingset_nodes from
-~37,000 to ~900 and raised workingset_nodereclaim 4.6x while pgsteal_file
-rose by ~12%.
-
-When kmem accounting is disabled, compare the shadow nodes against the
-whole NUMA node, as is done without memcg.  Behavior with kmem accounting
-enabled is unchanged.
-
-Link: https://patch.msgid.link/20261106235904.1092712-1-tjmercier@google.com
-Signed-off-by: T.J. Mercier <tjmercier@google.com>
+Link: https://patch.msgid.link/20261119170517.1515872-1-irogers@google.com
+Fixes: 6bd87eec23cb ("bdi: add a ->dev_name field to struct backing_dev_info")
+Signed-off-by: Ian Rogers <irogers@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Jaeseon Sim <jason.sim@samsung.com> # Galaxy A18 LTE
-Tested-by: Youngchan Kim <ycshark.kim@samsung.com> # Galaxy S27
-Tested-by: Dmitry Skiba <dskiba@google.com> # Pixel 10
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Jaewon Kim <jaewon31.kim@samsung.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Dave Chinner <david@fromorbit.com>
-Cc: Michal Koutný <mkoutny@suse.com>
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Elkin Cruz <elkin@google.com>
 
- mm/workingset.c |   11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ mm/backing-dev.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/mm/workingset.c~mm-workingset-compare-shadow-nodes-node-wide-without-kmem-accounting
-+++ a/mm/workingset.c
-@@ -682,7 +682,16 @@ static unsigned long count_shadow_nodes(
- 	 * PAGE_SIZE / xa_nodes / node_entries * 8 / PAGE_SIZE
- 	 */
- #ifdef CONFIG_MEMCG
--	if (sc->memcg) {
-+	/*
-+	 * Without kmem accounting the shadow_nodes list_lru is not
-+	 * memcg-aware. So the count above covers the whole NUMA node, and the
-+	 * shrinker only runs for the root memcg, whose local pages can be a
-+	 * small fraction of the node's when most tasks run in child memcgs.
-+	 * Compare the shadow node count against the memcg page count only when
-+	 * the shadow_nodes list_lru is memcg-aware. Otherwise use the NUMA node
-+	 * page count as is done without memcg.
-+	 */
-+	if (sc->memcg && shadow_nodes.memcg_aware) {
- 		struct lruvec *lruvec;
- 		int i;
+--- a/mm/backing-dev.c~mm-backing-dev-pass-%s-format-string-to-device_create-in-bdi_register_va
++++ a/mm/backing-dev.c
+@@ -1097,7 +1097,8 @@ int bdi_register_va(struct backing_dev_i
+ 		return 0;
+ 
+ 	vsnprintf(bdi->dev_name, sizeof(bdi->dev_name), fmt, args);
+-	dev = device_create(&bdi_class, NULL, MKDEV(0, 0), bdi, bdi->dev_name);
++	dev = device_create(&bdi_class, NULL, MKDEV(0, 0), bdi, "%s",
++			    bdi->dev_name);
+ 	if (IS_ERR(dev))
+ 		return PTR_ERR(dev);
  
 _
 
-Patches currently in -mm which might be from tjmercier@google.com are
+Patches currently in -mm which might be from irogers@google.com are
 
 
