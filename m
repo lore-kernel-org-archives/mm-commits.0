@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942533;
-	b=URozynvrDe3OFqpQd0FNRqRQnAaBUi1bTXB1runakjGqy4WOu74uLk7I724Or1WK4CM5
-	 RZRsxB0bEGFxL5nPETsv8b/d8UOzjjCmFwsJ/7Ct4cov9E/6R2RwHWlhKDDxkaSAX3Y4G
-	 dvuvmGE1NpmMxFQnlER7iVa/sEjUhTPYw7c0Axo685OsRKccqCj+JZHPiGDyPJxgAevDe
-	 A6vXwGTQFFgxYde6VoS2NGpRT7t+7rtG9y4W49lKiZUAkO2X1ASSwSzFWrHgI3gO47gRG
-	 Z72sH3pSese9G8ZiLkZGMQZiS4Q7GL+i/2SrpUbPe+29w59qlUIgKr0rmMxaaNrRliw==
+	t=1796942528;
+	b=imjbG1eiZl6nyuVcPE/5uBzrDXSq2eNUgc1l0YEQS7vPAwunGb/9GnwQkGr7HO2UEuib
+	 0dMQFYMDmiEYvZ0rkEXJCKqFpzD0zTtov332Qajqpd/QaNjPjZ2dI5pZqUEMfkUetsB8L
+	 Ho41vI6Nt0aX0YByNGDbbPzS92tTB3rs2DIO8aXoXEaA/eB1Te+lJaPnHZd887npTrvD4
+	 o7SNpeOjQ2KTuvwD31LX4OcVl+3ybRI2UaIhDQ8dSEu+0Bu4dhsXFeP1JbCGYmyzpacqy
+	 9FLPF2UUN8u9ATCSmR5oiAN5hrPnH5fluGcSdgHDxn1af9iubZYWFvNJ17knciTqxkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942528;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Y17fWZo4IU86FWmQ6pcpEFWTWydYaTIRf5N6WRTYnOY=;
-	b=O598T/DV/ZLGYBBh5Wz7O6q95YSJh0PiuaantWgtuS6ZFgRXvIK9h+Nd71gBerQ4YuZA
-	 8CO7C3LhUFAgWNrMpvMaA6cIz+clOb4AirzzH0A/jol05Hn5b1RziyumEIURmEptNixmE
-	 1ShxNRrPUJRKp8JLaRHyKlT1GvpGzVH38Ogk3n4FsPaeFOTIViuryLeOpslSGZtA1x4PI
-	 u4ApB4rnJZoWZkvlAV2toPkrMO9E2ETkJosD25pSNV8H8JPZ53IcfDg9gJ/KC0fQTW3gE
-	 1D705mWuGE5oPDl9TqP/024sBiPtbwhhtvWtFvCmTbdRhOPT8AN7n/Sf2H+AzPYqHhw==
+	bh=GcbXL2RxjWXxUxE/Bfyuw3TvKHV02mVuxBIvfHsyWvE=;
+	b=NAn7+xviktiodWoKIxZHNymOTuvxBCXvDJyVDg5FNT3ftXNHy+lxD5uDTLoDk33VBqap
+	 yYaGv+eAg2OmzCxGZ0GfmyCKprhAN2Fmq6abfK2VPc0wJEPNTOfL7cMoR9dwWz4SOkHHC
+	 qLU2j9/0rbHzlTI4nCcV3mvmfg+NJauYlj4zixmrLlAPj8+qJCKnXlyaByQRfrFdaTAZ6
+	 Xup+aZ/nam1qRez2scIfgYiEtUgMSKzLFSb7yhejDPSBzFk84Tybwmi2+ucQIVn+3Zxld
+	 EPGBVG9/l3UG3JoHTPYjMKZ7yKCZ4zXB78oDq+aH1Pn5ArB4zRsXTb/lZh311UwYJmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bY2nk7du;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2VbBYVud;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E476D606A32E
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:42:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E855606A31A;
+	Thu, 10 Dec 2026 22:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bY2nk7du
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADACA1F0092B;
-	Thu, 10 Dec 2026 22:42:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2VbBYVud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC29D1F0092B;
+	Thu, 10 Dec 2026 22:42:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942532;
-	bh=Y17fWZo4IU86FWmQ6pcpEFWTWydYaTIRf5N6WRTYnOY=;
+	d=linux-foundation.org; s=korg; t=1796942528;
+	bh=GcbXL2RxjWXxUxE/Bfyuw3TvKHV02mVuxBIvfHsyWvE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=bY2nk7du8FUExtrNrEcrSCInOtSP04vakOQDZ8e5ReIr9q/3n2Kq/RrSxZVNouRbb
-	 KVIxgT7mzRxkuTGO+rhVE7IIa/uqwHkb1GEfh8rCz/NadEJFCD0sCMlZcXoMl2WF55
-	 1KQ53FxvwZkhavXqhmjfKlpD19mB2c5OgAyvNFAs=
-Date: Thu, 10 Dec 2026 14:42:12 -0800
+	b=2VbBYVudVnvIED+HEEtaHq/olVsH6klZYmWKaGFRiyaaQojgiRQtQ3TeuHpTg6zO7
+	 l/YJhRmLJ+Q+U9W8tcj1Xwak0SYPWMDcjAbBiSYdfCBkkcQsH96BFnjzBPRZQ6DpUl
+	 dHybAqoDDzpqyT1VVIbDO80jq8ya1x4IN0Jcy3no=
+Date: Thu, 10 Dec 2026 14:42:07 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vbabka@kernel.org,usama.arif@linux.dev,usama.anjum@arm.com,surenb@google.com,
-	sfr@canb.auug.org.au,ryan.roberts@arm.com,rppt@kernel.org,pfalcato@suse.de,
-	peterx@redhat.com,osalvador@suse.de,nico.pache@linux.dev,
-	muchun.song@linux.dev,mirq-linux@rere.qmqm.pl,miko.lenczewski@arm.com,
-	mhocko@suse.com,matthew.brost@intel.com,ljs@kernel.org,liam@infradead.org,
-	leitao@debian.org,lance.yang@linux.dev,kas@kernel.org,jthoughton@google.com,
-	joshua.hahnjy@gmail.com,jannh@google.com,gourry@gourry.net,dev.jain@arm.com,
-	david@kernel.org,byungchul@sk.com,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,balbirs@nvidia.com,avagin@gmail.com,arnd@arndb.de,
-	apopple@nvidia.com,aarcange@redhat.com,tz2294@columbia.edu,
-	akpm@linux-foundation.org
+	stable@vger.kernel.org,sfr@canb.auug.org.au,ryan.roberts@arm.com,
+	rppt@kernel.org,pfalcato@suse.de,peterx@redhat.com,osalvador@suse.de,
+	nico.pache@linux.dev,muchun.song@linux.dev,mirq-linux@rere.qmqm.pl,
+	miko.lenczewski@arm.com,mhocko@suse.com,matthew.brost@intel.com,
+	ljs@kernel.org,liam@infradead.org,leitao@debian.org,lance.yang@linux.dev,
+	kas@kernel.org,jthoughton@google.com,joshua.hahnjy@gmail.com,
+	jannh@google.com,gourry@gourry.net,dev.jain@arm.com,david@kernel.org,
+	byungchul@sk.com,baolin.wang@linux.alibaba.com,baohua@kernel.org,
+	balbirs@nvidia.com,avagin@gmail.com,arnd@arndb.de,apopple@nvidia.com,
+	aarcange@redhat.com,tz2294@columbia.edu,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117-uffd-state-fixes-v3-9-b617009d1a4a@columbia.edu>
-References: <20261117-uffd-state-fixes-v3-9-b617009d1a4a@columbia.edu>
-Subject: [merged mm-stable] mm-userfaultfd-check-the-hugetlb-alignment-of-every-vma-in-the-pre-scan.patch removed from -mm tree
-Message-Id: <20261210224212.ADACA1F0092B@smtp.kernel.org>
+In-Reply-To: <20261117-uffd-state-fixes-v3-3-b617009d1a4a@columbia.edu>
+References: <20261117-uffd-state-fixes-v3-3-b617009d1a4a@columbia.edu>
+Subject: [merged mm-stable] fs-proc-task_mmu-downgrade-writable-migration-entries-in-pagemap_scan-write-protect.patch removed from -mm tree
+Message-Id: <20261210224207.EC29D1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -65,56 +65,53 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/userfaultfd: check the hugetlb alignment of every VMA in the pre-scan
+     Subject: fs/proc/task_mmu: downgrade writable migration entries in PAGEMAP_SCAN write-protect
 has been removed from the -mm tree.  Its filename was
-     mm-userfaultfd-check-the-hugetlb-alignment-of-every-vma-in-the-pre-scan.patch
+     fs-proc-task_mmu-downgrade-writable-migration-entries-in-pagemap_scan-write-protect.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Tal Zussman <tz2294@columbia.edu>
-Subject: mm/userfaultfd: check the hugetlb alignment of every VMA in the pre-scan
-Date: Tue, 17 Nov 2026 23:28:49 -0500
+Subject: fs/proc/task_mmu: downgrade writable migration entries in PAGEMAP_SCAN write-protect
+Date: Tue, 17 Nov 2026 23:28:43 -0500
 
-UFFDIO_REGISTER and UFFDIO_UNREGISTER both scan the VMAs of the range
-before changing anything. For a hugetlb VMA, userfaultfd_register()
-rejects a range whose start or end is not huge page aligned there.
-However, userfaultfd_unregister() only checks the start.
+PAGEMAP_SCAN with PM_SCAN_WP_MATCHING write-protects pages in a VMA
+registered for async uffd-wp, and sets the uffd bit on non-present
+entries as they are. An entry with the uffd bit set must not be
+writable, so that the page is write-protected once it is mapped again.
+change_protection() therefore downgrades writable migration and
+device-private entries to readable ones first, but PAGEMAP_SCAN does
+not.
 
-An unaligned end only fails later, when vma_modify_flags_uffd() cannot
-split the VMA there. At that point, userfaultfd_clear_vma() already
-cleared the WP or RWP protection. The ioctl returns -EINVAL and the VMA
-stays registered, but accesses to its pages are no longer reported. This
-requires a caller passing a misaligned range.
+For a writable migration entry at the PTE level,
+remove_migration_pte() restores a writable PTE without the uffd bit. So
+if a page is under migration while PAGEMAP_SCAN write-protects it, the
+write protection is lost. A user tracking writes with async uffd-wp
+sees the page reported as written on the next scan although nothing
+wrote to it.
 
-To fix it, move the alignment checks into vma_uffd_range_aligned() and
-call it for every VMA in the pre-scan of both ioctls. UFFDIO_UNREGISTER
-still returns -EINVAL for such a range, but no longer unregisters the
-VMAs before the misaligned one first.
+With CONFIG_PAGE_TABLE_CHECK, setting the uffd bit on a writable
+non-present PTE or PMD also triggers a warning.
 
-Checking every VMA the same way also changes the following:
+To fix it, downgrade writable migration and device-private entries
+before setting the uffd bit, as change_protection() does, at the PTE,
+PMD, and hugetlb levels.
 
-- UFFDIO_UNREGISTER now returns -EINVAL if the end is not huge page
-  aligned in a hugetlb VMA that is not registered. It used to skip that
-  VMA and succeed.
+Add softleaf_is_writable() and softleaf_mkreadable() to leafops.h for
+the downgrade. The open-coded copies in change_protection() can be
+converted to them separately.
 
-- Both ioctls now accept a start that is not huge page aligned if it is
-  not inside any VMA and the first VMA of the range is a hugetlb one.
-  They used to return -EINVAL, although such a range covers that VMA
-  from its start, which is always huge page aligned.
-
-- UFFDIO_REGISTER now returns -EINVAL rather than -EPERM if the end is
-  not huge page aligned in a hugetlb VMA without VM_MAYWRITE.
-
-Link: https://patch.msgid.link/20261117-uffd-state-fixes-v3-9-b617009d1a4a@columbia.edu
-Fixes: cab350afcbc9 ("userfaultfd: hugetlbfs: allow registration of ranges containing huge pages")
-Fixes: f369b07c8614 ("mm/uffd: reset write protection when unregister with wp-mode")
+Link: https://patch.msgid.link/20261117-uffd-state-fixes-v3-3-b617009d1a4a@columbia.edu
+Fixes: 52526ca7fdb9 ("fs/proc/task_mmu: implement IOCTL to get and optionally clear info about PTEs")
 Signed-off-by: Tal Zussman <tz2294@columbia.edu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reported-by: Breno Leitao <leitao@debian.org>
+Closes: https://lore.kernel.org/all/avNEgmvYdoukt6MS@gmail.com/
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Cc: Peter Xu <peterx@redhat.com>
 Cc: James Houghton <jthoughton@google.com>
 Cc: Andrea Arcangeli <aarcange@redhat.com>
@@ -135,7 +132,6 @@ Cc: Zi Yan <ziy@nvidia.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
 Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
 Cc: Ying Huang <ying.huang@linux.alibaba.com>
 Cc: Alistair Popple <apopple@nvidia.com>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
@@ -149,109 +145,149 @@ Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Mikołaj Lenczewski <miko.lenczewski@arm.com>
-Cc: Breno Leitao <leitao@debian.org>
+Cc: <stable@vger.kernel.org>
 
- mm/userfaultfd.c |   54 +++++++++++++++------------------------------
- 1 file changed, 18 insertions(+), 36 deletions(-)
+ fs/proc/task_mmu.c      |   40 +++++++++++++++++++++++++++--
+ include/linux/leafops.h |   51 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 88 insertions(+), 3 deletions(-)
 
---- a/mm/userfaultfd.c~mm-userfaultfd-check-the-hugetlb-alignment-of-every-vma-in-the-pre-scan
-+++ a/mm/userfaultfd.c
-@@ -3703,6 +3703,20 @@ static __always_inline int validate_rang
- 	return validate_unaligned_range(mm, start, len);
+--- a/fs/proc/task_mmu.c~fs-proc-task_mmu-downgrade-writable-migration-entries-in-pagemap_scan-write-protect
++++ a/fs/proc/task_mmu.c
+@@ -2399,6 +2399,25 @@ static unsigned long pagemap_page_catego
+ 	return categories;
  }
  
-+static bool vma_uffd_range_aligned(struct vm_area_struct *vma,
-+				   unsigned long start, unsigned long end)
++/*
++ * An armed entry must not come back writable, so downgrade a writable
++ * migration or device-private entry before giving it the bit, as
++ * change_softleaf_pte() does.
++ */
++static pte_t set_uffd_wp_softleaf_pte(pte_t pte)
 +{
-+	unsigned long size;
++	softleaf_t entry = softleaf_from_pte(pte);
++	pte_t newpte;
 +
-+	if (!vma_is_hugetlb(vma))
-+		return true;
++	if (!softleaf_is_writable(entry))
++		return pte_swp_mkuffd(pte);
 +
-+	/* A hugetlb VMA can only be split at a huge page boundary. */
-+	size = huge_page_size(hstate_vma(vma));
-+	return IS_ALIGNED(max(start, vma->vm_start), size) &&
-+	       IS_ALIGNED(min(end, vma->vm_end), size);
++	newpte = softleaf_to_pte(softleaf_mkreadable(entry));
++	if (pte_swp_soft_dirty(pte))
++		newpte = pte_swp_mksoft_dirty(newpte);
++	return pte_swp_mkuffd(newpte);
 +}
 +
- static int userfaultfd_register(struct userfaultfd_ctx *ctx,
- 				unsigned long arg)
+ static void make_uffd_wp_pte(struct vm_area_struct *vma,
+ 			     unsigned long addr, pte_t *pte, pte_t ptent)
  {
-@@ -3782,17 +3796,6 @@ static int userfaultfd_register(struct u
- 		goto out_unlock;
+@@ -2412,7 +2431,7 @@ static void make_uffd_wp_pte(struct vm_a
+ 		set_pte_at(vma->vm_mm, addr, pte,
+ 			   make_pte_marker(PTE_MARKER_UFFD_WP));
+ 	} else {
+-		ptent = pte_swp_mkuffd(ptent);
++		ptent = set_uffd_wp_softleaf_pte(ptent);
+ 		set_pte_at(vma->vm_mm, addr, pte, ptent);
+ 	}
+ }
+@@ -2471,6 +2490,21 @@ static unsigned long pagemap_thp_categor
+ 	return categories;
+ }
  
- 	/*
--	 * If the first vma contains huge pages, make sure start address
--	 * is aligned to huge page size.
--	 */
--	if (vma_is_hugetlb(vma)) {
--		unsigned long vma_hpagesize = vma_kernel_pagesize(vma);
--
--		if (start & (vma_hpagesize - 1))
--			goto out_unlock;
--	}
--
--	/*
- 	 * Search for not compatible vmas.
- 	 */
- 	found = false;
-@@ -3808,6 +3811,8 @@ static int userfaultfd_register(struct u
- 		ret = -EINVAL;
- 		if (!vma_can_userfault(cur, vm_flags, wp_async))
- 			goto out_unlock;
-+		if (!vma_uffd_range_aligned(cur, start, end))
-+			goto out_unlock;
++/* Same as set_uffd_wp_softleaf_pte(), for a PMD. */
++static pmd_t set_uffd_wp_softleaf_pmd(pmd_t pmd)
++{
++	softleaf_t entry = softleaf_from_pmd(pmd);
++	pmd_t newpmd;
++
++	if (!softleaf_is_writable(entry))
++		return pmd_swp_mkuffd(pmd);
++
++	newpmd = softleaf_to_pmd(softleaf_mkreadable(entry));
++	if (pmd_swp_soft_dirty(pmd))
++		newpmd = pmd_swp_mksoft_dirty(newpmd);
++	return pmd_swp_mkuffd(newpmd);
++}
++
+ static void make_uffd_wp_pmd(struct vm_area_struct *vma,
+ 			     unsigned long addr, pmd_t *pmdp)
+ {
+@@ -2481,7 +2515,7 @@ static void make_uffd_wp_pmd(struct vm_a
+ 		pmd = pmd_mkuffd(old);
+ 		set_pmd_at(vma->vm_mm, addr, pmdp, pmd);
+ 	} else if (pmd_is_migration_entry(pmd)) {
+-		pmd = pmd_swp_mkuffd(pmd);
++		pmd = set_uffd_wp_softleaf_pmd(pmd);
+ 		set_pmd_at(vma->vm_mm, addr, pmdp, pmd);
+ 	}
+ }
+@@ -2551,7 +2585,7 @@ static void make_uffd_wp_huge_pte(struct
  
- 		/*
- 		 * RWP uses protnone as an access-tracking marker. PROT_NONE
-@@ -3831,20 +3836,6 @@ static int userfaultfd_register(struct u
- 		ret = -EPERM;
- 		if (unlikely(!(cur->vm_flags & VM_MAYWRITE)))
- 			goto out_unlock;
--
--		/*
--		 * If this vma contains ending address, and huge pages
--		 * check alignment.
--		 */
--		if (vma_is_hugetlb(cur) && end <= cur->vm_end &&
--		    end > cur->vm_start) {
--			unsigned long vma_hpagesize = vma_kernel_pagesize(cur);
--
--			ret = -EINVAL;
--
--			if (end & (vma_hpagesize - 1))
--				goto out_unlock;
--		}
- 		if ((vm_flags & VM_UFFD_WP) && !(cur->vm_flags & VM_MAYWRITE))
- 			goto out_unlock;
+ 	if (softleaf_is_migration(entry)) {
+ 		set_huge_pte_at(vma->vm_mm, addr, ptep,
+-				pte_swp_mkuffd(ptent), psize);
++				set_uffd_wp_softleaf_pte(ptent), psize);
+ 	} else {
+ 		pte_t old_pte, new_pte;
  
-@@ -3955,17 +3946,6 @@ static int userfaultfd_unregister(struct
- 		goto out_unlock;
+--- a/include/linux/leafops.h~fs-proc-task_mmu-downgrade-writable-migration-entries-in-pagemap_scan-write-protect
++++ a/include/linux/leafops.h
+@@ -435,6 +435,57 @@ static inline struct folio *softleaf_to_
+ }
  
- 	/*
--	 * If the first vma contains huge pages, make sure start address
--	 * is aligned to huge page size.
--	 */
--	if (vma_is_hugetlb(vma)) {
--		unsigned long vma_hpagesize = vma_kernel_pagesize(vma);
--
--		if (start & (vma_hpagesize - 1))
--			goto out_unlock;
--	}
--
--	/*
- 	 * Search for not compatible vmas.
- 	 */
- 	found = false;
-@@ -3993,6 +3973,8 @@ static int userfaultfd_unregister(struct
- 		 */
- 		if (!vma_can_userfault(cur, cur->vm_flags, wp_async))
- 			goto out_unlock;
-+		if (!vma_uffd_range_aligned(cur, start, end))
-+			goto out_unlock;
- 
- 		found = true;
- 	} for_each_vma_range(vmi, cur, end);
+ /**
++ * softleaf_is_writable() - Is this leaf entry writable?
++ * @entry: Leaf entry.
++ *
++ * Returns: true for a writable migration or device private entry.
++ */
++static inline bool softleaf_is_writable(softleaf_t entry)
++{
++	return softleaf_is_migration_write(entry) ||
++	       softleaf_is_device_private_write(entry);
++}
++
++/**
++ * softleaf_migration_mkreadable() - Downgrade a writable migration entry to a
++ * readable one.
++ * @entry: Leaf entry, softleaf_is_migration_write(@entry) must return true.
++ *
++ * Returns: A readable migration entry for the same PFN, which is exclusive if
++ * the folio is anonymous.
++ */
++static inline softleaf_t softleaf_migration_mkreadable(softleaf_t entry)
++{
++	const pgoff_t offset = swp_offset(entry);
++
++	VM_WARN_ON_ONCE(!softleaf_is_migration_write(entry));
++
++	/* A writable anon migration entry implies AnonExclusive. */
++	if (folio_test_anon(softleaf_to_folio(entry)))
++		return make_readable_exclusive_migration_entry(offset);
++	return make_readable_migration_entry(offset);
++}
++
++/**
++ * softleaf_mkreadable() - Downgrade a writable leaf entry to a readable one.
++ * @entry: Leaf entry.
++ *
++ * Returns: A readable entry if @entry is a writable migration or device
++ * private entry, otherwise @entry unchanged.
++ */
++static inline softleaf_t softleaf_mkreadable(softleaf_t entry)
++{
++	switch (softleaf_type(entry)) {
++	case SOFTLEAF_DEVICE_PRIVATE_WRITE:
++		return make_readable_device_private_entry(swp_offset(entry));
++	case SOFTLEAF_MIGRATION_WRITE:
++		return softleaf_migration_mkreadable(entry);
++	default:
++		return entry;
++	}
++}
++
++/**
+  * softleaf_is_poison_marker() - Is this leaf entry a poison marker?
+  * @entry: Leaf entry.
+  *
 _
 
 Patches currently in -mm which might be from tz2294@columbia.edu are
