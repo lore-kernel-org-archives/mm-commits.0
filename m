@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942399;
-	b=bqElgF+6uRR/Sh+HLhWck6sxij5WLSyXog1nAqaqGhNCKqnBpmFl9koVr1/SU8gzA82C
-	 RPFHWLOb2HlbdM+2sRfZJsgJAf5VXM1Ptq/7qfQMOMoiEgsURLV0JG1K4EvUV/1Rge+FG
-	 /a6oVufJpatSZJuxTCaMHbvUgii5P9SbWmLNkeIq9PT+U3iYay4tY8MlvYOmJT98ybnqR
-	 AmzBrEIjlIhq+PtmY2EBSfWq9m4Ku5rnfpxqnwYTKGr7DIKHiI6qCtnPormkIt0jHfWaO
-	 jXEtgsiOO82tqoVq3JKTM6x/22oBW/iDSkM2CgrXfF5PLkIWueFntUYdTrQhqMP7Wtw==
+	t=1796942401;
+	b=HqzdVYdq8V0naRmgSDs3nbeWnfjGGS0J2BZmQMuYcEAtkBnnDWSEjrZkMXDb7Sk8Syk7
+	 eFHMxmufsAbulFWbIi5Darss/76md4+3I2C3GMZRsoHKElZUdqeBNoovDDY99FGo8gijg
+	 qY51t/VkZ1SU+i8DmxHwNKGeuQtdgLeQsvPngKXvcFueohGhwgMOtd8FEPC0rIGrpEg1m
+	 OtJRFcyavtREGJUpTs1De/vYdmdlk3U/5Qn0G4z4x/qtosx7zXhdu5wgGyBmMk+uhlRSv
+	 VEPe8Gv80wGxdsZIH+grX+l3uPeWwTvyyk24oiNqqOAm8MXymmx1yZRoc1xydeRPLXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942401;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=FDWJpJNqGWbZ/AmU0aiTdBh6e/KPD/pc9CDQzB1nokM=;
-	b=o+GpxVNzIvpssyEZQYRUhVdA+crnR54O6miXEQgBnF7ZOfLrBljvruRJLeN6cL6f5nWk
-	 A+Oy5Hx63EIHmgq4PhkseLiUjT7r2jvUFAkt5D41u5uVnEdJnqPqb5llI1VV3hfhA0AdS
-	 Q6zfNnThwxw5yUx4138ndm3AngGx8oW0+3C6aeCwr6sVmK2T/dA9mwGuXs6okkVXtLKjw
-	 T6dksnqqlcVCPM7EKXQTj0FOsWh0l5RIH4vzWOcS3SGapr56t/VDU3dShX4RuTHHgBPf5
-	 nyZp6I+uBrmIjHfZxKSsUphWcq2HUdtxXDxkDvL/7SkX1XIEaUV+SlpXPN5tR549h7w==
+	bh=dCtxDDQyx3H0A/5/ffKUZvJ5ZNH6hIgC1WMqtxmLO10=;
+	b=CUF+TBmsI4A8tPvC8JafmgDK0Lix0QQaJmJ4JlZ5PjAQJaSGWPwlP/v/It83vmN2Xc9X
+	 EnNlz6Gyk0q96kWsynf2/V7ML//zRt8yqYSAu+XV+dWaFHni5H/2fCegiEWXPVq6uuwCd
+	 4WdMKJtd2Z3tuoR9GSVQEU304OSePNRRO1q/vYqwJ6uzxPEUlIK6hl/3DHVzFLmE9wgCr
+	 /L3xmH2ZdjtB2k+YhqYyiU4HxWpyVsQBVhMn7sWUp0gfymIsnyFuR0w/SJhHNPEBrp4pU
+	 ENFbxmPWDznVkEoO3cWvl9HOi41UEKCwPkOHOz6XsCoAr3h8snTIUQMJPvt7RB6vFtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="wOMc/Rv/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=m2MDUR9L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BDA606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F77606A325
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wOMc/Rv/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D45E1F00A06;
-	Thu, 10 Dec 2026 22:39:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=m2MDUR9L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCEBE1F00A06;
+	Thu, 10 Dec 2026 22:40:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942399;
-	bh=FDWJpJNqGWbZ/AmU0aiTdBh6e/KPD/pc9CDQzB1nokM=;
+	d=linux-foundation.org; s=korg; t=1796942400;
+	bh=dCtxDDQyx3H0A/5/ffKUZvJ5ZNH6hIgC1WMqtxmLO10=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=wOMc/Rv/MNgFQwCAkAV+yqcspOXt1AjYHkEWKVM+1UOVZXTnecMY+2hJKZUt9bkk4
-	 skvPGDq+5MKbuhr6WxXafG7ymnS9BS2M4o6A9qgs0uXuJeg56AiuLwkY8vLjIoIYYD
-	 Cm3YLAFnt/R9s56hyDuuPmN3IbWvZVOPss7Yrnko=
-Date: Thu, 10 Dec 2026 14:39:59 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	rppt@kernel.org,mhocko@suse.com,ljs@kernel.org,liam@infradead.org,
-	elkin@google.com,david@kernel.org,irogers@google.com,
+	b=m2MDUR9L4/oBC5qffkO42s+CjqgGvBBnq7GTPyWuUexMKrMo3l7AlaVDPmCc7vo6r
+	 OQkVmPRKxt8728lqbQeSdsfZpXshqvPRnoGSepGjA7Y11LaCUbYGN7SiTIfIlnDLPS
+	 3/Fe2tZN3duSqmP34RKvzi5w8NBj0eSYdpNgeNm8=
+Date: Thu, 10 Dec 2026 14:40:00 -0800
+To: mm-commits@vger.kernel.org,surenb@google.com,shuah@kernel.org,
+	reddybalavignesh9979@gmail.com,liam@infradead.org,kmehltretter@gmail.com,
+	joe@perches.com,apw@canonical.com,fuqingshuang@kylinos.cn,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261119170517.1515872-1-irogers@google.com>
-References: <20261119170517.1515872-1-irogers@google.com>
-Subject: [merged mm-stable] mm-backing-dev-pass-%s-format-string-to-device_create-in-bdi_register_va.patch removed from -mm tree
-Message-Id: <20261210223959.9D45E1F00A06@smtp.kernel.org>
+In-Reply-To: <20261120022710.1585112-1-fuqingshuang@kylinos.cn>
+References: <20261120022710.1585112-1-fuqingshuang@kylinos.cn>
+Subject: [merged mm-stable] selftests-proc-include-linux-mmanh-for-mremap_dontunmap.patch removed from -mm tree
+Message-Id: <20261210224000.CCEBE1F00A06@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,62 +57,58 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/backing-dev: pass "%s" format string to device_create() in bdi_register_va()
+     Subject: selftests/proc: include linux/mman.h for MREMAP_DONTUNMAP
 has been removed from the -mm tree.  Its filename was
-     mm-backing-dev-pass-%s-format-string-to-device_create-in-bdi_register_va.patch
+     selftests-proc-include-linux-mmanh-for-mremap_dontunmap.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Ian Rogers <irogers@google.com>
-Subject: mm/backing-dev: pass "%s" format string to device_create() in bdi_register_va()
-Date: Thu, 19 Nov 2026 09:05:17 -0800
+From: Qingshuang Fu <fuqingshuang@kylinos.cn>
+Subject: selftests/proc: include linux/mman.h for MREMAP_DONTUNMAP
+Date: Fri, 20 Nov 2026 10:27:10 +0800
 
-bdi_register_va() formats (fmt, args) into bdi->dev_name via vsnprintf()
-and then passes bdi->dev_name directly as the format string argument to
-device_create(), causing vsnprintf() to run a second time on the already
-formatted device name with no variadic arguments.  If a caller formats an
-identifier containing '%', device_create() interprets it as format
-specifiers and reads arbitrary stack slots.
+glibc versions before 2.32 do not define MREMAP_DONTUNMAP in <sys/mman.h>,
+so proc-maps-race fails to build against them (e.g.  glibc 2.31):
 
-Pass "%s", bdi->dev_name to device_create().
+  $ make -C tools/testing/selftests TARGETS=proc
+  ...
+  proc-maps-race.c:691:58: error: 'MREMAP_DONTUNMAP' undeclared
+    (first use in this function)
 
-Found via an x86_64 LLVM=1 (Clang 21.1.8) allyesconfig audit with
--Wformat-security enabled; fix and changelog drafted with an AI coding
-assistant.  Build-tested under LLVM=1 W=1 and -Wformat-security; not
-runtime-tested with '%' in backing-device names.
+Include <linux/mman.h> to get the flag from the kernel UAPI headers
+instead of depending on the libc version.  The proc Makefile already adds
+those headers to the include path via $(TOOLS_INCLUDES).
 
-Link: https://patch.msgid.link/20261119170517.1515872-1-irogers@google.com
-Fixes: 6bd87eec23cb ("bdi: add a ->dev_name field to struct backing_dev_info")
-Signed-off-by: Ian Rogers <irogers@google.com>
+Link: https://patch.msgid.link/20261120022710.1585112-1-fuqingshuang@kylinos.cn
+Fixes: 6a45336b9b6f ("selftests/proc: extend /proc/pid/maps tearing test to include vma remapping")
+Signed-off-by: Qingshuang Fu <fuqingshuang@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Joe Perches <joe@perches.com>
+Cc: Shuah Khan <shuah@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Elkin Cruz <elkin@google.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Bala-Vignesh-Reddy <reddybalavignesh9979@gmail.com>
 
- mm/backing-dev.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ tools/testing/selftests/proc/proc-maps-race.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/backing-dev.c~mm-backing-dev-pass-%s-format-string-to-device_create-in-bdi_register_va
-+++ a/mm/backing-dev.c
-@@ -1097,7 +1097,8 @@ int bdi_register_va(struct backing_dev_i
- 		return 0;
- 
- 	vsnprintf(bdi->dev_name, sizeof(bdi->dev_name), fmt, args);
--	dev = device_create(&bdi_class, NULL, MKDEV(0, 0), bdi, bdi->dev_name);
-+	dev = device_create(&bdi_class, NULL, MKDEV(0, 0), bdi, "%s",
-+			    bdi->dev_name);
- 	if (IS_ERR(dev))
- 		return PTR_ERR(dev);
- 
+--- a/tools/testing/selftests/proc/proc-maps-race.c~selftests-proc-include-linux-mmanh-for-mremap_dontunmap
++++ a/tools/testing/selftests/proc/proc-maps-race.c
+@@ -33,6 +33,7 @@
+ #include <string.h>
+ #include <unistd.h>
+ #include <linux/fs.h>
++#include <linux/mman.h>
+ #include <sys/ioctl.h>
+ #include <sys/mman.h>
+ #include <sys/stat.h>
 _
 
-Patches currently in -mm which might be from irogers@google.com are
+Patches currently in -mm which might be from fuqingshuang@kylinos.cn are
 
+selftests-proc-skip-fd-003-kthread-if-run-as-non-root.patch
 
