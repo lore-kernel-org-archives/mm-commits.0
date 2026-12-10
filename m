@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946264;
-	b=1/P0qSCMgFoUl3V6IGDzahI6f8+3nC9Y8dE7xm60StZiCx1Iqhe9WxG/TXFkscQDqooI
-	 7gfBjA4XaX+Vq1I0c7HCQVEMbFdFWeWiXhgpZaYbWfI79rH21cSykn84M2Wqm4lVm+O1p
-	 UwpD8gWPTZcYPsM+KV/0NuQGSZumdnz4wAU1sC+cYrkg393wM/MSSo8ZVB78QNSLksSOw
-	 bjY9JhvrtkPy5HPQvvzuRv1nwEWfa8YMsHtacavFdAVlfgY7Mrn2oj4o0DdtzS+Y7gZvF
-	 5XCpFHdzT2hJgYxj9L2tyehgRq6yAFrJ6BnoGwAGZ91PXlnobVdxn/KwMxr54n1VtSw==
+	t=1796946266;
+	b=JWgIdNG0ohllYMvlpQpoScM525t4u3W04f6yDf64aFpmP31XIDvFbaDyeD7/gvj/qzf6
+	 6qpfASSV8mKOx3Bsw8wcZ09nEOgIORkGTm/nMlfWFPcE7D1L9T3fm974oH3IkypEY+4OU
+	 PcuA9cq9tJOmbXicQIhqK5eC9KCQpb1tau/aKCDl6kbV0OxqYkbFnn61CmG3drZNMhwJP
+	 gk0Dd3RuF4XwyDfrZGjY++oD4TlXvPAC96YRFFHK218AQIdhuvggTwTGE/QuHPP3OcDtP
+	 nlTgFJNrDtcHIBRbJO9y3EG1lTezrl3GLNP45zFaShYc1E702iN7/HakkPRVjcxWE5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946266;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=d7xy0DWjewI+gsAxkbhE/9SeI9GuZ8wh1kxlPMylh/c=;
-	b=4s2njPPZYcyqORvlUXGhX9dTWSKBFxHpVQedIhjwyvVUvskgsz2/+uNmGvJFyoBWPgbN
-	 plEm7ZJj6pNWZsMJLPqQGwwX5e6AyyG8mAC75HugTR+qIFot2/4FF3Lj+WR7ydTJoBhEr
-	 Pr1Uq9YeRr2Mpd8mvZrqUkJCxnZc+gNBoWBuKuMvCv47N8WAdO5ZQxnaZ9JwTtD7nSJcm
-	 uUMLqHk2FaF4KzKAaM+iTKGFQ+WB2Pfnxl1QJQDMpsswxvqflBq/Zpecc2jN6vzgbz17v
-	 H5ptB1okAaT3CMFQO97iVmzeYEyXG4vAlJDLfejhka31SZdNDUbWnkx75T+lobQ8RJg==
+	bh=SHp4R8fqNOkvTSdq5PFAF/s7JoxPI63Cg06nFaGndOE=;
+	b=ekkZihJVZVGoS7yvv8uazRQOjkqcED5XbEHmWW3HQ37cIYSBTRojHBrY+iiip3yrgmU1
+	 Mi7KrJY2UdP9BEdHASSKCgjgfAotDDwRPDBalJ0Bb5jEhOJaAuYFQHZvcRrhtYjd05kpJ
+	 tp8FGLBY235unZJV6H1U6TqmEhvIL5jX63IgcUvu1098Hxux1D//vCXb4bpCf23nuI9ZL
+	 f2V7PPJi6FGHwdeyHjcamhnSypJlseWj8d6D7HSQ6dXjqqxLHCVuCnRKZNi0cyOa0eMXq
+	 S3nXYCTdXLog75R6V4fwemorJgim2hyV3w+OuxKp7aRLCB0rlfgA2HY32L4QCjZW97w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="2N2qO0h/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=x95fzSl4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDBE606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6EF606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2N2qO0h/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858991F00936;
-	Thu, 10 Dec 2026 23:44:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=x95fzSl4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76891F00936;
+	Thu, 10 Dec 2026 23:44:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946264;
-	bh=d7xy0DWjewI+gsAxkbhE/9SeI9GuZ8wh1kxlPMylh/c=;
+	d=linux-foundation.org; s=korg; t=1796946265;
+	bh=SHp4R8fqNOkvTSdq5PFAF/s7JoxPI63Cg06nFaGndOE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2N2qO0h/pPvICRrRkjKeG6FDcwsI7DceCUqdZ2bJrirXvDmnZKVlga1FtPxUZwbYv
-	 0wQdouUywh4fnzfsqOosdgOTGYXCHzuKIW/fnEXQn0AdJoJ51Zm4JJoxSnM4fm2BfZ
-	 7uacQbjmTbYk0SoCfvGfZ6jc4/ccgaxsXnDp32jE=
-Date: Thu, 10 Dec 2026 15:44:24 -0800
-To: mm-commits@vger.kernel.org,joe@perches.com,apw@canonical.com,
-	elsk@google.com,akpm@linux-foundation.org
+	b=x95fzSl4WOaPsROI9Pu8oSImTX1Kph00R4VqPBd6r6Hg3Gf62wDbkBEaXvQTLDvte
+	 BheQPF3w6E2uUghTIzkdFQ9G4TGlvOWSk25iXZ+sQ7kHH0jX4r1hDt0laqfUBCE4u+
+	 ASYRqyhRwktz1fMH6X2u/p3ndsjwfG6ZpySpWR8w=
+Date: Thu, 10 Dec 2026 15:44:25 -0800
+To: mm-commits@vger.kernel.org,mporter@kernel.crashing.org,error27@gmail.com,
+	alex.bou9@gmail.com,haoxiang_li2024@163.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261118193921.683813-1-elsk@google.com>
-References: <20261118193921.683813-1-elsk@google.com>
-Subject: [merged mm-nonmm-stable] checkpatch-externalize-function-like-type-macros.patch removed from -mm tree
-Message-Id: <20261210234424.858991F00936@smtp.kernel.org>
+In-Reply-To: <20261202132857.158019-1-haoxiang_li2024@163.com>
+References: <20261202132857.158019-1-haoxiang_li2024@163.com>
+Subject: [merged mm-nonmm-stable] rapidio-tsi721-disable-msi-msi-x-on-master-port-setup-failure.patch removed from -mm tree
+Message-Id: <20261210234425.B76891F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,124 +55,60 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: checkpatch: externalize function-like type macros
+     Subject: rapidio: tsi721: disable MSI/MSI-X on master port setup failure
 has been removed from the -mm tree.  Its filename was
-     checkpatch-externalize-function-like-type-macros.patch
+     rapidio-tsi721-disable-msi-msi-x-on-master-port-setup-failure.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: HONG Yifan <elsk@google.com>
-Subject: checkpatch: externalize function-like type macros
-Date: Wed, 18 Nov 2026 19:39:19 +0000
+From: Haoxiang Li <haoxiang_li2024@163.com>
+Subject: rapidio: tsi721: disable MSI/MSI-X on master port setup failure
+Date: Wed,  2 Dec 2026 21:28:57 +0800
 
-tools/testing/selftests/kselftest_harness.h defines FIXTURE_DATA() and
-FIXTURE_VARIANT() to expand to struct type specifiers ("struct
-_test_data_##datatype_name" and "struct _fixture_variant_##fixture_name").
+tsi721_setup_mport() enables MSI-X or MSI before tsi721_request_irq().  If
+any subsequent operation fails, the allocated interrupt vectors are not
+released.  This leaks interrupt resources and leaves MSI-X or MSI enabled,
+which can prevent subsequent probe attempts from enabling either interrupt
+mode.  Disable MSI-X or MSI on error path.
 
-Because checkpatch.pl does not recognize these function-like macros in
-$NonptrType or $NonptrTypeWithAttr, annotate_values() parses them as
-function calls and tags a following '*' as a binary multiplication
-operator instead of a pointer declarator.  This triggers false-positive
-errors across kselftests whenever helper functions take pointers to
-fixture data or variants (over 150 sites in tools/testing/selftests/), for
-example on commit d2b82fa39fda ("selftests/mm: add a GUP selftest"):
-
-  ERROR:SPACING: need consistent spacing around '*' (ctx:WxV)
-  #319: FILE: tools/testing/selftests/mm/gup.c:191:
-  +		FIXTURE_DATA(gup_test) *self,
-
-Following scripts/const_structs.checkpatch in commit bf1fa1dae68e
-("checkpatch: externalize the structs that should be const"), read
-additional function-like type macro names from a new companion file
-scripts/type_macros.checkpatch into $type_macros (named to mirror
-$const_structs/$conststructsfile and initialized with the built-in typeof
-and __typeof__ keywords) and use $type_macros in $NonptrType and
-$NonptrTypeWithAttr.
-
-Seed scripts/type_macros.checkpatch with FIXTURE_DATA and FIXTURE_VARIANT,
-and list scripts/*.checkpatch under CHECKPATCH in MAINTAINERS.  Valid
-pointer declarations and casts no longer emit false SPACING errors, while
-malformed pointer placement (such as "FIXTURE_DATA(foo)* p" or
-"(FIXTURE_DATA(foo)*)p") is flagged by POINTER_LOCATION.  Keep typeof and
-__typeof__ built-in as C/GCC language operators so $type_macros is never
-empty and typeof() keeps working when scripts/type_macros.checkpatch is
-missing or empty.
-
-Link: https://patch.msgid.link/20261118193921.683813-1-elsk@google.com
-Signed-off-by: HONG Yifan <elsk@google.com>
+Link: https://patch.msgid.link/20261202132857.158019-1-haoxiang_li2024@163.com
+Fixes: 9eaa3d9bb2c4 ("rapidio/tsi721: add DMA engine support")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Joe Perches <joe@perches.com>
-Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Matt Porter <mporter@kernel.crashing.org>
+Cc: Alexandre Bounine <alex.bou9@gmail.com>
+Cc: Dan Carpenter <error27@gmail.com>
 
- MAINTAINERS                    |    1 +
- scripts/checkpatch.pl          |    9 +++++++--
- scripts/type_macros.checkpatch |    6 ++++++
- 3 files changed, 14 insertions(+), 2 deletions(-)
+ drivers/rapidio/devices/tsi721.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/MAINTAINERS~checkpatch-externalize-function-like-type-macros
-+++ a/MAINTAINERS
-@@ -6265,6 +6265,7 @@ CHECKPATCH
- M:	Andy Whitcroft <apw@canonical.com>
- M:	Joe Perches <joe@perches.com>
- S:	Maintained
-+F:	scripts/*.checkpatch
- F:	scripts/checkpatch.pl
+--- a/drivers/rapidio/devices/tsi721.c~rapidio-tsi721-disable-msi-msi-x-on-master-port-setup-failure
++++ a/drivers/rapidio/devices/tsi721.c
+@@ -2737,7 +2737,7 @@ static int tsi721_setup_mport(struct tsi
+ 	if (err) {
+ 		tsi_err(&pdev->dev, "Unable to get PCI IRQ %02X (err=0x%x)",
+ 			pdev->irq, err);
+-		return err;
++		goto err_disable_msi;
+ 	}
  
- CHECKPATCH DOCUMENTATION
---- a/scripts/checkpatch.pl~checkpatch-externalize-function-like-type-macros
-+++ a/scripts/checkpatch.pl
-@@ -71,6 +71,7 @@ my $codespell = 0;
- my $codespellfile = "/usr/share/codespell/dictionary.txt";
- my $user_codespellfile = "";
- my $conststructsfile = "$D/const_structs.checkpatch";
-+my $typemacrosfile = "$D/type_macros.checkpatch";
- my $docsfile = "$D/../Documentation/dev-tools/checkpatch.rst";
- my $typedefsfile;
- my $color = "auto";
-@@ -1053,6 +1054,10 @@ if (defined($typedefsfile)) {
- 	$typeTypedefs .= '|' . $typeOtherTypedefs if (defined $typeOtherTypedefs);
+ #ifdef CONFIG_RAPIDIO_DMA_ENGINE
+@@ -2767,6 +2767,11 @@ static int tsi721_setup_mport(struct tsi
+ 
+ err_exit:
+ 	tsi721_free_irq(priv);
++err_disable_msi:
++	if (priv->flags & TSI721_USING_MSIX)
++		pci_disable_msix(pdev);
++	else if (priv->flags & TSI721_USING_MSI)
++		pci_disable_msi(pdev);
+ 	return err;
  }
  
-+my $type_macros = "typeof|__typeof__";
-+read_words(\$type_macros, $typemacrosfile)
-+    or warn "No additional type macros will be considered - file '$typemacrosfile': $!\n";
-+
- sub build_types {
- 	my $mods = "(?x:  \n" . join("|\n  ", (@modifierList, @modifierListFile)) . "\n)";
- 	my $all = "(?x:  \n" . join("|\n  ", (@typeList, @typeListFile)) . "\n)";
-@@ -1066,7 +1071,7 @@ sub build_types {
- 	$NonptrType	= qr{
- 			(?:$Modifier\s+|const\s+)*
- 			(?:
--				(?:typeof|__typeof__)\s*\([^\)]*\)|
-+				(?:$type_macros)\s*\([^\)]*\)|
- 				(?:$typeTypedefs\b)|
- 				(?:${all}\b)
- 			)
-@@ -1082,7 +1087,7 @@ sub build_types {
- 	$NonptrTypeWithAttr	= qr{
- 			(?:$Modifier\s+|const\s+)*
- 			(?:
--				(?:typeof|__typeof__)\s*\([^\)]*\)|
-+				(?:$type_macros)\s*\([^\)]*\)|
- 				(?:$typeTypedefs\b)|
- 				(?:${allWithAttr}\b)
- 			)
-diff --git a/scripts/type_macros.checkpatch a/scripts/type_macros.checkpatch
-new file mode 100644
---- /dev/null
-+++ a/scripts/type_macros.checkpatch
-@@ -0,0 +1,6 @@
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Function-like macros that expand to type specifiers (for example,
-+# struct types) and take parenthesized arguments.
-+FIXTURE_DATA
-+FIXTURE_VARIANT
 _
 
-Patches currently in -mm which might be from elsk@google.com are
+Patches currently in -mm which might be from haoxiang_li2024@163.com are
 
 
