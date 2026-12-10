@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946311;
-	b=hIgqDIzlZfIcB0YHEqahMIvf6MurFBrvS8BplVv0287/8iqne5uCqULSYdJnN8KHMASw
-	 k4IXGDcdfEQu9DpTgiabIvSkBa0wHzI8OKePqNqbM4lsQrOMLOfs4B2j9U5DhSzKvOwr/
-	 G8wslNmY0WubAswffdDhF570aqdyt/9KyHVd/+JJWvJvI6zCFe5ago6D21QaM54f4cp9U
-	 BBXs8FWZat2hy8OA0Lg77vKT6Cy6gPnOX+vMQ4SuBEiX50NJ8fq9uBVRzBkkfZIIL7BMZ
-	 SRqR3/xwBtvvh69jg9rYgvwjmtc+MLEcbdFUSy8xElAui6MtHqm7+NtKvdWeJzJGlfA==
+	t=1796946312;
+	b=Ysgqv6voVwFtREbZ8NckG4PRSOBgc+SQ1ikqgdZ0f9LhWEx9u/N+/FuTE5xSIWptQ4tb
+	 UxWd6J6nRBc9aWMP8tF0spZsdUKOo+zMMFkIJFjk8P5XUm47U0ueuXcTMZnxNg3GSgi2Q
+	 fsbIn/MJYzNXKk/t5sZP/BJH5tM4+xQ7WLlUvsaZWT0BIDgNu970CURQGDbMAdoJZ7mWH
+	 l37Kql3u3SEE7SgZcdj042l4VJKrAmGSoDpHyfL560fTanId9wj8nLWEKdNjtfSgfAPSZ
+	 l2nIJ5jDpyEQwO/nQ/En30rnwBRITsJKTcyWfhNIQmBKeTcPIsqP+CD/4vpjTDk/aeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946312;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=GxX/1STpb74rY5OiPJJB2jFO7duEoXU3GKvRfciKqKs=;
-	b=iJTax5kqIqSadhcANsnizyI8HH4jVlKbqMhshP/zUxAF1n8wMByBd7dl0jGNiJyXU59R
-	 maViQF+XtOFnwZbOxvliyZHTFjtH2589PUlKE3F2DiB2Dq39X2Uzgg8pYrlRP+bHv0zTO
-	 AvYNXh5j7QLHxxHKFQlWTaTw/Vx5vxmKVsTwSU0HyfMqBqGrXeJVTLTdjzGlpz3DSWJId
-	 gQygDHAU3PZ4Sbu0nlr3KLzG2LqXbx1T7lvKNz5U8QnMGVgs1b09tsAkINT3w4rGeyHyj
-	 K1S2jsuTlC6K9KuMJ5POQG2/zkO6IZmawRX8F75Bxnv20QUcZ1UMOlGoeCMYLnfg1Kg==
+	bh=iUgLSMXfMvqIjTpEjc9jbfmbmTJm9jV+/hY2Vh5ikoE=;
+	b=EotNhxFThTDyWQ5cn4foh+enmwRVbFzBw0mT51SC4CHenu4eJKBTRuXlN/SesTuYGJYJ
+	 pYCG5dqq9dz/WW4XSGToiSLmBDuEFcIzvN1QVOHMA+Ub6ilOnccDN5svT2upWkgow/nB6
+	 WO2Rgt2grPbInbX2aYs+v/cO8fBFCKUD8v04J9kNgoopsLru+u/+xNqJmYVVQoOWAczH5
+	 +5k/ljM0c7iT42tOr+rXaAuQIICWkBOHu+CFHRlBFNO+CdzrBLE+tXE1uUOmS/ag1bIVQ
+	 gmha+gkJLmBPcA3lmyLDYuR8daFy0T5XcwFUhjVa56+QzVKB4gvXifWePU7mpXdXJ8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=V+8oT6Ud;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qHJLnAHB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16BC0606A329
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:45:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4378A606A329
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:45:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=V+8oT6Ud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D50F31F00A06;
-	Thu, 10 Dec 2026 23:45:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qHJLnAHB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C9371F00936;
+	Thu, 10 Dec 2026 23:45:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946310;
-	bh=GxX/1STpb74rY5OiPJJB2jFO7duEoXU3GKvRfciKqKs=;
+	d=linux-foundation.org; s=korg; t=1796946312;
+	bh=iUgLSMXfMvqIjTpEjc9jbfmbmTJm9jV+/hY2Vh5ikoE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=V+8oT6UdLov8WBeMiptX4uyFpn6XrksS8Y7ocKeDmIAhpttzBtjNzVgkeqOIhh24u
-	 4jjoVAx01yTs7wOSbQxJs15lX4lyP4jRhJJXdJgDW452itFmuFePN3DeqhwEflGJ3r
-	 syAIUGqWPINeOetzzgcGtz5/I44l/rPTkNYFuhL8=
-Date: Thu, 10 Dec 2026 15:45:10 -0800
-To: mm-commits@vger.kernel.org,thehajime@gmail.com,shuah@kernel.org,
-	rbm@suse.com,liuhangbin@kylinos.cn,dsahern@kernel.org,david@kernel.org,
-	davem@davemloft.net,broonie@kernel.org,wangyan01@kylinos.cn,
+	b=qHJLnAHBLXIpiuXrr0SGGNM5e6JAUiaiSQq7+iO9/UFbzV+OR9xNFRCdMv14zyQ84
+	 usGFSD/g28rSnPRC/72iNiVF1Z7nAyzTIA4Rby2Rp5kL6j+C9jlRQJjeuJA8a9MPbg
+	 /DKcZPBIH/JjVVEszIAGYTx7kpNKaLAlhbSDgsPw=
+Date: Thu, 10 Dec 2026 15:45:11 -0800
+To: mm-commits@vger.kernel.org,tturner@lineageos.org,peter.griffin@linaro.org,
+	kuba@kernel.org,krzk@kernel.org,alexey.klimov@linaro.org,joe.skb7@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209022949.45494-1-wangyan01@kylinos.cn>
-References: <20261209022949.45494-1-wangyan01@kylinos.cn>
-Subject: [merged mm-nonmm-stable] selftests-kselftest-runnersh-return-early-when-netns-creation-fails.patch removed from -mm tree
-Message-Id: <20261210234510.D50F31F00A06@smtp.kernel.org>
+In-Reply-To: <20261209052858.5976-1-semen.protsenko@linaro.org>
+References: <20261209052858.5976-1-semen.protsenko@linaro.org>
+Subject: [merged mm-nonmm-stable] maintainers-mailmap-update-sam-protsenkos-email.patch removed from -mm tree
+Message-Id: <20261210234512.0C9371F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,53 +56,60 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests: kselftest/runner.sh: return early when netns creation fails
+     Subject: MAINTAINERS, mailmap: update Sam Protsenko's email
 has been removed from the -mm tree.  Its filename was
-     selftests-kselftest-runnersh-return-early-when-netns-creation-fails.patch
+     maintainers-mailmap-update-sam-protsenkos-email.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Wang Yan <wangyan01@kylinos.cn>
-Subject: selftests: kselftest/runner.sh: return early when netns creation fails
-Date: Wed,  9 Dec 2026 10:29:49 +0800
+From: Sam Protsenko <joe.skb7@gmail.com>
+Subject: MAINTAINERS, mailmap: update Sam Protsenko's email
+Date: Tue,  8 Dec 2026 23:28:58 -0600
 
-run_in_netns() calls ktap_test_fail() when 'ip netns add' fails, but does
-not return, so execution continues into in_netns() and the trailing
-'return $rc' reports success.  run_many() then counts the failed test as
-PASS, leaving a 'not ok' line in the output but a pass=1 fail=0 summary. 
-Add 'return $KSFT_FAIL' right after the ktap_test_fail() call so the
-failure propagates.
+Change my email in MAINTAINERS and update it correspondingly in mailmap
+to stay reachable.
 
-Link: https://patch.msgid.link/20261209022949.45494-1-wangyan01@kylinos.cn
-Fixes: 9d0b4ad82d61 ("kselftest/runner.sh: add netns support")
-Signed-off-by: Wang Yan <wangyan01@kylinos.cn>
+Link: https://patch.msgid.link/20261209052858.5976-1-semen.protsenko@linaro.org
+Signed-off-by: Sam Protsenko <joe.skb7@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Hajime Tazaki <thehajime@gmail.com>
-Cc: Ricardo B . Marlière <rbm@suse.com>
-Cc: David S. Miller <davem@davemloft.net>
-Cc: David Ahern <dsahern@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Alexey Klimov <alexey.klimov@linaro.org>
+Cc: Peter Griffin <peter.griffin@linaro.org>
+Cc: Thomas Turner <tturner@lineageos.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
 
- tools/testing/selftests/kselftest/runner.sh |    1 +
- 1 file changed, 1 insertion(+)
+ .mailmap    |    4 ++--
+ MAINTAINERS |    2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
---- a/tools/testing/selftests/kselftest/runner.sh~selftests-kselftest-runnersh-return-early-when-netns-creation-fails
-+++ a/tools/testing/selftests/kselftest/runner.sh
-@@ -183,6 +183,7 @@ run_in_netns()
- 	if [ $? -ne 0 ]; then
- 		ktap_print_msg "Warning: Create namespace failed for $BASENAME_TEST"
- 		ktap_test_fail "selftests: $DIR: $BASENAME_TEST # Create NS failed"
-+		return $KSFT_FAIL
- 	fi
- 	ip -n $netns link set lo up
+--- a/.mailmap~maintainers-mailmap-update-sam-protsenkos-email
++++ a/.mailmap
+@@ -857,8 +857,8 @@ Sachin P Sant <ssant@in.ibm.com>
+ Sai Prakash Ranjan <quic_saipraka@quicinc.com> <saiprakash.ranjan@codeaurora.org>
+ Sai Teja Aluvala <aluvala.sai.teja@intel.com> <quic_saluvala@quicinc.com>
+ Sakari Ailus <sakari.ailus@linux.intel.com> <sakari.ailus@iki.fi>
+-Sam Protsenko <semen.protsenko@linaro.org>
+-Sam Protsenko <semen.protsenko@linaro.org> <semen.protsenko@globallogic.com>
++Sam Protsenko <joe.skb7@gmail.com> <semen.protsenko@linaro.org>
++Sam Protsenko <joe.skb7@gmail.com> <semen.protsenko@globallogic.com>
+ Sam Ravnborg <sam@mars.ravnborg.org>
+ Samuel Kayode <samkay014@gmail.com> <samuel.kayode@savoirfairelinux.com>
+ Sankeerth Billakanti <quic_sbillaka@quicinc.com> <sbillaka@codeaurora.org>
+--- a/MAINTAINERS~maintainers-mailmap-update-sam-protsenkos-email
++++ a/MAINTAINERS
+@@ -24963,7 +24963,7 @@ F:	drivers/clk/samsung/clk-exynos2200.c
+ F:	include/dt-bindings/clock/samsung,exynos2200-cmu.h
  
+ SAMSUNG EXYNOS850 SoC SUPPORT
+-M:	Sam Protsenko <semen.protsenko@linaro.org>
++M:	Sam Protsenko <joe.skb7@gmail.com>
+ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ L:	linux-samsung-soc@vger.kernel.org
+ S:	Maintained
 _
 
-Patches currently in -mm which might be from wangyan01@kylinos.cn are
+Patches currently in -mm which might be from joe.skb7@gmail.com are
 
 
