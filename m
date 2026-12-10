@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942487;
-	b=d1DR9k6DH0y0t4GqHqpX9UveMppj95tZME3vzWQ3VdD3SUqS5E31xNVSoc3KquXIVViF
-	 tRt49U8RtLjgNflf4xSiVRKGBmf8fdHQMHxGr+pnOfdvzkpOY4T/s4+CQ06OQOLSKg73m
-	 Gg9Qy0LbUSyMxU/OuaSawObFrJcxtQ2p5jj6YGS3ow6ECqkZK+8q7P/TUYYufK4x7Ezgs
-	 rXjn34Rysq5Sy+PxVutzEJBDcHRlCnlDghRKmzEydJZW+Q5Mf1mEcQOvZmXToBCQHsUm3
-	 U+zJu3FeaaFVwYTHe9ev2qtX3S4HXWGiodW29AlgLxsOGnytmjtJ8Ssr0ZHvP4CQkTg==
+	t=1796942488;
+	b=1NNXQQPUJlfZ+0dMinYGqjEeAxjugueGR07UjIvjz+I/n/eVMT2Snrre7u6h4yTXSNiZ
+	 QdSjceUdIRXXnR9Iofo6O6Yt9tii6p9YjTE3MLpRHdESwtzHDBluK+wL4z9ztau1dygMH
+	 krrfH8zNgGddN83qW/LS4ZSrPCacpkTS4R6P7fujUULl6KImZZOAE6SmeXTdtxFA9nTzF
+	 dYwfVlb2htOhAAPV6t9Y2mZ/CNFAczfdAuCoKyNoLDlkP+0qUMQunP6a9BOilJetjXwev
+	 LDfr7tGiSOMGxbKSSt6m1XjDGtOlwWqIFeom5jzN4IoF+fbEy1b3KqwG1Yz9+mAf+nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942488;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=K5FrwZWdHr4m+IDIIcRXv2Jny2SWhXlM77MtQ9gcQfk=;
-	b=3IKlBrZ/1QlP33GtExt8FkXfNfkHIlZcaSHH2uLmvuF7UKak4PRjqO5CvBYHm68A/CVo
-	 cQETo4aZXX35MHjaMW9u12JPWJG5PC/DSTzI4HfAjpK710XYsHDg7XutMqYdmIgu85+1l
-	 qyBH3bS4sXX/2DLXZg7igQevHZY01c4rsx7WbhNqKa00vKmg2MyXJE0jzn6GLnVtV51D/
-	 QipRK3PhTNvQ+BItBsqYaOnsLmDoTz0WT3jRCCKfUbkCvoC8pfR2L8Byve2iyVFVT+6+m
-	 /diIbP0ceLciiDZos6HuZDJ93vZ9gbBgoMSb+78lgj3x3xlTujHCM1DI58j4UpUPxtA==
+	bh=y5i0bV2Z1ujwJ+GkRo+JUNq+Kv3nHpdRUXyRAik+3Ho=;
+	b=OIkFES/tX1ez3fRBf7QxJBBqEBa7c+PzXOBUex84i8RsHznXb/uM/594zSoyrW8gC0kQ
+	 3mBzUe+2XxaSjSql2lcOV489OHzZ8Tr81E5zzPuuUk7BJ13AUtUZ/7FeFOJ/cpNK49uxe
+	 Yuf4ncnKyNmzohcz47B4n0SF37s1GVz8kbG7TZ70Ae3bUgz3MaaYxn2guKcfetzeEP+CA
+	 92bsBO6eA5vpDFmwG0UTY5d6vaHKcUiPoDtazKCmOuo/Yi1KMlz5B5c78kPkv9J5nO2p7
+	 suViUKNUIwAtAWbQ2Gikr0cxhD5e6xD1XWmEfYWSi72Vl3dB+cfoGPhNftwSaNhnAFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gWwG0ANF;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TqFtSKgH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A9F606A329
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A98606A329
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gWwG0ANF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 526491F0092B;
-	Thu, 10 Dec 2026 22:41:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TqFtSKgH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D04A1F0092B;
+	Thu, 10 Dec 2026 22:41:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942487;
-	bh=K5FrwZWdHr4m+IDIIcRXv2Jny2SWhXlM77MtQ9gcQfk=;
+	d=linux-foundation.org; s=korg; t=1796942488;
+	bh=y5i0bV2Z1ujwJ+GkRo+JUNq+Kv3nHpdRUXyRAik+3Ho=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=gWwG0ANFfNIU2ItcwKAblBo2zAQa2xMuXkqIMVfP/Puu/UmWVtfxD8YohUyIRJ8hu
-	 pW1+zqLYd2OD1YYwmGpidP25ST21BSFadLrXhGyND1ebO6FG9m34dZSnoD8BD6a4lw
-	 hxojDYk7iULA2hPMXHUkTCvtLZy1QNa0Kj8nsjwU=
-Date: Thu, 10 Dec 2026 14:41:26 -0800
-To: mm-commits@vger.kernel.org,skhan@linuxfoundation.org,
-	rdunlap@infradead.org,lienze@kylinos.cn,lianux.mm@gmail.com,
-	jm5905938@gmail.com,corbet@lwn.net,sj@kernel.org,akpm@linux-foundation.org
+	b=TqFtSKgHdHRvv9Jl5T//yIxl339RpHC+gs3z1ASZHRqmKzTZMAjMigzNeDlh5ulyC
+	 +/jfBAunxEuQDEZuuJfP3UQHDbm0Inf4TFncTyHmVCmzc9erPrPsXGz1hrcXHrvUiN
+	 e2Cl+xpy2K/qxlFRU3SNCtDPbpgYU4lP0U8iy86E=
+Date: Thu, 10 Dec 2026 14:41:28 -0800
+To: mm-commits@vger.kernel.org,lianux.mm@gmail.com,jm5905938@gmail.com,
+	sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-11-sj@kernel.org>
-References: <20261124153636.91854-11-sj@kernel.org>
-Subject: [merged mm-stable] docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch removed from -mm tree
-Message-Id: <20261210224127.526491F0092B@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-12-sj@kernel.org>
+References: <20261124153636.91854-12-sj@kernel.org>
+Subject: [merged mm-stable] docs-abi-damon-update-for-report-producer-sysfs-files.patch removed from -mm tree
+Message-Id: <20261210224128.7D04A1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,85 +55,56 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Docs/admin-guide/mm/damon/usage: update for report producer sysfs
+     Subject: Docs/ABI/damon: update for report producer sysfs files
 has been removed from the -mm tree.  Its filename was
-     docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
+     docs-abi-damon-update-for-report-producer-sysfs-files.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: Docs/admin-guide/mm/damon/usage: update for report producer sysfs
-Date: Tue, 24 Nov 2026 07:36:16 -0800
+Subject: Docs/ABI/damon: update for report producer sysfs files
+Date: Tue, 24 Nov 2026 07:36:17 -0800
 
-Update DAMON usage document for the newly added report producer control
-sysfs files.
+Update DAMON ABI document for the newly added data attribute report
+producer control sysfs files.
 
-Link: https://patch.msgid.link/20261124153636.91854-11-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-12-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-Reviewed-by: Enze Li <lienze@kylinos.cn>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
 
- Documentation/admin-guide/mm/damon/usage.rst |   35 +++++++++++++++++
- 1 file changed, 35 insertions(+)
+ Documentation/ABI/testing/sysfs-kernel-mm-damon |   20 ++++++++++++++
+ 1 file changed, 20 insertions(+)
 
---- a/Documentation/admin-guide/mm/damon/usage.rst~docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs
-+++ a/Documentation/admin-guide/mm/damon/usage.rst
-@@ -118,6 +118,10 @@ comma (",").
-     │ │ │ │ │ │ ...
-     │ │ │ │ ...
-     │ │ ...
-+    │ reports/
-+    │ │ producers/nr_producers
-+    │ │ │ 0/report_type,producer_state
-+    │ │ │ ...
- 
- .. _sysfs_root:
- 
-@@ -732,6 +736,37 @@ Please note that it's highly recommended
- <https://github.com/damonitor/damo>`_ rather than manually reading and writing
- the files as above.  Above is only for an example.
- 
-+.. _damon_usage_sysfs_reports_producers:
+--- a/Documentation/ABI/testing/sysfs-kernel-mm-damon~docs-abi-damon-update-for-report-producer-sysfs-files
++++ a/Documentation/ABI/testing/sysfs-kernel-mm-damon
+@@ -702,3 +702,23 @@ Date:		May 2026
+ Contact:	SJ Park <sj@kernel.org>
+ Description:	Reading this file returns the number of data-attribute
+ 		monitoring probe-hit positive samples of the region.
 +
-+reports/producers/
-+------------------
++What:		/sys/kernel/mm/damon/admin/reports/producers/nr_producers
++Date:		Nov 2026
++Contact:	SJ Park <sj@kernel.org>
++Description:	Writing a number 'N' to this file creates the number of
++		directories for controlling each DAMON report producers
++		named '0' to 'N-1' under the 'producers/' directory.
 +
-+Under the `admin/` directory, ``reports/producers/`` directory exists.  This
-+directory is for configuring :ref:`DAMON report producers
-+<damon_design_attr_reporting>`.  The file below exists in the directory.
++What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/report_type
++Date:		Nov 2026
++Contact:	SJ Park <sj@kernel.org>
++Description:	Writing to and reading from this file sets and gets the type of
++		the reports the producer will generate and submit.
 +
-+``nr_producers`` file is for generating report producers setup files.  Writing
-+an integer ``N`` to the file creates the number of directories named ``0`` to
-+``N-1``.  Each number-named directory is for configuring each report producer
-+and called "producer directory".
-+
-+reports/producers/<N>/
-+----------------------
-+
-+Files below exist in each producer directory.
-+
-+``report_type`` file is for setting the type of the report to produce.  Users
-+can set the type by writing the type name to the file.  Reading the file shows
-+the last successfully written input.  Refer to the :ref:`design document
-+<damon_design_attr_reporting>` for the list of supported report types.
-+
-+``producer_state`` file is for reading and updating the state.  Reading it
-+shows ``on`` or ``off`` if the producer is enabled or disabled, respectively.
-+Users can write below keywords for the producer to the file.
-+
-+- ``on``: Enable the producer.
-+- ``off``: Disable the producer.
-+
- .. _tracepoint:
- 
- Tracepoints for Monitoring Results
++What:		/sys/kernel/mm/damon/admin/reports/producers/<P>/producer_state
++Date:		Nov 2026
++Contact:	SJ Park <sj@kernel.org>
++Description:	A file for requesting actions including enablement and
++		disablement of the producer.  Refer to
++		Documentation/admin-guide/mm/damon/usage.rst for more details.
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
