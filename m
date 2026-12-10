@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942500;
-	b=P32NXGp2cmPp12N8uvO3KH4XZX9I7PeNJFvC42N0tYNXQBdMjX7vk2iOpbhAU+zUbS4K
-	 HRZjWFrWea5W+qVO+Ab4Ty4EwG2hd02ZWbESihRp6OPR55zPbxVEeC/5zIsCKOEtnDG07
-	 G5AC6XH9Spla6mrV9PZpIjqjvg1j631wBQr7iTYYR66WMgEsINyud412hlWe34t85rLH9
-	 j8mshyonsUiuUTFdZMrniDsm8gFShE5W5oBVQgW4qW7bpOAFQn8tUIqc1CrhC8Y0cpd00
-	 tEjSMtZQQoHZY2e3OGrp9j2RjlO1cnhyiCdBFMyPgVYUFDXPTUFg+TAcocgiZU+1Q2g==
+	t=1796942502;
+	b=ioLwbojB1jUnCK6sg5bxEjH19THOSLV2BupXv0WxPW0NbFZ1KQqqNX4JjzxO2ApSKxTt
+	 3xCT6FFZdn1xj7wAZaYny+eASXtD7wHIqZaVgvMBvTmlu95fB8yNWLbBrWpmhsNlUbvnT
+	 gCO3ezfwLtaTE2Jgu78OS8i1SC7Stko4dTEMF6J/Pf5se/4wrUrRh6hyxgsBFSKK+q28h
+	 /z8i2dt46x413wOJXkL/ry+YPeN9gWGYl6vBBpMRTssDnu1PXjJELyBmkNokAET+OPTkb
+	 RVpAKp1MDozWCYCdHIz1DJRGeaCeC/IZXuLbWoaLoedtKZ7z6CZSeNhP/Idvb//sk4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942502;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=bRxPvO+7olAxl4zob3/5yNKWlisZ0tEBTyJUrINyGY0=;
-	b=0W9j6b/aN8apabclTgnfwYN/ib5FPolpStxGLPh7NT1f/mFTOaDCaUfOEjPrhT1BmwGX
-	 HUHtNxYZ4Ot3mH9wzioQrsP3W/MdB97tsSgdo2mZdHv1yJYPZr1ge/r9w5Rvoeg8LuimQ
-	 gaj02AakJ9comN2uIzzgWfYk+0rtU+Q1fuWanYfpliuB49yj1FtwV+cfZp1DoodhKTSKt
-	 oglqml7vs4NPNG0kDsUFbsRi+kQDFqNsMEDJE5OPHtEk/BgdjHkOJ/GF8Ok8FiYr5ZY7+
-	 h1HHuVGwCuCDgI6KgVQdH0jkU6KTRc7naqa2fL+xs24PwgDGZ71yc9wonOP+xpSBz1Q==
+	bh=ehjY1K7LgbS0X/CusEgEofG3jOTPGYZlZ1lCeB3CzRo=;
+	b=0Fesu0ii5qpnuHOrhoGGoT0QSGp0UVgeS+pPa+18hLcIjnbDoQtYBsvAVB0ZrCCH1qmZ
+	 oU2rfEytdqV367SSggcIjDHnji0I7f3a0A80oafiKmDSW5MqG5tO13lcGpymgjAIcbWfp
+	 TllQ7RxZsHVbPybJn3vs4yQyA+EX/cz8hrH6zCX3e3JxmaxxXQU2zofxVLeejzP8qkOAq
+	 YRtk5WPw2JR0+KQN5b4ZF8441gmVr7npH399anrj8lPby2zqDhZLnhQ7Vs/KwrSNCk48K
+	 +HcesLnou9xXzjUuEMVs+x4F9fqGGcZI84rslVZYS2VAgaq2WH3QaSpa3ZVQyoAekdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ukyr8oHT;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VFPX+Mk6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8424E606A325
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E910B606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ukyr8oHT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6441F0092B;
-	Thu, 10 Dec 2026 22:41:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VFPX+Mk6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 759B11F0092B;
+	Thu, 10 Dec 2026 22:41:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942500;
-	bh=bRxPvO+7olAxl4zob3/5yNKWlisZ0tEBTyJUrINyGY0=;
+	d=linux-foundation.org; s=korg; t=1796942501;
+	bh=ehjY1K7LgbS0X/CusEgEofG3jOTPGYZlZ1lCeB3CzRo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ukyr8oHTr7niMwICX/LcNVN6k+99H2VyW4xnjQ2ZF3PxM9ehExspZOBjxCLXe+kZH
-	 8vYcHmAT1LUJ36qQft58WyNCxdnmZD1s1hAvfWgysDlcj/F5lKLSacCldR9EKzlWPp
-	 NXy9nb3vKoZMPzy3DsmO+bCBogAdT8r9uqaRdkgA=
-Date: Thu, 10 Dec 2026 14:41:39 -0800
+	b=VFPX+Mk6flkfTS6+3AFeUT0eXxQDL5ggk1YIfQE4lb3PcnRoN/MZyCOx8B0aTvCIC
+	 rx4qd4Pd+1d2UpqtvVhYPse41yubJAp2PQwov2SBHhhnZe+cEc+Dnd3EUi9VrUf6Ua
+	 TdL6oSafFYMzoyja3atCxGqU4uHrLL0TOe/3dlXA=
+Date: Thu, 10 Dec 2026 14:41:41 -0800
 To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
 	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-22-sj@kernel.org>
-References: <20261124153636.91854-22-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-sysfs-add-user_report-support-for-report-type-input.patch removed from -mm tree
-Message-Id: <20261210224140.4D6441F0092B@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-23-sj@kernel.org>
+References: <20261124153636.91854-23-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-sysfs-implement-report-producer-addr_startend-files.patch removed from -mm tree
+Message-Id: <20261210224141.759B11F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,45 +55,104 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/sysfs: add user_report support for report type input
+     Subject: mm/damon/sysfs: implement report producer addr_{start,end} files
 has been removed from the -mm tree.  Its filename was
-     mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
+     mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/sysfs: add user_report support for report type input
-Date: Tue, 24 Nov 2026 07:36:27 -0800
+Subject: mm/damon/sysfs: implement report producer addr_{start,end} files
+Date: Tue, 24 Nov 2026 07:36:28 -0800
 
-Extend the mapping list for data attribute report types and user
-keywords, for the USER_REPORT report type.  Use "user_report" as the
-matching user keyword.
+Implement addr_start and addr_end sysfs files under report producer
+directory.  Those set and get the address range of the user_report type
+data attribute reports.
 
-Link: https://patch.msgid.link/20261124153636.91854-22-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-23-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
+Cc: Lian Wang <lianux.mm@gmail.com>
 
- mm/damon/sysfs.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ mm/damon/sysfs.c |   45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
---- a/mm/damon/sysfs.c~mm-damon-sysfs-add-user_report-support-for-report-type-input
+--- a/mm/damon/sysfs.c~mm-damon-sysfs-implement-report-producer-addr_startend-files
 +++ a/mm/damon/sysfs.c
-@@ -1187,6 +1187,10 @@ struct damon_sysfs_report_type_name {
- 
- static const struct damon_sysfs_report_type_name
- damon_sysfs_report_type_names[] = {
-+	{
-+		.type = DAMON_REPORT_TYPE_USER_REPORT,
-+		.name = "user_report",
-+	},
+@@ -3047,6 +3047,7 @@ struct damon_sysfs_producer {
+ 	struct kobject kobj;
+ 	enum damon_report_type report_type;
+ 	bool enabled;
++	struct damon_addr_range addr_range;
  };
  
- static ssize_t filter_report_type_show(struct kobject *kobj,
+ static struct damon_sysfs_producer *damon_sysfs_producer_alloc(void)
+@@ -3116,6 +3117,44 @@ static ssize_t producer_state_store(stru
+ 	return count;
+ }
+ 
++static ssize_t addr_start_show(struct kobject *kobj,
++		struct kobj_attribute *attr, char *buf)
++{
++	struct damon_sysfs_producer *producer = container_of(kobj,
++			struct damon_sysfs_producer, kobj);
++
++	return sysfs_emit(buf, "%lu\n", producer->addr_range.start);
++}
++
++static ssize_t addr_start_store(struct kobject *kobj,
++		struct kobj_attribute *attr, const char *buf, size_t count)
++{
++	struct damon_sysfs_producer *producer = container_of(kobj,
++			struct damon_sysfs_producer, kobj);
++	int err = kstrtoul(buf, 0, &producer->addr_range.start);
++
++	return err ? err : count;
++}
++
++static ssize_t addr_end_show(struct kobject *kobj,
++		struct kobj_attribute *attr, char *buf)
++{
++	struct damon_sysfs_producer *producer = container_of(kobj,
++			struct damon_sysfs_producer, kobj);
++
++	return sysfs_emit(buf, "%lu\n", producer->addr_range.end);
++}
++
++static ssize_t addr_end_store(struct kobject *kobj,
++		struct kobj_attribute *attr, const char *buf, size_t count)
++{
++	struct damon_sysfs_producer *producer = container_of(kobj,
++			struct damon_sysfs_producer, kobj);
++	int err = kstrtoul(buf, 0, &producer->addr_range.end);
++
++	return err ? err : count;
++}
++
+ static void damon_sysfs_producer_release(struct kobject *kobj)
+ {
+ 	struct damon_sysfs_producer *producer = container_of(kobj,
+@@ -3127,10 +3166,16 @@ static struct kobj_attribute damon_sysfs
+ 		__ATTR_RW_MODE(report_type, 0600);
+ static struct kobj_attribute damon_sysfs_producer_producer_state_type_attr =
+ 		__ATTR_RW_MODE(producer_state, 0600);
++static struct kobj_attribute damon_sysfs_producer_addr_start_type_attr =
++		__ATTR_RW_MODE(addr_start, 0600);
++static struct kobj_attribute damon_sysfs_producer_addr_end_type_attr =
++		__ATTR_RW_MODE(addr_end, 0600);
+ 
+ static struct attribute *damon_sysfs_producer_attrs[] = {
+ 	&damon_sysfs_producer_report_type_attr.attr,
+ 	&damon_sysfs_producer_producer_state_type_attr.attr,
++	&damon_sysfs_producer_addr_start_type_attr.attr,
++	&damon_sysfs_producer_addr_end_type_attr.attr,
+ 	NULL,
+ };
+ ATTRIBUTE_GROUPS(damon_sysfs_producer);
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
