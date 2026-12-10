@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946249;
-	b=DSME6YDxlEH4oz1Knqb5o9NdDLvlfmUhmazDGfLd8LSNCC5X8wUVLe1Yiw00JtLHxpXg
-	 sfbCPBry4YHu1PI8zlWsmOCuno/tc1uX/ogI/kN72vk13crtC1FmSm3SalNGzPSbzCw6x
-	 ljE4J5HwrpdUo3vfHLbSyhnzjNe9GZe7Jms7/vPa1NzZ3gGiVHa9eZTIUs+DaR62JUF4x
-	 pl0Eqzo1EN1x3Udl4E+rBz5I3Qr6nQz0AP0ktTBdjLSnsq00r01RaFokX7ZA68fesspaq
-	 8cW0nEubH+bGlqegHPyg/MDTJn0oyIwxCYR60fSJpOcLKRamt16MQ5DE6MjkMUlZcTA==
+	t=1796946250;
+	b=vr+tVY+eVelmEar663GPg51cCqyVVT2YTmnUaiLU+5ygbMvHLsO8cfsnRllg6fsd16pd
+	 GBf4G2gOiEgrNCwXqv7FVC4e5xOC44vOEUyGk1gTV5ikVY75GCzU+sG5lx0HJsbRuI6Rb
+	 Gn6aF4xMxqGNu55Cm0Gi9ilUgzy8fQ6rrA1Ndbc7EwyYq0zKFJbZW6A1Rj6OpcW64OLPI
+	 /EfxspZ4tYa4NrZ/+rbkPOAexHnZoDKOxJVt4yV6cAek74bpt8cnw5RilIClMVELPI1Mh
+	 3+FVEJQ7jK4V+O6Zv6O6za2GVrlvMMqd8p7GdATwyBJfGnFfiyDeh7rCBO2CbHkDeeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946250;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=S5MIw6Biu5D1Q/PfZtGOnXBz0T6Pkmtt/22uifyGS00=;
-	b=AF+qBSC44Kfza8vTMfuhAO27r+Y+QLBdsByzLsmrhcr35KG5Q/DtTZ4Yw0nX3+QruuN2
-	 1ETdWIdkdSyyjBTajirkBq2RpcnlY84Rx2/fe6F8G53U3ONqzgbAFsFXhTI3kDHeeJYhm
-	 TuOIwano25i5FqrxsZRJbipki3rEUOt3YQXsJSZO+jmvSGxKLr49dG34YMnfd2gCRopYb
-	 0+qmq5MzRp5ndznp602+ilOUTAvWJKTPfuEmPjGGKFcSxdIDCcIeHYj+/yarMFVCYe1FY
-	 0LKUVoGVGDQroqUYr+nFUWXhx4jdsAIG7k+hk75MKIVcE0HTWRPtYxcq/9sIsEU80Jg==
+	bh=GEmJW+TNBu4CS8iIyDO1H2pjylC+5F1fBRDf8cQNnuU=;
+	b=J3Rywh7anp/aGdvwJ1KBt3O1+uvJQ/DRoRiawWCkfBoR8eViGrM0IFUuJL/hMJE5YLct
+	 OC6DVVuTg7Et/zHrtgFjlNofTGHVaATgMP5qQpgW6GPpG9WVz0ZJvg9jWIIDPi+YzQEyU
+	 nP59UVrR727j9EhYviqAgqA1izpDThn9XYY+e8Cqk32/VE9AsEQcC8otW4pi0hEoZxj5y
+	 DZpxHvmJmW9ekTO04RyEQwX2mtUWLneaAkThwPgd7NliJHG+AHOJ95QCUHxWBJqze9WGN
+	 gFlZx9RPwqaGF9pEyZrMhfp/P2/vmB2hdGUiJhlUapZ/NWAKtYR6FZZdb4D4T6CX0KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MFxvAgOm;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="C4gd/e0p";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD59606A330
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DB8606A330
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MFxvAgOm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 123651F00936;
-	Thu, 10 Dec 2026 23:44:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=C4gd/e0p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CDCC1F00936;
+	Thu, 10 Dec 2026 23:44:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946249;
-	bh=S5MIw6Biu5D1Q/PfZtGOnXBz0T6Pkmtt/22uifyGS00=;
+	d=linux-foundation.org; s=korg; t=1796946250;
+	bh=GEmJW+TNBu4CS8iIyDO1H2pjylC+5F1fBRDf8cQNnuU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=MFxvAgOmZkNRN28F0IB7cH/OyEsDMPur/Kmkj/91KOH+svLaEJ8w+uVeblKgyB6WF
-	 LaAKbINt2UhchalZ3P5YrYFnSjdIxaoKQ9K96KpVnRRuJ9SfD/BtVBlvtxOyhGDuog
-	 2l4tUP4EPac03XlKxNgNsu0kgaUk6qXAHpJ8gd/w=
-Date: Thu, 10 Dec 2026 15:44:08 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,paul.white.kernel@gmail.com,
-	manfred@colorfullife.com,dave@stgolabs.net,ndokutovich@gmail.com,
-	akpm@linux-foundation.org
+	b=C4gd/e0pdX93OD4rWvr9aDnrDEmH3rqJlOX9BTmvdoP+p4Y4mO3OSVLnBj8xcVafM
+	 ZU+UsFBtlgaLTpTcDpYoKEimY0k8rFGBk3LnMyNJ9SwzWlnXNlYZ/dIPI9Ejj12+jc
+	 c04IqCjNtN19bxaeufG0G0Iuo00OmEh3h8pqjdfk=
+Date: Thu, 10 Dec 2026 15:44:09 -0800
+To: mm-commits@vger.kernel.org,hirofumi@mail.parknet.co.jp,
+	artem122novak@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129005656.52865-1-ndokutovich@gmail.com>
-References: <20261129005656.52865-1-ndokutovich@gmail.com>
-Subject: [merged mm-nonmm-stable] selftests-ipc-restore-enosys-handling-for-msg_copy-and-clean-up.patch removed from -mm tree
-Message-Id: <20261210234409.123651F00936@smtp.kernel.org>
+In-Reply-To: <20261126213723.36535-1-artem122novak@gmail.com>
+References: <20261126213723.36535-1-artem122novak@gmail.com>
+Subject: [merged mm-nonmm-stable] fs-fat-fix-typos-in-comments.patch removed from -mm tree
+Message-Id: <20261210234410.3CDCC1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,83 +55,58 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/ipc: restore ENOSYS handling for MSG_COPY and clean up
+     Subject: fs/fat: fix typos in comments
 has been removed from the -mm tree.  Its filename was
-     selftests-ipc-restore-enosys-handling-for-msg_copy-and-clean-up.patch
+     fs-fat-fix-typos-in-comments.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: selftests/ipc: restore ENOSYS handling for MSG_COPY and clean up
-Date: Sun, 29 Nov 2026 03:56:56 +0300
+From: Artem Novak <artem122novak@gmail.com>
+Subject: fs/fat: fix typos in comments
+Date: Thu, 26 Nov 2026 15:37:23 -0600
 
-msgrcv(MSG_COPY) is rejected with -ENOSYS by do_msgrcv() when the kernel
-is built without CONFIG_CHECKPOINT_RESTORE: prepare_copy() is stubbed to
-return ERR_PTR(-ENOSYS) in ipc/msg.c.  The test used to skip on that
-error, but commit fd3c1fd8baf4 ("selftests: ipc: change operation not
-supported error number") changed the check to EOPNOTSUPP, which is not
-what this kernel path returns, so the suite now reports
+Correct spelling and grammar in two FIXME comments in the FAT inode and
+FAT entry code.
 
-    not ok 1 Failed to copy IPC message: Function not implemented (38)
-
-on every kernel without CONFIG_CHECKPOINT_RESTORE.
-
-While here, stop skipping from dump_queue(): ksft_exit_skip() leaves the
-queue allocated, and a rerun in the same IPC namespace then fails at
-msgget(IPC_CREAT | IPC_EXCL) with -EEXIST.  Return the error to main(),
-remove the queue and only then skip.
-
-Reproduced on a kernel without CONFIG_CHECKPOINT_RESTORE: before the fix,
-a run failed with the message above and a second run failed with "Can't
-create queue: -17"; after it, both runs report
-
-    1..0 # SKIP MSG_COPY not supported
-
-Link: https://patch.msgid.link/20261129005656.52865-1-ndokutovich@gmail.com
-Fixes: fd3c1fd8baf4 ("selftests: ipc: change operation not supported error number")
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+Link: https://patch.msgid.link/20261126213723.36535-1-artem122novak@gmail.com
+Signed-off-by: Artem Novak <artem122novak@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Paul White <paul.white.kernel@gmail.com>
-Cc: Manfred Spraul <manfred@colorfullife.com>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
+Acked-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
 
- tools/testing/selftests/ipc/msgque.c |   13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ fs/fat/fatent.c |    2 +-
+ fs/fat/inode.c  |    6 ++++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
---- a/tools/testing/selftests/ipc/msgque.c~selftests-ipc-restore-enosys-handling-for-msg_copy-and-clean-up
-+++ a/tools/testing/selftests/ipc/msgque.c
-@@ -161,8 +161,8 @@ int dump_queue(struct msgque_data *msgqu
- 		ret = msgrcv(msgque->msq_id, &msgque->messages[i].mtype,
- 				MAX_MSG_SIZE, i, IPC_NOWAIT | MSG_COPY);
- 		if (ret < 0) {
--			if (errno == EOPNOTSUPP)
--				ksft_exit_skip("MSG_COPY not supported\n");
-+			if (errno == ENOSYS)
-+				return -ENOSYS;
+--- a/fs/fat/fatent.c~fs-fat-fix-typos-in-comments
++++ a/fs/fat/fatent.c
+@@ -376,7 +376,7 @@ int fat_ent_read(struct inode *inode, st
+ 	return ops->ent_get(fatent);
+ }
  
- 			ksft_test_result_fail("Failed to copy IPC message: %m (%d)\n", errno);
- 			return -errno;
-@@ -222,6 +222,15 @@ int main(int argc, char **argv)
- 	}
- 
- 	err = dump_queue(&msgque);
-+	if (err == -ENOSYS) {
-+		/*
-+		 * MSG_COPY is not available. Remove the queue before leaving:
-+		 * a leftover queue makes a rerun fail at msgget(IPC_EXCL).
-+		 */
-+		if (msgctl(msgque.msq_id, IPC_RMID, NULL))
-+			ksft_exit_fail_msg("Failed to destroy queue: %d\n", -errno);
-+		ksft_exit_skip("MSG_COPY not supported\n");
-+	}
- 	if (err) {
- 		ksft_test_result_fail("Failed to dump queue: %d\n", err);
- 		goto err_destroy;
+-/* FIXME: We can write the blocks as more big chunk. */
++/* FIXME: We can write the blocks as a bigger chunk. */
+ static int fat_mirror_bhs(struct super_block *sb, struct buffer_head **bhs,
+ 			  int nr_bhs)
+ {
+--- a/fs/fat/inode.c~fs-fat-fix-typos-in-comments
++++ a/fs/fat/inode.c
+@@ -109,8 +109,10 @@ int fat_add_clusters(struct inode *inode
+ 	err = fat_alloc_chain(inode, &cluster, nr_cluster);
+ 	if (err)
+ 		return err;
+-	/* FIXME: this cluster should be added after data of this
+-	 * cluster is writed */
++	/*
++	 * FIXME: this cluster should be added after data of this
++	 * cluster is written
++	 */
+ 	err = fat_chain_add(inode, cluster, nr_cluster);
+ 	if (err)
+ 		fat_free_clusters(inode, cluster);
 _
 
-Patches currently in -mm which might be from ndokutovich@gmail.com are
+Patches currently in -mm which might be from artem122novak@gmail.com are
 
 
