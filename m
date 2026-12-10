@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942391;
-	b=hz6xPIi7tZvj/utc8mJIdRxl3H3+/Wt1eDHpJvt7Df9+IlqkgTVLXx/6ptdcmkrIxfED
-	 xzekIcwiJPPUs1BkimCZn7+U4fP5CaJckX9HCShlmqJinnZBrJIb46daQrTr7dj/6s4Iv
-	 V76IalzNTBrj0WIbWGnB7mXhLyMofEnM4la4RuQvEM/caDbF2FK7Hxuzy0K50MdV1zvdK
-	 OCiHF9AHx4nkej7Bafwd7y8K5m2xM+anLA/uxx2cxkvIAJogJpMrO18azqXjhXSBmY7sl
-	 xUnTE9DBIgnrPtM3lKNYAgujkzSs4Jq0VTcykQ6wI/6erlemIpLNPCBbB+nAHxEOqHQ==
+	t=1796942397;
+	b=L782NCW6PCnzO1LiCtG3ugccFvpAF77vAjyCFEU6dNjknqqu4LNjbXOJVxMPis3wA14f
+	 Ujc9zG7Km/Ys24ZSnRIq2yAukKEnyMFc2GEcayWChVFDyV119zVJ/ObIMzSdMCvzlOMkN
+	 N2xzXgJrsNUckb4jvXhLRagl8kvn6yP8zd26FueFyXdZImKVNaPRwBIuzk5d0ZAunQZ1b
+	 4waOvvHrZYe6tWpUKmqLAnyDAqYCb6vskfco+D/t8BBtC12S/7fl3+80WQSQqdHGTccJX
+	 qdAxIQm0qbKI6kC4wDXbttCc6VsbuelPAK089X/QNYmA5y6hbAHzsYLFLsMzrrbPyJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942397;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=vcPaUEwWUsRMhPoP6Xb3Ilevcbz4+Mjwk5G3Tz/wDkw=;
-	b=cghmdV72i4xgJpcrwVKdWwZD7bR1MZJogs1vwU8OwwVN+NH9lRL4at0J4JIu95uoY75R
-	 OhlH2ExOW8cXoFK00pvZvtcllzJafhQzIZoL4vG0uoei36lhYaou/xOv9vpPY8jFZfucQ
-	 1jBKxwzUT8rAfZQE5bn9xbtRnqOf9KiHSAo2Nw8wfbKdWXo9z92zGHjScCfMsqrAgsO6P
-	 fKNKZVJeylg6vAO9ZuEkeUU/2fhtyy2bv1u5IhmKkR4BZN9FAPq72AEH/H/PM0MTEzsap
-	 l5d4Exp+TFZXG/Iuz2jQ9Sdt+vqUdJaAOXnPzoPnEkSwJn43DyI7LRvVJwWpTvCDpcw==
+	bh=Ii5LJI50IRtBTktWC16uUWJi8CnaiQxsruKpifT8Tzc=;
+	b=hYUA7JOpw2Itn1W9V7KxeIxdwBJzi7JWnCZ2CqsHKaHLJ0R7tL60pg1j+TCRtYDl7cDN
+	 JNJeu/EnrYDVlGoiVEkyOoZCQv9Vft2D2bxVT4wmixY3eZ+p/p9gIbi96hSBrprcSaOJX
+	 15xT/Zuk6U0o/hiM3nHbRUI6skDtmB5QPHdaiozRMl4IcQj225snY+wnJzjMgmE4Ib5yC
+	 4sN9AEqwIfyUp5JS22lLj46k3UdJ4nQkLhOLY9HB995tNzNx8G9pUW8I7l2inpgxnzMPz
+	 ldqrGDxk6R1KJ70+Ecect0NMksBW1DEp+Wdw31vNGMuy9+Pym++458dVhykF2UWh4OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XOzZUIVz;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LI5LcPAB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCB3606A31D;
-	Thu, 10 Dec 2026 22:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBF0606A325
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XOzZUIVz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28F961F0092B;
-	Thu, 10 Dec 2026 22:39:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LI5LcPAB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E8E71F00936;
+	Thu, 10 Dec 2026 22:39:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942391;
-	bh=vcPaUEwWUsRMhPoP6Xb3Ilevcbz4+Mjwk5G3Tz/wDkw=;
+	d=linux-foundation.org; s=korg; t=1796942397;
+	bh=Ii5LJI50IRtBTktWC16uUWJi8CnaiQxsruKpifT8Tzc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=XOzZUIVzgBLaieD/Lv9Cjvxb5Qa/VgDhRGm84xi3cla4WxF7jrQZqztSX2z1GETpA
-	 yY4m9Yw38XzNLsLxgkEPz0LXU0ImQfm7y035zyrMMs3RZHApsb13zZ6YZWI9IKKDFh
-	 MKHbdNRlJrA5AMCWpj5yoaTYBVUxSb9rbuQl9VNs=
-Date: Thu, 10 Dec 2026 14:39:50 -0800
+	b=LI5LcPABYGpT43S+XIQqq0c+GVY6q74z8goiQoIl2R5so57ctF7TuMKtTDSjW3LLR
+	 y1J/oj8mKsNXXJqbsGFgzWvUV43QTbTgy8wVO+VqYL1YbmAn1Kj8yDd2wXil+Atxlu
+	 +O2cIjBDhMECKfFMSoiuK/OIJmvUsflSC5qkbs30=
+Date: Thu, 10 Dec 2026 14:39:56 -0800
 To: mm-commits@vger.kernel.org,will@kernel.org,vivek.kasireddy@intel.com,
 	vbabka@kernel.org,svens@linux.ibm.com,surenb@google.com,
-	stable@vger.kernel.org,skhan@linuxfoundation.org,rppt@kernel.org,
-	riel@surriel.com,rdunlap@infradead.org,peterz@infradead.org,
-	peterx@redhat.com,osalvador@suse.de,npiggin@gmail.com,
-	nao.horiguchi@gmail.com,muchun.song@linux.dev,mhocko@suse.com,
-	mgorman@suse.de,mason@kernel.org,luojiajun3@huawei.com,ljs@kernel.org,
-	linmiaohe@huawei.com,liam@infradead.org,leitao@debian.org,kraxel@redhat.com,
-	josef@toxicpanda.com,jgg@ziepe.ca,hughd@google.com,hca@linux.ibm.com,
-	gourry@gourry.net,gor@linux.ibm.com,corbet@lwn.net,borntraeger@linux.ibm.com,
-	baolin.wang@linux.alibaba.com,arnd@arndb.de,apw@canonical.com,
-	aneesh.kumar@kernel.org,airlied@redhat.com,agordeev@linux.ibm.com,
-	ackerleytng@google.com,4ncienth@gmail.com,david@kernel.org,
-	akpm@linux-foundation.org
+	skhan@linuxfoundation.org,rppt@kernel.org,riel@surriel.com,
+	rdunlap@infradead.org,peterz@infradead.org,peterx@redhat.com,
+	osalvador@suse.de,npiggin@gmail.com,nao.horiguchi@gmail.com,
+	muchun.song@linux.dev,mhocko@suse.com,mgorman@suse.de,mason@kernel.org,
+	luojiajun3@huawei.com,ljs@kernel.org,linmiaohe@huawei.com,liam@infradead.org,
+	leitao@debian.org,kraxel@redhat.com,josef@toxicpanda.com,jgg@ziepe.ca,
+	hughd@google.com,hca@linux.ibm.com,gourry@gourry.net,gor@linux.ibm.com,
+	corbet@lwn.net,borntraeger@linux.ibm.com,baolin.wang@linux.alibaba.com,
+	arnd@arndb.de,apw@canonical.com,aneesh.kumar@kernel.org,airlied@redhat.com,
+	agordeev@linux.ibm.com,ackerleytng@google.com,4ncienth@gmail.com,
+	david@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261116-fixes_hugetlb-v2-10-4dd9e94ea9ac@kernel.org>
-References: <20261116-fixes_hugetlb-v2-10-4dd9e94ea9ac@kernel.org>
-Subject: [merged mm-stable] mm-hugetlb-count-again-if-the-reserve-map-shrank.patch removed from -mm tree
-Message-Id: <20261210223951.28F961F0092B@smtp.kernel.org>
+In-Reply-To: <20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org>
+References: <20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org>
+Subject: [merged mm-stable] mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch removed from -mm tree
+Message-Id: <20261210223957.3E8E71F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -67,57 +66,67 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: count again if the reserve map shrank
+     Subject: mm/hugetlb: delay anon folio rmap removal until after the TLB flush
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-count-again-if-the-reserve-map-shrank.patch
+     mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: count again if the reserve map shrank
-Date: Mon, 16 Nov 2026 19:29:31 +0100
+Subject: mm/hugetlb: delay anon folio rmap removal until after the TLB flush
+Date: Mon, 16 Nov 2026 19:29:36 +0100
 
-hugetlb_reserve_pages() asks region_chg() how many pages of the range are
-missing in the reserve map, charges the cgroup, the subpool and the pool
-for that many, and then lets region_add() fill the gaps.
+After fork(), parent and child map anonymous folios read-only shared
+by CoW. On a write fault, hugetlb_wp() reuses an anonymous page instead of
+copying it if its mapcount is 1. As documented, switching to the safer
+refcount would cause more harm than help with these scarce resources.
 
-It copes with region_add() adding less, because a concurrent fault added
-an entry in the meantime; however, it does not expect it to add more.
+munmap() and MADV_DONTNEED unmap such folios and decrement the mapcount
+before the TLB is flushed. Until then, another thread of the process can
+still read the page through a stale TLB entry:
 
-Since restore_reserve_on_error() can delete the entry of an allocation
-that failed later on, entries also disappear without the inode lock that
-mmap() holds. For a previously unreserved page, UFFDIO_COPY can do this
-when the source is not resident: it allocates a folio, which adds the
-entry, fails to copy with page faults disabled, and takes both back.
-memfd_alloc_folio() does it when it has made a reservation and gets no
-folio it may pin.
+    child: reader        child: munmap()       parent: writer
+    =============        ===============       ==============
+    reads the page
+                         clears the entry
+                         mapcount drops to 1
+                                               store to the page
+                                                 hugetlb_wp() reuses it
+    reads the store
+      /* leak */
+                         flushes the TLB
 
-If region_chg() sees such an entry and region_add() does not, an entry is
-added that nothing was charged for. When we later delete it,
-we decrement resv_huge_pages and uncharge the cgroup once too often:
+Similar observations are also known and possible with things like
+vmsplice().
 
-  WARNING: mm/page_counter.c:60 at page_counter_uncharge+0xe2/0x160
+Extend the mmu_gather delayed-rmap machinery to handle hugetlb folios.
+Defer anonymous hugetlb rmap removal until after the batched TLB flush.
 
-Similarly, HugePages_Rsvd will underflow.
+Flush the TLB and remove pending rmaps when the batch fills and before
+leaving the VMA, then drain the batch so later rmap flushes cannot process
+the same entries again. This is very similar to how zap_present_ptes()
+operates.
 
-Tell region_add() how much has been accounted for and let it refuse to
-add more. Convert it to a region_add_limited() for that purpose.
-hugetlb_reserve_pages() then undoes what it has done, as for any other
-failure of region_add(), and starts again.
+Skip deferral at exit. On UP, flush before removing the rmap. With
+MMU_GATHER_NO_GATHER, clearing the entry already flushes the TLB.
 
-Note that we move hugetlb_vma_lock_free() so we can retain the allocated
-VMA lock object as we retry.
+Restore reservations after the actual rmap removal, preserving the existing
+mapcount check.
 
-Limit retries to 10 to avoid livelock under repeated concurrent rollbacks.
-Return -ENOMEM if the retries are exhausted.
+This is very likely not stable-worthy, as hugetlb is commonly not used
+for applications with different parent vs. child trust boundaries.
 
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-10-4dd9e94ea9ac@kernel.org
-Fixes: 846be08578ed ("mm/hugetlb: expand restore_reserve_on_error functionality")
+[akpm@linux-foundation.org: use tlb_can_delay_rmap() when unmapping]
+  Link: https://lore.kernel.org/r/20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org
+[akpm@linux-foundation.org: pass false to __tlb_remove_page_size()]
+ Link: https://lore.kernel.org/r/20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-15-4dd9e94ea9ac@kernel.org
+Fixes: 24669e58477e ("hugetlb: use mmu_gather instead of a temporary linked list for accumulating pages")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Josef Bacik <josef@toxicpanda.com>
+Reported-by: Chris Mason <mason@kernel.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
@@ -152,138 +161,209 @@ Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
 Cc: Sven Schnelle <svens@linux.ibm.com>
 Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Chris Mason <mason@kernel.org>
+Cc: Josef Bacik <josef@toxicpanda.com>
 Cc: Daehyeon Ko <4ncienth@gmail.com>
 Cc: luojiajun <luojiajun3@huawei.com>
 Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   60 ++++++++++++++++++++++++++++++++++++-------------
- 1 file changed, 45 insertions(+), 15 deletions(-)
+ arch/s390/include/asm/tlb.h |    5 ++--
+ include/asm-generic/tlb.h   |    5 ++--
+ mm/huge_memory.c            |    2 -
+ mm/hugetlb.c                |   39 +++++++++++++++++++++++++++++-----
+ mm/internal.h               |    9 +++++++
+ mm/mmu_gather.c             |   16 ++++++++++---
+ 6 files changed, 62 insertions(+), 14 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-count-again-if-the-reserve-map-shrank
-+++ a/mm/hugetlb.c
-@@ -739,26 +739,36 @@ out_of_memory:
-  * region_del.  The extra needed entries will be allocated.
-  *
-  * regions_needed is the out value provided by a previous call to region_chg.
-+ * limit is what the caller has accounted for.  If more huge pages would have
-+ * to be added, because somebody has deleted from the range since region_chg,
-+ * nothing is added and -EAGAIN is returned.
-  *
-  * Return the number of new huge pages added to the map.  This number is greater
-  * than or equal to zero.  If file_region entries needed to be allocated for
-  * this operation and we were not able to allocate, it returns -ENOMEM.
-- * region_add of regions of length 1 never allocate file_regions and cannot
-- * fail; region_chg will always allocate at least 1 entry and a region_add for
-- * 1 page will only require at most 1 entry.
-- */
--static long region_add(struct resv_map *resv, long f, long t,
--		       long in_regions_needed, struct hstate *h,
--		       struct hugetlb_cgroup *h_cg)
-+ * Ranges of length 1 never require allocating file_regions and cannot fail
-+ * if limit is at least 1; region_chg will always allocate at least 1 entry
-+ * and adding 1 page will only require at most 1 entry.
-+ */
-+static long region_add_limited(struct resv_map *resv, long f, long t,
-+		long in_regions_needed, struct hstate *h,
-+		struct hugetlb_cgroup *h_cg, long limit)
+--- a/arch/s390/include/asm/tlb.h~mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush
++++ a/arch/s390/include/asm/tlb.h
+@@ -24,7 +24,7 @@
+ 
+ static inline void tlb_flush(struct mmu_gather *tlb);
+ static inline bool __tlb_remove_page_size(struct mmu_gather *tlb,
+-		struct page *page, int page_size);
++		struct page *page, int page_size, bool delay_rmap);
+ static inline bool __tlb_remove_folio_pages(struct mmu_gather *tlb,
+ 		struct page *page, unsigned int nr_pages, bool delay_rmap);
+ 
+@@ -45,8 +45,9 @@ static inline bool __tlb_remove_folio_pa
+  * s390 doesn't delay rmap removal.
+  */
+ static inline bool __tlb_remove_page_size(struct mmu_gather *tlb,
+-		struct page *page, int page_size)
++		struct page *page, int page_size, bool delay_rmap)
  {
- 	long add = 0, actual_regions_needed = 0;
++	VM_WARN_ON_ONCE(delay_rmap);
+ 	free_folio_and_swap_cache(page_folio(page));
+ 	return false;
+ }
+--- a/include/asm-generic/tlb.h~mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush
++++ a/include/asm-generic/tlb.h
+@@ -245,7 +245,8 @@ struct mmu_gather_batch {
+  */
+ #define MAX_GATHER_BATCH_COUNT	(10000UL/MAX_GATHER_BATCH)
  
- 	spin_lock(&resv->lock);
- retry:
+-extern bool __tlb_remove_page_size(struct mmu_gather *tlb, struct page *page, int page_size);
++bool __tlb_remove_page_size(struct mmu_gather *tlb, struct page *page,
++		int page_size, bool delay_rmap);
+ bool __tlb_remove_folio_pages(struct mmu_gather *tlb, struct page *page,
+ 		unsigned int nr_pages, bool delay_rmap);
  
--	/* Count how many regions are actually needed to execute this add. */
--	add_reservation_in_range(resv, f, t, NULL, NULL,
--				 &actual_regions_needed);
-+	/*
-+	 * Count how many regions are actually needed to execute this add.
-+	 * Fail if the number of huge pages to add exceeds limit.
-+	 */
-+	add = add_reservation_in_range(resv, f, t, NULL, NULL,
-+				       &actual_regions_needed);
-+	if (add > limit) {
-+		spin_unlock(&resv->lock);
-+		return -EAGAIN;
-+	}
- 
- 	/*
- 	 * Check for sufficient descriptors in the cache to accommodate
-@@ -794,6 +804,13 @@ retry:
- 	return add;
+@@ -456,7 +457,7 @@ static inline void tlb_flush_mmu_tlbonly
+ static inline void tlb_remove_page_size(struct mmu_gather *tlb,
+ 					struct page *page, int page_size)
+ {
+-	if (__tlb_remove_page_size(tlb, page, page_size))
++	if (__tlb_remove_page_size(tlb, page, page_size, false))
+ 		tlb_flush_mmu(tlb);
  }
  
-+static long region_add(struct resv_map *resv, long f, long t,
-+		long in_regions_needed, struct hstate *h,
-+		struct hugetlb_cgroup *h_cg)
-+{
-+	return region_add_limited(resv, f, t, in_regions_needed, h, h_cg, t - f);
-+}
+--- a/mm/huge_memory.c~mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush
++++ a/mm/huge_memory.c
+@@ -2543,7 +2543,7 @@ static void zap_huge_pmd_folio(struct mm
+ 	/* Device private folios are pinned and don't need a TLB flush. */
+ 	if (is_device_private)
+ 		folio_put(folio);
+-	else if (__tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE))
++	else if (__tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE, false))
+ 		*force_flush = true;
+ 
+ 	if (delay_rmap) {
+--- a/mm/hugetlb.c~mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush
++++ a/mm/hugetlb.c
+@@ -5418,7 +5418,7 @@ unsigned long move_hugetlb_page_tables(s
+ }
+ 
+ /* Must be called after rmap removal. */
+-static void hugetlb_folio_restore_rsv_on_unmap(struct vm_area_struct *vma,
++void hugetlb_folio_restore_rsv_on_unmap(struct vm_area_struct *vma,
+ 		struct folio *folio)
+ {
+ 	struct hstate *h = hstate_vma(vma);
+@@ -5479,6 +5479,8 @@ static void hugetlb_unmap_range(struct m
+ 	last_addr_mask = hugetlb_mask_last_page(h);
+ 	address = start;
+ 	for (; address < end; address += sz) {
++		bool delay_rmap = false;
 +
- /*
-  * Examine the existing reserve map and determine how many
-  * huge pages in the specified range [f, t) are NOT currently
-@@ -6925,7 +6942,7 @@ long hugetlb_reserve_pages(struct inode
- 	struct resv_map *resv_map;
- 	struct hugetlb_cgroup *h_cg = NULL;
- 	long gbl_reserve, regions_needed = 0;
--	int err;
-+	int err, retries = 0;
- 
- 	/* This should never happen */
- 	if (from > to) {
-@@ -6947,6 +6964,7 @@ long hugetlb_reserve_pages(struct inode
- 	if (vma_flags_test(&vma_flags, VMA_NORESERVE_BIT))
- 		return 0;
- 
-+retry:
- 	/*
- 	 * Shared mappings base their reservation on the number of pages that
- 	 * are already allocated on behalf of the file. Private mappings need
-@@ -7025,7 +7043,8 @@ long hugetlb_reserve_pages(struct inode
- 	 * else has to be done for private mappings here
- 	 */
- 	if (!vma || vma_test(vma, VMA_MAYSHARE_BIT)) {
--		add = region_add(resv_map, from, to, regions_needed, h, h_cg);
-+		add = region_add_limited(resv_map, from, to, regions_needed, h,
-+					 h_cg, chg);
- 
- 		if (unlikely(add < 0)) {
- 			hugetlb_acct_memory(h, -gbl_reserve);
-@@ -7088,17 +7107,28 @@ out_uncharge_cgroup:
- 	hugetlb_cgroup_uncharge_cgroup_rsvd(hstate_index(h),
- 					    chg * pages_per_huge_page(h), h_cg);
- out_err:
--	hugetlb_vma_lock_free(vma);
--	if (!vma || vma_test(vma, VMA_MAYSHARE_BIT))
-+	if (!vma || vma_test(vma, VMA_MAYSHARE_BIT)) {
- 		/* Only call region_abort if the region_chg succeeded but the
- 		 * region_add failed or didn't run.
- 		 */
- 		if (chg >= 0 && add < 0)
- 			region_abort(resv_map, from, to, regions_needed);
--	if (vma && is_vma_resv_set(vma, HPAGE_RESV_OWNER)) {
+ 		ptep = hugetlb_walk(vma, address, sz);
+ 		if (!ptep) {
+ 			address |= last_addr_mask;
+@@ -5551,19 +5553,46 @@ static void hugetlb_unmap_range(struct m
+ 					make_pte_marker(PTE_MARKER_UFFD_WP),
+ 					sz);
+ 		hugetlb_count_sub(pages_per_huge_page(h), mm);
+-		hugetlb_remove_rmap(folio);
 +		/*
-+		 * A concurrent rollback removed entries after region_chg()
-+		 * counted the range, so we charged for too few pages and
-+		 * have to recount, recharge, and try again. Limit retries
-+		 * to avoid livelock under repeated rollbacks.
++		 * hugetlb_wp() uses mapcount to decide whether an anonymous
++		 * folio can be reused. Delay rmap removal until stale TLB
++		 * entries are gone, unless the mm has no users left.
 +		 */
-+		if (err == -EAGAIN) {
-+			if (retries++ < 10)
-+				goto retry;
-+			err = -ENOMEM;
++		if (folio_test_anon(folio) && !tlb->fullmm) {
++			delay_rmap = tlb_can_delay_rmap();
++			/*
++			 * Without delay-rmap support, just flush before
++			 * dropping the PTL. Except with MMU_GATHER_NO_GATHER
++			 * where clearing already flushed the TLB.
++			 */
++			if (!delay_rmap && !IS_ENABLED(CONFIG_MMU_GATHER_NO_GATHER))
++				flush_hugetlb_tlb_range(vma, address, address + sz);
 +		}
-+	} else if (is_vma_resv_set(vma, HPAGE_RESV_OWNER)) {
- 		kref_put(&resv_map->refs, resv_map_release);
- 		set_vma_resv_map(vma, NULL);
++		if (!delay_rmap)
++			hugetlb_remove_rmap(folio);
+ 		spin_unlock(ptl);
+ 
+-		hugetlb_folio_restore_rsv_on_unmap(vma, folio);
++		if (!delay_rmap)
++			hugetlb_folio_restore_rsv_on_unmap(vma, folio);
+ 
+-		tlb_remove_page_size(tlb, folio_page(folio, 0),
+-				     folio_size(folio));
++		if (__tlb_remove_page_size(tlb, folio_page(folio, 0), sz,
++					   delay_rmap)) {
++			tlb_flush_mmu_tlbonly(tlb);
++			tlb_flush_rmaps(tlb, vma);
++			tlb_flush_mmu(tlb);
++		}
+ 		/*
+ 		 * If we were instructed to unmap a specific folio, we're done.
+ 		 */
+ 		if (folio_provided)
+ 			break;
  	}
-+	hugetlb_vma_lock_free(vma);
- 	return err;
++
++	if (tlb->delayed_rmap) {
++		tlb_flush_mmu_tlbonly(tlb);
++		tlb_flush_rmaps(tlb, vma);
++		tlb_flush_mmu(tlb);
++	}
  }
  
+ void __unmap_hugepage_range(struct mmu_gather *tlb, struct vm_area_struct *vma,
+--- a/mm/internal.h~mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush
++++ a/mm/internal.h
+@@ -615,6 +615,15 @@ void zap_vma_range_batched(struct mmu_ga
+ 		struct vm_area_struct *vma, unsigned long addr,
+ 		unsigned long size, struct zap_details *details);
+ int zap_vma_for_reaping(struct vm_area_struct *vma);
++#ifdef CONFIG_HUGETLB_PAGE
++void hugetlb_folio_restore_rsv_on_unmap(struct vm_area_struct *vma,
++		struct folio *folio);
++#else
++static inline void hugetlb_folio_restore_rsv_on_unmap(struct vm_area_struct *vma,
++		struct folio *folio)
++{
++}
++#endif
+ int folio_unmap_invalidate(struct address_space *mapping, struct folio *folio,
+ 			   gfp_t gfp);
+ 
+--- a/mm/mmu_gather.c~mm-hugetlb-delay-anon-folio-rmap-removal-until-after-the-tlb-flush
++++ a/mm/mmu_gather.c
+@@ -15,6 +15,8 @@
+ 
+ #include <asm/tlb.h>
+ 
++#include "internal.h"
++
+ #ifndef CONFIG_MMU_GATHER_NO_GATHER
+ 
+ static bool tlb_next_batch(struct mmu_gather *tlb)
+@@ -58,14 +60,19 @@ static void tlb_flush_rmap_batch(struct
+ 
+ 		if (encoded_page_flags(enc) & ENCODED_PAGE_BIT_DELAY_RMAP) {
+ 			struct page *page = encoded_page_ptr(enc);
++			struct folio *folio = page_folio(page);
+ 			unsigned int nr_pages = 1;
+ 
+ 			if (unlikely(encoded_page_flags(enc) &
+ 				     ENCODED_PAGE_BIT_NR_PAGES_NEXT))
+ 				nr_pages = encoded_nr_pages(pages[++i]);
+ 
+-			folio_remove_rmap_ptes(page_folio(page), page, nr_pages,
+-					       vma);
++			if (folio_test_hugetlb(folio)) {
++				hugetlb_remove_rmap(folio);
++				hugetlb_folio_restore_rsv_on_unmap(vma, folio);
++			} else {
++				folio_remove_rmap_ptes(folio, page, nr_pages, vma);
++			}
+ 		}
+ 	}
+ }
+@@ -213,9 +220,10 @@ bool __tlb_remove_folio_pages(struct mmu
+ 					     PAGE_SIZE);
+ }
+ 
+-bool __tlb_remove_page_size(struct mmu_gather *tlb, struct page *page, int page_size)
++bool __tlb_remove_page_size(struct mmu_gather *tlb, struct page *page,
++		int page_size, bool delay_rmap)
+ {
+-	return __tlb_remove_folio_pages_size(tlb, page, 1, false, page_size);
++	return __tlb_remove_folio_pages_size(tlb, page, 1, delay_rmap, page_size);
+ }
+ 
+ #endif /* MMU_GATHER_NO_GATHER */
 _
 
 Patches currently in -mm which might be from david@kernel.org are
