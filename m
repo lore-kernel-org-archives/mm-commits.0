@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942392;
-	b=rU5n/8AmSRdEua8iBsp2zME5MwxCd1prTEFyI1rUDj3ZkH1oaFG2GGNYb/WC7f9+9Ukz
-	 dRh1ONalSug99QmuqucwExijicEHn/yLKX4rtJ4I3wW8xSur+/RmHsCeGiqoc73AmFlQy
-	 ieItnC6ADYNcYdSM3SnLhkyDhveDvtkrzk3BD+xOhcLybE9JVsc8EljfZgTVHrOQON0Oy
-	 9qB0qWcPofg6J+bjkxyUYyX/kDLAOaj5q3e5aDh58IOpglsMvmdTYHkV8Hud20v4qny/1
-	 N0GKGUUcc62JhzFgYzRiAcHpwHM1y74PycAEwT6fFAK+WL8JbIJAOTPurkG66gGNjcg==
+	t=1796942393;
+	b=Th0d8EbWjhzQNuxdekcKond4UCFbg/nN6fFoKs8wBqUdsoSN37S9fu493LXxnS1xyw3p
+	 /oDJDFrnXG5ki/hBQd4qrZxeBkBZPuRMzn/AxOpujuadTim7ggbyOyLdafzliiUTqB8bX
+	 NQW+5xuZCDXbDsV1XAw3d+YJZt0zIzDgkvYwdZxUyRgaNg4k1LfXgrnVHU1qa0qSKTE18
+	 Gk2hCQTf+fQWzP/Q07EzSM0XHaH1qgH9UuwADiPfjPhOB+AQ3/fXx18AhuMqCFn8fsLC1
+	 vvMdbmcpgrHR5ubawmPYCOjixXyvr19lOCGlSP8+i9ehyW8m72xDbBu3fRGZqjhez9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942393;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=9nwmpInQ5gjYRyvW9Xa+d/ite11nPCwX3ICjwUIuvR4=;
-	b=d4oFD6tXFlGYLGyFzEeEE9Uz8GEwBc/u/fNvy5qLeXWJJEjOBr3AmqeM7E/lP0Y+k+gA
-	 rUJysXoNH3GxlBlKBazmbDSBQwoC37FWTr6eO/wB3r91In5fFUZth6X3FhfrkfvrrlJ13
-	 v7RvogkzFWt7MpqXgYw255RHYrJdO6duxlaY2Cl+vwj2Xrp0HbncfN/A2NnKEaaZmWVyW
-	 goQGbDla1XaflbWWz5nBvcTXyVOP7efb3A9QAsUbuOeyHnYftDEpLBTku/7xLtZj3M/6A
-	 UBUP1xnIITg7RZ5ovjW2yVSQ2YLeuUeEQny0RntTt9mHTIXthazs/aXtXDNVMS6yJvw==
+	bh=LaPyqtH/puWex2CkUaHpF28igCywz69kfcRpFKfPxAw=;
+	b=rWTVSYe/ziW2rEcHCyx0W9ZmbAMb8rfxbQ6fn4bFyQytYuq+2UKCSrG4mnuAInz1ncQw
+	 G1LO3ukwqHESIiG267WSaJYYkOFugN4/+qMAts9Y2eOIGALSD3y2tyM4Xs42OyhDOaquA
+	 PMaUmNu0Q8KQHEmyLFJCFzZ3Hu9+W3SVL9wZr3FvSNZvRukaiAb8DiBWdDzLtLhFrYtFr
+	 0QUQbjju1hCW1gx8I8yyEHXzQm4hxSuyMfPd3km9ZIdb+GtR19NPEXc4vfNqmejwPB/El
+	 s68FS0MFew5p2tvEPKvLuNfat2D++MHnyvsAib4bPCQPAu+m/77JpEXHNzWVico/V3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yJEFkbNs;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RfUH9kV3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8264606A325;
-	Thu, 10 Dec 2026 22:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FC2606A325;
+	Thu, 10 Dec 2026 22:39:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yJEFkbNs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54A721F0092B;
-	Thu, 10 Dec 2026 22:39:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RfUH9kV3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991151F00A07;
+	Thu, 10 Dec 2026 22:39:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942392;
-	bh=9nwmpInQ5gjYRyvW9Xa+d/ite11nPCwX3ICjwUIuvR4=;
+	d=linux-foundation.org; s=korg; t=1796942393;
+	bh=LaPyqtH/puWex2CkUaHpF28igCywz69kfcRpFKfPxAw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=yJEFkbNsslpLP/PuTftHE1N2iQu0TaBr4ymbtsIJHrXVvkPtMKc+ZQLa85aAjEB9E
-	 A0sqk4zCRH7vPGPEcC2dLpnyE1MYgh4HtUsGivVrc6vMAz6jUV1XKNWMY+iKrwlZE/
-	 JbUbz/AvTTPlsbWXWzm4SoBHLTvFCRjxqWa5+e5w=
-Date: Thu, 10 Dec 2026 14:39:51 -0800
+	b=RfUH9kV3TBkNzQBYTSx6EdZ4P+qaZgH5wImDc9lvoT9CZ7sYWZmiuI+IdwiBmZlXc
+	 1MqJq4GnwP34ear1p2f1dwWgi0u113VbnwhL7ZjjXvAEIufMfVzb+p8jd6bZBNS6rM
+	 5NIOf5dicVIIHbOi6kIMvdsrwLoQ1/eQHTb0PF6Q=
+Date: Thu, 10 Dec 2026 14:39:53 -0800
 To: mm-commits@vger.kernel.org,will@kernel.org,vivek.kasireddy@intel.com,
 	vbabka@kernel.org,svens@linux.ibm.com,surenb@google.com,
 	stable@vger.kernel.org,skhan@linuxfoundation.org,rppt@kernel.org,
@@ -52,10 +52,10 @@ To: mm-commits@vger.kernel.org,will@kernel.org,vivek.kasireddy@intel.com,
 	ackerleytng@google.com,4ncienth@gmail.com,mason@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org>
-References: <20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org>
-Subject: [merged mm-stable] hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch removed from -mm tree
-Message-Id: <20261210223952.54A721F0092B@smtp.kernel.org>
+In-Reply-To: <20261116-fixes_hugetlb-v2-12-4dd9e94ea9ac@kernel.org>
+References: <20261116-fixes_hugetlb-v2-12-4dd9e94ea9ac@kernel.org>
+Subject: [merged mm-stable] mm-hugetlb-keep-surplus-folios-that-are-reserved.patch removed from -mm tree
+Message-Id: <20261210223953.991151F00A07@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -67,46 +67,50 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: hugetlbfs: do not grow a sealed file in mmap()
+     Subject: mm/hugetlb: keep surplus folios that are reserved
 has been removed from the -mm tree.  Its filename was
-     hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+     mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: hugetlbfs: do not grow a sealed file in mmap()
-Date: Mon, 16 Nov 2026 19:29:32 +0100
+Subject: mm/hugetlb: keep surplus folios that are reserved
+Date: Mon, 16 Nov 2026 19:29:33 +0100
 
-hugetlbfs_file_mmap() grows a file when a writable mapping extends beyond
-EOF. We are missing seal checks similar to hugetlbfs_setattr() and
-hugetlbfs_fallocate(), allowing a user to grow a file that has F_SEAL_GROW
-set.
+free_huge_folio() may restore a reservation, but still returns the folio
+to the page allocator if its node has surplus huge pages.
 
-To fix it, skip the resize when F_SEAL_GROW is set; mmap() still succeeds
-without growing the file.
+For example, start with no hugetlb folios and allow one surplus 2 MiB
+folio:
 
-We currently also allow CoW mappings to grow a file. Disallowing this,
-maybe even only for read-only file descriptors, could break existing
-userspace, so we have to be more careful. QEMU's file backend is an
-example user that might rely on such things, and would suddenly start
-getting SIGBUS when faulting in memory outside EOF.
+  1. Mount hugetlbfs with pagesize=2M,min_size=2M. This allocates and
+     reserves one surplus folio: free=1, reserved=1.
+  2. Create a 2 MiB file and write to a shared mapping of it. The fault
+     consumes the folio and its reservation: free=0, reserved=0.
+  3. Unmap the file and truncate it to zero. The mount's reservation is
+     restored, but the surplus folio is freed: free=0, reserved=1.
 
-So be careful and focus on F_SEAL_GROW for now.
+Besides losing a hugetlb folio that is required for a reservation, this
+can also make available_huge_pages() underflow and cause other issues.
+
+Keep the folio in the pool if it is needed to cover reservations,
+including any reservation we just restored.
 
 Fix generated by an LLM and sent by Chris Mason in private.
 
-[david@kernel.org: drop comment; simplify+extend description]
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org
-Fixes: ff62a3421044 ("hugetlb: implement memfd sealing")
+[david@kernel.org: simplify comment and description]
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-12-4dd9e94ea9ac@kernel.org
+Fixes: 07443a85ad90 ("mm, hugetlb: return a reserved page to a reserved pool if failed")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Muchun Song <muchun.song@linux.dev>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org
-  Link: https://lore.kernel.org/179460657279.482102.3328777708780344971.b4-reply@b4
+  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-12-4dd9e94ea9ac@kernel.org
+  Link: https://lore.kernel.org/179467830214.482102.2328406932805572650.b4-reply@b4
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
@@ -147,21 +151,23 @@ Cc: luojiajun <luojiajun3@huawei.com>
 Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: <stable@vger.kernel.org>
 
- fs/hugetlbfs/inode.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/hugetlb.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-do-not-grow-a-sealed-file-in-mmap
-+++ a/fs/hugetlbfs/inode.c
-@@ -157,7 +157,8 @@ static int hugetlbfs_file_mmap(struct fi
- 		goto out;
- 
- 	ret = 0;
--	if (vma_test(vma, VMA_WRITE_BIT) && inode->i_size < len)
-+	if (vma_test(vma, VMA_WRITE_BIT) && inode->i_size < len &&
-+	    !(HUGETLBFS_I(inode)->seals & F_SEAL_GROW))
- 		i_size_write(inode, len);
- out:
- 	inode_unlock(inode);
+--- a/mm/hugetlb.c~mm-hugetlb-keep-surplus-folios-that-are-reserved
++++ a/mm/hugetlb.c
+@@ -1813,8 +1813,9 @@ void free_huge_folio(struct folio *folio
+ 		folio_clear_hugetlb_temporary(folio);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
+-	} else if (h->surplus_huge_pages_node[nid]) {
+-		/* remove the page from active list */
++	} else if (h->surplus_huge_pages_node[nid] &&
++		   h->free_huge_pages >= h->resv_huge_pages) {
++		/* Free this surplus folio that is not required globally. */
+ 		remove_hugetlb_folio(h, folio, true);
+ 		spin_unlock_irqrestore(&hugetlb_lock, flags);
+ 		update_and_free_hugetlb_folio(h, folio, true);
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
