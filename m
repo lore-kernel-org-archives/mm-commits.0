@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942537;
-	b=46zsFFMiZ5G2WkGN2Jw/X5LWbpxcU5GosJkL4wXeA1dZ37XIHubquQr/HU3TUoW8KN5v
-	 dt5vhoao76v8m0tS3ODwqAcobFeBo0A/RknYZEW2x/fSPu4f2RV4z6xbJt+i+wUzhjLLs
-	 7MRXNPsr1VRvDfQ0PPJ81Rn/vBba/EdI749oaC4IOv0fnVzEkNBAzOvL5ymcBCOv5hTUp
-	 d6pLE0JGPeqno1ooTWavUGBhPoNkNXjIIU+/I2OQqc0cAPj3c7wAuAKqXGbkqRHwKaxLT
-	 hK6qqPXv5Xkt0Hk17x7Bq5LiJzt1B8VbPPbkkiJxURK5mSOVU8ax+noK5c6kfLuIuuw==
+	t=1796942542;
+	b=z0ilplSbZ62Ny3RuqOr+UP1ZXExmyZMTNwP8mocsxfmdbR3PbsAhZIW4YkfsDBxIhKRc
+	 mIrKj4BWKwZrcIfHSWrR6u2F0mOvFWiQRWdnC5on9es3zIAZDjBLKBCaZatcgWbvluFLE
+	 q3HZQ3MMUTLyACa9FcBJxFU/XI6mijq8twWxPJ/WhA5errU+zgi3KkaiFKUUMxM76zgBO
+	 zp8V+mv1OOjxRIwaPE0+NbIVAiQG+KIq1cF7ai5RIwNTUaZ9Q7aLLlFUdQICCZsj3fY24
+	 huDmc1cdnLMzQnqgMFyO0LW2/MmS238boKX7S4BiinWdw8Qht7glh0r8698H6u7pOBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942542;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=UJRXn+nrFOZ3wZIpICkuCdJoB54wGKnHgKBwMV2dSIA=;
-	b=Df/KMOP7nSV1Vq66IYwvFSw/I56IZ1+dKhJ0MV7/q84BG+eZw2dHsTWouZSDt2Y3gLZq
-	 Fm8w6MYvMAQH2RA48EBzwAyEJYZEGicqoyEKBZ5T3F94aKBMWr8fN//jGPiVSMez8vuby
-	 0IbSXPEBv91CZhxM2wA9NaNIW3MZJwmQ758hOvzcOCEFqkJqWmtTdvsCoP+vDQNLU5J0r
-	 tgkAQj0IPo9qGD6y7Lev4YZvSgPJbd0vfVbq27RVoOl0GTwm4zhhqFQng4pw6wFpyjIvp
-	 AFs51/A8UUknd+05ff7JK3nd4fbPMlH/0hwOkVVBcKPK6F3bdKtsIlW+tA/9LTUSXGQ==
+	bh=1EqjPkBa0pR5GKG0H8vgr295xNukUWbkVUbCPYSvGF0=;
+	b=m7WCTKQst/qptEOWNsluVfXHZNXzYmAj3AvONqzbbhh4/Kw8nkV9gEzJIXExxvmtRCpT
+	 PbJgkqvAReMmie6VrgNCp+tZpjSx3KbPEbqXGV/B3fmROOLDPqgCum9LZKDQTI/p+hvxG
+	 HZcx3Vja2tGyg3ICJoZB1CG+OPysOV08keUVA7YkyxajY4oSJsAFY9svdxCbwi90GB9Tn
+	 UcAPYNLnGc/XNc0+JbuKh+UWNZvxuKoTPSKRrJmVUyNp1Pbo/oQpfWRu/E2Y+AYqCEvgy
+	 gq1i/cdOLHBP4hV3XZ1BRMCaGXULKQtii8aoN2B5Cxp/jsBMrArkAiAuEriYnu3C2Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0sjrjde2;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=peOH7+8m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9750606A32E;
-	Thu, 10 Dec 2026 22:42:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B357A606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:42:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0sjrjde2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78BE61F0092B;
-	Thu, 10 Dec 2026 22:42:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=peOH7+8m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36BD01F0092B;
+	Thu, 10 Dec 2026 22:42:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942537;
-	bh=UJRXn+nrFOZ3wZIpICkuCdJoB54wGKnHgKBwMV2dSIA=;
+	d=linux-foundation.org; s=korg; t=1796942542;
+	bh=1EqjPkBa0pR5GKG0H8vgr295xNukUWbkVUbCPYSvGF0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=0sjrjde2mkF0Ye7gs3kNur1C82gqDwgZVsqU+1Gatokz4AAMVOrlwUJo5+bR+Dtuy
-	 jRXE8RYlTZUjFayAboqNVlk+Wvl8rOHg+8BFtSaA2ZcGGgHFcfZCQhmBJNSrc7oS8e
-	 kXueH/aUHh9Mwt9llkrWk7aI81k0EYMJ7AMG5DM8=
-Date: Thu, 10 Dec 2026 14:42:17 -0800
-To: mm-commits@vger.kernel.org,xu.xin@linux.dev,willy@infradead.org,
-	vbabka@kernel.org,surenb@google.com,stable@vger.kernel.org,
-	shakeel.butt@linux.dev,rppt@kernel.org,pfalcato@suse.de,mhocko@suse.com,
-	ljs@kernel.org,liam@infradead.org,kees@kernel.org,josef@toxicpanda.com,
-	joey.gouly@arm.com,jannh@google.com,hughd@google.com,gourry@gourry.net,
-	david@kernel.org,chengming.zhou@linux.dev,catalin.marinas@arm.com,
-	bunk@stusta.de,azpijr@gmail.com,a.p.zijlstra@chello.nl,aaw@google.com,
-	mason@kernel.org,akpm@linux-foundation.org
+	b=peOH7+8me9lUFgm11LNFz1cqRa6hGtlQqal0iWBzPeGjRLk22yB/S7KU9F5tqkmTr
+	 g1rJHVMfh6rxmSxSm8+HGRBIikoujP2ZUB6fRjuTjt0FysycBPaeJlEa76nx+U/nSS
+	 GDNsQ0gKuJBPXeIMfUNM1ik3LP3JmflSDp3q9l+I=
+Date: Thu, 10 Dec 2026 14:42:21 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	shuah@kernel.org,ryan.roberts@arm.com,rppt@kernel.org,peterx@redhat.com,
+	mhocko@suse.com,lokeshgidra@google.com,ljs@kernel.org,liam@infradead.org,
+	david@kernel.org,kaleshsingh@google.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261121-some-more-ai-fixes-v1-5-236e925d9b64@kernel.org>
-References: <20261121-some-more-ai-fixes-v1-5-236e925d9b64@kernel.org>
-Subject: [merged mm-stable] mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch removed from -mm tree
-Message-Id: <20261210224217.78BE61F0092B@smtp.kernel.org>
+In-Reply-To: <20261122082020.1255434-3-kaleshsingh@google.com>
+References: <20261122082020.1255434-3-kaleshsingh@google.com>
+Subject: [merged mm-stable] selftests-mm-uffd-unit-tests-filter-required-features-per-memory-type.patch removed from -mm tree
+Message-Id: <20261210224222.36BD01F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,148 +57,132 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mremap: apply the mmap() offset limits on expansion
+     Subject: selftests/mm: uffd-unit-tests: filter required features per memory type
 has been removed from the -mm tree.  Its filename was
-     mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+     selftests-mm-uffd-unit-tests-filter-required-features-per-memory-type.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/mremap: apply the mmap() offset limits on expansion
-Date: Sat, 21 Nov 2026 16:02:31 +0000
+From: Kalesh Singh <kaleshsingh@google.com>
+Subject: selftests/mm: uffd-unit-tests: filter required features per memory type
+Date: Sun, 22 Nov 2026 08:20:18 +0000
 
-Commit be83bbf80682 ("mmap: introduce sane default mmap limits") made
-do_mmap() reject file mappings which extend beyond the maximum offset the
-file can support, via file_mmap_ok().
+CONFIG_PTE_MARKER_UFFD_WP defaults to y but can be turned off, and
+userfaultfd write protection then works only on anonymous memory.  The
+kernel still reports UFFD_FEATURE_PAGEFAULT_FLAG_WP but no longer
+UFFD_FEATURE_WP_HUGETLBFS_SHMEM.
 
-However mremap() can expand a file mapping and only checks that the page
-offset does not wrap, so a mapping can be grown past the limit that mmap()
-would have enforced.
+uffd-unit-tests checks a test's whole feature mask for every memory type,
+so the tests that run on all memory types and require
+UFFD_FEATURE_WP_HUGETLBFS_SHMEM (register-ioctls, the wp-fork tests,
+rwp-wp-exclusive, sigbus-wp and events-wp) skip their anonymous runs too. 
+Check and request only the features that apply to the memory type under
+test, and make minor-wp require UFFD_FEATURE_WP_HUGETLBFS_SHMEM, as it
+write-protects shmem and hugetlbfs.
 
-Fault handlers rely on that limit. For instance dax_iomap_pte_fault()
-converts vmf->pgoff into a loff_t, which overflows for such an offset and
-defeats its i_size check.
-
-Fix the issue by applying file_mmap_ok() to the expanded range in
-check_prep_vma(), failing the mremap() with -EINVAL if it exceeds the
-limit.
-
-This means that mremap() now refuses expansions it previously permitted,
-however no file can have data at these offsets, and mmap() already refuses
-the equivalent mapping.
-
-[ljs@kernel.org: fixed up commit msg]
-Link: https://patch.msgid.link/20261121-some-more-ai-fixes-v1-5-236e925d9b64@kernel.org
-Fixes: be83bbf80682 ("mmap: introduce sane default mmap limits")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Link: https://patch.msgid.link/20261122082020.1255434-3-kaleshsingh@google.com
+Signed-off-by: Kalesh Singh <kaleshsingh@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179536260304.412063.8485838901368834162.b4-reply@b4
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Peter Zijlstra <a.p.zijlstra@chello.nl>
-Cc: Ollie Wild <aaw@google.com>
-Cc: Adrian Bunk <bunk@stusta.de>
-Cc: Xu Xin <xu.xin@linux.dev>
-Cc: Chengming Zhou <chengming.zhou@linux.dev>
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Cc: Lokesh Gidra <lokeshgidra@google.com>
 Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Michal Hocko <mhocko@suse.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Joey Gouly <joey.gouly@arm.com>
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: <stable@vger.kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
 
- mm/internal.h |    2 ++
- mm/mmap.c     |    4 ++--
- mm/mremap.c   |    6 ++++++
- 3 files changed, 10 insertions(+), 2 deletions(-)
+ tools/testing/selftests/mm/uffd-unit-tests.c |   42 ++++++++++++++---
+ 1 file changed, 37 insertions(+), 5 deletions(-)
 
---- a/mm/internal.h~mm-mremap-apply-the-mmap-offset-limits-on-expansion
-+++ a/mm/internal.h
-@@ -951,6 +951,8 @@ extern long faultin_page_range(struct mm
- 		unsigned long end, bool write, int *locked);
- bool mlock_future_ok(const struct mm_struct *mm, bool is_vma_locked,
- 		unsigned long bytes);
-+bool file_mmap_ok(struct file *file, struct inode *inode, unsigned long pgoff,
-+		  unsigned long len);
- 
- /*
-  * NOTE: This function can't tell whether the folio is "fully mapped" in the
---- a/mm/mmap.c~mm-mremap-apply-the-mmap-offset-limits-on-expansion
-+++ a/mm/mmap.c
-@@ -264,8 +264,8 @@ static inline u64 file_mmap_size_max(str
- 	return ULONG_MAX;
+--- a/tools/testing/selftests/mm/uffd-unit-tests.c~selftests-mm-uffd-unit-tests-filter-required-features-per-memory-type
++++ a/tools/testing/selftests/mm/uffd-unit-tests.c
+@@ -176,15 +176,44 @@ out:
  }
  
--static inline bool file_mmap_ok(struct file *file, struct inode *inode,
--				unsigned long pgoff, unsigned long len)
-+bool file_mmap_ok(struct file *file, struct inode *inode, unsigned long pgoff,
-+		  unsigned long len)
- {
- 	u64 maxsize = file_mmap_size_max(file, inode);
  
---- a/mm/mremap.c~mm-mremap-apply-the-mmap-offset-limits-on-expansion
-+++ a/mm/mremap.c
-@@ -1747,6 +1747,7 @@ static int check_prep_vma(struct vma_rem
- 	struct mm_struct *mm = current->mm;
- 	unsigned long addr = vrm->addr;
- 	unsigned long old_len, new_len, pgoff;
-+	struct file *file;
- 
- 	if (!vma)
- 		return -EFAULT;
-@@ -1826,6 +1827,11 @@ static int check_prep_vma(struct vma_rem
- 	if (vma_is_fixed_mapping(vma))
- 		return -EFAULT;
- 
-+	/* The expanded range must obey the same offset limits as mmap(). */
-+	file = vma->vm_file;
-+	if (file && !file_mmap_ok(file, file_inode(file), pgoff, new_len))
-+		return -EINVAL;
+-static bool uffd_feature_supported(uffd_test_case_t *test)
++/*
++ * Filter test->uffd_feature_required down to the features needed for @mem_type.
++ * For example, UFFD_FEATURE_WP_HUGETLBFS_SHMEM (gated on
++ * CONFIG_PTE_MARKER_UFFD_WP) only applies to shmem and hugetlbfs, so anonymous
++ * subtests should still run when it is absent.
++ */
++static uint64_t uffd_test_features(const uffd_test_case_t *test,
++				   const mem_type_t *mem_type)
++{
++	const uint64_t shmem = UFFD_FEATURE_MISSING_SHMEM |
++			       UFFD_FEATURE_MINOR_SHMEM;
++	const uint64_t hugetlb = UFFD_FEATURE_MISSING_HUGETLBFS |
++				 UFFD_FEATURE_MINOR_HUGETLBFS;
++	uint64_t features = test->uffd_feature_required;
 +
- 	if (!mlock_future_ok(mm, vma_test(vma, VMA_LOCKED_BIT), vrm->delta))
- 		return -EAGAIN;
++	switch (mem_type->mem_flag) {
++	case MEM_ANON:
++		return features & ~(shmem | hugetlb |
++				    UFFD_FEATURE_WP_HUGETLBFS_SHMEM);
++	case MEM_SHMEM:
++	case MEM_SHMEM_PRIVATE:
++		return features & ~hugetlb;
++	case MEM_HUGETLB:
++	case MEM_HUGETLB_PRIVATE:
++		return features & ~shmem;
++	default:
++		return features;
++	}
++}
++
++static bool uffd_feature_supported(uint64_t required)
+ {
+ 	uint64_t features;
  
+ 	if (uffd_get_features(&features))
+ 		return false;
+ 
+-	return (features & test->uffd_feature_required) ==
+-	    test->uffd_feature_required;
++	return (features & required) == required;
+ }
+ 
+ static int pagemap_open(void)
+@@ -2742,6 +2771,7 @@ uffd_test_case_t uffd_tests[] = {
+ 		.uffd_feature_required =
+ 		UFFD_FEATURE_MINOR_HUGETLBFS | UFFD_FEATURE_MINOR_SHMEM |
+ 		UFFD_FEATURE_PAGEFAULT_FLAG_WP |
++		UFFD_FEATURE_WP_HUGETLBFS_SHMEM |
+ 		/*
+ 		 * HACK: here we leveraged WP_UNPOPULATED to detect whether
+ 		 * minor mode supports wr-protect.  There's no feature flag
+@@ -2961,6 +2991,7 @@ int main(int argc, char *argv[])
+ 	mem_type_t *mem_type;
+ 	uffd_test_args_t args;
+ 	const char *errmsg;
++	uint64_t features;
+ 	int i, j, opt;
+ 
+ 	while ((opt = getopt(argc, argv, "f:hl")) != -1) {
+@@ -3036,11 +3067,12 @@ int main(int argc, char *argv[])
+ 			/* Initialize test arguments */
+ 			args.mem_type = mem_type;
+ 
+-			if (!uffd_feature_supported(test)) {
++			features = uffd_test_features(test, mem_type);
++			if (!uffd_feature_supported(features)) {
+ 				uffd_test_skip("feature missing");
+ 				continue;
+ 			}
+-			if (uffd_test_ctx_init(&gopts, test->uffd_feature_required, &errmsg)) {
++			if (uffd_test_ctx_init(&gopts, features, &errmsg)) {
+ 				uffd_test_skip(errmsg);
+ 				continue;
+ 			}
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from kaleshsingh@google.com are
 
-kfence-use-a-nofault-store-to-zero-the-guard-page.patch
-mm-filemap-update-the-folio-order-range-atomically.patch
-mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
-mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
-mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
-mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
-mm-list_lru-fix-xarray-node-leak-at-destroy.patch
-mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
-mm-make-mm_count-an-atomic_long_t.patch
 
