@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942478;
-	b=R5V3X2R9Q7NBUdz70CiG8lgUlQCWMY/ZFQwkZIcZ4Qi/nJanZG2K8rjQAB09CxJd6Yku
-	 6y7OX1oRHwDhNMh2htnvcD2xCoxZ/Ao/qoqJ3v/wlHSvySiUeUGASP6gtYt96h9wjUTOX
-	 zICvvbEb7vJ8IXCOsmUsmcFcPsOSdLjQHAlhS9joQWoXbnUQs30w63KmDtlfsr4PTxxUO
-	 SunFn660Q0pdxhZqG4JuFDgZNHgYS+i2tmmmNyYfUe57f2EXPrj+sfOT99GfyTutdXGNO
-	 0O+hAvNliXlcn00WTqVQ2oiFeW86aQ4dvADvvtoLz2DSRTyIbm5mlc6RuhaP4sZdojA==
+	t=1796942479;
+	b=zs0WrFEGQ/JoyLaIsIDYJI7dZS0FtNMHJITALtPDYNwVo6WZnSRGVtzMF5QfvqaNIHJD
+	 B//zHw/Js3NiHHX0Q9LETR/5ASFZ0norV4SUXUW1BkKpS63s9f9N4PHAPAu+IrfFpQDOb
+	 0hXeV/ZnoEMwTeX6c4Mb2Et0NADKKcaUzVj66rTq8VuvfjjmnDQUJesSmkvMpOYE8rAeR
+	 FNb0A8fNyR4fv1Eq/sY4GaJ653w/0kfzEFe3OEJcnLhol+BkHiv57JRf/v8a5TbhuJDdw
+	 piJebpX95+obfJc2XejJT9GEs53o4w8kv6Lt7XFCqJgWO1/KamcFjyeNWwTlrT0FYfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942479;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=+kErAahu2pz3JKEjeCc7vE1UHzPRZ2bG53JhhLgqIXM=;
-	b=1Qp60YMb4x/+2J+8ULZ/Kf3kJRfTLNYb4ZpWOnD6NzIR3BWSvfk/7xa2kTG/G37X6OEv
-	 xtsmRDUKCpBfu9ZOdppPar/rDkEmO/1XAEDt4RjQaTmTeNeQ2SjMMvdfmpqELq90ZX37Y
-	 K8HVQXrAmfCqo5fyAq1+0TRUHheaS1keUWjIlULVBvDFBPPQp4iAki81uIQk/IN3bDxPM
-	 xFKt5RudWHGDJxNM9RY3p25TVwI5HDijVag5qmvm/p2Vgp5OMyBCsAxYCBWjDmIUJIV9a
-	 qwjXqUSPMy0B8r//K27qovxgMfqJ9uEk46GXgNuZWIMW8QN9sBOxts7Gsd3HPGIgbUQ==
+	bh=XgMoJqIJ5BWK433Tvm5bOwNVubc8dAA2oez0xwcB2N8=;
+	b=j5UhAj2xmfNghbG8xtpZSGtzsLm9vEubWUjd+E+Gf5nXNTmba4JEL0iNV6CSGD74hLtg
+	 AbFM9v4H/I/j528ppDKnY7WLUrtTdocz7IUv8X5WcONxUB+oT5WGv8DPP58Iw1ICbRU4k
+	 5ROIGg1QxN7xSknk18JqSYqLlpawMmUB6y92mx6L9xgmhrhLHIKUp09X+0/jE1bmRrjck
+	 NludvQdMBjn2BZXquTGKf4bcvKTgEAJ0p/cX5FqWYJA808+FTx/1QU0qY7Q9879UdFZWm
+	 t27uXeNYmh1ACVV2KeYlpl0lPNd5iMuBgIhdASMPzzfaJ6XaHyUiMNGP1sZk75MeLTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NBgqbeNg;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=w79YcWvU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F589606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EB2606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NBgqbeNg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9251F0092B;
-	Thu, 10 Dec 2026 22:41:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=w79YcWvU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EE201F0092B;
+	Thu, 10 Dec 2026 22:41:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942478;
-	bh=+kErAahu2pz3JKEjeCc7vE1UHzPRZ2bG53JhhLgqIXM=;
+	d=linux-foundation.org; s=korg; t=1796942479;
+	bh=XgMoJqIJ5BWK433Tvm5bOwNVubc8dAA2oez0xwcB2N8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=NBgqbeNg6h5tIsrULChfaM4tDcZzTJRrmUuv3x6bAdur8loz7FuHYDdqXampqdiiu
-	 3mUL78Mbip6wxu8h+s8671gWCZeMZ3saA29rCfy5hN6128dByV980fiYulCLV3siFu
-	 vOoAAxBhoxVSz+M5xiylMGnjVKkqfKCb11qqHngM=
-Date: Thu, 10 Dec 2026 14:41:17 -0800
+	b=w79YcWvUi8QZXqrPg7H72nztVTqt9USIZe4vc+WAV301P75YE2Sdp35V5PMQBBXW4
+	 iSvt4BDvAwnbNv75R42t/F2qq0MBKo7rIeVW5oKO/z0Q/iG8M9SQ6DKXt79zXxPYKa
+	 628Thp0cp6ptgRlq8bLqkLsXThuLlVEcDezIEdUc=
+Date: Thu, 10 Dec 2026 14:41:18 -0800
 To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
 	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-3-sj@kernel.org>
-References: <20261124153636.91854-3-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-core-implement-data-attribute-report-queue.patch removed from -mm tree
-Message-Id: <20261210224117.ED9251F0092B@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-4-sj@kernel.org>
+References: <20261124153636.91854-4-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-core-introduce-damon_submit_report.patch removed from -mm tree
+Message-Id: <20261210224119.1EE201F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,87 +55,92 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/core: implement data attribute report queue
+     Subject: mm/damon/core: introduce damon_submit_report()
 has been removed from the -mm tree.  Its filename was
-     mm-damon-core-implement-data-attribute-report-queue.patch
+     mm-damon-core-introduce-damon_submit_report.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: implement data attribute report queue
-Date: Tue, 24 Nov 2026 07:36:08 -0800
+Subject: mm/damon/core: introduce damon_submit_report()
+Date: Tue, 24 Nov 2026 07:36:09 -0800
 
-Implement DAMON core internal data structure for queuing received
-data attribute reports.  Initialize the queue for up to 1,000 reports,
-inside the DAMON init routine.  Destroy damon_region_cache and reset the
-pointer for the queue setup failures.
+Implement and expose a new DAMON API function for submitting a data
+attribute report.  Any kernel component in any context including NMI
+context can use it to report their finding of data attribute information
+for a given memory.
 
-Link: https://patch.msgid.link/20261124153636.91854-3-sj@kernel.org
+The function copies the content of the report into the DAMON-internal
+report queue.  The copy is done in a ring buffer-like manner, without
+being blocked for consumption.  As a result, the queue keeps the latest
+reports up to its capacity.
+
+Use simple CAS-based try-locking.  If any parallel submission is
+detected, simply forgive the submission.
+
+Link: https://patch.msgid.link/20261124153636.91854-4-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
+Cc: Lian Wang <lianux.mm@gmail.com>
 
- mm/damon/core.c |   31 ++++++++++++++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+ include/linux/damon.h |    2 ++
+ mm/damon/core.c       |   30 ++++++++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+)
 
---- a/mm/damon/core.c~mm-damon-core-implement-data-attribute-report-queue
-+++ a/mm/damon/core.c
-@@ -2339,6 +2339,25 @@ int damos_walk(struct damon_ctx *ctx, st
- }
+--- a/include/linux/damon.h~mm-damon-core-introduce-damon_submit_report
++++ a/include/linux/damon.h
+@@ -1193,6 +1193,8 @@ int damon_kdamond_pid(struct damon_ctx *
+ int damon_call(struct damon_ctx *ctx, struct damon_call_control *control);
+ int damos_walk(struct damon_ctx *ctx, struct damos_walk_control *control);
  
- /*
-+ * struct damon_report_queue - &struct damon_report queue.
++int damon_submit_report(struct damon_report *report);
++
+ int damon_set_region_system_rams_default(struct damon_target *t,
+ 				unsigned long *start, unsigned long *end,
+ 				unsigned long addr_unit,
+--- a/mm/damon/core.c~mm-damon-core-introduce-damon_submit_report
++++ a/mm/damon/core.c
+@@ -2357,6 +2357,36 @@ struct damon_report_queue {
+ 
+ static struct damon_report_queue damon_report_queue;
+ 
++/**
++ * damon_submit_report() - Enqueue a given report to DAMON internal buffer.
++ * @report:	The report to enqueue.
 + *
-+ * @lock:	Represent if this queue is being used by someone.
-+ * @tail:	Tail of the queue.
-+ * @size:	Size of the queue.
-+ * @nr_reports:	Number of reports stored in the queue.
-+ * @reports:	Array of &struct damon_report.
++ * This function can be called from any context including the NMI context.
++ *
++ * Return: 0 on success, negative error code otherwise.
 + */
-+struct damon_report_queue {
-+	atomic_t lock;
-+	unsigned int tail;
-+	unsigned int size;
-+	unsigned int nr_reports;
-+	struct damon_report *reports;
-+};
++int damon_submit_report(struct damon_report *report)
++{
++	struct damon_report_queue *queue;
++	int lock_old_val;
 +
-+static struct damon_report_queue damon_report_queue;
++	queue = &damon_report_queue;
++	report->jiffies = jiffies;
++	lock_old_val = atomic_cmpxchg(&queue->lock, 0, 1);
++	if (lock_old_val)
++		return -EBUSY;
 +
-+/*
++	if (queue->tail == queue->size)
++		queue->tail = 0;
++	queue->reports[queue->tail] = *report;
++	queue->tail++;
++	if (queue->nr_reports < queue->size)
++		queue->nr_reports++;
++	/* cmpxchg is known to be faster than xchg */
++	atomic_cmpxchg(&queue->lock, 1, 0);
++	return 0;
++}
++
+ /*
   * Reset the aggregated monitoring results ('nr_accesses' of each region).
   */
- static void kdamond_reset_aggregated(struct damon_ctx *c)
-@@ -4330,7 +4349,7 @@ void damon_update_region_access_rate(str
-  */
- bool damon_initialized(void)
- {
--	return damon_region_cache != NULL;
-+	return damon_region_cache;
- }
- 
- static int __init damon_init(void)
-@@ -4341,6 +4360,16 @@ static int __init damon_init(void)
- 		return -ENOMEM;
- 	}
- 
-+	damon_report_queue.size = 1000;
-+	damon_report_queue.reports = kmalloc_objs(*damon_report_queue.reports,
-+			1000, GFP_KERNEL);
-+	if (!damon_report_queue.reports) {
-+		pr_err("report queue alloc fail\n");
-+		kmem_cache_destroy(damon_region_cache);
-+		damon_region_cache = NULL;
-+		return -ENOMEM;
-+	}
-+
- 	return 0;
- }
- 
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
