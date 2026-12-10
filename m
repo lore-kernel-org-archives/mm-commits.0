@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942493;
-	b=zAIRmX+Ot0QXudUSyb22n3alKJ+okhJVuPc2QSZieVCb8dGuRfek7GKqwR39qgOq4W3o
-	 GBXbp/g6m7ZSP2IQz6RosTsRRNTBD0aSSWB5Ezc43t1MK7APMlw78uC5C6Boin+/mINR0
-	 fQV7aniglSQx2wAIf0avBMR58+5breYYWXv/FSqnusGJE0ZKjVoIOTgZzgQ8l+GbEvqv4
-	 I/TPn4RIhFmbRtjJTBu+O8UGJI/o1CLwt8cgDh++MhtDCJXrTuf/F9Txv7V65l6qI/c7M
-	 hpRcdHQQ2hkqZ3HJgrkL9RxcfYvCux6UFJHAPNk96nWYSrkANwsv+uFxIM1/uxbxKzA==
+	t=1796942494;
+	b=4S2xdihJ27wUR7FEDY1nHHBLRiPDOLE/xlc1HOH8KMPDovbGzARrI2MjSefzRIIiPk+Y
+	 wZhuOSCLDQ3aTqUkCjbFoX923SXKCFhnixaMNCHXTDA1WVpHs9XPexLG1EIl7/maC4FU/
+	 CVzSemoSBOQw4RWhRNf+9v0hoLWHwE5DiB4jbbnpH2ICi+qTA59Tk7FCwefAo7acqMbx7
+	 xWQxlLCvrX4mfO4bT1VhUlk+j7Cvt0jXiZnF54VbRYq/DZt+KRflQyoPfAX94xbVyYFCJ
+	 lZc4VLTpKQpqUw47IdSk9+ztTA/EYFNpRUTclm1MlmOdI5J9f9yuKG17J7PyeA1uHYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942494;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=0jINHEOSXxHNJgUJAIs+K4mvQ274m6h6+LinSkyFZWU=;
-	b=FcIHyXzUJ/qhgZrmaFz01L97fSrkKm5SpBha/yARQO9GCKvF8wUGNHDyt8P8mx316jZ9
-	 38BTWe/dVSbV/KRU1y4gzLeuxuZWCDS8xnHfobC4+7GDivG2g44JofUmtpUOpbW93o/Z+
-	 ryowpvNY/+zAn6eszQQmNP4EBmcS5C42BQq1ibMigxXq+oOQfqN3s8CJANrq/TMYPRN8Z
-	 MjijyKh8wxvUQgIVdd66/haRBPXTbzOXD8h9XK/GC1I0+nO4TWo5niCkZL/7KIpbr5ixD
-	 Dhby08YF4eHlYYhnJlTEh86Fu7WV6fLC5IZT0bqWwWceprXv24b6ChTxdvn3YaOC+iA==
+	bh=C8RmvNUb9WmydYJsbgbN4bR/LjNEvxdVbjIDnpXmQAU=;
+	b=CF9Ku4pgbj6MzU3z2essJ3H7VBukmpocScT4I87eIA3VUMbodl6p9ydbsqGykPC1tVce
+	 fl/jljG6OXM3W7LWnjj8SW+7IBK7nMVQ6AliJho6IvHrh/iSBtKRGtL/sAf2Dw7azbNiM
+	 8Y/o93AyZlygs2Ue8ykNm3i2Vtha3Prmw8A9InDrsoA/9jQj4mgUTzXV5lbpEGu23hHEo
+	 metaFPQ4CRxzsEHhlRHIyDMkyUuItsAUfq0pF5DeskAWRZ3/jYZFJ+SANTCe/8lvofTW6
+	 YTw4Eb9LoCtb9jrZeZuH7wrrzVHrxTQLMJVtodMFH95zElRlmdNsSWgFX5CWmF7xTTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OcKuNwWr;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i11RjH8B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C44B606A329
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A8C606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OcKuNwWr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346A11F00936;
-	Thu, 10 Dec 2026 22:41:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i11RjH8B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 603571F00936;
+	Thu, 10 Dec 2026 22:41:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942493;
-	bh=0jINHEOSXxHNJgUJAIs+K4mvQ274m6h6+LinSkyFZWU=;
+	d=linux-foundation.org; s=korg; t=1796942494;
+	bh=C8RmvNUb9WmydYJsbgbN4bR/LjNEvxdVbjIDnpXmQAU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=OcKuNwWrKevueR87zR+rBRiBcFUXOp+xuYT09dk3UEYMZWFw2V0/KcXvdwKfxVviL
-	 7k0xk9OEny6Ct53oHu5H4BRdGMZ+0OSlBPZgAxDaFDwmtM4oN6UpJF4JGe/5HPQij6
-	 5sPPocT2xILfXSFVcNVPpUJsFWjbt8MJpJilYExo=
-Date: Thu, 10 Dec 2026 14:41:32 -0800
+	b=i11RjH8BuMJ7nDyd5Dg6sb1B2MO9d/hXFAkYRISz4vCX5nYzHYNYbLHQqjShe+nOj
+	 LnO4jLxEAM98zjdjykDtIApvYoWwNeIfv88y9jVp/R0/UpzUkXtRt9e48ag4gO1iaM
+	 jK4uXGXKviE2XjhL3oq6HKNv0K2u3nwNzcb1CAZA=
+Date: Thu, 10 Dec 2026 14:41:33 -0800
 To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
 	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-16-sj@kernel.org>
-References: <20261124153636.91854-16-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch removed from -mm tree
-Message-Id: <20261210224133.346A11F00936@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-17-sj@kernel.org>
+References: <20261124153636.91854-17-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch removed from -mm tree
+Message-Id: <20261210224134.603571F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,132 +55,54 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/sysfs: add filter_report_type file under probe filter directory
+     Subject: mm/damon/sysfs: support REPORT_MADE type probe filter setup
 has been removed from the -mm tree.  Its filename was
-     mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
+     mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/sysfs: add filter_report_type file under probe filter directory
-Date: Tue, 24 Nov 2026 07:36:21 -0800
+Subject: mm/damon/sysfs: support REPORT_MADE type probe filter setup
+Date: Tue, 24 Nov 2026 07:36:22 -0800
 
-Add a sysfs file, filter_report_type, under probe filter directory.  It
-receives damon_report_type from the user.  Reuse
-damon_sysfs_report_type_name struct for user keyword matching.  Move the
-definition instead of forward declaration, as the code change is small
-enough at this stage.
+Accept user keyword "report_made" to probe filter type file.  Set the
+damon_filter->type as REPORT_MADE for the input.  Setup
+damon_filter->report_type with the filter_report_type user input.
 
-Link: https://patch.msgid.link/20261124153636.91854-16-sj@kernel.org
+Link: https://patch.msgid.link/20261124153636.91854-17-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: Lian Wang <lianux.mm@gmail.com>
 Reviewed-by: Enze Li <lienze@kylinos.cn>
 
- mm/damon/sysfs.c |   61 ++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 52 insertions(+), 9 deletions(-)
+ mm/damon/sysfs.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/mm/damon/sysfs.c~mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory
+--- a/mm/damon/sysfs.c~mm-damon-sysfs-support-report_made-type-probe-filter-setup
 +++ a/mm/damon/sysfs.c
-@@ -977,6 +977,7 @@ struct damon_sysfs_filter {
- 	char *path;
- 	unsigned long range_min;
- 	unsigned long range_max;
-+	enum damon_report_type report_type;
+@@ -1016,6 +1016,10 @@ damon_sysfs_filter_type_names[] = {
+ 		.type = DAMON_FILTER_TYPE_ACTIVE,
+ 		.name = "active",
+ 	},
++	{
++		.type = DAMON_FILTER_TYPE_REPORT_MADE,
++		.name = "report_made",
++	},
  };
  
- static struct damon_sysfs_filter *damon_sysfs_filter_alloc(void)
-@@ -1175,6 +1176,53 @@ static ssize_t max_store(struct kobject
- 	return err ? err : count;
- }
- 
-+struct damon_sysfs_report_type_name {
-+	enum damon_report_type type;
-+	char *name;
-+};
-+
-+static const struct damon_sysfs_report_type_name
-+damon_sysfs_report_type_names[] = {
-+};
-+
-+static ssize_t filter_report_type_show(struct kobject *kobj,
-+		struct kobj_attribute *attr, char *buf)
-+{
-+	struct damon_sysfs_filter *filter = container_of(kobj,
-+			struct damon_sysfs_filter, kobj);
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(damon_sysfs_report_type_names); i++) {
-+		const struct damon_sysfs_report_type_name *type_name;
-+
-+		type_name = &damon_sysfs_report_type_names[i];
-+		if (type_name->type == filter->report_type)
-+			return sysfs_emit(buf, "%s\n", type_name->name);
-+	}
-+	return -EINVAL;
-+}
-+
-+static ssize_t filter_report_type_store(struct kobject *kobj,
-+		struct kobj_attribute *attr, const char *buf, size_t count)
-+{
-+	struct damon_sysfs_filter *filter = container_of(kobj,
-+			struct damon_sysfs_filter, kobj);
-+	ssize_t ret = -EINVAL;
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(damon_sysfs_report_type_names); i++) {
-+		const struct damon_sysfs_report_type_name *type_name;
-+
-+		type_name = &damon_sysfs_report_type_names[i];
-+		if (sysfs_streq(buf, type_name->name)) {
-+			filter->report_type = type_name->type;
-+			ret = count;
-+			break;
-+		}
-+	}
-+	return ret;
-+}
-+
- static void damon_sysfs_filter_release(struct kobject *kobj)
- {
- 	struct damon_sysfs_filter *filter = container_of(kobj,
-@@ -1202,6 +1250,9 @@ static struct kobj_attribute damon_sysfs
- static struct kobj_attribute damon_sysfs_filter_max_attr =
- 		__ATTR_RW_MODE(max, 0600);
- 
-+static struct kobj_attribute damon_sysfs_filter_filter_report_type_attr =
-+		__ATTR_RW_MODE(filter_report_type, 0600);
-+
- static struct attribute *damon_sysfs_filter_attrs[] = {
- 	&damon_sysfs_filter_type_attr.attr,
- 	&damon_sysfs_filter_matching_attr.attr,
-@@ -1209,6 +1260,7 @@ static struct attribute *damon_sysfs_fil
- 	&damon_sysfs_filter_path_attr.attr,
- 	&damon_sysfs_filter_min_attr.attr,
- 	&damon_sysfs_filter_max_attr.attr,
-+	&damon_sysfs_filter_filter_report_type_attr.attr,
- 	NULL,
- };
- ATTRIBUTE_GROUPS(damon_sysfs_filter);
-@@ -2992,15 +3044,6 @@ static struct damon_sysfs_producer *damo
- 	return kzalloc_obj(struct damon_sysfs_producer);
- }
- 
--struct damon_sysfs_report_type_name {
--	enum damon_report_type type;
--	char *name;
--};
--
--static const struct damon_sysfs_report_type_name
--damon_sysfs_report_type_names[] = {
--};
--
- static ssize_t report_type_show(struct kobject *kobj,
- 		struct kobj_attribute *attr, char *buf)
- {
+ static ssize_t type_show(struct kobject *kobj,
+@@ -2336,6 +2340,8 @@ static int damon_sysfs_set_filters(struc
+ 		} else if (filter->type == DAMON_FILTER_TYPE_HUGEPAGE_SIZE) {
+ 			filter->range_min = sys_filter->range_min;
+ 			filter->range_max = sys_filter->range_max;
++		} else if (filter->type == DAMON_FILTER_TYPE_REPORT_MADE) {
++			filter->report_type = sys_filter->report_type;
+ 		}
+ 		damon_add_filter(probe, filter);
+ 	}
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
