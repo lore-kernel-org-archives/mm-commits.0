@@ -1,46 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946254;
-	b=PY8VU0NlNjefrEgcyPxMPB59nzZWDYT39ft8duyXrYhG1J5d9xa88qEhMFQdS0YpaHSB
-	 U1zy+TLbZN+YEsxTlk9StXs6JQASPKlPmRSM6FCcUduZ0rFyhA/ysfYM9uhFwP27thzue
-	 rYSpyyqkVd+sauPE/RrDlz96bvuyWcUL52Pr2o3YvuhpirQvxChRQDbQVDUCNIO/Fbh6c
-	 cnK4YRacqF/sLD1Vl6ucDK7cM4DolXkq1pMfcwiiyGff7UxM1p2pVqXiIvT2ABua7LQKA
-	 MvIkhvvtp4xUaNv0TULH/HgTjU3mMz0Rn7HO8oZL1rmjJqsBPZxi9SaZFwXX7S0MWsA==
+	t=1796946255;
+	b=zZBZpBfs7wQp8CLDb14+MSW77jPWa8HLKKJBSVRsWNYxpzZjX7dtbLe3IEHoe5UFfmQQ
+	 Yhdnp2UcrPRRFJs4TXf2QopmmA4pVJR3v1ZwSa8d4G8fyTaJjGUry0edBRzJ7GEyRUyOw
+	 00PW6/JSRVHttd8C0EOBqe7082vGjAvLWsrzeExPDOJ0e2EmNIsRH2juK7oWBlHOOln6D
+	 /b5b/TLeD4gxOZrW8KgQgHqVEtnrylZrWOC2MQKZPfOq8aVJSONoNyfsy7ED8+c+OzWAt
+	 o4QfjmfeJQ7o9jDjeCEROpn0ANKpJtboS1ggXE8bSIsE48Com8e5h0ZH1JDbiNFcBWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946254;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=qr6AuN1of0zZZgZm9fRZ4SbGMNqz3tEXr5tPoR0Zi7U=;
-	b=bX+og8hD9gnGP+u+riiIphDTc8wnY24F8PhFnbi+ewTAKV9fDyR9R2lk4KeYsdkZsj4H
-	 BPUvTPjsor62OzJxYY5+YBvBT9uxF5MhBoay6uQHdOsmSgEeNIOT698JpYMYdPoMnqh/4
-	 lfqTGfqFBfS5FVlIyTldA53wjbFLTHURl0zKkyxZ8yjvadL4nzPRupqg8h00rAgiFiXRt
-	 yiUoDmmLhnBC2A//1ilzB8gX2+05+vsktF4n2uLtns3oJQhvKNWgbCP1Qn/INa8EMT0vV
-	 cb91jfxgq2YNceGbZzzNPDaHEA1k13bOJHKkY0B9+SgAUC+4s8g3kSEX5qhWK3PDS0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946255;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=NOvcvFAWNkk8S/FlLhakiIUbC89LQOpQ9SSgn30AMZM=;
+	b=jwriuqdwCcxE+zC1mrZqro+uNnZxGs42ktxtPnk8+ZmZdppbeLlZ3Pdz3yDFzubnpxDa
+	 g7lPoMrb8w5maZWPD0/+0FByLE505WOD9KWl9+0Rniuw1n5SEqC/p+9H1BB8KTnnmA3N1
+	 gw1dQyJ+2TTPbXsrsVMy6a+D2mjuGRNraX7ck9TReHKnCzkVNKUccOqSB3DKC3be0ynFc
+	 jGOx9vqdzyPwoK0EjK5BTmy1jFr4DBPUXZUeZgK1CnRmt3PYEWzuURWjGRey3bkxUND3v
+	 bMpEhUQOsu0D6OHGex070bBls9miJ5dcOnkGrguAihwFreMh6Qo/Nw/mW9QUSykoebA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TOou7+gY;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PYSuzVGu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088C4606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37927606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TOou7+gY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C53D91F0092B;
-	Thu, 10 Dec 2026 23:44:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PYSuzVGu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F289B1F0092B;
+	Thu, 10 Dec 2026 23:44:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946253;
-	bh=qr6AuN1of0zZZgZm9fRZ4SbGMNqz3tEXr5tPoR0Zi7U=;
-	h=Date:To:From:Subject;
-	b=TOou7+gYryDU9fk/Ckg2IZKkbjwx0WzEc0WI0csQMRjpQ4esxpH9c+9vgtVUp1kDu
-	 BIywUzpLpihFuySuMoX1osfblWzQjoAaMmwZSL0KkPyG5uVQYyu/SrjgnyyTws1bps
-	 mnECkGLu6Cd+phQZV+34OCzPQ95LwgVOAl8a+Cn4=
-Date: Thu, 10 Dec 2026 15:44:13 -0800
-To: mm-commits@vger.kernel.org,vishal.l.verma@intel.com,iweiny@kernel.org,
-	dave.jiang@intel.com,alison.schofield@intel.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796946255;
+	bh=NOvcvFAWNkk8S/FlLhakiIUbC89LQOpQ9SSgn30AMZM=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=PYSuzVGu3INmkhdFhuKrxl3HZo3xmaln0q77D0lccMzFy+UMjOOkGiWDglB253aFF
+	 E/S06h9KWSu7+0mBln5340O+N/iP06rHGQuzw6dbKPC+zvprviP8tFBFH5QvNNLlma
+	 PKyciMc+2gLjXaeAHygVK3SQopG2E0JBX+kQVdXM=
+Date: Thu, 10 Dec 2026 15:44:14 -0800
+To: mm-commits@vger.kernel.org,tj@kernel.org,dennis@kernel.org,cl@gentwo.org,
+	shalasheg@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-nonmm-stable] nvdimm-btt-separate-map-locks-by-smp-cache-line.patch removed from -mm tree
-Message-Id: <20261210234413.C53D91F0092B@smtp.kernel.org>
+In-Reply-To: <0100d9e7-140c-41f7-be26-f1148b101fe6@gmail.com>
+References: <0100d9e7-140c-41f7-be26-f1148b101fe6@gmail.com>
+Subject: [merged mm-nonmm-stable] percpu_ref-replace-the-global-switch-lock-with-hashed-locks.patch removed from -mm tree
+Message-Id: <20261210234414.F289B1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -52,76 +55,263 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: nvdimm/btt: separate map locks by SMP cache line
+     Subject: percpu_ref: replace the global switch lock with hashed locks
 has been removed from the -mm tree.  Its filename was
-     nvdimm-btt-separate-map-locks-by-smp-cache-line.patch
+     percpu_ref-replace-the-global-switch-lock-with-hashed-locks.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: nvdimm/btt: separate map locks by SMP cache line
-Date: Sun, 29 Nov 2026 14:15:31 -0800
+From: Egor Shalashnov <shalasheg@gmail.com>
+Subject: percpu_ref: replace the global switch lock with hashed locks
+Date: Mon, 30 Nov 2026 02:43:26 +0300
 
-Where SMP_CACHE_BYTES exceeds L1_CACHE_BYTES, BTT's map locks can share
-a cache line. Concurrent operations protected by different map locks
-then cause avoidable cache-line transfers between CPUs. This affects
-performance, not the correctness of the locks.
+Currently, percpu_ref uses the global percpu_ref_switch_lock to
+protect the mode switching operation. When multiple percpu_ref
+perform mode switching at the same time, the lock may become a
+performance bottleneck.
 
-struct aligned_lock pads each element to L1_CACHE_BYTES, but the shared
-cache line can be larger. Align the type to SMP_CACHE_BYTES on SMP and
-remove the redundant padding member. The array allocation size is a
-multiple of the element size; kmalloc() guarantees the corresponding
-alignment for that size. On !SMP, each element shrinks to the size of
-spinlock_t, reducing the memory consumed by the map-lock array.
+This patch introduces a hashed array of 64 cacheline-separated
+spinlocks to fix this issue without introducing a separate
+spinlock for each percpu_ref.
 
+The contention was observed during full-volume discard in a
+thin-provisioning implementation in an out-of-tree module.
+Logical regions are processed concurrently, each requiring its
+reference to be killed, drained, and reinitialized after processing
+discard. Reinitialization also clears the per-CPU counters while
+holding the switch lock.
+
+In module-local fio discard benchmarks with 128 jobs, one pinned
+to each logical CPU, the 64-lock implementation gave the following
+completion times in seconds:
+
+Volume (TB)    Global    Hash64    Speedup
+          1     3.393     0.722      4.70x
+          2     5.039     1.399      3.60x
+          4     8.705     1.471      5.92x
+          8    16.955     2.834      5.98x
+         16    34.056     4.997      6.82x
+         32    67.177     9.467      7.10x
+         64   134.081    20.311      6.60x
+        128   263.881    40.135      6.57x
+        256   543.297    83.590      6.50x
+
+[akpm@linux-foundation.org: include log2.h for ilog2()]
+Link: https://patch.msgid.link/0100d9e7-140c-41f7-be26-f1148b101fe6@gmail.com
+Signed-off-by: Egor Shalashnov <shalasheg@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Vishal Verma <vishal.l.verma@intel.com>
-Cc: Dave Jiang <dave.jiang@intel.com>
-Cc: Alison Schofield <alison.schofield@intel.com>
-Cc: Ira Weiny <iweiny@kernel.org>
+Cc: Dennis Zhou <dennis@kernel.org>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Christoph Lameter <cl@gentwo.org>
 
- drivers/nvdimm/btt.h |    8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ lib/percpu-refcount.c |   70 +++++++++++++++++++++++++++++++---------
+ 1 file changed, 55 insertions(+), 15 deletions(-)
 
---- a/drivers/nvdimm/btt.h~nvdimm-btt-separate-map-locks-by-smp-cache-line
-+++ a/drivers/nvdimm/btt.h
-@@ -7,6 +7,7 @@
- #ifndef _LINUX_BTT_H
- #define _LINUX_BTT_H
+--- a/lib/percpu-refcount.c~percpu_ref-replace-the-global-switch-lock-with-hashed-locks
++++ a/lib/percpu-refcount.c
+@@ -1,12 +1,16 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ #define pr_fmt(fmt) "%s: " fmt, __func__
  
 +#include <linux/cache.h>
- #include <linux/types.h>
++#include <linux/hash.h>
+ #include <linux/kernel.h>
+ #include <linux/sched.h>
+ #include <linux/wait.h>
++#include <linux/log2.h>
+ #include <linux/slab.h>
+ #include <linux/mm.h>
+ #include <linux/percpu-refcount.h>
++#include <linux/spinlock.h>
  
- #define BTT_SIG_LEN 16
-@@ -122,11 +123,8 @@ struct free_entry {
- };
+ /*
+  * Initially, a percpu refcount is just a set of percpu counters. Initially, we
+@@ -36,7 +40,36 @@
  
- struct aligned_lock {
--	union {
--		spinlock_t lock;
--		u8 cacheline_padding[L1_CACHE_BYTES];
--	};
--};
+ #define PERCPU_COUNT_BIAS	(1LU << (BITS_PER_LONG - 1))
+ 
+-static DEFINE_SPINLOCK(percpu_ref_switch_lock);
++#ifdef CONFIG_SMP
++#define NR_LOCKS	64
++#else
++#define NR_LOCKS	1
++#endif
++
++/*
++ * Ensure each lock is in a separate cacheline on SMP.
++ */
++static struct {
++	/* Serializes mode switching and teardown within this hash bucket. */
 +	spinlock_t lock;
-+} ____cacheline_aligned_in_smp;
++} ____cacheline_aligned_in_smp percpu_switch_lock[NR_LOCKS] = {
++	[0 ... NR_LOCKS - 1] = {
++		.lock = __SPIN_LOCK_UNLOCKED(percpu_switch_lock.lock),
++	},
++};
++
++#ifdef CONFIG_SMP
++static inline spinlock_t *lock_addr(const struct percpu_ref *ref)
++{
++	return &percpu_switch_lock[hash_ptr(ref, ilog2(NR_LOCKS))].lock;
++}
++#else
++static inline spinlock_t *lock_addr(const struct percpu_ref *ref)
++{
++	return &percpu_switch_lock[0].lock;
++}
++#endif /* CONFIG_SMP */
++
+ static DECLARE_WAIT_QUEUE_HEAD(percpu_ref_switch_waitq);
  
- /**
-  * struct arena_info - handle for an arena
+ static unsigned long __percpu *percpu_count_ptr(struct percpu_ref *ref)
+@@ -129,6 +162,7 @@ static void __percpu_ref_exit(struct per
+  */
+ void percpu_ref_exit(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	struct percpu_ref_data *data = ref->data;
+ 	unsigned long flags;
+ 
+@@ -137,11 +171,11 @@ void percpu_ref_exit(struct percpu_ref *
+ 	if (!data)
+ 		return;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 	ref->percpu_count_ptr |= atomic_long_read(&ref->data->count) <<
+ 		__PERCPU_REF_FLAG_BITS;
+ 	ref->data = NULL;
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ 
+ 	kfree(data);
+ }
+@@ -265,9 +299,10 @@ static void __percpu_ref_switch_to_percp
+ static void __percpu_ref_switch_mode(struct percpu_ref *ref,
+ 				     percpu_ref_func_t *confirm_switch)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	struct percpu_ref_data *data = ref->data;
+ 
+-	lockdep_assert_held(&percpu_ref_switch_lock);
++	lockdep_assert_held(lock);
+ 
+ 	/*
+ 	 * If the previous ATOMIC switching hasn't finished yet, wait for
+@@ -275,7 +310,7 @@ static void __percpu_ref_switch_mode(str
+ 	 * isn't in progress, this function can be called from any context.
+ 	 */
+ 	wait_event_lock_irq(percpu_ref_switch_waitq, !data->confirm_switch,
+-			    percpu_ref_switch_lock);
++			    *lock);
+ 
+ 	if (data->force_atomic || percpu_ref_is_dying(ref))
+ 		__percpu_ref_switch_to_atomic(ref, confirm_switch);
+@@ -306,14 +341,15 @@ static void __percpu_ref_switch_mode(str
+ void percpu_ref_switch_to_atomic(struct percpu_ref *ref,
+ 				 percpu_ref_func_t *confirm_switch)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	ref->data->force_atomic = true;
+ 	__percpu_ref_switch_mode(ref, confirm_switch);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_atomic);
+ 
+@@ -352,14 +388,15 @@ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_a
+  */
+ void percpu_ref_switch_to_percpu(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	ref->data->force_atomic = false;
+ 	__percpu_ref_switch_mode(ref, NULL);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_percpu);
+ 
+@@ -383,9 +420,10 @@ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_p
+ void percpu_ref_kill_and_confirm(struct percpu_ref *ref,
+ 				 percpu_ref_func_t *confirm_kill)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	WARN_ONCE(percpu_ref_is_dying(ref),
+ 		  "%s called more than once on %ps!", __func__,
+@@ -395,7 +433,7 @@ void percpu_ref_kill_and_confirm(struct
+ 	__percpu_ref_switch_mode(ref, confirm_kill);
+ 	percpu_ref_put(ref);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_confirm);
+ 
+@@ -409,6 +447,7 @@ EXPORT_SYMBOL_GPL(percpu_ref_kill_and_co
+  */
+ bool percpu_ref_is_zero(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long __percpu *percpu_count;
+ 	unsigned long count, flags;
+ 
+@@ -416,12 +455,12 @@ bool percpu_ref_is_zero(struct percpu_re
+ 		return false;
+ 
+ 	/* protect us from being destroyed */
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 	if (ref->data)
+ 		count = atomic_long_read(&ref->data->count);
+ 	else
+ 		count = ref->percpu_count_ptr >> __PERCPU_REF_FLAG_BITS;
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ 
+ 	return count == 0;
+ }
+@@ -462,10 +501,11 @@ EXPORT_SYMBOL_GPL(percpu_ref_reinit);
+  */
+ void percpu_ref_resurrect(struct percpu_ref *ref)
+ {
++	spinlock_t *lock = lock_addr(ref);
+ 	unsigned long __percpu *percpu_count;
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&percpu_ref_switch_lock, flags);
++	spin_lock_irqsave(lock, flags);
+ 
+ 	WARN_ON_ONCE(!percpu_ref_is_dying(ref));
+ 	WARN_ON_ONCE(__ref_is_percpu(ref, &percpu_count));
+@@ -474,6 +514,6 @@ void percpu_ref_resurrect(struct percpu_
+ 	percpu_ref_get(ref);
+ 	__percpu_ref_switch_mode(ref, NULL);
+ 
+-	spin_unlock_irqrestore(&percpu_ref_switch_lock, flags);
++	spin_unlock_irqrestore(lock, flags);
+ }
+ EXPORT_SYMBOL_GPL(percpu_ref_resurrect);
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from shalasheg@gmail.com are
 
-selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
-lib-test_hmm-serialize-chunk-removal-with-migration.patch
-mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
-powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
