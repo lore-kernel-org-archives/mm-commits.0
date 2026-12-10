@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942409;
-	b=iko1RmzCa7efq7AOsO1FLOJc4bNSTelHvYHAd1mLGvJmjHTjAiV+QbuYRjiqxzii7DGw
-	 lD0SHZzDvh9d1s0mqVJCSEptFx0Dpgba1zhubcm0jDhz9wf9HZFHFFh0y6u5Q6TvwbzHO
-	 rfyT4KagA11FzPyBz2EpMfAX+TmpjmW+OLQ20Fl/pTCkXY73gecTrKNrlHEIiTljV3aQQ
-	 lTyccNlIoXW2CgTWf56g2EC6bJTqftjitwIVXzMhWvJ2cwUoDxsjuqDJZwr0ltKqp6BLt
-	 zN3CuZAbsmIATGjQgAFdx2ZffcjJ4nr1mznf3iejYb4H/OmPBzOe+ldR/pC1/eRk/cg==
+	t=1796942410;
+	b=rEW/o8PUkmp+FHi6Eo1vPcP1lnnypoZOffjhtmuLKIuFHM4QTpX7YKnCrlECzn11D/B+
+	 2+FGIPNb50tmoknGO1kKWPkmupHtmta6mz08oMexHuxvbeyH62Y5g1RpT/s3pMyl0eBhN
+	 ffgTCPH8Rq/CC/PmolX8Y8LqN2+m2Z+e4XlDM5TtweR5XpOSSEIFD0/jbKP0h2bIU2qK6
+	 sO0YGGxCUQsTlAyT3e01QADNPsN0j+U8YWoO/H+9ddjPHUAgvsFVR2wLR9CZkfGzLi0rE
+	 ztJk/Ze6t4hbfTXgJslb9revyLw78J3Y8K26Qs/fcE+toRUGF7bURObSgehTYykmZgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942410;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=+CJqgLDUQc0uBPQDh8aPl9E/Em1UjVeyd99hV9Cp9jU=;
-	b=Rgwe4gILA3oOetJNlFP3BQyP/Cny77zacW3m6qIm4kyKpu5yXXK6eSGFwG7BkIDGPNde
-	 Lm3inuiu3ilf/qyvCzPcb41OhLvaOVCUs6RyPPWxASkQXQLUbTe1k8Qlf6kQhchrjBm9u
-	 m6y68UjcjXTGdo2PK4NV/xgP22Aw9Jsr1RJ3dWYQOH3CJYBchFiSrSfjGJ2X1aEsdgfv/
-	 hgHb6GXkvmPp2vyFesvPzb/uP1cAV/f8zp34q0ZmFVPCIizkUFC0V1Bztgths/TqlXb6I
-	 dDS+nNhQtRy5wWxbgywMd8Pqi5FKjWs0Cd7YtMGSG9UZWRppgQNXaN1AHHarCnRgR5Q==
+	bh=Ub9qBT/D0cp0FDwL+fEFuysM7abtNlAeOCCzuNPgw8s=;
+	b=K9eZ0BuPalSE5kEU4WB1K1P11uiNsgKqJvyqdJSPBn93GOvmrm7ssFukhvRTmagYsOV2
+	 GtgpHmPVZfEMRC708X4x1Zn23nz8TKHVzyrpHcgP2/1jV8NOhSM/Yax8DwbvL7yASiJK9
+	 inj+ruJEaSkkpSRUkZUxfnScf2BgrmJt9cuXm8P7vBFOxlkrCBlCMFCNY23RlxLJt4977
+	 p4A1h+PCirQ9P9kivPxJSrFllE/2xUIAqJkQi6rV6GMz4WsRqeeeNwoiUdy58HH28XyXy
+	 0Z8vODYwYa2Q/K62i0p9c7vacQxDka4k60xRWkv3kinRvmsFzHwCQmgGbeFuFtYSOnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bdNL7ia8;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DuSZHkwb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0566F606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3477E606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bdNL7ia8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0DC81F0092B;
-	Thu, 10 Dec 2026 22:40:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DuSZHkwb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0BD31F00A07;
+	Thu, 10 Dec 2026 22:40:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942408;
-	bh=+CJqgLDUQc0uBPQDh8aPl9E/Em1UjVeyd99hV9Cp9jU=;
+	d=linux-foundation.org; s=korg; t=1796942410;
+	bh=Ub9qBT/D0cp0FDwL+fEFuysM7abtNlAeOCCzuNPgw8s=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=bdNL7ia8vTYkZM44Db7Fsg2+D1ToY7Zm4Xu9KdTmBcy1i5SxbwW4exmjS0ZMiiTgt
-	 uta1U3k6Kiqsm9q3bH0grblg1zaIbe1dna25sGkWglER/mWJSgBd5adjsqTHH+/hkt
-	 U5f15vvdhMfHA11X8nJUQ1UKZE9KdyAtZZ7wYHAc=
-Date: Thu, 10 Dec 2026 14:40:08 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,bfaccini@nvidia.com,
-	ekffu200098@gmail.com,akpm@linux-foundation.org
+	b=DuSZHkwbLpz+AhqLezH3P7/O5MW6c1XVrB7H6ENPtDUKZxeAZ3zE3xKiK17587PeH
+	 bms0nlfiYTf281VkpaHRFV62m/9x51zSAEtMmkLKDWVjbXrjnibk9fcB+ZQDnJiJrS
+	 TOBHgFaBOUuJOxjxMW6ZrAByj/kgii6z2auNPVVo=
+Date: Thu, 10 Dec 2026 14:40:09 -0800
+To: mm-commits@vger.kernel.org,urezki@gmail.com,azpijr@gmail.com,
+	liuye@kylinos.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261114132625.1710476-1-ekffu200098@gmail.com>
-References: <20261114132625.1710476-1-ekffu200098@gmail.com>
-Subject: [merged mm-stable] arch_numa-fix-broken-numa-emulation-with-dummy_numa_init.patch removed from -mm tree
-Message-Id: <20261210224008.C0DC81F0092B@smtp.kernel.org>
+In-Reply-To: <20261029-vmalloc_remap-v2-1-c4705cbf26c2@linux.dev>
+References: <20261029-vmalloc_remap-v2-1-c4705cbf26c2@linux.dev>
+Subject: [merged mm-stable] mm-vmalloc-drop-vm_dma_coherent-from-remap_vmalloc_range_partial.patch removed from -mm tree
+Message-Id: <20261210224009.F0BD31F00A07@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,59 +55,88 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: arch_numa: fix broken NUMA emulation with dummy_numa_init()
+     Subject: mm/vmalloc: drop VM_DMA_COHERENT from remap_vmalloc_range_partial
 has been removed from the -mm tree.  Its filename was
-     arch_numa-fix-broken-numa-emulation-with-dummy_numa_init.patch
+     mm-vmalloc-drop-vm_dma_coherent-from-remap_vmalloc_range_partial.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-Subject: arch_numa: fix broken NUMA emulation with dummy_numa_init()
-Date: Sat, 14 Nov 2026 22:26:24 +0900
+From: Ye Liu <liuye@kylinos.cn>
+Subject: mm/vmalloc: drop VM_DMA_COHERENT from remap_vmalloc_range_partial
+Date: Thu, 29 Oct 2026 17:19:07 +0800
 
-If arch_numa_init() falls back to dummy_numa_init(), numa_off is set to
-true before numa_emulation() runs.  Then numa_emulation() calls
-fix_pxm_node_maps(), which fails when CONFIG_ACPI_NUMA is enabled and
-numa_off is true, so numa=fake is ignored in that case.
+Patch series "mm/vmalloc: harden remap_vmalloc_range_partial against NULL
+pages", v2.
 
-So set numa_off in arch_numa_init() after numa_emulation() runs
-instead.
+remap_vmalloc_range_partial() passes vmalloc_to_page()'s result to
+vm_insert_page() unchecked, oopsing via page_folio() if the page is
+NULL. The NULL case never happens today because VM_USERMAP areas keep
+every page mapped, but that assumption is nowhere checked.
 
-Link: https://patch.msgid.link/20261114132625.1710476-1-ekffu200098@gmail.com
-Fixes: 63db8170bf34 ("mm/fake-numa: allow later numa node hotplug")
-Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+Patch 1 drops VM_DMA_COHERENT from the allow-list -- a dead entry (no
+caller maps a DMA-coherent area through this path).
+
+Patch 2 fails the mapping with -EINVAL instead of oopsing if
+vmalloc_to_page() ever returns NULL, with a WARN to mark the broken
+invariant.
+
+Patch 1 is a behavior change (no in-tree caller affected)
+Patch 2 only changes a failure path that cannot be reached today.
+The two are independent.
+
+
+This patch (of 2):
+
+No caller maps a VM_DMA_COHERENT area through this path: such areas
+come from dma_alloc_coherent() internals and are freed via vunmap(),
+never through remap_vmalloc_range[_partial](); all 13 callers pass
+vmalloc_user()/vmalloc()-backed addresses.
+
+The flag was added in commit fe9041c245196 ("vmalloc: lift the arm
+flag for coherent mappings to common code") as a mechanical
+translation of ARM's VM_ARM_DMA_CONSISTENT.
+
+Drop it so DMA-coherent areas can never enter the path.
+
+The key point is that "previously accepted by the check" is not the same
+as "previously supported behavior".  No in-tree caller passes a
+VM_DMA_COHERENT area to remap_vmalloc_range[_partial](); all 13 callers
+use vmalloc_user()/vmalloc() areas with VM_USERMAP.
+
+VM_DMA_COHERENT areas come from dma_alloc_coherent() internals and are
+freed via vunmap()/dma_free_coherent(), so they should not enter this
+remapping path at all.  The flag was introduced by fe9041c245196 as a
+mechanical translation of ARM's VM_ARM_DMA_CONSISTENT, not as an API
+requirement.
+
+So this change removes an unused/accidental allowance rather than a
+supported behavior
+
+Link: https://lore.kernel.org/20261029-vmalloc_remap-v2-0-c4705cbf26c2@linux.dev
+Link: https://patch.msgid.link/20261029-vmalloc_remap-v2-1-c4705cbf26c2@linux.dev
+Signed-off-by: Ye Liu <liuye@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Bruno Faccini <bfaccini@nvidia.com>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
 
- mm/arch_numa.c |    2 +-
+ mm/vmalloc.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/mm/arch_numa.c~arch_numa-fix-broken-numa-emulation-with-dummy_numa_init
-+++ a/mm/arch_numa.c
-@@ -289,7 +289,6 @@ static int __init dummy_numa_init(void)
- 		return ret;
- 	}
+--- a/mm/vmalloc.c~mm-vmalloc-drop-vm_dma_coherent-from-remap_vmalloc_range_partial
++++ a/mm/vmalloc.c
+@@ -5041,7 +5041,7 @@ int remap_vmalloc_range_partial(struct v
+ 	if (!area)
+ 		return -EINVAL;
  
--	numa_off = true;
- 	return 0;
- }
+-	if (!(area->flags & (VM_USERMAP | VM_DMA_COHERENT)))
++	if (!(area->flags & VM_USERMAP))
+ 		return -EINVAL;
  
-@@ -329,6 +328,7 @@ void __init arch_numa_init(void)
- 	}
- 
- 	numa_init(dummy_numa_init);
-+	numa_off = true;
- }
- 
- #ifdef CONFIG_NUMA_EMU
+ 	if (check_add_overflow(size, off, &end_index) ||
 _
 
-Patches currently in -mm which might be from ekffu200098@gmail.com are
+Patches currently in -mm which might be from liuye@kylinos.cn are
 
-fault-inject-use-a-shared-initialization-helper-for-the-random-state.patch
-fault-inject-fix-wrong-unit-of-verbose_ratelimit_interval_ms.patch
-fault-injection-fix-typo-in-failcmdsh.patch
 
