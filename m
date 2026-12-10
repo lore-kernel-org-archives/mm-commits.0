@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924114;
-	b=halgGbLdMWv1tgBdHjdlFmg1Ef5zeFRskGdst1v109tqYwoAIM8Q8zkWAeap/6Z9t7s4
-	 AK1qLcc/xaCCUWRYhMeA5LLVsMNR5++XyPnW6xITvoPoSeo7MsiigtIoBoTVtmvr2kmkH
-	 fpyF1VdFK86F3b85lx0vP9DEzNhE95iFZpYpQH2mHridUqwqAUhpKS8r96raAtaSOGDm0
-	 rYmE/Idsvod+8QeGPLK3/76rBo0fdX0tgvuEQ8cdthwNfNhGmE/MBlsynNFNtJarW7Rf3
-	 LVYCe8ZfoKKTy9NBcE2XKR6vZT/nwJQkwkeUbUqm9JRdvLg3V7Ju8SPH9yNSbqDKjog==
+	t=1796925450;
+	b=lKpCCwNyd3JFdCI1j2l+7DSS2NZ7btOP+pEzgOd+IvA+ZmU4YBUCv1p71HrIKC7R+7dk
+	 C0h1O3ejDDRG9DkJu7kyQwoTZuQT2FtYfxqhjyuArzhrkr+hcFcAgcIwI87gp1P/hA8NT
+	 xhOwTI1Z/sCdkWXwr1Qc+UxXQQNEZKM8TyP4bfWWZH6zuNUKtS9oXVG8diHRxGaD9hRDR
+	 xI8zOVVOzIq17p/Lfp8FkM+6Hdx8ujTUjftvcsC7iJyN2n633JQYhSiJfQovhGhi/yuW5
+	 fjabkAj/oKZ7zksfz0YCQGrpR9ymegi9IHo+fj6pDsAXYm0GYmKhPkv/25b+HhTuqwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925450;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=AUh6uwjEE1S/1zO9vwc+Fs3lRw4dO1zmeRiASEEY5zU=;
-	b=dTHEamBP8btJ4zMHvJo/EPxma7oVV4qiIwoDE7u0mlAtwyaJLWpI1mTltQBz3SmeKeO+
-	 8ZuKNTZmLuG+c5jy6sBD+r+2vycHl5jKzlFOBrSAE2P4bUPPPqlcmiqH9RoV3jb5JdD1S
-	 VWK/rzpndhqf6TdyFJ0buF7a+YZRcBmNgnSDYdeFJ6dXtvCEqwnbNcZtXAcvY3VM3gIQY
-	 LT7fzSwtbHFY8NJExBL3tn9Wo3p9FAmCxstY/KZJN6ZZf19dXQcy1YY1LwigZoXvTMhet
-	 /gR2iOHLjYSOlbrXp8im7GzuXhh3cy7KNnxuXJq82AJBd5HMAOyYjO+QLFoTiTjRd2g==
+	bh=yWT+mQUTGnNfETycaXufpj3D1OOmDZpPmuM+d69zoBs=;
+	b=E93kcjleCxqMZfp+YjEeBMNUjlBfYtPpIQpMx4YzYLsYLMSmRB5NzVEdjbwi8n70iLij
+	 +/Fi5GuTUoM4pEHt5psMoAf7xlfEJFqVzKe2tB1OLsAjpR3N7h5Ip/uQ4TUUqMDzYycSk
+	 pE5VUQAuKbnjekZhyfC6ComsUf3FQy6sp00LR0mrUtRCXULZb6upVbehnoqEC0cE1XH9d
+	 LO64WuGy3hHUygdOkPdmm7FKIqzDipYr3DYrbYlCDBrQ5Nw0xtyk84WxnVTH3jcHe+yWN
+	 O8q23pGU9Ejfs5UIZrYef+uxvA7yTazHoCkhvOufvC8h22G8/QWimdzDxEh5ETFs/vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xmsKsQdU;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="pNcq/fqz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28DD1606A32F
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 17:35:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51905606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 17:57:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xmsKsQdU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C46CE1F00A06;
-	Thu, 10 Dec 2026 17:35:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pNcq/fqz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97D71F0092B;
+	Thu, 10 Dec 2026 17:57:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796924113;
-	bh=AUh6uwjEE1S/1zO9vwc+Fs3lRw4dO1zmeRiASEEY5zU=;
+	d=linux-foundation.org; s=korg; t=1796925450;
+	bh=yWT+mQUTGnNfETycaXufpj3D1OOmDZpPmuM+d69zoBs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=xmsKsQdU/RrEqdhTc1Kp1T0KM48r5W0R61HeOJP9y+GxHR8aCWGwP1d+WMmGu9K1U
-	 BV5RS1V49JirOROT79IrL85+lZtE05Q+NkK0jftltEu7hpAh7t2NYDTP0n3D5PnoVI
-	 AEPekoPx1XSvAroQ8b6mJFyQQh1Ue+5xjpVqRzhw=
-Date: Thu, 10 Dec 2026 09:35:13 -0800
-To: mm-commits@vger.kernel.org,kerneljasonxing@gmail.com,
-	bradley.morgan@linux.dev,axboe@kernel.dk,linuxsatellite@gmail.com,
+	b=pNcq/fqz26Fv/mF869v8DgF2skfrKE7ePPN0NZr19W6eTTpJf3ZVBjr4We5hlGQvJ
+	 8lWCEmUVNSJsBTHyZHXYP45cvOvID9yK3nq19L/mdIz+rWj2lhp4o5eEp3wsa1oECU
+	 COzMsv1eUQHdmMpHlxFFYCssnnt5/5ykZbPlU3zw=
+Date: Thu, 10 Dec 2026 09:57:29 -0800
+To: mm-commits@vger.kernel.org,osalvador@suse.de,nao.horiguchi@gmail.com,
+	muchun.song@linux.dev,manfred@colorfullife.com,hannes@cmpxchg.org,
+	david@kernel.org,dave@stgolabs.net,yanglincheng@kylinos.cn,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209.relay-buf-cpu-v1@kernel-lab>
-References: <20261209.relay-buf-cpu-v1@kernel-lab>
-Subject: + relay-set-buf-cpu-before-relay_open_buf-can-fail.patch added to mm-nonmm-unstable branch
-Message-Id: <20261210173513.C46CE1F00A06@smtp.kernel.org>
+In-Reply-To: <20261210150743.613959-1-vernon2gm@gmail.com>
+References: <20261210150743.613959-1-vernon2gm@gmail.com>
+Subject: + ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch added to mm-nonmm-unstable branch
+Message-Id: <20261210175729.D97D71F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +57,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: relay: set buf->cpu before relay_open_buf() can fail
+     Subject: ipc/shm: fix SHM_HUGETLB size overflow in newseg()
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     relay-set-buf-cpu-before-relay_open_buf-can-fail.patch
+     ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/relay-set-buf-cpu-before-relay_open_buf-can-fail.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,82 +80,58 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Björn Bärtschi <linuxsatellite@gmail.com>
-Subject: relay: set buf->cpu before relay_open_buf() can fail
-Date: Wed, 09 Dec 2026 21:45:46 +0100
+From: Vernon Yang <yanglincheng@kylinos.cn>
+Subject: ipc/shm: fix SHM_HUGETLB size overflow in newseg()
+Date: Thu, 10 Dec 2026 23:07:43 +0800
 
-relay_open_buf() only sets buf->cpu once the buffer file has been created.
-If creating the file fails, the error path calls relay_destroy_buf(),
-which clears chan->buf[buf->cpu] - with buf->cpu still 0 from the zeroed
-allocation.  When this happens for CPU 1 or later during relay_open(), it
-wipes the pointer to the CPU 0 buffer that was already set up.  The
-free_bufs loop in relay_open() then skips CPU 0, so that buffer and its
-file are leaked.
+Two missing size overflow checks on the SHM_HUGETLB path in newseg()
+allow shmget() to create invalid shared memory segments:
 
-For blktrace this leaves debugfs block/<disk>/trace0 behind after a failed
-BLKTRACESETUP, and every later setup on that disk fails with -EIO because
-"trace0" already exists, until reboot.
+1. hugesize = ALIGN(size, huge_page_size(hs)) can wrap to 0 when
+   huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
+   This creates an unattachable segment backed by a 0-byte inode with
+   no reserved hugepages while charging ns->shm_tot.
 
-The same error path is reached from relay_prepare_cpu() when a CPU comes
-online.  There it clears the CPU 0 slot of a channel that is in use, and
-the next relay_reserve() on CPU 0 dereferences NULL.  With blktrace set up
-while CPU 1 was offline, a failed allocation while onlining CPU 1 followed
-by BLKTRACESTART crashes in relay_blktrace_event():
+2. hugesize is passed to hugetlb_file_setup() and assigned to signed
+   loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
+   SHM_NORESERVE and hugesize > LLONG_MAX, hugetlb_reserve_pages()
+   succeeds and leaves an inode with a negative i_size.
 
-  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-  RIP: 0010:relay_blktrace_event+0x153/0xc50
-  Call Trace:
-   trace_note
-   blk_trace_startstop
-   blk_trace_ioctl
+So check for ALIGN() wraparound and (u64)hugesize > MAX_LFS_FILESIZE in
+newseg(), returning -EINVAL for both.
 
-Set buf->cpu right after the buffer is allocated, so the error path only
-clears the slot of the CPU being set up, which is still empty.
-
-Tested in QEMU (2 CPUs, KASAN) with fail-nth fault injection, stepping
-through every allocation: on BLKTRACESETUP, before the change a failed
-kasprintf() for the "trace1" file name leaves trace0 behind and the next
-setup returns -EIO; on onlining CPU 1 with a channel open, the kernel
-crashes as above.  After the change no file is left behind, and all failed
-CPU onlines, including those failing inside relay_open_buf(), followed by
-tracing on CPU 0 complete without a crash.
-
-Triage, the reproducers, the patch and this changelog were done with an AI
-coding assistant (Claude Opus 5.5).  I reviewed the change and re-ran the
-tests above.
-
-Link: https://patch.msgid.link/20261209.relay-buf-cpu-v1@kernel-lab
-Fixes: 20d8b67c06fa ("relay: add buffer-only channels; useful for early logging")
-Signed-off-by: Björn Bärtschi <linuxsatellite@gmail.com>
+Link: https://patch.msgid.link/20261210150743.613959-1-vernon2gm@gmail.com
+Fixes: af73e4d9506d ("hugetlbfs: fix mmap failure in unaligned size request")
+Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: Jason Xing <kerneljasonxing@gmail.com>
+Closes: https://sashiko.dev/#/bug/linux-839d5886-6759-40eb-860b-64bf7599f112
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
 
- kernel/relay.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ ipc/shm.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/kernel/relay.c~relay-set-buf-cpu-before-relay_open_buf-can-fail
-+++ a/kernel/relay.c
-@@ -388,6 +388,7 @@ static struct rchan_buf *relay_open_buf(
- 	buf = relay_create_buf(chan);
- 	if (!buf)
- 		return NULL;
-+	buf->cpu = cpu;
+--- a/ipc/shm.c~ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg
++++ a/ipc/shm.c
+@@ -748,6 +748,10 @@ static int newseg(struct ipc_namespace *
+ 			goto no_file;
+ 		}
+ 		hugesize = ALIGN(size, huge_page_size(hs));
++		if (hugesize < size || (u64)hugesize > MAX_LFS_FILESIZE) {
++			error = -EINVAL;
++			goto no_file;
++		}
  
- 	if (chan->has_base_filename) {
- 		dentry = relay_create_buf_file(chan, buf, cpu);
-@@ -403,7 +404,6 @@ static struct rchan_buf *relay_open_buf(
- 			goto free_buf;
- 	}
- 
-- 	buf->cpu = cpu;
-  	__relay_reset(buf, 1);
- 
-  	if(chan->is_global) {
+ 		/* hugetlb_file_setup applies strict accounting */
+ 		if (has_no_reserve)
 _
 
-Patches currently in -mm which might be from linuxsatellite@gmail.com are
+Patches currently in -mm which might be from yanglincheng@kylinos.cn are
 
-relay-set-buf-cpu-before-relay_open_buf-can-fail.patch
+ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
 
