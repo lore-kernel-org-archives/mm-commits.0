@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942455;
-	b=q04EjDbCj7KobVLqHU4rko/SVI51F3X3y1JNjS7UFiWwD2ZX7ugU97jjopgQTd6N/zm1
-	 chu5hZvRyF+v2uHXo7ZXZfJJoNW6StlbXFbk6HTKkCwsz8YCWzJkTKk0BT+VcE6Fae9j7
-	 ZnYkOQdTQpQUNxvanXuaMLCQkLDLlD8BdTMxVCE5iLvUyV+dIIr7Cf2lc8JfN1+9QXLtk
-	 UeYGpQSBNp0qRlBmXD3zFAxORAoZ1nvtjN0IZ61j5AlCP6o9tfKI14hxU2qme2fYxQ1OL
-	 OLOe0eakyaEv3KvZYK1h0N4k4D4shgGUPXCBppm58+KCiB7BM5CcRj4gj66M8KN167Q==
+	t=1796942456;
+	b=vwgSsX414cwTnQ8nhUCbOaxST9gPT/qZIou3hbPloytzyQsgpWEMEfmBQfEvy76nuD9f
+	 GZe8UJQNG2q7f3xfiM8hxSFT8d1kgzIA+WRuEDJ9jENEmeWuH6lQZ0ClC8PvDiwOWMcML
+	 L6zWRkIfDw/IflZtf5kCMqV9+PxVZlm0eaW3FvL6Jf0s4+E+gW/EZVo8SkxJYOTMubqUE
+	 4D5kDE7nOldGFAsDTB/cLJ8Cwmvb5n3DJqZMuUZKBE+yN+LoEmkGvgt/LM3H3+jQQXzVo
+	 LyOc8WD0T2PIuc+VgcWKbGsJXLRODq1ZDIIw1wFbRxCtGPTf2y6NmGDCcv56/tOwUmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942456;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=rnZMA02opxXWybC9iRAAcp3DSaMhRImgdIm3AKIvxl0=;
-	b=L3RDwM5ufw4B71RSNqDvMMEJJ1pCw7X5XoUwsj8CRTV4kDXzAQuj4jPyIyP6S2AMBUIE
-	 7IaQx05cwZtE0rcOoWgp9P6RPOOansjZYvp6C/iyBVLKfo+mHjq6gx+c+OqgVXtaE8RJy
-	 W4zcYtQ9WkBtp0LwTotu/RLX/N4KzCVqqswPTjDtSYfHcF1s/b7LisbeCxSbEae2rEWHe
-	 Jl/SEKWY5S+N8TI7dr2qnp5A778o13YC7BLrfeS+zAVZWkxQ/g97NxkctDnQWYNuh+rOz
-	 CqDuv/O0zUgnBF0XaYmEo/u5WmIWx61NRobZcniY3enked7XLfNUyiwE7HXpdMi07Nw==
+	bh=azpAylbHI6Geh8xeq2h7RjYcf5rImW21ugpHswVkaLc=;
+	b=DvP59PY0a+Ndt0XnlDfnDkg7I24c02Ldg/MO2kjgcqiot8UVX0pZq5rEQr4/UaVtIQFT
+	 IL96sGiK8HRAsQzXVtVySa+YlOilpnZd6hgJPL8ICi2gSjSUBDNPFidyTSW/WlS/KiUjk
+	 TG06Wq3SFrEn8OcynfCjC2j+zLuE+bMiTG+xsW+bgjgcwmpyZULmgXwkabQIf4yO36ERt
+	 XW/sTqBftYBp12YSCJkASQcsROL3jzmGMD+GW1gXLQ7NkgR02MhUKHumE06JU+XqCoj5g
+	 PmNKGYJuVXHnoEwDH8tqTVe4KiAfJmaVB77yaHzAaemAdfQlGNzspWnClUW4DdqT2oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nBzbm1NW;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=g4x6tG1O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D20606A32D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3A2606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nBzbm1NW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 325361F00936;
-	Thu, 10 Dec 2026 22:40:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=g4x6tG1O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D8F71F0092B;
+	Thu, 10 Dec 2026 22:40:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942455;
-	bh=rnZMA02opxXWybC9iRAAcp3DSaMhRImgdIm3AKIvxl0=;
+	d=linux-foundation.org; s=korg; t=1796942456;
+	bh=azpAylbHI6Geh8xeq2h7RjYcf5rImW21ugpHswVkaLc=;
 	h=Date:To:From:Subject;
-	b=nBzbm1NWUW/Edp4rVNQLDkGuRoRkfrHmpcNd5mpeskIA2gLQoQSwsR6T2bMBNuyUh
-	 SXn8DwOkRKpep5tl5r6qFLp5ebUDtLAlQWsQPnkAPjIo+l3n1LPD4IL9wGVPEp+IKB
-	 ub/qkFHO6gaklpCsjgvPCnZkJ8735ATUTfWtQEyY=
-Date: Thu, 10 Dec 2026 14:40:54 -0800
+	b=g4x6tG1ObfVNkNp0rpJhZIztJkcxhYLVlHNv9JGaNrZ+NGDhZt7bAjxyosNjv2Ld4
+	 1TiSNdx7WBAqrr7jt52xmkvB/RrOKZT0+/KDDi5VJlmmf7h888+OXhJJd5uPXdQsa8
+	 WxTr8zzr3pKC4Kf+pmrywPNIY1FicIPmHUeb7laQ=
+Date: Thu, 10 Dec 2026 14:40:55 -0800
 To: mm-commits@vger.kernel.org,vgoyal@redhat.com,vbabka@kernel.org,
 	usama.anjum@arm.com,stefanha@redhat.com,shuah@kernel.org,rppt@kernel.org,
 	nao.horiguchi@gmail.com,miklos@szeredi.hu,mhocko@suse.com,
@@ -43,8 +43,8 @@ To: mm-commits@vger.kernel.org,vgoyal@redhat.com,vbabka@kernel.org,
 	konishi.ryusuke@gmail.com,gmaglione@redhat.com,eperezma@redhat.com,
 	david@kernel.org,amir73il@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-stable] selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch removed from -mm tree
-Message-Id: <20261210224055.325361F00936@smtp.kernel.org>
+Subject: [merged mm-stable] selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch removed from -mm tree
+Message-Id: <20261210224056.5D8F71F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,27 +56,30 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm/memory-failure: close dirty page-cache files before unlinking them
+     Subject: selftests/mm/memory-failure: extend page-cache test files with pwrite()
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them.patch
+     selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: selftests/mm/memory-failure: close dirty page-cache files before unlinking them
-Date: Mon, 23 Nov 2026 08:50:00 -0800
+Subject: selftests/mm/memory-failure: extend page-cache test files with pwrite()
+Date: Mon, 23 Nov 2026 09:58:07 -0800
 
-OrangeFS writes dirty page-cache data from close(). In the soft-offline
-case, unlinking the file first removes its server-side handle. Writeback
-then returns -ENOENT, which makes close() fail even though soft offlining
-itself succeeded. The hard-poison case avoids this because it truncates
-the file before closing it.
+HPFS does not allow ftruncate() to grow a file. prepare_file() ignores
+the failure, so the page-cache tests mmap an empty file and die before
+they can inject a memory failure or check fsync().
 
-Close the file while it is still linked. Save the close() return value
-and unlink before asserting so a failed close does not leave the file
-behind for the next test.
+Write a zero byte at the end of the requested size instead. This grows
+the file on HPFS and leaves zero-filled data for the existing tests.
+Open with O_TRUNC so a file left by an interrupted test starts empty,
+and check the write result before returning the descriptor.
+
+On an HPFS image, the existing test passed 6 of 10 cases. With this
+change, a diagnostic build passed all 10, including the hard-poisoned
+dirty page-cache case.
 
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Miaohe Lin <linmiaohe@huawei.com>
@@ -97,29 +100,31 @@ Cc: Stefan Hajnoczi <stefanha@redhat.com>
 Cc: Vivek Goyal <vgoyal@redhat.com>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 
- tools/testing/selftests/mm/memory-failure.c |   10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ tools/testing/selftests/mm/memory-failure.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
---- a/tools/testing/selftests/mm/memory-failure.c~selftests-mm-memory-failure-close-dirty-page-cache-files-before-unlinking-them
+--- a/tools/testing/selftests/mm/memory-failure.c~selftests-mm-memory-failure-extend-page-cache-test-files-with-pwrite
 +++ a/tools/testing/selftests/mm/memory-failure.c
-@@ -445,8 +445,16 @@ TEST_F(memory_failure, dirty_pagecache)
- 		ASSERT_EQ(ftruncate(fd, 0), 0);
- 	}
+@@ -268,9 +268,16 @@ static int prepare_file(const char *fnam
+ {
+ 	int fd;
  
-+	/*
-+	 * OrangeFS writes dirty pages from close(). Unlinking first removes
-+	 * the server's file handle, so writeback returns -ENOENT and close()
-+	 * fails. Close while the file is still linked. Remove the name
-+	 * before checking the result so a failed close cannot leave a file
-+	 * for the next test.
-+	 */
-+	ret = close(fd);
- 	unlink(fname);
--	ASSERT_EQ(close(fd), 0);
-+	ASSERT_EQ(ret, 0);
+-	fd = open(fname, O_RDWR | O_CREAT, 0664);
+-	if (fd >= 0)
+-		ftruncate(fd, size);
++	fd = open(fname, O_RDWR | O_CREAT | O_TRUNC, 0664);
++	if (fd < 0)
++		return fd;
++
++	/* HPFS cannot grow files with ftruncate(). */
++	if (pwrite(fd, "\0", 1, size - 1) != 1) {
++		close(fd);
++		unlink(fname);
++		return -1;
++	}
+ 	return fd;
  }
  
- TEST_F(memory_failure, dirty_shmem)
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
