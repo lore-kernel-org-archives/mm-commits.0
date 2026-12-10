@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942489;
-	b=zSmFnsyzs1sXDuMjotH48RDzT+KER0JrmGjifO1jxQB5YdQQp3MxpKdaHssgyS4d2Fpo
-	 g/IZM6utFlZX3MVH79ZRDJyOmkOXUjl6f0P0ALHxzzlmdUaLIMYO9ZaMnzzvBILs4fuAr
-	 EQykusNmtJxbVj1eP3XcDyNGTEGxn91rihGWZg/Nv73dK71dJT/3ijzW1pJusyynCxfle
-	 v83ev677IzqTr3pKq7U/PHRqwSegkdpsmMAJubBSuNahOd1O6m49dpAn4QpSF1gZNu050
-	 s/c2KUE/JxtIUbqu/ba8VErbx3k8nNcfqMBeMVFUeuOJWHuXB/IOZ8qpmS2FiWU0LZA==
+	t=1796942491;
+	b=gTEyh7vXPwSIrtRO1EX3KmGkHfvKf1uYuvLZgUvP77oqydlR/oSWH4NtEbnpIfjTvDMQ
+	 E5S56Io+YyRMEtTy6aTwdk3QhN4Rl+G9mp4BXy7UTtrerq7PPCan9bTtifKQ8j0QxIyM3
+	 Jvq+p2gEgWEYDz+k8y3h3/O3xfhi6OXC6frEPY/vgOhR9lzbcAirH5SS1pK1iwFXLAVNx
+	 njSWYCaHYFS+UAhjpcNanKMZS5uLP/FHBuj7kFKX3HZ+kMKchkaAyHdtJfbL/J29BirzS
+	 NiLY3GbeEEDpO0q5IcgqxeDuB/4T8DOEfbd8PvYt8Q5CWVUAJikEPsJnqXApg0yEhsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942491;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=TRYM1Xe9HpgPCgQ8dTi975wMO0sG2e/m/WQtfydq2qY=;
-	b=HXUTbHx87Q6MiyBmwNqd7cMuZkzRjYmCEB3aSzu7m1NoA7fl9Zk+2Ci3h5+0KYPxg3yV
-	 o7LIsbAOSQYhkKxztGcVIAI6cxj7QzmraYscY2+oT86Hkr1Y9p7613uhNmd1x3HpnLroP
-	 zzBSd+BLFWOzvHYBuG5FPcmtCcTGbTN21m/6sjhWjDGZdEN+F2WF4LvfAcT3jF76sUNJw
-	 C/PzGa8/YFNswa9DfB4OnZCxiU00WLNv9lRXxhCuD6Cm8pIVHBs278k7N0nLdZLVbZy5J
-	 Toq82ycY3hQG9s7IdqHKfwDkkCsLdyjIYkBnz/RSSG8lM/MTgbo7ni+Tfsh+6jDCKBQ==
+	bh=1tHYAIqxizVq2A9lLrd4v10WzBG3Yan3LDC9VdGjrD4=;
+	b=Nkd+bYqk/nAH5qdghkDesaVv449U6phjCBwOa1OsoyZb0iZJuUPDEmO9Xjk1qH8Vatwt
+	 SAbGJuTh7EdpfLkUy17ecYANRW55ueCW/r0QMi/4uk6MTYDiQf/3RS1mjMmXHDcp0LBc4
+	 W/TXkwHN739tlaMrMEmHrVB2sbTl3U8ithPIiAPzAhOhm6csNpzQthSC6tzaDA/BRqffX
+	 MD+3NEEhrpO2QA/J1yQPv6POWblaS/f7ld7v58hh/VvtZKB1EyhqitX9w/cbrwMnX3aDD
+	 f2lhG/eRBOhZSuxtUibBoU97AzPtTKmJ53b+wDtmGbs2DrJgNHkpG0ywoWOydGWQo3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GntliEM8;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=b8FqJtsH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD75606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10559606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GntliEM8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A61F91F00936;
-	Thu, 10 Dec 2026 22:41:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=b8FqJtsH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA2A1F0092B;
+	Thu, 10 Dec 2026 22:41:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942489;
-	bh=TRYM1Xe9HpgPCgQ8dTi975wMO0sG2e/m/WQtfydq2qY=;
+	d=linux-foundation.org; s=korg; t=1796942490;
+	bh=1tHYAIqxizVq2A9lLrd4v10WzBG3Yan3LDC9VdGjrD4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=GntliEM8zTANcO5bBfBujH4EqYCTZBN60U1D78BbSXBn3AHmBbyLBifU3D0pB944F
-	 CObO/yE2aZKdKL0SpjNJ5theERKm/RWAsEkYC1BS8Y8ns/hXMjDkvC8ymsDum61+Ld
-	 4qVhqqg7y6OplD9tK6ri+1SzF3dty7sw+olXAnWQ=
-Date: Thu, 10 Dec 2026 14:41:29 -0800
-To: mm-commits@vger.kernel.org,lianux.mm@gmail.com,jm5905938@gmail.com,
-	sj@kernel.org,akpm@linux-foundation.org
+	b=b8FqJtsHOu4D0SI0Anh33innZJioufswo55VjRmB8Bj2b5qthtPOcXhnelf+dNjgC
+	 /JI/qWYW10KD8jBFEXUgI3MFQ91v6f4CzkRN0JvIsCiQHI6nEKBTw4uhTdx02dIgOS
+	 t6nfTb+05GBUOOgELMo1uruqTLESgVwuCYvRTnWY=
+Date: Thu, 10 Dec 2026 14:41:30 -0800
+To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
+	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153636.91854-13-sj@kernel.org>
-References: <20261124153636.91854-13-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-core-introduce-damon_filter_type_report_made.patch removed from -mm tree
-Message-Id: <20261210224129.A61F91F00936@smtp.kernel.org>
+In-Reply-To: <20261124153636.91854-14-sj@kernel.org>
+References: <20261124153636.91854-14-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-core-introduce-damon_report_exist.patch removed from -mm tree
+Message-Id: <20261210224130.CEA2A1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,91 +55,107 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/core: introduce DAMON_FILTER_TYPE_REPORT_MADE
+     Subject: mm/damon/core: introduce damon_report_exist()
 has been removed from the -mm tree.  Its filename was
-     mm-damon-core-introduce-damon_filter_type_report_made.patch
+     mm-damon-core-introduce-damon_report_exist.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: introduce DAMON_FILTER_TYPE_REPORT_MADE
-Date: Tue, 24 Nov 2026 07:36:18 -0800
+Subject: mm/damon/core: introduce damon_report_exist()
+Date: Tue, 24 Nov 2026 07:36:19 -0800
 
-Extend DAMON probe filter for the existence of data attribute reports
-for the probing memory.  Define a new filter type, REPORT_MADE, for the
-purpose.  Add a union argument for specifying the type of the reports
-for the filter.  Update the new argument for the new type when new
-filter parameters of the type are committed.
+Implement and expose a new DAMON API function for searching data
+attribute reports from the report queue.  The purpose is to let
+operation sets use it for supporting the REPORT_MADE type probe filters.
 
-Link: https://patch.msgid.link/20261124153636.91854-13-sj@kernel.org
+The caller can specify the type, associated memory address range, and
+the creation time range of reports to search.
+
+The function uses CAS-based try-locking for the mutual-exclusive
+synchronization.  If any parallel access to the queue is detected, it
+forgives searching.
+
+Link: https://patch.msgid.link/20261124153636.91854-14-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Aveline Noir <jm5905938@gmail.com>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+Reviewed-by: Enze Li <lienze@kylinos.cn>
+Cc: Lian Wang <lianux.mm@gmail.com>
 
- include/linux/damon.h |    5 +++++
- mm/damon/core.c       |    6 ++++++
- 2 files changed, 11 insertions(+)
+ include/linux/damon.h |    3 ++
+ mm/damon/core.c       |   46 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 49 insertions(+)
 
---- a/include/linux/damon.h~mm-damon-core-introduce-damon_filter_type_report_made
+--- a/include/linux/damon.h~mm-damon-core-introduce-damon_report_exist
 +++ a/include/linux/damon.h
-@@ -808,6 +808,7 @@ struct damon_prep {
-  * @DAMON_FILTER_TYPE_PGIDLE_SET:	Pgidle is set.
-  * @DAMON_FILTER_TYPE_HUGEPAGE_SIZE:	Page is part of a hugepage.
-  * @DAMON_FILTER_TYPE_ACTIVE:		LRU-active pages.
-+ * @DAMON_FILTER_TYPE_REPORT_MADE:	Report is submitted.
-  */
- enum damon_filter_type {
- 	DAMON_FILTER_TYPE_ANON,
-@@ -816,6 +817,7 @@ enum damon_filter_type {
- 	DAMON_FILTER_TYPE_PGIDLE_SET,
- 	DAMON_FILTER_TYPE_HUGEPAGE_SIZE,
- 	DAMON_FILTER_TYPE_ACTIVE,
-+	DAMON_FILTER_TYPE_REPORT_MADE,
- };
+@@ -1199,6 +1199,9 @@ int damon_call(struct damon_ctx *ctx, st
+ int damos_walk(struct damon_ctx *ctx, struct damos_walk_control *control);
  
- /**
-@@ -827,6 +829,8 @@ enum damon_filter_type {
-  * @memcg_id:	Memcg id of the question if @type is DAMON_FILTER_MEMCG.
-  * @range_min:	Minimum value of range arguments.
-  * @range_max:	Maximum value of range arguments.
-+ * @report_type:	Type of the report, if @type is
-+ *			DAMON_FILTER_TYPE_REPORT_MADE..
-  */
- struct damon_filter {
- 	enum damon_filter_type type;
-@@ -838,6 +842,7 @@ struct damon_filter {
- 			unsigned long range_min;
- 			unsigned long range_max;
- 		};
-+		enum damon_report_type report_type;
- 	};
- /* private: */
- 	/* Siblings list. */
---- a/mm/damon/core.c~mm-damon-core-introduce-damon_filter_type_report_made
+ int damon_submit_report(struct damon_report *report);
++bool damon_report_exist(enum damon_report_type report_type,
++		struct damon_addr_range *addr_range,
++		unsigned long jiffies_old);
+ 
+ int damon_set_region_system_rams_default(struct damon_target *t,
+ 				unsigned long *start, unsigned long *end,
+--- a/mm/damon/core.c~mm-damon-core-introduce-damon_report_exist
 +++ a/mm/damon/core.c
-@@ -1838,6 +1838,9 @@ static int damon_commit_filter(struct da
- 		dst->range_min = src->range_min;
- 		dst->range_max = src->range_max;
- 		break;
-+	case DAMON_FILTER_TYPE_REPORT_MADE:
-+		dst->report_type = src->report_type;
-+		break;
- 	default:
- 		break;
- 	}
-@@ -1881,6 +1884,9 @@ static int damon_commit_filters(struct d
- 			new_filter->range_min = src_filter->range_min;
- 			new_filter->range_max = src_filter->range_max;
- 			break;
-+		case DAMON_FILTER_TYPE_REPORT_MADE:
-+			new_filter->report_type = src_filter->report_type;
+@@ -2393,6 +2393,52 @@ int damon_submit_report(struct damon_rep
+ 	return 0;
+ }
+ 
++/**
++ * damon_report_exist() - Find if a report of a given condition exists.
++ *
++ * @report_type:	Type of the report.
++ * @addr_range:		Address range of the report.
++ * @jiffies_old:	Oldest jiffies to find the report for.
++ *
++ * Returns true if the report is found, false otherwise.
++ */
++bool damon_report_exist(enum damon_report_type report_type,
++		struct damon_addr_range *addr_range, unsigned long jiffies_old)
++{
++	struct damon_report_queue *queue;
++	int lock_old_val;
++	unsigned int idx, nr_read;
++	struct damon_report *report;
++	bool found = false;
++
++	queue = &damon_report_queue;
++	lock_old_val = atomic_cmpxchg(&queue->lock, 0, 1);
++
++	if (lock_old_val)
++		return false;
++	idx = queue->tail;
++	for (nr_read = 0; nr_read < queue->nr_reports; nr_read++) {
++		if (idx)
++			idx--;
++		else
++			idx = queue->size - 1;
++		report = &queue->reports[idx];
++
++		if (time_before(report->jiffies, jiffies_old))
 +			break;
- 		default:
- 			break;
- 		}
++		if (report->type != report_type)
++			continue;
++		if (addr_range->end <= report->addr_range.start ||
++				report->addr_range.end <= addr_range->start)
++			continue;
++		found = true;
++		break;
++	}
++
++	atomic_cmpxchg(&queue->lock, 1, 0);
++	return found;
++}
++
+ /*
+  * Reset the aggregated monitoring results ('nr_accesses' of each region).
+  */
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
