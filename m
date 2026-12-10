@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946283;
-	b=GLrtkC+fj0eqq+YbimpB1jziwCI4SJPRZmWZc/lr1fcJubUSZCsl2i97xBXBsw8hkHst
-	 5vu0+MEBRI/zV2w2PsJLL28BBz/gd/rdBLknCdW+MSLGcH5GiBdgdEl7lQdL0n/IfkhVo
-	 NgnofY7/BpVILKZyYp8kiKX8plek4uo/AzRZWh1zcyeTwJErNu0CUYFeb0Nkw9Wb33BwB
-	 FXlJaZYOg0qcZ2qMGeTelQ9QNgvgLKiiCI2/raJFIKK2S0bkgGL6nXgSi5Z1UOH0Q37IU
-	 8/ayCUBDzJSaHxwgBRwHthbJSSzwQ2CyGF077VoDtMazMqdJilJqVYrIkJTuhX17zUQ==
+	t=1796946284;
+	b=lNTtqdZJr2wKa6IVJ5YsMyNkHjxPKKMGll4vyTKGu4YH71enaeg0IwT2jOKsq2lnPRv6
+	 RZLZcouDa6OXv9rxpwmZ52OQ/YTupAH3t7S3K0RfjlnELFvhqNNIWxUxXYbKba+LYAd/Y
+	 k03dp+P/2lY1xBWHS+51Nq3EPQ8WLcSMubaNSGrU26uurjsUSAT3S0jnYlEak+jV4+M06
+	 SDCpWmiPjAT0iY6g92xJnpw2P7+SQO43Ec+WxxKXqUUT3D7d3CdP5w5g5kC4v34UGbrgn
+	 ruFDGxOXOx2f5KIgzCXyOKWFRNFITl2vqef73ku434tn2ovvwbwOfINopGpkF5z9YWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946284;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=LSVuRUH4vRZQl3P7aD0AN+VI6bugeOFxMNgpbZfnrG8=;
-	b=DB/f5MnEe8k/utPYwZ9GeUv9Wvr9LV0Ttfoc2Q3FWngnPeqqZRseJLs7UPrSbX+31/AJ
-	 6LdGxjHdWaTsQP7oEmq+whpPmtK1p3gsHzA1RmT5RDREp0NoBHsbnUx/DWdnCb6IdESzL
-	 BesWYjh5Lge1eTxx9ZJqrxvbs9gIKEMUT4IvVlL/ne1hiBvbF5002r46eWpNarFCsdjfu
-	 v9E3w9u80hUj4feeaQ+nvTBYL/c5K+dxR2cd6L2WMiD5hc0bU+Bd473iAyw/0a+zgRBfv
-	 mr1DoRy+kequFCBZWZDiSISeVYqySseWJeQ3faompF44FhkcdgIN92BAnObXFquXGfQ==
+	bh=l+p+4u+7W8dR0/7GBdlK+wWcdYb/mGngKVQ3jfNFyzI=;
+	b=tD6NZrLSsGkcs7xHLZLIB+ehLShf7g2J5WbBRAP0DsM5HwccloZcRp3ibldpQ2/Wtmnd
+	 SV61h2xnErJPDemR3c/yYYqYhBgPpnp7QBhe5yYWJ2qnWrTX45HLSAwGehqEXFMcqHfI+
+	 IpeOpiYP8jIHq0k32e7w2LDlzhf3/AmfjdQekrt1haIRiKQVG1EETzbfcbbIKBnSaiJri
+	 /0h7zfrTFP79/28Hqbs0aMG8sG+BMeXRNntY5C3HXsmHoDL8g6Br3byIpZOIONtMLIOy2
+	 /OjPD6kwd9XzneKXnDD1a/bipubB5OIy7uv3tsnn+UGU09FMW4zgEoRkdz4bulzpLJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oWlwWl56;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bi23YQIj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE17606A327
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67189606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oWlwWl56
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 071091F0092B;
-	Thu, 10 Dec 2026 23:44:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bi23YQIj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F621F0092B;
+	Thu, 10 Dec 2026 23:44:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946283;
-	bh=LSVuRUH4vRZQl3P7aD0AN+VI6bugeOFxMNgpbZfnrG8=;
+	d=linux-foundation.org; s=korg; t=1796946284;
+	bh=l+p+4u+7W8dR0/7GBdlK+wWcdYb/mGngKVQ3jfNFyzI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=oWlwWl56LhsQSUxGieULqkkVIXo1iOiwPXtSvrqX5KShlJYGCmn9rj3xpY1ziBN0F
-	 5WnPrkrcQK2WhZ4T/ZR+Q4BFd9cbnwgDCPaLGrqfDm3eUS3IABN6+5FnmNGLYzbZel
-	 S7j/L0vIZG2i4ycDMPkadwH2oCU15pCT4hALhDRc=
-Date: Thu, 10 Dec 2026 15:44:42 -0800
+	b=bi23YQIjf1w44aKuNs7x4c9ncUNZXLLcreV5WyRd7lU7/1uh26+SakrClXh4oK2i7
+	 jtNhbEM+ENR+Ez26dMZ6rzAw0YrMLnQ4QtqVG6vQIxY9rzuBDJTaN7TdL64vmM1H6I
+	 cmD28e1YoIO+WH5CWSlps5GVv+q+iJbVpduj5ooY=
+Date: Thu, 10 Dec 2026 15:44:43 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
 	jlbec@evilplan.org,hch@lst.de,heming.zhao@suse.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205143959.704982-4-joseph.qi@linux.alibaba.com>
-References: <20261205143959.704982-4-joseph.qi@linux.alibaba.com>
-Subject: [merged mm-nonmm-stable] ocfs2-add-ocfs2_get_clusters_uncached.patch removed from -mm tree
-Message-Id: <20261210234443.071091F0092B@smtp.kernel.org>
+In-Reply-To: <20261205143959.704982-5-joseph.qi@linux.alibaba.com>
+References: <20261205143959.704982-5-joseph.qi@linux.alibaba.com>
+Subject: [merged mm-nonmm-stable] ocfs2-refactor-ocfs2_lock_allocators-and-add-a-dio-variant.patch removed from -mm tree
+Message-Id: <20261210234444.31F621F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,118 +55,133 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: add ocfs2_get_clusters_uncached()
+     Subject: ocfs2: refactor ocfs2_lock_allocators() and add a dio variant
 has been removed from the -mm tree.  Its filename was
-     ocfs2-add-ocfs2_get_clusters_uncached.patch
+     ocfs2-refactor-ocfs2_lock_allocators-and-add-a-dio-variant.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Heming Zhao <heming.zhao@suse.com>
-Subject: ocfs2: add ocfs2_get_clusters_uncached()
-Date: Sat, 05 Dec 2026 22:39:52 +0800
+Subject: ocfs2: refactor ocfs2_lock_allocators() and add a dio variant
+Date: Sat, 05 Dec 2026 22:39:53 +0800
 
-ocfs2_get_clusters() consults the extent map cache, which merges adjacent
-on-disk records into one.  A caller that needs to operate on one on-disk
-record at a time cannot use it: the returned range may span several
-records, and inserting the lookup result back into the cache is not
-wanted either.
+ocfs2_lock_allocators() derives the worst case number of extent records
+from clusters_to_add + 2 * extents_to_split, which assumes the caller
+inserts one record per cluster.  A direct write does not: it allocates its
+whole contiguous range with a single ocfs2_add_inode_data() call, and
+ocfs2_add_clusters_in_btree() makes exactly one ocfs2_insert_extent()
+call, so at most one record is added.  It does not split an extent either,
+because unwritten extents are converted when the io is done.
 
-Factor the lookup into __ocfs2_get_clusters() with a cache flag and add
-ocfs2_get_clusters_uncached(), which reads the extent tree directly and
-leaves the cache alone.  ocfs2_get_clusters() keeps its current behaviour.
+Factor the reservation into __ocfs2_lock_allocators() taking
+max_recs_needed directly.  ocfs2_lock_allocators() keeps its current
+computation, and ocfs2_lock_allocators_dio() passes one record when there
+is anything to allocate.
 
-No functional change.
+Reserving metadata is still driven by ocfs2_num_free_extents(), which
+counts the free records in the rightmost leaf - the same block
+ocfs2_figure_insert_type() tests - so a tree that needs to grow still gets
+a metadata reservation.
 
-Link: https://patch.msgid.link/20261205143959.704982-4-joseph.qi@linux.alibaba.com
+No functional change for existing callers.
+
+Link: https://patch.msgid.link/20261205143959.704982-5-joseph.qi@linux.alibaba.com
 Signed-off-by: Heming Zhao <heming.zhao@suse.com>
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Co-developed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Cc: Christoph Hellwig <hch@lst.de>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 
- fs/ocfs2/extent_map.c |   34 ++++++++++++++++++++++++++--------
- fs/ocfs2/extent_map.h |    3 +++
- 2 files changed, 29 insertions(+), 8 deletions(-)
+ fs/ocfs2/suballoc.c |   50 ++++++++++++++++++++++++++++++++++++------
+ fs/ocfs2/suballoc.h |    5 ++++
+ 2 files changed, 49 insertions(+), 6 deletions(-)
 
---- a/fs/ocfs2/extent_map.c~ocfs2-add-ocfs2_get_clusters_uncached
-+++ a/fs/ocfs2/extent_map.c
-@@ -602,9 +602,9 @@ out:
- 	return ret;
- }
- 
--int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
--		       u32 *p_cluster, u32 *num_clusters,
--		       unsigned int *extent_flags)
-+static int __ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags, bool cache)
+--- a/fs/ocfs2/suballoc.c~ocfs2-refactor-ocfs2_lock_allocators-and-add-a-dio-variant
++++ a/fs/ocfs2/suballoc.c
+@@ -3242,15 +3242,20 @@ int ocfs2_release_clusters(handle_t *han
+  *
+  * File systems which don't support holes call this from
+  * ocfs2_extend_allocation().
++ *
++ * @clusters_to_add is the number of data clusters to reserve.
++ * @max_recs_needed is the worst case number of extent records this
++ * allocation can add.  It is not always @clusters_to_add: a direct write
++ * inserts its whole contiguous range with one ocfs2_add_inode_data() call.
+  */
+-int ocfs2_lock_allocators(struct inode *inode,
+-			  struct ocfs2_extent_tree *et,
+-			  u32 clusters_to_add, u32 extents_to_split,
+-			  struct ocfs2_alloc_context **data_ac,
+-			  struct ocfs2_alloc_context **meta_ac)
++static int __ocfs2_lock_allocators(struct inode *inode,
++				   struct ocfs2_extent_tree *et,
++				   u32 clusters_to_add,
++				   u32 max_recs_needed,
++				   struct ocfs2_alloc_context **data_ac,
++				   struct ocfs2_alloc_context **meta_ac)
  {
- 	int ret;
- 	unsigned int hole_len, flags = 0;
-@@ -617,10 +617,12 @@ int ocfs2_get_clusters(struct inode *ino
- 		goto out;
- 	}
+ 	int ret = 0, num_free_extents;
+-	unsigned int max_recs_needed = clusters_to_add + 2 * extents_to_split;
+ 	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
  
--	ret = ocfs2_extent_map_lookup(inode, v_cluster, p_cluster,
--				      num_clusters, extent_flags);
--	if (ret == 0)
--		goto out;
-+	if (cache) {
-+		ret = ocfs2_extent_map_lookup(inode, v_cluster, p_cluster,
-+					      num_clusters, extent_flags);
-+		if (ret == 0)
-+			goto out;
-+	}
- 
- 	ret = ocfs2_read_inode_block(inode, &di_bh);
- 	if (ret) {
-@@ -650,7 +652,8 @@ int ocfs2_get_clusters(struct inode *ino
- 					      p_cluster, num_clusters);
- 		flags = rec.e_flags;
- 
--		ocfs2_extent_map_insert_rec(inode, &rec);
-+		if (cache)
-+			ocfs2_extent_map_insert_rec(inode, &rec);
- 	}
- 
- 	if (extent_flags)
-@@ -661,6 +664,21 @@ out:
- 	return ret;
+ 	*meta_ac = NULL;
+@@ -3315,6 +3320,39 @@ out:
  }
  
-+int ocfs2_get_clusters(struct inode *inode, u32 v_cluster, u32 *p_cluster,
-+		       u32 *num_clusters, unsigned int *extent_flags)
-+{
-+	return __ocfs2_get_clusters(inode, v_cluster, p_cluster, num_clusters,
-+				    extent_flags, true);
-+}
-+
-+int ocfs2_get_clusters_uncached(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags)
-+{
-+	return __ocfs2_get_clusters(inode, v_cluster, p_cluster, num_clusters,
-+				    extent_flags, false);
-+}
-+
  /*
-  * This expects alloc_sem to be held. The allocation cannot change at
-  * all while the map is in the process of being updated.
---- a/fs/ocfs2/extent_map.h~ocfs2-add-ocfs2_get_clusters_uncached
-+++ a/fs/ocfs2/extent_map.h
-@@ -32,6 +32,9 @@ void ocfs2_extent_map_insert_rec(struct
++ * Reserve for an allocation which may add one extent record per cluster.  A
++ * buffered write inserts each cluster separately, and splitting an unwritten
++ * extent can add two more records.
++ */
++int ocfs2_lock_allocators(struct inode *inode,
++			  struct ocfs2_extent_tree *et,
++			  u32 clusters_to_add, u32 extents_to_split,
++			  struct ocfs2_alloc_context **data_ac,
++			  struct ocfs2_alloc_context **meta_ac)
++{
++	return __ocfs2_lock_allocators(inode, et, clusters_to_add,
++				       clusters_to_add + 2 * extents_to_split,
++				       data_ac, meta_ac);
++}
++
++/*
++ * A direct write allocates its whole contiguous range with a single
++ * ocfs2_add_inode_data() call, which inserts at most one extent record, and
++ * it does not split an extent here (unwritten extents are converted when the
++ * io is done).
++ */
++int ocfs2_lock_allocators_dio(struct inode *inode,
++			      struct ocfs2_extent_tree *et,
++			      u32 clusters_to_add,
++			      struct ocfs2_alloc_context **data_ac,
++			      struct ocfs2_alloc_context **meta_ac)
++{
++	return __ocfs2_lock_allocators(inode, et, clusters_to_add,
++				       clusters_to_add ? 1 : 0,
++				       data_ac, meta_ac);
++}
++
++/*
+  * Read the inode specified by blkno to get suballoc_slot and
+  * suballoc_bit.
+  */
+--- a/fs/ocfs2/suballoc.h~ocfs2-refactor-ocfs2_lock_allocators-and-add-a-dio-variant
++++ a/fs/ocfs2/suballoc.h
+@@ -203,6 +203,11 @@ int ocfs2_lock_allocators(struct inode *
+ 			  u32 clusters_to_add, u32 extents_to_split,
+ 			  struct ocfs2_alloc_context **data_ac,
+ 			  struct ocfs2_alloc_context **meta_ac);
++int ocfs2_lock_allocators_dio(struct inode *inode,
++			      struct ocfs2_extent_tree *et,
++			      u32 clusters_to_add,
++			      struct ocfs2_alloc_context **data_ac,
++			      struct ocfs2_alloc_context **meta_ac);
  
- int ocfs2_get_clusters(struct inode *inode, u32 v_cluster, u32 *p_cluster,
- 		       u32 *num_clusters, unsigned int *extent_flags);
-+int ocfs2_get_clusters_uncached(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags);
- int ocfs2_extent_map_get_blocks(struct inode *inode, u64 v_blkno, u64 *p_blkno,
- 				u64 *ret_count, unsigned int *extent_flags);
+ int ocfs2_test_inode_bit(struct ocfs2_super *osb, u64 blkno, int *res);
  
 _
 
