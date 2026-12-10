@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946225;
-	b=ltjtbJliRoS/9q7xuRhzbu9zu1GHtD61GNZpHpZKJbxkfhFJMMpQIusbyyBQM6HlnRvZ
-	 nOOVaxH3akddMQOMpRXBWYaFNeYPUAHv3G1ATWqyEeHGMtqrmQHXnEzNf/7ynOkTLUXnz
-	 vNVa4qKCNnIAAN51iKI3Vn6HfaeU6KmDHRQFGH4YfMg45xKd3tNOmY3ZoAbDDwjeQfHgj
-	 NDWUYRARo856yMNYTL3SkyLCCVQsAMrwF2ajwwrVgZbGBASCP+P4nypsKGQ4XxmKUp/KF
-	 T6HH1ugFq06MZwbb4bMoOBZnPgPQdw32OkvHy3pGWohz9N/7oAorb/sWti7pufaaldw==
+	t=1796946226;
+	b=wbP8026oNTx6ekars9NGWwLYO1qrsBE3FBd75M0Q9ri2UydkhvCh+t22BCT6k5qLLxkK
+	 hsxsBfjjSzbsYq3xvfN8fE2RHDI4zinW+E3JATPJ3rnui7fGJpvMYYTfr6LzlEzsaVku8
+	 C2gg/YGtlkFAS+hkRTi7WaaddUfGqFvPc4gWhqjF8eZkPFx0+AOIig5OfVCLUpVKOAapK
+	 Qir/vIlgYiv1cRdgvPJ5qkJmFJX7Cnm+ifEZOTW6C548CqXnBwbKDb1ZQolhoJGanKZ1Q
+	 x1GaMs4xGsy0JRTh7xDYidbZ5a50gqGKggdE0MFtNEr1t9nlLabmuX0ycSXsGYxyLEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946226;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=n9Kx8/tv/NMJkmf5XU2Y1fT0bin/9hG1A4+MQ1fAWz4=;
-	b=FT0J4yksQ+P/toSguoshI/6p53GT3bJQ/eW+ygkAksVw+qEeOLj/m+dYFLgEINHOUDTO
-	 MJeIyvnHzI6NdS9GMBXeVT+Z5Za/rffroJFYJBkYvGnG/Nf8MhHhN4wtupqLbidu4h695
-	 JcbeptMD3QLA99lGoAYBRCmTuMqGmcdu58kHhmbXAiVheOSjKorD1PZg4ObOXV60zbpQg
-	 U3DY+RmAS0vdyXvw+utoTDAGegFiDLv5TKNRXRudX/O9O0rZb//1m5QamsdvNpLvwOM1B
-	 VRemPate+pie1giaEmKNLRobFd6p2OFhB6dlwu4QHEA3ptTBHEHQjVuk/ECGG71E0rA==
+	bh=BqPXWkwdLvM1iyqHSVx1i1hr8T3RokQfZ2iJmXy5CwM=;
+	b=k7OTSsjQfMHYXkrhuFM6p10eO6ItZPaHPJ6MBi/0wSgKFjuuEoLqY0tSd/spDKlkh5q6
+	 iOLnMglZY1c0rLo7zCpIvpTranzU0tmywehP7qsQ5SxBlLgyBweYAU4kDeBAFw9dwME7V
+	 6BU/qS9czApD6k1+47DMqRFCguKu1mzHzulyHpkLD2upUImxiZykx82XwJQ2win1cnNGN
+	 vP57GtFp1oMRnB4FIuYlSXQGbzH/YEu8L5oF07RRBWg7V5p6hTzC7mhXgJWx2IiysywCc
+	 2wX67F6AdUxX3uSeM1uo3tGE+OwTzfNP8aAB4ZOwCm9RDKitKKY25SxMoXqEpNASogg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mYhqlAvP;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Syu6U6BH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79245606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0418606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mYhqlAvP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AA551F0092B;
-	Thu, 10 Dec 2026 23:43:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Syu6U6BH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60F1A1F0092B;
+	Thu, 10 Dec 2026 23:43:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946225;
-	bh=n9Kx8/tv/NMJkmf5XU2Y1fT0bin/9hG1A4+MQ1fAWz4=;
+	d=linux-foundation.org; s=korg; t=1796946226;
+	bh=BqPXWkwdLvM1iyqHSVx1i1hr8T3RokQfZ2iJmXy5CwM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=mYhqlAvPi2gunO4ei0VN99yG9Y2IgZAAX/u9UJ0OnomrHQs9+ikXthz8T2uh58lPX
-	 ll3MR77vXG+Xm9UstwgCjc4AV8/cmSexHTfpQDgmIgAmR/2rUv/k5YicHPKGUezax9
-	 WgJBErMMpqpCDoBHsrZ2izWqrIXwrZ+4HKdH1bHc=
-Date: Thu, 10 Dec 2026 15:43:44 -0800
-To: mm-commits@vger.kernel.org,youngjun.park@lge.com,willy@infradead.org,
-	vbabka@kernel.org,shikemeng@huaweicloud.com,senozhatsky@chromium.org,
-	pfalcato@suse.de,nphamcs@gmail.com,minchan@kernel.org,ljs@kernel.org,
-	liam@infradead.org,kasong@tencent.com,jannh@google.com,jack@suse.cz,
-	dev.jain@arm.com,chrisl@kernel.org,baoquan.he@linux.dev,baohua@kernel.org,
-	shivankg@amd.com,akpm@linux-foundation.org
+	b=Syu6U6BHdhfy4J5mQe4jDAaZbR4p0LJT/0VbliX2PAVkY00dRyQa9+MAOg8QVYfrz
+	 bKJF0IBI8d1IGMQuCgijM4SO4J1E/qGzk4OxxdCu1E5+7jUI7o4yHLyxatrNuRhiKI
+	 InDEupC9p9bx1nfxCFGrI55vw2tDsPNJd3899F3k=
+Date: Thu, 10 Dec 2026 15:43:45 -0800
+To: mm-commits@vger.kernel.org,yury.norov@gmail.com,tamird@kernel.org,
+	kees@kernel.org,david@davidgow.net,desobei@outlook.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117-unused-sym-mm-v2-5-2f845e94dd50@amd.com>
-References: <20261117-unused-sym-mm-v2-5-2f845e94dd50@amd.com>
-Subject: [merged mm-nonmm-stable] mm-nommu-remove-unused-heap_stack_gap.patch removed from -mm tree
-Message-Id: <20261210234345.3AA551F0092B@smtp.kernel.org>
+In-Reply-To: <PH7PR19MB66581508E6F6733E0C36EF92AF792@PH7PR19MB6658.namprd19.prod.outlook.com>
+References: <PH7PR19MB66581508E6F6733E0C36EF92AF792@PH7PR19MB6658.namprd19.prod.outlook.com>
+Subject: [merged mm-nonmm-stable] lib-prime_numbers-dont-sleep-under-rcu_read_lock-in-with_primes.patch removed from -mm tree
+Message-Id: <20261210234346.60F1A1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,58 +56,94 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: nommu: remove unused heap_stack_gap
+     Subject: lib/prime_numbers: don't sleep under rcu_read_lock() in with_primes()
 has been removed from the -mm tree.  Its filename was
-     mm-nommu-remove-unused-heap_stack_gap.patch
+     lib-prime_numbers-dont-sleep-under-rcu_read_lock-in-with_primes.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Shivank Garg <shivankg@amd.com>
-Subject: mm: nommu: remove unused heap_stack_gap
-Date: Tue, 17 Nov 2026 07:16:52 +0000
+From: Ilyas N <desobei@outlook.com>
+Subject: lib/prime_numbers: don't sleep under rcu_read_lock() in with_primes()
+Date: Thu, 19 Nov 2026 17:42:36 -0500
 
-heap_stack_gap has been unused since at least the start of git history,
-commit 1da177e4c3f4 ("Linux-2.6.12-rc2").
+The KUnit suite exit hook dumps the primes cache through with_primes(),
+which calls its callback inside an RCU read-side critical section.  The
+callback, dump_primes(), logs with kunit_info().  With
+CONFIG_KUNIT_DEBUGFS=y that also appends to the suite log, which allocates
+with GFP_KERNEL and may sleep.  With CONFIG_PREEMPT_RCU=y and
+CONFIG_DEBUG_ATOMIC_SLEEP=y, every run of the suite reports:
 
-Link: https://patch.msgid.link/20261117-unused-sym-mm-v2-5-2f845e94dd50@amd.com
-Link: https://lore.kernel.org/linux-mm/20140430083620.GA4711@dhcp22.suse.cz/
-Signed-off-by: Shivank Garg <shivankg@amd.com>
+  BUG: sleeping function called from invalid context at ./include/linux/sched/mm.h:322
+  in_atomic(): 0, irqs_disabled(): 0, non_block: 0, pid: 1, name: swapper/0
+  preempt_count: 0, expected: 0
+  RCU nest depth: 1, expected: 0
+  Call Trace:
+  __might_resched
+  __kmalloc_cache_noprof
+  string_stream_vadd
+  kunit_log_append
+  dump_primes
+  with_primes
+  kunit_run_tests
+
+All updates of the primes pointer are serialized by the mutex in
+prime_numbers.c.  Hold that mutex in with_primes() instead of the RCU read
+lock.  The pointer stays valid for the callback, and the callback is
+allowed to sleep.  with_primes() is only built for the KUnit test, and the
+suite exit hook is its only caller.
+
+Allocating with GFP_KERNEL under the mutex adds no new constraint on the
+callers of the library.  The only other place that takes the mutex outside
+of module exit is expand_to_next_prime(), which does a GFP_KERNEL
+allocation right before taking it.
+
+Found by running the KUnit suites on next-20261117 with KASAN, lockdep and
+CONFIG_DEBUG_ATOMIC_SLEEP enabled.  The problem was found and the patch
+was written with the help of an AI coding assistant (Claude Opus 5.5 and
+Claude Fable 5.2).  Tested in x86_64 QEMU/KVM guests with 1 and 8 vCPUs,
+running only this suite.  The splat shows up on every boot before the
+patch and is gone with it, lockdep stays quiet, and the dump is still
+printed and still lands in the debugfs log of the suite.
+
+Link: https://patch.msgid.link/PH7PR19MB66581508E6F6733E0C36EF92AF792@PH7PR19MB6658.namprd19.prod.outlook.com
+Fixes: 313b38a6ecb4 ("lib/prime_numbers: convert self-test to KUnit")
+Signed-off-by: Ilyas N <desobei@outlook.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Dev Jain <dev.jain@arm.com>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Minchan Kim <minchan@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Tamir Duberstein <tamird@kernel.org>
+Cc: Yury Norov <yury.norov@gmail.com>
+Cc: Kees Cook <kees@kernel.org>
+Cc: David Gow <david@davidgow.net>
 
- mm/nommu.c |    1 -
- 1 file changed, 1 deletion(-)
+ lib/math/prime_numbers.c |   11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
---- a/mm/nommu.c~mm-nommu-remove-unused-heap_stack_gap
-+++ a/mm/nommu.c
-@@ -43,7 +43,6 @@
- #include "internal.h"
+--- a/lib/math/prime_numbers.c~lib-prime_numbers-dont-sleep-under-rcu_read_lock-in-with_primes
++++ a/lib/math/prime_numbers.c
+@@ -59,14 +59,15 @@ static const struct primes __rcu *primes
  
- unsigned long highest_memmap_pfn;
--int heap_stack_gap = 0;
- 
- atomic_long_t mmap_pages_allocated;
+ #if IS_ENABLED(CONFIG_PRIME_NUMBERS_KUNIT_TEST)
+ /*
+- * Calls the callback under RCU lock. The callback must not retain
+- * the primes pointer.
++ * Calls the callback with the lock held, so that the primes cannot be
++ * replaced under it and the callback is allowed to sleep. The callback
++ * must not retain the primes pointer.
+  */
+ void with_primes(void *ctx, primes_fn fn)
+ {
+-	rcu_read_lock();
+-	fn(ctx, rcu_dereference(primes));
+-	rcu_read_unlock();
++	mutex_lock(&lock);
++	fn(ctx, rcu_dereference_protected(primes, lockdep_is_held(&lock)));
++	mutex_unlock(&lock);
+ }
+ EXPORT_SYMBOL(with_primes);
  
 _
 
-Patches currently in -mm which might be from shivankg@amd.com are
+Patches currently in -mm which might be from desobei@outlook.com are
 
 
