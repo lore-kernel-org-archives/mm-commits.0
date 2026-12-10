@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946220;
-	b=tuF1a1yXN/s2hbiwItOLaIxNz6oYlD3xUgkoJa8bmapTOZ1iJY02zQWpoAcUdxDrmEBj
-	 ncqbUVbTjiF7OxAw5TMTwNLOtpej2mnmj7fis8pOSghIUSwHMSf6Uev+nBCSozuGvJbMT
-	 edIsYMz97fv/RNJEh0i/m1SixbYPs2lpmyy0I2x8HlxuNXs3O8xPZsMWurlIabjPZ3qhj
-	 2Re7/NIiPSCt582mKYotrK4nGBsH9FOdyWAegZ+oGs2tSy2UJLlM1OZPOq2eKCHuxG0Fd
-	 zFnmJUJCbrq1i4n7VAGOn8ZjhWEE0dcG/QXthOh6c50N6dSrYhev5lHeolNNNT+xMLQ==
+	t=1796946222;
+	b=H/06CVV1rVXRA+0ai8DPRyNXfUcDadQpA7fYqoie6xwGPbzPvY7dCbxxPe5PrpFqwkf4
+	 RCLwLJUwZJ4ERjLifLz7vyQDti63gviJBinkeeBC0kNx3cxyAIfDhjt1J4zyhWqBj+eSZ
+	 M4io0wAMZRgEJPl6xvanqaJNXuVwxWxSwxZvkvSbNud62A7eTs6WuabdU1AHi1j2Uje7c
+	 MkvO4nX/cocNwLLvpMDb1Ir539HRFSP2yP1dQbbzRzWwWuE4ZFm+Gvg7Dx+BPuY3+J9JC
+	 zC1BDqEygxTdk+TE6oSy4s6yuF8imG2ED2McZnSRgieu444uny3ZrXILVFjjfWt4brQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946222;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=kAuKpd08ygd+frOO9v3iH2Ys0M0I/z9hKIv0eX9HUFs=;
-	b=sQq9JMgmbL0K9HqeX9EcfUbc6aZgevBJo3FvQd7CqG2o90cMFZmD3FqdmeYXCRi9eS1+
-	 1SacQzt+21FZfhLBFwap3bj907Ra3s9bLmZJJm2X1pjT1LZbuxmeAQrlFmQDGSDDQF7ln
-	 S4TRNPcv8XWJ+/BlsFFzTiDktDTRTDitQ3rJdWA8hAmrS5glxO56JrWv6bUTxeCI+CYjT
-	 QuEH2MdcHBqVjxgh6t+R7Tzt/TpI1MoHzyagEAuiQGrKdEXEc/vpYGvjWExEzkdfc0Pm4
-	 GGp1BZb0/GivwOV6pNUq+nNMphESPxlHxdPno7xCDRqy15ojA2nDwngMMNqKD8lATRQ==
+	bh=6HkkbcdGdOPULBD7YG7fnjRnkGxS529cnFD2FZ5aEKg=;
+	b=m2/8Vb/DM9o3UdB2ufttncSGJpyS0WXwMcSioZTHm1FYIkimoSddlwUYFARs4E5bJb6i
+	 sqhhogbka4lBGiw0LJofHfil4H8stDsVV36AcUFiJx/8CJsSPLvwgPhqN4maar1NpiuLO
+	 QtbNV9mdZGGmMe9oTEkBsoU2E7J8YmO/pioUl8EwfMbs/KX4KnjgFF4FKNOCT4HxyEO1M
+	 v5P+LBLWL9oQBcHQhl6V6zdPOclsFXQc0UP2JKIB4mZ1j2cuIWXvBgqIkLqpHmtTQ5AyC
+	 RgdQDQzZXrEMzuvnthDnaCXrE6/vPg4GXv9mCUUFLqLeUUT2FLCKf9K6YD08FjETJ9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aYJhQovF;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zceOpdw9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1634606A325
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECF92606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aYJhQovF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBEC1F0092B;
-	Thu, 10 Dec 2026 23:43:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zceOpdw9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C5F1F00936;
+	Thu, 10 Dec 2026 23:43:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946220;
-	bh=kAuKpd08ygd+frOO9v3iH2Ys0M0I/z9hKIv0eX9HUFs=;
+	d=linux-foundation.org; s=korg; t=1796946221;
+	bh=6HkkbcdGdOPULBD7YG7fnjRnkGxS529cnFD2FZ5aEKg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=aYJhQovFEim1Rb0/CyBbO05XQEFo0S1mldFCJOlG/uhkUacEgv4I/em8DCxtUGC3E
-	 vPfJ3yk36H2c2bUU2HqsnbJgAEOYKtBOK8e8nwL7fEVz3jxFq7NKopFtKXzsxYOypQ
-	 Zq8ShkH4vRAcGQbHWcPLyEgtZXq06qOznWXXbyv4=
-Date: Thu, 10 Dec 2026 15:43:40 -0800
+	b=zceOpdw9MO0IMHTOoAo4a66P4zwB0lQ9RPalUJ8HoLs67Izf1+9/GJIjANMbT/8Ps
+	 7Aqgd1RznzkBaZSh6x5YTmnJktYOEFUlM4RJz3diQkpXLPvOEpp5eguDtDBHiFu6XQ
+	 Mvh4n7L1zv1D/WBKGgrUbd7bHVnUxyUg0gVFvntQ=
+Date: Thu, 10 Dec 2026 15:43:41 -0800
 To: mm-commits@vger.kernel.org,youngjun.park@lge.com,willy@infradead.org,
 	vbabka@kernel.org,shikemeng@huaweicloud.com,senozhatsky@chromium.org,
 	pfalcato@suse.de,nphamcs@gmail.com,minchan@kernel.org,ljs@kernel.org,
@@ -44,10 +44,10 @@ To: mm-commits@vger.kernel.org,youngjun.park@lge.com,willy@infradead.org,
 	dev.jain@arm.com,chrisl@kernel.org,baoquan.he@linux.dev,baohua@kernel.org,
 	shivankg@amd.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261117-unused-sym-mm-v2-1-2f845e94dd50@amd.com>
-References: <20261117-unused-sym-mm-v2-1-2f845e94dd50@amd.com>
-Subject: [merged mm-nonmm-stable] mm-remove-unused-helpers-from-pagemaph.patch removed from -mm tree
-Message-Id: <20261210234340.8EBEC1F0092B@smtp.kernel.org>
+In-Reply-To: <20261117-unused-sym-mm-v2-2-2f845e94dd50@amd.com>
+References: <20261117-unused-sym-mm-v2-2-2f845e94dd50@amd.com>
+Subject: [merged mm-nonmm-stable] mm-swapops-remove-unused-make_guard_swp_entry.patch removed from -mm tree
+Message-Id: <20261210234341.B6C5F1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,36 +59,23 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: remove unused helpers from pagemap.h
+     Subject: mm/swapops: remove unused make_guard_swp_entry()
 has been removed from the -mm tree.  Its filename was
-     mm-remove-unused-helpers-from-pagemaph.patch
+     mm-swapops-remove-unused-make_guard_swp_entry.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Shivank Garg <shivankg@amd.com>
-Subject: mm: remove unused helpers from pagemap.h
-Date: Tue, 17 Nov 2026 07:16:48 +0000
+Subject: mm/swapops: remove unused make_guard_swp_entry()
+Date: Tue, 17 Nov 2026 07:16:49 +0000
 
-Patch series "mm: remove unused functions", v2.
+make_guard_swp_entry() was added in 7c53dfbdb024 ("mm: add
+PTE_MARKER_GUARD PTE marker"), has never had a caller, and none has
+been posted in 2 years.
 
-This series removes five functions and one variable in mm that have no
-users left anywhere in the tree. I found them with the kunused scripts
-[1], which I wrote with LLM's help. The v1 cover letter [2] has more
-details on the scripts and how LLM was used.
-
-
-This patch (of 5):
-
-invalidate_remote_inode() lost its last user in commit d73065e60dcc
-("afs: Use alternative invalidation to using launder_folio").
-mapping_clear_release_always() has no callers.
-
-Link: https://lore.kernel.org/20261117-unused-sym-mm-v2-0-2f845e94dd50@amd.com
-Link: https://patch.msgid.link/20261117-unused-sym-mm-v2-1-2f845e94dd50@amd.com
-Link: https://github.com/AMDESE/linux-mm/tree/shivank/kunused [1]
-Link: https://lore.kernel.org/r/20261026-unused-sym-v1-0-82ca2dceabe1@amd.com [2]
+Link: https://patch.msgid.link/20261117-unused-sym-mm-v2-2-2f845e94dd50@amd.com
 Signed-off-by: Shivank Garg <shivankg@amd.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Barry Song <baohua@kernel.org>
@@ -109,36 +96,23 @@ Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Jann Horn <jannh@google.com>
 Cc: Pedro Falcato <pfalcato@suse.de>
 
- include/linux/pagemap.h |   11 -----------
- 1 file changed, 11 deletions(-)
+ include/linux/swapops.h |    5 -----
+ 1 file changed, 5 deletions(-)
 
---- a/include/linux/pagemap.h~mm-remove-unused-helpers-from-pagemaph
-+++ a/include/linux/pagemap.h
-@@ -20,12 +20,6 @@ struct folio_batch;
- unsigned long invalidate_mapping_pages(struct address_space *mapping,
- 					pgoff_t start, pgoff_t end);
- 
--static inline void invalidate_remote_inode(struct inode *inode)
--{
--	if (S_ISREG(inode->i_mode) || S_ISDIR(inode->i_mode) ||
--	    S_ISLNK(inode->i_mode))
--		invalidate_mapping_pages(inode->i_mapping, 0, -1);
--}
- int invalidate_inode_pages2(struct address_space *mapping);
- int invalidate_inode_pages2_range(struct address_space *mapping,
- 		pgoff_t start, pgoff_t end);
-@@ -298,11 +292,6 @@ static inline void mapping_set_release_a
- 	set_bit(AS_RELEASE_ALWAYS, &mapping->flags);
+--- a/include/linux/swapops.h~mm-swapops-remove-unused-make_guard_swp_entry
++++ a/include/linux/swapops.h
+@@ -306,11 +306,6 @@ static inline swp_entry_t make_poisoned_
+ 	return make_pte_marker_entry(PTE_MARKER_POISONED);
  }
  
--static inline void mapping_clear_release_always(struct address_space *mapping)
+-static inline swp_entry_t make_guard_swp_entry(void)
 -{
--	clear_bit(AS_RELEASE_ALWAYS, &mapping->flags);
+-	return make_pte_marker_entry(PTE_MARKER_GUARD);
 -}
 -
- static inline bool mapping_stable_writes(const struct address_space *mapping)
- {
- 	return test_bit(AS_STABLE_WRITES, &mapping->flags);
+ struct page_vma_mapped_walk;
+ 
+ #ifdef CONFIG_ARCH_HAS_PMD_SOFTLEAVES
 _
 
 Patches currently in -mm which might be from shivankg@amd.com are
