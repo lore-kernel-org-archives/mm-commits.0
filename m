@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931624;
-	b=gecemrLbQ7Mzvd5ladr1VMflLsDo2KQJzNNVfUwuZ3QJWnynFU8/k30SLJ/XpsmBOMqW
-	 uMCis6QseC7pRccjweUAeA96wt+tsf7Jir6bj61MrIE0cVzUJ8AiHEJzzt7S8n5fGYUCZ
-	 G4CFqov67+sSwSUG8YKa/wO+vogXrGYZRqOHC1AGJMAaKGeyFd0+iy4+eQY8ypw189GNQ
-	 76Y5SoIFiSM+i83iTuMM99z2s9QK73o4IyyFEvbEksnFHJVTn74B5jDXxxmdTkMSoem54
-	 PfhBYrrFaExzr9AdZaYtbzIrPW6GP8z9+a6lFWaxslBHoTpUnGs88sHqQLreXTo9+Gw==
+	t=1796931886;
+	b=zLH+Kv83arWrSFdU74gxAhNHpjcr+voA64S92rhL0EAF2NlwohuNhvt6mMUXaMW60q+M
+	 FlxnUn0u4jlD9d3CpvWAcms/Df6ZtuzKTbRk7lXZL97kZMqceVe0JAR7N/yKX0HE29KUN
+	 MKyLuLRe3P3nyDOk20eLAd5mIWnd9e/4RAtRcFbOEqhkKPHCLY5qZ+fqVcqEMvAPYbtW/
+	 q8FOlRisLjjoLOKA2S+RswWFFiC9LU4K2cxvCGuyaz3wh3dZv5HODP9qb5jaFd3b4WZsl
+	 H2fqcB49e9QA+RQ5mSwgZ7g9Bi3kLlN8G7z6iQYqD+2JpiRGNDufhI8GU4lZbJJ5LsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931886;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=+XpkRD776DZ2nekEmcRuTYi2Jz5+zmzzcfNajgksD6Y=;
-	b=vdIeOqEZMMXMQA+1Kk+GOC4QQ01OmRt4UuUnRNFY40O2w576t7MZ0bcLt8v1vOMS2u+C
-	 G5Ymy8x34hga07TaL3uEW5XkN3ckTm9AVKKYNm+ERX75xMWo51B1Jkz0ebsFBxpWkNGfO
-	 K2ldAslccbsVJCrZAuXVVtDPVXUmJguvzPqpfg1SfXVz3gGz80viPOtvK2OujO8ykgmmT
-	 xHHyyimxQUWIH/bPyJxhs7CArXQ7nax0HKAyERP6WxipfX2Oq3VECw8IUgsGojdsev3qp
-	 K3qey8XlrfFDWxYVVmayNM/e3y8NNMf8fG4Jj2vNZ8oNEWBiQlfMCekpiuyc9cAVdSg==
+	bh=Ik4PbY5NFHikHLn641iHafQxxzHl5aZmzYcz1R+DgHE=;
+	b=cvukX+JKg/VEctWzlgFSf/iJTLmDvkCIFFQJCecROWEgaqx0pr9RLUAwfMUdGZbcLQU0
+	 yvc3fMGDlSonQV+2wm7XoQQ0ugHtcF9hWw+4NqLNRCi2VLfo+cguzE49asFQ2zSiMGujb
+	 0al2n5AFCLFgHymTFpibFdCqOFHx2mu4RrdDkkSHK2Hw2nqDvFZ1aaNr3a2ctRvoYGmTM
+	 zHp/i9qHUQzDuumGjBiQplsbsE8YDAud2qZPJZA0UcqnX4bq1tALeYPnZ7DHaaAeXs4GP
+	 2doTL1Hw2l0zp/uHMcIl+UVnxFwcAW2Mt5QXOSlMiA90l67cjc+sfVHFTgfboSgN3+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eVrtCLIh;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="VOsVnN0/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4957606A32F;
-	Thu, 10 Dec 2026 19:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB87D606A31A;
+	Thu, 10 Dec 2026 19:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eVrtCLIh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FB561F00936;
-	Thu, 10 Dec 2026 19:40:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VOsVnN0/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E521F00936;
+	Thu, 10 Dec 2026 19:44:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796931624;
-	bh=+XpkRD776DZ2nekEmcRuTYi2Jz5+zmzzcfNajgksD6Y=;
+	d=linux-foundation.org; s=korg; t=1796931886;
+	bh=Ik4PbY5NFHikHLn641iHafQxxzHl5aZmzYcz1R+DgHE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=eVrtCLIh2EuJD244dRJjWZZ70ilOAN+ykMcjbSiP+dyIMonT6Fqaqmo9Dnh9hj4hb
-	 8FQ7kc6tN+KhI+lAvwhT6ELOyXdAvJT3QWM862z+8t1xfw48Iqjpru86wyMbqMDAqn
-	 QQ6w0K+u3gArkwrGrLwZLAIyn31oVcMKz9CC+9KQ=
-Date: Thu, 10 Dec 2026 11:40:23 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,shakeel.butt@linux.dev,
-	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
-	hannes@cmpxchg.org,zhuhui@kylinos.cn,akpm@linux-foundation.org
+	b=VOsVnN0/x5fRpKu8cWJOk6uoNica3/DAAxDwlkipa4nMrw6wPfDUWjzJE31bSo7E0
+	 BX0FCCF7kCw7d/NbQOoUik82itWCDx3uPq/rf8YBsCIBdpKqUk5SaMRAvIED71QIKc
+	 lkGNviqbUtrV34PwuXXeUWLp2wUyTc/0bSjkPpEo=
+Date: Thu, 10 Dec 2026 11:44:45 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	joseph.qi@linux.alibaba.com,jiashengjiangcool@gmail.com,heming.zhao@suse.com,
+	mar@talkjune.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261210083855.482119-1-hui.zhu@linux.dev>
-References: <20261210083855.482119-1-hui.zhu@linux.dev>
-Subject: + revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch added to mm-unstable branch
-Message-Id: <20261210194024.5FB561F00936@smtp.kernel.org>
+In-Reply-To: <R6eWgzA9YeOO7e42o6uuK4vt8ZGMaORd5K7H@talkjune.com>
+References: <R6eWgzA9YeOO7e42o6uuK4vt8ZGMaORd5K7H@talkjune.com>
+Subject: + ocfs2-validate-the-extent-list-of-a-refcount-tree-root.patch added to mm-nonmm-unstable branch
+Message-Id: <20261210194446.49E521F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,14 +56,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
-has been added to the -mm mm-unstable branch.  Its filename is
-     revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch
+     Subject: ocfs2: validate the extent list of a refcount tree root
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     ocfs2-validate-the-extent-list-of-a-refcount-tree-root.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-validate-the-extent-list-of-a-refcount-tree-root.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -79,105 +79,175 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Hui Zhu <zhuhui@kylinos.cn>
-Subject: Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
-Date: Thu, 10 Dec 2026 16:38:55 +0800
+From: Mar Dominguez <mar@talkjune.com>
+Subject: ocfs2: validate the extent list of a refcount tree root
+Date: Thu, 10 Dec 2026 07:01:11 +0000
 
-This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+ocfs2_validate_refcount_block() checks rf_records of a refcount leaf but
+skips a tree root (OCFS2_REFCOUNT_TREE_FL), on the grounds that its
+rf_list is checked by ocfs2_validate_extent_block().  It is not: that
+validator only runs on the extent blocks below the root, so l_count and
+l_next_free_rec of the root list are used as read from disk.
 
-The dying-memcg stat redirection relies on a synchronization contract: an
-updater that observes !CSS_DYING must land its per-cpu increment before
-reparent_state_local() moves the local stats to the parent.  The original
-code held rcu_read_lock() across the check and the update, and the css
-kill path keeps at least two RCU grace periods between setting CSS_DYING
-and reparenting (percpu_ref_kill_and_confirm() + queue_rcu_work()), which
-drains any in-flight updater.
+ocfs2_get_refcount_rec() walks rf_list.l_recs[] down from l_next_free_rec
+- 1 and __ocfs2_find_path() walks it up to l_next_free_rec, so a
+copy-on-write write or a reflink on a refcount tree whose root says
+l_next_free_rec = 0xffff indexes up to 1 MiB past the 4 KiB block, and an
+oversized l_count lets the extent tree code insert records past it.  With
+l_next_free_rec = 0, rec stays NULL in ocfs2_get_refcount_rec() and is
+dereferenced.
 
-The reverted commit dropped the RCU lock from the fast path and only
-disabled preemption later, at get_cpu() inside __mod_memcg_state().  On
-PREEMPT_RCU the updater can be preempted between the CSS_DYING check and
-the update; the context switch reports a quiescent state, the grace period
-completes, and reparenting runs before the increment lands.  The delta is
-then stranded in the dying child and lost permanently.  This affects local
-stats only (cgroup v1 memory.stat, lruvec state_local/ shadow), typically
-via workingset_refault(); v2 hierarchical stats uploaded through the rstat
-tree are unaffected.  CONFIG_PREEMPT_NONE/VOLUNTARY are unaffected as
-there is no schedule point in the window.
+ocfs2_get_refcount_rec() also passes the leaf a root record points to
+straight to ocfs2_find_refcount_rec_in_rl().  If that leaf has
+OCFS2_REFCOUNT_TREE_FL set, the rl_count/rl_used checks added by commit
+4ca62df6bc07 ("ocfs2: validate rl_used against rl_count in refcount block
+validator") are skipped for it, and rl_used is used unchecked.
 
-An alternative fix was attempted: move get_cpu()/put_cpu() into the helper
-and preempt_disable() before the CSS_DYING check, so no quiescent state
-can be reported between check and update.  This closes the race but
-regresses the fast path.
+Check l_count, l_next_free_rec and l_tree_depth of a tree root when the
+block is read.  l_count is set from ocfs2_extent_recs_per_rb() when the
+root is created and never changes.  A root never has zero records on disk:
+ocfs2_remove_refcount_extent() turns it back into a leaf in the same
+transaction that removes its last record.  l_tree_depth must be below
+OCFS2_MAX_PATH_DEPTH, the size of an ocfs2_path: ocfs2_new_path() enforces
+that with a BUG_ON(), ahead of the ocfs2_error() check in
+__ocfs2_find_path().  In ocfs2_get_refcount_rec(), also fail if rec is
+NULL (which an empty leaf extent block of a deeper tree can still cause,
+without rejecting valid lookups below the leftmost leaf's e_cpos), and if
+the leaf is itself a tree block.
 
-Testing was done in QEMU (x86_64, 10 vCPU, 8G, KVM) with PREEMPT_DYNAMIC +
-PREEMPT_RCU, CONFIG_MEMCG_V1=y, classic LRU (lru_gen=0) and preempt=full. 
-Correctness used a deterministic A/B race test: a debug patch widens the
-check->update window of workingset_refault() updates and counts increments
-that land after reparenting (debugfs "stranded").  The optimized kernel
-stranded 50/50 rounds (positive control); the preempt_disable fix stranded
-0/50, confirming it fixes the race.  Performance used an anon churn
-benchmark (madvise(MADV_DONTNEED) + refault loop in a memcg, pages/s
-median of 7 runs), with an A/B/A boot order to cancel drift.  The fix
-measured ~1.2% slower than the optimized kernel and ~0.5% slower than this
-revert (1172714 vs 1178173 pages/s).
+Jiasheng Jiang posted a NULL-deref check in ocfs2_get_refcount_rec() in
+January [1] without a reproducer; the images below are one.  Andrew
+pointed at the root list gap in Sashiko's review of the rl_used patch [2].
 
-The unconditional rcu_read_lock() restored here is only a nesting count
-under PREEMPT_RCU, so reverting fixes the race at lower cost than the
-preempt_disable fix and avoids its overhead.  Revert the optimization.
+Unpatched, on crafted images (x86_64 QEMU, clang 20 with KASAN and
+UBSAN_BOUNDS, so l_recs[] is checked against __counted_by(l_count)):
+- root l_next_free_rec = 0xffff, copy-on-write of a reflinked cluster:
+    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:1162:10
+    index 65534 is out of range for type 'struct ocfs2_extent_rec[]'
+- root l_next_free_rec = 0, same write:
+    KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+    RIP: 0010:ocfs2_get_refcount_rec+0xdc3/0x1270
+- a leaf with OCFS2_REFCOUNT_TREE_FL set, same write:
+    UBSAN: array-index-out-of-bounds in fs/ocfs2/refcounttree.c:943:10
+    index 2 is out of range for type 'struct ocfs2_refcount_rec[]'
+    kernel BUG at fs/ocfs2/refcounttree.c:3278!
 
-Link: https://patch.msgid.link/20261210083855.482119-1-hui.zhu@linux.dev
-Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+With this patch, the same images are rejected when the refcount block is
+read, the write fails with -EROFS, and nothing is reported.  So is a root
+with l_tree_depth = OCFS2_MAX_PATH_DEPTH.  An unmodified tree root with
+two leaf blocks still works, including emptying the leftmost leaf and then
+reflinking a cluster below the remaining leaf's e_cpos.
+
+Found and written with an LLM coding assistant.
+
+Link: https://patch.msgid.link/R6eWgzA9YeOO7e42o6uuK4vt8ZGMaORd5K7H@talkjune.com
+Link: https://lore.kernel.org/ocfs2-devel/20260118190523.42581-1-jiashengjiangcool@gmail.com/ [1]
+Link: https://lore.kernel.org/ocfs2-devel/20260710133355.7c0b0d781d148f1262138902@linux-foundation.org/ [2]
+Fixes: e73a819db9c2 ("ocfs2: Add support for incrementing refcount in the tree.")
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Muchun Song <muchun.song@linux.dev>
-Closes: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Jiasheng Jiang <jiashengjiangcool@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/memcontrol.c |   14 --------------
- 1 file changed, 14 deletions(-)
+ fs/ocfs2/refcounttree.c |   59 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 56 insertions(+), 3 deletions(-)
 
---- a/mm/memcontrol.c~revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying
-+++ a/mm/memcontrol.c
-@@ -915,17 +915,6 @@ static long memcg_state_val_in_pages(int
- static inline struct mem_cgroup *
- get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
- {
--	/*
--	 * Fast path: the caller holds a reference to @memcg, so reading
--	 * its CSS_DYING flag without the RCU lock is safe.  The RCU lock
--	 * is only needed to walk up to a non-dying ancestor, which
--	 * happens only while a memcg is actually being offlined.
--	 */
--	if (!memcg_is_dying(memcg)) {
--		*rcu_locked = false;
--		return memcg;
--	}
--
- 	rcu_read_lock();
- 	*rcu_locked = true;
+--- a/fs/ocfs2/refcounttree.c~ocfs2-validate-the-extent-list-of-a-refcount-tree-root
++++ a/fs/ocfs2/refcounttree.c
+@@ -147,10 +147,40 @@ static int ocfs2_validate_refcount_block
+ 	/*
+ 	 * rf_records (rl_count/rl_used/rl_recs[]) is only meaningful when
+ 	 * this block is not an interior tree block (OCFS2_REFCOUNT_TREE_FL);
+-	 * in that case the same union bytes hold an extent list (rf_list)
+-	 * instead, which is validated by ocfs2_validate_extent_block().
++	 * in that case the same union bytes hold the root extent list
++	 * (rf_list) instead.  ocfs2_validate_extent_block() only checks
++	 * the extent blocks below the root, so check rf_list here.
+ 	 */
+-	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
++	if (le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
++		if (le16_to_cpu(rb->rf_list.l_count) !=
++		    ocfs2_extent_recs_per_rb(sb)) {
++			rc = ocfs2_error(sb,
++					 "Refcount block #%llu has an invalid l_count of %u\n",
++					 (unsigned long long)bh->b_blocknr,
++					 le16_to_cpu(rb->rf_list.l_count));
++			goto out;
++		}
++
++		if (!rb->rf_list.l_next_free_rec ||
++		    le16_to_cpu(rb->rf_list.l_next_free_rec) >
++		    le16_to_cpu(rb->rf_list.l_count)) {
++			rc = ocfs2_error(sb,
++					 "Refcount block #%llu has an invalid l_next_free_rec of %u (l_count %u)\n",
++					 (unsigned long long)bh->b_blocknr,
++					 le16_to_cpu(rb->rf_list.l_next_free_rec),
++					 le16_to_cpu(rb->rf_list.l_count));
++			goto out;
++		}
++
++		if (le16_to_cpu(rb->rf_list.l_tree_depth) >=
++		    OCFS2_MAX_PATH_DEPTH) {
++			rc = ocfs2_error(sb,
++					 "Refcount block #%llu has an invalid l_tree_depth of %u\n",
++					 (unsigned long long)bh->b_blocknr,
++					 le16_to_cpu(rb->rf_list.l_tree_depth));
++			goto out;
++		}
++	} else {
+ 		if (le16_to_cpu(rb->rf_records.rl_count) !=
+ 		    ocfs2_refcount_recs_per_rb(sb)) {
+ 			rc = ocfs2_error(sb,
+@@ -1126,6 +1156,7 @@ static int ocfs2_get_refcount_rec(struct
+ 	struct super_block *sb = ocfs2_metadata_cache_get_super(ci);
+ 	struct ocfs2_refcount_block *rb =
+ 			(struct ocfs2_refcount_block *)ref_root_bh->b_data;
++	struct ocfs2_refcount_block *leaf_rb;
  
-@@ -937,9 +926,6 @@ get_non_dying_memcg_start(struct mem_cgr
+ 	if (!(le32_to_cpu(rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL)) {
+ 		ocfs2_find_refcount_rec_in_rl(ci, ref_root_bh, cpos, len,
+@@ -1167,6 +1198,13 @@ static int ocfs2_get_refcount_rec(struct
+ 		}
+ 	}
  
- static inline void get_non_dying_memcg_end(bool rcu_locked)
- {
--	if (!rcu_locked)
--		return;
--
- 	rcu_read_unlock();
- }
++	if (!rec) {
++		ret = ocfs2_error(sb,
++				  "refcount tree %llu has an empty extent list\n",
++				  (unsigned long long)ocfs2_metadata_cache_owner(ci));
++		goto out;
++	}
++
+ 	if (found) {
+ 		ret = ocfs2_get_refcount_cpos_end(ci, ref_root_bh,
+ 						  eb, el, i, &cpos_end);
+@@ -1186,6 +1224,21 @@ static int ocfs2_get_refcount_rec(struct
+ 		goto out;
+ 	}
  
++	/*
++	 * ocfs2_validate_refcount_block() only checks rf_records of
++	 * blocks without OCFS2_REFCOUNT_TREE_FL, so a leaf must not
++	 * carry it.
++	 */
++	leaf_rb = (struct ocfs2_refcount_block *)ref_leaf_bh->b_data;
++	if (le32_to_cpu(leaf_rb->rf_flags) & OCFS2_REFCOUNT_TREE_FL) {
++		ret = ocfs2_error(sb,
++				  "refcount tree %llu has a tree block %llu as a leaf\n",
++				  (unsigned long long)ocfs2_metadata_cache_owner(ci),
++				  (unsigned long long)ref_leaf_bh->b_blocknr);
++		brelse(ref_leaf_bh);
++		goto out;
++	}
++
+ 	ocfs2_find_refcount_rec_in_rl(ci, ref_leaf_bh, cpos, len,
+ 				      ret_rec, index);
+ 	*ret_bh = ref_leaf_bh;
 _
 
-Patches currently in -mm which might be from zhuhui@kylinos.cn are
+Patches currently in -mm which might be from mar@talkjune.com are
 
-mm-mglru-use-a-smaller-batch-in-fill-drain_evictable.patch
-mm-mglru-reset-the-mm-iteration-cursor-in-try_to_inc_max_seq_nowalk.patch
-mm-memcg-fix-zero-throttle-delay-on-32-bit-kernels.patch
-mm-memcg-fix-memoryhigh-throttle-lost-to-u64-overflow.patch
-revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch
+ocfs2-validate-the-extent-list-of-a-refcount-tree-root.patch
 
