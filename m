@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942386;
-	b=3R897Toy8+YIEvXr4lcpfX79ZGuomjsFpk9BYSIyXG3gq+bUJsVILQ7fSzvvVxcfjkuk
-	 F8okYgMsK7E7tEHOUVyT4fjh37Nxlax23A8EKzZZrHfzY5Nq9hVRVhXKiAvc3v1TqGJlR
-	 nwLm2AkOjvWEhGGvCXKb6WwrvJNf/vwuVAPttfYSYwXAWop7ryysYC57XLrT/MaQiWxCz
-	 Ot8G2WORvtRCKP6bZFOlsxq275ues4vJbTfgciUf2tAbfoBxOyvTSfji1oqAzN8ElY3oe
-	 nZrTRZG3M+AynbzBCVN/7wJ4yFv+p19cGeuswCWFACdU4PZudRrcDv3uRfzeEnzLLjw==
+	t=1796942392;
+	b=rU5n/8AmSRdEua8iBsp2zME5MwxCd1prTEFyI1rUDj3ZkH1oaFG2GGNYb/WC7f9+9Ukz
+	 dRh1ONalSug99QmuqucwExijicEHn/yLKX4rtJ4I3wW8xSur+/RmHsCeGiqoc73AmFlQy
+	 ieItnC6ADYNcYdSM3SnLhkyDhveDvtkrzk3BD+xOhcLybE9JVsc8EljfZgTVHrOQON0Oy
+	 9qB0qWcPofg6J+bjkxyUYyX/kDLAOaj5q3e5aDh58IOpglsMvmdTYHkV8Hud20v4qny/1
+	 N0GKGUUcc62JhzFgYzRiAcHpwHM1y74PycAEwT6fFAK+WL8JbIJAOTPurkG66gGNjcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942392;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=bKaG7/DXa/fZZjPdd3vepLw/dm+ckAsGt6VSMaptY08=;
-	b=N5KkVYhPclPgZxxFpBSVKdSur73atZ/C4KYfyCYCbzJp0O1/lJC9D33UwX0rRoac/FjW
-	 BBoCM5xxJcdoehpLhvvU1BmnG0uQlsHKOnafqwLWcL/7TT4L+guFhb7faJzK58NM3M5C8
-	 0OFt4E3Dp37qPKHC0TiUQeWyqYamQn0BzMFR4jAiF3kmiYhG53bC0JNvxHGiOUhXR4RPO
-	 alQWRXXMDJf1e6ArpT9NBQNvKqbXRBmmrGQVx785o9WnmTdWx/H6x/RJ8FTCWtoUbG63k
-	 tI4eWDaLJy2+fqJRRHLBkJhMKefL/GvuCYI/CN/aXQpwqCilGcUu6EfBJk1KYJgciXg==
+	bh=9nwmpInQ5gjYRyvW9Xa+d/ite11nPCwX3ICjwUIuvR4=;
+	b=d4oFD6tXFlGYLGyFzEeEE9Uz8GEwBc/u/fNvy5qLeXWJJEjOBr3AmqeM7E/lP0Y+k+gA
+	 rUJysXoNH3GxlBlKBazmbDSBQwoC37FWTr6eO/wB3r91In5fFUZth6X3FhfrkfvrrlJ13
+	 v7RvogkzFWt7MpqXgYw255RHYrJdO6duxlaY2Cl+vwj2Xrp0HbncfN/A2NnKEaaZmWVyW
+	 goQGbDla1XaflbWWz5nBvcTXyVOP7efb3A9QAsUbuOeyHnYftDEpLBTku/7xLtZj3M/6A
+	 UBUP1xnIITg7RZ5ovjW2yVSQ2YLeuUeEQny0RntTt9mHTIXthazs/aXtXDNVMS6yJvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kvT7cyve;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yJEFkbNs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0650606A330;
-	Thu, 10 Dec 2026 22:39:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8264606A325;
+	Thu, 10 Dec 2026 22:39:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kvT7cyve
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69A901F00A07;
-	Thu, 10 Dec 2026 22:39:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yJEFkbNs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54A721F0092B;
+	Thu, 10 Dec 2026 22:39:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942386;
-	bh=bKaG7/DXa/fZZjPdd3vepLw/dm+ckAsGt6VSMaptY08=;
+	d=linux-foundation.org; s=korg; t=1796942392;
+	bh=9nwmpInQ5gjYRyvW9Xa+d/ite11nPCwX3ICjwUIuvR4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=kvT7cyve+QkcAd7GIPfqFyGE/0t4Z7cca65Ybg79qVye4UoC2f67MlZgLmsewOWLW
-	 0oRApat4bIvnwujKJoLQrqZvfrU4av1ALAt+bCpK0dc280E7o1pi+0L9tE3aQyifly
-	 lSlzAntNERON0WBmh9vmMXK0WkPQ7EfHcVwdHVwc=
-Date: Thu, 10 Dec 2026 14:39:46 -0800
+	b=yJEFkbNsslpLP/PuTftHE1N2iQu0TaBr4ymbtsIJHrXVvkPtMKc+ZQLa85aAjEB9E
+	 A0sqk4zCRH7vPGPEcC2dLpnyE1MYgh4HtUsGivVrc6vMAz6jUV1XKNWMY+iKrwlZE/
+	 JbUbz/AvTTPlsbWXWzm4SoBHLTvFCRjxqWa5+e5w=
+Date: Thu, 10 Dec 2026 14:39:51 -0800
 To: mm-commits@vger.kernel.org,will@kernel.org,vivek.kasireddy@intel.com,
 	vbabka@kernel.org,svens@linux.ibm.com,surenb@google.com,
 	stable@vger.kernel.org,skhan@linuxfoundation.org,rppt@kernel.org,
 	riel@surriel.com,rdunlap@infradead.org,peterz@infradead.org,
 	peterx@redhat.com,osalvador@suse.de,osalvador@kernel.org,npiggin@gmail.com,
 	nao.horiguchi@gmail.com,muchun.song@linux.dev,mhocko@suse.com,
-	mgorman@suse.de,mason@kernel.org,luojiajun3@huawei.com,ljs@kernel.org,
-	linmiaohe@huawei.com,liam@infradead.org,leitao@debian.org,kraxel@redhat.com,
-	josef@toxicpanda.com,jgg@ziepe.ca,hughd@google.com,hca@linux.ibm.com,
-	gourry@gourry.net,gor@linux.ibm.com,corbet@lwn.net,borntraeger@linux.ibm.com,
+	mgorman@suse.de,luojiajun3@huawei.com,ljs@kernel.org,linmiaohe@huawei.com,
+	liam@infradead.org,leitao@debian.org,kraxel@redhat.com,josef@toxicpanda.com,
+	jgg@ziepe.ca,hughd@google.com,hca@linux.ibm.com,gourry@gourry.net,
+	gor@linux.ibm.com,david@kernel.org,corbet@lwn.net,borntraeger@linux.ibm.com,
 	baolin.wang@linux.alibaba.com,arnd@arndb.de,apw@canonical.com,
 	aneesh.kumar@kernel.org,airlied@redhat.com,agordeev@linux.ibm.com,
-	ackerleytng@google.com,4ncienth@gmail.com,david@kernel.org,
+	ackerleytng@google.com,4ncienth@gmail.com,mason@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261116-fixes_hugetlb-v2-4-4dd9e94ea9ac@kernel.org>
-References: <20261116-fixes_hugetlb-v2-4-4dd9e94ea9ac@kernel.org>
-Subject: [merged mm-stable] mm-hugetlb-account-temporary-folios-separately.patch removed from -mm tree
-Message-Id: <20261210223946.69A901F00A07@smtp.kernel.org>
+In-Reply-To: <20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org>
+References: <20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org>
+Subject: [merged mm-stable] hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch removed from -mm tree
+Message-Id: <20261210223952.54A721F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -67,69 +67,47 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: account temporary folios separately
+     Subject: hugetlbfs: do not grow a sealed file in mmap()
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-account-temporary-folios-separately.patch
+     hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: account temporary folios separately
-Date: Mon, 16 Nov 2026 19:29:25 +0100
+From: Chris Mason <mason@kernel.org>
+Subject: hugetlbfs: do not grow a sealed file in mmap()
+Date: Mon, 16 Nov 2026 19:29:32 +0100
 
-Hugetlb migration might have to allocate a temporary folio through
-alloc_migrate_hugetlb_folio(). Such folios are currently accounted in
-"nr_huge_pages" but not in "surplus_huge_pages". persistent_huge_pages()
-can mistake them as persistent huge pages, as it merely calculates the
-difference.
+hugetlbfs_file_mmap() grows a file when a writable mapping extends beyond
+EOF. We are missing seal checks similar to hugetlbfs_setattr() and
+hugetlbfs_fallocate(), allowing a user to grow a file that has F_SEAL_GROW
+set.
 
-If set_max_huge_pages() shrinks the pool at the wrong time, it will turn
-hugetlb folios into surplus folios until persistent_huge_pages() returns
-the desired number.
+To fix it, skip the resize when F_SEAL_GROW is set; mmap() still succeeds
+without growing the file.
 
-After the migration (successful or unsuccessful) either the new (temporary)
-folio or the old folio gets freed: this will reduce "nr_huge_pages" but
-not "surplus_huge_pages", to undo what was done when allocating a
-temporary folio.
+We currently also allow CoW mappings to grow a file. Disallowing this,
+maybe even only for read-only file descriptors, could break existing
+userspace, so we have to be more careful. QEMU's file backend is an
+example user that might rely on such things, and would suddenly start
+getting SIGBUS when faulting in memory outside EOF.
 
-This can result in having more surplus folios than actually allocated
-folios:
+So be careful and focus on F_SEAL_GROW for now.
 
-  HugePages_Total:       0
-  HugePages_Surp:        1
+Fix generated by an LLM and sent by Chris Mason in private.
 
-From then on persistent_huge_pages() returns garbage.
-
-To fix it, add internal temporary counters and subtract them when
-calculating persistent pool sizes. Update persistent_huge_pages() and add
-persistent_huge_pages_node() to make the code easier to read.
-
-Count migration targets and rejected surplus allocations as temporary.
-Transfer the per-node temporary count along with the temporary flag on
-migration, such that folio freeing will always do the right thing.
-
-Take care of calling account_new_hugetlb_folio() only after setting the
-folios to be temporary.
-
-For now, keep temporary folios in nr_huge_pages, so HugePages_Total and
-Hugetlb continue to include them and overcommit accounting remains
-unchanged. The new temporary counters are internal for now and are not
-exported to userspace.
-
-[david@kernel.org: fix boot issue]
-  Link: https://patch.msgid.link/45997a78-95bd-4e50-b433-f64237f9ec1a@kernel.org
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-4-4dd9e94ea9ac@kernel.org
-Fixes: ab5ac90aecf5 ("mm, hugetlb: do not rely on overcommit limit during migration")
+[david@kernel.org: drop comment; simplify+extend description]
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org
+Fixes: ff62a3421044 ("hugetlb: implement memfd sealing")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Josef Bacik <josef@toxicpanda.com>
 Acked-by: Muchun Song <muchun.song@linux.dev>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179490324902.482102.8381563244741940633.b4-reply@b4
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-11-4dd9e94ea9ac@kernel.org
+  Link: https://lore.kernel.org/179460657279.482102.3328777708780344971.b4-reply@b4
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
 Cc: Mel Gorman <mgorman@suse.de>
@@ -163,233 +141,54 @@ Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
 Cc: Sven Schnelle <svens@linux.ibm.com>
 Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Chris Mason <mason@kernel.org>
+Cc: Josef Bacik <josef@toxicpanda.com>
 Cc: Daehyeon Ko <4ncienth@gmail.com>
 Cc: luojiajun <luojiajun3@huawei.com>
 Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: <stable@vger.kernel.org>
 
- include/linux/hugetlb.h |    3 +
- mm/hugetlb.c            |   66 +++++++++++++++++++++++---------------
- 2 files changed, 43 insertions(+), 26 deletions(-)
+ fs/hugetlbfs/inode.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/include/linux/hugetlb.h~mm-hugetlb-account-temporary-folios-separately
-+++ a/include/linux/hugetlb.h
-@@ -698,6 +698,8 @@ struct hstate {
- 	unsigned long free_huge_pages;
- 	unsigned long resv_huge_pages;
- 	unsigned long surplus_huge_pages;
-+	/* Included in nr_huge_pages; not exported separately to userspace. */
-+	unsigned long temporary_huge_pages;
- 	unsigned long nr_overcommit_huge_pages;
- 	struct list_head hugepage_activelist;
- 	struct list_head hugepage_freelists[MAX_NUMNODES];
-@@ -705,6 +707,7 @@ struct hstate {
- 	unsigned int nr_huge_pages_node[MAX_NUMNODES];
- 	unsigned int free_huge_pages_node[MAX_NUMNODES];
- 	unsigned int surplus_huge_pages_node[MAX_NUMNODES];
-+	unsigned int temporary_huge_pages_node[MAX_NUMNODES];
- 	char name[HSTATE_NAME_LEN];
- };
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-do-not-grow-a-sealed-file-in-mmap
++++ a/fs/hugetlbfs/inode.c
+@@ -157,7 +157,8 @@ static int hugetlbfs_file_mmap(struct fi
+ 		goto out;
  
---- a/mm/hugetlb.c~mm-hugetlb-account-temporary-folios-separately
-+++ a/mm/hugetlb.c
-@@ -115,7 +115,7 @@ early_param(str, func##args)
- 
- /*
-  * Protects updates to hugepage_freelists, hugepage_activelist, nr_huge_pages,
-- * free_huge_pages, and surplus_huge_pages.
-+ * free_huge_pages, surplus_huge_pages, and temporary_huge_pages.
-  */
- __cacheline_aligned_in_smp DEFINE_SPINLOCK(hugetlb_lock);
- 
-@@ -1350,7 +1350,13 @@ static unsigned long available_huge_page
- 
- static unsigned long persistent_huge_pages(const struct hstate *h)
- {
--	return h->nr_huge_pages - h->surplus_huge_pages;
-+	return h->nr_huge_pages - h->surplus_huge_pages - h->temporary_huge_pages;
-+}
-+
-+static unsigned long persistent_huge_pages_node(const struct hstate *h, int nid)
-+{
-+	return h->nr_huge_pages_node[nid] - h->surplus_huge_pages_node[nid] -
-+	       h->temporary_huge_pages_node[nid];
- }
- 
- static struct folio *dequeue_hugetlb_folio(struct hstate *h, gfp_t gfp_mask,
-@@ -1438,6 +1444,10 @@ void remove_hugetlb_folio(struct hstate
- 		h->surplus_huge_pages--;
- 		h->surplus_huge_pages_node[nid]--;
- 	}
-+	if (folio_test_hugetlb_temporary(folio)) {
-+		h->temporary_huge_pages--;
-+		h->temporary_huge_pages_node[nid]--;
-+	}
- 
- 	/*
- 	 * We can only clear the hugetlb flag after allocating vmemmap
-@@ -1782,8 +1792,8 @@ void free_huge_folio(struct folio *folio
- 		h->resv_huge_pages++;
- 
- 	if (folio_test_hugetlb_temporary(folio)) {
--		folio_clear_hugetlb_temporary(folio);
- 		remove_hugetlb_folio(h, folio, false);
-+		folio_clear_hugetlb_temporary(folio);
- 		spin_unlock_irqrestore(&hugetlb_lock, flags);
- 		update_and_free_hugetlb_folio(h, folio, true);
- 	} else if (h->surplus_huge_pages_node[nid]) {
-@@ -1805,9 +1815,15 @@ void free_huge_folio(struct folio *folio
-  */
- static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio)
- {
-+	const int nid = folio_nid(folio);
-+
- 	lockdep_assert_held(&hugetlb_lock);
- 	h->nr_huge_pages++;
--	h->nr_huge_pages_node[folio_nid(folio)]++;
-+	h->nr_huge_pages_node[nid]++;
-+	if (folio_test_hugetlb_temporary(folio)) {
-+		h->temporary_huge_pages++;
-+		h->temporary_huge_pages_node[nid]++;
-+	}
- }
- 
- void init_new_hugetlb_folio(struct folio *folio)
-@@ -2154,12 +2170,6 @@ static struct folio *alloc_surplus_huget
- 		return NULL;
- 
- 	spin_lock_irq(&hugetlb_lock);
--	/*
--	 * nr_huge_pages needs to be adjusted within the same lock cycle
--	 * as surplus_pages, otherwise it might confuse
--	 * persistent_huge_pages() momentarily.
--	 */
--	account_new_hugetlb_folio(h, folio);
- 
- 	/* The overcommit recheck below can free this folio. */
- 	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB, pages_per_huge_page(h));
-@@ -2173,11 +2183,18 @@ static struct folio *alloc_surplus_huget
- 	 */
- 	if (h->surplus_huge_pages >= h->nr_overcommit_huge_pages) {
- 		folio_set_hugetlb_temporary(folio);
-+		account_new_hugetlb_folio(h, folio);
- 		spin_unlock_irq(&hugetlb_lock);
- 		free_huge_folio(folio);
- 		return NULL;
- 	}
- 
-+	/*
-+	 * nr_huge_pages needs to be adjusted within the same lock cycle
-+	 * as surplus_pages, otherwise it might confuse
-+	 * persistent_huge_pages() momentarily.
-+	 */
-+	account_new_hugetlb_folio(h, folio);
- 	h->surplus_huge_pages++;
- 	h->surplus_huge_pages_node[folio_nid(folio)]++;
- 
-@@ -2199,18 +2216,18 @@ static struct folio *alloc_migrate_huget
- 	if (!folio)
- 		return NULL;
- 
-+	/*
-+	 * Count temporary folios separately so that pool resizing does not
-+	 * mistake them for persistent pages.
-+	 */
- 	spin_lock_irq(&hugetlb_lock);
-+	folio_set_hugetlb_temporary(folio);
- 	account_new_hugetlb_folio(h, folio);
- 	mod_node_page_state(folio_pgdat(folio), NR_HUGETLB, pages_per_huge_page(h));
- 	spin_unlock_irq(&hugetlb_lock);
- 
- 	/* fresh huge pages are frozen */
- 	folio_ref_unfreeze(folio, 1);
--	/*
--	 * We do not account these pages as surplus because they are only
--	 * temporary and will be released properly on the last reference
--	 */
--	folio_set_hugetlb_temporary(folio);
- 
- 	return folio;
- }
-@@ -3837,8 +3854,7 @@ static int adjust_pool_surplus(struct hs
- 		}
- 	} else {
- 		for_each_node_mask_to_free(h, nr_nodes, node, nodes_allowed) {
--			if (h->surplus_huge_pages_node[node] <
--					h->nr_huge_pages_node[node])
-+			if (persistent_huge_pages_node(h, node))
- 				goto found;
- 		}
- 	}
-@@ -3887,9 +3903,7 @@ static int set_max_huge_pages(struct hst
- 	if (nid != NUMA_NO_NODE) {
- 		unsigned long old_count = count;
- 
--		count += persistent_huge_pages(h) -
--			 (h->nr_huge_pages_node[nid] -
--			  h->surplus_huge_pages_node[nid]);
-+		count += persistent_huge_pages(h) - persistent_huge_pages_node(h, nid);
- 		/*
- 		 * User may have specified a large count value which caused the
- 		 * above calculation to overflow.  In this case, they wanted
-@@ -7555,9 +7569,8 @@ void move_hugetlb_state(struct folio *ol
- 	 * be final while the old one will be freed so it takes over
- 	 * the temporary status.
- 	 *
--	 * Also note that we have to transfer the per-node surplus state
--	 * here as well otherwise the global surplus count will not match
--	 * the per-node's.
-+	 * Transfer the per-node temporary count to the old folio's node,
-+	 * and any surplus count in the opposite direction.
- 	 */
- 	if (folio_test_hugetlb_temporary(new_folio)) {
- 		int old_nid = folio_nid(old_folio);
-@@ -7566,13 +7579,14 @@ void move_hugetlb_state(struct folio *ol
- 		folio_set_hugetlb_temporary(old_folio);
- 		folio_clear_hugetlb_temporary(new_folio);
- 
--
- 		/*
--		 * There is no need to transfer the per-node surplus state
--		 * when we do not cross the node.
-+		 * There is no need to transfer the per-node state when we do
-+		 * not cross the node.
- 		 */
- 		if (new_nid != old_nid) {
- 			spin_lock_irq(&hugetlb_lock);
-+			h->temporary_huge_pages_node[new_nid]--;
-+			h->temporary_huge_pages_node[old_nid]++;
- 			if (h->surplus_huge_pages_node[old_nid]) {
- 				h->surplus_huge_pages_node[old_nid]--;
- 				h->surplus_huge_pages_node[new_nid]++;
+ 	ret = 0;
+-	if (vma_test(vma, VMA_WRITE_BIT) && inode->i_size < len)
++	if (vma_test(vma, VMA_WRITE_BIT) && inode->i_size < len &&
++	    !(HUGETLBFS_I(inode)->seals & F_SEAL_GROW))
+ 		i_size_write(inode, len);
+ out:
+ 	inode_unlock(inode);
 _
 
-Patches currently in -mm which might be from david@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
-mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
-mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
-mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
-mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
-mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
-mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
-mm-memfd-mark-new-hugetlb-folios-migratable.patch
-mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
-mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
-fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
-hugetlbfs-fix-integer-overflow-when-punching-holes.patch
-hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
-hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
-hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
-mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
-hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
-mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
-mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
-mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
-mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
-mm-hugetlb-dont-unshare-pmds-without-pmd-table-sharing.patch
-mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+mm-filemap-update-the-folio-order-range-atomically.patch
+mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
+mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
+mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
+mm-mprotect-fix-unpaired-notifier-start-at-address-0.patch
+mm-list_lru-fix-xarray-node-leak-at-destroy.patch
+mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+mm-make-mm_count-an-atomic_long_t.patch
 
