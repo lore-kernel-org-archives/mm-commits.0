@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942380;
-	b=uBjjNflU+9bGPSfZsY0ot0v4D52cVCefgXknDSrUW3WUxmkBwBBUQyN+X7QhMQDj2riy
-	 zuWb5RdX4kasc1Abi4s+nysR/XtloON8VIe5xD0ZekMvM9fNB24vBQkg8wX98uTpFk8t4
-	 tAj29lK22Yk4aq9ZSmrZNfyPGaCdjUk1DmpCDifSCWD3dmZAuPDRxQ3zPfg5DdRKP8P3T
-	 8pXWEi8NOmUwjS8TgruJjLe96YWVadlyri07nb8EmAnPmyRH2Au/kfQWx1ya+CbBIT379
-	 1LXV5T6Gku605ywLmz309UJHo7zCf1bZ+RhDuag/hNK7qwyiOdbB1n3qhCTv3C8eC9w==
+	t=1796942383;
+	b=apFXgkQpyTf/fgZF9iFdwKTe2pQXcVzHp2hwa433lP7WK8d9gGQKrlKYNu46r0qgprgG
+	 jw8hCcZr7pzxF3YxTjbseQUgsX0U9L3ieiAW0tN6885aDM+574Lfkbk27+FTDjEN5Snve
+	 n2GwMS5BwyaJ0uJwrkjxAlh05J4f/cCRXosWjmwaMpDbv32M8cuPcglpqn0KrncHZvMlJ
+	 HUaJwnsQCkpdI9OaU/mBe9xOBBDvBb22qm8hq1MF1Ihc6DoqPF5D4STun+YuEQgCtRrIz
+	 IHBczqMdsq4EjQcAMom6rRMvDBvRrDgpUWDm8W+tRdrRguQBMhTzvsBy0Xgp+SNcdKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942383;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=2yViT6x40Toj4FDk16GvUfu0WOsrDjYAfE7rFF3Lhzw=;
-	b=s2Cco2DlRBrQHXWLxnvw3FRNoHE2aPUc3Msc+9WXeOEsN+/YxSv0gdyxbPGbd6yMWF1Z
-	 ccjqVCw5GjW+2iLWqjE+ng7c8Mab3M5FkR2uz3fROpMr5Nmw7uQYZADFGIJ+dldNTnYqK
-	 Sm7HuEaIsiOKdDThMfop67Mwe7zQNF2JKPpw9epCw+3Qx6IcTFuoeW+33/3lqThdNeWTJ
-	 oABtngopXfbGrNDSyQTWQtMuVnN7fuZiISQ7YMRncIx/CnpwshkcDoyziYKbUM9brYoBv
-	 nilUXRIbMx5cyHoK/6HBEoSI3EOy+hgJrGI8c60r4jeCLv4LPw6GjwjHlpj4cvGHpTQ==
+	bh=2zBYTUNVufV2/Hk3bG4YHBdkRuQ/uj5Q0jrMdDe1XH4=;
+	b=4gJu7ILfi+wMu/48llvhht2tsswp80qPsFkFZuDlj16YYXscAOCZ3J/cmsVHFIgp7iyl
+	 t7VBBNP/t9elfSfMrPy61Uve8bhPafAsDQ/AfSaDEqvU+ZywOLFzHrt50Lqo139kLtgll
+	 w8EPGmdLHhSAtNsxduTyGZHzW0++/j6aSPXSO80vilQ2IxjfrpRilVVWHk1N+zkz2iQrE
+	 YDrhxJzlr+heLpDcUqYZC3fef/Cl6FFgtOQb5s3vocNexXm03bl3orFlCzadLva1PIe2L
+	 gzE3byAwHLCT5p//0NW8LT95Udz/cETUf3B8sF5Rzvszhu5RPhZspP62gX8x1FMH3tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mKx5zdqp;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bgYnXmkH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A91D7606A32D;
-	Thu, 10 Dec 2026 22:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11901606A31D;
+	Thu, 10 Dec 2026 22:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mKx5zdqp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 704701F00A04;
-	Thu, 10 Dec 2026 22:39:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bgYnXmkH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDFA71F00A07;
+	Thu, 10 Dec 2026 22:39:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942380;
-	bh=2yViT6x40Toj4FDk16GvUfu0WOsrDjYAfE7rFF3Lhzw=;
+	d=linux-foundation.org; s=korg; t=1796942382;
+	bh=2zBYTUNVufV2/Hk3bG4YHBdkRuQ/uj5Q0jrMdDe1XH4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=mKx5zdqpIOpvMAa+URMGis2bbcEnw/pyIEsn4SZmi83jMeyuYdqk3gvGrNb45Ms4G
-	 x6s16aOfA9GxjKK7qjErnSOFc4XgxeStdpW+YZZQY4NsVDYvPlob4AjZCigkQr+5Tf
-	 NR+qUzwlfT8RwGrutECqywvGyrZ0ZYyvUZDOhL+w=
-Date: Thu, 10 Dec 2026 14:39:40 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	stable@vger.kernel.org,pfalcato@suse.de,ljs@kernel.org,liam@infradead.org,
-	jannh@google.com,ahuang12@lenovo.com,adrianhuang0701@gmail.com,
+	b=bgYnXmkH6g7XaFwGzkBb+jM1afkj58CCbdwVEBqD7FzTCy2SPJSHBxc2/gzUeAzm9
+	 uP5+X31tg1rzqWaTW7nODK2LqgSO/HOvG6ZMBdt+S8OUbrFgMizdyJO5wvtJvfEhjT
+	 rmJjuhlWdCHfaGqK9qI8bnjFV//za9mX1+WXHHZU=
+Date: Thu, 10 Dec 2026 14:39:42 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuzhao@google.com,
+	willy@infradead.org,tz2294@columbia.edu,stable@vger.kernel.org,
+	rppt@kernel.org,osalvador@suse.de,nao.horiguchi@gmail.com,
+	muchun.song@linux.dev,linmiaohe@huawei.com,kaitao.cheng@linux.dev,
+	jane.chu@oracle.com,david@kernel.org,mt4022@columbia.edu,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261118103421.776-1-adrianhuang0701@gmail.com>
-References: <20261118103421.776-1-adrianhuang0701@gmail.com>
-Subject: [merged mm-stable] fs-proc-task_mmu-avoid-spurious-seq_file-warning-on-interrupted-vma-lookup.patch removed from -mm tree
-Message-Id: <20261210223940.704701F00A04@smtp.kernel.org>
+In-Reply-To: <20261103-hugetlb-hwpoison-leak-v2-2-98085750c145@columbia.edu>
+References: <20261103-hugetlb-hwpoison-leak-v2-2-98085750c145@columbia.edu>
+Subject: [merged mm-stable] mm-hugetlb-clear-the-hugetlb-flag-before-leaking-a-hwpoisoned-folio.patch removed from -mm tree
+Message-Id: <20261210223942.CDFA71F00A07@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,80 +59,103 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: fs/proc/task_mmu: avoid spurious seq_file warning on interrupted VMA lookup
+     Subject: mm/hugetlb: clear the hugetlb flag before leaking a hwpoisoned folio
 has been removed from the -mm tree.  Its filename was
-     fs-proc-task_mmu-avoid-spurious-seq_file-warning-on-interrupted-vma-lookup.patch
+     mm-hugetlb-clear-the-hugetlb-flag-before-leaking-a-hwpoisoned-folio.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Adrian Huang (Lenovo)" <adrianhuang0701@gmail.com>
-Subject: fs/proc/task_mmu: avoid spurious seq_file warning on interrupted VMA lookup
-Date: Wed, 18 Nov 2026 18:34:21 +0800
+From: Mani Tofigh <mt4022@columbia.edu>
+Subject: mm/hugetlb: clear the hugetlb flag before leaking a hwpoisoned folio
+Date: Tue, 03 Nov 2026 16:00:50 -0500
 
-Commit 5631da56c9a8 ("fs/proc/task_mmu: read proc/pid/maps under per-vma
-lock") introduced the possibility of returning -EINTR from proc_get_vma()
-when a fatal signal interrupts mmap_read_lock_killable().
+If hugetlb_update_hwpoison() fails to allocate a raw_hwp_page, the folio
+is marked raw_hwp_unreliable and __update_and_free_hugetlb_folio() leaks
+it intentionally.  With hugetlb_free_vmemmap=on, it's leaked before the
+hugetlb flag is cleared, since commit 32c877191e02 ("hugetlb: do not clear
+hugetlb dtor until allocating vmemmap") doesn't remove the flag until the
+vmemmap is restored.
 
-The issue can be reproduced using stress-ng's VMA stressor, which reads
-/proc/self/maps while concurrently modifying VMAs and periodically
-terminates child processes with SIGKILL.  The reproduced command is:
+The leaked folio is then a hugetlb folio with refcount 0 and on no list
+(the same state as a hugetlb folio that is being freed), but nothing is
+freeing it, and dissolve_free_hugetlb_folio() keeps retrying on it. 
+Offlining its memory block then never completes, even on SIGKILL, and
+other tasks block on the memory hotplug lock:
 
-  # stress-ng --vma 0 -t 60
+  [    3.271255] Memory failure: 0x20007: recovery action for free huge page: Failed
+  [   41.729695] INFO: task hugeoffline:77 blocked for more than 20 seconds.
+  ...
+  [   41.733014]  get_online_mems+0xc1/0xd0
+  [   41.733026]  soft_offline_page+0xfd/0x9b0
 
-When the VMA lookup is interrupted, proc_get_vma() returns an error
-pointer without advancing the position index.  Consequently,
-seq_read_iter() emits the following rate-limited informational message:
+alloc_and_dissolve_hugetlb_folio() loops on it the same way.  The
+refcount is 0 since commit bd225530a4c7 ("mm/hugetlb_vmemmap: fix race
+with speculative PFN walkers").  Before that these paths failed with
+-EBUSY.
 
-  seq_file: buggy .next function m_next did not update position index
+Check raw_hwp_unreliable after the hugetlb flag is cleared so that the
+folio is leaked as a non-hugetlb folio, as without vmemmap
+optimization.  unpoison_memory() keeps refusing to unpoison it.  With
+the fix, offlining retries as it does for any page it can't isolate,
+and stops on a signal.
 
-Save the current position in priv->last_pos before checking the VMA lookup
-result, allowing it to be reused by both successful and error paths. 
-Advance the position index when returning an error to avoid the spurious
-warning, while preserving the original error handling.
-
-Link: https://patch.msgid.link/20261118103421.776-1-adrianhuang0701@gmail.com
-Signed-off-by: Adrian Huang (Lenovo) <adrianhuang0701@gmail.com>
+Link: https://patch.msgid.link/20261103-hugetlb-hwpoison-leak-v2-2-98085750c145@columbia.edu
+Fixes: 32c877191e02 ("hugetlb: do not clear hugetlb dtor until allocating vmemmap")
+Fixes: bd225530a4c7 ("mm/hugetlb_vmemmap: fix race with speculative PFN walkers")
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Adrian Huang <ahuang12@lenovo.com>
+Reviewed-by: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Jane Chu <jane.chu@oracle.com>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Kaitao Cheng <kaitao.cheng@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Yu Zhao <yuzhao@google.com>
+Cc: Tal Zussman <tz2294@columbia.edu>
 Cc: <stable@vger.kernel.org>
 
- fs/proc/task_mmu.c |    7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ mm/hugetlb.c |   15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
---- a/fs/proc/task_mmu.c~fs-proc-task_mmu-avoid-spurious-seq_file-warning-on-interrupted-vma-lookup
-+++ a/fs/proc/task_mmu.c
-@@ -211,16 +211,17 @@ static struct vm_area_struct *proc_get_v
- 
- retry:
- 	vma = get_next_vma(priv, *ppos);
--	/* EINTR of EAGAIN is possible */
-+	/* Store previous position to be able to restart if needed */
-+	priv->last_pos = *ppos;
- 	if (IS_ERR(vma)) {
- 		if (PTR_ERR(vma) == -EAGAIN && fallback_to_mmap_lock(priv, *ppos))
- 			goto retry;
- 
-+		/* Advance to avoid spurious buggy seq warning in dmesg */
-+		(*ppos)++;
- 		return vma;
+--- a/mm/hugetlb.c~mm-hugetlb-clear-the-hugetlb-flag-before-leaking-a-hwpoisoned-folio
++++ a/mm/hugetlb.c
+@@ -1488,13 +1488,6 @@ static void __update_and_free_hugetlb_fo
  	}
  
--	/* Store previous position to be able to restart if needed */
--	priv->last_pos = *ppos;
- 	if (vma) {
- 		/*
- 		 * Track the end of the reported vma to ensure position changes
+ 	/*
+-	 * If we don't know which subpages are hwpoisoned, we can't free
+-	 * the hugepage, so it's leaked intentionally.
+-	 */
+-	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
+-		return;
+-
+-	/*
+ 	 * If folio is not vmemmap optimized (!clear_flag), then the folio
+ 	 * is no longer identified as a hugetlb page.  hugetlb_vmemmap_restore_folio
+ 	 * can only be passed hugetlb pages and will BUG otherwise.
+@@ -1522,6 +1515,14 @@ static void __update_and_free_hugetlb_fo
+ 	}
+ 
+ 	/*
++	 * If we don't know which subpages are hwpoisoned, we can't free
++	 * the hugepage, so it's leaked intentionally, but only once it is
++	 * no longer a hugetlb folio.
++	 */
++	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
++		return;
++
++	/*
+ 	 * Move PageHWPoison flag from head page to the raw error pages,
+ 	 * which makes any healthy subpages reusable.
+ 	 */
 _
 
-Patches currently in -mm which might be from adrianhuang0701@gmail.com are
+Patches currently in -mm which might be from mt4022@columbia.edu are
 
 
