@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946274;
-	b=l4zK3XHOSGLQL4VnDrogLBe4SbTaFlcz9onVLmuPfaOPHUSYTJUmaKEowg3eA4N9OrBg
-	 obBohflPK7yQB2oNxnyyg4DeHrZwM+9sS6WOr6+KmYmRSDSubcq4jNa2G5nfizEjOacx0
-	 Sx45THYnYQ1GG/UzLKxTRpiteLwxhXUKH6V3u3gcrv8Kj1T/FEvysd0OZ+wbRxK+5DA+X
-	 TEG0VwebXFpA3SqPkWCxrFKLPFagK8lhIOaNmAc9HqaC25BiVI/UnqOG+RNvOHbEvB+wP
-	 dDOZygEQuNYgEx11HKoYmHanKtAqZjnqYBcQPq4M4E94PAtlwWsaKuGZTTQSKG7P0ng==
+	t=1796946275;
+	b=GRsPlIdlL17RIAy+5rO5S57gAu80A7LqkwBsagbK9NQunZlTa6Ycc70Zn0O2Y373Bwgv
+	 1xDO99PYt72AcysiZLYeJTxIrIJxX7x5eCDBWeuPToKorqyvPg66jhJzfgHNN6f3s6ulF
+	 xzY9L2Ksr04DYY4Jk+j7cPu7SXNeNg+w4lKqfyxCSUBzh9Q+9lL0S9Q3X7gzJxs6AN/Ad
+	 jQfyyuZ0sFoaMgjyMllcPICbpoK8Ntjh0Uv9RBitjDFR2u+6bShBoasjXMIcBGLQBgC8n
+	 NvuWvsH2oEwI7rluFVBKZfKvrffrYWTczhesoqfKsstUDwyoXiSGHkf9XRusrxHGkFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946275;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=W/868gAuH8dNUIyvHrX6c1S08tELBQiycksN+SVomWU=;
-	b=ax61kDmyHQSVQB6hnTabp+O1uZfODEVF2Wvaq6jDmUI3E/e7zxf9yjQmpQaoqpQYyhKx
-	 2vjiC7AkVWu0s96zHudwvPKL10AEixKBZXfGWyb7Sb+c/S/qeZW6/lw8xoULJAbak1Cmz
-	 esdQWfZznqWdvqL8HP4jKBU/gu3YXr1gkJ0ibGuCNTSmyhHVo15SdNPA+6usA0ztRGeQV
-	 yxk06baO3zMwera5bZ3COU8uvuykOYXF31W1eJr6m9K0LHTs4bGZhLYzBBG7mmlNHR6AC
-	 TnfPASrT8rCA8w7nyzoBP3Kovo/uXCfd+5MU1cYl9hFdTl26D9sibOpYF+Jz0UW1rDw==
+	bh=Z7szpwzFmNhQYB790MjKTboR7mZ0nSqFQuVvUsvK1GY=;
+	b=PbTtYeTLaGGsoDJdJ+0uHU/JosOsW4/yKlkZ9M5OytCJNLhiHB7U24mGdKx2D4q9HWUv
+	 SqQt7KiDdZixFW8Rmd/wjft9+di9KqUz5WfxoCwtlQmKnDMeGvXTh02yp5qWRQC+5MZrn
+	 e9IxjWxfW2HLWEdr0+CvEmKPS6TV27DzDFyE1iQ5v90NLIIn7CzclZOY/V9aoBVbz5ALi
+	 XNk8jIGIZmcGYc/o7hfEpnsidKYXLluiTpQqv9tH9/+9EG8hAC04EMA0koZrswj0dN+OB
+	 G4r7qLdjQgrf/y7mM0DjwnAARERHS2av60tYHQ/jB8RWM8GjiuGZfjZnlWUpiEm8eEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=U45KKqL3;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZZCF7C3y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2465B606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B7A606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=U45KKqL3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2CA71F0092B;
-	Thu, 10 Dec 2026 23:44:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZZCF7C3y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DB601F0092B;
+	Thu, 10 Dec 2026 23:44:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946274;
-	bh=W/868gAuH8dNUIyvHrX6c1S08tELBQiycksN+SVomWU=;
+	d=linux-foundation.org; s=korg; t=1796946275;
+	bh=Z7szpwzFmNhQYB790MjKTboR7mZ0nSqFQuVvUsvK1GY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=U45KKqL3Aa4RyI+rmS5l8HqYf7f+z8x0MZ5X0z5JkSNVchFVKLavQCeQUiDK5Ys9x
-	 cFME7t0vftnk6Zr5GziSmpm6e5q3EirDK6Qf7Gzrxv43JEUxVon9HHISVS0mhT3I4n
-	 00STQgF4I3Q6Pca+neUSjh+uNkJHz4+rxXU8Deqo=
-Date: Thu, 10 Dec 2026 15:44:33 -0800
+	b=ZZCF7C3yEeKgX33Dk6n2TKHUEJn8aSiSKoEm1kc78viJUD2ySiQnIDGep6NvsdIm4
+	 tUjBVAXf5FtEOp+f78P8fnQxIPKSRVotiuEii/mLt0tRlvJZT2aPu3GLNcGKKCNX07
+	 FnXDtIDNqgEkbTfMqvVpEmZf5fzYKp0NvukwX00g=
+Date: Thu, 10 Dec 2026 15:44:35 -0800
 To: mm-commits@vger.kernel.org,wangruikang@iscas.ac.cn,vbabka@kernel.org,
 	torvalds@linux-foundation.org,thunder.leizhen@huawei.com,
 	samitolvanen@google.com,rostedt@goodmis.org,richard@nod.at,
@@ -48,10 +48,10 @@ To: mm-commits@vger.kernel.org,wangruikang@iscas.ac.cn,vbabka@kernel.org,
 	da.gomez@kernel.org,corbet@lwn.net,atomlin@atomlin.com,sashal@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261106132432.248387-4-sashal@kernel.org>
-References: <20261106132432.248387-4-sashal@kernel.org>
-Subject: [merged mm-nonmm-stable] kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction.patch removed from -mm tree
-Message-Id: <20261210234433.D2CA71F0092B@smtp.kernel.org>
+In-Reply-To: <20261106132432.248387-5-sashal@kernel.org>
+References: <20261106132432.248387-5-sashal@kernel.org>
+Subject: [merged mm-nonmm-stable] kallsyms-add-kunit-tests-for-lineinfo-feature.patch removed from -mm tree
+Message-Id: <20261210234435.7DB601F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -63,75 +63,46 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: kallsyms: delta-compress lineinfo tables for ~2.7x size reduction
+     Subject: kallsyms: add KUnit tests for lineinfo feature
 has been removed from the -mm tree.  Its filename was
-     kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction.patch
+     kallsyms-add-kunit-tests-for-lineinfo-feature.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sasha Levin <sashal@kernel.org>
-Subject: kallsyms: delta-compress lineinfo tables for ~2.7x size reduction
-Date: Fri, 06 Nov 2026 08:24:31 -0500
+Subject: kallsyms: add KUnit tests for lineinfo feature
+Date: Fri, 06 Nov 2026 08:24:32 -0500
 
-Replace the flat uncompressed parallel arrays (lineinfo_addrs[],
-lineinfo_file_ids[], lineinfo_lines[]) with a block-indexed,
-delta-encoded, ULEB128 varint compressed format.
+Add a KUnit test module (CONFIG_LINEINFO_KUNIT_TEST) that verifies the
+kallsyms lineinfo feature produces correct source file:line annotations
+in stack traces.
 
-The sorted address array has small deltas between consecutive entries
-(typically 1-50 bytes), file IDs have high locality (delta often 0,
-same file), and line numbers change slowly.  Delta-encoding followed
-by ULEB128 varint compression shrinks most values from 4 bytes to 1.
+Export sprint_backtrace() and sprint_backtrace_build_id() with
+EXPORT_SYMBOL_IF_KUNIT() so the test module can exercise the backtrace
+APIs.
 
-Entries are grouped into blocks of 64.  A small uncompressed block
-index (first addr + byte offset per block) enables O(log(N/64)) binary
-search, followed by sequential decode of at most 64 entries within the
-matching block.  All decode state lives on the stack -- zero
-allocations, still safe for NMI/panic context.
+test_cross_file_inline() pins the row-selection rule: a header helper
+is inlined into a caller in another file, and some address inside that
+caller has to resolve to the header.  Picking any row but the last at a
+given address reports the call site instead, which no test that only
+looks at its own file can notice.
 
-Measured on x86_64_defconfig + CONFIG_DEBUG_INFO (same recipe as patch
-1/4; 1,657,997 entries, 4,235 source files, 25,907 blocks):
+The test module is built from two objects.  A single-object module cannot
+distinguish relocated per-compile-unit DWARF references from unrelocated
+ones -- its only compile unit sits at offset 0, which is what an
+unrelocated reference reads -- so test_second_object_lineinfo() resolves a
+target in the second object to cover the general case.
 
-  Before (flat arrays):
-    lineinfo_addrs[]     6,631,988 bytes (u32 x 1.66M)
-    lineinfo_file_ids[]  3,315,994 bytes (u16 x 1.66M)
-    lineinfo_lines[]     6,631,988 bytes (u32 x 1.66M)
-    Total:              16,579,970 bytes (15.8 MiB, 10.00 bytes/entry)
-
-  After (block-indexed delta + ULEB128):
-    lineinfo_block_addrs[]    103,628 bytes (101 KiB)
-    lineinfo_block_offsets[]  103,628 bytes (101 KiB)
-    lineinfo_data[]         6,070,158 bytes (5.8 MiB)
-    Total:                  6,277,414 bytes (6.0 MiB, 3.79 bytes/entry)
-
-  Savings: 9.8 MiB (2.64x reduction)
-
-file_offsets[] and filenames[] are unchanged by this patch and are
-excluded from both totals above.
-
-Whole-image effect, measured the same way as patch 1/4:
-
-  vmlinux (stripped), no lineinfo:      52.2 MiB
-  vmlinux (stripped), before this fix:  68.2 MiB  (+16.0 MiB / +30.6%)
-  vmlinux (stripped), after this fix:   60.2 MiB  ( +8.0 MiB / +15.3%)
-
-Booted in QEMU and verified with SysRq-l that annotations still work:
-
-  default_idle+0x9/0x10 (arch/x86/kernel/process.c:768)
-  default_idle_call+0x6e/0xb0 (kernel/sched/idle.c:122)
-  do_idle+0x38f/0x660 (kernel/sched/idle.c:199)
-  cpu_startup_entry+0x4e/0x60 (kernel/sched/idle.c:453)
-  rest_init+0x277/0x280 (init/main.c:732)
-
-Link: https://patch.msgid.link/20261106132432.248387-4-sashal@kernel.org
+Link: https://patch.msgid.link/20261106132432.248387-5-sashal@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Juergen Gross <jgross@suse.com>
 Cc: Masahiro Yamada <masahiroy@kernel.org>
 Cc: Luis Chamberlain <mcgrof@kernel.org>
 Cc: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Richard Weinberger <richard@nod.at>
+Cc: Juergen Gross <jgross@suse.com>
 Cc: Geert Uytterhoeven <geert@linux-m68k.org>
 Cc: James Bottomley <james.bottomley@hansenpartnership.com>
 Cc: Jonathan Corbet <corbet@lwn.net>
@@ -154,949 +125,1218 @@ Cc: Vivian Wang <wangruikang@iscas.ac.cn>
 Cc: Zhen Lei <thunder.leizhen@huawei.com>
 Cc: Sami Tolvanen <samitolvanen@google.com>
 
- Documentation/admin-guide/kallsyms-lineinfo.rst |    6 
- include/linux/mod_lineinfo.h                    |  265 ++++++++++++--
- init/Kconfig                                    |    8 
- kernel/kallsyms.c                               |   58 +--
- kernel/kallsyms_internal.h                      |    8 
- kernel/module/kallsyms.c                        |  129 +++---
- scripts/empty_lineinfo.S                        |   20 -
- scripts/gen_lineinfo.c                          |  185 ++++++---
- 8 files changed, 459 insertions(+), 220 deletions(-)
+ kernel/kallsyms.c                 |    4 
+ lib/Kconfig.debug                 |   10 
+ lib/tests/Makefile                |    4 
+ lib/tests/lineinfo_kunit.c        | 1087 ++++++++++++++++++++++++++++
+ lib/tests/lineinfo_kunit.h        |   22 
+ lib/tests/lineinfo_kunit_second.c |   21 
+ 6 files changed, 1148 insertions(+)
 
---- a/Documentation/admin-guide/kallsyms-lineinfo.rst~kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction
-+++ a/Documentation/admin-guide/kallsyms-lineinfo.rst
-@@ -78,10 +78,10 @@ Memory Overhead
- 
- The vmlinux lineinfo tables are stored in ``.rodata``.  On an x86_64
- ``defconfig`` with ``CONFIG_DEBUG_INFO`` they hold 1.66 million entries and
--grow the stripped image by 16 MiB, about 10 bytes per entry after
--deduplication.
-+grow the stripped image by 8 MiB, about 3.8 bytes per entry after delta
-+compression.
- 
--Per-module lineinfo adds about 10 bytes per entry to each ``.ko`` file, plus
-+Per-module lineinfo adds about 4 bytes per entry to each ``.ko`` file, plus
- a small fixed cost per covered section.
- 
- Known Limitations
---- a/include/linux/mod_lineinfo.h~kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction
-+++ a/include/linux/mod_lineinfo.h
-@@ -3,9 +3,9 @@
-  * mod_lineinfo.h - Binary format for per-module source line information
-  *
-  * This header defines the layout of the .mod_lineinfo and
-- * .init.mod_lineinfo sections embedded in loadable kernel modules.  It
-- * is dual-use: included from both the kernel and the userspace
-- * gen_lineinfo tool.
-+ * .init.mod_lineinfo sections embedded in loadable kernel modules.  It is
-+ * dual-use: included from both the kernel and the userspace gen_lineinfo
-+ * tool.
-  *
-  * Top-level layout (all values in target-native endianness):
-  *
-@@ -20,16 +20,27 @@
-  * If the relocation fails to resolve (e.g. unknown reloc type), .anchor
-  * stays zero and lookups silently degrade to "no annotation".
-  *
-- * Each per-section sub-table is laid out as a stand-alone
-- * mod_lineinfo_header followed by parallel arrays:
-+ * Each per-section sub-table is laid out exactly as a stand-alone
-+ * mod_lineinfo_header followed by its arrays:
-  *
-- *   struct mod_lineinfo_header     (16 bytes)
-- *   u32 addrs[num_entries]         -- offsets from this section's base, sorted
-- *   u16 file_ids[num_entries]      -- parallel to addrs
-- *   <2-byte pad if num_entries is odd>
-- *   u32 lines[num_entries]         -- parallel to addrs
-+ *   struct mod_lineinfo_header
-+ *   u32 block_addrs[num_blocks]    -- first addr per block, for binary search
-+ *   u32 block_offsets[num_blocks]  -- byte offset into compressed data stream
-+ *   u8  data[data_size]            -- LEB128 delta-compressed entries
-  *   u32 file_offsets[num_files]    -- byte offset into filenames[]
-  *   char filenames[filenames_size] -- concatenated NUL-terminated strings
-+ *
-+ * Each sub-array is located by an explicit (offset, size) pair in the
-+ * header, similar to a flattened devicetree.  All offsets in the per-section
-+ * header are relative to that header itself, so a sub-table is fully
-+ * self-describing.
-+ *
-+ * Compressed stream format (per block of LINEINFO_BLOCK_ENTRIES entries):
-+ *   Entry 0: file_id (ULEB128), line (ULEB128)
-+ *            addr is in block_addrs[]
-+ *   Entry 1..N: addr_delta (ULEB128),
-+ *               file_id_delta (SLEB128),
-+ *               line_delta (SLEB128)
-  */
- #ifndef _LINUX_MOD_LINEINFO_H
- #define _LINUX_MOD_LINEINFO_H
-@@ -44,6 +55,7 @@
- #include <stdint.h>
- typedef uint32_t u32;
- typedef uint16_t u16;
-+typedef uint8_t  u8;
- typedef uint64_t u64;
- #ifndef __aligned
- #define __aligned(x)	__attribute__((__aligned__(x)))
-@@ -53,6 +65,8 @@ typedef uint64_t u64;
- #endif
- #endif
- 
-+#define LINEINFO_BLOCK_ENTRIES 64
-+
- /*
-  * Per-section descriptor.  One entry per ELF text section covered by the
-  * blob (.text, .exit.text, .init.text, ...).
-@@ -84,47 +98,224 @@ static_assert(sizeof(struct mod_lineinfo
- 
- struct mod_lineinfo_header {
- 	u32 num_entries;
-+	u32 num_blocks;
- 	u32 num_files;
--	u32 filenames_size;	/* total bytes of concatenated filenames */
-+	u32 blocks_offset;	/* offset to block_addrs[] from this header */
-+	u32 blocks_size;	/* bytes: num_blocks * 2 * sizeof(u32) */
-+	u32 data_offset;	/* offset to compressed stream */
-+	u32 data_size;		/* bytes of compressed data */
-+	u32 files_offset;	/* offset to file_offsets[] */
-+	u32 files_size;		/* bytes: num_files * sizeof(u32) */
-+	u32 filenames_offset;
-+	u32 filenames_size;
- };
- 
--/* Offset helpers: compute byte offset from the per-section header to each array. */
--
--static inline u32 mod_lineinfo_addrs_off(void)
--{
--	return sizeof(struct mod_lineinfo_header);
--}
-+/*
-+ * Descriptor for a lineinfo table, used by the shared lookup function.
-+ * Callers populate this from either linker globals (vmlinux) or a
-+ * validated mod_lineinfo_header (modules).
-+ */
-+struct lineinfo_table {
-+	const u32 *blk_addrs;
-+	const u32 *blk_offsets;
-+	const u8  *data;
-+	u32 data_size;
-+	const u32 *file_offsets;
-+	const char *filenames;
-+	u32 num_entries;
-+	u32 num_blocks;
-+	u32 num_files;
-+	u32 filenames_size;
-+};
- 
- /*
-- * The counts come from an on-disk blob and are only validated against the
-- * blob size once the full layout has been summed, so every step widens to
-- * u64: at 10 bytes per entry the u32 sums wrap for counts a caller can
-- * name, which would let a malformed blob pass a bounds check computed from
-- * the wrapped value.
-+ * Read a ULEB128 varint from a byte stream.
-+ * Returns the decoded value and advances *pos past the encoded bytes.
-+ * Never reads at or beyond 'end': a value that 'end' cuts short yields
-+ * the bits read so far, and one wider than 32 bits is truncated, so
-+ * malformed data decodes to a wrong value rather than faulting (safe for
-+ * NMI/panic context).
-  */
--static inline u64 mod_lineinfo_file_ids_off(u32 num_entries)
-+static inline u32 lineinfo_read_uleb128(const u8 *data, u32 *pos, u32 end)
- {
--	return mod_lineinfo_addrs_off() + (u64)num_entries * sizeof(u32);
--}
-+	u32 result = 0;
-+	unsigned int shift = 0;
- 
--static inline u64 mod_lineinfo_lines_off(u32 num_entries)
--{
--	/* u16 file_ids[] may need 2-byte padding to align lines[] to 4 bytes */
--	u64 off = mod_lineinfo_file_ids_off(num_entries) +
--		  (u64)num_entries * sizeof(u16);
--	return (off + 3) & ~3ULL;
-+	while (*pos < end) {
-+		u8 byte = data[*pos];
-+		(*pos)++;
-+		result |= (u32)(byte & 0x7f) << shift;
-+		if (!(byte & 0x80))
-+			return result;
-+		shift += 7;
-+		if (shift >= 32) {
-+			/* Malformed: skip remaining continuation bytes */
-+			while (*pos < end && (data[*pos] & 0x80))
-+				(*pos)++;
-+			if (*pos < end)
-+				(*pos)++;
-+			return result;
-+		}
-+	}
-+	return result;
- }
- 
--static inline u64 mod_lineinfo_file_offsets_off(u32 num_entries)
-+/* Read an SLEB128 varint. Same safety guarantees as above. */
-+static inline int32_t lineinfo_read_sleb128(const u8 *data, u32 *pos, u32 end)
- {
--	return mod_lineinfo_lines_off(num_entries) +
--	       (u64)num_entries * sizeof(u32);
-+	int32_t result = 0;
-+	unsigned int shift = 0;
-+	u8 byte = 0;
-+
-+	while (*pos < end) {
-+		byte = data[*pos];
-+		(*pos)++;
-+		result |= (int32_t)((u32)(byte & 0x7f) << shift);
-+		shift += 7;
-+		if (!(byte & 0x80))
-+			break;
-+		if (shift >= 32) {
-+			while (*pos < end && (data[*pos] & 0x80))
-+				(*pos)++;
-+			if (*pos < end)
-+				(*pos)++;
-+			return result;
-+		}
-+	}
-+
-+	/* Sign-extend if the high bit of the last byte was set */
-+	if (shift < 32 && (byte & 0x40))
-+		result |= -(1 << shift);
-+
-+	return result;
- }
- 
--static inline u64 mod_lineinfo_filenames_off(u32 num_entries, u32 num_files)
-+/*
-+ * Search a lineinfo table for the source file and line corresponding to a
-+ * given offset (from _text for vmlinux, from the covered section's base for
-+ * modules).  @min_offset is the containing symbol's start in the same offset
-+ * space: entries below it belong to a preceding symbol and are rejected.
-+ *
-+ * Safe for NMI and panic context: no locks, no allocations, all state on stack.
-+ * Returns true and sets @file and @line on success; false on any failure.
-+ */
-+static inline bool lineinfo_search(const struct lineinfo_table *tbl,
-+				   unsigned int offset,
-+				   unsigned int min_offset,
-+				   const char **file, unsigned int *line)
- {
--	return mod_lineinfo_file_offsets_off(num_entries) +
--	       (u64)num_files * sizeof(u32);
-+	unsigned int low, high, mid, block;
-+	unsigned int cur_addr, cur_file_id, cur_line;
-+	unsigned int best_addr = 0, best_file_id = 0, best_line = 0;
-+	unsigned int block_entries, data_end;
-+	bool found = false;
-+	u32 pos;
-+
-+	if (!tbl->num_entries || !tbl->num_blocks)
-+		return false;
-+
-+	/* Binary search on blk_addrs[] to find the right block */
-+	low = 0;
-+	high = tbl->num_blocks;
-+	while (low < high) {
-+		mid = low + (high - low) / 2;
-+		if (tbl->blk_addrs[mid] <= offset)
-+			low = mid + 1;
-+		else
-+			high = mid;
-+	}
-+
-+	if (low == 0)
-+		return false;
-+	block = low - 1;
-+
-+	/* How many entries in this block? */
-+	block_entries = LINEINFO_BLOCK_ENTRIES;
-+	if (block == tbl->num_blocks - 1) {
-+		unsigned int remaining = tbl->num_entries -
-+					block * LINEINFO_BLOCK_ENTRIES;
-+
-+		if (remaining < block_entries)
-+			block_entries = remaining;
-+	}
-+
-+	/* Determine end of this block's data in the compressed stream */
-+	if (block + 1 < tbl->num_blocks)
-+		data_end = tbl->blk_offsets[block + 1];
-+	else
-+		data_end = tbl->data_size;
-+
-+	/* Clamp data_end to actual data size */
-+	if (data_end > tbl->data_size)
-+		data_end = tbl->data_size;
-+
-+	/* Decode entry 0: addr from blk_addrs, file_id and line from stream */
-+	pos = tbl->blk_offsets[block];
-+	if (pos >= data_end)
-+		return false;
-+
-+	cur_addr = tbl->blk_addrs[block];
-+	cur_file_id = lineinfo_read_uleb128(tbl->data, &pos, data_end);
-+	cur_line = lineinfo_read_uleb128(tbl->data, &pos, data_end);
-+
-+	/* Check entry 0 */
-+	if (cur_addr <= offset) {
-+		best_addr = cur_addr;
-+		best_file_id = cur_file_id;
-+		best_line = cur_line;
-+		found = true;
-+	}
-+
-+	/* Decode entries 1..N */
-+	for (unsigned int i = 1; i < block_entries; i++) {
-+		unsigned int addr_delta;
-+		int32_t file_delta, line_delta;
-+
-+		addr_delta = lineinfo_read_uleb128(tbl->data, &pos, data_end);
-+		file_delta = lineinfo_read_sleb128(tbl->data, &pos, data_end);
-+		line_delta = lineinfo_read_sleb128(tbl->data, &pos, data_end);
-+
-+		cur_addr += addr_delta;
-+		cur_file_id = (unsigned int)((int32_t)cur_file_id + file_delta);
-+		cur_line = (unsigned int)((int32_t)cur_line + line_delta);
-+
-+		if (cur_addr > offset)
-+			break;
-+
-+		best_addr = cur_addr;
-+		best_file_id = cur_file_id;
-+		best_line = cur_line;
-+		found = true;
-+	}
-+
-+	if (!found)
-+		return false;
-+
-+	/*
-+	 * The best entry is the closest one at or below @offset; reject it
-+	 * if it lies below the resolved symbol's start, so a symbol without
-+	 * line entries of its own does not inherit the preceding symbol's
-+	 * annotation.
-+	 */
-+	if (best_addr < min_offset)
-+		return false;
-+
-+	/*
-+	 * A zero line is the generator's "no source location applies here"
-+	 * marker, taken straight from a DWARF line-0 row.
-+	 */
-+	if (!best_line)
-+		return false;
-+
-+	if (best_file_id >= tbl->num_files)
-+		return false;
-+
-+	if (tbl->file_offsets[best_file_id] >= tbl->filenames_size)
-+		return false;
-+
-+	*file = &tbl->filenames[tbl->file_offsets[best_file_id]];
-+	*line = best_line;
-+	return true;
- }
- 
- #endif /* _LINUX_MOD_LINEINFO_H */
---- a/init/Kconfig~kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction
-+++ a/init/Kconfig
-@@ -1955,8 +1955,9 @@ config KALLSYMS_LINEINFO
- 	    anon_vma_clone+0x2ed/0xcf0 (mm/rmap.c:412)
- 
- 	  This requires libelf and libdw (from elfutils) on the build host.
--	  Costs 10 bytes per DWARF line-table entry; for x86_64_defconfig
--	  with CONFIG_DEBUG_INFO that is about 16MB.
-+	  Costs about 3.8 bytes per DWARF line-table entry after delta
-+	  compression; for x86_64_defconfig with CONFIG_DEBUG_INFO that is
-+	  about 8MB.
- 
- 	  If unsure, say N.
- 
-@@ -1969,7 +1970,8 @@ config KALLSYMS_LINEINFO_MODULES
- 	  so stack traces from module code include (file.c:123) annotations.
- 
- 	  This requires libelf and libdw (from elfutils) on the build host.
--	  Costs 10 bytes per DWARF line entry in each .ko.
-+	  Costs about 3.8 bytes per DWARF line entry in each .ko after
-+	  delta compression.
- 
- 	  If unsure, say N.
- 
---- a/kernel/kallsyms.c~kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction
+--- a/kernel/kallsyms.c~kallsyms-add-kunit-tests-for-lineinfo-feature
 +++ a/kernel/kallsyms.c
-@@ -467,13 +467,17 @@ static int append_buildid(char *buffer,
+@@ -32,6 +32,8 @@
+ #include <linux/bsearch.h>
+ #include <linux/btf_ids.h>
  
- #endif /* CONFIG_STACKTRACE_BUILD_ID */
++#include <kunit/visibility.h>
++
+ #include "kallsyms_internal.h"
  
+ /*
+@@ -661,6 +663,7 @@ int sprint_backtrace(char *buffer, unsig
+ {
+ 	return __sprint_symbol(buffer, address, -1, 1, 0, 1);
+ }
++EXPORT_SYMBOL_IF_KUNIT(sprint_backtrace);
+ 
+ /**
+  * sprint_backtrace_build_id - Look up a backtrace symbol and return it in a text buffer
+@@ -681,6 +684,7 @@ int sprint_backtrace_build_id(char *buff
+ {
+ 	return __sprint_symbol(buffer, address, -1, 1, 1, 1);
+ }
++EXPORT_SYMBOL_IF_KUNIT(sprint_backtrace_build_id);
+ 
+ /* To avoid using get_symbol_offset for every symbol, we carry prefix along. */
+ struct kallsym_iter {
+--- a/lib/Kconfig.debug~kallsyms-add-kunit-tests-for-lineinfo-feature
++++ a/lib/Kconfig.debug
+@@ -3145,6 +3145,16 @@ config LONGEST_SYM_KUNIT_TEST
+ 
+ 	  If unsure, say N.
+ 
++config LINEINFO_KUNIT_TEST
++	tristate "KUnit tests for kallsyms lineinfo" if !KUNIT_ALL_TESTS
++	depends on KUNIT && KALLSYMS_LINEINFO
++	default KUNIT_ALL_TESTS
++	help
++	  KUnit tests for the kallsyms source line info feature.
++	  Verifies that stack traces include correct (file.c:line) annotations.
++
++	  If unsure, say N.
++
+ config HW_BREAKPOINT_KUNIT_TEST
+ 	bool "Test hw_breakpoint constraints accounting" if !KUNIT_ALL_TESTS
+ 	depends on HAVE_HW_BREAKPOINT
+diff --git a/lib/tests/lineinfo_kunit.c a/lib/tests/lineinfo_kunit.c
+new file mode 100644
+--- /dev/null
++++ a/lib/tests/lineinfo_kunit.c
+@@ -0,0 +1,1087 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * KUnit tests for kallsyms lineinfo (CONFIG_KALLSYMS_LINEINFO).
++ *
++ * Copyright (c) 2026 Sasha Levin <sashal@kernel.org>
++ *
++ * Verifies that sprint_symbol() and related APIs append correct
++ * " (file.c:NNN)" annotations to kernel symbol lookups.
++ *
++ * Build with: CONFIG_LINEINFO_KUNIT_TEST=m (or =y)
++ * Run with:   ./tools/testing/kunit/kunit.py run lineinfo
++ */
++
++#include <kunit/test.h>
++#include <linux/kallsyms.h>
++#include <linux/module.h>
++#include <asm/sections.h>
++#include <linux/smp.h>
++#include <linux/string.h>
++#include <linux/slab.h>
 +#include <linux/mod_lineinfo.h>
 +
- bool kallsyms_lookup_lineinfo(unsigned long addr, unsigned long sym_start,
- 			      const char **file, unsigned int *line)
- {
- 	unsigned long raw_offset, raw_min;
--	unsigned int offset, min_offset = 0, low, high, mid, file_id;
-+	unsigned int offset, min_offset = 0;
-+	struct lineinfo_table tbl;
- 
--	if (!IS_ENABLED(CONFIG_KALLSYMS_LINEINFO) || !lineinfo_num_entries)
-+	if (!IS_ENABLED(CONFIG_KALLSYMS_LINEINFO) ||
-+	    !lineinfo_num_entries || !lineinfo_num_blocks)
- 		return false;
- 
- 	/* Compute offset from _text */
-@@ -491,8 +495,8 @@ bool kallsyms_lookup_lineinfo(unsigned l
- 		return false;
- 
- 	/*
--	 * The search below returns the closest entry at or below @offset, so
--	 * a symbol without line entries of its own (assembly without debug
-+	 * The search returns the closest entry at or below the offset, so a
-+	 * symbol without line entries of its own (assembly without debug
- 	 * info, or anything past the _etext cap like .init.text) would
- 	 * inherit the last entry of whatever precedes it.  Bound the result
- 	 * to entries at or above the resolved symbol's start.
-@@ -504,42 +508,18 @@ bool kallsyms_lookup_lineinfo(unsigned l
- 			min_offset = raw_min;
- 	}
- 
--	/* Binary search for largest entry <= offset */
--	low = 0;
--	high = lineinfo_num_entries;
--	while (low < high) {
--		mid = low + (high - low) / 2;
--		if (lineinfo_addrs[mid] <= offset)
--			low = mid + 1;
--		else
--			high = mid;
--	}
--
--	if (low == 0)
--		return false;
--	low--;
--
--	if (lineinfo_addrs[low] < min_offset)
--		return false;
--
--	/*
--	 * A zero line is the generator's "no source location applies here"
--	 * marker, taken straight from a DWARF line-0 row.
--	 */
--	if (!lineinfo_lines[low])
--		return false;
--
--	file_id = lineinfo_file_ids[low];
--	*line = lineinfo_lines[low];
--
--	if (file_id >= lineinfo_num_files)
--		return false;
--
--	if (lineinfo_file_offsets[file_id] >= lineinfo_filenames_size)
--		return false;
-+	tbl.blk_addrs	= lineinfo_block_addrs;
-+	tbl.blk_offsets	= lineinfo_block_offsets;
-+	tbl.data	= lineinfo_data;
-+	tbl.data_size	= lineinfo_data_size;
-+	tbl.file_offsets = lineinfo_file_offsets;
-+	tbl.filenames	= lineinfo_filenames;
-+	tbl.num_entries	= lineinfo_num_entries;
-+	tbl.num_blocks	= lineinfo_num_blocks;
-+	tbl.num_files	= lineinfo_num_files;
-+	tbl.filenames_size = lineinfo_filenames_size;
- 
--	*file = &lineinfo_filenames[lineinfo_file_offsets[file_id]];
--	return true;
-+	return lineinfo_search(&tbl, offset, min_offset, file, line);
- }
- 
- /* Look up a kernel symbol and return it in a text buffer. */
---- a/kernel/kallsyms_internal.h~kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction
-+++ a/kernel/kallsyms_internal.h
-@@ -16,10 +16,12 @@ extern const unsigned int kallsyms_marke
- extern const u8 kallsyms_seqs_of_names[];
- 
- extern const u32 lineinfo_num_entries;
--extern const u32 lineinfo_addrs[];
--extern const u16 lineinfo_file_ids[];
--extern const u32 lineinfo_lines[];
- extern const u32 lineinfo_num_files;
-+extern const u32 lineinfo_num_blocks;
-+extern const u32 lineinfo_block_addrs[];
-+extern const u32 lineinfo_block_offsets[];
-+extern const u32 lineinfo_data_size;
-+extern const u8  lineinfo_data[];
- extern const u32 lineinfo_file_offsets[];
- extern const u32 lineinfo_filenames_size;
- extern const char lineinfo_filenames[];
---- a/kernel/module/kallsyms.c~kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction
-+++ a/kernel/module/kallsyms.c
-@@ -509,9 +509,9 @@ out:
- #include <linux/mod_lineinfo.h>
- 
- /*
-- * Search one per-section sub-table for @section_offset using flat parallel
-- * arrays.  @hdr is the per-section header at byte offset @hdr_offset within
-- * @blob.  Returns true on hit and populates @file / @line.
-+ * Search one per-section sub-table for @section_offset.
-+ * @hdr is the per-section header at byte offset @hdr_offset within @blob.
-+ * Returns true on hit and populates @file / @line.
-  */
- static bool module_lookup_lineinfo_section(const void *blob, u32 blob_size,
- 					   u32 hdr_offset,
-@@ -521,13 +521,8 @@ static bool module_lookup_lineinfo_secti
- 					   unsigned int *line)
- {
- 	const struct mod_lineinfo_header *hdr;
--	const u8 *base;
--	const u32 *addrs, *lines, *file_offsets;
--	const u16 *file_ids;
--	const char *filenames;
--	u32 num_entries, num_files, filenames_size;
--	unsigned int low, high, mid;
--	u16 file_id;
-+	struct lineinfo_table tbl;
-+	const void *base;
- 
- 	if (hdr_offset > blob_size ||
- 	    blob_size - hdr_offset < sizeof(*hdr))
-@@ -543,84 +538,72 @@ static bool module_lookup_lineinfo_secti
- 		return false;
- 
- 	base = (const u8 *)blob + hdr_offset;
--	hdr = (const struct mod_lineinfo_header *)base;
--	num_entries = hdr->num_entries;
--	num_files = hdr->num_files;
--	filenames_size = hdr->filenames_size;
-+	hdr = base;
- 
--	if (num_entries == 0)
-+	if (hdr->num_entries == 0 || hdr->num_blocks == 0)
- 		return false;
- 
--	/*
--	 * Check the whole layout against the blob in one go.  The offset
--	 * helpers sum in u64 precisely because a malformed blob can name
--	 * counts whose u32 sum wraps: at 10 bytes per entry across addrs[],
--	 * file_ids[] and lines[], num_entries = 0x33333334 wraps to a small
--	 * value that any bounds check would happily accept.
--	 */
-+	/* Validate each sub-array fits within the remaining blob bytes */
- 	{
- 		u32 avail = blob_size - hdr_offset;
--		u64 needed = mod_lineinfo_filenames_off(num_entries, num_files);
- 
--		if (needed > avail || filenames_size > avail - needed)
-+		if (hdr->blocks_offset > avail ||
-+		    hdr->blocks_size > avail - hdr->blocks_offset)
-+			return false;
-+		if (hdr->data_offset > avail ||
-+		    hdr->data_size > avail - hdr->data_offset)
-+			return false;
-+		if (hdr->files_offset > avail ||
-+		    hdr->files_size > avail - hdr->files_offset)
- 			return false;
--	}
- 
--	/*
--	 * Filenames are read as NUL-terminated C strings.  Require the blob
--	 * to end in NUL so a malformed file_offsets entry can never lead the
--	 * later "%s" consumer past the end of the section.
--	 */
--	if (filenames_size == 0 ||
--	    base[mod_lineinfo_filenames_off(num_entries, num_files) +
--		 filenames_size - 1] != 0)
--		return false;
--
--	addrs = (const u32 *)(base + mod_lineinfo_addrs_off());
--	file_ids = (const u16 *)(base + mod_lineinfo_file_ids_off(num_entries));
--	lines = (const u32 *)(base + mod_lineinfo_lines_off(num_entries));
--	file_offsets = (const u32 *)(base + mod_lineinfo_file_offsets_off(num_entries));
--	filenames = (const char *)(base + mod_lineinfo_filenames_off(num_entries, num_files));
--
--	/* Binary search for largest entry <= section_offset. */
--	low = 0;
--	high = num_entries;
--	while (low < high) {
--		mid = low + (high - low) / 2;
--		if (addrs[mid] <= section_offset)
--			low = mid + 1;
--		else
--			high = mid;
-+		/*
-+		 * block_addrs[], block_offsets[] and file_offsets[] are read
-+		 * as u32 arrays, so their offsets need the same alignment
-+		 * guarantee hdr_offset got above.
-+		 */
-+		if (!IS_ALIGNED(hdr->blocks_offset, sizeof(u32)) ||
-+		    !IS_ALIGNED(hdr->files_offset, sizeof(u32)))
-+			return false;
-+		if (hdr->filenames_offset > avail ||
-+		    hdr->filenames_size > avail - hdr->filenames_offset)
-+			return false;
- 	}
- 
--	if (low == 0)
--		return false;
--	low--;
--
- 	/*
--	 * Reject entries below the resolved symbol's start so a symbol
--	 * without line entries of its own does not inherit the preceding
--	 * symbol's annotation.
-+	 * Validate counts before multiplying by element size — multiplication
-+	 * could otherwise overflow on 32-bit builds with a malformed blob.
-+	 * num_blocks contributes (addr,offset) u32 pairs; num_files contributes
-+	 * one u32 each.
- 	 */
--	if (addrs[low] < min_offset)
-+	if (hdr->num_blocks > hdr->blocks_size / (2 * sizeof(u32)))
-+		return false;
-+	if (hdr->num_files > hdr->files_size / sizeof(u32))
- 		return false;
- 
- 	/*
--	 * A zero line is the generator's "no source location applies here"
--	 * marker, taken straight from a DWARF line-0 row.
-+	 * Filenames are read as NUL-terminated C strings.  Require the blob
-+	 * to end in NUL so a malformed file_offsets entry can never lead the
-+	 * later "%s" consumer past the end of the section.
- 	 */
--	if (!lines[low])
--		return false;
--
--	file_id = file_ids[low];
--	if (file_id >= num_files)
--		return false;
--	if (file_offsets[file_id] >= filenames_size)
--		return false;
-+	if (hdr->filenames_size == 0 ||
-+	    ((const u8 *)base)[hdr->filenames_offset +
-+			       hdr->filenames_size - 1] != 0)
-+		return false;
++#include "lineinfo_kunit.h"
 +
-+	tbl.blk_addrs	= base + hdr->blocks_offset;
-+	tbl.blk_offsets	= base + hdr->blocks_offset +
-+			  hdr->num_blocks * sizeof(u32);
-+	tbl.data	= base + hdr->data_offset;
-+	tbl.data_size	= hdr->data_size;
-+	tbl.file_offsets = base + hdr->files_offset;
-+	tbl.filenames	= base + hdr->filenames_offset;
-+	tbl.num_entries	= hdr->num_entries;
-+	tbl.num_blocks	= hdr->num_blocks;
-+	tbl.num_files	= hdr->num_files;
-+	tbl.filenames_size = hdr->filenames_size;
- 
--	*file = &filenames[file_offsets[file_id]];
--	*line = lines[low];
--	return true;
-+	return lineinfo_search(&tbl, section_offset, min_offset, file, line);
- }
- 
- /*
-@@ -647,6 +630,7 @@ static bool module_lookup_lineinfo_blob(
- 	if (root->num_sections == 0)
- 		return false;
- 
-+	/* Validate sections[] array fits within the blob */
- 	if (root->num_sections > U32_MAX / sizeof(struct mod_lineinfo_section))
- 		return false;
- 	sections_end = sizeof(*root) +
-@@ -682,6 +666,9 @@ static bool module_lookup_lineinfo_blob(
- 
- /*
-  * Look up source file:line for an address within a loaded module.
-+ * Uses the .mod_lineinfo / .init.mod_lineinfo sections embedded in the .ko
-+ * at build time.  Each section contains one or more per-section sub-tables
-+ * keyed by an ELF-relocation-resolved anchor.
-  *
-  * Safe in NMI/panic context: no locks, no allocations.
-  * Caller must hold RCU read lock (or be in a context where the module
---- a/scripts/empty_lineinfo.S~kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction
-+++ a/scripts/empty_lineinfo.S
-@@ -14,12 +14,20 @@ lineinfo_num_entries:
- 	.balign 4
- lineinfo_num_files:
- 	.long 0
--	.globl lineinfo_addrs
--lineinfo_addrs:
--	.globl lineinfo_file_ids
--lineinfo_file_ids:
--	.globl lineinfo_lines
--lineinfo_lines:
-+	.globl lineinfo_num_blocks
-+	.balign 4
-+lineinfo_num_blocks:
-+	.long 0
-+	.globl lineinfo_block_addrs
-+lineinfo_block_addrs:
-+	.globl lineinfo_block_offsets
-+lineinfo_block_offsets:
-+	.globl lineinfo_data_size
-+	.balign 4
-+lineinfo_data_size:
-+	.long 0
-+	.globl lineinfo_data
-+lineinfo_data:
- 	.globl lineinfo_file_offsets
- lineinfo_file_offsets:
- 	.globl lineinfo_filenames_size
---- a/scripts/gen_lineinfo.c~kallsyms-delta-compress-lineinfo-tables-for-27x-size-reduction
-+++ a/scripts/gen_lineinfo.c
-@@ -2013,6 +2013,45 @@ count:
- 	}
- }
- 
++/* --------------- helpers --------------- */
++
++static char *alloc_sym_buf(struct kunit *test)
++{
++	char *buf = kunit_kzalloc(test, KSYM_SYMBOL_LEN, GFP_KERNEL);
++
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, buf);
++	return buf;
++}
++
 +/*
-+ * Emit the LEB128 delta-compressed data stream for one block.
-+ * @base is the absolute index of the first entry, @count is the number of
-+ * entries in this block (<= LINEINFO_BLOCK_ENTRIES).  Used by both vmlinux
-+ * mode (one section, full entries[]) and module mode (per-section ranges).
++ * Function-pointer casts yield the descriptor address on architectures
++ * with function descriptors (e.g. ppc64 ELFv1, parisc64); resolve to the
++ * code address the lineinfo tables actually cover.
 + */
-+static void emit_block_data_range(unsigned int base, unsigned int count)
++static unsigned long target_addr(const void *fn)
 +{
-+	if (!count)
++	return (unsigned long)dereference_function_descriptor((void *)fn);
++}
++
++/*
++ * When the test is built as a module but CONFIG_KALLSYMS_LINEINFO_MODULES
++ * is disabled, the test module's own functions have no lineinfo tables, so
++ * every test that expects annotations on local targets must skip rather
++ * than fail.
++ */
++static void skip_without_module_lineinfo(struct kunit *test)
++{
++	if (IS_MODULE(CONFIG_LINEINFO_KUNIT_TEST) &&
++	    !IS_ENABLED(CONFIG_KALLSYMS_LINEINFO_MODULES))
++		kunit_skip(test,
++			   "KALLSYMS_LINEINFO_MODULES disabled; test module has no lineinfo");
++}
++
++/*
++ * Format a symbol the way a stack trace prints it.  Every variant that
++ * prints an offset appends the " (file:line)" annotation: sprint_symbol()
++ * behind %pS, sprint_symbol_build_id() behind %pSb and sprint_backtrace()
++ * behind %pB.  Only sprint_symbol_no_offset(), behind %ps, leaves it off.
++ *
++ * sprint_backtrace() subtracts 1 from the address to handle tail-call
++ * return-address corrections; pass @addr + 1 to recover the original.
++ */
++static int sprint_with_lineinfo(char *buf, unsigned long addr)
++{
++	return sprint_backtrace(buf, addr + 1);
++}
++
++/*
++ * Whether two sprint_*() results name the same symbol.  Compared on the
++ * output rather than against a spelled-out name, since the PowerPC ELFv1
++ * ABI gives code symbols a leading dot.
++ */
++static bool same_symbol(const char *a, const char *b)
++{
++	size_t len = strcspn(a, "+");
++
++	return len == strcspn(b, "+") && !strncmp(a, b, len);
++}
++
++/*
++ * Return true if @buf contains a lineinfo annotation matching
++ * the pattern " (<path>:<digits>)".
++ *
++ * The path may be a full path like "lib/tests/lineinfo_kunit.c" or
++ * a shortened form from module lineinfo (e.g., just a directory name).
++ */
++static bool has_lineinfo(const char *buf)
++{
++	const char *p, *colon, *end;
++
++	p = strstr(buf, " (");
++	if (!p)
++		return false;
++	p += 2; /* skip " (" */
++
++	colon = strchr(p, ':');
++	if (!colon || colon == p)
++		return false;
++
++	/* After colon: one or more digits then ')' */
++	end = colon + 1;
++	if (*end < '0' || *end > '9')
++		return false;
++	while (*end >= '0' && *end <= '9')
++		end++;
++	return *end == ')';
++}
++
++/*
++ * Extract line number from a lineinfo annotation.
++ * Returns 0 if not found.
++ */
++static unsigned int extract_line(const char *buf)
++{
++	const char *p, *colon;
++	unsigned int line = 0;
++
++	p = strstr(buf, " (");
++	if (!p)
++		return 0;
++
++	colon = strchr(p + 2, ':');
++	if (!colon)
++		return 0;
++
++	colon++;
++	while (*colon >= '0' && *colon <= '9') {
++		line = line * 10 + (*colon - '0');
++		colon++;
++	}
++	return line;
++}
++
++/*
++ * Check if the lineinfo annotation contains the given filename substring.
++ */
++static bool lineinfo_contains_file(const char *buf, const char *name)
++{
++	const char *p, *colon;
++
++	p = strstr(buf, " (");
++	if (!p)
++		return false;
++
++	colon = strchr(p + 2, ':');
++	if (!colon)
++		return false;
++
++	/* Search for @name between '(' and ':' */
++	return strnstr(p + 1, name, colon - p - 1) != NULL;
++}
++
++/* --------------- target functions --------------- */
++
++static noinline int lineinfo_target_normal(void)
++{
++	barrier();
++	return 42;
++}
++
++static noinline int lineinfo_target_short(void)
++{
++	barrier();
++	return 1;
++}
++
++static noinline int lineinfo_target_with_arg(int x)
++{
++	barrier();
++	return x + 1;
++}
++
++static noinline int lineinfo_target_many_lines(void)
++{
++	/*
++	 * volatile forces a load/store per statement so the function keeps
++	 * one line-table row per source line (and a body large enough for
++	 * mid-function lookups) at any optimization level; without it the
++	 * compiler folds the arithmetic to a single constant.
++	 */
++	volatile int a = 0;
++
++	barrier();
++	a += 1;
++	a += 2;
++	a += 3;
++	a += 4;
++	a += 5;
++	a += 6;
++	a += 7;
++	a += 8;
++	a += 9;
++	a += 10;
++	barrier();
++	return a;
++}
++
++static __always_inline int lineinfo_inline_helper(void)
++{
++	return 99;
++}
++
++static noinline int lineinfo_inline_caller(void)
++{
++	barrier();
++	return lineinfo_inline_helper();
++}
++
++static noinline int lineinfo_cross_file_caller(int x)
++{
++	return lineinfo_header_helper(x);
++}
++
++/* 10-deep call chain */
++static noinline int lineinfo_chain_10(void) { barrier(); return 10; }
++static noinline int lineinfo_chain_9(void)  { barrier(); return lineinfo_chain_10(); }
++static noinline int lineinfo_chain_8(void)  { barrier(); return lineinfo_chain_9(); }
++static noinline int lineinfo_chain_7(void)  { barrier(); return lineinfo_chain_8(); }
++static noinline int lineinfo_chain_6(void)  { barrier(); return lineinfo_chain_7(); }
++static noinline int lineinfo_chain_5(void)  { barrier(); return lineinfo_chain_6(); }
++static noinline int lineinfo_chain_4(void)  { barrier(); return lineinfo_chain_5(); }
++static noinline int lineinfo_chain_3(void)  { barrier(); return lineinfo_chain_4(); }
++static noinline int lineinfo_chain_2(void)  { barrier(); return lineinfo_chain_3(); }
++static noinline int lineinfo_chain_1(void)  { barrier(); return lineinfo_chain_2(); }
++
++/* --------------- Group A: Basic lineinfo presence --------------- */
++
++static void test_normal_function(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++
++	skip_without_module_lineinfo(test);
++
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo in: %s", buf);
++	KUNIT_EXPECT_TRUE_MSG(test,
++			      lineinfo_contains_file(buf, "lineinfo_kunit.c"),
++			      "Wrong file in: %s", buf);
++}
++
++static void test_noinline_function(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_with_arg);
++
++	skip_without_module_lineinfo(test);
++
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo in: %s", buf);
++}
++
++static void test_inline_function(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_inline_caller);
++
++	skip_without_module_lineinfo(test);
++
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo for inline caller in: %s", buf);
++	KUNIT_EXPECT_TRUE_MSG(test,
++			      lineinfo_contains_file(buf, "lineinfo_kunit.c"),
++			      "Wrong file in: %s", buf);
++}
++
++/*
++ * The inlined body has to win over the call site.  Several line-program
++ * rows share the address where an inlined call begins, and all but the
++ * last cover zero bytes; picking any other row reports the caller's file,
++ * which is what addr2line would not do.
++ */
++static void test_cross_file_inline(struct kunit *test)
++{
++	char *first = alloc_sym_buf(test);
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_cross_file_caller);
++	bool found = false;
++
++	skip_without_module_lineinfo(test);
++
++	sprint_with_lineinfo(first, addr);
++
++	/*
++	 * Walk the function while the symbol still resolves to it, rather
++	 * than asking kallsyms for its size: kallsyms_lookup_size_offset()
++	 * is not exported to modules.
++	 */
++	for (unsigned long i = 0; i < 4096; i++) {
++		sprint_with_lineinfo(buf, addr + i);
++		if (!same_symbol(buf, first))
++			break;
++		if (lineinfo_contains_file(buf, "lineinfo_kunit.h")) {
++			found = true;
++			break;
++		}
++	}
++
++	KUNIT_EXPECT_TRUE_MSG(test, found,
++			      "no address in lineinfo_cross_file_caller resolves to the inlined body's header");
++}
++
++static void test_short_function(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_short);
++
++	skip_without_module_lineinfo(test);
++
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo for short function in: %s", buf);
++}
++
++static void test_many_lines_function(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_many_lines);
++	unsigned int line;
++
++	skip_without_module_lineinfo(test);
++
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo in: %s", buf);
++	line = extract_line(buf);
++	KUNIT_EXPECT_GT_MSG(test, line, (unsigned int)0,
++			    "Line number should be > 0 in: %s", buf);
++}
++
++/* --------------- Group B: Deep call chain --------------- */
++
++typedef int (*chain_fn_t)(void);
++
++static void test_deep_call_chain(struct kunit *test)
++{
++	static const chain_fn_t chain_fns[] = {
++		lineinfo_chain_1,  lineinfo_chain_2,
++		lineinfo_chain_3,  lineinfo_chain_4,
++		lineinfo_chain_5,  lineinfo_chain_6,
++		lineinfo_chain_7,  lineinfo_chain_8,
++		lineinfo_chain_9,  lineinfo_chain_10,
++	};
++	char *buf = alloc_sym_buf(test);
++	int i, found = 0;
++
++	skip_without_module_lineinfo(test);
++
++	/* Call chain to prevent dead-code elimination */
++	KUNIT_ASSERT_EQ(test, lineinfo_chain_1(), 10);
++
++	for (i = 0; i < ARRAY_SIZE(chain_fns); i++) {
++		unsigned long addr = target_addr(chain_fns[i]);
++
++		sprint_with_lineinfo(buf, addr);
++		if (has_lineinfo(buf))
++			found++;
++	}
++
++	/*
++	 * Not every tiny function gets DWARF line info (compiler may
++	 * omit it for very small stubs), but at least some should.
++	 */
++	KUNIT_EXPECT_GT_MSG(test, found, 0,
++			    "None of the 10 chain functions had lineinfo");
++}
++
++/* --------------- Group C: sprint_symbol API variants --------------- */
++
++static void test_sprint_symbol_format(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++
++	sprint_symbol(buf, addr);
++
++	/* Should contain +0x and /0x for offset/size */
++	KUNIT_EXPECT_NOT_NULL_MSG(test, strstr(buf, "+0x"),
++				  "Missing offset in: %s", buf);
++	KUNIT_EXPECT_NOT_NULL_MSG(test, strstr(buf, "/0x"),
++				  "Missing size in: %s", buf);
++	/*
++	 * Only sprint_symbol_no_offset(), which backs lowercase %ps, stays
++	 * bare; see test_sprint_symbol_no_offset().
++	 */
++	skip_without_module_lineinfo(test);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "Missing lineinfo in sprint_symbol output: %s",
++			      buf);
++}
++
++static void test_sprint_backtrace(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++
++	skip_without_module_lineinfo(test);
++
++	/* sprint_backtrace subtracts 1 internally to handle tail calls */
++	sprint_backtrace(buf, addr + 1);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo in backtrace: %s", buf);
++	KUNIT_EXPECT_TRUE_MSG(test,
++			      lineinfo_contains_file(buf, "lineinfo_kunit.c"),
++			      "Wrong file in backtrace: %s", buf);
++}
++
++static void test_sprint_backtrace_build_id(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++
++	skip_without_module_lineinfo(test);
++
++	sprint_backtrace_build_id(buf, addr + 1);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo in backtrace_build_id: %s", buf);
++}
++
++static void test_sprint_symbol_no_offset(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++
++	sprint_symbol_no_offset(buf, addr);
++	/* No "+0x" in output */
++	KUNIT_EXPECT_NULL_MSG(test, strstr(buf, "+0x"),
++			      "Unexpected offset in no_offset: %s", buf);
++	/*
++	 * The one variant that stays bare: it backs lowercase %ps, which
++	 * callers suffix with a literal "()".
++	 */
++	KUNIT_EXPECT_FALSE_MSG(test, has_lineinfo(buf),
++			       "Unexpected lineinfo in no_offset: %s", buf);
++}
++
++/* --------------- Group D: printk format specifiers --------------- */
++
++static void test_pS_format(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	void *addr = lineinfo_target_normal;
++
++	skip_without_module_lineinfo(test);
++
++	snprintf(buf, KSYM_SYMBOL_LEN, "%pS", addr);
++	/*
++	 * %pS uses sprint_symbol(), which annotates: the generic
++	 * stack_trace_print() prints every frame with %pS.
++	 */
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "Missing lineinfo in %%pS: %s", buf);
++}
++
++static void test_pBb_format(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	/*
++	 * %pBb uses sprint_backtrace_build_id which subtracts 1 from the
++	 * address, so pass addr+1 to resolve back to the function.
++	 */
++	void *addr = (void *)(target_addr(lineinfo_target_normal) + 1);
++
++	skip_without_module_lineinfo(test);
++
++	snprintf(buf, KSYM_SYMBOL_LEN, "%pBb", addr);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo in %%pBb: %s", buf);
++}
++
++static void test_pSR_format(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	void *addr = lineinfo_target_normal;
++
++	skip_without_module_lineinfo(test);
++
++	snprintf(buf, KSYM_SYMBOL_LEN, "%pSR", addr);
++	/* %pSR is a sprint_symbol() variant; same rationale as %pS. */
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "Missing lineinfo in %%pSR: %s", buf);
++}
++
++/* --------------- Group E: Address edge cases --------------- */
++
++static void test_symbol_start_addr(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++
++	skip_without_module_lineinfo(test);
++
++	/*
++	 * sprint_with_lineinfo() passes the start plus one, which
++	 * sprint_backtrace() looks up as the start itself but prints as
++	 * "+0x1/".  Verify the symbol resolves and carries lineinfo.
++	 */
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_EXPECT_TRUE_MSG(test,
++			      strnstr(buf, "lineinfo_target_normal",
++				      KSYM_SYMBOL_LEN) != NULL,
++			      "Didn't resolve to expected function: %s", buf);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo at function start: %s", buf);
++}
++
++static void test_symbol_nonzero_offset(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++
++	skip_without_module_lineinfo(test);
++
++	/*
++	 * sprint_backtrace subtracts 1 internally.
++	 * Passing addr+2 resolves to addr+1 which is inside the function
++	 * at a non-zero offset.
++	 */
++	sprint_backtrace(buf, addr + 2);
++	KUNIT_EXPECT_TRUE_MSG(test,
++			      strnstr(buf, "lineinfo_target_normal",
++				      KSYM_SYMBOL_LEN) != NULL,
++			      "Didn't resolve to expected function: %s", buf);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo at non-zero offset: %s", buf);
++}
++
++static void test_unknown_address(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++
++	sprint_symbol(buf, 1UL);
++	/* Should be "0x1" with no lineinfo */
++	KUNIT_EXPECT_NOT_NULL_MSG(test, strstr(buf, "0x1"),
++				  "Expected hex address for bogus addr: %s", buf);
++	KUNIT_EXPECT_FALSE_MSG(test, has_lineinfo(buf),
++			       "Unexpected lineinfo for bogus addr: %s", buf);
++}
++
++static void test_kernel_function_lineinfo(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(sprint_symbol);
++
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo for sprint_symbol: %s", buf);
++	KUNIT_EXPECT_TRUE_MSG(test,
++			      lineinfo_contains_file(buf, "kallsyms.c"),
++			      "Expected kallsyms.c in: %s", buf);
++}
++
++static void test_init_text_no_stale_lineinfo(struct kunit *test)
++{
++#if IS_BUILTIN(CONFIG_LINEINFO_KUNIT_TEST)
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = (unsigned long)_sinittext + 16;
++
++	/*
++	 * The table stops at _etext, so a lookup past it must not inherit
++	 * the last covered entry.  Not every layout puts .init.text there:
++	 * UML links it inside [_text, _etext), where an annotation is the
++	 * correct answer and proves nothing about the cap.
++	 */
++	if (addr >= (unsigned long)_text && addr < (unsigned long)_etext)
++		kunit_skip(test, "init text is inside [_text, _etext) in this layout");
++
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_EXPECT_FALSE_MSG(test, has_lineinfo(buf),
++			       "Stale lineinfo for init-text address: %s", buf);
++#else
++	kunit_skip(test, "_sinittext not accessible from modules");
++#endif
++}
++
++/* --------------- Group F: Module path --------------- */
++
++static void test_second_object_lineinfo(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_second_file);
++
++	skip_without_module_lineinfo(test);
++
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo in: %s", buf);
++	KUNIT_EXPECT_TRUE_MSG(test,
++			      lineinfo_contains_file(buf,
++						     "lineinfo_kunit_second.c"),
++			      "Wrong file in: %s", buf);
++}
++
++static void test_module_function_lineinfo(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++
++	skip_without_module_lineinfo(test);
++
++	if (!IS_MODULE(CONFIG_LINEINFO_KUNIT_TEST)) {
++		kunit_skip(test, "Test only meaningful when built as module");
 +		return;
-+
-+	/* Entry 0: file_id, line (both unsigned) */
-+	printf("\t.uleb128 %u\n", entries[base].file_id);
-+	printf("\t.uleb128 %u\n", entries[base].line);
-+
-+	/* Entries 1..N: addr_delta (unsigned), file/line deltas (signed) */
-+	for (unsigned int i = 1; i < count; i++) {
-+		unsigned int idx = base + i;
-+
-+		printf("\t.uleb128 %u\n",
-+		       entries[idx].offset - entries[idx - 1].offset);
-+		printf("\t.sleb128 %d\n",
-+		       (int)entries[idx].file_id - (int)entries[idx - 1].file_id);
-+		printf("\t.sleb128 %d\n",
-+		       (int)entries[idx].line - (int)entries[idx - 1].line);
 +	}
++
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_EXPECT_NOT_NULL_MSG(test,
++				  strstr(buf, "[lineinfo_kunit"),
++				  "Missing module name in: %s", buf);
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "No lineinfo for module function: %s", buf);
++	KUNIT_EXPECT_TRUE_MSG(test,
++			      lineinfo_contains_file(buf, "lineinfo_kunit.c"),
++			      "Wrong file for module function: %s", buf);
 +}
 +
-+/* Vmlinux-mode wrapper: pick block index out of the global entries[]. */
-+static void emit_block_data(unsigned int block)
++/* --------------- Group G: Stress --------------- */
++
++struct lineinfo_stress_data {
++	unsigned long addr;
++	atomic_t failures;
++};
++
++static void lineinfo_stress_fn(void *info)
 +{
-+	unsigned int base = block * LINEINFO_BLOCK_ENTRIES;
-+	unsigned int count = num_entries - base;
++	struct lineinfo_stress_data *data = info;
++	char buf[KSYM_SYMBOL_LEN];
++	int i;
 +
-+	if (count > LINEINFO_BLOCK_ENTRIES)
-+		count = LINEINFO_BLOCK_ENTRIES;
-+	emit_block_data_range(base, count);
++	for (i = 0; i < 100; i++) {
++		sprint_with_lineinfo(buf, data->addr);
++		if (!has_lineinfo(buf))
++			atomic_inc(&data->failures);
++	}
 +}
 +
- static void compute_file_offsets(void)
- {
- 	unsigned int offset = 0;
-@@ -2036,6 +2075,11 @@ static void print_escaped_asciz(const ch
- 
- static void output_assembly(void)
- {
-+	unsigned int num_blocks;
++static void test_concurrent_sprint_symbol(struct kunit *test)
++{
++	struct lineinfo_stress_data data;
 +
-+	num_blocks = num_entries ?
-+		(num_entries + LINEINFO_BLOCK_ENTRIES - 1) / LINEINFO_BLOCK_ENTRIES : 0;
++	skip_without_module_lineinfo(test);
 +
- 	printf("/* SPDX-License-Identifier: GPL-2.0 */\n");
- 	printf("/*\n");
- 	printf(" * Automatically generated by scripts/gen_lineinfo\n");
-@@ -2056,29 +2100,40 @@ static void output_assembly(void)
- 	printf("lineinfo_num_files:\n");
- 	printf("\t.long %u\n\n", num_files);
- 
--	/* Sorted address offsets from _text */
--	printf("\t.globl lineinfo_addrs\n");
-+	/* Number of blocks */
-+	printf("\t.globl lineinfo_num_blocks\n");
- 	printf("\t.balign 4\n");
--	printf("lineinfo_addrs:\n");
--	for (unsigned int i = 0; i < num_entries; i++)
--		printf("\t.long 0x%x\n", entries[i].offset);
--	printf("\n");
-+	printf("lineinfo_num_blocks:\n");
-+	printf("\t.long %u\n\n", num_blocks);
- 
--	/* File IDs, parallel to addrs (u16 -- supports up to 65535 files) */
--	printf("\t.globl lineinfo_file_ids\n");
--	printf("\t.balign 2\n");
--	printf("lineinfo_file_ids:\n");
--	for (unsigned int i = 0; i < num_entries; i++)
--		printf("\t.short %u\n", entries[i].file_id);
--	printf("\n");
-+	/* Block first-addresses for binary search */
-+	printf("\t.globl lineinfo_block_addrs\n");
-+	printf("\t.balign 4\n");
-+	printf("lineinfo_block_addrs:\n");
-+	for (unsigned int i = 0; i < num_blocks; i++)
-+		printf("\t.long 0x%x\n", entries[i * LINEINFO_BLOCK_ENTRIES].offset);
- 
--	/* Line numbers, parallel to addrs */
--	printf("\t.globl lineinfo_lines\n");
-+	/* Block byte offsets into compressed stream */
-+	printf("\t.globl lineinfo_block_offsets\n");
- 	printf("\t.balign 4\n");
--	printf("lineinfo_lines:\n");
--	for (unsigned int i = 0; i < num_entries; i++)
--		printf("\t.long %u\n", entries[i].line);
--	printf("\n");
-+	printf("lineinfo_block_offsets:\n");
-+	for (unsigned int i = 0; i < num_blocks; i++)
-+		printf("\t.long .Lblock_%u - lineinfo_data\n", i);
++	data.addr = target_addr(lineinfo_target_normal);
++	atomic_set(&data.failures, 0);
 +
-+	/* Compressed data size */
-+	printf("\t.globl lineinfo_data_size\n");
-+	printf("\t.balign 4\n");
-+	printf("lineinfo_data_size:\n");
-+	printf("\t.long .Ldata_end - lineinfo_data\n\n");
++	on_each_cpu(lineinfo_stress_fn, &data, 1);
 +
-+	/* Compressed data stream */
-+	printf("\t.globl lineinfo_data\n");
-+	printf("lineinfo_data:\n");
-+	for (unsigned int i = 0; i < num_blocks; i++) {
-+		printf(".Lblock_%u:\n", i);
-+		emit_block_data(i);
++	KUNIT_EXPECT_EQ_MSG(test, atomic_read(&data.failures), 0,
++			    "Concurrent lineinfo failures detected");
++}
++
++static void test_rapid_sprint_symbol(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++	int i, failures = 0;
++
++	skip_without_module_lineinfo(test);
++
++	for (i = 0; i < 1000; i++) {
++		sprint_with_lineinfo(buf, addr);
++		if (!has_lineinfo(buf))
++			failures++;
 +	}
-+	printf(".Ldata_end:\n\n");
- 
- 	/* File string offset table */
- 	printf("\t.globl lineinfo_file_offsets\n");
-@@ -2086,45 +2141,39 @@ static void output_assembly(void)
- 	printf("lineinfo_file_offsets:\n");
- 	for (unsigned int i = 0; i < num_files; i++)
- 		printf("\t.long %u\n", files[i]->str_offset);
--	printf("\n");
- 
- 	/* Filenames size */
--	{
--		unsigned int fsize = 0;
--
--		for (unsigned int i = 0; i < num_files; i++)
--			fsize += strlen(files[i]->name) + 1;
--		printf("\t.globl lineinfo_filenames_size\n");
--		printf("\t.balign 4\n");
--		printf("lineinfo_filenames_size:\n");
--		printf("\t.long %u\n\n", fsize);
--	}
-+	printf("\t.globl lineinfo_filenames_size\n");
-+	printf("\t.balign 4\n");
-+	printf("lineinfo_filenames_size:\n");
-+	printf("\t.long .Lfilenames_end - lineinfo_filenames\n\n");
- 
- 	/* Concatenated NUL-terminated filenames */
- 	printf("\t.globl lineinfo_filenames\n");
- 	printf("lineinfo_filenames:\n");
- 	for (unsigned int i = 0; i < num_files; i++)
- 		print_escaped_asciz(files[i]->name);
--	printf("\n");
-+	printf(".Lfilenames_end:\n");
- }
- 
- /*
-- * Emit one per-section table in the simple flat-array layout:
-+ * Emit one per-section table.  @suffix uniquifies the local labels so
-+ * multiple tables can coexist in a single output blob; @blob_root_label
-+ * is the symbol for the start of the enclosing blob (used for
-+ * table_offset = .Lhdr - .Lroot).
-  *
-- *   mod_lineinfo_header
-- *   addrs[count]    (u32, sorted)
-- *   file_ids[count] (u16) + 2-byte pad if count is odd
-- *   lines[count]    (u32)
-- *   file_offsets[]  (u32)
-- *   filenames[]
-- *
-- * @suffix uniquifies labels so multiple tables can coexist in one blob.
-- * Caller has sorted entries[] so this section's entries occupy [first,
-- * first + count).
-+ * Caller has already sorted entries[] so this section's entries occupy
-+ * the contiguous range [first, first + count).  This function emits
-+ * block-relative addresses computed from entries[first + N].offset.
-  */
- static void emit_section_table(unsigned int first, unsigned int count,
- 			       const char *suffix)
- {
-+	unsigned int num_blocks;
 +
-+	num_blocks = count ?
-+		(count + LINEINFO_BLOCK_ENTRIES - 1) / LINEINFO_BLOCK_ENTRIES : 0;
++	KUNIT_EXPECT_EQ_MSG(test, failures, 0,
++			    "Rapid sprint_symbol failures: %d/1000", failures);
++}
 +
- 	/*
- 	 * Align before defining the label, not after: the descriptor stores
- 	 * table_offset as .Lhdr - .Lroot, and every field offset inside the
-@@ -2135,29 +2184,45 @@ static void emit_section_table(unsigned
- 	printf("\t.balign 4\n");
- 	printf(".Lhdr%s:\n", suffix);
- 	printf("\t.long %u\t\t/* num_entries */\n", count);
-+	printf("\t.long %u\t\t/* num_blocks */\n", num_blocks);
- 	printf("\t.long %u\t\t/* num_files */\n", num_files);
-+	printf("\t.long .Lblk_addrs%s - .Lhdr%s\n", suffix, suffix);
-+	printf("\t.long .Lblk_offsets_end%s - .Lblk_addrs%s\n", suffix, suffix);
-+	printf("\t.long .Ldata%s - .Lhdr%s\n", suffix, suffix);
-+	printf("\t.long .Ldata_end%s - .Ldata%s\n", suffix, suffix);
-+	printf("\t.long .Lfile_offsets%s - .Lhdr%s\n", suffix, suffix);
-+	printf("\t.long .Lfile_offsets_end%s - .Lfile_offsets%s\n", suffix, suffix);
-+	printf("\t.long .Lfilenames%s - .Lhdr%s\n", suffix, suffix);
- 	printf("\t.long .Lfilenames_end%s - .Lfilenames%s\n\n", suffix, suffix);
- 
--	/* addrs[] */
--	for (unsigned int i = 0; i < count; i++)
--		printf("\t.long 0x%x\n", entries[first + i].offset);
--
--	/* file_ids[] */
--	for (unsigned int i = 0; i < count; i++)
--		printf("\t.short %u\n", entries[first + i].file_id);
--	if (count & 1)
--		printf("\t.short 0\t\t/* pad to align lines[] */\n");
--
--	/* lines[] */
--	for (unsigned int i = 0; i < count; i++)
--		printf("\t.long %u\n", entries[first + i].line);
-+	printf(".Lblk_addrs%s:\n", suffix);
-+	for (unsigned int i = 0; i < num_blocks; i++)
-+		printf("\t.long 0x%x\n",
-+		       entries[first + i * LINEINFO_BLOCK_ENTRIES].offset);
++/* --------------- Group H: Safety and plausibility --------------- */
 +
-+	printf(".Lblk_offsets%s:\n", suffix);
-+	for (unsigned int i = 0; i < num_blocks; i++)
-+		printf("\t.long .Lblock%s_%u - .Ldata%s\n", suffix, i, suffix);
-+	printf(".Lblk_offsets_end%s:\n\n", suffix);
++static void test_line_number_plausible(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++	unsigned int line;
 +
-+	printf(".Ldata%s:\n", suffix);
-+	for (unsigned int i = 0; i < num_blocks; i++) {
-+		unsigned int base = first + i * LINEINFO_BLOCK_ENTRIES;
-+		unsigned int n = count - i * LINEINFO_BLOCK_ENTRIES;
++	skip_without_module_lineinfo(test);
 +
-+		if (n > LINEINFO_BLOCK_ENTRIES)
-+			n = LINEINFO_BLOCK_ENTRIES;
-+		printf(".Lblock%s_%u:\n", suffix, i);
-+		emit_block_data_range(base, n);
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_ASSERT_TRUE(test, has_lineinfo(buf));
++
++	line = extract_line(buf);
++	KUNIT_EXPECT_GT_MSG(test, line, (unsigned int)0,
++			    "Line number should be > 0");
++	KUNIT_EXPECT_LT_MSG(test, line, (unsigned int)10000,
++			    "Line number %u implausibly large for this file",
++			    line);
++}
++
++static void test_buffer_no_overflow(struct kunit *test)
++{
++	const size_t canary_size = 16;
++	char *buf;
++	int i;
++
++	buf = kunit_kzalloc(test, KSYM_SYMBOL_LEN + canary_size, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, buf);
++
++	/* Fill canary area past KSYM_SYMBOL_LEN with 0xAA */
++	memset(buf + KSYM_SYMBOL_LEN, 0xAA, canary_size);
++
++	sprint_with_lineinfo(buf, target_addr(lineinfo_target_normal));
++
++	/* Verify canary bytes are untouched */
++	for (i = 0; i < canary_size; i++) {
++		KUNIT_EXPECT_EQ_MSG(test,
++				    (unsigned char)buf[KSYM_SYMBOL_LEN + i],
++				    (unsigned char)0xAA,
++				    "Buffer overflow at offset %d past KSYM_SYMBOL_LEN",
++				    i);
 +	}
-+	printf(".Ldata_end%s:\n", suffix);
++}
++
++static void test_dump_stack_no_crash(struct kunit *test)
++{
++	/* Just verify dump_stack() completes without panic */
++	dump_stack();
++	KUNIT_SUCCEED(test);
++}
++
++static void test_sprint_symbol_build_id(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++
++	skip_without_module_lineinfo(test);
++
++	sprint_symbol_build_id(buf, addr);
++	/*
++	 * Annotated: this backs %pSb, which is how arm64's
++	 * dump_backtrace_entry() prints every frame.
++	 */
++	KUNIT_EXPECT_TRUE_MSG(test, has_lineinfo(buf),
++			      "Missing lineinfo in sprint_symbol_build_id: %s",
++			      buf);
++}
++
++static void test_sleb128_edge_cases(struct kunit *test)
++{
++	u32 pos;
++	int32_t result;
++
++	/* Value 0: single byte 0x00 */
++	{
++		static const u8 data[] = { 0x00 };
++
++		pos = 0;
++		result = lineinfo_read_sleb128(data, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (int32_t)0);
++		KUNIT_EXPECT_EQ(test, pos, (u32)1);
++	}
++
++	/* Value -1: single byte 0x7F */
++	{
++		static const u8 data[] = { 0x7f };
++
++		pos = 0;
++		result = lineinfo_read_sleb128(data, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (int32_t)-1);
++		KUNIT_EXPECT_EQ(test, pos, (u32)1);
++	}
++
++	/* Value 1: single byte 0x01 */
++	{
++		static const u8 data[] = { 0x01 };
++
++		pos = 0;
++		result = lineinfo_read_sleb128(data, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (int32_t)1);
++		KUNIT_EXPECT_EQ(test, pos, (u32)1);
++	}
++
++	/* Value -64: single byte 0x40 */
++	{
++		static const u8 data[] = { 0x40 };
++
++		pos = 0;
++		result = lineinfo_read_sleb128(data, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (int32_t)-64);
++		KUNIT_EXPECT_EQ(test, pos, (u32)1);
++	}
++
++	/* Value 63: single byte 0x3F */
++	{
++		static const u8 data[] = { 0x3f };
++
++		pos = 0;
++		result = lineinfo_read_sleb128(data, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (int32_t)63);
++		KUNIT_EXPECT_EQ(test, pos, (u32)1);
++	}
++
++	/* Value -128: two bytes 0x80 0x7F */
++	{
++		static const u8 data[] = { 0x80, 0x7f };
++
++		pos = 0;
++		result = lineinfo_read_sleb128(data, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (int32_t)-128);
++		KUNIT_EXPECT_EQ(test, pos, (u32)2);
++	}
++
++	/* Value INT32_MIN: five bytes, high bits land at shift 28 */
++	{
++		static const u8 data[] = { 0x80, 0x80, 0x80, 0x80, 0x78 };
++		const u8 *p = data;
++
++		/* Defeat constant folding so the runtime decoder runs. */
++		OPTIMIZER_HIDE_VAR(p);
++		pos = 0;
++		result = lineinfo_read_sleb128(p, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (int32_t)INT_MIN);
++		KUNIT_EXPECT_EQ(test, pos, (u32)5);
++	}
++
++	/* Value INT32_MAX: five bytes */
++	{
++		static const u8 data[] = { 0xff, 0xff, 0xff, 0xff, 0x07 };
++		const u8 *p = data;
++
++		OPTIMIZER_HIDE_VAR(p);
++		pos = 0;
++		result = lineinfo_read_sleb128(p, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (int32_t)INT_MAX);
++		KUNIT_EXPECT_EQ(test, pos, (u32)5);
++	}
++}
++
++static void test_uleb128_edge_cases(struct kunit *test)
++{
++	u32 pos, result;
++
++	/* Value 0: single byte 0x00 */
++	{
++		static const u8 data[] = { 0x00 };
++
++		pos = 0;
++		result = lineinfo_read_uleb128(data, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (u32)0);
++		KUNIT_EXPECT_EQ(test, pos, (u32)1);
++	}
++
++	/* Value 127: single byte 0x7F */
++	{
++		static const u8 data[] = { 0x7F };
++
++		pos = 0;
++		result = lineinfo_read_uleb128(data, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (u32)127);
++		KUNIT_EXPECT_EQ(test, pos, (u32)1);
++	}
++
++	/* Value 128: two bytes 0x80 0x01 */
++	{
++		static const u8 data[] = { 0x80, 0x01 };
++
++		pos = 0;
++		result = lineinfo_read_uleb128(data, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (u32)128);
++		KUNIT_EXPECT_EQ(test, pos, (u32)2);
++	}
++
++	/* Max u32 0xFFFFFFFF: 5 bytes */
++	{
++		static const u8 data[] = { 0xFF, 0xFF, 0xFF, 0xFF, 0x0F };
++
++		pos = 0;
++		result = lineinfo_read_uleb128(data, &pos, sizeof(data));
++		KUNIT_EXPECT_EQ(test, result, (u32)0xFFFFFFFF);
++		KUNIT_EXPECT_EQ(test, pos, (u32)5);
++	}
++
++	/* Truncated input: pos >= end returns 0 */
++	{
++		static const u8 data[] = { 0x80 };
++
++		pos = 0;
++		result = lineinfo_read_uleb128(data, &pos, 0);
++		KUNIT_EXPECT_EQ_MSG(test, result, (u32)0,
++				    "Expected 0 for empty input");
++	}
++
++	/* Truncated mid-varint: continuation byte but end reached */
++	{
++		static const u8 data[] = { 0x80 };
++
++		pos = 0;
++		result = lineinfo_read_uleb128(data, &pos, 1);
++		KUNIT_EXPECT_EQ_MSG(test, result, (u32)0,
++				    "Expected 0 for truncated varint");
++		KUNIT_EXPECT_EQ(test, pos, (u32)1);
++	}
++}
++
++/*
++ * The symbol-boundary guard must reject an entry belonging to a preceding
++ * symbol, but must still accept one that sits exactly on the symbol start.
++ *
++ * gen_lineinfo used to collapse the second of two entries sharing a
++ * file:line, which left functions whose first entry was collapsed with
++ * nothing at or above their own start -- so this rejected them and the
++ * frame printed unannotated.  The generator now keeps (or synthesizes) an
++ * entry at every symbol start; this pins down the contract it relies on.
++ */
++static void test_lineinfo_search_min_offset(struct kunit *test)
++{
++	/*
++	 * One block, two entries with identical file:line at offsets 0 and
++	 * 0x40 -- exactly the pair deduplicate() used to collapse.
++	 * Entry 0 is uleb(file_id), uleb(line); the rest are
++	 * uleb(addr_delta), sleb(file_delta), sleb(line_delta).
++	 */
++	static const u8 data[] = { 0x00, 0x0a, 0x40, 0x00, 0x00 };
++	static const u32 blk_addrs[] = { 0 };
++	static const u32 blk_offsets[] = { 0 };
++	static const u32 file_offsets[] = { 0 };
++	static const char filenames[] = "test.c";
++	const struct lineinfo_table tbl = {
++		.blk_addrs	= blk_addrs,
++		.blk_offsets	= blk_offsets,
++		.data		= data,
++		.data_size	= sizeof(data),
++		.file_offsets	= file_offsets,
++		.filenames	= filenames,
++		.num_entries	= 2,
++		.num_blocks	= 1,
++		.num_files	= 1,
++		.filenames_size	= sizeof(filenames),
++	};
++	const char *file;
++	unsigned int line;
++
++	/* Symbol starts at 0x40 and owns the entry there: must resolve. */
++	file = NULL;
++	line = 0;
++	KUNIT_EXPECT_TRUE_MSG(test,
++			      lineinfo_search(&tbl, 0x50, 0x40, &file, &line),
++			      "entry exactly at the symbol start was rejected");
++	KUNIT_EXPECT_STREQ(test, file, "test.c");
++	KUNIT_EXPECT_EQ(test, line, 10u);
++
++	/* No min_offset bound: same answer. */
++	file = NULL;
++	line = 0;
++	KUNIT_EXPECT_TRUE(test,
++			  lineinfo_search(&tbl, 0x50, 0, &file, &line));
++	KUNIT_EXPECT_EQ(test, line, 10u);
++
++	/*
++	 * Symbol starts at 0x60, above every entry: the 0x40 entry belongs
++	 * to a preceding symbol and must not leak into this one.
++	 */
++	KUNIT_EXPECT_FALSE_MSG(test,
++			       lineinfo_search(&tbl, 0x70, 0x60, &file, &line),
++			       "entry below the symbol start was accepted");
++}
++
++static void test_line_number_accuracy(struct kunit *test)
++{
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_normal);
++	unsigned int line;
++
++	skip_without_module_lineinfo(test);
++
++	sprint_with_lineinfo(buf, addr);
++	KUNIT_ASSERT_TRUE(test, has_lineinfo(buf));
++
++	line = extract_line(buf);
++
++	/*
++	 * lineinfo_target_normal is defined around line 103-107.
++	 * Allow wide range: KASAN instrumentation and module lineinfo
++	 * address mapping can shift the reported line significantly.
++	 */
++	KUNIT_EXPECT_GE_MSG(test, line, (unsigned int)50,
++			    "Line %u too low for lineinfo_target_normal", line);
++	KUNIT_EXPECT_LE_MSG(test, line, (unsigned int)300,
++			    "Line %u too high for lineinfo_target_normal", line);
++}
++
++static void test_many_lines_mid_function(struct kunit *test)
++{
++	char *first = alloc_sym_buf(test);
++	char *buf = alloc_sym_buf(test);
++	unsigned long addr = target_addr(lineinfo_target_many_lines);
++	unsigned int line = 0;
++
++	skip_without_module_lineinfo(test);
++
++	sprint_with_lineinfo(first, addr);
++	KUNIT_ASSERT_TRUE(test, has_lineinfo(first));
++
++	/*
++	 * Find an annotated address from 8 bytes in (past the prologue)
++	 * onwards.  A fixed offset is not enough: instrumentation such as
++	 * KCOV or KCSAN can leave stretches that DWARF attributes to line 0,
++	 * which correctly print no annotation.  Hide the base from the
++	 * compiler so this does not become a static mid-function relocation
++	 * (sym+8), which objtool flags as a relocation to !ENDBR with
++	 * CONFIG_X86_KERNEL_IBT.
++	 */
++	OPTIMIZER_HIDE_VAR(addr);
++	for (unsigned long i = 8; i < 4096; i++) {
++		sprint_with_lineinfo(buf, addr + i);
++		if (!same_symbol(buf, first))
++			break;
++		if (has_lineinfo(buf)) {
++			line = extract_line(buf);
++			break;
++		}
++	}
++
++	KUNIT_ASSERT_GT_MSG(test, line, (unsigned int)0,
++			    "No annotated address after: %s", first);
++	KUNIT_EXPECT_GE_MSG(test, line, (unsigned int)50,
++			    "Line %u too low for mid-function", line);
++	KUNIT_EXPECT_LE_MSG(test, line, (unsigned int)700,
++			    "Line %u too high for mid-function", line);
++}
++
++/* --------------- Suite registration --------------- */
++
++static struct kunit_case lineinfo_test_cases[] = {
++	/* Group A: Basic lineinfo presence */
++	KUNIT_CASE(test_normal_function),
++	KUNIT_CASE(test_noinline_function),
++	KUNIT_CASE(test_inline_function),
++	KUNIT_CASE(test_cross_file_inline),
++	KUNIT_CASE(test_short_function),
++	KUNIT_CASE(test_many_lines_function),
++	/* Group B: Deep call chain */
++	KUNIT_CASE(test_deep_call_chain),
++	/* Group C: sprint_symbol API variants */
++	KUNIT_CASE(test_sprint_symbol_format),
++	KUNIT_CASE(test_sprint_backtrace),
++	KUNIT_CASE(test_sprint_backtrace_build_id),
++	KUNIT_CASE(test_sprint_symbol_no_offset),
++	/* Group D: printk format specifiers */
++	KUNIT_CASE(test_pS_format),
++	KUNIT_CASE(test_pBb_format),
++	KUNIT_CASE(test_pSR_format),
++	/* Group E: Address edge cases */
++	KUNIT_CASE(test_symbol_start_addr),
++	KUNIT_CASE(test_symbol_nonzero_offset),
++	KUNIT_CASE(test_unknown_address),
++	KUNIT_CASE(test_kernel_function_lineinfo),
++	KUNIT_CASE(test_init_text_no_stale_lineinfo),
++	/* Group F: Module path */
++	KUNIT_CASE(test_module_function_lineinfo),
++	KUNIT_CASE(test_second_object_lineinfo),
++	/* Group G: Stress */
++	KUNIT_CASE_SLOW(test_concurrent_sprint_symbol),
++	KUNIT_CASE_SLOW(test_rapid_sprint_symbol),
++	/* Group H: Safety and plausibility */
++	KUNIT_CASE(test_line_number_plausible),
++	KUNIT_CASE(test_buffer_no_overflow),
++	KUNIT_CASE(test_dump_stack_no_crash),
++	KUNIT_CASE(test_sprint_symbol_build_id),
++	/* Group I: Encoding/decoding and accuracy */
++	KUNIT_CASE(test_sleb128_edge_cases),
++	KUNIT_CASE(test_uleb128_edge_cases),
++	KUNIT_CASE(test_lineinfo_search_min_offset),
++	KUNIT_CASE(test_line_number_accuracy),
++	KUNIT_CASE(test_many_lines_mid_function),
++	{}
++};
++
++static struct kunit_suite lineinfo_test_suite = {
++	.name = "lineinfo",
++	.test_cases = lineinfo_test_cases,
++};
++kunit_test_suites(&lineinfo_test_suite);
++
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("KUnit tests for kallsyms lineinfo");
++MODULE_AUTHOR("Sasha Levin");
++MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
+diff --git a/lib/tests/lineinfo_kunit.h a/lib/tests/lineinfo_kunit.h
+new file mode 100644
+--- /dev/null
++++ a/lib/tests/lineinfo_kunit.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _LIB_TESTS_LINEINFO_KUNIT_H
++#define _LIB_TESTS_LINEINFO_KUNIT_H
++
++#include <linux/compiler.h>
++
++int lineinfo_target_second_file(int x);
++
++/*
++ * Inlined into lineinfo_cross_file_caller() in lineinfo_kunit.c, so the
++ * addresses it covers must resolve to this header rather than to the
++ * caller's file.  __always_inline because the test object is built with
++ * -fno-inline-functions-called-once.  The call gives the inlined body an
++ * instruction of its own: an arm64 build can fold "x + 1" into the
++ * caller's return sequence and leave no address attributed to this file.
++ */
++static __always_inline int lineinfo_header_helper(int x)
++{
++	return lineinfo_target_second_file(x) + 1;
++}
++
++#endif /* _LIB_TESTS_LINEINFO_KUNIT_H */
+diff --git a/lib/tests/lineinfo_kunit_second.c a/lib/tests/lineinfo_kunit_second.c
+new file mode 100644
+--- /dev/null
++++ a/lib/tests/lineinfo_kunit_second.c
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Second translation unit of the lineinfo KUnit test module.
++ *
++ * Copyright (c) 2026 Sasha Levin <sashal@kernel.org>
++ *
++ * A module built from one object file cannot tell whether per-compile-unit
++ * DWARF references were relocated: its only compile unit sits at offset 0,
++ * which is exactly what an unrelocated reference reads.  Keeping a target
++ * function in a second object makes the test cover the general case.
++ */
++
++#include <linux/compiler.h>
++
++#include "lineinfo_kunit.h"
++
++noinline int lineinfo_target_second_file(int x)
++{
++	barrier();
++	return x + 1;
++}
+--- a/lib/tests/Makefile~kallsyms-add-kunit-tests-for-lineinfo-feature
++++ a/lib/tests/Makefile
+@@ -40,6 +40,10 @@ obj-$(CONFIG_LIVEUPDATE_TEST) += liveupd
+ CFLAGS_longest_symbol_kunit.o += $(call cc-disable-warning, missing-prototypes)
+ obj-$(CONFIG_LONGEST_SYM_KUNIT_TEST) += longest_symbol_kunit.o
  
--	/* file_offsets[] */
- 	printf("\t.balign 4\n");
-+	printf(".Lfile_offsets%s:\n", suffix);
- 	for (unsigned int i = 0; i < num_files; i++)
- 		printf("\t.long %u\n", files[i]->str_offset);
-+	printf(".Lfile_offsets_end%s:\n\n", suffix);
- 
--	/* filenames[] */
- 	printf(".Lfilenames%s:\n", suffix);
- 	for (unsigned int i = 0; i < num_files; i++)
- 		print_escaped_asciz(files[i]->name);
-@@ -2437,7 +2502,11 @@ int main(int argc, char *argv[])
- 		deduplicate(NULL, 0);
- 		compute_file_offsets();
- 
--		verbose_msg("%u entries, %u files", num_entries, num_files);
-+		verbose_msg("%u entries, %u files, %u blocks",
-+			    num_entries, num_files,
-+			    num_entries ?
-+			    (num_entries + LINEINFO_BLOCK_ENTRIES - 1) /
-+			    LINEINFO_BLOCK_ENTRIES : 0);
- 
- 		output_assembly();
- 	}
++CFLAGS_lineinfo_kunit.o += $(call cc-option,-fno-inline-functions-called-once)
++obj-$(CONFIG_LINEINFO_KUNIT_TEST) += lineinfo_kunit_test.o
++lineinfo_kunit_test-y := lineinfo_kunit.o lineinfo_kunit_second.o
++
+ obj-$(CONFIG_MEMCPY_KUNIT_TEST) += memcpy_kunit.o
+ obj-$(CONFIG_MIN_HEAP_KUNIT_TEST) += min_heap_kunit.o
+ CFLAGS_overflow_kunit.o = $(call cc-disable-warning, tautological-constant-out-of-range-compare)
 _
 
 Patches currently in -mm which might be from sashal@kernel.org are
