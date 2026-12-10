@@ -1,52 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942337;
-	b=bxSEieY/U5PNJgZxk1V2ha9FXPNBNVfNw3fRPGlkryDpm3tLknRc4DsOu7vn+mlUugxr
-	 taVlkYDaYA4VhDtPrOkZokSkA7Dr18Jxkb6CPWgcoxyxJEzX+ZTK5bh9+rQlXKHiJ25IV
-	 9A/j2tR3pp94uDc/2ggFkFpnre5Lu1vrYTbnO/ymxGDi1xP7sHsbed66acVKsFxWrgD9f
-	 JEARKiuJ6AYDBH88KmQX/LcQw6YQmNNBfEtN6uwdcJ6GkEZbDCbBuGTVp6RCsZBF45oms
-	 3IlcRr7j2/tsFmMiPDNqnWP7BVWtf9ub6qPsxm1bKGt/PaxGir9EdSpggrzlgbwyg+Q==
+	t=1796942339;
+	b=clhLiP7HJoECdqx1hRGjhp7BsMJvOPvoZNNBwYh1AiwFMnSvtDUfNqT1G9PqaAsnawpQ
+	 Ca5hZT9ZuGAsv4rXKOmXCZ4VJrGsL95ZLkYe1oLQ7q+NBgLdIw05I66hX6cywwNNa1Zml
+	 FETkxi32Ybj5UHQlo4Nw70lfcGwIeZoQIVmDHUDCedPyWVOm0dzdUlv8WEBvsv99qp6iw
+	 LkXpJUoV2KbeyPWpVrvo9RRbvLgSM06EvFciK1BG3reLUEcgsh4dicqNU9C7Tefex9UUF
+	 uwsMDlPqv1T7sdfizFrgyeTrbyxpBUIJhaOtBoICTjGE1UXa99UtLUqNrgyvMxyHQSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942339;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=oGgmu0LOWJwX7tvHAIsuDOLmL1YKI/JSvFx9QkEosuU=;
-	b=C2kBLV0KxxIjWS8/C9gogME+lzxXjuT6ccV5j9WReqggtGMJMVx1iFPrUQXcWktC7DYR
-	 TayajEfQE4QgLiYTn6xti1p/mvtr/B0FIFAVJreOEdY7BD+7FL1CLSTqVzxSpVm5vKyVH
-	 MuJRvah+bxmgXBwsbhCcMXqJy78KIrBo7JMAOIVM/det8LTbs438RQonILe60duDEWh7r
-	 BRwp7cfbi0D8wFLdCtVNpY4uMxxppc5zWXQpg4GpDBAtLmYrXYjYrxWAbDizN6kbQPUJ6
-	 NDcnfqnoKHvl95yQ2WpfNB28V7pYj/m6D8Kh5eNkZZj4WMMamsvTG6onsTb2Dhe3wWw==
+	bh=VVQzTvfKRxo2EAR3XOIHOZ13dbdEe91PQYjgktjPlkU=;
+	b=iZINbmv3dCp60o0GcLr1DnlNNQa7gOn6+mVruMMmT8isrOD5sllNgld1ScfXx699+VWN
+	 ZK/DO/hxV+UhMKwXlVcTBtPnkwfR9j1Ox0B53C724qV19QZkc1I3iPyYLuvJqvZeHdBai
+	 bCN4GXTqYIdINf38wnDGe6dISh2qcHaIMjeJdjm4EG7ID76TF5LeTFQ9RoHDf/yR+avvx
+	 Z3jbylJxUdyW8EaUtjhbeBoCH82iwn7nlwzZtTKkFpNJp/mdOubJ/sr5XZ0vBmq9e9v+i
+	 vXPMRWOzKYS7bTWJj/LZUReS6WvUlTMBX5NbKUmJpBbXzb8UrVpegkaVD2Xo0nh1O6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oIM7y8HH;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="wyRsA9F/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DD4606A31A;
-	Thu, 10 Dec 2026 22:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD3C606A325
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:38:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oIM7y8HH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70EE01F0092B;
-	Thu, 10 Dec 2026 22:38:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=wyRsA9F/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B243D1F00936;
+	Thu, 10 Dec 2026 22:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942337;
-	bh=oGgmu0LOWJwX7tvHAIsuDOLmL1YKI/JSvFx9QkEosuU=;
+	d=linux-foundation.org; s=korg; t=1796942338;
+	bh=VVQzTvfKRxo2EAR3XOIHOZ13dbdEe91PQYjgktjPlkU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=oIM7y8HH1MnUjcE8z/LPb1I4spjPZUA+21erYy8tfqFgE99eTyLQ9hXehK3leSZid
-	 68kYIbePCKFaHkid8ZzNcL9cWL8tgDn7GlCwzEGxctByfs8pb1R9fT3INQIcNEVLxW
-	 lepSu1aGZsBU5RNNLOAVWSHLQmML9fNO5NIm8fyw=
-Date: Thu, 10 Dec 2026 14:38:57 -0800
-To: mm-commits@vger.kernel.org,vivek.kasireddy@intel.com,
-	stable@vger.kernel.org,osalvador@suse.de,muchun.song@linux.dev,
-	kraxel@redhat.com,jgg@ziepe.ca,gourry@gourry.net,david@kernel.org,
-	airlied@redhat.com,ackerleytng@google.com,4ncienth@gmail.com,
-	lihongfu@kylinos.cn,akpm@linux-foundation.org
+	b=wyRsA9F/50xfTUQY6br8nWqrxyAMHpXArseCHZOGvuppVDAqBHTAnLvCzVS2+oxgz
+	 IjNHwfr+JvuFhknV7+TntL+wZ0n61eYx4vMEmoFcNx/AeswpxthU1k4hQNMFDuaA3+
+	 LTrrvh0ubVcfRo/reo/TAGoXNSjaLGmTwRLRtlrY=
+Date: Thu, 10 Dec 2026 14:38:58 -0800
+To: mm-commits@vger.kernel.org,vlad.wing@gmail.com,harry@kernel.org,
+	catalin.marinas@arm.com,leitao@debian.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn>
-References: <20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn>
-Subject: [merged mm-stable] mm-hugetlb-charge-hugetlb-cgroup-and-memcg-in-alloc_hugetlb_folio_reserve.patch removed from -mm tree
-Message-Id: <20261210223857.70EE01F0092B@smtp.kernel.org>
+In-Reply-To: <20261112-kmemleak-scan-lock-break-v1-1-95808108d03c@debian.org>
+References: <20261112-kmemleak-scan-lock-break-v1-1-95808108d03c@debian.org>
+Subject: [merged mm-stable] mm-kmemleak-drop-kmemleak_lock-in-scan_block-when-it-is-contended.patch removed from -mm tree
+Message-Id: <20261210223858.B243D1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,141 +55,114 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: charge hugetlb cgroup and memcg in alloc_hugetlb_folio_reserve()
+     Subject: mm: kmemleak: drop kmemleak_lock in scan_block() when it is contended
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-charge-hugetlb-cgroup-and-memcg-in-alloc_hugetlb_folio_reserve.patch
+     mm-kmemleak-drop-kmemleak_lock-in-scan_block-when-it-is-contended.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Hongfu Li <lihongfu@kylinos.cn>
-Subject: mm/hugetlb: charge hugetlb cgroup and memcg in alloc_hugetlb_folio_reserve()
-Date: Thu, 12 Nov 2026 10:15:33 +0800
+From: Breno Leitao <leitao@debian.org>
+Subject: mm: kmemleak: drop kmemleak_lock in scan_block() when it is contended
+Date: Thu, 12 Nov 2026 03:48:01 -0800
 
-alloc_hugetlb_folio_reserve() hands out a folio from the hugetlb pool and
-consumes a global reservation, but unlike the fault path it never charged
-the folio to the hugetlb cgroup or to the memcg.  Folios allocated for
-memfd_pin_folios() through memfd_alloc_folio() were therefore silently
-bypassing the accounting: they are never charged to the hugetlb cgroup
-usage counter (hugetlb.<size>.current or hugetlb.<size>.usage_in_bytes),
-so the limits (hugetlb.<size>.max or hugetlb.<size>.limit_in_bytes) are
-bypassed.  In cgroup v2, with memory_hugetlb_accounting enabled, these
-folios are also not accounted in memory.current and are not bounded by
-memory.max.
+kmemleak_lock is a damn hot lock, used on allocations, free, NET_RX, etc. 
+It is also used on the scan, so, while scanning, most of the system is
+mostly waiting for the lock.
 
-Charge the folios to both the hugetlb cgroup and the memcg, just like
-hugetlb_alloc_folio() does.
+On meta fleet, this is, by far, the most contented lock.  This is not a
+big deal, because very few hosts run with kmemleak enabled, but, I think
+we can do better here.
 
-Test with a process that creates a hugetlb memfd and pins pages through
-UDMABUF_CREATE. The counters were read while the folio was still pinned:
+scan_block() takes kmemleak_lock once per block and keeps it, with
+interrupts disabled, for up to MAX_SCAN_SIZE bytes: 512 words, each
+needing up to two object tree lookups. Every allocation and free in the
+system needs the same lock to insert or remove its object, so each of
+them can wait for a whole block.
 
-Before this patch:
-$ echo $$ > /sys/fs/cgroup/test/cgroup.procs
-$ ./memfd-alloc-folio 1 &
-$ cat /sys/fs/cgroup/test/hugetlb.2MB.current
-0
-$ cat /sys/fs/cgroup/test/memory.current
-1351680
-$
+Keep taking the lock once per block, but in auto scan mode, check every
+64 words whether anybody is waiting for it and, if so, breathe (aka
+release it and take it again so that the waiters go first)
 
-After this patch:
-$ echo $$ > /sys/fs/cgroup/test/cgroup.procs
-$ ./memfd-alloc-folio 1 &
-$ cat /sys/fs/cgroup/test/hugetlb.2MB.current
-2097152
-$ cat /sys/fs/cgroup/test/memory.current
-3313664
-$
+Releasing the lock seems safe because it only keeps the object trees
+stable during each lookup, and scan_block() does not use an object found
+under it past the word being processed.
 
-memfd_pin_folios() can now fail because the memcg charge fails. Two
-tasks allocating concurrently against the same memory.max may see a
-spurious failure. That failure frees the folio, returns the global
-reservation, and undoes the hugetlb cgroup charge, so no accounting is
-left behind.
+Tested in an arm64 KVM guest with 48 vCPUs, KASAN and lockdep, running
+stress-ng sock, fork and dentry workers on 8 CPUs during five scans.
+The kmemleak_lock wait times of the other CPUs, from the lock_contended
+and lock_acquired tracepoints:
 
-Link: https://patch.msgid.link/20261112-for-alloc_hugetlb-1109-v3-1-7a144510a373@kylinos.cn
-Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
-Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+                   average     p99     p99.9
+  no scan            3.7us    <16us    <32us
+  scan, before      15.8us   <256us   <512us
+  scan, after       11.7us    <64us   <256us
+
+The cost is a slower scan, as the scanner now queues behind the
+waiters: the five scans took 179s instead of 118s.
+
+This patch does not change interactive users (echo scan > kmemleak in
+debugfs), given current != scan_thread, and scan_breathe() will not be
+called.
+
+Link: https://patch.msgid.link/20261112-kmemleak-scan-lock-break-v1-1-95808108d03c@debian.org
+Signed-off-by: Breno Leitao <leitao@debian.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
-Cc: <stable@vger.kernel.org>
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Vlad Poenaru <vlad.wing@gmail.com>
+Cc: Harry Yoo <harry@kernel.org>
 
- mm/hugetlb.c |   33 ++++++++++++++++++++++++++++++---
- 1 file changed, 30 insertions(+), 3 deletions(-)
+ mm/kmemleak.c |   21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-charge-hugetlb-cgroup-and-memcg-in-alloc_hugetlb_folio_reserve
-+++ a/mm/hugetlb.c
-@@ -2230,12 +2230,19 @@ struct folio *alloc_buddy_hugetlb_folio(
- struct folio *alloc_hugetlb_folio_reserve(struct hstate *h, int preferred_nid,
- 		nodemask_t *nmask, gfp_t gfp_mask)
- {
-+	struct hugetlb_cgroup *h_cg = NULL;
-+	size_t nr_pages = pages_per_huge_page(h);
- 	struct folio *folio;
-+	int idx = hstate_index(h);
-+	int ret;
-+
-+	if (hugetlb_cgroup_charge_cgroup(idx, nr_pages, &h_cg))
-+		return NULL;
+--- a/mm/kmemleak.c~mm-kmemleak-drop-kmemleak_lock-in-scan_block-when-it-is-contended
++++ a/mm/kmemleak.c
+@@ -112,6 +112,7 @@
+ #define SECS_FIRST_SCAN		60	/* delay before the first scan */
+ #define SECS_SCAN_WAIT		600	/* subsequent auto scanning delay */
+ #define MAX_SCAN_SIZE		4096	/* maximum size of a scanned block */
++#define SCAN_LOCK_BATCH		64	/* words between lock waiter checks */
  
- 	spin_lock_irq(&hugetlb_lock);
- 	if (!h->resv_huge_pages) {
- 		spin_unlock_irq(&hugetlb_lock);
--		return NULL;
-+		goto err_uncharge_hugetlb_cgroup;
- 	}
+ #define BYTES_PER_POINTER	sizeof(void *)
  
- 	folio = dequeue_hugetlb_folio_nodemask(h, gfp_mask, preferred_nid,
-@@ -2243,11 +2250,31 @@ struct folio *alloc_hugetlb_folio_reserv
- 	if (folio) {
- 		folio_set_hugetlb_restore_reserve(folio);
- 		h->resv_huge_pages--;
--	}
-+		hugetlb_cgroup_commit_charge(idx, nr_pages, h_cg, folio);
- 
-+		spin_unlock_irq(&hugetlb_lock);
-+
-+		ret = mem_cgroup_charge_hugetlb(folio, current->mm,
-+						gfp_mask | __GFP_RETRY_MAYFAIL);
-+		if (ret == -ENOMEM) {
-+			folio_put(folio);
-+			/*
-+			 * Skip uncharging hugetlb_cgroup since the charges
-+			 * were committed to the folio and freeing the folio
-+			 * would have cleared those up.
-+			 */
-+			return NULL;
-+		}
-+
-+		mod_hugetlb_memcg_state(folio, nr_pages);
-+
-+		return folio;
-+	}
- 	spin_unlock_irq(&hugetlb_lock);
- 
--	return folio;
-+err_uncharge_hugetlb_cgroup:
-+	hugetlb_cgroup_uncharge_cgroup(idx, nr_pages, h_cg);
-+	return NULL;
+@@ -1540,6 +1541,18 @@ static int scan_should_stop(void)
  }
  
- /* folio migration callback function */
+ /*
++ * Release kmemleak_lock and take it again if anybody is waiting for it, so
++ * that allocations and frees do not have to wait for a whole block.
++ */
++static void scan_breathe(unsigned long *flags)
++{
++	if (raw_spin_is_contended(&kmemleak_lock)) {
++		raw_spin_unlock_irqrestore(&kmemleak_lock, *flags);
++		raw_spin_lock_irqsave(&kmemleak_lock, *flags);
++	}
++}
++
++/*
+  * Scan a memory block (exclusive range) for valid pointers and add those
+  * found to the gray list. Return non-zero if the scan was interrupted.
+  */
+@@ -1561,6 +1574,14 @@ static int scan_block(void *_start, void
+ 			break;
+ 		}
+ 
++		/*
++		 * Only the background scan thread breathes, scans requested
++		 * through debugfs keep the lock and finish sooner.
++		 */
++		if (current == scan_thread && ptr != start &&
++		    !((ptr - start) % SCAN_LOCK_BATCH))
++			scan_breathe(&flags);
++
+ 		kasan_disable_current();
+ 		pointer = *(unsigned long *)kasan_reset_tag((void *)ptr);
+ 		kasan_enable_current();
 _
 
-Patches currently in -mm which might be from lihongfu@kylinos.cn are
+Patches currently in -mm which might be from leitao@debian.org are
 
-hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
-hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio.patch
-mm-hugetlb-always-wait-for-free_hpage_work-in-test_pages_isolated.patch
+reboot-halt-when-power-off-fails.patch
 
