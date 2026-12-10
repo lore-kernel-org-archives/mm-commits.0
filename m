@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946196;
-	b=Gf9umfTGKgC/hFnamPZXmjygLyrQ6kLVCbulAXszbNE6Qx/ns+JXX/kRvx+ojRqAYxW4
-	 VglBVcrNg/ETAdljtbyccMojnrxWBs11Za6APnax+W8IYMfId4UhTir2No2RG8DBZzXAj
-	 VoHvJ7sOTV3dKHmhBC3gfE/0by0T15TjrtSvpYSVlGG+WcUPbW9jH6F16K2IbFCKk/gaN
-	 HN34xOZLcV1ZoD9qtHyFv8CBjeJ2Vhzp82g1Zm5Ich6K38RcJmgr2YU8zbgdEbpuNY5s6
-	 2Zgc79BC85lBk74kDWEpfgS3OwqzKegBOk+udZG2OHW2P4W+QjvD2iTbrK5Kfsqo07Q==
+	t=1796946197;
+	b=epckbW+dpquYMX77PY4yVPFut6JnIHl8Qon2DVgNF9Qk/JYRzeEdNBKqNzD3ZUKk9pGv
+	 dqpVyb7qU+FdB3IBPMEvLbwxh4svXiQVx5pXSFKMjGaDsVi0JtS1RwwXgoIA/B4gERQs1
+	 xOnSd7rlo4mWYlZV97Pyy+0hXzJgLnD5luxUUi5fVFlQql2iT6qwmu49pH/hwA8C44w9G
+	 VQKXpFkS7ufZvOpVnuji6HdJyPKC1fVXqyVFB84i2i9ik73QbmfyBs7aBYsk8hBPVnzQB
+	 R80MfgdN0p4h/ZCQRNJeNzS0vgtu1VMnNjHyBQBStvwg9SU7WbWv3sPPYxm/ZMG9ZxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946197;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Ghjlt19t9ZD27wE9mFQ5zI4y5L8aR93Do3T3hXOGNyE=;
-	b=BoJ0mgW1ZapfO24f7Kg0kPbRigP7DZIeCWJuF5W+XXDOF01Rfmn76DIqXSGffYGjfW5y
-	 af5IeNOicVOGEKW3zSzLFebVoCenBO225dgjSgQOOFZ0we5tGqUg31YYTElyteqAb3p3R
-	 3UsgNJkGrcaVrpWVcf7ADbKK3J+woKS14Kkt+6YlBIPTdV8mCOVJIHXqHmxZ6cqqdMDMR
-	 0k7P/fQjnUWsPJRMtVMr16+2TUfEO3xDFlvWRwPuCM98LgFMZG7chemaz+Zrnvu2Kx6GU
-	 VP4mpbqArBIPTMUcz4RAGIGjz1mujkNVdA1ROQyAZIhYVitVKvcVkgpdyPTi+LgejGA==
+	bh=3K8WLhXRCuWsUJINbwEBww838UfB3mwLL7eSlsLYR6I=;
+	b=0wJkt9KYp45JeVMBl4DRTEMCY9qjd9bsqUK5PRfw1tjC7cRn8s1dCSEGolJnhjCm4Mdu
+	 3OkMeouEG/HEnffIC89i7/0v3UR7cXGO7cEOarglT4ZJxQv5kjx5meq8iJo6cVijA6LHV
+	 Wn/qfcnlToB6Phx5aJ01PTywcyzeUPvOPYF5maE2Ky08gEHlli57piDYkDrhzV7jbSkK8
+	 47kQP51YouAHSEMqoUwI+KeJgioiPhh1uNrsjqJb97mziH4WdfCM1RzGQrOv8LSwzgyDk
+	 O8w8dS7Ux0o7IgUyAYLnWFyv2m5DznVfecHSvSni7SQ/RYLIcp/3s+xfGNMYCEKePAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MKByEhxM;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PcEAEG3p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA9A606A31A
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49528606A31A
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 23:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=MKByEhxM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A21AD1F0092B;
-	Thu, 10 Dec 2026 23:43:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PcEAEG3p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAE1E1F0092B;
+	Thu, 10 Dec 2026 23:43:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796946195;
-	bh=Ghjlt19t9ZD27wE9mFQ5zI4y5L8aR93Do3T3hXOGNyE=;
+	d=linux-foundation.org; s=korg; t=1796946196;
+	bh=3K8WLhXRCuWsUJINbwEBww838UfB3mwLL7eSlsLYR6I=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=MKByEhxMUGwXN0N50uB5+T3lfg0YYlq43bfvRxzA8uYRBodfOseJD+A0MehmP23rF
-	 cfqpi9SXv4ljE8LRdAdJc+z7cycqsLrv01SIE4fuTK5V9vHrP4NHWW4bfLkDEWSash
-	 TkYH+wgHUTP6AFWrrVBESgv7SQ7EHYNW7VI5ndT4=
-Date: Thu, 10 Dec 2026 15:43:15 -0800
-To: mm-commits@vger.kernel.org,
-	syzbot+3f66416993279938e957@syzkaller.appspotmail.com,mark@fasheh.com,
-	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
-	ngocthang2710.1999@gmail.com,akpm@linux-foundation.org
+	b=PcEAEG3pKQotM4ds7XtBT2vhGlp9wwlmIQT4c8Tapsswlck1Iq2lskCBAh+6V3M9d
+	 j/uLGPraDdgYy2UhwQ8ctMH5AyeeDMAJQcbeCYLjzjyuJRsBzDJvqWj6X8GbSET8VR
+	 c+ZXLfFVD7zsPSQrTYTN89sH+dy7mSdm1pqCLXHc=
+Date: Thu, 10 Dec 2026 15:43:16 -0800
+To: mm-commits@vger.kernel.org,wfelipe@google.com,ryan.roberts@arm.com,
+	rppt@kernel.org,mhiramat@kernel.org,leitao@debian.org,ekffu200098@gmail.com,
+	brauner@kernel.org,blum@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261115104656.210945-1-ngocthang2710.1999@gmail.com>
-References: <20261115104656.210945-1-ngocthang2710.1999@gmail.com>
-Subject: [merged mm-nonmm-stable] ocfs2-dont-reuse-single_depth_nesting-for-unpublished-inode-ip_alloc_sem.patch removed from -mm tree
-Message-Id: <20261210234315.A21AD1F0092B@smtp.kernel.org>
+In-Reply-To: <20261115142321.96774-3-blum@kernel.org>
+References: <20261115142321.96774-3-blum@kernel.org>
+Subject: [merged mm-nonmm-stable] init-use-strscpy-in-initcall_blacklist.patch removed from -mm tree
+Message-Id: <20261210234316.CAE1E1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,69 +56,70 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: don't reuse SINGLE_DEPTH_NESTING for unpublished inode ip_alloc_sem
+     Subject: init: use strscpy() in initcall_blacklist()
 has been removed from the -mm tree.  Its filename was
-     ocfs2-dont-reuse-single_depth_nesting-for-unpublished-inode-ip_alloc_sem.patch
+     init-use-strscpy-in-initcall_blacklist.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-Subject: ocfs2: don't reuse SINGLE_DEPTH_NESTING for unpublished inode ip_alloc_sem
-Date: Sun, 15 Nov 2026 17:46:56 +0700
+From: Thorsten Blum <blum@kernel.org>
+Subject: init: use strscpy() in initcall_blacklist()
+Date: Sun, 15 Nov 2026 15:23:20 +0100
 
-Commit c204bf5ac3ee ("ocfs2: fix deadlock in inline-data truncate
-transactions") made ocfs2_xattr_set_handle() take ip_alloc_sem of a
-not-yet-published inode inside the create transaction, under subclass
-OCFS2_IP_ALLOC_SEM_UNPUBLISHED = 1, so lockdep records:
+Replace the deprecated strcpy() [1] with strscpy() to bound the copy to
+the allocated buffer size.
 
-  sb_internal -> j_trans_barrier -> ip_alloc_sem/1
+Also use a simple while loop to reduce code indentation.
 
-But subclass 1 is SINGLE_DEPTH_NESTING, which ocfs2_remap_file_range()
-already uses for the destination inode, and the remap then starts a
-transaction in ocfs2_duplicate_inline_data():
-
-  ip_alloc_sem/1 -> sb_internal
-
-Lockdep merges the two and reports a circular dependency.  It cannot
-deadlock, since the unpublished inode is unreachable by anyone else, but
-the warning hides real reports.
-
-Give the unpublished subclass its own value past SINGLE_DEPTH_NESTING.
-
-Link: https://patch.msgid.link/20261115104656.210945-1-ngocthang2710.1999@gmail.com
-Fixes: c204bf5ac3ee ("ocfs2: fix deadlock in inline-data truncate transactions")
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Link: https://patch.msgid.link/20261115142321.96774-3-blum@kernel.org
+Link: https://www.kernel.org/doc/html/latest/process/deprecated.html#strcpy [1]
+Signed-off-by: Thorsten Blum <blum@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+3f66416993279938e957@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=3f66416993279938e957
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Breno Leitao <leitao@debian.org>
+Cc: Sang-Heon Jeon <ekffu200098@gmail.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Wilson Felipe Pereira <wfelipe@google.com>
+Cc: Mike Rapoport <rppt@kernel.org>
 
- fs/ocfs2/xattr.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ init/main.c |   21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
---- a/fs/ocfs2/xattr.c~ocfs2-dont-reuse-single_depth_nesting-for-unpublished-inode-ip_alloc_sem
-+++ a/fs/ocfs2/xattr.c
-@@ -3867,10 +3867,11 @@ out:
-  * ip_alloc_sem there adds a transaction -> ip_alloc_sem order that would
-  * form a lockdep cycle with the ip_alloc_sem -> transaction order used
-  * elsewhere, if not for this separate subclass.  The inode is unpublished
-- * so the acquisition can never contend.
-+ * so the acquisition can never contend.  It must not collide with the
-+ * SINGLE_DEPTH_NESTING subclass ocfs2_remap_file_range() uses.
-  */
- enum {
--	OCFS2_IP_ALLOC_SEM_UNPUBLISHED = 1,
-+	OCFS2_IP_ALLOC_SEM_UNPUBLISHED = SINGLE_DEPTH_NESTING + 1,
- };
+--- a/init/main.c~init-use-strscpy-in-initcall_blacklist
++++ a/init/main.c
+@@ -1299,18 +1299,15 @@ static int __init initcall_blacklist(cha
+ 	struct blacklist_entry *entry;
  
- /*
+ 	/* str argument is a comma-separated list of functions */
+-	do {
+-		str_entry = strsep(&str, ",");
+-		if (str_entry) {
+-			pr_debug("blacklisting initcall %s\n", str_entry);
+-			entry = memblock_alloc_or_panic(sizeof(*entry),
+-					       SMP_CACHE_BYTES);
+-			entry->buf = memblock_alloc_or_panic(strlen(str_entry) + 1,
+-						    SMP_CACHE_BYTES);
+-			strcpy(entry->buf, str_entry);
+-			list_add(&entry->next, &blacklisted_initcalls);
+-		}
+-	} while (str_entry);
++	while ((str_entry = strsep(&str, ","))) {
++		size_t buf_size = strlen(str_entry) + 1;
++
++		pr_debug("blacklisting initcall %s\n", str_entry);
++		entry = memblock_alloc_or_panic(sizeof(*entry), SMP_CACHE_BYTES);
++		entry->buf = memblock_alloc_or_panic(buf_size, SMP_CACHE_BYTES);
++		strscpy(entry->buf, str_entry, buf_size);
++		list_add(&entry->next, &blacklisted_initcalls);
++	}
+ 
+ 	return 1;
+ }
 _
 
-Patches currently in -mm which might be from ngocthang2710.1999@gmail.com are
+Patches currently in -mm which might be from blum@kernel.org are
 
 
