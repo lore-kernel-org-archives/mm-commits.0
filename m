@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942516;
-	b=tXHRCWiOePj0UL620WYDeNHD/0bIONV5QHu6QMTyZcO+5MwWPzSFMdCZRQb1rFiS9sKn
-	 NgjkHPIkjnU1MfV6XD+CEl/n7/UzS8O6fk4Osq4dveBv7ehQjakkCll77fOfVRgGqhOvk
-	 OfqopAg+R8z2JX5YGrHgBONSAM5IuJW/o4DzjwuPvyVxUhHpicRHJzRjZ2POLt7kSmQSq
-	 OS5CS18IMNNdxcqi9w50d2FZnxtlhBn7KKFuiJvs+fm/edut0PHwEuKFxCF4YlRqpSdhq
-	 k06qfOwY4iRo6BePmtcgfN19Frl30XMRH2HZw4F4ZuxkvA3EbtV5gBZbG9+RsIT04Vw==
+	t=1796942517;
+	b=4pUeB4z8hQIY4Chack8nxYe/6lQu7ZAvnNg4K+Kz2U9svQuLvIXbpgCKVH02cvRf+swM
+	 DBOdNKBMSBZn4e2CKIGSh9mKMYctWwXTurumgH3CeEEy1yyFDJc5hZooMA6IL1hSPUcE9
+	 pxA5hBoWqd0dSVBnHzi/Fu+YaC3xeuNG4nIcCeUg+wR4TN7hb3tUBd4pB/ZbjjJSAzOo0
+	 1zoJ4ltDObC53oXNLZBf+BPs++EkRuSUELMOXP5jNfonLYdHaz6IeaX/FFQeWznEj44/X
+	 jLZAKvzHOmV2vn4qwQeaBdAmLUXSnWPEYlxwJscqr8J19RsvaDNb9Tj+pKj/KUdJy2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942517;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=dxSRkHgDmshtDd058zyU74Y6zw/oyt7KK3HTqPb21ho=;
-	b=ClnH4B4Bq5q311+RcJq/Wy7pGC9aBlGOoSKgJew3B95OfWm/AfofoPCzK7cY21BBVxoQ
-	 yslfkWTwiYRT246Jbl4M8lvzaRgUaYQMAXMzIbf7x6+HbC4pYYfJQ+w7MZQKb8RUcYO6g
-	 axCcycxVUD3aRnhwFdp42XGjXocnR5I0tznHSgmyUjmqjwpADmUiNPtt+fXUUT3LxO0xS
-	 YoRfqLfbwdjTazXmwlFdl7Jv2LboWCTTWQNbbZcIYfHrcXfwmfJI00tta2FqHkw6Io/zN
-	 J0DzMoWlc+gBPVuXWMdBDj2Nd36sq5X2sfKmsLm35l0ZOE7f3pLkBmYAPN+WJiMZTcQ==
+	bh=wDs6Y3knUhUKAwLRMP+FI0gZHl3VNGMT/fBUOQ6o2aE=;
+	b=s0boBanQ29nBw4MTGVqJM56xfs9md4QXP/yQ7FZLi2Z0+cLrzysPq1frNPiKs/VOAT39
+	 0jy40w3UIWXjZHXI6zgYbBReBaha+INK43qOS0vNB0P/orWbJdidi3sIiKdxnpuRG6fa5
+	 z/HyegoBEWLf250LJnizMbwLwgOjVLYqIx1dlO94EicvKAIaUQK2NwdRbCqvoPN+sZMEo
+	 CFhRZSRBbs1JAd4b93ekMopTsutds7ckQUF4vFCYD7EFBfZOMX68uBnbyig1BoyBq8UjW
+	 9eBMf4CM8K2jdy19eRZ5vG0osp//fGLyHC9ct8b9BXebaSOuIYhDLb7XrUzjTalxZ5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TL+dL7I4;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IIDrrpTS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194A9606A31D
-	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480BD606A31D
+	for <mm-commits@vger.kernel.org>; Thu, 10 Dec 2026 22:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TL+dL7I4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCAC41F0092B;
-	Thu, 10 Dec 2026 22:41:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IIDrrpTS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E50D1F0092B;
+	Thu, 10 Dec 2026 22:41:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796942515;
-	bh=dxSRkHgDmshtDd058zyU74Y6zw/oyt7KK3HTqPb21ho=;
+	d=linux-foundation.org; s=korg; t=1796942517;
+	bh=wDs6Y3knUhUKAwLRMP+FI0gZHl3VNGMT/fBUOQ6o2aE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TL+dL7I4WK7jOvCW+PqnqAvgqRX56nIqtYwCE8O25FOQPzm1LX5lwmUpXo2Wg5U7L
-	 +IsL1ev+6DsYecN/2mFrIkb9/aK8nb20/JqYTb5Tf+3QQclF61T+Hs0iWr91agtBue
-	 61SByom6RSIHH1XrYZZ61Ln8M1meuPnmmvU5hApE=
-Date: Thu, 10 Dec 2026 14:41:55 -0800
+	b=IIDrrpTSqQOj+rNG9MjqmgdHMVnHGksC3nodotlXAHAD0VAygqFrZp2gin/3xbT3f
+	 oJ4mHeMmxtRj9XNXsQzcWVIMJYNFIrKUxi6uKdCJM98ZS1V0Ta0bBW9jRlnIVWJ55z
+	 OsaEgHjJsEQQ0nPvkovbhxva63eIQO9MUw8wGIlo=
+Date: Thu, 10 Dec 2026 14:41:56 -0800
 To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
 	tglx@kernel.org,sumit.garg@kernel.org,stephen.smalley.work@gmail.com,
 	sstabellini@kernel.org,sshegde@linux.ibm.com,scott.branden@broadcom.com,
@@ -52,12 +52,12 @@ To: mm-commits@vger.kernel.org,xuanzhuo@linux.alibaba.com,wei.liu@kernel.org,
 	dave.hansen@linux.intel.com,chleroy@kernel.org,bp@alien8.de,
 	billy_tsai@aspeedtech.com,arnd@arndb.de,andrew+netdev@lunn.ch,
 	andrew@codeconstruct.com.au,andersson@kernel.org,abel.vesa@oss.qualcomm.com,
-	ljs@kernel.org,akpm@linux-foundation.org
+	abelvesa@kernel.org,ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-mmap_prepare-v2-8-0b0d99d655f9@kernel.org>
-References: <20261124-late-2026-mmap_prepare-v2-8-0b0d99d655f9@kernel.org>
-Subject: [merged mm-stable] soc-aspeed-convert-lpc-and-p2a-control-mmap-hooks-to-mmap_prepare.patch removed from -mm tree
-Message-Id: <20261210224155.CCAC41F0092B@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-9-0b0d99d655f9@kernel.org>
+References: <20261124-late-2026-mmap_prepare-v2-9-0b0d99d655f9@kernel.org>
+Subject: [merged mm-stable] soc-qcom-rmtfs_mem-convert-mmap-hook-to-mmap_prepare.patch removed from -mm tree
+Message-Id: <20261210224157.0E50D1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -69,30 +69,25 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: soc: aspeed: convert LPC and P2A control mmap hooks to mmap_prepare
+     Subject: soc: qcom: rmtfs_mem: convert mmap hook to mmap_prepare
 has been removed from the -mm tree.  Its filename was
-     soc-aspeed-convert-lpc-and-p2a-control-mmap-hooks-to-mmap_prepare.patch
+     soc-qcom-rmtfs_mem-convert-mmap-hook-to-mmap_prepare.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: soc: aspeed: convert LPC and P2A control mmap hooks to mmap_prepare
-Date: Tue, 24 Nov 2026 14:02:51 +0000
+Subject: soc: qcom: rmtfs_mem: convert mmap hook to mmap_prepare
+Date: Tue, 24 Nov 2026 14:02:52 +0000
 
-Move from the deprecated mmap hook to the new mmap_prepare hook for both
-the LPC control and P2A control drivers.
+Move from the deprecated mmap hook to the new mmap_prepare hook, using the
+PFN remap mmap action to map the region.
 
-Both remap a range of their reserved memory region, so use the PFN remap
-mmap action to do so, retaining the -EAGAIN error on failure via the action
-error override.
-
-Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-8-0b0d99d655f9@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-mmap_prepare-v2-9-0b0d99d655f9@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Andrew Jeffery <andrew@codeconstruct.com.au>
-Acked-by: Arnd Bergmann <arnd@arndb.de>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 Cc: Juergen Gross <jgross@suse.com>
 Cc: Stefano Stabellini <sstabellini@kernel.org>
 Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
@@ -119,13 +114,16 @@ Cc: Paul Moore <paul@paul-moore.com>
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
 Cc: Ondrej Mosnáček <omosnacek@gmail.com>
 Cc: Joel Stanley <joel@jms.id.au>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
 Cc: Ryan Chen <ryan_chen@aspeedtech.com>
 Cc: Billy Tsai <billy_tsai@aspeedtech.com>
 Cc: Bjorn Andersson <andersson@kernel.org>
 Cc: Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>
 Cc: Jens Wiklander <jenswi@kernel.org>
 Cc: Sumit Garg <sumit.garg@kernel.org>
 Cc: Scott Branden <scott.branden@broadcom.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Richard Cochran <richardcochran@gmail.com>
 Cc: Andrew Lunn <andrew+netdev@lunn.ch>
@@ -134,105 +132,58 @@ Cc: Eric Dumazet <edumazet@kernel.org>
 Cc: Jakub Kicinski <kuba@kernel.org>
 Cc: Paolo Abeni <pabeni@redhat.com>
 Cc: Jan Kara <jack@suse.cz>
-Cc: Abel Vesa <abel.vesa@oss.qualcomm.com>
 Cc: Kameron Carr <kameroncarr@linux.microsoft.com>
 Cc: Michael Kelley <mhklinux@outlook.com>
 Cc: David Woodhouse <dwmw@amazon.co.uk>
 
- drivers/soc/aspeed/aspeed-lpc-ctrl.c |   20 +++++++++-----------
- drivers/soc/aspeed/aspeed-p2a-ctrl.c |   22 ++++++++--------------
- 2 files changed, 17 insertions(+), 25 deletions(-)
+ drivers/soc/qcom/rmtfs_mem.c |   22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
---- a/drivers/soc/aspeed/aspeed-lpc-ctrl.c~soc-aspeed-convert-lpc-and-p2a-control-mmap-hooks-to-mmap_prepare
-+++ a/drivers/soc/aspeed/aspeed-lpc-ctrl.c
-@@ -47,22 +47,20 @@ static struct aspeed_lpc_ctrl *file_aspe
- 			miscdev);
- }
- 
--static int aspeed_lpc_ctrl_mmap(struct file *file, struct vm_area_struct *vma)
-+static int aspeed_lpc_ctrl_mmap_prepare(struct vm_area_desc *desc)
- {
--	struct aspeed_lpc_ctrl *lpc_ctrl = file_aspeed_lpc_ctrl(file);
--	unsigned long vsize = vma->vm_end - vma->vm_start;
--	pgprot_t prot = vma->vm_page_prot;
-+	struct aspeed_lpc_ctrl *lpc_ctrl = file_aspeed_lpc_ctrl(desc->file);
- 
--	if (vma->vm_pgoff + vma_pages(vma) > lpc_ctrl->mem_size >> PAGE_SHIFT)
-+	if (desc->pgoff + vma_desc_pages(desc) >
-+	    lpc_ctrl->mem_size >> PAGE_SHIFT)
- 		return -EINVAL;
- 
- 	/* ast2400/2500 AHB accesses are not cache coherent */
--	prot = pgprot_noncached(prot);
-+	desc->page_prot = pgprot_noncached(desc->page_prot);
- 
--	if (remap_pfn_range(vma, vma->vm_start,
--		(lpc_ctrl->mem_base >> PAGE_SHIFT) + vma->vm_pgoff,
--		vsize, prot))
--		return -EAGAIN;
-+	mmap_action_remap_full(desc,
-+		(lpc_ctrl->mem_base >> PAGE_SHIFT) + desc->pgoff);
-+	desc->action.error_override = -EAGAIN;
- 
- 	return 0;
- }
-@@ -216,7 +214,7 @@ static long aspeed_lpc_ctrl_ioctl(struct
- 
- static const struct file_operations aspeed_lpc_ctrl_fops = {
- 	.owner		= THIS_MODULE,
--	.mmap		= aspeed_lpc_ctrl_mmap,
-+	.mmap_prepare	= aspeed_lpc_ctrl_mmap_prepare,
- 	.unlocked_ioctl	= aspeed_lpc_ctrl_ioctl,
+--- a/drivers/soc/qcom/rmtfs_mem.c~soc-qcom-rmtfs_mem-convert-mmap-hook-to-mmap_prepare
++++ a/drivers/soc/qcom/rmtfs_mem.c
+@@ -129,24 +129,22 @@ static const struct class rmtfs_class =
+ 	.name           = "rmtfs",
  };
  
---- a/drivers/soc/aspeed/aspeed-p2a-ctrl.c~soc-aspeed-convert-lpc-and-p2a-control-mmap-hooks-to-mmap_prepare
-+++ a/drivers/soc/aspeed/aspeed-p2a-ctrl.c
-@@ -97,29 +97,23 @@ static void aspeed_p2a_disable_bridge(st
- 	regmap_update_bits(p2a_ctrl->regmap, SCU180, SCU180_ENP2A, 0);
- }
- 
--static int aspeed_p2a_mmap(struct file *file, struct vm_area_struct *vma)
-+static int aspeed_p2a_mmap_prepare(struct vm_area_desc *desc)
+-static int qcom_rmtfs_mem_mmap(struct file *filep, struct vm_area_struct *vma)
++static int qcom_rmtfs_mem_mmap_prepare(struct vm_area_desc *desc)
  {
--	unsigned long vsize;
--	pgprot_t prot;
--	struct aspeed_p2a_user *priv = file->private_data;
-+	struct aspeed_p2a_user *priv = desc->file->private_data;
- 	struct aspeed_p2a_ctrl *ctrl = priv->parent;
+-	struct qcom_rmtfs_mem *rmtfs_mem = filep->private_data;
++	struct qcom_rmtfs_mem *rmtfs_mem = desc->file->private_data;
  
- 	if (ctrl->mem_base == 0 && ctrl->mem_size == 0)
+-	if (vma->vm_end - vma->vm_start > rmtfs_mem->size) {
++	if (vma_desc_size(desc) > rmtfs_mem->size) {
+ 		dev_dbg(&rmtfs_mem->dev,
+ 			"vm_end[%lu] - vm_start[%lu] [%lu] > mem->size[%pa]\n",
+-			vma->vm_end, vma->vm_start,
+-			(vma->vm_end - vma->vm_start), &rmtfs_mem->size);
++			desc->end, desc->start, vma_desc_size(desc),
++			&rmtfs_mem->size);
  		return -EINVAL;
+ 	}
  
--	vsize = vma->vm_end - vma->vm_start;
--	prot = vma->vm_page_prot;
--
--	if (vma->vm_pgoff + vma_pages(vma) > ctrl->mem_size >> PAGE_SHIFT)
-+	if (desc->pgoff + vma_desc_pages(desc) > ctrl->mem_size >> PAGE_SHIFT)
- 		return -EINVAL;
- 
- 	/* ast2400/2500 AHB accesses are not cache coherent */
--	prot = pgprot_noncached(prot);
-+	desc->page_prot = pgprot_noncached(desc->page_prot);
- 
--	if (remap_pfn_range(vma, vma->vm_start,
--		(ctrl->mem_base >> PAGE_SHIFT) + vma->vm_pgoff,
--		vsize, prot))
--		return -EAGAIN;
-+	mmap_action_remap_full(desc,
-+		(ctrl->mem_base >> PAGE_SHIFT) + desc->pgoff);
-+	desc->action.error_override = -EAGAIN;
- 
- 	return 0;
+-	vma->vm_page_prot = pgprot_writecombine(vma->vm_page_prot);
+-	return remap_pfn_range(vma,
+-			       vma->vm_start,
+-			       rmtfs_mem->addr >> PAGE_SHIFT,
+-			       vma->vm_end - vma->vm_start,
+-			       vma->vm_page_prot);
++	desc->page_prot = pgprot_writecombine(desc->page_prot);
++	mmap_action_remap_full(desc, rmtfs_mem->addr >> PAGE_SHIFT);
++
++	return 0;
  }
-@@ -308,7 +302,7 @@ static int aspeed_p2a_release(struct ino
  
- static const struct file_operations aspeed_p2a_ctrl_fops = {
- 	.owner = THIS_MODULE,
--	.mmap = aspeed_p2a_mmap,
-+	.mmap_prepare = aspeed_p2a_mmap_prepare,
- 	.unlocked_ioctl = aspeed_p2a_ioctl,
- 	.open = aspeed_p2a_open,
- 	.release = aspeed_p2a_release,
+ static const struct file_operations qcom_rmtfs_mem_fops = {
+@@ -156,7 +154,7 @@ static const struct file_operations qcom
+ 	.write = qcom_rmtfs_mem_write,
+ 	.release = qcom_rmtfs_mem_release,
+ 	.llseek = default_llseek,
+-	.mmap = qcom_rmtfs_mem_mmap,
++	.mmap_prepare = qcom_rmtfs_mem_mmap_prepare,
+ };
+ 
+ static void qcom_rmtfs_mem_release_device(struct device *dev)
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
