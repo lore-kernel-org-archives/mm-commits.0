@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028904;
-	b=VI6W5L0IgNW8kvR0+hPNMUuZf4BrKxTYGAXWbz4mZkLTdY9pIn1CzMFVoMie7dIOSPhB
-	 jdZdEKFP40VyybwQ4UFddgoYm4lkS3EYkYf2qLTh8j002mCyFNCe6vKdq8MdHsLit1mA4
-	 gRRs57NWK86HUlYuNGR5HRjpif0FSDAifM3XEGApt/jG/PQFJOBecqpC5vbI+voQn43yI
-	 1Q1KOT+ZasM/7H5Gp9MJry1pGAnAhxqLfkMTwzHTQc9FScKp6ft7QIoeCpA9srvBlEo7S
-	 mAgDuM4yQGS4CQejv2F63EXngWd3zQhkHdrcupzTMPPjXq6aUxHu4Kk4/D1tW4wwVXQ==
+	t=1797028905;
+	b=3IVC6vocL9Glza5sJoAduVVcf+lnfRftUZZ0J+DuajUUQ6d+MtWHyVCVeY1Zm6WhzAUn
+	 ZK9qvT/5AljrR6RTWbKOTAE0LjQAMWRpDCvAyFWQ/d8JFjELdRCdqD8XPbQLebqit0uPF
+	 jaH6ntBhmTvt6CvKQ56mmh5ukgPLDX6xK3weV07wYV6/kmYdNz/0BGJqUGEofPma5IiMu
+	 RQNfC8j8xmM0U1LK1tnUDU5Acs1MsTQkm0FYnLvIH6F3EagprhFRlBKy4bcCNA7ktu3v7
+	 48aarK/7g9SEcCPV75hLSyIbD6M/e2yU/FJhK7s8DWIyoR0kvCSD4AAqvj3VsIH3p4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028905;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=1MoG5uHUv/GwLDULyAdW0OZmUCYculoT1FveKkQXDJ8=;
-	b=G3DtPMQhjifXd1cCI+0DBJG53i10WO8+czp6chHl/LapF+8aFV0fHW1Kp5hw0hKBoBa8
-	 k8mnZwzqPiV6m0yhF9Sy75lQHAIunqp5f6DQ/cGo8vhN3hpKHGWk+8TXEfe4HqTjy6PMu
-	 ZIhwlM2u3S1GGh5QrgMw5v+BjpQdhNYszijUGsePJ19eU2H47tXg68oZNSBgCvy8XguMO
-	 OMWurxdgNKCphS1VIAJK6apHpXD+rbhp7FY8GXht5qW9snv9eW5ge4bfe+VA0wdrOKx+G
-	 hczRCIifbYcPlCMhT4fuq8B0eMcewXVoCA8pxs+z632Tam+oaABGhzqMqXraEkQCo2g==
+	bh=vYoiFeSY9B2BPUXsxN6YOOk/Z3VKLhzgHphhumg9A04=;
+	b=IlJ9O1jj+8A1F9SWBRQ3XCbON/3jP2WV1hbXBZpKQJaSxYLRFFz1WCZ8vuZfPwXH3DTu
+	 bzov5yEx0iHaFYuwJpHsAy4ZVEQ2LrgylbrrDm65yl/vnUObpUsJUl1K9AqB7Lmadox7j
+	 vfvr9UjRn46hw+lqvN96u0aqk/sqhBxOESB0ijaU6QnI0Env/4CROjmgfQ5EUWCPNUgux
+	 vhwQfb+wI/BAmsQfTQLoBhBrim4Mck1+F7kciAScOMAmZMiDhmSQHuebdwPQdrQHfcLI+
+	 hYKDLtFSlHRidRM0Iewya4tZhXMqv4mezQbONL3hiItZydePExa8lWcrGqPfjeLjeNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aCv8KjZa;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i8JKijbz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 018C4606A327
-	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 22:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72251606A31A
+	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 22:41:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aCv8KjZa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 948DB1F01562;
-	Fri, 11 Dec 2026 22:41:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i8JKijbz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED17D1F01562;
+	Fri, 11 Dec 2026 22:41:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797028903;
-	bh=1MoG5uHUv/GwLDULyAdW0OZmUCYculoT1FveKkQXDJ8=;
+	d=linux-foundation.org; s=korg; t=1797028905;
+	bh=vYoiFeSY9B2BPUXsxN6YOOk/Z3VKLhzgHphhumg9A04=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=aCv8KjZaq5CFHaY7OI6qrFEJcM58944KbHwVLHYOVJh5WjggWmMBUwfx9kYwf8TAA
-	 HKRGlubhlLCbWIaytvHpqVOWj0IqF5WpxRWeJv2YVq9rjHa97HBjossPa+FadWa2rv
-	 WcmDIbp5YvkMIt0PIA1MayC4H/voPI8cHOna2ugA=
-Date: Fri, 11 Dec 2026 14:41:43 -0800
+	b=i8JKijbzYYj0RqMpTsspxYsqK9zwHRxaKkBsevaA/LHG4vO5Rk7gJ1+T+qOaOFLrk
+	 MEjsyCYjbF47VbSFFB3ffLma7kPfCTaD3IR2UeSb7lAGFHCtnranlSxP3ZSR8f7pVm
+	 TT8IqhOJZ7m7kp8t+qBie5ZJPYuJPa7L+4r96yu8=
+Date: Fri, 11 Dec 2026 14:41:44 -0800
 To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
 	osalvador@suse.de,lance.yang@linux.dev,david@kernel.org,
 	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211094320.1731184-4-songmuchun@bytedance.com>
-References: <20261211094320.1731184-4-songmuchun@bytedance.com>
-Subject: + mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch added to mm-unstable branch
-Message-Id: <20261211224143.948DB1F01562@smtp.kernel.org>
+In-Reply-To: <20261211094320.1731184-5-songmuchun@bytedance.com>
+References: <20261211094320.1731184-5-songmuchun@bytedance.com>
+Subject: + mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch added to mm-unstable branch
+Message-Id: <20261211224144.ED17D1F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb_vmemmap: rename vmemmap remap lock helpers
+     Subject: mm/vmemmap-optimization: move folio vmemmap remapping helpers
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
+     mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,67 +80,1018 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/hugetlb_vmemmap: rename vmemmap remap lock helpers
-Date: Fri, 11 Dec 2026 17:43:16 +0800
+Subject: mm/vmemmap-optimization: move folio vmemmap remapping helpers
+Date: Fri, 11 Dec 2026 17:43:17 +0800
 
-The write lock helpers operate on vmemmap_remap_rwsem, but their names
-still carry a hugetlb-specific prefix.  Rename them to match the semaphore
-and the vmemmap_remap lock guard.
+The vmemmap remap, pteify, optimize and restore helpers operate on folio
+vmemmap ranges rather than HugeTLB policy.  Keep these mechanics with the
+common vmemmap optimization code so HugeTLB-specific code only owns the
+enable policy, HugeTLB validation and entry points.
 
-No functional change.
+Move the implementation and its locking interface into the common vmemmap
+optimization source and header.
 
-Link: https://patch.msgid.link/20261211094320.1731184-4-songmuchun@bytedance.com
+No functional change intended.
+
+Link: https://patch.msgid.link/20261211094320.1731184-5-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Lance Yang <lance.yang@linux.dev>
 
- mm/hugetlb_vmemmap.h |   10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ MAINTAINERS                          |    5 
+ include/linux/vmemmap-optimization.h |   32 +
+ mm/Makefile                          |    1 
+ mm/hugetlb_vmemmap.c                 |  399 ------------------------
+ mm/hugetlb_vmemmap.h                 |   24 -
+ mm/vmemmap-optimization.c            |  403 +++++++++++++++++++++++++
+ 6 files changed, 442 insertions(+), 422 deletions(-)
 
---- a/mm/hugetlb_vmemmap.h~mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers
+--- a/include/linux/vmemmap-optimization.h~mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers
++++ a/include/linux/vmemmap-optimization.h
+@@ -13,6 +13,7 @@
+ #include <linux/log2.h>
+ #include <linux/mm.h>
+ #include <linux/mmdebug.h>
++#include <linux/rwsem.h>
+ 
+ /* The number of retained vmemmap pages with HVO enabled. */
+ #define VMEMMAP_OPTIMIZATION_PAGES		1
+@@ -29,6 +30,11 @@ static inline bool vmemmap_optimizable_o
+ }
+ 
+ #ifdef CONFIG_VMEMMAP_OPTIMIZATION
++/* Defer safely batchable TLB flushes to the caller. */
++#define VMEMMAP_DEFER_TLB_FLUSH			BIT(0)
++
++extern struct rw_semaphore vmemmap_remap_rwsem;
++
+ static inline unsigned int section_compound_order(const struct mem_section *section)
+ {
+ 	return section->compound_page_order;
+@@ -62,6 +68,21 @@ static inline unsigned int pfn_to_sectio
+ 	return section_compound_order(__pfn_to_section(pfn));
+ }
+ 
++static inline void vmemmap_remap_write_lock(void)
++{
++	down_write(&vmemmap_remap_rwsem);
++}
++
++static inline void vmemmap_remap_write_unlock(void)
++{
++	up_write(&vmemmap_remap_rwsem);
++}
++
++int vmemmap_pteify_folio(const struct folio *folio, unsigned long flags);
++int vmemmap_optimize_folio(const struct folio *folio,
++			   struct list_head *vmemmap_pages, unsigned long flags);
++int vmemmap_restore_folio(const struct folio *folio, unsigned long flags);
++void vmemmap_free_page_list(struct list_head *list);
+ struct page *vmemmap_shared_tail_page(unsigned int order, struct zone *zone);
+ void section_vmemmap_optimization_disable(unsigned long start, unsigned long end);
+ #else
+@@ -90,6 +111,14 @@ static inline unsigned int pfn_to_sectio
+ 	return 0;
+ }
+ 
++static inline void vmemmap_remap_write_lock(void)
++{
++}
++
++static inline void vmemmap_remap_write_unlock(void)
++{
++}
++
+ static inline struct page *vmemmap_shared_tail_page(unsigned int order,
+ 						    struct zone *zone)
+ {
+@@ -97,6 +126,9 @@ static inline struct page *vmemmap_share
+ }
+ #endif /* CONFIG_VMEMMAP_OPTIMIZATION */
+ 
++DEFINE_LOCK_GUARD_0(vmemmap_remap,
++		    vmemmap_remap_write_lock(), vmemmap_remap_write_unlock())
++
+ static inline bool vmemmap_optimizable_pfn(unsigned long pfn, unsigned int order)
+ {
+ 	const unsigned long nr_pages = 1UL << order;
+--- a/MAINTAINERS~mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers
++++ a/MAINTAINERS
+@@ -12364,10 +12364,8 @@ F:	Documentation/ABI/testing/sysfs-kerne
+ F:	Documentation/admin-guide/cgroup-v1/hugetlb.rst
+ F:	Documentation/admin-guide/mm/hugetlbpage.rst
+ F:	Documentation/mm/hugetlbfs_reserv.rst
+-F:	Documentation/mm/vmemmap_dedup.rst
+ F:	fs/hugetlbfs/
+ F:	include/linux/hugetlb*
+-F:	include/linux/vmemmap-optimization.h
+ F:	include/trace/events/hugetlbfs.h
+ F:	mm/hugetlb.c
+ F:	mm/hugetlb_cgroup.c
+@@ -17622,11 +17620,14 @@ L:	linux-mm@kvack.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
+ F:	Documentation/mm/memory-model.rst
++F:	Documentation/mm/vmemmap_dedup.rst
+ F:	arch/*/include/asm/sparsemem.h
+ F:	include/asm-generic/memory_model.h
++F:	include/linux/vmemmap-optimization.h
+ F:	mm/sparse-vmemmap.c
+ F:	mm/sparse.c
+ F:	mm/sparse.h
++F:	mm/vmemmap-optimization.c
+ K:	(?i:vmemmap)
+ 
+ MEMORY MANAGEMENT - MGLRU (MULTI-GEN LRU)
+--- a/mm/hugetlb_vmemmap.c~mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers
++++ a/mm/hugetlb_vmemmap.c
+@@ -10,406 +10,13 @@
+  */
+ #define pr_fmt(fmt)	"HugeTLB: " fmt
+ 
+-#include <linux/pgtable.h>
+-#include <linux/moduleparam.h>
+ #include <linux/mmdebug.h>
+-#include <linux/pagewalk.h>
+-#include <linux/pgalloc.h>
+-#include <linux/rwsem.h>
+-#include <linux/vmemmap-optimization.h>
++#include <linux/moduleparam.h>
++#include <linux/sysctl.h>
+ 
+ #include <asm/tlbflush.h>
+-#include "hugetlb_vmemmap.h"
+-
+-/**
+- * struct vmemmap_remap_walk - walk vmemmap page table
+- *
+- * @remap_pte:		called for each lowest-level entry (PTE).
+- * @nr_walked:		the number of walked pte.
+- * @vmemmap_pages:	list supplying replacement pages for the remap and
+- *			receiving displaced backing pages for the caller to free.
+- * @flags:		used to modify behavior in vmemmap page table walking
+- *			operations.
+- */
+-struct vmemmap_remap_walk {
+-	int			(*remap_pte)(pte_t *pte, unsigned long addr,
+-					     struct vmemmap_remap_walk *walk);
+-	unsigned long		nr_walked;
+-	struct list_head	*vmemmap_pages;
+-
+-/* Defer safely batchable TLB flushes to the caller. */
+-#define VMEMMAP_DEFER_TLB_FLUSH	BIT(0)
+-	unsigned long		flags;
+-};
+-
+-DECLARE_RWSEM(vmemmap_remap_rwsem);
+-
+-static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
+-			     struct vmemmap_remap_walk *walk)
+-{
+-	pmd_t __pmd;
+-	int i;
+-	unsigned long addr = start;
+-	pte_t *pgtable;
+-
+-	pgtable = pte_alloc_one_kernel(&init_mm);
+-	if (!pgtable)
+-		return -ENOMEM;
+-
+-	pmd_populate_kernel(&init_mm, &__pmd, pgtable);
+-
+-	for (i = 0; i < PTRS_PER_PTE; i++, addr += PAGE_SIZE) {
+-		pte_t entry, *pte;
+-		pgprot_t pgprot = PAGE_KERNEL;
+-
+-		entry = mk_pte(head + i, pgprot);
+-		pte = pte_offset_kernel(&__pmd, addr);
+-		set_pte_at(&init_mm, addr, pte, entry);
+-	}
+-
+-	spin_lock(&init_mm.page_table_lock);
+-	if (likely(pmd_leaf(*pmd))) {
+-		/*
+-		 * Higher order allocations from buddy allocator must be able to
+-		 * be treated as independent small pages (as they can be freed
+-		 * individually).
+-		 */
+-		if (!PageReserved(head))
+-			split_page(head, get_order(PMD_SIZE));
+-
+-		/* Make pte visible before pmd. See comment in pmd_install(). */
+-		smp_wmb();
+-		pmd_populate_kernel(&init_mm, pmd, pgtable);
+-		/*
+-		 * Modern MMUs allow overlapping TLB entries with different mapping
+-		 * granularities only if they map the same physical address. So
+-		 * remapping must not proceed without first flushing the TLB.
+-		 */
+-		if (walk->remap_pte || !(walk->flags & VMEMMAP_DEFER_TLB_FLUSH))
+-			flush_tlb_kernel_range(start, start + PMD_SIZE);
+-	} else {
+-		pte_free_kernel(&init_mm, pgtable);
+-	}
+-	spin_unlock(&init_mm.page_table_lock);
+-
+-	return 0;
+-}
+-
+-static int vmemmap_pmd_entry(pmd_t *pmd, unsigned long addr,
+-			     unsigned long next, struct mm_walk *walk)
+-{
+-	int ret = 0;
+-	struct page *head;
+-	struct vmemmap_remap_walk *vmemmap_walk = walk->private;
+-
+-	/* Only splitting, not remapping the vmemmap pages. */
+-	if (!vmemmap_walk->remap_pte)
+-		walk->action = ACTION_CONTINUE;
+-
+-	spin_lock(&init_mm.page_table_lock);
+-	head = pmd_leaf(*pmd) ? pmd_page(*pmd) : NULL;
+-	/*
+-	 * When using memmap_on_memory, vmemmap backing pages are at the start
+-	 * of the hotplugged memory region. Due to the natural alignment of
+-	 * large folios, it is sufficient to check whether the first vmemmap
+-	 * backing page of the folio is self-hosted.
+-	 *
+-	 * [                  hotplugged memory                  ]
+-	 * [        section        ][...][        section        ]
+-	 * [ vmemmap ][              usable memory               ]
+-	 *   ^  | ^                        |
+-	 *   +--+ |                        |
+-	 *        +------------------------+
+-	 */
+-	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG) && unlikely(!vmemmap_walk->nr_walked)) {
+-		struct page *page = head ? head + pte_index(addr) :
+-				    pte_page(ptep_get(pte_offset_kernel(pmd, addr)));
+-
+-		if (PageVmemmapSelfHosted(page))
+-			ret = -ENOTSUPP;
+-	}
+-	spin_unlock(&init_mm.page_table_lock);
+-	if (!head || ret)
+-		return ret;
+-
+-	return vmemmap_split_pmd(pmd, head, addr & PMD_MASK, vmemmap_walk);
+-}
+-
+-static int vmemmap_pte_entry(pte_t *pte, unsigned long addr,
+-			     unsigned long next, struct mm_walk *walk)
+-{
+-	int ret;
+-	struct vmemmap_remap_walk *vmemmap_walk = walk->private;
+-
+-	ret = vmemmap_walk->remap_pte(pte, addr, vmemmap_walk);
+-	if (!ret)
+-		vmemmap_walk->nr_walked++;
+-
+-	return ret;
+-}
+-
+-static const struct mm_walk_ops vmemmap_remap_ops = {
+-	.pmd_entry	= vmemmap_pmd_entry,
+-	.pte_entry	= vmemmap_pte_entry,
+-};
+-
+-static int vmemmap_remap_range(unsigned long start, unsigned long end,
+-			       struct vmemmap_remap_walk *walk)
+-{
+-	int ret;
+-
+-	VM_BUG_ON(!PAGE_ALIGNED(start | end));
+-
+-	ret = walk_kernel_page_table_range_lockless(start, end, &vmemmap_remap_ops,
+-						    NULL, walk);
+-	if (ret)
+-		return ret;
+-
+-	if (walk->remap_pte && !(walk->flags & VMEMMAP_DEFER_TLB_FLUSH))
+-		flush_tlb_kernel_range(start, end);
+-
+-	return 0;
+-}
+-
+-static void vmemmap_free_page_list(struct list_head *list)
+-{
+-	struct page *page, *next;
+-
+-	list_for_each_entry_safe(page, next, list, lru) {
+-		if (PageReserved(page)) {
+-			memmap_boot_pages_add(-1);
+-			free_reserved_page(page);
+-		} else {
+-			memmap_pages_add(-1);
+-			__free_page(page);
+-		}
+-	}
+-}
+-
+-static int vmemmap_alloc_page_list(struct list_head *head,
+-		unsigned int nr_pages, int nid, gfp_t gfp_mask)
+-{
+-	struct page *page, *next;
+-	LIST_HEAD(new_pages);
+-
+-	for (unsigned int i = 0; i < nr_pages; i++) {
+-		page = alloc_pages_node(nid, gfp_mask | __GFP_RETRY_MAYFAIL, 0);
+-		if (!page)
+-			goto free_pages;
+-		list_add(&page->lru, &new_pages);
+-	}
+-	list_splice(&new_pages, head);
+-	memmap_pages_add(nr_pages);
+-
+-	return 0;
+-free_pages:
+-	list_for_each_entry_safe(page, next, &new_pages, lru)
+-		__free_page(page);
+-	return -ENOMEM;
+-}
+-
+-static inline void ClearPageVmemmapOptimized(struct page *page)
+-{
+-	clear_bit(PG_vmemmap_optimized, &page->flags.f);
+-}
+ 
+-static struct page *vmemmap_dup_page_from_list(const struct page *src,
+-		struct list_head *vmemmap_pages)
+-{
+-	struct page *dst = list_first_entry(vmemmap_pages, struct page, lru);
+-
+-	list_del(&dst->lru);
+-	copy_page(page_address(dst), page_address(src));
+-	ClearPageVmemmapOptimized(page_address(dst));
+-
+-	/* Ensure updates to @dst page are visible before set_pte_at(). */
+-	smp_wmb();
+-
+-	return dst;
+-}
+-
+-static inline unsigned long folio_vmemmap_size(const struct folio *folio)
+-{
+-	return folio_nr_pages(folio) * sizeof(struct page);
+-}
+-
+-static inline struct page *folio_vmemmap_shared_tail_page(const struct folio *folio)
+-{
+-	return vmemmap_shared_tail_page(folio_order(folio), folio_zone(folio));
+-}
+-
+-static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
+-		struct vmemmap_remap_walk *walk)
+-{
+-	const struct page *page = (const struct page *)addr;
+-	const struct folio *folio = page_folio(page);
+-	struct page *src = pte_page(ptep_get(pte)), *dst;
+-
+-	if (likely(vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio)))) {
+-		dst = folio_vmemmap_shared_tail_page(folio);
+-		if (!dst)
+-			return -ENOMEM;
+-	} else {
+-		dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
+-	}
+-
+-	list_add(&src->lru, walk->vmemmap_pages);
+-	/*
+-	 * Map the shared tail page writable intentionally. A lockless get that
+-	 * read a non-zero refcount before the remap can still do its cmpxchg
+-	 * after it. The refcount is zero, so the cmpxchg fails and leaves the
+-	 * page unchanged.
+-	 */
+-	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
+-
+-	return 0;
+-}
+-
+-static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
+-		struct vmemmap_remap_walk *walk)
+-{
+-	const struct page *page = (const struct page *)addr;
+-	const struct folio *folio = page_folio(page);
+-	struct page *src = pte_page(ptep_get(pte)), *dst;
+-
+-	if (unlikely(!vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio))))
+-		return 0;
+-
+-	VM_WARN_ON_ONCE(folio_vmemmap_shared_tail_page(folio) != src);
+-	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
+-	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
+-
+-	return 0;
+-}
+-
+-static inline int vmemmap_restore_range(unsigned long start, unsigned long end,
+-		struct list_head *vmemmap_pages, unsigned long flags)
+-{
+-	struct vmemmap_remap_walk walk = {
+-		.remap_pte	= vmemmap_restore_pte,
+-		.vmemmap_pages	= vmemmap_pages,
+-		.flags		= flags,
+-	};
+-
+-	return vmemmap_remap_range(start, end, &walk);
+-}
+-
+-/**
+- * vmemmap_pteify_folio - convert the vmemmap backing of a folio to PTE mappings
+- * @folio:	folio whose vmemmap range should be converted to PTE mappings.
+- * @flags:	vmemmap remap control flags passed to vmemmap_remap_walk.
+- *
+- * Convert mappings covering @folio's vmemmap into PTE mappings. If TLB flushing
+- * is skipped, the caller must flush TLBs after all pteify operations are complete
+- * before remapping the folio's vmemmap pages.
+- *
+- * Note: The caller must hold vmemmap_remap_rwsem for write from the first
+- * pteify operation through the final TLB flush.
+- *
+- * Return: %0 on success, negative error code otherwise.
+- */
+-static int vmemmap_pteify_folio(const struct folio *folio, unsigned long flags)
+-{
+-	unsigned long start = (unsigned long)folio_page(folio, 0);
+-	unsigned long end = start + folio_vmemmap_size(folio);
+-	struct vmemmap_remap_walk walk = {
+-		.flags		= flags,
+-	};
+-
+-	rwsem_assert_held_write(&vmemmap_remap_rwsem);
+-
+-	return vmemmap_remap_range(start, end, &walk);
+-}
+-
+-/**
+- * vmemmap_optimize_folio - optimize the vmemmap backing of a folio
+- * @folio:	folio whose vmemmap pages should be optimized.
+- * @vmemmap_pages: list holding replacement pages for the remap and displaced
+- *		backing pages for the caller to free.
+- * @flags:	vmemmap remap control flags passed to vmemmap_remap_walk.
+- *
+- * Remap @folio's vmemmap so optimizable entries point at the shared tail page
+- * while non-optimizable entries are copied into replacement pages. Caller is
+- * responsible for freeing the pages left on the @vmemmap_pages list, even on
+- * failure.
+- *
+- * Note: The caller must hold vmemmap_remap_rwsem. If TLB flushing is deferred,
+- * the lock must remain held until the final TLB flush.
+- *
+- * Return: %0 on success, with folio_test_vmemmap_optimized(@folio) returning
+- * true once the TLB flush has completed, or a negative error code otherwise.
+- */
+-static int vmemmap_optimize_folio(const struct folio *folio,
+-		struct list_head *vmemmap_pages, unsigned long flags)
+-{
+-	unsigned long start = (unsigned long)folio_page(folio, 0);
+-	unsigned long end = start + folio_vmemmap_size(folio);
+-	gfp_t gfp_mask = GFP_KERNEL | __GFP_NOWARN;
+-	int ret, nid = folio_nid(folio);
+-	struct vmemmap_remap_walk walk = {
+-		.remap_pte	= vmemmap_optimize_pte,
+-		.vmemmap_pages	= vmemmap_pages,
+-		.flags		= flags,
+-	};
+-
+-	rwsem_assert_held(&vmemmap_remap_rwsem);
+-
+-	/*
+-	 * The refcount must remain zero to prevent concurrent users from
+-	 * acquiring a reference and writing to the head struct page while it
+-	 * is copied during remapping.
+-	 */
+-	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
+-
+-	if (!vmemmap_optimizable_order(folio_order(folio)))
+-		return -EOPNOTSUPP;
+-
+-	ret = vmemmap_alloc_page_list(vmemmap_pages, VMEMMAP_OPTIMIZATION_PAGES,
+-				      nid, gfp_mask);
+-	if (ret)
+-		return ret;
+-
+-	ret = vmemmap_remap_range(start, end, &walk);
+-	if (!ret || !walk.nr_walked)
+-		return ret;
+-
+-	end = start + walk.nr_walked * PAGE_SIZE;
+-	vmemmap_restore_range(start, end, vmemmap_pages, 0);
+-
+-	return ret;
+-}
+-
+-/**
+- * vmemmap_restore_folio - restore the vmemmap backing of a folio
+- * @folio:	folio whose vmemmap pages should be restored.
+- * @flags:	vmemmap remap control flags passed to vmemmap_remap_walk.
+- *
+- * Remap @folio's vmemmap so optimizable entries are restored from the shared
+- * tail page back to distinct backing pages allocated for @folio, while
+- * non-optimizable entries remain unchanged.
+- *
+- * Return: %0 on success, with folio_test_vmemmap_optimized(@folio) returning
+- * false once the TLB flush has completed, or a negative error code otherwise.
+- */
+-static int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
+-{
+-	unsigned long start = (unsigned long)folio_page(folio, 0);
+-	unsigned long end = start + folio_vmemmap_size(folio);
+-	int ret, nid = folio_nid(folio);
+-	LIST_HEAD(vmemmap_pages);
+-
+-	if (!folio_test_vmemmap_optimized(folio))
+-		return 0;
+-
+-	start += VMEMMAP_OPTIMIZATION_SIZE;
+-	ret = vmemmap_alloc_page_list(&vmemmap_pages, (end - start) / PAGE_SIZE,
+-				      nid, GFP_KERNEL);
+-	if (ret)
+-		return ret;
+-
+-	guard(rwsem_read)(&vmemmap_remap_rwsem);
+-	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
+-}
++#include "hugetlb_vmemmap.h"
+ 
+ static bool vmemmap_optimize_enabled = IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON);
+ static int __init hugetlb_vmemmap_optimize_param(char *buf)
+--- a/mm/hugetlb_vmemmap.h~mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers
 +++ a/mm/hugetlb_vmemmap.h
-@@ -22,12 +22,12 @@ void hugetlb_vmemmap_optimize_folio(stru
+@@ -9,12 +9,9 @@
+ #ifndef _LINUX_HUGETLB_VMEMMAP_H
+ #define _LINUX_HUGETLB_VMEMMAP_H
+ #include <linux/hugetlb.h>
+-#include <linux/rwsem.h>
+ #include <linux/vmemmap-optimization.h>
+ 
+ #ifdef CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
+-extern struct rw_semaphore vmemmap_remap_rwsem;
+-
+ int hugetlb_vmemmap_restore_folio(struct folio *folio);
+ long hugetlb_vmemmap_restore_folios(struct list_head *folio_list,
+ 				    struct list_head *non_hvo_folios);
+@@ -22,16 +19,6 @@ void hugetlb_vmemmap_optimize_folio(stru
  void hugetlb_vmemmap_optimize_folios(struct hstate *h, struct list_head *folio_list);
  void hugetlb_vmemmap_optimize_bootmem_page(unsigned long pfn, unsigned int order);
  
--static inline void hugetlb_vmemmap_write_lock(void)
-+static inline void vmemmap_remap_write_lock(void)
+-static inline void vmemmap_remap_write_lock(void)
+-{
+-	down_write(&vmemmap_remap_rwsem);
+-}
+-
+-static inline void vmemmap_remap_write_unlock(void)
+-{
+-	up_write(&vmemmap_remap_rwsem);
+-}
+-
+ #else
+ static inline int hugetlb_vmemmap_restore_folio(struct folio *folio)
  {
- 	down_write(&vmemmap_remap_rwsem);
- }
- 
--static inline void hugetlb_vmemmap_write_unlock(void)
-+static inline void vmemmap_remap_write_unlock(void)
- {
- 	up_write(&vmemmap_remap_rwsem);
- }
-@@ -53,11 +53,11 @@ static inline void hugetlb_vmemmap_optim
- {
- }
- 
--static inline void hugetlb_vmemmap_write_lock(void)
-+static inline void vmemmap_remap_write_lock(void)
+@@ -53,22 +40,11 @@ static inline void hugetlb_vmemmap_optim
  {
  }
  
--static inline void hugetlb_vmemmap_write_unlock(void)
-+static inline void vmemmap_remap_write_unlock(void)
+-static inline void vmemmap_remap_write_lock(void)
+-{
+-}
+-
+-static inline void vmemmap_remap_write_unlock(void)
+-{
+-}
+-
+ static inline void hugetlb_vmemmap_optimize_bootmem_page(unsigned long pfn, unsigned int order)
  {
  }
- 
-@@ -67,7 +67,7 @@ static inline void hugetlb_vmemmap_optim
  #endif /* CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP */
  
- DEFINE_LOCK_GUARD_0(vmemmap_remap,
--		    hugetlb_vmemmap_write_lock(), hugetlb_vmemmap_write_unlock())
-+		    vmemmap_remap_write_lock(), vmemmap_remap_write_unlock())
- 
+-DEFINE_LOCK_GUARD_0(vmemmap_remap,
+-		    vmemmap_remap_write_lock(), vmemmap_remap_write_unlock())
+-
  static inline bool hugetlb_vmemmap_optimizable(const struct hstate *h)
  {
+ 	if (!IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP))
+--- a/mm/Makefile~mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers
++++ a/mm/Makefile
+@@ -88,6 +88,7 @@ obj-$(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMM
+ obj-$(CONFIG_NUMA) 	+= mempolicy.o
+ obj-$(CONFIG_SPARSEMEM)	+= sparse.o
+ obj-$(CONFIG_SPARSEMEM_VMEMMAP) += sparse-vmemmap.o
++obj-$(CONFIG_VMEMMAP_OPTIMIZATION) += vmemmap-optimization.o
+ obj-$(CONFIG_MMU_NOTIFIER) += mmu_notifier.o
+ obj-$(CONFIG_KSM) += ksm.o
+ obj-$(CONFIG_PAGE_POISONING) += page_poison.o
+diff --git a/mm/vmemmap-optimization.c a/mm/vmemmap-optimization.c
+new file mode 100644
+--- /dev/null
++++ a/mm/vmemmap-optimization.c
+@@ -0,0 +1,403 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Generic vmemmap optimization.
++ *
++ * Author: Muchun Song <songmuchun@bytedance.com>
++ *
++ * See Documentation/mm/vmemmap_dedup.rst
++ */
++#include <linux/mmdebug.h>
++#include <linux/pagewalk.h>
++#include <linux/pgalloc.h>
++#include <linux/rwsem.h>
++#include <linux/vmemmap-optimization.h>
++#include <linux/vmstat.h>
++
++#include <asm/tlbflush.h>
++
++/**
++ * struct vmemmap_remap_walk - walk vmemmap page table
++ *
++ * @remap_pte:		called for each lowest-level entry (PTE).
++ * @nr_walked:		the number of walked pte.
++ * @vmemmap_pages:	list supplying replacement pages for the remap and
++ *			receiving displaced backing pages for the caller to free.
++ * @flags:		used to modify behavior in vmemmap page table walking
++ *			operations.
++ */
++struct vmemmap_remap_walk {
++	int			(*remap_pte)(pte_t *pte, unsigned long addr,
++					     struct vmemmap_remap_walk *walk);
++	unsigned long		nr_walked;
++	struct list_head	*vmemmap_pages;
++	unsigned long		flags;
++};
++
++DECLARE_RWSEM(vmemmap_remap_rwsem);
++
++static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
++			     struct vmemmap_remap_walk *walk)
++{
++	pmd_t __pmd;
++	int i;
++	unsigned long addr = start;
++	pte_t *pgtable;
++
++	pgtable = pte_alloc_one_kernel(&init_mm);
++	if (!pgtable)
++		return -ENOMEM;
++
++	pmd_populate_kernel(&init_mm, &__pmd, pgtable);
++
++	for (i = 0; i < PTRS_PER_PTE; i++, addr += PAGE_SIZE) {
++		pte_t entry, *pte;
++		pgprot_t pgprot = PAGE_KERNEL;
++
++		entry = mk_pte(head + i, pgprot);
++		pte = pte_offset_kernel(&__pmd, addr);
++		set_pte_at(&init_mm, addr, pte, entry);
++	}
++
++	spin_lock(&init_mm.page_table_lock);
++	if (likely(pmd_leaf(*pmd))) {
++		/*
++		 * Higher order allocations from buddy allocator must be able to
++		 * be treated as independent small pages (as they can be freed
++		 * individually).
++		 */
++		if (!PageReserved(head))
++			split_page(head, get_order(PMD_SIZE));
++
++		/* Make pte visible before pmd. See comment in pmd_install(). */
++		smp_wmb();
++		pmd_populate_kernel(&init_mm, pmd, pgtable);
++		/*
++		 * Modern MMUs allow overlapping TLB entries with different mapping
++		 * granularities only if they map the same physical address. So
++		 * remapping must not proceed without first flushing the TLB.
++		 */
++		if (walk->remap_pte || !(walk->flags & VMEMMAP_DEFER_TLB_FLUSH))
++			flush_tlb_kernel_range(start, start + PMD_SIZE);
++	} else {
++		pte_free_kernel(&init_mm, pgtable);
++	}
++	spin_unlock(&init_mm.page_table_lock);
++
++	return 0;
++}
++
++static int vmemmap_pmd_entry(pmd_t *pmd, unsigned long addr,
++			     unsigned long next, struct mm_walk *walk)
++{
++	int ret = 0;
++	struct page *head;
++	struct vmemmap_remap_walk *vmemmap_walk = walk->private;
++
++	/* Only splitting, not remapping the vmemmap pages. */
++	if (!vmemmap_walk->remap_pte)
++		walk->action = ACTION_CONTINUE;
++
++	spin_lock(&init_mm.page_table_lock);
++	head = pmd_leaf(*pmd) ? pmd_page(*pmd) : NULL;
++	/*
++	 * When using memmap_on_memory, vmemmap backing pages are at the start
++	 * of the hotplugged memory region. Due to the natural alignment of
++	 * large folios, it is sufficient to check whether the first vmemmap
++	 * backing page of the folio is self-hosted.
++	 *
++	 * [                  hotplugged memory                  ]
++	 * [        section        ][...][        section        ]
++	 * [ vmemmap ][              usable memory               ]
++	 *   ^  | ^                        |
++	 *   +--+ |                        |
++	 *        +------------------------+
++	 */
++	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG) && unlikely(!vmemmap_walk->nr_walked)) {
++		struct page *page = head ? head + pte_index(addr) :
++				    pte_page(ptep_get(pte_offset_kernel(pmd, addr)));
++
++		if (PageVmemmapSelfHosted(page))
++			ret = -ENOTSUPP;
++	}
++	spin_unlock(&init_mm.page_table_lock);
++	if (!head || ret)
++		return ret;
++
++	return vmemmap_split_pmd(pmd, head, addr & PMD_MASK, vmemmap_walk);
++}
++
++static int vmemmap_pte_entry(pte_t *pte, unsigned long addr,
++			     unsigned long next, struct mm_walk *walk)
++{
++	int ret;
++	struct vmemmap_remap_walk *vmemmap_walk = walk->private;
++
++	ret = vmemmap_walk->remap_pte(pte, addr, vmemmap_walk);
++	if (!ret)
++		vmemmap_walk->nr_walked++;
++
++	return ret;
++}
++
++static const struct mm_walk_ops vmemmap_remap_ops = {
++	.pmd_entry	= vmemmap_pmd_entry,
++	.pte_entry	= vmemmap_pte_entry,
++};
++
++static int vmemmap_remap_range(unsigned long start, unsigned long end,
++			       struct vmemmap_remap_walk *walk)
++{
++	int ret;
++
++	VM_BUG_ON(!PAGE_ALIGNED(start | end));
++
++	ret = walk_kernel_page_table_range_lockless(start, end, &vmemmap_remap_ops,
++						    NULL, walk);
++	if (ret)
++		return ret;
++
++	if (walk->remap_pte && !(walk->flags & VMEMMAP_DEFER_TLB_FLUSH))
++		flush_tlb_kernel_range(start, end);
++
++	return 0;
++}
++
++void vmemmap_free_page_list(struct list_head *list)
++{
++	struct page *page, *next;
++
++	list_for_each_entry_safe(page, next, list, lru) {
++		if (PageReserved(page)) {
++			memmap_boot_pages_add(-1);
++			free_reserved_page(page);
++		} else {
++			memmap_pages_add(-1);
++			__free_page(page);
++		}
++	}
++}
++
++static int vmemmap_alloc_page_list(struct list_head *head,
++		unsigned int nr_pages, int nid, gfp_t gfp_mask)
++{
++	struct page *page, *next;
++	LIST_HEAD(new_pages);
++
++	for (unsigned int i = 0; i < nr_pages; i++) {
++		page = alloc_pages_node(nid, gfp_mask | __GFP_RETRY_MAYFAIL, 0);
++		if (!page)
++			goto free_pages;
++		list_add(&page->lru, &new_pages);
++	}
++	list_splice(&new_pages, head);
++	memmap_pages_add(nr_pages);
++
++	return 0;
++free_pages:
++	list_for_each_entry_safe(page, next, &new_pages, lru)
++		__free_page(page);
++	return -ENOMEM;
++}
++
++static inline void ClearPageVmemmapOptimized(struct page *page)
++{
++	clear_bit(PG_vmemmap_optimized, &page->flags.f);
++}
++
++static struct page *vmemmap_dup_page_from_list(const struct page *src,
++		struct list_head *vmemmap_pages)
++{
++	struct page *dst = list_first_entry(vmemmap_pages, struct page, lru);
++
++	list_del(&dst->lru);
++	copy_page(page_address(dst), page_address(src));
++	ClearPageVmemmapOptimized(page_address(dst));
++
++	/* Ensure updates to @dst page are visible before set_pte_at(). */
++	smp_wmb();
++
++	return dst;
++}
++
++static inline unsigned long folio_vmemmap_size(const struct folio *folio)
++{
++	return folio_nr_pages(folio) * sizeof(struct page);
++}
++
++static inline struct page *folio_vmemmap_shared_tail_page(const struct folio *folio)
++{
++	return vmemmap_shared_tail_page(folio_order(folio), folio_zone(folio));
++}
++
++static int vmemmap_optimize_pte(pte_t *pte, unsigned long addr,
++		struct vmemmap_remap_walk *walk)
++{
++	const struct page *page = (const struct page *)addr;
++	const struct folio *folio = page_folio(page);
++	struct page *src = pte_page(ptep_get(pte)), *dst;
++
++	if (likely(vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio)))) {
++		dst = folio_vmemmap_shared_tail_page(folio);
++		if (!dst)
++			return -ENOMEM;
++	} else {
++		dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
++	}
++
++	list_add(&src->lru, walk->vmemmap_pages);
++	/*
++	 * Map the shared tail page writable intentionally. A lockless get that
++	 * read a non-zero refcount before the remap can still do its cmpxchg
++	 * after it. The refcount is zero, so the cmpxchg fails and leaves the
++	 * page unchanged.
++	 */
++	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
++
++	return 0;
++}
++
++static int vmemmap_restore_pte(pte_t *pte, unsigned long addr,
++		struct vmemmap_remap_walk *walk)
++{
++	const struct page *page = (const struct page *)addr;
++	const struct folio *folio = page_folio(page);
++	struct page *src = pte_page(ptep_get(pte)), *dst;
++
++	if (unlikely(!vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio))))
++		return 0;
++
++	VM_WARN_ON_ONCE(folio_vmemmap_shared_tail_page(folio) != src);
++	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
++	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
++
++	return 0;
++}
++
++static inline int vmemmap_restore_range(unsigned long start, unsigned long end,
++		struct list_head *vmemmap_pages, unsigned long flags)
++{
++	struct vmemmap_remap_walk walk = {
++		.remap_pte	= vmemmap_restore_pte,
++		.vmemmap_pages	= vmemmap_pages,
++		.flags		= flags,
++	};
++
++	return vmemmap_remap_range(start, end, &walk);
++}
++
++/**
++ * vmemmap_pteify_folio - convert the vmemmap backing of a folio to PTE mappings
++ * @folio:	folio whose vmemmap range should be converted to PTE mappings.
++ * @flags:	vmemmap remap control flags passed to vmemmap_remap_walk.
++ *
++ * Convert mappings covering @folio's vmemmap into PTE mappings. If TLB flushing
++ * is skipped, the caller must flush TLBs after all pteify operations are complete
++ * before remapping the folio's vmemmap pages.
++ *
++ * Note: The caller must hold vmemmap_remap_rwsem for write from the first
++ * pteify operation through the final TLB flush.
++ *
++ * Return: %0 on success, negative error code otherwise.
++ */
++int vmemmap_pteify_folio(const struct folio *folio, unsigned long flags)
++{
++	unsigned long start = (unsigned long)folio_page(folio, 0);
++	unsigned long end = start + folio_vmemmap_size(folio);
++	struct vmemmap_remap_walk walk = {
++		.flags		= flags,
++	};
++
++	rwsem_assert_held_write(&vmemmap_remap_rwsem);
++
++	return vmemmap_remap_range(start, end, &walk);
++}
++
++/**
++ * vmemmap_optimize_folio - optimize the vmemmap backing of a folio
++ * @folio:	folio whose vmemmap pages should be optimized.
++ * @vmemmap_pages: list holding replacement pages for the remap and displaced
++ *		backing pages for the caller to free.
++ * @flags:	vmemmap remap control flags passed to vmemmap_remap_walk.
++ *
++ * Remap @folio's vmemmap so optimizable entries point at the shared tail page
++ * while non-optimizable entries are copied into replacement pages. Caller is
++ * responsible for freeing the pages left on the @vmemmap_pages list, even on
++ * failure.
++ *
++ * Note: The caller must hold vmemmap_remap_rwsem. If TLB flushing is deferred,
++ * the lock must remain held until the final TLB flush.
++ *
++ * Return: %0 on success, with folio_test_vmemmap_optimized(@folio) returning
++ * true once the TLB flush has completed, or a negative error code otherwise.
++ */
++int vmemmap_optimize_folio(const struct folio *folio,
++		struct list_head *vmemmap_pages, unsigned long flags)
++{
++	unsigned long start = (unsigned long)folio_page(folio, 0);
++	unsigned long end = start + folio_vmemmap_size(folio);
++	gfp_t gfp_mask = GFP_KERNEL | __GFP_NOWARN;
++	int ret, nid = folio_nid(folio);
++	struct vmemmap_remap_walk walk = {
++		.remap_pte	= vmemmap_optimize_pte,
++		.vmemmap_pages	= vmemmap_pages,
++		.flags		= flags,
++	};
++
++	rwsem_assert_held(&vmemmap_remap_rwsem);
++
++	/*
++	 * The refcount must remain zero to prevent concurrent users from
++	 * acquiring a reference and writing to the head struct page while it
++	 * is copied during remapping.
++	 */
++	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
++
++	if (!vmemmap_optimizable_order(folio_order(folio)))
++		return -EOPNOTSUPP;
++
++	ret = vmemmap_alloc_page_list(vmemmap_pages, VMEMMAP_OPTIMIZATION_PAGES,
++				      nid, gfp_mask);
++	if (ret)
++		return ret;
++
++	ret = vmemmap_remap_range(start, end, &walk);
++	if (!ret || !walk.nr_walked)
++		return ret;
++
++	end = start + walk.nr_walked * PAGE_SIZE;
++	vmemmap_restore_range(start, end, vmemmap_pages, 0);
++
++	return ret;
++}
++
++/**
++ * vmemmap_restore_folio - restore the vmemmap backing of a folio
++ * @folio:	folio whose vmemmap pages should be restored.
++ * @flags:	vmemmap remap control flags passed to vmemmap_remap_walk.
++ *
++ * Remap @folio's vmemmap so optimizable entries are restored from the shared
++ * tail page back to distinct backing pages allocated for @folio, while
++ * non-optimizable entries remain unchanged.
++ *
++ * Return: %0 on success, with folio_test_vmemmap_optimized(@folio) returning
++ * false once the TLB flush has completed, or a negative error code otherwise.
++ */
++int vmemmap_restore_folio(const struct folio *folio, unsigned long flags)
++{
++	unsigned long start = (unsigned long)folio_page(folio, 0);
++	unsigned long end = start + folio_vmemmap_size(folio);
++	int ret, nid = folio_nid(folio);
++	LIST_HEAD(vmemmap_pages);
++
++	if (!folio_test_vmemmap_optimized(folio))
++		return 0;
++
++	start += VMEMMAP_OPTIMIZATION_SIZE;
++	ret = vmemmap_alloc_page_list(&vmemmap_pages, (end - start) / PAGE_SIZE,
++				      nid, GFP_KERNEL);
++	if (ret)
++		return ret;
++
++	guard(rwsem_read)(&vmemmap_remap_rwsem);
++	return vmemmap_restore_range(start, end, &vmemmap_pages, flags);
++}
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
