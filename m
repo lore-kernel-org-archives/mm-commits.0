@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974536;
-	b=UQe1HJYT0doUp4+6IenjT1fB4Fv9rIcgZsjD8RZygl668UqwDTrIWTBlG0svBDD39Yra
-	 CmDSJYCxc4/H+jPZFQX/CFKt7U4iJVlzCaAb1v32a6eZ7UmHq6DycGOE2oHY4usKeSyzY
-	 E6wUuBfb65lTiU81l7uUK97BYGmA2PSxluWioNZdgV3NcpDD2IqCrbDRgCFY4nCd26+2L
-	 7TRklqz/rJszcXOowKef/JvOM+pHewQxmkf0UBa4YYQ5NhnrfvfAQMnDbrSWU/9A3if6g
-	 vpZwDPt3zS74VL9OoNF2eLXZR+i04TVk9ulvH7SzuSNrwB278/l1ZB8ldnKlis50XjA==
+	t=1796975126;
+	b=cfkIdQe36KsGHLDN1hvpSYQhKi+9PsiwMfVZSVsVQyCD93TcyDmkZHjo40V0shzPugFw
+	 HBocr36dh/rHgEpFcftyIjME6vy4Mdd1J2msmF5OzK7iZKxJ0tnRsNDF9mE940WYBjGRQ
+	 CLJ3rjHG2WCFhJRaN2/MyY7zv8F6e0RS9Usr7Z5SPqaaywd9Jspl5W39H7IESNfvcBMOO
+	 x2/Sa1z+gur5D4MtBDeZS1l1qahlzLcKlAb0P3owbv+FrozECGcXiTneos+KEqgMIdXHH
+	 UVYlaO2UlTDUV5GNAFb8U1l50ULHXS5JVs1ysWakeL+X3jn7MuXhIWCgkscyTEVwf5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974536;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=Ln/A+sONBIAGeOmUxtXpBEmxZVBzMM/IHmVgzzLgxW8=;
-	b=s3cyti/skco5A9AKXLZb/RnXzNuJmbK1Vp3upFWiedeyjGtY3xFdR5fJsXNzZExcfkKP
-	 WX+dgOpr7PwaQhFhwpm88bwQN6c7fD9zwbFmecLEiW85oUSq/aVSKJ1q69Ctsk40XIkHu
-	 KMUuG0EzjB5AbCkdiJKqJQlFERMJJSV9lxxNH59cQxtzbZxG1zP5SD1WGHuqeJr3YviUF
-	 qFKitKcwz9vflK5R6TFa2YNf2zhLe0bSxDNzvYappFRKh+2GNRNrdYWa/qpK2ncu7xmbO
-	 TsNgBa0m1ihu1VxdyeXEuceNSo6B9xofGar3RxD2AOSvhI+QLIiaPTNQlhgAuthZeZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975126;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=l/gBvPK7We/niZGw3o6+X6KIWTn/LByPBAYoDej4guU=;
+	b=ZP03XRky9lyZdTZxWgKS1kONAxqe1Cd3Mys202V6BEzeIrLXoR+4dCydpUQAhEagm1QH
+	 gD2eutdxhqbtBxbroMIN75nBMhxX82obL0oAhtwgoPSTBB6Q7xaHAKCK/vKd6M7Je1JKf
+	 +vWceI1rGLWaui2/YHDgE8xrUme4oqpXdPNs3B6fEsXeQG3A7indQ/e6qN7v4Tbcvj+Kh
+	 EwDk6XfQBatwH8E20ToevolR3Q4oTJNXpoqJ5wp70GAflErxG9c1vGCwAyt4b7MK/Q1ZK
+	 xnBPkM6fGB5w+JV4Wq/fZ9oxyI8MFqkwGrwYdYpQS+Dc7/zqYYFx4MKm5G8uVdBQxew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1H06JEZM;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Gce6fKAy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C355606A325
-	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 07:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA30606A329
+	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 07:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1H06JEZM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D38F1F0093B;
-	Fri, 11 Dec 2026 07:35:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Gce6fKAy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D8DB1F0092B;
+	Fri, 11 Dec 2026 07:45:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796974535;
-	bh=Ln/A+sONBIAGeOmUxtXpBEmxZVBzMM/IHmVgzzLgxW8=;
-	h=Date:To:From:Subject;
-	b=1H06JEZMgszyM8Fx2RHSHvB/J71o9DfxLJLpegFTjoh3/Zh+jCnds8zYlDk1ftVuS
-	 naTeVM30C9JbnwYUuMLBqrf9QxGMJeWIr02rmmCjT2bGVHKlaxzid4o9ACu/xIFq1L
-	 XWQuijvVfJWviwQZDFXVTxKE8b+FE70/KMJwcrpo=
-Date: Thu, 10 Dec 2026 23:35:35 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,mason@kernel.org,
-	leon@kernel.org,jgg@ziepe.ca,james.bottomley@hansenpartnership.com,
-	hagen@jauu.net,david@kernel.org,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796975125;
+	bh=l/gBvPK7We/niZGw3o6+X6KIWTn/LByPBAYoDej4guU=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=Gce6fKAyqjAQsajWj/539APz6785F1I/9KslyEPpJDugot01NquIw9Y9gO+AR9QA/
+	 VukWVn3W8OeCb4lyVSwbWSwiP3UjjgTMHyiNaIfAvAwkJLYo9/ZMVK1lcrot+qOtlG
+	 2h3HRvuiYXcMjyABTidWFbGiTaA4JXWI1BhDH1VA=
+Date: Thu, 10 Dec 2026 23:45:25 -0800
+To: mm-commits@vger.kernel.org,yanglincheng@kylinos.cn,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch removed from -mm tree
-Message-Id: <20261211073535.6D38F1F0093B@smtp.kernel.org>
+In-Reply-To: <20261210150743.613959-1-vernon2gm@gmail.com>
+References: <20261210150743.613959-1-vernon2gm@gmail.com>
+Subject: [to-be-updated] ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch removed from -mm tree
+Message-Id: <20261211074525.7D8DB1F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,55 +55,64 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix
+     Subject: ipc/shm: fix SHM_HUGETLB size overflow in newseg()
 has been removed from the -mm tree.  Its filename was
-     mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
+     ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
 
-This patch was dropped because it was folded into mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix
-Date: Sun Nov 29 01:16:10 PM PST 2026
+From: Vernon Yang <yanglincheng@kylinos.cn>
+Subject: ipc/shm: fix SHM_HUGETLB size overflow in newseg()
+Date: Thu, 10 Dec 2026 23:07:43 +0800
 
-s/directmap/direct map/, per Mike
+Two missing size overflow checks on the SHM_HUGETLB path in newseg()
+allow shmget() to create invalid shared memory segments:
 
+1. hugesize = ALIGN(size, huge_page_size(hs)) can wrap to 0 when
+   huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
+   This creates an unattachable segment backed by a 0-byte inode with
+   no reserved hugepages while charging ns->shm_tot.
+
+2. hugesize is passed to hugetlb_file_setup() and assigned to signed
+   loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
+   SHM_NORESERVE and hugesize > LLONG_MAX, hugetlb_reserve_pages()
+   succeeds and leaves an inode with a negative i_size.
+
+So check for ALIGN() wraparound and (u64)hugesize > MAX_LFS_FILESIZE in
+newseg(), returning -EINVAL for both.
+
+Link: https://patch.msgid.link/20261210150743.613959-1-vernon2gm@gmail.com
+Fixes: af73e4d9506d ("hugetlbfs: fix mmap failure in unaligned size request")
+Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Chris Mason <mason@kernel.org>
-Cc: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Hagen Paul Pfeifer <hagen@jauu.net>
-Cc: James Bottomley <james.bottomley@hansenpartnership.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-839d5886-6759-40eb-860b-64bf7599f112
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
 
- mm/hmm.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ ipc/shm.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/mm/hmm.c~mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix
-+++ a/mm/hmm.c
-@@ -612,7 +612,7 @@ static int hmm_vma_walk_test(unsigned lo
- 	 *
- 	 * Devices must not gain ordinary write access to shadow stacks.
- 	 *
--	 * secretmem folios have no directmap and drivers are not aware of
-+	 * secretmem folios have no direct map and drivers are not aware of
- 	 * that; refuse such mappings, just like GUP does.
- 	 *
- 	 * If a fault is requested for an unsupported range then it is a hard
+--- a/ipc/shm.c~ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg
++++ a/ipc/shm.c
+@@ -748,6 +748,10 @@ static int newseg(struct ipc_namespace *
+ 			goto no_file;
+ 		}
+ 		hugesize = ALIGN(size, huge_page_size(hs));
++		if (hugesize < size || (u64)hugesize > MAX_LFS_FILESIZE) {
++			error = -EINVAL;
++			goto no_file;
++		}
+ 
+ 		/* hugetlb_file_setup applies strict accounting */
+ 		if (has_no_reserve)
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from yanglincheng@kylinos.cn are
 
-selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
-lib-test_hmm-serialize-chunk-removal-with-migration.patch
-mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
