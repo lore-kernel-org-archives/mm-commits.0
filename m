@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953106;
-	b=lFygCqVjsAXtgX5k/Wfd/KNMpwVZ0936DWUCqTAVl69M7Gl8plAZ+ZSlbEqbAS8DcrjB
-	 2tRK8zNbpdl+0eCgKwHFtYRpXb3+/gJbdaI3/F50q4SMI4bb0SoiD2/qXfDyh6UxqyzX2
-	 guPz9SbfE30joSukIoXod+3POqCKoyq6mAULoN8dybNzXz7kCD+YEagtpBphBALegokjs
-	 JVvocH/8KvwpF3slF8dqXyGbBmULhYqUJrCXwWPYZZnT6DU4adboQndVRshbfe1xHWy/p
-	 wsr+UJ/JPXxi9unUXxgEMraA5XEOTFHFK9U5npZUV2Hy4DcW7tBzh2tPk8DGP2F+Ovg==
+	t=1796953109;
+	b=TJlBDm/5oQIrW3h+2FgACw+jwY0AtGzIgGbCJEtCn4i8T1WmYFIOIzYVMN2f8DFgUfIK
+	 DCiyAFDvrFRGp/LP9qrRLTlhFMpaYYcJJpdSHyH3gMsGKePFLczo/ig8QznJfCTU+KHyg
+	 g7Y79eqGTm1dl4/zMN7a3sb9vQdPhLyN6yygAS/hVAiiz4UFLD1LGAvvtG5B0LuBoDGvi
+	 WvtA9w8dgQBCcaj9+yYS8FaSSAECm6qfNOJcOiKtiMcyiplH3PTFtq97O5ZCzftEd1wA3
+	 Cqlxj1y9FKmpiDqfQBPKk8TWDjm03qtCLnB7847H+iOqUG0x7VZcbMlJjGMaMoQkcQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953109;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7r/K26z7DFQ7/rOH4Uj5gt1JCM1d0HWMP2FrtRe3J2g=;
-	b=cMCdkQSlxFqIl4Q2i+UXOJXpJBBw8dppFiKbMt40SZCnryApBLzFzY3PsWuiDDJhKdiQ
-	 rZfIhIr9XvepWigEmJGkcyLtemO+y+djMrRRqxjwe5aDnUDRcK8MiVYFzcPyai8Q5tBSW
-	 KnKnBYuvDP4wRj8RKphPME3MBTzbwF7RBWsjHXvGF7lEwGjnH89gNfKTce5N2xY1Q6Tym
-	 kv/byn0dcGfS5O2uKv4lZdA6EwtQwWEn8k/h3B5IEAA0/kPPw4b+X6wwNXu82LBZJv8Ir
-	 bW0SDwCH9Byrq/TSbXxPE3+wiZGauAe0+GXGQRGbYcL9UFwcKWvcnK9bvatmJWh/8qA==
+	bh=5MdCGlcAC79mYmqZ5iYZDVIHQRYTwGEJfd3HSZkEt0w=;
+	b=JyIBOBdN2xF3imrp0EBrNjPdM9iUOJ8QBWDRyQCXX94mVJTbKfi+4OWw8+ZjA+D7DIAl
+	 76iKOA6PY7P4b3GEiBx0mt626CEGQ9iIZCAQ71gZejP/ScGS85RW1SVyrqt+2mj/Np6/M
+	 p9GhN6izuDudEGE3GqImOvp0jW/S7fL04NYQj1T71ib/4DtSqUn5YENfteJvLNZrAPDl7
+	 qRxr6efPrDnOqn1bBK13/IYN4x+ZwYXuaGb6mYDchJfNk2MTap/OJWCfZbvhBGLLSV6hb
+	 gKlnWG3m0z/J2iqPdLbM8haSfbYSp47r7L2ccBqvPP6r0LNce7e0P8FV6oZiSgb8GQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fwq6G+gq;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ngo3JrKk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D3E606A31D
-	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 01:38:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64C06606A331
+	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 01:38:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fwq6G+gq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F36A1F0092B;
-	Fri, 11 Dec 2026 01:38:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ngo3JrKk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE0DD1F0093B;
+	Fri, 11 Dec 2026 01:38:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796953106;
-	bh=7r/K26z7DFQ7/rOH4Uj5gt1JCM1d0HWMP2FrtRe3J2g=;
+	d=linux-foundation.org; s=korg; t=1796953108;
+	bh=5MdCGlcAC79mYmqZ5iYZDVIHQRYTwGEJfd3HSZkEt0w=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=fwq6G+gqwzJiekOo8f3UXRXNVXWgXjoLtNzGuScubbMa+LMaAC20LKhhIqUIZN1ho
-	 GUBAiZskrW5iED08xz0HsmvmihctOg9VdsCMovtTBZKVgXyTjvDlSuv0gAYEEbtsUg
-	 RkMIJOehO5F74km/g8PM3IEYmSvXy09rPHwzNMgM=
-Date: Thu, 10 Dec 2026 17:38:26 -0800
+	b=ngo3JrKkCmJT4BZndIL+HRM9+fAds1PHrg+JUx5+fB+tTNPzZmkDV6hWSnOcb3AsH
+	 Yvu6f9Ri542mLoEne8FVCLhbPc29EOjVw+DUbXjkzzH/c2rAmLu7XqAHm0pduy85+d
+	 PteMhQPh53Y95roRKuAmTrTazyNSqu4uRkHro4hA=
+Date: Thu, 10 Dec 2026 17:38:28 -0800
 To: mm-commits@vger.kernel.org,tj@kernel.org,shuah@kernel.org,
 	shakeel.butt@linux.dev,rppt@linux.vnet.ibm.com,roman.gushchin@linux.dev,
 	muchun.song@linux.dev,mkoutny@suse.com,mhocko@kernel.org,hannes@cmpxchg.org,
 	haifeng.xu@shopee.com,lihongfu@kylinos.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211-for-selftests-cgroup-v2-1-2b322c75c4d8@kylinos.cn>
-References: <20261211-for-selftests-cgroup-v2-1-2b322c75c4d8@kylinos.cn>
-Subject: + selftests-cgroup-fix-unsigned-comparison-in-the-50m-charge-checks.patch added to mm-unstable branch
-Message-Id: <20261211013826.8F36A1F0092B@smtp.kernel.org>
+In-Reply-To: <20261211-for-selftests-cgroup-v2-2-2b322c75c4d8@kylinos.cn>
+References: <20261211-for-selftests-cgroup-v2-2-2b322c75c4d8@kylinos.cn>
+Subject: + selftests-cgroup-stop-sending-uninitialized-stack-memory-in-tcp_server.patch added to mm-unstable branch
+Message-Id: <20261211013828.CE0DD1F0093B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,12 +57,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: selftests: cgroup: fix unsigned comparison in the 50M charge checks
+     Subject: selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
 has been added to the -mm mm-unstable branch.  Its filename is
-     selftests-cgroup-fix-unsigned-comparison-in-the-50m-charge-checks.patch
+     selftests-cgroup-stop-sending-uninitialized-stack-memory-in-tcp_server.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-cgroup-fix-unsigned-comparison-in-the-50m-charge-checks.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-cgroup-stop-sending-uninitialized-stack-memory-in-tcp_server.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -81,69 +81,47 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Hongfu Li <lihongfu@kylinos.cn>
-Subject: selftests: cgroup: fix unsigned comparison in the 50M charge checks
-Date: Fri, 11 Dec 2026 09:23:59 +0800
+Subject: selftests: cgroup: stop sending uninitialized stack memory in tcp_server()
+Date: Fri, 11 Dec 2026 09:24:00 +0800
 
-Patch series "selftests: cgroup: fix error handling in test_memcontrol",
-v2.
+tcp_server() declares a 1 MiB stack buffer inside its write loop and
+hands it to write() without initializing it. tcp_client() throws the
+received data away, but write() still copies the whole buffer to the
+socket, so whatever the process left on its stack is sent to the peer,
+and Valgrind reports the write() as using uninitialized memory.
 
-This series fixes error-handling bugs in test_memcontrol.c. When a
-read or a syscall fails, the error is lost and the test reports a
-pass, hangs instead of failing, or fails for the wrong reason. No
-test expectation is changed.
+The payload is irrelevant; use a zero filled buffer instead, which also
+moves the 1 MiB buffer out of the function's stack frame.
 
-
-This patch (of 4):
-
-alloc_anon_50M_check() and alloc_pagecache_50M_check() compare the
-signed long value returned by cg_read_long() against size, which is a
-size_t. The usual arithmetic conversions turn the comparison into an
-unsigned one, so a failed read (cg_read_long() returns -1) is promoted
-to ULONG_MAX and the "current < size" check is bypassed. The test then
-compares the charge against an invalid value and fails for the wrong
-reason.
-
-Keep the comparison signed so a read error takes the cleanup path.
-
-Link: https://lore.kernel.org/20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn
-Link: https://patch.msgid.link/20261211-for-selftests-cgroup-v2-1-2b322c75c4d8@kylinos.cn
-Fixes: 84092dbcf901 ("selftests: cgroup: add memory controller self-tests")
+Link: https://patch.msgid.link/20261211-for-selftests-cgroup-v2-2-2b322c75c4d8@kylinos.cn
+Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
 Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Tejun Heo <tj@kernel.org>
 Cc: Michal Koutný <mkoutny@suse.com>
 Cc: Shuah Khan <shuah@kernel.org>
 Cc: Mike Rapoport <rppt@linux.vnet.ibm.com>
 Cc: Haifeng Xu <haifeng.xu@shopee.com>
 
- tools/testing/selftests/cgroup/test_memcontrol.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/testing/selftests/cgroup/test_memcontrol.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/tools/testing/selftests/cgroup/test_memcontrol.c~selftests-cgroup-fix-unsigned-comparison-in-the-50m-charge-checks
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c~selftests-cgroup-stop-sending-uninitialized-stack-memory-in-tcp_server
 +++ a/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -203,7 +203,7 @@ static int alloc_anon_50M_check(const ch
- 		return -1;
+@@ -1315,7 +1315,7 @@ static int tcp_server(const char *cgroup
  
- 	current = cg_read_long(cgroup, "memory.current");
--	if (current < size)
-+	if (current < (long)size)
- 		goto cleanup;
+ 	ret = -1;
+ 	for (;;) {
+-		uint8_t buf[0x100000];
++		static uint8_t buf[0x100000];
  
- 	if (!values_close(size, current, 3))
-@@ -237,7 +237,7 @@ static int alloc_pagecache_50M_check(con
- 		goto cleanup;
- 
- 	current = cg_read_long(cgroup, "memory.current");
--	if (current < size)
-+	if (current < (long)size)
- 		goto cleanup;
- 
- 	file = cg_read_key_long(cgroup, "memory.stat", "file ");
+ 		if (write(client_sk, buf, sizeof(buf)) <= 0) {
+ 			if (errno == ECONNRESET)
 _
 
 Patches currently in -mm which might be from lihongfu@kylinos.cn are
