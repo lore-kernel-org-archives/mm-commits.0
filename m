@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953113;
-	b=UXt3mY/L44cT+ceQoc7yVORy2rWoa9eBH8BWEtKNVwXYwlZI8V3u++eClWB5Wp9tHkPb
-	 rgmk99Y3Mh0ZviHsGCh8dOfkai6H95PunL0vLqmWfzViGKKDMX9PvCNaurlxmB3CX+G+h
-	 sXpmQ6EKx1R57oAW9U9/K2cqHwibUHonPUYZOIB4yAuyST1eSVscTc2zP8Qdymb8GzJ/q
-	 O6SEX7C720dKHPZBsz9v6yIAg4HnPA742pjve11nMoL5SeTr7evtjYkkxpdOmWet49rPw
-	 YI12jiyEOPuPibSsuDDZnn4MWIAe1GAxpNhHkqwBo2EXi2jKsDr+6r4U2bmXFUbmpCQ==
+	t=1796967175;
+	b=PqLPesn14UKWihPVlaIrYK5Iz3D8dhKVs6rDgRgF0rp9xtX2tCBcXqRF55mi17dh8203
+	 KvggjcRXKLTRJZUuyv91+jjyl1oJY3IVgK3E2NILOP/s3pvJxn/g9p71qEE4jPds+S6ca
+	 qhC3BKKJqaEsKfpzG1k77M7IM7M8SOD/BsKr1C4dzaXR9kFlOUIg2RF+clSYF6aKbdijI
+	 8YKdy5coioQabT1/AyNaOfKQqHPy8Ftmun5/3UVaNEm2xNuf7dZlwRV7/lBkjFSWpwXtQ
+	 Kbx5eIUodt/2wh84MPDEz6Wh87kJSN4ah4s1/Ue050gSPQ/6Mape/To41XK0aZbChkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796967175;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=hbxE2CAC2I6tiKzPq+rRwO9FcPcGnryIE/qecqjSVI4=;
-	b=Ex+tbFw+HLAU2k8UfsxUX2Y5xaA8YtH2nLaMnoESH56NVCm6KH5V37PVcn8A+OgsKIwc
-	 s45ocMdNytIaBft4dlKVuW78IBpA6Z5rli5v0kapVfPHse9SoR4ifPHUwg2TRGcS3ddUM
-	 EmnK2KNPyK4yDGsQvoV2F+B69r96zU+bR9kGR/skRONNZiqmnJEmOHUFeomuZIKHA85ep
-	 Bzwrk2vJr9tExTe/1DML0b3OW/AugJtuwAu2IT/t9/XHnH9RJANRh19hOwTNQnjk3yoD6
-	 ZNDNR0mu9cOE8gixAI5R2+LlNKsmVOtemaKNeSeDpXRb21L38CzUd1GuuEBrRJPsH8A==
+	bh=hIEZUI3oXlr5LQiKPKZIuoULfM2BbHllqXk+uOxX1i8=;
+	b=ok6evUf1qJ8NQMjg15nLjYV50NfEdJIbeA9NPnOLjjqyOqFw8a3AYHZ8byEL1uzNMiua
+	 /lQh4v/SrkYT6ToTjIRsroN5U5D7u4iNvCNHf9X/AKC4ROp7jw8rzmGdIA2qxeJy1BPnK
+	 mD1zuaOBIxIa4YuAlSY3/mhzmdJ9nYUi8nR+t8picaR6MK0voP8J27blCJzW5KcP+h43H
+	 PjaLVv4Ua+LR9cSMWsed14NEkSlQuPO2ObTBBP+/mjXlO2XsIpbp8qt2EOVvZG3pM9Njs
+	 dqpmcPdNqmA5HOMKcefBA1tLw6XwJFI/IDBMn0CckY6tqQhR50iP8HLQAW+QqFrzPPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="ZtGhbTj/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mHd4rny2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C018B606A31A
-	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 01:38:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18DF606A31A
+	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 05:32:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZtGhbTj/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0131F0092B;
-	Fri, 11 Dec 2026 01:38:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mHd4rny2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 583EF1F00A04;
+	Fri, 11 Dec 2026 05:32:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796953113;
-	bh=hbxE2CAC2I6tiKzPq+rRwO9FcPcGnryIE/qecqjSVI4=;
+	d=linux-foundation.org; s=korg; t=1796967174;
+	bh=hIEZUI3oXlr5LQiKPKZIuoULfM2BbHllqXk+uOxX1i8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ZtGhbTj/sT+e5wSJeW0n2TLSeftzhTT2WjBscQR54ei+JNyR0HdiBmypjTnUN7ofX
-	 /Lzc0QNAzpsS43pRDlsTrUuuBwu1t+3cnsU6QDHS4uCZWw8Y1NTawVXE+bkyY6m/vL
-	 6X8kqErm+vXk3V+Me5A7UgReUkscA1cF6AphpMos=
-Date: Thu, 10 Dec 2026 17:38:32 -0800
-To: mm-commits@vger.kernel.org,tj@kernel.org,shuah@kernel.org,
-	shakeel.butt@linux.dev,rppt@linux.vnet.ibm.com,roman.gushchin@linux.dev,
-	muchun.song@linux.dev,mkoutny@suse.com,mhocko@kernel.org,hannes@cmpxchg.org,
-	haifeng.xu@shopee.com,lihongfu@kylinos.cn,akpm@linux-foundation.org
+	b=mHd4rny2RGIbBftLF2rI9CFwILtIj97b9xrxrxxYAk1yPLcISPw0BbHwbutMdx2oP
+	 DDS5IK+p2daY//4kDztnS6ErdQxpH+879TNcZ+jUJXM8t8t8g2gL4yxNDplaG93pd3
+	 VjkboFeX2MTWoiBg82IQrokc43S1DXuQbRlrDFNE=
+Date: Thu, 10 Dec 2026 21:32:53 -0800
+To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
+	weixugc@google.com,wangzicheng@honor.com,vbabka@kernel.org,
+	shakeel.butt@linux.dev,rppt@kernel.org,ridong.chen@linux.dev,
+	qi.zheng@linux.dev,mhocko@suse.com,liam@infradead.org,kasong@tencent.com,
+	hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211-for-selftests-cgroup-v2-4-2b322c75c4d8@kylinos.cn>
-References: <20261211-for-selftests-cgroup-v2-4-2b322c75c4d8@kylinos.cn>
-Subject: + selftests-cgroup-dont-report-success-when-socket-fails-in-tcp_client.patch added to mm-unstable branch
-Message-Id: <20261211013833.4E0131F0092B@smtp.kernel.org>
+In-Reply-To: <20261127031110.1034854-1-ridong.chen@linux.dev>
+References: <20261127031110.1034854-1-ridong.chen@linux.dev>
+Subject: [folded-merged] mm-mglru-deactivate-anon-folios-into-the-oldest-generation-fix-fix.patch removed from -mm tree
+Message-Id: <20261211053254.583EF1F00A04@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,82 +59,127 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: selftests: cgroup: don't report success when socket() fails in tcp_client()
-has been added to the -mm mm-unstable branch.  Its filename is
-     selftests-cgroup-dont-report-success-when-socket-fails-in-tcp_client.patch
+The quilt patch titled
+     Subject: mm/mglru: use the oldest generation in lru_deactivate_file()
+has been removed from the -mm tree.  Its filename was
+     mm-mglru-deactivate-anon-folios-into-the-oldest-generation-fix-fix.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-cgroup-dont-report-success-when-socket-fails-in-tcp_client.patch
-
-This patch will later appear in the mm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because it was folded into mm-mglru-deactivate-anon-folios-into-the-oldest-generation-fix.patch
 
 ------------------------------------------------------
-From: Hongfu Li <lihongfu@kylinos.cn>
-Subject: selftests: cgroup: don't report success when socket() fails in tcp_client()
-Date: Fri, 11 Dec 2026 09:24:02 +0800
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/mglru: use the oldest generation in lru_deactivate_file()
+Date: Thu, 11 Dec 2026 10:40:00 +0800
 
-getaddrinfo() returns 0 on success, so ret is still 0 (KSFT_PASS) when
-tcp_client() continues with socket(). If socket() then fails, the
-function jumps to free_ainfo and returns that value, so a failed
-connection attempt is reported as KSFT_PASS. test_memcg_sock() then
-trusts the result and calls waitpid() on a server that is still blocked
-in accept(), which hangs the test indefinitely.
+lru_deactivate_file() adds a dirty or under-writeback folio back to the
+LRU with lruvec_add_folio() after it has cleared PG_active.  With MGLRU,
+lru_gen_folio_seq() then places a folio that still has PG_reclaim set into
+the second youngest generation, not the oldest.  MADV_COLD and
+DAMOS_LRU_DEPRIO therefore move such file folios less far towards eviction
+than they ask for.
 
-Reset ret to KSFT_FAIL right after getaddrinfo() returns 0, so a
-socket() failure is no longer reported as success.
+Use lruvec_add_deactivated_folio(), as lru_deactivate() does, which caps
+the generation at the oldest one.
 
-Link: https://patch.msgid.link/20261211-for-selftests-cgroup-v2-4-2b322c75c4d8@kylinos.cn
-Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
-Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+Link: https://lore.kernel.org/20261127031110.1034854-1-ridong.chen@linux.dev
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reported-by: Zicheng Wang <wangzicheng@honor.com>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Ridong Chen <ridong.chen@linux.dev>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Michal Koutný <mkoutny@suse.com>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Mike Rapoport <rppt@linux.vnet.ibm.com>
-Cc: Haifeng Xu <haifeng.xu@shopee.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Yu Zhao <yuzhao@google.com>
+  Link: https://lore.kernel.org/179695513296.1693072.7105032761120722304@honor.com
 
- tools/testing/selftests/cgroup/test_memcontrol.c |    2 ++
- 1 file changed, 2 insertions(+)
+ mm/folio.c |   38 +++++++++++++++++++-------------------
+ 1 file changed, 19 insertions(+), 19 deletions(-)
 
---- a/tools/testing/selftests/cgroup/test_memcontrol.c~selftests-cgroup-dont-report-success-when-socket-fails-in-tcp_client
-+++ a/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -1350,6 +1350,8 @@ static int tcp_client(const char *cgroup
- 	if (ret)
- 		return ret;
+--- a/mm/folio.c~mm-mglru-deactivate-anon-folios-into-the-oldest-generation-fix-fix
++++ a/mm/folio.c
+@@ -537,6 +537,25 @@ void folio_add_lru_vma(struct folio *fol
+ 		folio_add_lru(folio);
+ }
  
-+	ret = KSFT_FAIL;
++#ifdef CONFIG_LRU_GEN
++/* with MGLRU, add the folio to the head of the oldest generation */
++static inline void lruvec_add_deactivated_folio(struct lruvec *lruvec,
++						struct folio *folio)
++{
++	int type = folio_is_file_lru(folio);
++	unsigned long seq = lruvec->lrugen.min_seq[type];
 +
- 	sk = socket(ai->ai_family, ai->ai_socktype, ai->ai_protocol);
- 	if (sk < 0)
- 		goto free_ainfo;
++	if (!lru_gen_add_folio(lruvec, folio, MIN_SEQ_UNBOUNDED, seq, false))
++		lruvec_add_folio(lruvec, folio);
++}
++#else
++static inline void lruvec_add_deactivated_folio(struct lruvec *lruvec,
++						struct folio *folio)
++{
++	lruvec_add_folio(lruvec, folio);
++}
++#endif
++
+ /*
+  * If the folio cannot be invalidated, it is moved to the
+  * inactive list to speed up its reclaim.  It is moved to the
+@@ -599,25 +618,6 @@ static void lru_deactivate_file(struct l
+ 	}
+ }
+ 
+-#ifdef CONFIG_LRU_GEN
+-/* with MGLRU, add the folio to the head of the oldest generation */
+-static inline void lruvec_add_deactivated_folio(struct lruvec *lruvec,
+-						struct folio *folio)
+-{
+-	int type = folio_is_file_lru(folio);
+-	unsigned long seq = lruvec->lrugen.min_seq[type];
+-
+-	if (!lru_gen_add_folio(lruvec, folio, MIN_SEQ_UNBOUNDED, seq, false))
+-		lruvec_add_folio(lruvec, folio);
+-}
+-#else
+-static inline void lruvec_add_deactivated_folio(struct lruvec *lruvec,
+-						struct folio *folio)
+-{
+-	lruvec_add_folio(lruvec, folio);
+-}
+-#endif
+-
+ static void lru_deactivate(struct lruvec *lruvec, struct folio *folio)
+ {
+ 	long nr_pages = folio_nr_pages(folio);
 _
 
-Patches currently in -mm which might be from lihongfu@kylinos.cn are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-hugetlbfs-dont-update-i_size-and-ctime-when-fallocate-is-interrupted.patch
-hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio.patch
-selftests-cgroup-fix-unsigned-comparison-in-the-50m-charge-checks.patch
-selftests-cgroup-stop-sending-uninitialized-stack-memory-in-tcp_server.patch
-selftests-cgroup-check-the-initial-memorycurrent-read-in-tcp_client.patch
-selftests-cgroup-dont-report-success-when-socket-fails-in-tcp_client.patch
-mm-hugetlb-always-wait-for-free_hpage_work-in-test_pages_isolated.patch
+selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
+lib-test_hmm-serialize-chunk-removal-with-migration.patch
+mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+mm-mglru-deactivate-anon-folios-into-the-oldest-generation-fix.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault-fix.patch
+powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+kernfs-fix-a-race-on-the-count-of-mmapped-files.patch
+kernfs-list-directories-without-kernfs_rwsem-fix.patch
+kernfs-path-lookup-scalability-improvements.patch
+kernfs-make-getattr-lockless.patch
+fs-move-kernfs_mode_permission-into-the-vfs.patch
+fs-share-the-dac-override-checks-of-generic_permission-and-generic_mode_permission.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
