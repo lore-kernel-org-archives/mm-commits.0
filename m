@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028909;
-	b=K0hTv/0vUh/8IKkbw0DRZORayxPiJ1FLXhdQ5p0NCFEK7cjF/IBy6oZa2e4VckwMkfQG
-	 VEuQNSEGNi3r+UUxd328o1wNMhaj9AU7nzB+6zMRJxCjM55JsUkJVs9/kl329XIMFCHki
-	 S2WSThfdIvSchsn3OguZl6p89dOYTHueqUp705gj68vcKLwrXw/P/5aUUE+CsLOnfJNxN
-	 Xy4NKkMuOJIJCywJ2PiKPV8Ca8qLMbxCXHUYkFDRKuUTXZhJ2TWKOURI6ouZ9B4998TPC
-	 J0Hdo6oOn1+ri+RU+pdJNEcKaRqCTCNmFHaOFT3wXjNUx3//FcOJr2CIQHOvtEpYltw==
+	t=1797028910;
+	b=xPWoI1W4P1Ap09eiA0lEgvnQmIuC9BtUKX9xxFKQzF+IUGnU1xIZWdDSwWgfEEGOX0xK
+	 bPgGqcenJbyIH29yWekEhqELMd3GHx1QvMV9kSPNcR1pgHzENojNeKZssiM/qlMagi99u
+	 m5Q+LQK0rkdLebAJmwWxm1LLQAAG5pv/hzWxCzePKb1IcoawpTV560mo3xXXyVW0WBGY8
+	 MOuwYWdgzNRcz2ErxKLkLKxlBvCephZbhv+313w5zD7oUzKJSaH+kk3Y5t1hu4rSaNGfg
+	 /UQ1mISv32fokGWr89c/p2p5rInosdCho86nJ3D9jPgihsisBKV5RpnD1KkhoENry5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797028910;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=MiFTYEJ8AC5XDjNSLZrkMm11OzbzTfe1wbkRQ+4FSIU=;
-	b=uR09GgCg/9i/z4pfPJVq8Pz/SJN4LyHKGA7SZDn8dQ+gbmrzDlsazapgBNfNXunX/AEK
-	 Rdr0NTz8u3L3EFs8MMc/rLOhseAKgs8wzWTni80nSrYlQohRyUKrnWF48CdiZ81G77QMa
-	 1JqiRfHquvqRfBsVmKjybu1b6JXkY1OIa5V6NNMX67dsrNhU01CjFV41Z9QSQ+RTwsAAr
-	 2MSZfnG6DR9EpDhLJQO72eVzMZ5UJJhP5nFz0m+UJyHay7VZPQUn9HA0RTan7HavqqSBF
-	 YZbqO0oSSDsGVC6zx7g2nvJcu9Rxdx16MkD+6w0p820UnwjDCx+iG81QyCztTq6g0cw==
+	bh=xGM5ab4YvWBtwBhjqD75ViWj0ilJZe6/e+L2NdSXfYc=;
+	b=EU7hzm8wi7fEEKv7Ri+4UjgjA9LOeqveRNzRCvH3jweXgnTIfW8/nf/N39zQArPIxI3i
+	 xGEjpJmm2HK3kTypLOi1TaboFTMw4HV4kyfzMz3/i9cgFwNA98e530BU0jM8StFlm0Aep
+	 XRGyd7kjJqFCBMPpax8q50htaOhTjur9LjYbJ95PQwKhaGlJ21Un7pwAVNifq7wiurSzg
+	 aYiitfSjDuKyzMR72caAJtroOqc3hWkiZvX4Z9vgsOisMvQGTy2wD9wJggkCfxWtpmpMd
+	 kNluoCVihxtSedD75TK27Q8m+jzByLUa5V2kJx2xC/jqHI+CUiJ3HaPEW7zKD0qR9ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XZTvjZbe;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Fpagcin4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B008606A325
-	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 22:41:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA7C606A325
+	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 22:41:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XZTvjZbe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E63471F01562;
-	Fri, 11 Dec 2026 22:41:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Fpagcin4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DED51F01562;
+	Fri, 11 Dec 2026 22:41:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797028909;
-	bh=MiFTYEJ8AC5XDjNSLZrkMm11OzbzTfe1wbkRQ+4FSIU=;
+	d=linux-foundation.org; s=korg; t=1797028910;
+	bh=xGM5ab4YvWBtwBhjqD75ViWj0ilJZe6/e+L2NdSXfYc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=XZTvjZbeWEFPXBcA9YWNVK5SfApo1qKm0LPO0TQZx5VP9f5vwiyR8DigHGcjvd/B5
-	 N5g+rVZcL8H8wayDVTLP7yZXHxkLmQznv1WpMKgx8j71jYI0XMXI05IaegusSqmctu
-	 5Q4n5GrIggRetFuZvQ9oP7y3NOyfY+RoirHicPfg=
-Date: Fri, 11 Dec 2026 14:41:48 -0800
+	b=Fpagcin4M5c874dW8ltb92Sb+qpGNynVfcEFIdsHLaxUCpakg4WX0V/I0Vr1JvYZM
+	 6BAtuYs+D0LSD6+5FrpeW3FN5w1KtrXtYOYfQv4CtNn35f8XThp4OoYRWQO7R6IEtg
+	 lwTmJDw+p8NriObuNK1FVtqElTL2AFd2ksdGwQFo=
+Date: Fri, 11 Dec 2026 14:41:49 -0800
 To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
 	osalvador@suse.de,lance.yang@linux.dev,david@kernel.org,
 	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211094320.1731184-7-songmuchun@bytedance.com>
-References: <20261211094320.1731184-7-songmuchun@bytedance.com>
-Subject: + mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch added to mm-unstable branch
-Message-Id: <20261211224148.E63471F01562@smtp.kernel.org>
+In-Reply-To: <20261211094320.1731184-8-songmuchun@bytedance.com>
+References: <20261211094320.1731184-8-songmuchun@bytedance.com>
+Subject: + maintainers-add-vmemmap-optimization-reviewers.patch added to mm-unstable branch
+Message-Id: <20261211224150.3DED51F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/vmemmap-optimization: make vmemmap_shared_tail_page() static
+     Subject: MAINTAINERS: add vmemmap optimization reviewers
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
+     maintainers-add-vmemmap-optimization-reviewers.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/maintainers-add-vmemmap-optimization-reviewers.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,58 +80,39 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/vmemmap-optimization: make vmemmap_shared_tail_page() static
-Date: Fri, 11 Dec 2026 17:43:19 +0800
+Subject: MAINTAINERS: add vmemmap optimization reviewers
+Date: Fri, 11 Dec 2026 17:43:20 +0800
 
-vmemmap_shared_tail_page() is only used within vmemmap-optimization.c. 
-Make the helper local and remove the unused header declaration.
+Lance Yang and Qi Zheng have consistently and actively reviewed a
+substantial portion of the vmemmap optimization work and have agreed to
+help review future changes.
 
-Link: https://patch.msgid.link/20261211094320.1731184-7-songmuchun@bytedance.com
+Add them as reviewers to MEMORY MANAGEMENT - MEMORY MAP, and annotate
+their entries to make the intended vmemmap optimization scope explicit.
+
+Link: https://patch.msgid.link/20261211094320.1731184-8-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Lance Yang <lance.yang@linux.dev>
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
 Cc: Mike Rapoport <rppt@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
 Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Lance Yang <lance.yang@linux.dev>
 
- include/linux/vmemmap-optimization.h |    6 ------
- mm/vmemmap-optimization.c            |    2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
+ MAINTAINERS |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/include/linux/vmemmap-optimization.h~mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static
-+++ a/include/linux/vmemmap-optimization.h
-@@ -83,7 +83,6 @@ int vmemmap_optimize_folio(const struct
- 			   struct list_head *vmemmap_pages, unsigned long flags);
- int vmemmap_restore_folio(const struct folio *folio, unsigned long flags);
- void vmemmap_free_page_list(struct list_head *list);
--struct page *vmemmap_shared_tail_page(unsigned int order, struct zone *zone);
- int vmemmap_optimizable_pte_populate(pte_t *pte, unsigned long addr, int node);
- void section_vmemmap_optimization_disable(unsigned long start, unsigned long end);
- #else
-@@ -126,11 +125,6 @@ static inline void vmemmap_remap_write_u
- {
- }
- 
--static inline struct page *vmemmap_shared_tail_page(unsigned int order,
--						    struct zone *zone)
--{
--	return NULL;
--}
- #endif /* CONFIG_VMEMMAP_OPTIMIZATION */
- 
- DEFINE_LOCK_GUARD_0(vmemmap_remap,
---- a/mm/vmemmap-optimization.c~mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static
-+++ a/mm/vmemmap-optimization.c
-@@ -74,7 +74,7 @@ static inline void SetPageVmemmapOptimiz
- 	set_bit(PG_vmemmap_optimized, &page->flags.f);
- }
- 
--struct page __ref *vmemmap_shared_tail_page(unsigned int order, struct zone *zone)
-+static __ref struct page *vmemmap_shared_tail_page(unsigned int order, struct zone *zone)
- {
- 	const unsigned int idx = order - VMEMMAP_OPTIMIZATION_MIN_ORDER;
- 	struct page *page, **pages;
+--- a/MAINTAINERS~maintainers-add-vmemmap-optimization-reviewers
++++ a/MAINTAINERS
+@@ -17616,6 +17616,8 @@ MEMORY MANAGEMENT - MEMORY MAP
+ M:	Muchun Song <muchun.song@linux.dev>
+ M:	Mike Rapoport <rppt@kernel.org>
+ M:	David Hildenbrand <david@kernel.org>
++R:	Lance Yang <lance.yang@linux.dev> (VMEMMAP OPTIMIZATION)
++R:	Qi Zheng <qi.zheng@linux.dev> (VMEMMAP OPTIMIZATION)
+ L:	linux-mm@kvack.org
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
