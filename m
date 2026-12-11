@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796975152;
-	b=pkvYZtcwTzGTxAfIPb/1Mj3KBLSGKbz9rlSHbwBc9wDazfTDRbS83iQFF8BGXmXZrZLl
-	 mbQ1aVNtgC0w2RXJBSUZKCZyS9jMWWW4yQegLp5VRljeLaMatCdvaS361CERVIAnDelew
-	 t6LV3/9EGxG6Rj8l6ZIqrCMxKxRVV40bZUeODUfuPFHoG8JX1j80BWTNnT37xSIstdKEO
-	 updDJHUufleJFNqhWqe3v5miqEXPI9TMuepCtib7Inys8em8g0/509hG+kx9FATQE6TCA
-	 CSPFKOPMdi+Z4at+8IFmNWpdeVpvQsTIweb930KrSlnfLq2DrXTqSqQQqTLS8/QeHMw==
+	t=1796975904;
+	b=GcfYlgpDqmDzASRAWeDnJqmx1EBPgWe5xqbVIFg+nwo0sI/rBTD86INVFmv9hFljFkiT
+	 CSyaEhq6aexuEgqc8sNojtChc5ltSKrx4YCbpxNTnOxaFL9U3h+iOQsOn2+6KCRxjcwfx
+	 FSgUcR2MRbdVPFwBOqQIIW8xqj+vr84D73oNGDVZ3VklIn5j5iLX/bjbv4TwpPoTZDQ2S
+	 hZEevLK/AppH+WNHOS+pHYvbDZWkTOtsLHzcztKPAtCg/7/ofcQ+GlKgKNqOhNkkeHnHe
+	 SuR/ud+cUaeefvP+z7QDqamPuHJhlX1Aa1zG0eNvY/7zbo9bwfI7P21/7DNLmzr3q7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975904;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=aIi+LB97Eq0a1IEWQuZLJ+8vR8Eyyg2Q2Fz6dslwt/8=;
-	b=uiURIjGtEloymV4KWWRZ+7kndmvHo5ezCoc18UnIiePwyUBncpa4dzapd/6X05OAu9Iq
-	 f+STFci+ki4KjNJFuMFKmZ+6JNxAvz4faIVa2Ukf9Abk+jg8cToE5Zqb0pxf0TOPeH+cb
-	 E8YccXHQB1XOUXsG9n/fh2BmmRCvYJ7UXgux9Frgo/b8c/9joHZKZZ8tbmJ6xM1BVCaXO
-	 2u1rf19ejfzum1rCdNejx7eSpvujm1QTupidAzYDNfqZtZZmNocZGZcLQjHwNVvpqZUQe
-	 15qkRIKsyoHrL9hHzDQsYZPXBedeMGoa/SISuRLQ7cFOLpwLTRZbtsHiK5yCyUjwYGg==
+	bh=bHW6wCK5YG6BhB9kA/Vwgvn6HobFi+bHI2mtEN/MMWY=;
+	b=v1GphwYsEPFYTSz62APqYcsG7F0HvqBsYXNpDh6VryP0jUMOScZs0ao3TGD2eGl7RQxp
+	 lCSyNj4ZbbNW9Ry8wMo38CVbPh4owJM5VBlUj9KoxCUiuGPI0U2B/o7F1nRqvHwInw6+0
+	 meHxlN0iSM1WmU9dlpcANq+aly3F1pIaedymHlQDbUwhY7dtV62WbbJ6vO65CPqtvZ8BZ
+	 m+Q2BK95kZaGNnHFzmyJP1UHZF1+oq+6+SLQWWY/4uUNeSXi1Ws1+gGGpeUB7V549K/hJ
+	 YL+2GOsXAPfODovl2cBjJA2Q1qye6nSTKfxkDUBSLtal8zfPTcQtiTdWy1ILYm5R7Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="uvWmI/4T";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gHjPfPRK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A21606A68E
-	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 07:45:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D64C8606A31A;
+	Fri, 11 Dec 2026 07:58:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uvWmI/4T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACC761F0092B;
-	Fri, 11 Dec 2026 07:45:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gHjPfPRK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F4C01F0092B;
+	Fri, 11 Dec 2026 07:58:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796975151;
-	bh=aIi+LB97Eq0a1IEWQuZLJ+8vR8Eyyg2Q2Fz6dslwt/8=;
+	d=linux-foundation.org; s=korg; t=1796975904;
+	bh=bHW6wCK5YG6BhB9kA/Vwgvn6HobFi+bHI2mtEN/MMWY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=uvWmI/4TYmuglNiDdQehbHhEBcyVhv+cylnyrMR6V5zVUAq2aCTCAeyftIq5SUtuN
-	 3O1Rfi4lbGnZFrnt4Qm6ttMk21Qhv8TFnUQux0stykYMJ3wiX/udALX4Pu1MSA9pXO
-	 Ae+tymt8n0mSKSjK/ppQnm+9OvTpYoq7ToSGLZBc=
-Date: Thu, 10 Dec 2026 23:45:51 -0800
-To: mm-commits@vger.kernel.org,osalvador@suse.de,nao.horiguchi@gmail.com,
-	muchun.song@linux.dev,manfred@colorfullife.com,hannes@cmpxchg.org,
-	david@kernel.org,dave@stgolabs.net,yanglincheng@kylinos.cn,
+	b=gHjPfPRKL0M/pinoguiLLUghONyAHG2cLew8XaZJud/jWkdxF+KJKximlYHFvrh7o
+	 Nk63g4KCzlp504Z6N25uiGj+yWQym6X7mQeib3ZsqKd+SVY4yoZYx605sS9q8aApax
+	 8UYAQXt4QCdWsHrwvd3qjwHtu44wpeAgXFbJDlrs=
+Date: Thu, 10 Dec 2026 23:58:23 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
+	usamaarif642@gmail.com,stable@vger.kernel.org,rostedt@goodmis.org,
+	pyyjason@gmail.com,pasha.tatashin@soleen.com,liam@infradead.org,
+	hao.ge@linux.dev,hannes@cmpxchg.org,david@kernel.org,clrkwllms@kernel.org,
+	brendan.jackman@linux.dev,bigeasy@linutronix.de,surenb@google.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211064748.759170-1-vernon2gm@gmail.com>
-References: <20261211064748.759170-1-vernon2gm@gmail.com>
-Subject: + ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch added to mm-nonmm-unstable branch
-Message-Id: <20261211074551.ACC761F0092B@smtp.kernel.org>
+In-Reply-To: <20261211030041.2301648-2-surenb@google.com>
+References: <20261211030041.2301648-2-surenb@google.com>
+Subject: + alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails.patch added to mm-unstable branch
+Message-Id: <20261211075824.4F4C01F0092B@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,14 +59,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: ipc/shm: fix SHM_HUGETLB size overflow in newseg()
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
+     Subject: alloc_tag: preserve the error when reserving a module tag area fails
+has been added to the -mm mm-unstable branch.  Its filename is
+     alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails.patch
 
-This patch will later appear in the mm-nonmm-unstable branch at
+This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -80,59 +82,80 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Vernon Yang <yanglincheng@kylinos.cn>
-Subject: ipc/shm: fix SHM_HUGETLB size overflow in newseg()
-Date: Fri, 11 Dec 2026 14:47:48 +0800
+From: Suren Baghdasaryan <surenb@google.com>
+Subject: alloc_tag: preserve the error when reserving a module tag area fails
+Date: Thu, 10 Dec 2026 19:00:39 -0800
 
-Two missing size overflow checks on the SHM_HUGETLB path in newseg()
-allow shmget() to create invalid shared memory segments:
+Patch series "alloc_tag: fixes for module tag area handling and the
+show_mem() report", v3.
 
-1. hugesize = ALIGN(size, huge_page_size(hs)) can wrap to 0 when
-   huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
-   This creates an unattachable segment backed by a 0-byte inode with
-   no reserved hugepages while charging ns->shm_tot.
+This series fixes three issues in memory allocation profiling which were
+reported by Sashiko.
 
-2. hugesize is passed to hugetlb_file_setup() and assigned to signed
-   loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
-   SHM_NORESERVE and hugesize > LLONG_MAX, hugetlb_reserve_pages()
-   succeeds and leaves an inode with a negative i_size.
+Patches 1 and 2 fix the error handling while operating on the maple tree
+which tracks the areas reserved for module allocation tags.  Patch 3 fixes
+the locking used by the "Memory allocations" report in __show_mem(), which
+can be called from any context, including hardirq or NMI as well as on
+PREEMPT_RT.  It also moves top allocation reporting code from __show_mem()
+into separate alloc_tag_show_top_users() function.
 
-So check for ALIGN() wraparound and (u64)hugesize > MAX_LFS_FILESIZE in
-newseg(), returning -EINVAL for both.
 
-Link: https://patch.msgid.link/20261211064748.759170-1-vernon2gm@gmail.com
-Fixes: af73e4d9506d ("hugetlbfs: fix mmap failure in unaligned size request")
-Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
+This patch (of 3):
+
+When storing the module area fails after the padding in front of it was
+stored, reserve_module_tags() removes the padding with mas_erase() and
+only then reads the error from the maple state. mas_erase() walks the
+tree and overrides the error stored in mas.node, therefore the correct
+error code gets cleared and later treated as area reservation success.
+This leaves the same memory area available for allocation to subsequent
+modules, causing silent memory corruption of allocation tags.
+
+Store the error before removing the padding.
+
+Link: https://lore.kernel.org/20261211030041.2301648-1-surenb@google.com
+Link: https://patch.msgid.link/20261211030041.2301648-2-surenb@google.com
+Link: https://lore.kernel.org/all/20261209020219.509452-1-surenb@google.com/ [1]
+Fixes: 0db6f8d7820a ("alloc_tag: load module tags into separate contiguous memory")
+Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-839d5886-6759-40eb-860b-64bf7599f112
+Closes: https://sashiko.dev/#/bug/linux-64e7eab3-9791-43b6-a55e-fc05f931983c
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Reviewed-by: Hao Ge <hao.ge@linux.dev>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Manfred Spraul <manfred@colorfullife.com>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Brendan Jackman <brendan.jackman@linux.dev>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: <clrkwllms@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>
+Cc: Yueyang Pan <pyyjason@gmail.com>
+Cc: Usama Arif <usamaarif642@gmail.com>
+Cc: <stable@vger.kernel.org>
 
- ipc/shm.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ mm/alloc_tag.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/ipc/shm.c~ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg
-+++ a/ipc/shm.c
-@@ -748,6 +748,11 @@ static int newseg(struct ipc_namespace *
- 			goto no_file;
+--- a/mm/alloc_tag.c~alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails
++++ a/mm/alloc_tag.c
+@@ -1010,9 +1010,10 @@ static void *reserve_module_tags(struct
+ 		mas.last = offset + size - 1;
+ 		mas_store(&mas, mod);
+ 		if (mas_is_err(&mas)) {
++			/* mas_erase() resets the error in the maple state */
++			ret = ERR_PTR(xa_err(mas.node));
+ 			mas.index = pad_start;
+ 			mas_erase(&mas);
+-			ret = ERR_PTR(xa_err(mas.node));
  		}
- 		hugesize = ALIGN(size, huge_page_size(hs));
-+		/* First check catches ALIGN() wraparound to 0 */
-+		if (hugesize < size || (u64)hugesize > MAX_LFS_FILESIZE) {
-+			error = -EINVAL;
-+			goto no_file;
-+		}
- 
- 		/* hugetlb_file_setup applies strict accounting */
- 		if (has_no_reserve)
+ 	} else {
+ 		mas.last = offset + size - 1;
 _
 
-Patches currently in -mm which might be from yanglincheng@kylinos.cn are
+Patches currently in -mm which might be from surenb@google.com are
 
-ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
+alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails.patch
+alloc_tag-do-not-leak-module-tag-areas-when-removing-them-fails.patch
+mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch
 
