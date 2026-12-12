@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065577;
-	b=RbF0CagHD0AautjV5+ylL0J0aSMpRHX2YxU8NYMaXE8dKSHfk4++Ehu1pk5p0JntModl
-	 cnnEgswMgEYftYcJt2wraa6k8pjaJaOgwIRqsEYVHszoMxtXukipGaWSNqBxoKr0lscwf
-	 qe7cPh91/iMIYCQOZUdJ348II/uDl19HO9b9Q8vOYXQMUdlItjzTtfC9kui+Cc3YJ4JQK
-	 Ww8cnYKVcDvlxKHkhptqA7T5NJGdQAAndQX5HyonroDlHVAMItiwJh8/n9XXGZ0l2LQ7s
-	 G0fBCzrsmFdIqopcNlwqieHXPaTPJ/ld00PgZQPr/Y3EYVNrboOz1zO2D2+FxFEMicw==
+	t=1797065579;
+	b=XLAtgmLayuD0pVxxFMJ/MgdUk498DbbYkVbatWsRwUidLnCCyXsszRyVLRH5P2cCqfzS
+	 CfDa4jg+lAMktG+ZbOuSCX6pgXJ4RKLtoI7+PNC82ARHWyU8666JCf0BpWuZ3iqo/4kZC
+	 6LvTvO0P0mMG6xLv+OgwkMI3qDwP6fT4lhSJyx10lWVSacWXQGTJud7337QamcvoY3M90
+	 q5UT4vcRzlN4QvpK/VcmjrLHUVYizR3NcGYUBpznMdIcG/tT4HozBysmgLjPz+O+nlLY6
+	 YuyUCJeY+r2T8LMZ1rrt5VWJzJQwzxmNuUuNZKMjUr+oq2QENeOiNtphw1/q9+DHZ8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065579;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=hgVVCR0z1q3SGEraiX2LnCxmcswPnWAPYaxTCpfwb1E=;
-	b=nuEtsoABDCgGgArQLYbS6SJMVuxMgEAd71cunyyUGzfLOJNIPGymSl024uNzbpkTFSzQ
-	 g7O/g79Xmy2e/6WJBFHI8lNnser9sy1P/GtpCHv7wx784cfGrmH5txpbkUkFlQyvXKqLH
-	 wn0lnteqROR+QMV6dacuPLbUGDOyHgPM3wFKWjqGJRNaDRvIeSvnnEmd06iFqpkQRI/tY
-	 UqyBAjh035sbM733XdgD2olYPNq8k+REDGn49ZlGtUqI0pRqJw/odFm0k+zID/miDk67a
-	 KnD2Iuhw0xtHAiFwh0jSNBTU9Ft7BGGvNKUo9TICGepPqwMXxuO5KnjnY1hRhJoZauA==
+	bh=tH9H/LKMVdEClDgRE2JBhdFEtvv0GSL5PW7x30C8reI=;
+	b=UZWWa1P/7Z+gaBA+iBpOvsTXzjXQ7sGbHJbCg4kISskV98fndV+Ty/POZtC2PuNfVH80
+	 kauQd9Chf8MxD5beio662aHNQExc6DaRfvn/1RatiiRAx7JSkAA8XzS/On+fYbroiMH9F
+	 gzwlcIyvfx5xAkF8tFeT7kpG3GfIeGyPUMByDUoxqDB3ZR1imHOvhGAmNU5KP7pzv9DBY
+	 44HJpw7lALISDYnxw4o+GtdoSYUZFY13nRs7XbPhRjdrZ51HKgXRT0wtTfzywn9MJXHSZ
+	 /C4c0gvWWYSdf3k7Q87WveI2mJLlffEgG4/JluzzGwvayFIN2QX0VR+w5K1Dmffnt2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OIirDzAJ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xsDjYEYN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3092606A327
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69039606A31D;
+	Sat, 12 Dec 2026 08:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OIirDzAJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 896121F00936;
-	Sat, 12 Dec 2026 08:52:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xsDjYEYN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFD9C1F01562;
+	Sat, 12 Dec 2026 08:52:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065577;
-	bh=hgVVCR0z1q3SGEraiX2LnCxmcswPnWAPYaxTCpfwb1E=;
+	d=linux-foundation.org; s=korg; t=1797065579;
+	bh=tH9H/LKMVdEClDgRE2JBhdFEtvv0GSL5PW7x30C8reI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=OIirDzAJ4cSeox5TYb0H+SgHo2uvr2G1hPK/TItG4Ba7VWv5bChOAOf6IUaq6bY/L
-	 R0eeHeysli+O/n6ugqzGZT6cW7i+gWUg2I1eQcX3g2vj7MtV5O9HoXx56TejFlHF2u
-	 vFOvrkTots5B34WuLaSGOZ4gTBPANClYpDtNn8bc=
-Date: Sat, 12 Dec 2026 00:52:57 -0800
-To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
-	shakeel.butt@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,
-	kasong@tencent.com,hannes@cmpxchg.org,baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
-	hanchuanhua@xiaomi.com,akpm@linux-foundation.org
+	b=xsDjYEYN5Rom35N2CJp6VdAyQBDv+dTMMIXoH1aFu5PtULwZ4V4n8iIDOahO19v2n
+	 0+3fPMPa6KNumVlS3m09oz/LKTlAcDvilmvkq+IaersLCTIgwz5QqT0znDaU1SNj+C
+	 BljJ72NRUZfJe49Z5x9BACB+ICajqqz1qogFlCaM=
+Date: Sat, 12 Dec 2026 00:52:58 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rostedt@goodmis.org,
+	mingo@kernel.org,mhiramat@kernel.org,liam@infradead.org,david@kernel.org,
+	daniel@iogearbox.net,ast@kernel.org,andrii@kernel.org,jthoughton@google.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202135055.5703-1-hanchuanhua@xiaomi.com>
-References: <20261202135055.5703-1-hanchuanhua@xiaomi.com>
-Subject: [merged mm-stable] mm-mglru-remove-the-unused-scan_control-argument-of-isolate_folio.patch removed from -mm tree
-Message-Id: <20261212085257.896121F00936@smtp.kernel.org>
+In-Reply-To: <20261201211926.3463573-1-jthoughton@google.com>
+References: <20261201211926.3463573-1-jthoughton@google.com>
+Subject: [merged mm-stable] mm-maccess-check-nmi_uaccess_okay-in-user-nofault-helpers.patch removed from -mm tree
+Message-Id: <20261212085258.CFD9C1F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,66 +57,99 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mglru: remove the unused scan_control argument of isolate_folio()
+     Subject: mm/maccess: check nmi_uaccess_okay() in user nofault helpers
 has been removed from the -mm tree.  Its filename was
-     mm-mglru-remove-the-unused-scan_control-argument-of-isolate_folio.patch
+     mm-maccess-check-nmi_uaccess_okay-in-user-nofault-helpers.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chuanhua Han <hanchuanhua@xiaomi.com>
-Subject: mm/mglru: remove the unused scan_control argument of isolate_folio()
-Date: Wed,  2 Dec 2026 21:50:55 +0800
+From: James Houghton <jthoughton@google.com>
+Subject: mm/maccess: check nmi_uaccess_okay() in user nofault helpers
+Date: Tue, 01 Dec 2026 21:19:26 +0000
 
-Since commit acd22fbb9f47 ("mm/mglru: remove redundant swap constrained
-check upon isolation") removed the sc->gfp_mask check, isolate_folio() no
-longer uses its scan_control argument.  Remove it.
+Unlike copy_from_user_nofault(), which checks nmi_uaccess_okay() before
+accessing user memory, copy_to_user_nofault(),
+strncpy_from_user_nofault(), and strnlen_user_nofault() do not.
 
-No functional change.
+On x86, nmi_uaccess_okay() verifies that cpu_tlbstate.loaded_mm matches
+current->mm.  Even when current->mm is non-NULL, the active CR3 can point
+to a different address space in several windows:
 
-Link: https://patch.msgid.link/20261202135055.5703-1-hanchuanhua@xiaomi.com
-Link: https://lore.kernel.org/20261203022545.505520-1-hanchuanhua802@gmail.com
-Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+ - during context_switch() between switch_mm_irqs_off() and switch_to(),
+ - during kthread_use_mm() between assigning tsk->mm and completing
+   switch_mm_irqs_off(), and
+ - while a temporary mm (such as text_poke_mm or efi_mm) is loaded via
+   use_temporary_mm().
+
+When an NMI, kprobe, tracepoint, or BPF tracing program invokes
+strncpy_from_user_nofault() or strnlen_user_nofault() (for example via
+bpf_probe_read_user_str() or fetch_store_string_user()) during one of
+these windows, the access proceeds against the wrong page tables.  While
+bpf_probe_write_user() already checks nmi_uaccess_okay() itself,
+copy_to_user_nofault() is exported and should provide the same guarantee
+as the rest of the user nofault helpers.
+
+Check nmi_uaccess_okay() in copy_to_user_nofault(),
+strncpy_from_user_nofault(), and strnlen_user_nofault(), failing with
+-EFAULT (or 0 for strnlen_user_nofault()) if the loaded mm does not match
+current->mm.
+
+Link: https://patch.msgid.link/20261201211926.3463573-1-jthoughton@google.com
+Fixes: 3d7081822f7f ("uaccess: Add non-pagefault user-space read functions")
+Fixes: 1d1585ca0f48 ("uaccess: Add non-pagefault user-space write function")
+Signed-off-by: James Houghton <jthoughton@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
-Reviewed-by: Baoquan He <baoquan.he@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-5fcfa8c4-b00c-4ee4-95c6-4b24ec497bca
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Alexei Starovoitov <ast@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>
+Cc: Andrii Nakryiko <andrii@kernel.org>
+Cc: Daniel Borkmann <daniel@iogearbox.net>
+Cc: <stable@vger.kernel.org>
 
- mm/vmscan.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/maccess.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/mm/vmscan.c~mm-mglru-remove-the-unused-scan_control-argument-of-isolate_folio
-+++ a/mm/vmscan.c
-@@ -4824,7 +4824,7 @@ static bool sort_folio(struct lruvec *lr
- 	return false;
- }
- 
--static bool isolate_folio(struct lruvec *lruvec, struct folio *folio, struct scan_control *sc)
-+static bool isolate_folio(struct lruvec *lruvec, struct folio *folio)
+--- a/mm/maccess.c~mm-maccess-check-nmi_uaccess_okay-in-user-nofault-helpers
++++ a/mm/maccess.c
+@@ -150,6 +150,9 @@ long copy_to_user_nofault(void __user *d
  {
- 	bool success;
+ 	long ret = -EFAULT;
  
-@@ -4889,7 +4889,7 @@ static int scan_folios(unsigned long nr_
++	if (!nmi_uaccess_okay())
++		return ret;
++
+ 	if (access_ok(dst, size)) {
+ 		pagefault_disable();
+ 		ret = __copy_to_user_inatomic(dst, src, size);
+@@ -188,6 +191,9 @@ long strncpy_from_user_nofault(char *dst
+ 	if (unlikely(count <= 0))
+ 		return 0;
  
- 			if (sort_folio(lruvec, folio, sc, tier))
- 				sorted += delta;
--			else if (isolate_folio(lruvec, folio, sc)) {
-+			else if (isolate_folio(lruvec, folio)) {
- 				list_add(&folio->lru, list);
- 				isolated += delta;
- 			} else {
++	if (!nmi_uaccess_okay())
++		return -EFAULT;
++
+ 	pagefault_disable();
+ 	ret = strncpy_from_user(dst, unsafe_addr, count);
+ 	pagefault_enable();
+@@ -222,6 +228,9 @@ long strnlen_user_nofault(const void __u
+ {
+ 	int ret;
+ 
++	if (!nmi_uaccess_okay())
++		return 0;
++
+ 	pagefault_disable();
+ 	ret = strnlen_user(unsafe_addr, count);
+ 	pagefault_enable();
 _
 
-Patches currently in -mm which might be from hanchuanhua@xiaomi.com are
+Patches currently in -mm which might be from jthoughton@google.com are
 
-mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command.patch
 
