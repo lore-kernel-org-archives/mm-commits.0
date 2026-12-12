@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065503;
-	b=roP4pnVCop1fbpr2YJAqlRcJPwkPmuAuLcfM4qmfk5LYP9zbTY3D8j1Ecd72jZe9k7B9
-	 LUQJ32TBqXYO9eGXK+x5rB6NeFB3AYqp/j+aSGjbCxYe/J+WwLNQ6TLJb++rnd7ielMNk
-	 q36do2D6kVjj+W/s6BaBdAxRtSYmKHO+1/ipsAfGgVqKGHkFTyokkxtbk1r4rCcq4WZyZ
-	 1PmswwhZgjWaIJEMvyAOAaCg4Y5gOlcO/VGe0EWw1sXIaz2HTOBC1FHhsH3DoTPz09WTt
-	 V/0yovfebtXBlwDYexcuhWeXKC6S/kvv4xTT3IYwWAPJy/0nAYHFgOFzl/9axM9lTPA==
+	t=1797065504;
+	b=KXA3CrU/x3UnwSg4vQQq/py1vHjasd039tJew/0SmIgCJd7EVJL0tELwPthP1N6izduU
+	 8UocSTxPTneiBnOfA7ATTnk/Hwq7BsyiWyTceXGV8vpxI7FMd+/LcRE72cMcrEOhtWspJ
+	 rLgwylFZbN17O5g6IUvvvXizxCVXX8cMfWlTLaW99LcB91MQo2vr+CWZoViRlHEHAE+S/
+	 XpNSyLe+xumNMfLB71kYzJ2ACdLKCOjbl+tG8DLQLpZHcKovJSr06+fHRz7yZQe+FEzlL
+	 +4Ly4aQz8bAJa9Zh8A3FrdwRG1sZuWJIU+dYmRtB6u8krpGsmxKSA3RzisNXk1alVvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065503;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065504;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/Q6HmmH2rqHn10FRt6vmRYS+R9UgQEXBDq+HrcRuiPY=;
-	b=SwCLDvYoTieDKtWcHnzwIIcGs9t01q397uP3ZczIyQl4l2FA7bWUlF35938zQaz1DOkj
-	 aSaJNIwKdwsVROGPRB4bZnCnBtROKu3c8pz6xWe6uFxnv3o+4CwOr9M5btxZzir89zj9A
-	 oo8cIu6mDYQHuLkMl1oyK/U/LmRRHyxWNqrC3NsfF0jp3eAub4WyzQFFoY+sAn/W5u7Mh
-	 8HeQu8YEXRcZpotU/fMt+M+Q6GCBsCFQ+KAcd830vjM5i/5pceffcv6I95QVfWB1EmUaA
-	 GUkxkZgc5sSW/9EFg2aUpIOU7OLXraLDobwcfkB4fkiudCx5xwH3b2Xq8FkbDXbwjxg==
+	bh=WhaojfDKU0WypGahIgQPd5hrfxfde/4DgydcVAXtPTc=;
+	b=wvgLVdvcex/yCynkxYXwjce/8YHp5lqDVn83kTPtlOH9ytndxpBRKq6A5UVH/n1Jkxoa
+	 qZQp45INFmmBPIMegrgoaw7THE/+b7lpqoZs4o9c5e7+CPOPNv3fVNodYVga9Q0J1ssui
+	 uwWA2/O2pj9iKYEr7v7F0c1qV9zyITHROCz6/GLrCa6T8YtjqNlDmgUXZnEI0lBJoZiyO
+	 5HzVI0rg4Bno1/NJ/08k/RmChNid/sslDQuc3xitQSfcNoK9FXQxeHiLbwfNCb2Q7IDGE
+	 toyeHMFzTBPu56PpvjSlfMFV+aDBN6kHdVqMRMv6KJXBf84koeMzy4YdGWA4IT0f4Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UKmckbBD;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tfZepTMz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23900606A329
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:51:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66EDB606A32E
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:51:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UKmckbBD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99B991F00936;
-	Sat, 12 Dec 2026 08:51:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tfZepTMz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDD4E1F00936;
+	Sat, 12 Dec 2026 08:51:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065502;
-	bh=/Q6HmmH2rqHn10FRt6vmRYS+R9UgQEXBDq+HrcRuiPY=;
+	d=linux-foundation.org; s=korg; t=1797065504;
+	bh=WhaojfDKU0WypGahIgQPd5hrfxfde/4DgydcVAXtPTc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=UKmckbBDcySAHF5Kt9jhAp/4P9vEztNU0KsMLMl3RBmoggOTf/yIf9ahAH8NMYLa5
-	 hvR3cjh95e0vzj8jU7tZR/zY0dUMVJ//B/Vqz4qv8ihDE/MRaCuaFFqhnlpS5f0mOD
-	 3wAlIV4eBNOS8Quu8q6VQEKuRriyvtOsrftOdgCA=
-Date: Sat, 12 Dec 2026 00:51:42 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,usama.anjum@arm.com,
-	surenb@google.com,shuah@kernel.org,rppt@kernel.org,mhocko@suse.com,
-	ljs@kernel.org,liam@infradead.org,david@kernel.org,chris@chrisdown.name,
-	akpm@linux-foundation.org,matthewsalsamendi@gmail.com
+	b=tfZepTMzt2HOE6i28i77hEHcFyXSFbA/AFM6o//QyHPuuguPBohNCBhyV0Mb/HMgh
+	 45fLzrFsT52rl6WTQUkoPdbjGi3iDhB2ercTaz9OiAA5+MWY39trkzkHf19nXHxE2S
+	 vqnvh7b2JjG3XUpjbNneCUX4hz2hpLcmJeBxYZKM=
+Date: Sat, 12 Dec 2026 00:51:43 -0800
+To: mm-commits@vger.kernel.org,lienze@kylinos.cn,lianux.mm@gmail.com,
+	jm5905938@gmail.com,enze.li@linux.dev,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261118-pagemap-walk-end-v2-2-94cd92d838b3@gmail.com>
-References: <20261118-pagemap-walk-end-v2-2-94cd92d838b3@gmail.com>
-Subject: [merged mm-stable] selftests-mm-cover-pagemap_scan-refill-and-hugetlb-retry.patch removed from -mm tree
-Message-Id: <20261212085142.99B991F00936@smtp.kernel.org>
+In-Reply-To: <20261129190152.89889-2-sj@kernel.org>
+References: <20261129190152.89889-2-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch removed from -mm tree
+Message-Id: <20261212085143.DDD4E1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,140 +55,114 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: cover PAGEMAP_SCAN refill and HugeTLB retry
+     Subject: mm/damon/sysfs: define damon_sysfs_cmd_name type and array
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-cover-pagemap_scan-refill-and-hugetlb-retry.patch
+     mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Matthew Salsamendi <matthewsalsamendi@gmail.com>
-Subject: selftests/mm: cover PAGEMAP_SCAN refill and HugeTLB retry
-Date: Tue, 17 Nov 2026 16:26:17 -0800
+From: SJ Park <sj@kernel.org>
+Subject: mm/damon/sysfs: define damon_sysfs_cmd_name type and array
+Date: Sun, 29 Nov 2026 11:01:48 -0800
 
-Check that scanning 513 disjoint dirty pages returns every range and sets
-walk_end to the end of the scan.  For a written HugeTLB page, limit the
-scan to one base page, then retry from walk_end and check that the whole
-page is returned and write-protected.
+Patch series "mm/damon/sysfs: refactor state input matching".
 
-Codex assisted with the selftests, validation and this message.
+DAMON sysfs interface uses an array of strings, damon_sysfs_cmd_strs,
+for kdamond state file input matching.  The array has expected input
+strings in an order that matches that of enum damon_sysfs_cmd.
 
-Link: https://patch.msgid.link/20261118-pagemap-walk-end-v2-2-94cd92d838b3@gmail.com
-Signed-off-by: Matthew Salsamendi <matthewsalsamendi@gmail.com>
+It is easy to mistakenly make the order broken.  Other file input
+handling functions use dedicated structs for such matching.  Use the
+pattern for kdamond state file.
+
+Define a dedicated struct for the matching, and an array of the structs
+for the existing inputs, via patch 1.  Change kdamond state file write
+and read handling functions to use the array of the new struct, via
+patches 2 and 3.  Finally, remove the input string array,
+damon_sysfs_cmd_strs, which is no more being used, via patch 4.
+
+
+This patch (of 4):
+
+Define a new struct for kdamond state file user input handling.  The
+struct explains what user inputs are for what kdamond commands.  Define
+an array of the structs for all existing inputs.
+
+Link: https://lore.kernel.org/20261129190152.89889-1-sj@kernel.org
+Link: https://patch.msgid.link/20261129190152.89889-2-sj@kernel.org
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Chris Down <chris@chrisdown.name>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Muhammad Usama Anjum <usama.anjum@arm.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Reviewed-by: Enze Li <lienze@kylinos.cn>
+Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+Cc: Enze Li <enze.li@linux.dev>
 
- tools/testing/selftests/mm/pagemap_ioctl.c |   61 ++++++++++++++++++-
- 1 file changed, 60 insertions(+), 1 deletion(-)
+ mm/damon/sysfs.c |   48 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
---- a/tools/testing/selftests/mm/pagemap_ioctl.c~selftests-mm-cover-pagemap_scan-refill-and-hugetlb-retry
-+++ a/tools/testing/selftests/mm/pagemap_ioctl.c
-@@ -682,6 +682,62 @@ static int sanity_tests_sd(void)
- 	return 0;
- }
+--- a/mm/damon/sysfs.c~mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array
++++ a/mm/damon/sysfs.c
+@@ -2254,6 +2254,54 @@ static const char * const damon_sysfs_cm
+ 	"update_tuned_intervals",
+ };
  
-+static void test_walk_end_after_refill(void)
-+{
-+	/* One more range than the internal buffer holds on x86-64. */
-+	struct page_region vec[513];
-+	size_t len = 2 * ARRAY_SIZE(vec) * page_size;
-+	long ret, walk_end;
-+	char *mem;
-+	bool ok;
-+	size_t i;
++struct damon_sysfs_cmd_name {
++	enum damon_sysfs_cmd cmd;
++	char *name;
++};
 +
-+	mem = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	if (mem == MAP_FAILED)
-+		ksft_exit_fail_msg("mmap: %s\n", strerror(errno));
-+	if (madvise(mem, len, MADV_NOHUGEPAGE) && errno != EINVAL)
-+		ksft_exit_fail_msg("MADV_NOHUGEPAGE: %s\n", strerror(errno));
++static const struct damon_sysfs_cmd_name damon_sysfs_cmd_names[] = {
++	{
++		.cmd = DAMON_SYSFS_CMD_ON,
++		.name = "on",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_OFF,
++		.name = "off",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_COMMIT,
++		.name = "commit",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_COMMIT_SCHEMES_QUOTA_GOALS,
++		.name = "commit_schemes_quota_goals",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_STATS,
++		.name = "update_schemes_stats",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_TRIED_BYTES,
++		.name = "update_schemes_tried_bytes",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_TRIED_REGIONS,
++		.name = "update_schemes_tried_regions",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_CLEAR_SCHEMES_TRIED_REGIONS,
++		.name = "clear_schemes_tried_regions",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_UPDATE_SCHEMES_EFFECTIVE_QUOTAS,
++		.name = "update_schemes_effective_quotas",
++	},
++	{
++		.cmd = DAMON_SYSFS_CMD_UPDATE_TUNED_INTERVALS,
++		.name = "update_tuned_intervals",
++	},
++};
 +
-+	wp_init(mem, len);
-+	for (i = 0; i < ARRAY_SIZE(vec); i++)
-+		mem[2 * i * page_size] = 1;
-+
-+	ret = pagemap_ioc(mem, len, vec, ARRAY_SIZE(vec), 0, 0,
-+			  PAGE_IS_WRITTEN, 0, 0, PAGE_IS_WRITTEN, &walk_end);
-+	ok = ret == ARRAY_SIZE(vec) && walk_end == (long)(mem + len);
-+	for (i = 0; ok && i < ARRAY_SIZE(vec); i++) {
-+		uintptr_t addr = (uintptr_t)(mem + 2 * i * page_size);
-+
-+		ok = vec[i].start == addr && vec[i].end == addr + page_size;
-+	}
-+	ksft_test_result(ok, "PAGEMAP_SCAN walk_end after buffer refill\n");
-+
-+	wp_free(mem, len);
-+	munmap(mem, len);
-+}
-+
-+static void test_hugetlb_walk_end(char *mem, size_t len)
-+{
-+	const int flags = PM_SCAN_WP_MATCHING | PM_SCAN_CHECK_WPASYNC;
-+	struct page_region range;
-+	long ret, walk_end;
-+	bool ok;
-+
-+	mem[0] = 1;
-+	ret = pagemap_ioc(mem, len, &range, 1, flags, 1, PAGE_IS_WRITTEN,
-+			  0, 0, PAGE_IS_WRITTEN, &walk_end);
-+	ok = ret == 0 && walk_end == (long)mem &&
-+	     !(pagemap_get_entry(pagemap_fd, mem) & PM_UFFD_WP);
-+	if (ok) {
-+		ret = pagemap_ioc((void *)walk_end, len, &range, 1, flags, len / page_size,
-+				  PAGE_IS_WRITTEN, 0, 0, PAGE_IS_WRITTEN, &walk_end);
-+		ok = ret == 1 && walk_end == (long)(mem + len) &&
-+		     range.start == (uintptr_t)mem && range.end == (uintptr_t)(mem + len) &&
-+		     (pagemap_get_entry(pagemap_fd, mem) & PM_UFFD_WP);
-+	}
-+	ksft_test_result(ok, "PAGEMAP_SCAN HugeTLB write-protect retry\n");
-+}
-+
- static int base_tests(char *prefix, char *mem, size_t mem_size, int skip)
+ static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
+ 		char *buf)
  {
- 	size_t vec_size;
-@@ -1661,7 +1717,7 @@ int main(int __attribute__((unused)) arg
- 	if (!hugetlb_setup_default(4))
- 		ksft_print_msg("HugeTLB test will be skipped\n");
- 
--	ksft_set_plan(119);
-+	ksft_set_plan(121);
- 
- 	pagemap_fd = open(PAGEMAP, O_RDONLY);
- 	if (pagemap_fd < 0)
-@@ -1669,6 +1725,7 @@ int main(int __attribute__((unused)) arg
- 
- 	/* 1. Sanity testing */
- 	sanity_tests_sd();
-+	test_walk_end_after_refill();
- 
- 	/* 2. Normal page testing */
- 	mem_size = 10 * page_size;
-@@ -1730,10 +1787,12 @@ int main(int __attribute__((unused)) arg
- 		wp_addr_range(mem, mem_size);
- 
- 		base_tests("Hugetlb mem testing:", mem, mem_size, 0);
-+		test_hugetlb_walk_end(mem, mem_size);
- 
- 		wp_free(mem, mem_size);
- 	} else {
- 		base_tests("Hugetlb mem testing:", NULL, 0, 1);
-+		ksft_test_result_skip("PAGEMAP_SCAN HugeTLB write-protect retry: no huge page\n");
- 	}
- 
- 	/* 7. File Hugetlb testing */
 _
 
-Patches currently in -mm which might be from matthewsalsamendi@gmail.com are
+Patches currently in -mm which might be from sj@kernel.org are
 
+mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp.patch
+mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch
 
