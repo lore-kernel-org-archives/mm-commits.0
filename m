@@ -1,53 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064699;
-	b=KxoJNGC9v0pcga5+L1DCixwyJDN2ujNEfk5JxyWgIUCD0kOxTcVyoB6a77a43cMRIUey
-	 YQR/Z7MwbOmyBb/BVWdQA2t/3vBFDbuT9RCUuDwsKaWenk6qdvsOSyj3AVnINT6XncYCa
-	 zVu9nrZtuShasDRKQOrCBHroKVcJaKCNeKP7V7xysfPMj7JeuRpKL158G1hlhRFbF1XGW
-	 PJvLmoXvSlcuKcG+KiFLiR3nNL6x+57mzLowF7mplGZRGH262LDO6445xUIjoGjqezWqe
-	 1JkXBd5e44DALOgAT7VZaftnIi/+YvY2AwR6HcirK+eeQkrzfkNRiastzHndH26ldUg==
+	t=1797065172;
+	b=CvdShZMd070eMkvv5htu7R0xjrK07HgmvZDX+mYmL7zCZJSmebORym8vupkYfLxAFY8q
+	 WCuZ8lSsmalyf/mqhiyhj4kM3DpZXc+5hSgjCbEiUbHpW+IwlSOIloM/nGEnawDVblLPl
+	 8Ood6eX0ffjcyxt1OsI6dAdEA+rGL+q3roewRH4hlKsWP/PRtlH7Ll3kGyLFICTX0FXmU
+	 46sHOfXUBY3X8wzQACtnWwKd1TBbY+0/ia31OAkAMQVtSKU08Z1zdR9scjevkGy9GGoUb
+	 3AbNjM+ToKkjy5Sk5AQHqdcrWawStS+6Ykra153b3aS5Yf2eOmotFCM5cPi84DW+09w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065172;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=nhZe1ZV1TG39n/6IzB4bVgFbrTpFI/Q16v/WmrfNwRc=;
-	b=BkT3noTifu8ej7zBcIDVULjHYII+PSP3sD9xenik6GOJqkJgiVmO5OALOIEtRM+9yWvL
-	 U2eECeYEJHyLAN4Fpf6Sz662f4ovUbpCLrcFJa0oP96n4oXH/EZUl9c5OuNfkXiZVMc3t
-	 e8zrprrCIay9qrJVRwLETDItcrFq0XTaDiFyIru50sKZ7pSYk0iYAkU5SvA5BIM9kaBut
-	 Py99KPt/BlPhzVAbQSMDYfHS9yiIxSOfaR9UULtt2SZVZ32g3Ugbvlq8eD2cKWTTBsXyo
-	 5nkmjjUN3i4sSA1mQnr+GS9aKfLULmvCSrHiTMBi+9IwTmzzkfkXrp694KEderxr0zA==
+	bh=ehSm+Iev+0fo+PfFldM0GI2hEdjCUiJ4PmysnQ8eZMo=;
+	b=NuEKjgP/Sz7UHtKxW8JYPD0Oj1fFtQiD/Zi7/KUuGlDkDDYt6ptHjU+xOT+JeusjaMCn
+	 Wh5S+PG0NyamQIda0wupvEu/hypIhRbOvEIeHvUxuJ3mpY+Zw0YFKJMlF437Q8FL+mMEz
+	 n19HY5jucsfOnZ4fOTb/WRwHdkuOcCSGOlCQWKknIE2jvBcq4Jk9FAcK86N+o4fI+OUVt
+	 CIHIN0OVK64mblSNBc2MTRxTRRBn6p2ZaQoW6e5/HIEwaNt5Jo/K/LVTAIeS4cxDWXHYY
+	 NwqvkI9Rt1CrYCjvvSZ810vb9bRY9GDt15MD/aONgL4ct01XvSQA/9OfiV1aWyx1knQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=afvIOfK2;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=u+M6K4dB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF02606A31D
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E0E606A32E
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:46:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=afvIOfK2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2CE1F00936;
-	Sat, 12 Dec 2026 08:38:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=u+M6K4dB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30DA71F00936;
+	Sat, 12 Dec 2026 08:46:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797064699;
-	bh=nhZe1ZV1TG39n/6IzB4bVgFbrTpFI/Q16v/WmrfNwRc=;
+	d=linux-foundation.org; s=korg; t=1797065172;
+	bh=ehSm+Iev+0fo+PfFldM0GI2hEdjCUiJ4PmysnQ8eZMo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=afvIOfK2grV97ffhKrQ+DP/rZFoIMT2jqoumrTyGxv/pYKSkhYnURAVMb0MXGEmsc
-	 iRUrXofblGtM3TJJ1Dbs5msz/ZvHVwRukbVUdN3IPV4ETl98CPn/gpRXrNYhhEXdyg
-	 1f8+1MY5cVEkCC7f2VmOfDJYbjwF+G2cKhSJEKf0=
-Date: Sat, 12 Dec 2026 00:38:18 -0800
-To: mm-commits@vger.kernel.org,willy@infradead.org,viro@zeniv.linux.org.uk,
-	tom.leiming@gmail.com,tj@kernel.org,shakeel.butt@linux.dev,
-	roman.gushchin@linux.dev,qi.zheng@linux.dev,muchun.song@linux.dev,
-	mhocko@kernel.org,ljs@kernel.org,jack@suse.cz,hch@lst.de,hannes@cmpxchg.org,
-	gthelen@google.com,greg@kroah.com,david@kernel.org,chris@chrisdown.name,
-	brauner@kernel.org,axboe@kernel.dk,akpm@linux-foundation.org
+	b=u+M6K4dBiQgNLwQe7mK0i9pvVG8jdpqQRgW8hxHRiwJTp3+2tXYqRA25rCRsXG7Xj
+	 y874j9bYKgxic6a7k+NsaiDUZ/fFmQodgcQytaixxkWynULWO2gyKu5SQFNY46iOnN
+	 hev9gOJjb84RW1+po64bOtEkfV1OHJEwxnSnGHJE=
+Date: Sat, 12 Dec 2026 00:46:11 -0800
+To: mm-commits@vger.kernel.org,surenb@google.com,peterx@redhat.com,
+	david@kernel.org,rppt@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261126180228.9b672a945d480e3d3f301985@linux-foundation.org>
-References: <20261126180228.9b672a945d480e3d3f301985@linux-foundation.org>
-Subject: [withdrawn] mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch removed from -mm tree
-Message-Id: <20261212083819.4C2CE1F00936@smtp.kernel.org>
+In-Reply-To: <w70kCZ1GO7HQGFn@kernel.org>
+References: <w70kCZ1GO7HQGFn@kernel.org>
+Subject: [folded-merged] selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2.patch removed from -mm tree
+Message-Id: <20261212084612.30DA71F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,198 +55,91 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmscan: scope freeze writeback skip to the reclaim target
+     Subject: selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2
 has been removed from the -mm tree.  Its filename was
-     mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+     selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2.patch
 
-This patch was dropped because it was withdrawn
+This patch was dropped because it was folded into selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm/vmscan: scope freeze writeback skip to the reclaim target
-Date: Tue, 17 Nov 2026 14:04:43 -0800
+From: Mike Rapoport <rppt@kernel.org>
+Subject: selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2
+Date: Tue, 8 Dec 2026 19:46:14 +0200
 
-The freeze workaround sets memcg_wb_wait_skip globally when a memcg's
-writeback wait times out.  While any superblock freeze is pending, this
-makes reclaimers in unrelated memcgs bypass their writeback waits and can
-drive an otherwise recoverable cgroup to OOM.
+fix leak after mmap failure
 
-Store the flag in the reclaim target memcg instead.  Use
-sc->target_mem_cgroup, not the folio's memcg: reclaim against a parent
-limit scans descendants.  This also keeps the skip across successive
-try_to_free_mem_cgroup_pages() calls in try_charge_memcg(), each of which
-creates a new scan_control.  Reclaim against a different target must first
-time out on its own writeback.
-
-Reclaimers sharing the target can still OOM early during a freeze.
-
-Reclaimers of the same target can run concurrently, without a lock
-protecting this flag.  Keep READ_ONCE() and WRITE_ONCE() for its lockless
-loads and stores.  The flag does not publish any other data.  As with the
-global flag, a clear racing with a new timeout may cost another 15-second
-wait; the timeout path can set the flag again.
-
-[akpm@linux-foundation.org: update memcg_struct_check(), per Chris]
-Link: https://lore.kernel.org/20261126180228.9b672a945d480e3d3f301985@linux-foundation.org
+Link: https://patch.msgid.link/w70kCZ1GO7HQGFn@kernel.org
+Signed-off-by: Mike Rapoport <rppt@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Al Viro <viro@zeniv.linux.org.uk>
-Cc: Christian Brauner (Amutable) <brauner@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Greg Kroah-Hartman <greg@kroah.com>
-Cc: Greg Thelen <gthelen@google.com>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Ming Lei <tom.leiming@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
 
- include/linux/memcontrol.h |    2 +
- mm/memcontrol.c            |    2 +
- mm/vmscan.c                |   52 ++++++++++++++++++++---------------
- 3 files changed, 35 insertions(+), 21 deletions(-)
+ tools/testing/selftests/mm/uffd-common.c |   20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
---- a/include/linux/memcontrol.h~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
-+++ a/include/linux/memcontrol.h
-@@ -255,6 +255,8 @@ struct mem_cgroup {
- 	struct list_head memory_peaks;
- 	struct list_head swap_peaks;
- 	spinlock_t	 peaks_lock;
-+	/* Legacy writeback wait timed out during a filesystem freeze. */
-+	bool wb_wait_skip;
+--- a/tools/testing/selftests/mm/uffd-common.c~selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2
++++ a/tools/testing/selftests/mm/uffd-common.c
+@@ -90,21 +90,24 @@ static int hugetlb_allocate_area(uffd_gl
+ 	void *area_alias = NULL;
+ 	char **alloc_area_alias;
+ 	int mem_fd = uffd_mem_fd_create(size * 2, true);
++	int ret;
  
- 	/* memory.events and memory.events.local */
- 	struct cgroup_file events_file;
---- a/mm/vmscan.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
-+++ a/mm/vmscan.c
-@@ -1057,39 +1057,49 @@ static bool may_enter_fs(struct folio *f
-  *
-  * Reclaim can't tell which filesystem a writeback depends on. As a crude
-  * workaround, memcg_wait_writeback() times out and, if any filesystem is being
-- * frozen at that point, sets memcg_wb_wait_skip. While it is set, legacy memcg
-- * reclaim neither waits for nor throttles on writeback, so that the task a
-- * freeze may be waiting for isn't held up in reclaim and can drop its freeze
-- * protection. This can cause premature memcg OOM kills.
-+ * frozen at that point, sets a skip flag on the reclaim target memcg. While
-+ * it is set, reclaim against that target neither waits for nor throttles on
-+ * writeback, so that the task a freeze may be waiting for isn't held up in
-+ * reclaim and can drop its freeze protection. This can cause premature memcg
-+ * OOM kills in that reclaim target.
-  */
--static bool memcg_wb_wait_skip;
--
--/*
-- * Test memcg_wb_wait_skip. It takes effect only while a filesystem is being
-- * frozen and is cleared here once none is. A freeze that starts before it is
-- * cleared inherits the skip.
-- */
--static bool memcg_skip_wb_wait(void)
-+#ifdef CONFIG_MEMCG
-+/* Retain the skip across separate reclaim attempts against the same limit. */
-+static bool memcg_skip_wb_wait(struct scan_control *sc)
- {
--	if (!READ_ONCE(memcg_wb_wait_skip))
-+	struct mem_cgroup *memcg = sc->target_mem_cgroup;
-+
-+	if (!memcg || !READ_ONCE(memcg->wb_wait_skip))
- 		return false;
- 	if (atomic_read(&sb_nr_freezing))
- 		return true;
--	WRITE_ONCE(memcg_wb_wait_skip, false);
-+	WRITE_ONCE(memcg->wb_wait_skip, false);
- 	return false;
- }
- 
--/* wait for writeback of @folio, see memcg_wb_wait_skip for the timeout */
--static void memcg_wait_writeback(struct folio *folio)
-+/* Wait for writeback, unless a freeze stalls this reclaim target. */
-+static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
- {
- 	while (!folio_wait_bit_timeout(folio, PG_writeback, 15 * HZ)) {
- 		if (atomic_read(&sb_nr_freezing)) {
--			WRITE_ONCE(memcg_wb_wait_skip, true);
--			pr_warn("memcg1 writeback wait timed out during fs freeze, skipping waits, may OOM early\n");
-+			WRITE_ONCE(sc->target_mem_cgroup->wb_wait_skip, true);
-+			pr_warn("memcg writeback wait timed out during fs freeze; "
-+				"skipping waits for reclaim target, may OOM early\n");
- 			return;
- 		}
- 	}
- }
-+#else
-+static bool memcg_skip_wb_wait(struct scan_control *sc)
-+{
-+	return false;
-+}
-+
-+static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
-+{
-+	folio_wait_writeback(folio);
-+}
-+#endif
- 
- /*
-  * shrink_folio_list() returns the number of reclaimed pages
-@@ -1237,7 +1247,7 @@ retry:
- 
- 			/* Case 2 above */
- 			} else if (writeback_throttling_sane(sc) ||
--			    memcg_skip_wb_wait() ||
-+			    memcg_skip_wb_wait(sc) ||
- 			    !folio_test_reclaim(folio) ||
- 			    !may_enter_fs(folio, sc->gfp_mask) ||
- 			    (mapping &&
-@@ -1263,7 +1273,7 @@ retry:
- 			/* Case 3 above */
- 			} else {
- 				folio_unlock(folio);
--				memcg_wait_writeback(folio);
-+				memcg_wait_writeback(folio, sc);
- 				/* then go back and try same folio again */
- 				list_add_tail(&folio->lru, folio_list);
- 				continue;
-@@ -2025,7 +2035,7 @@ static void handle_reclaim_writeback(uns
- 		 * enough for cgroupv1 writeback throttling to work
- 		 * on a large system.
- 		 */
--		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait())
-+		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait(sc))
- 			reclaim_throttle(pgdat, VMSCAN_THROTTLE_WRITEBACK);
+ 	*alloc_area = mmap(NULL, size, PROT_READ | PROT_WRITE,
+ 			   (gopts->map_shared ? MAP_SHARED : MAP_PRIVATE) |
+ 			   (is_src ? 0 : MAP_NORESERVE),
+ 			   mem_fd, offset);
+ 	if (*alloc_area == MAP_FAILED) {
+-		*alloc_area = NULL;
+-		return -errno;
++		ret = -errno;
++		goto err_close;
  	}
  
---- a/mm/memcontrol.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
-+++ a/mm/memcontrol.c
-@@ -5923,6 +5923,8 @@ static void __init memcg_struct_check(vo
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
- 				      peaks_lock);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
-+				      wb_wait_skip);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
- 				      events_file);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
- 				      events_local_file);
+ 	if (gopts->map_shared) {
+ 		area_alias = mmap(NULL, size, PROT_READ | PROT_WRITE,
+ 				  MAP_SHARED, mem_fd, offset);
+-		if (area_alias == MAP_FAILED)
+-			return -errno;
++		if (area_alias == MAP_FAILED) {
++			ret = -errno;
++			goto err_unmap;
++		}
+ 	}
+ 
+ 	if (is_src) {
+@@ -117,6 +120,13 @@ static int hugetlb_allocate_area(uffd_gl
+ 
+ 	close(mem_fd);
+ 	return 0;
++
++err_unmap:
++	munmap(*alloc_area, size);
++err_close:
++	*alloc_area = NULL;
++	close(mem_fd);
++	return ret;
+ }
+ 
+ static void hugetlb_alias_mapping(uffd_global_test_opts_t *gopts, __u64 *start,
+@@ -341,7 +351,7 @@ int uffd_test_ctx_init(uffd_global_test_
+ 	if (ret) {
+ 		if (errmsg)
+ 			*errmsg = "memory allocation failed";
+-		return ret;
++		goto err_unmap_src;
+ 	}
+ 
+ 	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from rppt@kernel.org are
 
-selftests-mm-mlock2-tests-skip-overflow-tests-in-32-on-64-compat-mode.patch
-lib-test_hmm-serialize-chunk-removal-with-migration.patch
-mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
-userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
-userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch
+mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch
+userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch
+userfaultfd-mark-zero-pages-moved-by-uffdio_move-soft-dirty.patch
+userfaultfd-mark-thps-moved-by-uffdio_move-soft-dirty.patch
+selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
 
