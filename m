@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065599;
-	b=d/UXH6sokNBnQwDkud7miwPJd7rWgsCwVz9cQh9fL1F0pEWR79EuykgXPhy1XMYBKpLv
-	 iL/l+9XHKIOUB9js4aC+TNeP501hyv7ZohTh/ftArcNHyoa3THxNiD3+InX4n4ITosul7
-	 KKH8y8VmvSi0pT0bbvOVp5/mzsKGG3URiL7ltvcv4wsDlwosuzGeuCo3tbqXucAAkw92T
-	 t/Uh2WnC3rgA3Rlzl4c0kFdXuQoQo2Ix5ZbTf/26GPsOzlSbl+19HqUItXXdEQNA2KZ8I
-	 VPElklad6t4PgQfCheJE2cHG86KmjQLrGRmPNlmzLJN74hbyhSL8lswPXSknOy+TvWQ==
+	t=1797065600;
+	b=M1+nf6mSKL2z909ff26qiW1DrJgbBmM9WofOUJGNfCHiDavi3n0syIvvzUYXVbOiWRZS
+	 WsI662CLJX9LyNB/cPxqhulSqDvDBHpeQblb9EGgCwlsb7k5nJXbpcACr5vKdJs7dJyrK
+	 rQgBKrAvBhdpp+McYXoxmKNxPOvmBn7UsejPVZmBGBYW4QvBgi0RpJyyfEYFrS4KRdSWq
+	 Yz0LMvw3Bh96/IZXPZd0jm/HlJ1rEvbjZVVG8Cw8XrbKo/+A51MHlx8SsSgvaKqa/bYvO
+	 1aY0sXevJhEFu/0LRVCmGiUnK/GfDubq6VvZ/BGTAVzwszJqe8ar5akIK/pjLuC2dDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065600;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=9JJqrGzO1xFIFN05/+gMIY7I/R3irGkQFxZtK5g/YjQ=;
-	b=yQkO0jpPbSBMHQ25278U6Ggk/9CKNLxDnkOflg45OufIXyKUupEk+yP2urKAxcpA0BTv
-	 rsVyyxmT+GHhNvZN0BGDu0cZeuddVYmQvMlTdqV/QhMAAbFkQwXAvsxcAjJ+wD3MrE4s2
-	 cBUUhPC3nE5PxKVpDfjm5jXnsZ6F+m2CCwxzdd0DX8lDGRMqYi9BIff2RytV7Vj+iH75E
-	 si8+KOluPJGJ3wrFkG/PpXBKCj8iPTBDwvj32pTB5EjXwo0poVF20pFfE2XOYsSVCyrPk
-	 9GP4bQtjxFMJsPDJMCcbH/e2ISlZHcQgx3ueQ4YTWHpx+gVNNZ+sHeojLT99Eqg5WEg==
+	bh=8MdvxDMhJ3zs+KPTA7A9wZWs+599ccxWh2Eandaxpd8=;
+	b=QGr976yI7S6QYIwjLy6KmK8XubdDeutOlOUqpegtUAEyEbd0EXXTPBcUyyOYPwI9FoYW
+	 obSNY7cKlcEmvPiaZ2LP731iPqDBBksGx8c9jxTo8DRnEIdazyAPlBje2yMgARO+bgthO
+	 Tm3/SwzTzS8Kta7juLhhilCOLYtfec743jWSbIFBoVcCHhykDUYUDGle1sQKNxwHPqEbK
+	 v1Ge1eRkF8dvBLrAbzPbtS1yIy/wSUvRbT7WpPz0fKkCFIqy6rskcI26x6GgyWMNvC4N9
+	 hNAOqq+VXRhr0tPCXYFCs8/T58rZNjFi2QkV1DK3VtFUk3bG6VwxS2g8rFzKlGhv8Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W28jLDT3;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FTQqyQG1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2822D606A31A;
-	Sat, 12 Dec 2026 08:53:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749CA606A31D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W28jLDT3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5A631F01562;
-	Sat, 12 Dec 2026 08:53:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FTQqyQG1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5AE1F00936;
+	Sat, 12 Dec 2026 08:53:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065598;
-	bh=9JJqrGzO1xFIFN05/+gMIY7I/R3irGkQFxZtK5g/YjQ=;
+	d=linux-foundation.org; s=korg; t=1797065600;
+	bh=8MdvxDMhJ3zs+KPTA7A9wZWs+599ccxWh2Eandaxpd8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=W28jLDT3XhCzPj6l+kK8mZZK5g4tcYYpJccvqOv5kLgM+B/gS0ck1+Lf1bVNgQXHw
-	 FbbPUOlSU4AlihMBNzdvKLalXck9eDDONVkRXm2/SfS2jp1pibWb6eR9FYmpbcuTHR
-	 JPe0kboLsmRG0HBC1wMqrwCvVG3+wBolDMibtH54=
-Date: Sat, 12 Dec 2026 00:53:18 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
-	muchun.song@linux.dev,davidlohr@hp.com,david@kernel.org,zcliangcn@gmail.com,
-	akpm@linux-foundation.org
+	b=FTQqyQG1OxS3Y7MQOsBYdUjq+bFWKCtEZhucFBjEXiUt4NxiSAtorhaF0HzPy/8Xc
+	 Aj58u94wCHHHWdln6Mx6LT2ZZ6njfROPUh+zgPnkp0hjURsZDbj3GtiBarD7Z2Uwjg
+	 3Y+bnkXov0uL17gXxlU2Dr2ieQFBA0DDtTT2sK4A=
+Date: Sat, 12 Dec 2026 00:53:19 -0800
+To: mm-commits@vger.kernel.org,davidgow@davidgow.net,
+	brendan.higgins@linux.dev,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261206004239.3250411-1-zcliangcn@gmail.com>
-References: <20261206004239.3250411-1-zcliangcn@gmail.com>
-Subject: [merged mm-stable] mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch removed from -mm tree
-Message-Id: <20261212085318.A5A631F01562@smtp.kernel.org>
+In-Reply-To: <20261204234637.93274-2-sj@kernel.org>
+References: <20261204234637.93274-2-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-tests-core-kunit-drop-apply_scheme-internal-filter-tests.patch removed from -mm tree
+Message-Id: <20261212085320.3D5AE1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,72 +55,292 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: stop hashing address_space pointers for fault mutexes
+     Subject: mm/damon/tests/core-kunit: drop apply_scheme()-internal filter tests
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes.patch
+     mm-damon-tests-core-kunit-drop-apply_scheme-internal-filter-tests.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Zhengchuan Liang <zcliangcn@gmail.com>
-Subject: mm/hugetlb: stop hashing address_space pointers for fault mutexes
-Date: Sat,  5 Dec 2026 16:42:39 -0800
+From: SJ Park <sj@kernel.org>
+Subject: mm/damon/tests/core-kunit: drop apply_scheme()-internal filter tests
+Date: Fri, 04 Dec 2026 15:46:33 -0800
 
-hugetlb_fault_mutex_hash() hashes an address_space pointer and huge page
-index to select a mutex from a global table.  An unprivileged process can
-exercise it by faulting a HugeTLB memfd mapped with MAP_NORESERVE.  The
-mutex is selected before allocation, so the hash remains reachable when no
-huge pages are available and the fault returns SIGBUS.
+Patch series "mm/damon: treat DAMOS core filters as a primary target
+selection method", v3.
 
-Fault timing under contention reveals whether chosen indices share a
-bucket.  These collisions allow exact recovery of the mapping pointer over
-the allocator-valid address range.  Since address_space is embedded at a
-fixed offset in struct hugetlbfs_inode_info, the leak also identifies the
-containing hugetlbfs_inode_cache object and replacement objects if its
-slab page is later reused.
+DAMOS access pattern and core filters are treated as a primary and a
+secondary target region selection method, respectively.  DAMOS target
+regions are initially selected with the access pattern.  Later core
+filters are applied additionally when needed, in the middle of lower
+level operations.  DAMOS quota goal type eligible_mem_bp is ignoring the
+core filters.
 
-Hash only the page index and use mapping->host->i_ino as the seed. 
-hugetlbfs assigns each inode a nonzero 32-bit value from get_next_ino()
-before exposing the inode, and the value remains stable for the inode's
-lifetime.  jhash2() mixes the inode number before reducing the result to
-the mutex table size; the seed does not need to be unique, random, or
-secret.  This keeps the same mapping and index on the same mutex while
-varying bucket selection by inode, without encoding a kernel address.
+Core filters are effectively applied on all places that
+damos_access_pattern is applied, except the eligible_mem_bp DAMOS quota
+goal type handling.
 
-Link: https://patch.msgid.link/20261206004239.3250411-1-zcliangcn@gmail.com
-Fixes: 8382d914ebf7 ("mm, hugetlb: improve page-fault scalability")
-Signed-off-by: Zhengchuan Liang <zcliangcn@gmail.com>
+Promote DAMOS core filters to a primary target selection method.  Use it
+in the central high level place that the damos_access_pattern is
+handled. Split out damos_access_pattern to a function and call it
+directly from the eligible_mem_bp handling, to keep the old behavior.
+
+Remove unit tests that were too duplicated and will fail after the
+change, via patch 1.  Make the promotion via patch 2.  Clarify the
+changed eligible_mem_bp behavior on the kernel-doc comment, via patch 3.
+
+
+This patch (of 3):
+
+Two kunit tests that were introduced by commit 1c3352282063
+("mm/damon/tests/core-kunit: test the size charged for a filter-trimmed
+region"), damos_test_apply_scheme_filter{ed_sz,_sz_unchanged}(), are
+arguably doing duplicated tests.  Those are testing core filter
+functionality in damos_apply_scheme(), only because the filters are
+applied in damos_apply_scheme().  But the core filter functionality is
+already tested by damos_test_filter_out().  Remove the duplicated tests.
+
+Link: https://lore.kernel.org/20261204234637.93274-1-sj@kernel.org
+Link: https://patch.msgid.link/20261204234637.93274-2-sj@kernel.org
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Davidlohr Bueso <davidlohr@hp.com>
-Cc: <stable@vger.kernel.org>
+Cc: Brendan Higgins <brendan.higgins@linux.dev>
+Cc: David Gow <davidgow@davidgow.net>
 
- mm/hugetlb.c |    9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ mm/damon/tests/core-kunit.h |  210 ----------------------------------
+ 1 file changed, 210 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-stop-hashing-address_space-pointers-for-fault-mutexes
-+++ a/mm/hugetlb.c
-@@ -6169,13 +6169,8 @@ backout_unlocked:
- #ifdef CONFIG_SMP
- u32 hugetlb_fault_mutex_hash(struct address_space *mapping, pgoff_t idx)
- {
--	unsigned long key[2];
--	u32 hash;
--
--	key[0] = (unsigned long) mapping;
--	key[1] = idx;
--
--	hash = jhash2((u32 *)&key, sizeof(key)/(sizeof(u32)), 0);
-+	const u32 hash = jhash2((u32 *)&idx, sizeof(idx) / sizeof(u32),
-+				mapping->host->i_ino);
- 
- 	return hash & (num_fault_mutexes - 1);
+--- a/mm/damon/tests/core-kunit.h~mm-damon-tests-core-kunit-drop-apply_scheme-internal-filter-tests
++++ a/mm/damon/tests/core-kunit.h
+@@ -2007,214 +2007,6 @@ static unsigned long damos_test_apply_sc
+ 	return 0;
  }
+ 
+-static void damos_test_apply_scheme_filtered_sz(struct kunit *test)
+-{
+-	struct damos_access_pattern pattern = {
+-		.min_sz_region = 0,
+-		.max_sz_region = ULONG_MAX,
+-		.min_nr_accesses = 0,
+-		.max_nr_accesses = UINT_MAX,
+-		.min_age_region = 0,
+-		.max_age_region = UINT_MAX,
+-	};
+-	unsigned long min_sz = DAMON_MIN_REGION_SZ;
+-	struct damos_watermarks wmarks = {};
+-	struct damos_quota quota = {};
+-	struct damon_ctx *c;
+-	struct damon_target *t;
+-	struct damon_region *r;
+-	struct damos_filter *f;
+-	struct damos *s;
+-
+-	c = damon_new_ctx();
+-	if (!c)
+-		kunit_skip(test, "ctx alloc fail");
+-	c->ops.apply_scheme = damos_test_apply_scheme_stub;
+-
+-	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
+-			NUMA_NO_NODE);
+-	if (!s) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "scheme alloc fail");
+-	}
+-	damon_add_scheme(c, s);
+-
+-	t = damon_new_target();
+-	if (!t) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "target alloc fail");
+-	}
+-	damon_add_target(c, t);
+-
+-	f = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
+-	if (!f) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "filter alloc fail");
+-	}
+-	f->addr_range = (struct damon_addr_range){
+-		.start = 2 * min_sz,
+-		.end = 8 * min_sz
+-	};
+-	damos_add_filter(s, f);
+-	damos_set_filters_default_reject(s);
+-
+-	/* reject filter, region starting before the range */
+-	r = damon_new_region(0, 4 * min_sz);
+-	if (!r) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "region alloc fail");
+-	}
+-	damon_add_region(r, t);
+-
+-	damos_apply_scheme(c, t, r, s);
+-	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 2);
+-	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
+-	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
+-
+-	if (damon_nr_regions(t) != 2)
+-		goto out;
+-	damon_destroy_region(damon_next_region(r), t);
+-	damon_destroy_region(r, t);
+-	s->stat = (struct damos_stat){};
+-
+-	/* allow filter, region starting inside the range */
+-	f->allow = true;
+-	damos_set_filters_default_reject(s);
+-	r = damon_new_region(2 * min_sz, 10 * min_sz);
+-	if (!r) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "region alloc fail");
+-	}
+-	damon_add_region(r, t);
+-
+-	damos_apply_scheme(c, t, r, s);
+-	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 2);
+-	KUNIT_EXPECT_EQ(test, r->ar.end, 8 * min_sz);
+-	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 6 * min_sz);
+-
+-out:
+-	damon_destroy_ctx(c);
+-}
+-
+-static void damos_test_apply_scheme_filter_sz_unchanged(struct kunit *test)
+-{
+-	struct damos_access_pattern pattern = {
+-		.min_sz_region = 0,
+-		.max_sz_region = ULONG_MAX,
+-		.min_nr_accesses = 0,
+-		.max_nr_accesses = UINT_MAX,
+-		.min_age_region = 0,
+-		.max_age_region = UINT_MAX,
+-	};
+-	unsigned long min_sz = DAMON_MIN_REGION_SZ;
+-	struct damos_watermarks wmarks = {};
+-	struct damos_quota quota = {};
+-	struct damos_filter *f, *f2;
+-	struct damon_ctx *c;
+-	struct damon_target *t;
+-	struct damon_region *r;
+-	struct damos *s;
+-
+-	c = damon_new_ctx();
+-	if (!c)
+-		kunit_skip(test, "ctx alloc fail");
+-	c->ops.apply_scheme = damos_test_apply_scheme_stub;
+-
+-	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
+-			NUMA_NO_NODE);
+-	if (!s) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "scheme alloc fail");
+-	}
+-	damon_add_scheme(c, s);
+-
+-	t = damon_new_target();
+-	if (!t) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "target alloc fail");
+-	}
+-	damon_add_target(c, t);
+-
+-	f = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
+-	if (!f) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "filter alloc fail");
+-	}
+-	f->addr_range = (struct damon_addr_range){
+-		.start = 2 * min_sz, .end = 8 * min_sz};
+-	damos_add_filter(s, f);
+-	damos_set_filters_default_reject(s);
+-
+-	/* wholly inside a reject range: not counted at all */
+-	r = damon_new_region(4 * min_sz, 6 * min_sz);
+-	if (!r) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "region alloc fail");
+-	}
+-	damon_add_region(r, t);
+-
+-	damos_apply_scheme(c, t, r, s);
+-	KUNIT_EXPECT_EQ(test, s->stat.nr_tried, 0);
+-	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 0);
+-	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 1);
+-
+-	/* wholly inside an allow range: counted whole, not split */
+-	f->allow = true;
+-	damos_set_filters_default_reject(s);
+-
+-	damos_apply_scheme(c, t, r, s);
+-	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
+-	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 1);
+-
+-	/* two filters, each trimming: the size left after both is counted */
+-	damon_destroy_region(r, t);
+-	s->stat = (struct damos_stat){};
+-	f->allow = false;
+-	f->addr_range = (struct damon_addr_range){
+-		.start = 4 * min_sz, .end = 12 * min_sz};
+-	f2 = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
+-	if (!f2) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "filter alloc fail");
+-	}
+-	f2->addr_range = (struct damon_addr_range){
+-		.start = 2 * min_sz, .end = 3 * min_sz};
+-	damos_add_filter(s, f2);
+-	damos_set_filters_default_reject(s);
+-
+-	r = damon_new_region(0, 8 * min_sz);
+-	if (!r) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "region alloc fail");
+-	}
+-	damon_add_region(r, t);
+-
+-	damos_apply_scheme(c, t, r, s);
+-	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 3);
+-	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
+-	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
+-
+-	/* a core filter that never splits: counted whole */
+-	damos_destroy_filter(f2);
+-	damos_destroy_filter(f);
+-	f = damos_new_filter(DAMOS_FILTER_TYPE_TARGET, true, true);
+-	if (!f) {
+-		damon_destroy_ctx(c);
+-		kunit_skip(test, "filter alloc fail");
+-	}
+-	f->target_idx = 0;
+-	damos_add_filter(s, f);
+-	damos_set_filters_default_reject(s);
+-	s->stat = (struct damos_stat){};
+-
+-	damos_apply_scheme(c, t, r, s);
+-	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 3);
+-	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
+-	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
+-
+-	damon_destroy_ctx(c);
+-}
+-
+ static void damos_test_apply_scheme_quota_sz(struct kunit *test)
+ {
+ 	struct damos_access_pattern pattern = {
+@@ -2759,8 +2551,6 @@ static struct kunit_case damon_test_case
+ 	KUNIT_CASE(damos_test_age_ms_filter_is_core),
+ 	KUNIT_CASE(damos_test_age_ms_filter_interval_changes),
+ 	KUNIT_CASE(damos_test_filter_out),
+-	KUNIT_CASE(damos_test_apply_scheme_filtered_sz),
+-	KUNIT_CASE(damos_test_apply_scheme_filter_sz_unchanged),
+ 	KUNIT_CASE(damos_test_apply_scheme_quota_sz),
+ 	KUNIT_CASE(damon_test_feed_loop_next_input),
+ 	KUNIT_CASE(damon_test_set_filters_default_reject),
 _
 
-Patches currently in -mm which might be from zcliangcn@gmail.com are
+Patches currently in -mm which might be from sj@kernel.org are
 
+mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp.patch
+mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch
 
