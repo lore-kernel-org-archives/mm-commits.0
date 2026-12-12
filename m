@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065512;
-	b=mVi3yNp1sIaZvGEMvxuKzgVqO5rKj5gurDWXdvfdouaectZKUQra8altY/KgsWofcX6g
-	 Xd4iYL+AttWxHufbvtYrpZjdq9/pqCVz30HyMRe96DC/gSPbg6fLd+XqGbK8Wuv+tLRH9
-	 bERVsarEAs1V1QXKSTzH35HF+uP+9G/3siWxCbokeqR/DVJbK9Jq3APjhRrq+HebW1QwH
-	 gHIHEYp8Vo9Lb64kxKp7wxl2addBSYaOl+vHvzpCnJ0iOUFLSPxGj9YTgqotigbbF4UX4
-	 XFYqsFn+bPuFcrecPfGwwU8DWWQ+lmjGlc3dEqbmveiiiMnodJk89q/AF3tEVuOHp9w==
+	t=1797065513;
+	b=JWCEV8p1mG1gORgoiLN1okQayYzwUkT2TrDEVe9vBQzsSXrmiS4hdYI8fvVcbU1ioq9V
+	 HI0xRKmxml3ip73AsSGTUcUAc1Vx3kQcCG1jJxg9FmC5srnhR58/iMx6TwmOLvBi7PLbv
+	 eL/CjJ0NGS6fApxo6QClxW5JH/7ippVp1PrFPmFJR5MBSWCnsZSOWVSuATEXqBaqgYsbN
+	 TkgowXgWQ99CMzZeD1zJgNp77bbT3arFMQdnQSQeC7l3Qes1z6y8hZS1/aV+yO/Hx1np6
+	 RaGUe8t2OtIFwPj2vPF+9Gesybat67+PfVvAv8vpWGSUWsI7vNUM/49Zm74pUSLIB1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065513;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=UHZuQfs5EngN50uA5wbpeLSE95VzTNx/haI8qnjoGgU=;
-	b=uKyCyKid8IZ/pJzkfM4TZgdCrJvcIN+IGMWS5JcAeVCSrVmjYPEjHPNHqkb7UBF4hGbQ
-	 r/HQkCwTexQtOynosv4P+0F/ZZgbZtUvj4FE/JL0zjkwSE8QtcNejFTVr7P8Jm2exMPqv
-	 q/9+twjatbdkMIav2ka3yU/tCzLcjM2L5J0EKj6Tguh7GdL8hXPB9fgNu9B110r6jCem/
-	 kTaZScNFuMtNGaCJ6OSOoH4L3IpwA72EKH0v2brUXXuw75m+aTOxaH/EeruIxaaRH37QN
-	 J7TnLZfHUtT72HvUC0LSq8h6/Nql7MrHdLumxlyHkM0Lc0ZWzcJEH7wsMwoaBMlRdnw==
+	bh=WaYH2AGYf0Mvzol6lPyVdCOV4up8WkWb9+tdlnv85AQ=;
+	b=gAB2RPyvnlEHWKSKA+D3o52Q+QrEVEMVWWy1rb9jTggRuBuOSQI5WJ1kgMghPhWh+LS2
+	 F4qZGV+MomAYfoBBuf6awIW1c8sO/3YYrvqkRhhCFjF9DKCu4/mYjNDK467OGqbgQ/B9B
+	 CQ93saziUlEg9gO0m+Bxw6P7jP1BaXNcXTvhrcKmYBP7CqPfiQpDkT9Qugm9xqgTBsWSG
+	 w1c7bkkP/Tg5V0C55VDvHTNcFGQwB6FRFwRFHLivEBLil1/SZQvXdxwclwUpsUcmUjkvl
+	 YNenOnJWKILpsKFvg775GwH4xrNQGxAicx+bqgP9blOlP7DEpB0zjjTPukRQo9rLmSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Z1Nqgrmu;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0YZEpSq6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2994A606A329
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:51:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C56B606A33A
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:51:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Z1Nqgrmu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A92901F00936;
-	Sat, 12 Dec 2026 08:51:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0YZEpSq6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB44D1F00936;
+	Sat, 12 Dec 2026 08:51:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065511;
-	bh=UHZuQfs5EngN50uA5wbpeLSE95VzTNx/haI8qnjoGgU=;
+	d=linux-foundation.org; s=korg; t=1797065513;
+	bh=WaYH2AGYf0Mvzol6lPyVdCOV4up8WkWb9+tdlnv85AQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Z1Nqgrmugn4vbuEP7VSKzUZ4HrENtPNy7ljK0i0YCrYggoCHZN/9T4UblugMKivhi
-	 MWx/q5+NcA5TS8c6fHTXV8kR2LPltDRX3k3K7cwvAFojClclJvipD8yjsaUbyYCG6x
-	 HuRj9Nmqj8ByP8pXVQqx7NqSORnbT04Qth4JDQ/0=
-Date: Sat, 12 Dec 2026 00:51:51 -0800
+	b=0YZEpSq698g+39sbBft4uNSsb62qtZOEI9/7u6gKMQL8gBC+WCExO5n8c9Myo6/J9
+	 z6Kc2b+YrWaVffjCDLFkd6Kh5rA2PJaxRxm261dpfzXKyBrn2/VoJSuLkzybeF02x4
+	 4lomw5NTSZVhVidktu4p6kP8kSA8htc2+ik8UNV4=
+Date: Sat, 12 Dec 2026 00:51:52 -0800
 To: mm-commits@vger.kernel.org,lienze@kylinos.cn,sj@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129191416.92575-2-sj@kernel.org>
-References: <20261129191416.92575-2-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch removed from -mm tree
-Message-Id: <20261212085151.A92901F00936@smtp.kernel.org>
+In-Reply-To: <20261129191416.92575-3-sj@kernel.org>
+References: <20261129191416.92575-3-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch removed from -mm tree
+Message-Id: <20261212085152.EB44D1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,77 +55,81 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/vaddr: advance migration attempt in folio level for filter out
+     Subject: mm/damon/vaddr: use damos->last_applied for migrate action
 has been removed from the -mm tree.  Its filename was
-     mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
+     mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/vaddr: advance migration attempt in folio level for filter out
-Date: Sun, 29 Nov 2026 11:14:09 -0800
+Subject: mm/damon/vaddr: use damos->last_applied for migrate action
+Date: Sun, 29 Nov 2026 11:14:10 -0800
 
-Patch series "mm/damon: various improvements/cleanups for code, tests and
-comments".
+To avoid applying the same DAMOS action multiple times to folios that
+are located across adjacent regions, damos->last_applied was introduced.
+DAMOS_MIGRATE_{HOT,COLD} action support in vaddr is not utilizing it.
+Use it to avoid unnecessarily applying the same action to the same folio
+multiple times.
 
-Refactor code, optimize code speed, add missing feature supports, and
-update comments on various areas of DAMON.
-
-Optimize the efficiency of vaddr damos_migrate action under filter
-failures with patch 1.  Use damos->last_applied on damos_migrate action
-in vaddr and support sz_filter_passed for damos_migrate action in vaddr,
-respectively with patch 2 and 3.  Drop a redundant and racy quota goal
-target value validation in sysfs, in favor of that in the core layer,
-with patch 4.  Drop unused variables and imports from selftests with
-patch 5 and 6.  Update source file intro comments to call DAMON just
-DAMON, via patch 7.
-
-Issues for patches 1 and 3 were found by Sashiko.  Those are
-mild inefficiency and unsupported features, though.  Hence not Cc-ing
-stable.
-
-
-This patch (of 7):
-
-damos_va_migrate_pmd_entry() finds folios to migrate under the given
-pmd, using a loop for the pmd address range.  The loop advances in page
-size if a given folio is excluded by DAMOS ops filters.  DAMOS ops
-filters work in folio granularity.  Hence it is more efficient and makes
-sense to advance in the folio size.
-
-Advance the loop in folio size for the ops filter out decision.  For
-that, do the folio size based loop advancement offset update before
-applying DAMOS ops filters.
-
-Link: https://lore.kernel.org/20261129191416.92575-1-sj@kernel.org
-Link: https://patch.msgid.link/20261129191416.92575-2-sj@kernel.org
+Link: https://patch.msgid.link/20261129191416.92575-3-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-67c34df7-6dfb-4e18-9ce0-0d26915e5785
 Reviewed-by: Enze Li <lienze@kylinos.cn>
 
- mm/damon/vaddr.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/damon/vaddr.c |   18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
---- a/mm/damon/vaddr.c~mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out
+--- a/mm/damon/vaddr.c~mm-damon-vaddr-use-damos-last_applied-for-migrate-action
 +++ a/mm/damon/vaddr.c
-@@ -883,12 +883,12 @@ huge_out:
- 		folio = vm_normal_folio(walk->vma, addr, ptent);
- 		if (!folio)
+@@ -837,6 +837,12 @@ check_nid:
+ 	list_add(&folio->lru, &migration_lists[i]);
+ }
+ 
++static inline bool damos_va_invalid_folio(struct folio *folio,
++		struct damos *s)
++{
++	return !folio || folio == s->last_applied;
++}
++
+ static int damos_va_migrate_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 		unsigned long next, struct mm_walk *walk)
+ {
+@@ -856,8 +862,9 @@ static int damos_va_migrate_pmd_entry(pm
+ 		if (!pmd_present(pmde))
+ 			goto huge_out;
+ 		folio = vm_normal_folio_pmd(walk->vma, addr, pmde);
+-		if (!folio)
++		if (damos_va_invalid_folio(folio, s))
+ 			goto huge_out;
++		s->last_applied = folio;
+ 		if (damos_va_filter_out(s, folio, walk->vma, addr, NULL, pmd))
+ 			goto huge_out;
+ 		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
+@@ -885,6 +892,9 @@ huge_out:
  			continue;
-+		page_idx = folio_page_idx(folio, pte_page(ptent));
-+		nr = folio_nr_pages(folio) - page_idx;
+ 		page_idx = folio_page_idx(folio, pte_page(ptent));
+ 		nr = folio_nr_pages(folio) - page_idx;
++		if (damos_va_invalid_folio(folio, s))
++			continue;
++		s->last_applied = folio;
  		if (damos_va_filter_out(s, folio, walk->vma, addr, pte, NULL))
  			continue;
  		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
- 				migration_lists);
--		page_idx = folio_page_idx(folio, pte_page(ptent));
--		nr = folio_nr_pages(folio) - page_idx;
- 	}
- 	pte_unmap_unlock(start_pte, ptl);
- 	return 0;
+@@ -993,12 +1003,6 @@ struct damos_va_stat_private {
+ 	unsigned long *sz_filter_passed;
+ };
+ 
+-static inline bool damos_va_invalid_folio(struct folio *folio,
+-		struct damos *s)
+-{
+-	return !folio || folio == s->last_applied;
+-}
+-
+ static int damos_va_stat_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 		unsigned long next, struct mm_walk *walk)
+ {
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
