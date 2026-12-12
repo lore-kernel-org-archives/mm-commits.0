@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065572;
-	b=wo1gAG/5CmJ1aCKeehP8rXWvO4mPN5KFQVYqTFMG7QT45N7NAPQmlFJGqSxOhoKQaevX
-	 u/AbyTK7JprfWjFsYU5+0DSBOaTlMWI+4tzsH6QkYfjrvp3V/VoT20E0EwyMGJe3G7f2R
-	 om19JCQ7toGGfJCFaXSMwJO/arNlgbOXS+T47xgZkr5qIV9qwagdTyp4x1ysuBHL51Duo
-	 Bl/yhOijCu1r4knHYXZgab5tq6IDAmk/jse1W41JgUTGyp3VlnJkKc0J+z8yhdeSHCi6b
-	 xs3PRnYMKaSQl9ryu3l62m8jsBrthOnnHRYVfUv2K7UkNqzSwOYx6xhzy3JfRt9SYoQ==
+	t=1797065574;
+	b=sA4croOeKqzthFcSqCnzut1dTuCjI0hvB2MM4Iiy1y8+iGhnv8awST4ZnXC23EdVh8l/
+	 A2iagTWHBmqJYNMtUWWINjdjMYSMl9Gnw4QI419RfuCjjeyGrtnhS4sTQ7BafPIM9UpjJ
+	 g7Fw7wxYvhK7JYaZzoKP9jwu9PEEM3Li0IHirgSyuZIFt23uS0n0ouH2LPEzRJzT5pl6n
+	 lTmttWWyYvvHt0Xlgc+Sr3gB0uUVIK2fipauOo4z53Wy5zXQJWIQ2RJkCpJGte3U5aZMY
+	 sHqZ0xs3groiHl95OPlUJM7FsHvKyj7jjZV9gpCqWc9w3DtAj19Gfct66+8wV/OASXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065574;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=aeaUEg5eju0zEMHz4jw1io6Tip6zak0RXESquufu9qE=;
-	b=H7/cppgVAv54dPipskONz0l1oplJBHi7DwvO4Q60PlWTxU0tZNQKIghdnCMhV53RyyeM
-	 amybOB1gBJTzRKoa1OJlFPEsR+IZtMIyxvcshKiPOvP23RFT2p6Z45YCUL+LvuHH5C1Mo
-	 hKmQ82iabqRJxvg5Z+53TZ1AsIWEtTnXrJnj6LRL7ZdqrUSBiU8BdUaiJ3OQW6iuaOxYX
-	 XV7l62/ak/OtWaflUGC/2QVQ27hzLCaXx29iMc0qcB/Hs2BneitB5Tzur6GU/pjrUv64m
-	 KNtWoxdw75XM8u1whvyzNbKacyxAJdR0Cv1y31NWMpVpRwPSUSNQwR/izhi22V0jncw==
+	bh=0gWKxGUr3xjfXSXfUAHEOGNRbq4SN/uHKu7fkg7MThw=;
+	b=RczEDhawyQZ2rb7wsVWFC9PzQ2zqtcNQiWV4Ys8UHKAeAC/UVG1u9OVTYYuoUxAumznr
+	 IIglK5ALX2vwdDUNd/QDNuzvz70Se6+EZnCoxbQKc7uP5+cjJAtwU8JyVRojX5/bXz0ZC
+	 yjKfvkl5TBS9E4rXY26bkh0YPxHBTkfffawNHr3opV8KOucBPoACp+xSkwoU/T6Ya22jT
+	 TSepF3B9SfTJHc4VnejZWhgVxXwgbJtJCeuhVBfsdMuEZ9NUxcCvZcqRFEO95gFT81Nnk
+	 318HIytC6GX8ymG0utKFF1PlvezhkHlnjejQ4PRN+sKmJuV+DkTSOphCHBO2Zp5AKUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="Hx/dCNs5";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nJCFkR1H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3746606A325
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC4E606A325
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Hx/dCNs5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73DD91F00936;
-	Sat, 12 Dec 2026 08:52:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nJCFkR1H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B391A1F01562;
+	Sat, 12 Dec 2026 08:52:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065572;
-	bh=aeaUEg5eju0zEMHz4jw1io6Tip6zak0RXESquufu9qE=;
+	d=linux-foundation.org; s=korg; t=1797065573;
+	bh=0gWKxGUr3xjfXSXfUAHEOGNRbq4SN/uHKu7fkg7MThw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Hx/dCNs5PaK6CAi5JVKM8Ut8yE6K9d7BWA9BFzH3p7knd/LU8pWGPNMTTREJrElj8
-	 VtENyhqphO6iMxVO+gGYRJF25qEjM0VAm0OjhDLkBla7pB9RNwHSXo2DTqFsVCPLA0
-	 wdlv4HD67jAu5+50N5J9e3+Y5bFOOMXOavBiW/t0=
-Date: Sat, 12 Dec 2026 00:52:52 -0800
+	b=nJCFkR1H5oTGXgC9ihKuonHMhrQRdzw12aHwzFdPmpJdp6QzMyA9r6xLO33ZRhLfi
+	 FebzusS/uX7IQ9vMQe6evqSyrnXYZNGkCFD/o7IHzT48vEltk8pfPxQkUxhO8/zsVi
+	 mWrQopGFCRPPgmLYq7R2dAYrOAJQHbJPvfKJU490=
+Date: Sat, 12 Dec 2026 00:52:53 -0800
 To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
 	osalvador@suse.de,nobody@kernel.org,lance.yang@linux.dev,david@kernel.org,
 	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201095840.3034368-5-songmuchun@bytedance.com>
-References: <20261201095840.3034368-5-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch removed from -mm tree
-Message-Id: <20261212085252.73DD91F00936@smtp.kernel.org>
+In-Reply-To: <20261201095840.3034368-6-songmuchun@bytedance.com>
+References: <20261201095840.3034368-6-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch removed from -mm tree
+Message-Id: <20261212085253.B391A1F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,24 +56,40 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb_vmemmap: open-code free_vmemmap_page()
+     Subject: mm/hugetlb_vmemmap: drop obsolete restore refcount warning
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
+     mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/hugetlb_vmemmap: open-code free_vmemmap_page()
-Date: Tue, 01 Dec 2026 17:58:38 +0800
+Subject: mm/hugetlb_vmemmap: drop obsolete restore refcount warning
+Date: Tue, 01 Dec 2026 17:58:39 +0800
 
-free_vmemmap_page() has a single caller. Open-code it in
-free_vmemmap_page_list() and remove the helper.
+Commit bd225530a4c7 ("mm/hugetlb_vmemmap: fix race with speculative
+PFN walkers") added this warning alongside RCU protection that
+serialized page_ref_add_unless() against HVO remapping. The zero head
+refcount was part of that protocol while the vmemmap was folded or
+unfolded.
 
-No functional change.
+That RCU protection was later removed by commit 32c440d67e6c ("mm:
+drop fake head checks") and commit 01b1d0ffb6f7 ("hugetlb: remove
+VMEMMAP_SYNCHRONIZE_RCU"). Commit 0120a603afad
+("mm/hugetlb_vmemmap: map the shared tail page writable") now handles
+the original race by allowing a late cmpxchg to fail safely against
+the zero refcount on the shared tail page.
 
-Link: https://patch.msgid.link/20261201095840.3034368-5-songmuchun@bytedance.com
+The head folio refcount no longer participates in this protection.
+Drop the stale warning from the restore path.
+
+The matching warning in the optimize path remains necessary because
+that path copies the head struct page. A zero refcount prevents
+concurrent users from acquiring a reference and writing to it during
+the copy. Document this requirement at the warning.
+
+Link: https://patch.msgid.link/20261201095840.3034368-6-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
@@ -83,51 +99,31 @@ Cc: David Hildenbrand <david@kernel.org>
 Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: nobody <nobody@kernel.org>
 
- mm/hugetlb_vmemmap.c |   29 +++++++++--------------------
- 1 file changed, 9 insertions(+), 20 deletions(-)
+ mm/hugetlb_vmemmap.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-open-code-free_vmemmap_page
+--- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning
 +++ a/mm/hugetlb_vmemmap.c
-@@ -172,30 +172,19 @@ static int vmemmap_remap_range(unsigned
- 	return 0;
- }
+@@ -348,6 +348,11 @@ static int vmemmap_optimize_folio(const
  
--/*
-- * Free a vmemmap page. A vmemmap page can be allocated from the memblock
-- * allocator or buddy allocator. If the PG_reserved flag is set, it means
-- * that it allocated from the memblock allocator, just free it via the
-- * free_reserved_page(). Otherwise, use __free_page().
-- */
--static inline void free_vmemmap_page(struct page *page)
--{
--	if (PageReserved(page)) {
--		memmap_boot_pages_add(-1);
--		free_reserved_page(page);
--	} else {
--		memmap_pages_add(-1);
--		__free_page(page);
--	}
--}
--
--/* Free a list of the vmemmap pages */
- static void free_vmemmap_page_list(struct list_head *list)
- {
- 	struct page *page, *next;
+ 	rwsem_assert_held(&vmemmap_remap_rwsem);
  
--	list_for_each_entry_safe(page, next, list, lru)
--		free_vmemmap_page(page);
-+	list_for_each_entry_safe(page, next, list, lru) {
-+		if (PageReserved(page)) {
-+			memmap_boot_pages_add(-1);
-+			free_reserved_page(page);
-+		} else {
-+			memmap_pages_add(-1);
-+			__free_page(page);
-+		}
-+	}
- }
++	/*
++	 * The refcount must remain zero to prevent concurrent users from
++	 * acquiring a reference and writing to the head struct page while it
++	 * is copied during remapping.
++	 */
+ 	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
  
- static int alloc_vmemmap_page_list(struct list_head *head,
+ 	if (!vmemmap_optimizable_order(folio_order(folio)))
+@@ -408,7 +413,6 @@ static int __hugetlb_vmemmap_restore_fol
+ 	int ret;
+ 
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
+-	VM_WARN_ON_ONCE_FOLIO(folio_ref_count(folio), folio);
+ 
+ 	if (!folio_test_hugetlb_vmemmap_optimized(folio))
+ 		return 0;
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
