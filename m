@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065567;
-	b=o8M0GiqWGQ417zvcFBYph5X9kO2HsmgrO9TP9wjIYBU2MLloCVSQRhfl0DvOvrmXhHCc
-	 VE0B0YwhM7Y6n2jZcqaba4RFqZEOemEWjxC/1s9i8NO0rqg3BevcjIb0PM0RUQDA/n58/
-	 dvIMTWOR1Dd0loDzOo0M1EzbxSGoDAXKHsQ3OU6pQyUnX+LDRbZ9EvfesVGe3n1FcD6Dp
-	 Hw+c12qdgA8PocfZJpx6LjlbdmirXhkUsjKgv0elVEk2l0Ahwu4DZu/3v/WiBC4MXmsI3
-	 yS3/1jToRqIUJRT2/oya1nzQS3PBQSDs2aJjmy2ODUu3X/fcxeYRp/4NOO/6yV7oZPw==
+	t=1797065568;
+	b=yRLf4J+27UqGrtzfSYfPh3hiNIdKJctnG7ymDw7ZGNT4iLeSr3+zDHQeLpe3cEKpdhFw
+	 gPstgG2D39yqv//9UQ1CYf49TEVLeDyCkfAlqWShltK9kIKjWdgSVpXtptPon4Uhr7O7u
+	 fgFFOlOSqcXA0kWTS2pY5aicRkd94Kqrs9u3cpC17Wa7K1LPzehLqk2DqEhEIaocD3wHE
+	 Y02mgmQU7iPChKL3lgO9JrC2p6M4z9K0TU346DVaqLn+cGNdPTQeyHsoL+crRh2bL8RXC
+	 cGSscSfjv4JnE4fzmJWiUhsFvHzURjjPkPgevN0MrevigdFGEeENXUvZFFXmZDdvxLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065568;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=KXx+ZG3NJAWV8yiB6JqWCXhpmysYrteDWE5iSRco3LI=;
-	b=xWJZ/LxENv2w4ElZZdMznPG7lv+rLbc+qC8IFw3uOMZk9vYShlQmAteM/GI62PGMA+Vc
-	 3U38xUeR7acVaWc1e1gtgjbeCruZwa2x8aNsYwk+4FHfRvg2E5g0jNtjobsg51eL8+uT5
-	 JTf3/mbsSk69EFl2EHctISoRS2KE+MZLVek6AlxiQ2AH2TPIEa2Hr6SMuZ/OcXJifhbNH
-	 DDzgAw2ZihXWfwBoF6NTDBCMDuA7Wxa8Sw3HJ4JHrAFJm4sa1mfF07O4WWVrETXHs6mI0
-	 aJ/sLwMZCKi2J/g+RRK/2pOy0xsUPLTNieeRAaCkxDAOI+188MER6OiMk7fxSw4pPrQ==
+	bh=xhdlFSPnmipojdPgM1bSNdLupoI2n7VO0dZosXn6gVM=;
+	b=wxSGA8j+KU+XwB/bW9N4WmeGwlk+uTEId6S2G30+oqGwCACgC/fGpldhqy2NJ2VDsUZS
+	 qINKVbWj+Gcl8QGMT1UyQuBsq+QWX9UVkkJWJiD9uCgEAvlGcGDTKI4c+IYV4L7KcqHTp
+	 G28raddEaSjrSSnt7loRdnbDT8YFbtZGxkHjBJGQggHsML0sQmh+ekdRPpwsBTxRK0jn2
+	 sOJXw74oEIbqECto6PVn/L3n/YuHlWRGe9vB5Vm0UYlYu+RCzhn1NofEUIx3H+o1fp8ld
+	 iVUletvFTrR3VUhYXK8UqO+v+vl0nFQoBicDnlULPbhwutzIV8nMWpS5vDZiJc6j0Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="OQDo/CaC";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Q5az5xVS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CDA606A327
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D461C606A31D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OQDo/CaC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51FFB1F00936;
-	Sat, 12 Dec 2026 08:52:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Q5az5xVS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B3441F00936;
+	Sat, 12 Dec 2026 08:52:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065567;
-	bh=KXx+ZG3NJAWV8yiB6JqWCXhpmysYrteDWE5iSRco3LI=;
+	d=linux-foundation.org; s=korg; t=1797065568;
+	bh=xhdlFSPnmipojdPgM1bSNdLupoI2n7VO0dZosXn6gVM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=OQDo/CaCwDDfaXYWJTHMlYitZ+ByGkvWnthkpiFFeoqgXnb+yrNUymDLn9dTgwpgg
-	 ICsJGtMjP6/XHOtVkt1G9NZsn2O/Vz5h507AEDZ+jGK3u0Lm8Ov7fKCKGrdFVg2nVX
-	 1FQUpM52ndNW8qe4tG2G1CbBuOEqhGAPa4fUSJaI=
-Date: Sat, 12 Dec 2026 00:52:46 -0800
-To: mm-commits@vger.kernel.org,richardycc@google.com,minchan@kernel.org,
-	senozhatsky@chromium.org,akpm@linux-foundation.org
+	b=Q5az5xVSrpc4yRX5lxxN+h08gfAdhhb0P6IYVyyufJ4eTjgudso4WOQSnXxtxViUq
+	 sZl7b91sXoQ3qmtzRBLVsDg5daHw/V8b8p/kRDaq2k+oOwqqZ9eN7jpQZwr4wOceK+
+	 bCBC3I4TrIYM4AGsBDx6YyOD65iJvAXZ7aKGN3iA=
+Date: Sat, 12 Dec 2026 00:52:48 -0800
+To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
+	osalvador@suse.de,nobody@kernel.org,lance.yang@linux.dev,david@kernel.org,
+	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201090703.1040645-8-senozhatsky@chromium.org>
-References: <20261201090703.1040645-8-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-rename-mark_idle-to-mark_slots_idle.patch removed from -mm tree
-Message-Id: <20261212085247.51FFB1F00936@smtp.kernel.org>
+In-Reply-To: <20261201095840.3034368-2-songmuchun@bytedance.com>
+References: <20261201095840.3034368-2-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch removed from -mm tree
+Message-Id: <20261212085248.9B3441F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,74 +56,159 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: rename mark_idle() to mark_slots_idle()
+     Subject: mm/hugetlb_vmemmap: remove the vmemmap savings boot message
 has been removed from the -mm tree.  Its filename was
-     zram-rename-mark_idle-to-mark_slots_idle.patch
+     mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: rename mark_idle() to mark_slots_idle()
-Date: Tue, 01 Dec 2026 18:06:40 +0900
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: mm/hugetlb_vmemmap: remove the vmemmap savings boot message
+Date: Tue, 01 Dec 2026 17:58:35 +0800
 
-Rename mark_idle() to mark_slots_idle() so that its naming follows current
-zram conventions: mark_slot_accessed(), set_slot_flag(), etc.
+Patch series "mm: Simplify HugeTLB vmemmap optimization code", v2.
 
-While at it, fix up the comments (there is no init lock anymore, and the
-cutoff check has always been strict) and make trivial coding style tweaks.
+HugeTLB vmemmap optimization has evolved over time, leaving obsolete and
+duplicated logic spread across the implementation.  This makes the code
+harder to follow and obscures the contract shared by HugeTLB and the
+generic vmemmap optimization helpers.
 
-Link: https://patch.msgid.link/20261201090703.1040645-8-senozhatsky@chromium.org
-Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+Simplify the code around that common contract and align the HVO
+implementation with its current behavior.
+
+The first five patches simplify the HugeTLB-specific implementation.  The
+final patch centralizes the support condition shared by HVO and the
+generic compound-page helpers.
+
+
+This patch (of 6):
+
+The boot message reports the potential vmemmap savings for each HugeTLB
+page size. It is a static estimate and does not indicate whether HVO is
+enabled or how much vmemmap memory is actually in use.
+
+Users can query vm.hugetlb_optimize_vmemmap for the HVO enable policy
+and inspect nr_memmap_pages and nr_memmap_boot_pages in /proc/vmstat
+for the actual vmemmap usage.
+
+Remove the boot message and hugetlb_vmemmap_optimizable_size(), which is
+only used to calculate the reported estimate.
+
+Link: https://lore.kernel.org/20261201095840.3034368-1-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261201095840.3034368-2-songmuchun@bytedance.com
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Minchan Kim <minchan@kernel.org>
-Cc: Richard Chang <richardycc@google.com>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: nobody <nobody@kernel.org>
 
- drivers/block/zram/zram_drv.c |   14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ include/linux/hugetlb.h |    4 ++--
+ mm/hugetlb.c            |    2 --
+ mm/hugetlb_vmemmap.h    |   27 ++++-----------------------
+ 3 files changed, 6 insertions(+), 27 deletions(-)
 
---- a/drivers/block/zram/zram_drv.c~zram-rename-mark_idle-to-mark_slots_idle
-+++ a/drivers/block/zram/zram_drv.c
-@@ -444,10 +444,10 @@ static ssize_t mem_used_max_store(struct
+--- a/include/linux/hugetlb.h~mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message
++++ a/include/linux/hugetlb.h
+@@ -812,7 +812,7 @@ static inline unsigned long huge_page_ma
+ 	return h->mask;
  }
  
- /*
-- * Mark all pages which are older than or equal to cutoff as IDLE.
-- * Callers should hold the zram init lock in read mode
-+ * Mark all slots which are older than cutoff as IDLE.
-+ * Callers should hold the zram dev lock in read mode
-  */
--static void mark_idle(struct zram *zram, time64_t cutoff)
-+static void mark_slots_idle(struct zram *zram, time64_t cutoff)
+-static inline unsigned int huge_page_order(struct hstate *h)
++static inline unsigned int huge_page_order(const struct hstate *h)
  {
- 	int is_idle = 1;
- 	unsigned long nr_pages = zram->disksize >> PAGE_SHIFT;
-@@ -470,8 +470,7 @@ static void mark_idle(struct zram *zram,
- 		}
- 
- #ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
--		is_idle = !cutoff ||
--			cutoff > zram->table[index].attr.ac_time;
-+		is_idle = !cutoff || cutoff > zram->table[index].attr.ac_time;
- #endif
- 		if (is_idle)
- 			set_slot_flag(zram, index, ZRAM_IDLE);
-@@ -512,10 +511,9 @@ static ssize_t idle_store(struct device
- 		return -EINVAL;
- 
- 	/*
--	 * A cutoff of 0 marks everything as idle, this is the
--	 * "all" behavior.
-+	 * A cutoff of 0 marks everything as idle, this is the "all" behavior.
- 	 */
--	mark_idle(zram, cutoff);
-+	mark_slots_idle(zram, cutoff);
- 	return len;
+ 	return h->order;
+ }
+@@ -1231,7 +1231,7 @@ static inline unsigned long huge_page_ma
+ 	return PAGE_MASK;
  }
  
+-static inline unsigned int huge_page_order(struct hstate *h)
++static inline unsigned int huge_page_order(const struct hstate *h)
+ {
+ 	return 0;
+ }
+--- a/mm/hugetlb.c~mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message
++++ a/mm/hugetlb.c
+@@ -3740,8 +3740,6 @@ static void __init report_hugepages(void
+ 		string_get_size(huge_page_size(h), 1, STRING_UNITS_2, buf, sizeof(buf));
+ 		pr_info("registered %s page size, pre-allocated %ld pages\n",
+ 			buf, h->nr_huge_pages);
+-		pr_info("%d KiB vmemmap can be freed for a %s page\n",
+-			hugetlb_vmemmap_optimizable_size(h) / SZ_1K, buf);
+ 	}
+ }
+ 
+--- a/mm/hugetlb_vmemmap.h~mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message
++++ a/mm/hugetlb_vmemmap.h
+@@ -33,23 +33,6 @@ static inline void hugetlb_vmemmap_write
+ 	up_write(&vmemmap_remap_rwsem);
+ }
+ 
+-static inline unsigned int hugetlb_vmemmap_size(const struct hstate *h)
+-{
+-	return pages_per_huge_page(h) * sizeof(struct page);
+-}
+-
+-/*
+- * Return how many vmemmap size associated with a HugeTLB page that can be
+- * optimized and can be freed to the buddy allocator.
+- */
+-static inline unsigned int hugetlb_vmemmap_optimizable_size(const struct hstate *h)
+-{
+-	int size = hugetlb_vmemmap_size(h) - VMEMMAP_OPTIMIZATION_SIZE;
+-
+-	if (!is_power_of_2(sizeof(struct page)))
+-		return 0;
+-	return size > 0 ? size : 0;
+-}
+ #else
+ static inline int hugetlb_vmemmap_restore_folio(const struct hstate *h, struct folio *folio)
+ {
+@@ -80,11 +63,6 @@ static inline void hugetlb_vmemmap_write
+ {
+ }
+ 
+-static inline unsigned int hugetlb_vmemmap_optimizable_size(const struct hstate *h)
+-{
+-	return 0;
+-}
+-
+ static inline void hugetlb_vmemmap_optimize_bootmem_page(unsigned long pfn, unsigned int order)
+ {
+ }
+@@ -95,6 +73,9 @@ DEFINE_LOCK_GUARD_0(vmemmap_remap,
+ 
+ static inline bool hugetlb_vmemmap_optimizable(const struct hstate *h)
+ {
+-	return hugetlb_vmemmap_optimizable_size(h) != 0;
++	if (!IS_ENABLED(CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP))
++		return false;
++
++	return vmemmap_optimizable_order(huge_page_order(h));
+ }
+ #endif /* _LINUX_HUGETLB_VMEMMAP_H */
 _
 
-Patches currently in -mm which might be from senozhatsky@chromium.org are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
+mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
+mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
+mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
+mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
+powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
+powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
+powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
+powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
+mm-hugetlb_vmemmap-generalize-the-self-hosted-vmemmap-comment.patch
+mm-hugetlb_vmemmap-rename-vmemmap-page-list-helpers.patch
+mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
+mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
+mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
+mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
+maintainers-add-vmemmap-optimization-reviewers.patch
 
