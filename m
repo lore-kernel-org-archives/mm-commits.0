@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065624;
-	b=Z7/Y7HXl3l6hEkwPEKfOsDK69UwC7EBmITiQCEckOpGkNLeqrQkNsgcKeGkR4gfnIwUJ
-	 qlRpXBPmD9nzJK4Kru+Kb7ukSLYYYtYbFfAnG03cOt4SvPE2k/R3s5fCt2CI8FhX6qUzr
-	 a7LAbGncc6uvRWGxkSJTG9OEzijNgAmOx56YLP3vBlhoFL/SVkWSS3IVLfzb7anSvsaeA
-	 HVRm++Skxxlg1TCCwfcqFq/vd3CrTfh1t+jt5MG+XvvrmbC84U4wzNXPqbL5enk8BCtdR
-	 cDMZ9NZXLn0ECcTgwRX1dVHHAPhtPXpaw9f+rval/H6h3mqSywyApG3dSj4wx/uZ7dw==
+	t=1797065626;
+	b=MREt9CJSjJ0oVj9NAPagJUJ7Y5x8fhgdABUqpaqyufn/63nsUV/E8M2rwFpcaM0MhMk5
+	 ON0yqZ+WpjBcylyUkTYt2luBPbYRn6VR7NXNWrhJVFdDQceWZ9CQ6/BjyQ0nmcBfoVggs
+	 MnpcfKrNGewKSNzwhKlGs/292OsnVcMCOiJ4UPkjmkALNKzyRAxQK+Z1MAkCAZT559W4x
+	 490s1maVY7/R95/JkXg5hihebEhFUQ3l4h51ppV0PnYNuvkyoB80g/6fYidsYyWb18Zvk
+	 1AP/ifPaa0OIqCDop9LzXWO28wunQvAbQFlFvx7hmTXEE/vGXzRlBBG7cZQWaPd8WBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065626;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=y15L8ogF0MWf9CNg7xbMxZd5lsL1V7zMnMr0fXHqdSY=;
-	b=0y7rMH4p/n9jYVV9YGgJjyblkRXyFKpYfa/T6jZLT9UF2JgIy5CMND6dpwb6E188P3mG
-	 JvN9fBlb/Lv6rqrJ28LI0cxNCjTWeSlzp6BG+hYBWiWBaimoqcXjHmf7lLsXw9cXLGKmJ
-	 qgFsnScZcpvXjtJXvl4g1RvRc5QxOLzB/a43tiNOMLkirR2cVgU+wLvTFZHxwOlVyHigh
-	 KLXMW5LR9MxSh3r1gXmTcwI3gMD2V7PluDuEmj5btL9JINU28eFBIrS4gWkmuHjBEB4Zd
-	 AtHFah+aaxWjm51cZR/y4fV2yZdjtdnyyZXyJVtJEMUQI+ECutBeL6vExB5OAoKrC6Q==
+	bh=h9s7+75xj7sAhWHdA+uPQO8SAA33uZMoafs/tisWaPQ=;
+	b=BCYIUS98Ky55uoee8mA8Nel4MiVijrrjZ4zZpNSrkI1+8CJ26KdKVMDS+SDjyW1L4z7z
+	 xaSg0JHadqT0cHjjq5qoAZ+J11aFoTTwHWONrdllKkgMY5/4ed5mza8gNke9fMAWY4Sj7
+	 UjPmFDIDzA1hhNNKk6kjDmiKtHVoqlWoCihFZcNXyCC4xuOF5em/crhaK0JDKDHUrrZMo
+	 k+sDaSQqOBK7JgxLeCJViAy7OQXm01Fhd2HA8yNu9MXx5haQn/OJJeM2Tk+wpfsB9CCeN
+	 y9L6fbLy0ki2ik0+wnrwEA3hOUL6a75feshUTCoUUDMruH8hdFGUHFoQNa7PLIAa9ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="ZWHZ8x/2";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BYGq33fD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95C4606A327
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD1F606A327
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZWHZ8x/2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85DEB1F01568;
-	Sat, 12 Dec 2026 08:53:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BYGq33fD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C331F00936;
+	Sat, 12 Dec 2026 08:53:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065624;
-	bh=y15L8ogF0MWf9CNg7xbMxZd5lsL1V7zMnMr0fXHqdSY=;
+	d=linux-foundation.org; s=korg; t=1797065625;
+	bh=h9s7+75xj7sAhWHdA+uPQO8SAA33uZMoafs/tisWaPQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ZWHZ8x/2FAHKg8wUcxNrh7tiZ+wbip16ADT28wk3Slx4NFjGPufoE7NkHisl45mLu
-	 1RIxJAahkbSZhMI3P0YQX28+cWcYMO97LNeUniY88HJfroG8mjaxv/fzH3ErIgR+Kb
-	 GKO0vDZGscF2cfxmbDuiV4yZ3MoQth060LCaIV+0=
-Date: Sat, 12 Dec 2026 00:53:44 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,willy@infradead.org,
-	vbabka@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,
-	qi.zheng@linux.dev,qinyuntan@linux.alibaba.com,muchun.song@linux.dev,
-	mhocko@kernel.org,kasong@tencent.com,hughd@google.com,harry@kernel.org,
-	hannes@cmpxchg.org,david@kernel.org,david@fromorbit.com,chris@chrisdown.name,
-	baolin.wang@linux.alibaba.com,mason@kernel.org,akpm@linux-foundation.org
+	b=BYGq33fDl8Th49t3mtsIZqaj6x/H5rqRP5eeSPh0ochCY8IcnAYfBg4svoLB2KkmO
+	 lIy/lzzIKssVwofQd3J0Nl1I0GliOjMTuToiVZaI0m38WSPy53uRVrP4TYc8bm+9dF
+	 MpwKYddeNEVN4rPeTDkXpohjehO0qc9PO4OkdBMY=
+Date: Sat, 12 Dec 2026 00:53:45 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,shuah@kernel.org,
+	rppt@kernel.org,mhocko@suse.com,liam@infradead.org,david@kernel.org,
+	warren.xiong@ugreen.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261204173929.2355221-2-hannes@cmpxchg.org>
-References: <20261204173929.2355221-2-hannes@cmpxchg.org>
-Subject: [merged mm-stable] mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch removed from -mm tree
-Message-Id: <20261212085344.85DEB1F01568@smtp.kernel.org>
+In-Reply-To: <28A603EA0DDD56D6+20261208061340.3146-1-warren.xiong@ugreen.com>
+References: <28A603EA0DDD56D6+20261208061340.3146-1-warren.xiong@ugreen.com>
+Subject: [merged mm-stable] selftests-mm-check-mprotect-return-values-in-soft-dirty-test.patch removed from -mm tree
+Message-Id: <20261212085345.B6C331F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,244 +56,70 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: list_lru: charge per-memcg lists and XArray nodes
+     Subject: selftests/mm: check mprotect return values in soft-dirty test
 has been removed from the -mm tree.  Its filename was
-     mm-list_lru-charge-per-memcg-lists-and-xarray-nodes.patch
+     selftests-mm-check-mprotect-return-values-in-soft-dirty-test.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm: list_lru: charge per-memcg lists and XArray nodes
-Date: Fri, 04 Dec 2026 12:39:29 -0500
+From: Warren Xiong <warren.xiong@ugreen.com>
+Subject: selftests/mm: check mprotect return values in soft-dirty test
+Date: Tue,  8 Dec 2026 14:13:40 +0800
 
-If many child cgroups each create files on many filesystems, they can
-consume several times their parent's memory.max in kernel memory that is
-not charged to any memory cgroup.
+test_mprotect() does not check the return values of mprotect() when
+changing a mapping to read-only and back to read-write.
 
-A memcg-aware list_lru needs one struct list_lru_memcg per memory
-cgroup, and each superblock has two such list_lrus: its dentry LRU and
-its inode LRU. __memcg_list_lru_alloc() allocates the struct when the
-cgroup first allocates an object for that list_lru, and stores it in the
-XArray lru->xa. The struct stays until the cgroup goes offline or the
-list_lru is destroyed, even if the object is freed right away. So N
-child cgroups that each create a file on each of M filesystems leave
-2 * N * M structs behind, plus the XArray nodes that hold them.
+If the first mprotect() fails, the mapping remains writable and the
+subsequent soft-dirty checks can still pass without exercising the
+intended protection change.
 
-None of this memory is charged: __memcg_list_lru_alloc() masks
-__GFP_ACCOUNT out of its gfp mask, and lru->xa lacks XA_FLAGS_ACCOUNT.
+Check both return values and abort the test if either call fails, matching
+the existing error handling in test_merge().
 
-Charge the structs and the XArray nodes to the cgroup they belong to.
-__memcg_list_lru_alloc() makes that cgroup the active memcg for the
-duration and adds __GFP_ACCOUNT to its gfp mask, so the struct and
-the nodes, which the XArray allocates itself, are billed to it rather
-than to whichever task is running. This covers every list_lru,
-whether the object came from kmem_cache_alloc_lru() or the caller
-allocated the lists directly.
+Tested on x86-64 with Linux 7.0.0-44-generic.  All 19 tests pass. 
+Temporarily passing an unaligned address to the first mprotect() call
+makes the original test pass while the updated test exits with failure.
 
-The deferred split lists are allocated right after a large folio was
-charged. They now take the folio's gfp mask instead of GFP_KERNEL, so
-a failed charge fails the way the folio's would, and the fault falls
-back to smaller pages instead of invoking the OOM killer.
+ChatGPT was used to identify the unchecked return values, draft the fix
+and changelog, and design the fault injection test.  The submitter
+reviewed, built and tested the patch.
 
-[hannes@cmpxchg.org: charge all callers, pass the folio's gfp for the deferred split lists]
-Link: https://patch.msgid.link/20261204173929.2355221-2-hannes@cmpxchg.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/28A603EA0DDD56D6%2B20261208061340.3146-1-warren.xiong@ugreen.com
+Signed-off-by: Warren Xiong <warren.xiong@ugreen.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
-  Link: https://lore.kernel.org/axXiz0f-iq6HvQXU@chrisdown.name
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Dave Chinner <david@fromorbit.com>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Matthew Wilcox <willy@infradead.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Qinyun Tan <qinyuntan@linux.alibaba.com>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
 
- include/linux/huge_mm.h |    4 ++--
- mm/huge_memory.c        |    7 ++++---
- mm/khugepaged.c         |    2 +-
- mm/list_lru.c           |   21 ++++++++++++++-------
- mm/memory.c             |    2 +-
- mm/migrate_device.c     |    2 +-
- mm/swap_state.c         |    2 +-
- 7 files changed, 24 insertions(+), 16 deletions(-)
+ tools/testing/selftests/mm/soft-dirty.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/include/linux/huge_mm.h~mm-list_lru-charge-per-memcg-lists-and-xarray-nodes
-+++ a/include/linux/huge_mm.h
-@@ -424,7 +424,7 @@ static inline int split_huge_page(struct
- 	return split_huge_page_to_list_to_order(page, NULL, 0);
- }
- 
--int folio_memcg_alloc_deferred(struct folio *folio);
-+int folio_memcg_alloc_deferred(struct folio *folio, gfp_t gfp);
- 
- void deferred_split_folio(struct folio *folio, bool partially_mapped);
- 
-@@ -678,7 +678,7 @@ static inline int folio_split(struct fol
- 	return -EINVAL;
- }
- 
--static inline int folio_memcg_alloc_deferred(struct folio *folio)
-+static inline int folio_memcg_alloc_deferred(struct folio *folio, gfp_t gfp)
- {
- 	return 0;
- }
---- a/mm/huge_memory.c~mm-list_lru-charge-per-memcg-lists-and-xarray-nodes
-+++ a/mm/huge_memory.c
-@@ -1048,11 +1048,12 @@ static inline void hugepage_exit_sysfs(s
- }
- #endif /* CONFIG_SYSFS */
- 
--int folio_memcg_alloc_deferred(struct folio *folio)
-+int folio_memcg_alloc_deferred(struct folio *folio, gfp_t gfp)
- {
- 	if (mem_cgroup_disabled())
- 		return 0;
--	return folio_memcg_list_lru_alloc(folio, &deferred_split_lru, GFP_KERNEL);
-+	/* The folio's gfp: a failed charge falls back the way the folio's does. */
-+	return folio_memcg_list_lru_alloc(folio, &deferred_split_lru, gfp);
- }
- 
- static int __init thp_shrinker_init(void)
-@@ -1367,7 +1368,7 @@ static struct folio *vma_alloc_anon_foli
- 		return NULL;
- 	}
- 
--	if (folio_memcg_alloc_deferred(folio)) {
-+	if (folio_memcg_alloc_deferred(folio, gfp)) {
- 		folio_put(folio);
- 		count_vm_event(THP_FAULT_FALLBACK);
- 		count_mthp_stat(order, MTHP_STAT_ANON_FAULT_FALLBACK);
---- a/mm/khugepaged.c~mm-list_lru-charge-per-memcg-lists-and-xarray-nodes
-+++ a/mm/khugepaged.c
-@@ -1273,7 +1273,7 @@ static enum scan_result collapse_huge_pa
- 	if (result != SCAN_SUCCEED)
- 		goto out_nolock;
- 
--	if (folio_memcg_alloc_deferred(folio)) {
-+	if (folio_memcg_alloc_deferred(folio, cc->policy.gfp)) {
- 		result = SCAN_ALLOC_HUGE_PAGE_FAIL;
- 		goto out_nolock;
- 	}
---- a/mm/list_lru.c~mm-list_lru-charge-per-memcg-lists-and-xarray-nodes
-+++ a/mm/list_lru.c
-@@ -495,7 +495,7 @@ static struct list_lru_memcg *memcg_init
- static inline void memcg_init_list_lru(struct list_lru *lru, bool memcg_aware)
- {
- 	if (memcg_aware)
--		xa_init_flags(&lru->xa, XA_FLAGS_LOCK_IRQ);
-+		xa_init_flags(&lru->xa, XA_FLAGS_LOCK_IRQ | XA_FLAGS_ACCOUNT);
- 	lru->memcg_aware = memcg_aware;
- }
- 
-@@ -606,10 +606,13 @@ static int __memcg_list_lru_alloc(struct
- {
- 	unsigned long flags;
- 	struct list_lru_memcg *mlru = NULL;
--	struct mem_cgroup *pos, *parent;
-+	struct mem_cgroup *pos, *parent, *old_memcg;
- 	XA_STATE(xas, &lru->xa, 0);
-+	int ret;
- 
--	gfp &= GFP_RECLAIM_MASK;
-+	/* Charge the heads and the XArray nodes to @memcg, not to current. */
-+	gfp = (gfp & GFP_RECLAIM_MASK) | __GFP_ACCOUNT;
-+	old_memcg = set_active_memcg(memcg);
- 	/*
- 	 * Because the list_lru can be reparented to the parent cgroup's
- 	 * list_lru, we should make sure that this cgroup and all its
-@@ -629,8 +632,10 @@ static int __memcg_list_lru_alloc(struct
- 
- 		if (!mlru) {
- 			mlru = memcg_init_list_lru_one(lru, gfp);
--			if (!mlru)
--				return -ENOMEM;
-+			if (!mlru) {
-+				ret = -ENOMEM;
-+				goto out;
-+			}
- 		}
- 		/* Set before the lists are published, and never changed after. */
- 		mlru->memcg = pos;
-@@ -646,10 +651,12 @@ static int __memcg_list_lru_alloc(struct
- 		} while (xas_nomem(&xas, gfp));
- 	} while (pos != memcg && !css_is_dying(&pos->css) && !xas_error(&xas));
- 
-+	ret = xas_error(&xas);
- 	if (unlikely(mlru))
- 		kfree(mlru);
--
--	return xas_error(&xas);
-+out:
-+	set_active_memcg(old_memcg);
-+	return ret;
- }
- 
- int memcg_list_lru_alloc(struct mem_cgroup *memcg, struct list_lru *lru,
---- a/mm/memory.c~mm-list_lru-charge-per-memcg-lists-and-xarray-nodes
-+++ a/mm/memory.c
-@@ -5496,7 +5496,7 @@ static struct folio *alloc_anon_folio(st
- 			folio_put(folio);
- 			goto next;
- 		}
--		if (order > 1 && folio_memcg_alloc_deferred(folio)) {
-+		if (order > 1 && folio_memcg_alloc_deferred(folio, gfp)) {
- 			folio_put(folio);
- 			goto fallback;
- 		}
---- a/mm/migrate_device.c~mm-list_lru-charge-per-memcg-lists-and-xarray-nodes
-+++ a/mm/migrate_device.c
-@@ -843,7 +843,7 @@ static int migrate_vma_insert_huge_pmd_p
- 		goto abort;
- 	}
- 
--	if (folio_memcg_alloc_deferred(folio)) {
-+	if (folio_memcg_alloc_deferred(folio, gfp)) {
- 		count_vm_event(THP_FAULT_FALLBACK);
- 		count_mthp_stat(HPAGE_PMD_ORDER, MTHP_STAT_ANON_FAULT_FALLBACK);
- 		ret = -ENOMEM;
---- a/mm/swap_state.c~mm-list_lru-charge-per-memcg-lists-and-xarray-nodes
-+++ a/mm/swap_state.c
-@@ -494,7 +494,7 @@ static struct folio *__swap_cache_alloc(
- 		return ERR_PTR(-ENOMEM);
- 	}
- 
--	if (order > 1 && folio_memcg_alloc_deferred(folio)) {
-+	if (order > 1 && folio_memcg_alloc_deferred(folio, gfp)) {
- 		spin_lock(&ci->lock);
- 		__swap_cache_do_del_folio(ci, folio, entry, shadow);
- 		spin_unlock(&ci->lock);
+--- a/tools/testing/selftests/mm/soft-dirty.c~selftests-mm-check-mprotect-return-values-in-soft-dirty-test
++++ a/tools/testing/selftests/mm/soft-dirty.c
+@@ -167,11 +167,13 @@ static void test_mprotect(int pagemap_fd
+ 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
+ 			 "Test %s-%s soft-dirty clear after clear_refs\n",
+ 			 __func__, type[anon]);
+-	mprotect(map, pagesize, PROT_READ);
++	if (mprotect(map, pagesize, PROT_READ))
++		ksft_exit_fail_msg("mprotect RO failed\n");
+ 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
+ 			 "Test %s-%s soft-dirty clear after marking RO\n",
+ 			 __func__, type[anon]);
+-	mprotect(map, pagesize, PROT_READ|PROT_WRITE);
++	if (mprotect(map, pagesize, PROT_READ|PROT_WRITE))
++		ksft_exit_fail_msg("mprotect RW failed\n");
+ 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
+ 			 "Test %s-%s soft-dirty clear after marking RW\n",
+ 			 __func__, type[anon]);
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from warren.xiong@ugreen.com are
 
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
-mm-make-mm_count-an-atomic_long_t.patch
+selftests-mm-check-errno-for-map_fixed_noreplace-collisions.patch
 
