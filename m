@@ -1,51 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065522;
-	b=QQEOHong1qcKRfK0ErMs0mblUBd6BNrg7HUiaT9I0zi+LWO5rPc2JZc1NSvPbaD9GiJX
-	 hEQUF2yWM0NbBOWJieRsK1ByWdkP//7ZAs5qdtzv5J5UMw1iD6Rm3NHpcd5rM1hkoTKEK
-	 1+GfQbI+bWXxQYwKrtyQoCFuRMNlBpDhKbigh0VNQ+FNaQWRHBSdKHtkabjT9anGpGkOC
-	 iUT4TKy4oc5vBnqTsTf8KeBehCyX53aWmLyoU8pjWG8YK5Zw5oyTrh/QHIiHCQBN8FVCf
-	 ZLUlF/2PmnPCJr2aTEkKcleNdO2sI9qFzQSxU1uorkDU4tUKpd77HaBrAYSXgEpxRTw==
+	t=1797065523;
+	b=EmvwfKq7jq0efhe67qG4bGoMejGPGmfy6taw2+Td96Tj0wZqCyrvugXEl1O+waK5k8Rz
+	 lqEa+w/RAhHExcP9FmsU2rYw8X1XHn9vpS7Rpz77cAFTXe6s2QViIWTG6RXYtcsH9bRnV
+	 IClFPZwxfOFJTKOg3yBjVnh3e3To2Fg4TIKXBYTSzPCsVzsr2R08y+3ZPZZlH0XO2hei5
+	 qPoDDEDPw9ay3iyaxdgp+UIQBAUKvLGniMZfd2M4/5tjdQ8yPAEbYYRcWGZI/G/YwqNyz
+	 Sa/ixx+sbablEC0Lk2TUfU9cKS0CsKPL404NK8o4bSjLuujOip/cGBouAJrR7q8NqgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065522;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=kJUoH786tDyVXa6bjWajlZWqYFjb8jenESt2p1JKl2k=;
-	b=YigfEvNaiGn1sD5wzG7AFj5raAEKCs1bh2+5ua9Q34GLwVxdUfl4oiAzEjDkObJzIG3B
-	 HS5mwm591ugNphTP8A+KL1kztEc31YlQgmc6K1pG9vhHdx7I28BWi9KSdG611lYtJz2HJ
-	 gUs8qaP9HVKU1hQRZRdwml32RiiSwMqdb6s5siL7zxb9YwsWjdZGBDc0KjMXrdU0p+Xc9
-	 Q3bBFz/lGAMuyxITcyqoS6bHEPBwcVCVnZS/846YNtrBFG1sxURhFiQZDtioyvWWtYu49
-	 EhcUxXyHI8PQIJp8hCSDTCGYjxxrvFtJVZ7Y1vsWiJicLPtZrbwQ1kj5yEYGIcEZqKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065523;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=8W25mQ1IDMEsUs/8dk5wEqxdlQYSq78pFt5Quw1jCgY=;
+	b=vb4jULN9KcLP88ZIKXr+MQT+/Pk6akXPsBm0Kou+ab7hw3KtJAYOs19PXdkMLOfTEDeR
+	 Tq0YM9g57xwIleWAUt5nQ7bgihgxPDRTg7yur0CAhhBP7Syv2fVan/2eIHFRBFi9rsE5T
+	 vdLP9Sk9grLRtwYCRP5a99q4jmxN7aZk7ulZKtNEm3sIvmned7Ld79n9qBjSwn1zXLazS
+	 jooia262wjckEwMys4azbK9Ufj4xcWYsjULEUDTJVdZqWjGOlpM9q4aQY19KHDhZQW4eI
+	 gkhieKsL+uO4gRmCLryec/zdwbERpmtwVduq1rLGGD7WAHOzohwqRuVrbsAPEVbZYAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pgs+hiJo;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZViL38zH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C1A7606A325
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 824EB606A31D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pgs+hiJo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0119F1F01562;
-	Sat, 12 Dec 2026 08:52:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZViL38zH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 491E91F00936;
+	Sat, 12 Dec 2026 08:52:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065522;
-	bh=kJUoH786tDyVXa6bjWajlZWqYFjb8jenESt2p1JKl2k=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=pgs+hiJoTzfVvIsWGw9CriVcz5suxjqwkV/qLF813OyNwpojxf9Fiubh0p3YFK4Sd
-	 L4MeBluBrbTiOS7E+tTci3tZS5AJeRt6RBt+ib9LXlLpZqUVuaYiCQ8w0cHzoO2CnD
-	 +bSUagBGigsjdy6E9PeUnHd/BZg9hIoYOZg+T/mI=
-Date: Sat, 12 Dec 2026 00:52:01 -0800
+	d=linux-foundation.org; s=korg; t=1797065523;
+	bh=8W25mQ1IDMEsUs/8dk5wEqxdlQYSq78pFt5Quw1jCgY=;
+	h=Date:To:From:Subject;
+	b=ZViL38zHed+rtZO8WvKxjRg1FGTDy///CwPpL/pwa2x/8E/Wdueyl5aaTzRiGRreN
+	 ElwYR3oDaSYyyjs9zRyXBuvfoXrSbPC50zkeX3d1zs0HCH/KyLENwEwjOosBrzC5NN
+	 iq7SjbkDmkm0jh6TgZIvSVo4GfOgbfCKOrZ7QKVY=
+Date: Sat, 12 Dec 2026 00:52:02 -0800
 To: mm-commits@vger.kernel.org,vbabka@kernel.org,ts930@dgu.ac.kr,
 	surenb@google.com,shuah@kernel.org,rppt@kernel.org,pfalcato@suse.de,
 	mhocko@suse.com,ljs@kernel.org,liam@infradead.org,jannh@google.com,
 	david@kernel.org,alx@kernel.org,azpijr@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261102074412.189554-3-azpijr@gmail.com>
-References: <20261102074412.189554-3-azpijr@gmail.com>
-Subject: [merged mm-stable] mm-mlock-reject-ranges-that-cannot-be-represented.patch removed from -mm tree
-Message-Id: <20261212085202.0119F1F01562@smtp.kernel.org>
+Subject: [merged mm-stable] selftests-mm-test-mlock-and-munlock-range-normalisation.patch removed from -mm tree
+Message-Id: <20261212085203.491E91F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,39 +54,33 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mlock: reject ranges that cannot be represented
+     Subject: selftests/mm: test mlock() and munlock() range normalisation
 has been removed from the -mm tree.  Its filename was
-     mm-mlock-reject-ranges-that-cannot-be-represented.patch
+     selftests-mm-test-mlock-and-munlock-range-normalisation.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Subject: mm/mlock: reject ranges that cannot be represented
-Date: Mon, 02 Nov 2026 08:44:00 +0100
+Subject: selftests/mm: test mlock() and munlock() range normalisation
+Date: Mon, 02 Nov 2026 08:44:01 +0100
 
-A length within a page of ULONG_MAX wraps when mlock() and munlock() round
-the range to pages.  At an aligned address the length becomes 0 and the
-call is a silent success; at an unaligned one it becomes a single page,
-which is then locked or unlocked.  An overflowing start + len is only
-caught in apply_vma_lock_flags(), after the RLIMIT_MEMLOCK check, so
-mlock() returns -ENOMEM without CAP_IPC_LOCK and -EINVAL with it.
+Add mlock2-tests cases for a zero length at aligned and unaligned
+addresses, for a length that wraps when rounded to pages, and for an
+overflowing start + len, checking the return value and VmLck.  The
+overflow cases expect -EINVAL with and without CAP_IPC_LOCK, so running
+the test unprivileged also covers the errno that used to depend on it.
 
-Return -EINVAL, as man 2 mlock documents, when start + len overflows or
-the end overflows when rounded up to a page.  Doing this before
-can_do_mlock() also avoids making the result depend on
-RLIMIT_MEMLOCK/CAP_IPC_LOCK.  Requests that get a silent success today now
-fail.
+The wrapping cases assume the test is built for the kernel's word size: a
+32-bit binary on a 64-bit kernel cannot pass a range that wraps.
 
-Link: https://patch.msgid.link/20261102074412.189554-3-azpijr@gmail.com
+[akpm@linux-foundation.org: fix 32-on-64 checking]Link: https://patch.msgid.link/20261102074412.189554-4-azpijr@gmail.com
 Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Park Tae-sun <ts930@dgu.ac.kr>
-Closes: https://lore.kernel.org/all/179066531783.50175.13377521828379196177@dgu.ac.kr/
+Suggested-by: David Hildenbrand <david@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
 Cc: Shuah Khan <shuah@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Jann Horn <jannh@google.com>
@@ -97,68 +88,249 @@ Cc: Pedro Falcato <pfalcato@suse.de>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Michal Hocko <mhocko@suse.com>
+Cc: Park Tae-sun <ts930@dgu.ac.kr>
 Cc: Alejandro Colomar <alx@kernel.org>
 
- mm/mlock.c |   23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ tools/testing/selftests/mm/mlock2-tests.c |  198 +++++++++++++++++++-
+ 1 file changed, 197 insertions(+), 1 deletion(-)
 
---- a/mm/mlock.c~mm-mlock-reject-ranges-that-cannot-be-represented
-+++ a/mm/mlock.c
-@@ -608,6 +608,7 @@ static __must_check int do_mlock(unsigne
+--- a/tools/testing/selftests/mm/mlock2-tests.c~selftests-mm-test-mlock-and-munlock-range-normalisation
++++ a/tools/testing/selftests/mm/mlock2-tests.c
+@@ -2,6 +2,7 @@
+ #define _GNU_SOURCE
+ #include <sys/mman.h>
+ #include <linux/mman.h>
++#include <limits.h>
+ #include <stdint.h>
+ #include <unistd.h>
+ #include <string.h>
+@@ -91,6 +92,7 @@ out:
+ #define SIZE "Size:"
+ #define RSS  "Rss:"
+ #define LOCKED "lo"
++#define VMLCK "VmLck:"
+ 
+ static unsigned long get_value_for_name(unsigned long addr, const char *name)
  {
- 	unsigned long locked;
- 	unsigned long lock_limit;
-+	unsigned long end;
- 	int error = -ENOMEM;
+@@ -176,6 +178,27 @@ static int unlock_lock_check(char *map,
+ 	return 1;
+ }
  
- 	start = untagged_addr(start);
-@@ -615,12 +616,19 @@ static __must_check int do_mlock(unsigne
- 	if (!len)
- 		return 0;
- 
-+	/* Reject a wrapping range before can_do_mlock() and the rlimit check. */
-+	end = start + len;
-+	if (end < start)
-+		return -EINVAL;
-+	end = PAGE_ALIGN(end);
-+	if (!end)
-+		return -EINVAL;
-+	start &= PAGE_MASK;
-+	len = end - start;
++static unsigned long get_vmlck(void)
++{
++	unsigned long vmlck;
++	char line[1024];
++	FILE *file;
 +
- 	if (!can_do_mlock())
- 		return -EPERM;
- 
--	len = PAGE_ALIGN(len + (offset_in_page(start)));
--	start &= PAGE_MASK;
--
- 	lock_limit = rlimit(RLIMIT_MEMLOCK);
- 	lock_limit >>= PAGE_SHIFT;
- 	locked = len >> PAGE_SHIFT;
-@@ -676,6 +684,7 @@ SYSCALL_DEFINE3(mlock2, unsigned long, s
- 
- SYSCALL_DEFINE2(munlock, unsigned long, start, size_t, len)
++	file = fopen("/proc/self/status", "r");
++	if (!file)
++		ksft_exit_fail_msg("fopen: %s\n", strerror(errno));
++
++	while (fgets(line, sizeof(line), file)) {
++		if (sscanf(line, VMLCK "\t%lu kB", &vmlck) == 1) {
++			fclose(file);
++			return vmlck << 10;
++		}
++	}
++
++	fclose(file);
++	ksft_exit_fail_msg("cannot parse VmLck in /proc/self/status\n");
++}
++
+ static void test_mlock_lock(void)
  {
-+	unsigned long end;
- 	vma_flags_t flags = EMPTY_VMA_FLAGS;
- 	int ret;
+ 	char *map;
+@@ -203,6 +226,174 @@ static void test_mlock_lock(void)
+ 	munmap(map, 2 * page_size);
+ }
  
-@@ -684,8 +693,14 @@ SYSCALL_DEFINE2(munlock, unsigned long,
- 	if (!len)
- 		return 0;
++static void test_mlock_zero_length(void)
++{
++	unsigned long page_size = getpagesize();
++	unsigned long vmlck_before, vmlck_after;
++	char *map;
++
++	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
++		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
++	if (map == MAP_FAILED)
++		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
++
++	vmlck_before = get_vmlck();
++	ksft_test_result(!mlock(map, 0),
++			 "%s: zero length mlock() at an aligned address\n", __func__);
++	vmlck_after = get_vmlck();
++	ksft_test_result(vmlck_before == vmlck_after,
++			 "%s: zero length mlock() at an aligned address locked nothing\n",
++			 __func__);
++
++	vmlck_before = get_vmlck();
++	ksft_test_result(!mlock(map + 5, 0),
++			 "%s: zero length mlock() at an unaligned address\n", __func__);
++	vmlck_after = get_vmlck();
++	ksft_test_result(vmlck_before == vmlck_after,
++			 "%s: zero length mlock() at an unaligned address locked nothing\n",
++			 __func__);
++
++	munmap(map, 2 * page_size);
++}
++
++static void test_munlock_zero_length(void)
++{
++	unsigned long page_size = getpagesize();
++	unsigned long vmlck_before, vmlck_after;
++	char *map;
++
++	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
++		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
++	if (map == MAP_FAILED)
++		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
++
++	if (mlock(map, 2 * page_size)) {
++		munmap(map, 2 * page_size);
++		ksft_exit_fail_msg("mlock(): %s\n", strerror(errno));
++	}
++
++	vmlck_before = get_vmlck();
++	ksft_test_result(vmlck_before > 0,
++			 "%s: the range to release is accounted as locked\n",
++			 __func__);
++	ksft_test_result(!munlock(map + 5, 0),
++			 "%s: zero length munlock() at an unaligned address\n", __func__);
++	vmlck_after = get_vmlck();
++	ksft_test_result(vmlck_before == vmlck_after,
++			 "%s: zero length munlock() at an unaligned address released nothing\n",
++			 __func__);
++
++	munmap(map, 2 * page_size);
++}
++
++/* A 32-bit request may not wrap in a 64-bit kernel. */
++static bool overflow_rejected(int ret)
++{
++	return ret == -1 &&
++		(sizeof(unsigned long) == 4 || errno == EINVAL);
++}
++
++static void test_mlock_length_wrap(void)
++{
++	unsigned long page_size = getpagesize();
++	unsigned long vmlck_before, vmlck_after;
++	char *map;
++	int ret;
++
++	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
++		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
++	if (map == MAP_FAILED)
++		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
++
++	vmlck_before = get_vmlck();
++	errno = 0;
++	ret = mlock(map, ULONG_MAX);
++	ksft_test_result(overflow_rejected(ret),
++			 "%s: mlock() with a wrapping length is rejected\n",
++			 __func__);
++
++	vmlck_after = get_vmlck();
++	ksft_test_result(vmlck_before == vmlck_after,
++			 "%s: mlock() with a wrapping length locked nothing\n",
++			 __func__);
++
++	vmlck_before = get_vmlck();
++	errno = 0;
++	ret = mlock(map + 5, ULONG_MAX);
++	ksft_test_result(overflow_rejected(ret),
++			 "%s: unaligned mlock() with a wrapping length is rejected\n",
++			 __func__);
++
++	vmlck_after = get_vmlck();
++	ksft_test_result(vmlck_before == vmlck_after,
++			 "%s: unaligned mlock() with a wrapping length locked nothing\n",
++			 __func__);
++
++	munmap(map, 2 * page_size);
++}
++
++static void test_mlock_addr_overflow(void)
++{
++	unsigned long page_size = getpagesize();
++	unsigned long vmlck_before, vmlck_after;
++	size_t len;
++	char *map;
++	int ret;
++
++	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
++		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
++	if (map == MAP_FAILED)
++		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
++
++	/* addr + len wraps to 0 */
++	len = (size_t)(0UL - (unsigned long)map);
++
++	/* -EINVAL with or without CAP_IPC_LOCK */
++	vmlck_before = get_vmlck();
++	errno = 0;
++	ret = mlock(map, len);
++	ksft_test_result(overflow_rejected(ret),
++			 "%s: mlock() with an overflowing addr + len is rejected\n",
++			 __func__);
++
++	vmlck_after = get_vmlck();
++	ksft_test_result(vmlck_before == vmlck_after,
++			 "%s: mlock() with an overflowing addr + len locked nothing\n",
++			 __func__);
++
++	munmap(map, 2 * page_size);
++}
++
++static void test_munlock_range_overflow(void)
++{
++	unsigned long page_size = getpagesize();
++	size_t len;
++	char *map;
++
++	map = mmap(NULL, 2 * page_size, PROT_READ | PROT_WRITE,
++		   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
++	if (map == MAP_FAILED)
++		ksft_exit_fail_msg("mmap error: %s\n", strerror(errno));
++
++	errno = 0;
++	ksft_test_result(overflow_rejected(munlock(map, ULONG_MAX)),
++			 "%s: munlock() with a wrapping length is rejected\n",
++			 __func__);
++
++	errno = 0;
++	ksft_test_result(overflow_rejected(munlock(map + 5, ULONG_MAX)),
++			 "%s: unaligned munlock() with a wrapping length is rejected\n",
++			 __func__);
++
++	len = (size_t)(0UL - (unsigned long)map);
++	errno = 0;
++	ksft_test_result(overflow_rejected(munlock(map, len)),
++			 "%s: munlock() with an overflowing addr + len is rejected\n",
++			 __func__);
++
++	munmap(map, 2 * page_size);
++}
++
+ static int onfault_check(char *map)
+ {
+ 	*map = 'a';
+@@ -505,9 +696,14 @@ int main(int argc, char **argv)
  
--	len = PAGE_ALIGN(len + (offset_in_page(start)));
-+	end = start + len;
-+	if (end < start)
-+		return -EINVAL;
-+	end = PAGE_ALIGN(end);
-+	if (!end)
-+		return -EINVAL;
- 	start &= PAGE_MASK;
-+	len = end - start;
+ 	munmap(map, size);
  
- 	if (mmap_write_lock_killable(current->mm))
- 		return -EINTR;
+-	ksft_set_plan(15);
++	ksft_set_plan(31);
+ 
+ 	test_mlock_lock();
++	test_mlock_zero_length();
++	test_munlock_zero_length();
++	test_mlock_length_wrap();
++	test_mlock_addr_overflow();
++	test_munlock_range_overflow();
+ 	test_mlock_onfault();
+ 	test_munlockall0();
+ 	test_munlockall1();
 _
 
 Patches currently in -mm which might be from azpijr@gmail.com are
