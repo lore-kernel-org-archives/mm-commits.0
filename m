@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065575;
-	b=AXlL0tzYGmIFK77gfxTI+J1izfwNKuDQISVW6RpF3vsggVa2lDMK/v0sXzbM90A5XLPJ
-	 p3tV+zyElUytBA142fbR+Tjz4TC9zSltfAvBoqdJ7vlJgy39ue0XunlYB+CSd36vY6ho9
-	 7JNIWOtdemRpCYtkpQEP/d7lSsqh/WQ+fQV0Zz+eBGi6ROwCBbKLNRQB2c/mruDy/9KH6
-	 2Mq2QbM/xCct6ytVoO0TzoZglobFhNpw0ELoyjVurvTfjtFrQ8Rp5lHxsMMiFvqD4RYZD
-	 qYH6+HbDiywsHjznkyhKQlFxrIYWWoTL5HlL34sacIEhVY4Lc0uixRRij4Y7w9Gy74g==
+	t=1797065576;
+	b=bCovneehYT9qZip6QuGtBHUAx2WHKhY9Z3qt9u0laBr128pXjqjVDN1hu8xqTFmAtIs2
+	 +bKrf+/ZqLHXDZqgvysMsXoLSl3RLTpv/B7RkKve//M5FiyenqjSYD3RH5UyCqAb5P6Lv
+	 JNQ3leJn6/jiEhoUSPKluyJOM9Qyfc/q/XdSHRNYZh7fKoHcHLO39FiP2ke4Tjdh4Ob3d
+	 9a21crLuVRbVEnqkSo0fjuaXUWu0QgQ8w89GmAmwTN+3j53anfkAw4NId2zZd+EHybT/z
+	 1rB0Efqf49/PXpTTFkmCEzqWx+xOsE5gqwwCtK2Yy91QcHa0oO5ODELxSutOU/SFvWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065576;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=zkDaRBepG0+N0m3KKneRbH5tvU+7MmIte22TWPcBs2U=;
-	b=4UwaB3QDZHF6tNI+zW+SNObZcObg7hBFUZirXlQqws3CSekXn1BRVuCgr6Oq3bHkv3tm
-	 tqMwVE/w3F7+LFMOlneqek9iVaGqYADTfg0L6wO15zBcvhipwq0g/0D5PJVZuWJ7X9/GT
-	 I3komaTfIvYqmhpnRFP1bTnzlHhBbK2rSXIB84uyK2ePz1UG5Ra6+g6HUjD0XEEtEeK8i
-	 khDb3qIeTmZ2F49/T8OZuU3r2F3c/LSK0HiD2uTf06da5xx0EHTvJipcef76DU5lyoPhR
-	 pMbJwYItotiR3yO9HR5cJhRbW7zJQy58zhXEu2BPHV3UD6OOPfSM8J9E54jHZkl5BZw==
+	bh=AMXnix88+jo5DSNECOIscIdYdCJiFLLF01HC2H2ImZg=;
+	b=3vV67sGkHBgafQh/PwSpt2a739Db0kjIg22J1NOoWWPt15ApA2JP9HbRwS9c/6jd2KiZ
+	 pCfQ219WXI4ofl7MDvU1wnLlDHtB6h5gbcemN2IGM4HpVTqWbfBVr/U5qYvcCN4DUL1ef
+	 LNBSLQB6tjGVoklNU3z3L4JFgYQBWlCDCeSLTHqtR6e0RAtcUZlLWMMOzZcfM9LVNu9Hk
+	 uhV2RTF4IHPgDY0jje3MnGC33erY+YZsl1jpaDRhgTF4ZH6dsjd0VNs+dUY6ymJ8aj72Y
+	 NXagVCCBch3nTCzw4l0QPAZWXsUjTlFnd7vkrDB9BifZBr9Ju4V1alEGIROg9tzVvEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YNIQMF9m;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lwR8OwRS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F111606A31D
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9EE606A327
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YNIQMF9m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05F8D1F00936;
-	Sat, 12 Dec 2026 08:52:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lwR8OwRS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D871F00936;
+	Sat, 12 Dec 2026 08:52:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065575;
-	bh=zkDaRBepG0+N0m3KKneRbH5tvU+7MmIte22TWPcBs2U=;
+	d=linux-foundation.org; s=korg; t=1797065576;
+	bh=AMXnix88+jo5DSNECOIscIdYdCJiFLLF01HC2H2ImZg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=YNIQMF9mmP6R7QpQwER79XTwJLz4saOklikdxkfU0dHVNUDvb29SLYXNN2WJiriKQ
-	 PaivGq9vKVoGguW+nMcryrGTyV44cmQKxIP42K10cwQAJNttDtN7o94jSr2Unmqurb
-	 BmlrZy123NaCWHlZk5uAyNxRZJWU91s2UwoE/67o=
-Date: Sat, 12 Dec 2026 00:52:54 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
-	osalvador@suse.de,nobody@kernel.org,lance.yang@linux.dev,david@kernel.org,
-	songmuchun@bytedance.com,akpm@linux-foundation.org
+	b=lwR8OwRSTd41iBaSlo9W7/5PINZTKac5uFB1Rxi4k+lxwPWFnTlyx01wcUxoPTQ2F
+	 ScEtE0ctRutNM0/nqPfILIrzQr8TMHyLfM4AnjnEXSMcrxnxIhPGXeb/ZhU2o7bD/2
+	 09DAUk9CW4pR9JosfXEHv4FwME0RjyWUmNlnbayQ=
+Date: Sat, 12 Dec 2026 00:52:55 -0800
+To: mm-commits@vger.kernel.org,david@kernel.org,rppt@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201095840.3034368-7-songmuchun@bytedance.com>
-References: <20261201095840.3034368-7-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch removed from -mm tree
-Message-Id: <20261212085255.05F8D1F00936@smtp.kernel.org>
+In-Reply-To: <20261202113847.1412019-1-rppt@kernel.org>
+References: <20261202113847.1412019-1-rppt@kernel.org>
+Subject: [merged mm-stable] mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch removed from -mm tree
+Message-Id: <20261212085256.46D871F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,121 +55,56 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmemmap-optimization: centralize the vmemmap optimization support check
+     Subject: mm/secretmem: disable memfd_secret() if secretmem_init() fails
 has been removed from the -mm tree.  Its filename was
-     mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
+     mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/vmemmap-optimization: centralize the vmemmap optimization support check
-Date: Tue, 01 Dec 2026 17:58:40 +0800
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Subject: mm/secretmem: disable memfd_secret() if secretmem_init() fails
+Date: Wed, 02 Dec 2026 13:38:46 +0200
 
-Whether vmemmap optimization is supported depends on both the configuration
-and struct page having a power-of-two size. Open-coding this condition
-in several places makes the support contract easy to duplicate.
+If kern_mount() fails in secretmem_init(), secretmem_mnt holds an error
+pointer, but secretmem_enable remains set.  A later memfd_secret() call
+then dereferences secretmem_mnt in secretmem_file_create() and oopses.
 
-Express this contract once in vmemmap_optimization_supported(). Make the
-existing checks use it.
+At fs_initcall time kern_mount() of a pseudo filesystem realistically
+fails only when a memory allocation fails, so this is unlikely to happen
+in practice.
 
-No functional change intended.
+Clear secretmem_enable when kern_mount() fails, so that memfd_secret()
+returns -ENOSYS as if secretmem was disabled.
 
-Link: https://patch.msgid.link/20261201095840.3034368-7-songmuchun@bytedance.com
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Link: https://patch.msgid.link/20261202113847.1412019-1-rppt@kernel.org
+Fixes: 4eb5bbde3ccb ("mm: fix dereferencing possible ERR_PTR")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: nobody <nobody@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-ad411cd2-f343-445a-b61d-9fb3eb712762
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
- include/linux/page-flags.h           |   10 ++++++----
- include/linux/vmemmap-optimization.h |   14 +++-----------
- 2 files changed, 9 insertions(+), 15 deletions(-)
+ mm/secretmem.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/include/linux/page-flags.h~mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check
-+++ a/include/linux/page-flags.h
-@@ -193,6 +193,11 @@ enum pageflags {
- #define PAGEFLAGS_MASK		((1UL << NR_PAGEFLAGS) - 1)
+--- a/mm/secretmem.c~mm-secretmem-disable-memfd_secret-if-secretmem_init-fails
++++ a/mm/secretmem.c
+@@ -362,8 +362,10 @@ static int __init secretmem_init(void)
+ 		return 0;
  
- #ifndef __GENERATING_BOUNDS_H
-+static __always_inline bool vmemmap_optimization_supported(void)
-+{
-+	return IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION) &&
-+	       is_power_of_2(sizeof(struct page));
-+}
+ 	secretmem_mnt = kern_mount(&secretmem_fs);
+-	if (IS_ERR(secretmem_mnt))
++	if (IS_ERR(secretmem_mnt)) {
++		secretmem_enable = false;
+ 		return PTR_ERR(secretmem_mnt);
++	}
  
- /*
-  * For tail pages, if the size of struct page is power-of-2 ->compound_info
-@@ -210,10 +215,7 @@ static __always_inline bool compound_inf
- 	 * but it requires validating that struct pages are naturally aligned
- 	 * for all orders up to the MAX_FOLIO_ORDER, which can be tricky.
- 	 */
--	if (!IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION))
--		return false;
--
--	return is_power_of_2(sizeof(struct page));
-+	return vmemmap_optimization_supported();
+ 	return 0;
  }
- 
- static __always_inline unsigned long _compound_head(const struct page *page)
---- a/include/linux/vmemmap-optimization.h~mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check
-+++ a/include/linux/vmemmap-optimization.h
-@@ -21,9 +21,7 @@
-  * HVO which is only active if the size of struct page is a power of 2.
-  */
- #define MAX_FOLIO_VMEMMAP_ALIGN					\
--	(IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION) &&		\
--	 is_power_of_2(sizeof(struct page)) ?			\
--	 MAX_FOLIO_NR_PAGES * sizeof(struct page) : 0)
-+	(vmemmap_optimization_supported() ? MAX_FOLIO_NR_PAGES * sizeof(struct page) : 0)
- 
- /* The number of retained vmemmap pages with HVO enabled. */
- #define VMEMMAP_OPTIMIZATION_PAGES		1
-@@ -33,10 +31,7 @@
- 
- static inline bool vmemmap_optimizable_order(unsigned int order)
- {
--	if (!IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION))
--		return false;
--
--	if (!is_power_of_2(sizeof(struct page)))
-+	if (!vmemmap_optimization_supported())
- 		return false;
- 
- 	return order >= VMEMMAP_OPTIMIZATION_MIN_ORDER;
-@@ -115,10 +110,7 @@ static inline bool vmemmap_optimizable_p
- {
- 	const unsigned long nr_pages = 1UL << order;
- 
--	if (!IS_ENABLED(CONFIG_VMEMMAP_OPTIMIZATION))
--		return false;
--
--	if (!is_power_of_2(sizeof(struct page)))
-+	if (!vmemmap_optimization_supported())
- 		return false;
- 
- 	return (pfn & (nr_pages - 1)) >= VMEMMAP_OPTIMIZATION_NR_STRUCT_PAGES;
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from rppt@kernel.org are
 
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
-mm-hugetlb_vmemmap-generalize-the-self-hosted-vmemmap-comment.patch
-mm-hugetlb_vmemmap-rename-vmemmap-page-list-helpers.patch
-mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
-mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
-mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
-mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
-maintainers-add-vmemmap-optimization-reviewers.patch
 
