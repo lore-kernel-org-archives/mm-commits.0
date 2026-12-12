@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065612;
-	b=ufQuGzLBFgd48Pujahos3RKJ/KVImhJ4sqhNG8OPyF6pxU4hgNzFLUkXZko92JV6CIrC
-	 ozJdgpHh9T8lGP5jwYgtVv07dVr7hQ6DSh9rKa7MPOqp7hdqkf7JI2hDKbnl7OSZqvC+3
-	 k5ITQ8/FCfM0YSyWdFuF4Z19idFOyEcbRDgn/5Op8ZzlJ7ySzfAT5Tf60j3a6z9XSkMsB
-	 k7hKrWyXif2VBXFVN6+uURL/ZY5g9/8gpc2kHuZBZXCdoOtEFcs09gvFLfneBiHww4mee
-	 7HZZ9W9ap17Cx76BSDzYmx9mLylSFemW04x6wRlt9XliTDEx1jASjY8uYCIm3aE6WJw==
+	t=1797065614;
+	b=wQB77PIo/Zi/YENdvgO8JLEg3OXxuk506cAnP4eMJc82Ujboz0RTJ2IidopG8xpBaTQy
+	 PJsXIff6NXuTrhgJtHGZ+u7ibQ+664a0+Q+2uhKqchIfBoLOZWWmFHwF7wZUd6WZTVjRf
+	 d41/4+HPp+veISyLaJAzKFOa8g8NRiHqXU2uuybFi67EuiK9jfxwnoGLkLZ+oEJejmznN
+	 uPnovA0J9NfvG34/IzL81vMnYTYjlXR0ZvoprqJAau4ZYyXGsj4Ldfaze1oA5G8eoSm+U
+	 NRQbEfl+mfigUjL3AXhl1wPEm3dal3pq5n3WchsTgmwznhBrJh1Ik3GnB5mqCzGhbVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065614;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=bEl0d+zOTXG4QnPIPXtNCET+HzeKYdrhNaIMSqJroLc=;
-	b=a3t6xnjtCh7GtP+saP6ZYyXjxeVo4mWhUnJRAXBKHFVVRxFRJsIyCpJOKfbeyM7NgCNf
-	 o5KZ8EObKK3xMZm9joGs07gZGpl6NJJS+A4FfJ0pPj0NfqFttEE0qG6hgX2zH8hJYAlTR
-	 cTVLCrfOfFOKVWck6IjpeDsgB7uQ0mnyDg46x65LnOcOu2kPTpdNzAl4IRXBZlGwofiCK
-	 wFW2J4uFk0uqi7mw9yYfopIDVRdy5FAdIVhm+vW+btqYs7K9zJMS2AwKVc7qqvSgtkA8P
-	 YOeHjlEOX/ZvAPlXvCj9j+JzEwpJ8td3y6U5OujtFxYd8MNhWzDm8cfjdqx1QSlQSeQ==
+	bh=Zzi+fu6Z3VOps12OlTnOuO1K6Y6fG7rU414mP5zuXAU=;
+	b=3Sey1gKpEwgrF6OsDKJcRUuf9r9oBYior6GPjHOuf7dQNWMUz4j7stPUOwABumrG8OYQ
+	 lXp8p8xywDGRIpy60ixjn8x+qMiZ/5V6Lc76tEuVtR7SvkpYd/xpfuUpfr3k/trXmTkfo
+	 R0ojvtS1u0l/7W1nvZRMyY69NHqoLHi/cMPal4dZeHru4yZv326D7MT2fTDRcm9UEIbtS
+	 VIq9XmfYytO5Fu04SIP7zD34cu7XqMqhRheH0dbqdaMfAJCBXffwXksR635O94XmQylhS
+	 PBHfas3ZfhUm5XVFJY71dsyNHkPE6mfrZNZlCX/3FiFREsYDFqg0lLnP3KTipu8fTaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kqBLdztv;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=etxTLSEX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A7360A381F
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173EF606A680
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kqBLdztv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 586F71F01574;
-	Sat, 12 Dec 2026 08:53:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=etxTLSEX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 966181F0156D;
+	Sat, 12 Dec 2026 08:53:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065612;
-	bh=bEl0d+zOTXG4QnPIPXtNCET+HzeKYdrhNaIMSqJroLc=;
+	d=linux-foundation.org; s=korg; t=1797065613;
+	bh=Zzi+fu6Z3VOps12OlTnOuO1K6Y6fG7rU414mP5zuXAU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=kqBLdztvXBNJH6i7t4/p+ZJHEq+p5zBbaqvkgHkKiCS2NfEIbmJbEUSyV1jM6js90
-	 Pq99IxAWHoOWxP6a3JiFljQbCtDlAeiWUEEXmvHbVxzR/LgYlhm6OCkuAwhHhD7ZM5
-	 wK+uyLyfqYh7ZaltQIasawZmoAXzPTpt3xnZJFq4=
-Date: Sat, 12 Dec 2026 00:53:31 -0800
+	b=etxTLSEXD42mpGVuY/Bv1RJj9wfYGp77tuWUVeTcMqRzsWTXiOs6dsFcwLnKdOkfc
+	 w/qzpypw+1Tw7rM16fatZdrLBpm1R+0lwWT3vgq7qxBIu/2rIBDYotBxKlBR8fwhVd
+	 emkaPFbdoAc+HbeIPvjn/JacscMK5LMMwN8CozPk=
+Date: Sat, 12 Dec 2026 00:53:33 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,yosry@kernel.org,
 	xlpang@linux.alibaba.com,usama.arif@linux.dev,shakeel.butt@linux.dev,
 	ryncsn@gmail.com,roman.gushchin@linux.dev,qi.zheng@linux.dev,
@@ -45,10 +45,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,yosry@kernel.org,
 	chengming.zhou@linux.dev,baolin.wang@linux.alibaba.com,
 	qinyuntan@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261123105334.2524066-2-qinyuntan@linux.alibaba.com>
-References: <20261123105334.2524066-2-qinyuntan@linux.alibaba.com>
-Subject: [merged mm-stable] mm-list_lru-index-per-memcg-lists-by-memory-css-id.patch removed from -mm tree
-Message-Id: <20261212085332.586F71F01574@smtp.kernel.org>
+In-Reply-To: <20261123105334.2524066-3-qinyuntan@linux.alibaba.com>
+References: <20261123105334.2524066-3-qinyuntan@linux.alibaba.com>
+Subject: [merged mm-stable] mm-list_lru-keep-per-memcg-lists-with-nokmem-for-nonslab-backed-lrus.patch removed from -mm tree
+Message-Id: <20261212085333.966181F0156D@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,96 +60,40 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: list_lru: index per-memcg lists by memory CSS ID
+     Subject: mm: list_lru: keep per-memcg lists with nokmem for NONSLAB-backed lrus
 has been removed from the -mm tree.  Its filename was
-     mm-list_lru-index-per-memcg-lists-by-memory-css-id.patch
+     mm-list_lru-keep-per-memcg-lists-with-nokmem-for-nonslab-backed-lrus.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Qinyun Tan <qinyuntan@linux.alibaba.com>
-Subject: mm: list_lru: index per-memcg lists by memory CSS ID
-Date: Mon, 23 Nov 2026 18:53:31 +0800
+Subject: mm: list_lru: keep per-memcg lists with nokmem for NONSLAB-backed lrus
+Date: Mon, 23 Nov 2026 18:53:32 +0800
 
-Patch series "mm: restore per-memcg reclaim for NONSLAB shrinkers under
-nokmem", v5.
+With cgroup.memory=nokmem, __list_lru_init() collapses every list_lru
+into per-node lists.  That is fine for slab objects, which are not
+charged per memcg without kmem accounting.  But a lru backed by a
+SHRINKER_NONSLAB shrinker, e.g. the THP deferred split queue or the
+zswap entries, holds user memory, which is charged regardless of
+nokmem.  Collapsing such an lru loses the per-memcg view of its
+objects.  Reclaim can no longer target just the cgroup under pressure.
 
-With cgroup.memory=nokmem, the THP deferred split shrinker and the zswap
-shrinker lose their memcg awareness because neither sets SHRINKER_NONSLAB.
-When a cgroup hits its memory limit, these shrinkers do not split its
-partially unmapped THPs or write back its zswap entries.
+Keep such lrus memcg aware under nokmem when their backing shrinker is
+registered SHRINKER_NONSLAB.
 
-Under nokmem, __list_lru_init() also disables per-memcg lists.  Setting
-SHRINKER_NONSLAB alone would leave all memcgs sharing one list per node
-for each shrinker.  Adding the first object to an empty list sets the
-shrinker bit for its memcg.  A second memcg can add objects without
-setting its own bit, so reclaim in that memcg may skip the shrinker.  A
-scan for the first memcg can then reach objects belonging to both.
+This leaves the savings of nokmem intact: slab-backed lrus (e.g. the
+superblock dentry/inode lrus) still fall back to the per-node lists,
+and the per-memcg lists are allocated only when a memcg actually holds
+such objects.
 
-Before commit fafaeceb89a5 ("mm: switch deferred split shrinker to
-list_lru"), THP had fully per-memcg deferred split queues embedded in
-struct mem_cgroup, working independently of kmem accounting.  nokmem only
-opts out of kernel slab accounting; THPs and zswapped pages are user
-memory and remain charged to their cgroups, so per-memcg reclaim is still
-what these shrinkers want.
-
-Patch 1 drops kmemcg_id and indexes non-root lists by the memory CSS ID. 
-The root memcg keeps index zero and uses the per-node list directly.  The
-lists are reparented when their memcg goes offline, including under
-nokmem.
-
-Patch 2 keeps a list_lru memcg aware under nokmem when its backing
-shrinker is registered SHRINKER_NONSLAB.
-
-Patch 3 restores SHRINKER_NONSLAB on the THP deferred split shrinker.
-
-Patch 4 sets the same flag on the zswap shrinker.
-
-Slab-backed lrus (e.g.  the superblock dentry/inode lrus) still fall back
-to per-node lists under nokmem.  The per-memcg lists for the two shrinkers
-are allocated on demand.
-
-With nokmem enabled, the test_memcontrol and test_zswap kselftests showed
-no new failures compared with the unpatched kernel.  When one of two
-sibling cgroups exceeded memory.high, the patched kernel split THPs and
-wrote back zswap entries only in that cgroup.
-
-
-This patch (of 4):
-
-list_lru uses kmemcg_id, a copy of the private memcg ID, to index its
-per-memcg lists. kmemcg_id is only set when kmem accounting is enabled.
-Non-slab shrinkers need an index that also works with cgroup.memory=nokmem.
-
-Use memcg->css.id for non-root lists. The ID stays allocated until the
-CSS is freed, so disabling and re-enabling the memory controller on the
-same cgroup gives the new CSS a distinct index while the old CSS is
-still referenced. Reserve index zero for the root, which uses the
-per-node list directly.
-
-In list_lru_walk_node(), hold the RCU read lock across both lookups so
-the CSS ID cannot be reused between them. css_from_id() can see a CSS
-before its online callback succeeds, so check that the CSS is online
-before taking a reference. Drop the RCU read lock for the walk and
-keep the reference across restarts to recheck the same owner.
-
-Remove kmemcg_id and reparent the lists before the objcgs on memcg
-offline, including when kmem accounting is disabled.
-
-Link: https://lore.kernel.org/20261123105334.2524066-1-qinyuntan@linux.alibaba.com
-Link: https://patch.msgid.link/20261123105334.2524066-2-qinyuntan@linux.alibaba.com
-Link: https://lore.kernel.org/lkml/20260904033503.4067283-1-qinyuntan@linux.alibaba.com/ [1]
-Link: https://sashiko.dev/#/patchset/20260904033503.4067283-1-qinyuntan@linux.alibaba.com [2]
-Link: https://lore.kernel.org/lkml/20260910080722.3961351-1-qinyuntan@linux.alibaba.com/ [3]
-Link: https://lore.kernel.org/lkml/arNK64PxTXbVEhis@gourry-fedora-PF4VCD3F/ [4]
-Link: https://lore.kernel.org/lkml/20260907110111.2286932-1-qinyuntan@linux.alibaba.com/ [5]
-Link: https://lore.kernel.org/lkml/20261013031221.1997194-1-qinyuntan@linux.alibaba.com/ [6]
-Link: https://lore.kernel.org/lkml/20261120191122.f31167fc1c987196e5a0b86b@linux-foundation.org/ [7]
+Link: https://patch.msgid.link/20261123105334.2524066-3-qinyuntan@linux.alibaba.com
+Fixes: fafaeceb89a5 ("mm: switch deferred split shrinker to list_lru")
 Signed-off-by: Qinyun Tan <qinyuntan@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
@@ -167,266 +111,22 @@ Cc: Xunlei Pang <xlpang@linux.alibaba.com>
 Cc: Kairui Song <ryncsn@gmail.com>
 Cc: Gregory Price <gourry@gourry.net>
 
- include/linux/memcontrol.h |   16 ------------
- mm/list_lru.c              |   45 +++++++++++++++++++++++------------
- mm/memcontrol.c            |   45 ++++++-----------------------------
- 3 files changed, 38 insertions(+), 68 deletions(-)
+ mm/list_lru.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/include/linux/memcontrol.h~mm-list_lru-index-per-memcg-lists-by-memory-css-id
-+++ a/include/linux/memcontrol.h
-@@ -335,8 +335,6 @@ struct mem_cgroup {
- 	/* Private memcg ID. Used to ID objects that outlive the cgroup */
- 	int private_id;
- 
--	int kmemcg_id;
--
- 	/*
- 	 * Should the OOM killer kill all belonging tasks, had it kill one?
- 	 */
-@@ -1801,15 +1799,6 @@ static inline void memcg_kmem_uncharge_p
- 		__memcg_kmem_uncharge_page(page, order);
- }
- 
--/*
-- * A helper for accessing memcg's kmem_id, used for getting
-- * corresponding LRU lists.
-- */
--static inline int memcg_kmem_id(const struct mem_cgroup *memcg)
--{
--	return memcg ? memcg->kmemcg_id : -1;
--}
--
- struct mem_cgroup *mem_cgroup_from_virt(void *p);
- 
- static inline void count_objcg_events(struct obj_cgroup *objcg,
-@@ -1877,11 +1866,6 @@ static inline bool memcg_kmem_online(voi
- 	return false;
- }
- 
--static inline int memcg_kmem_id(const struct mem_cgroup *memcg)
--{
--	return -1;
--}
--
- static inline struct mem_cgroup *mem_cgroup_from_virt(void *p)
- {
- 	return NULL;
---- a/mm/list_lru.c~mm-list_lru-index-per-memcg-lists-by-memory-css-id
+--- a/mm/list_lru.c~mm-list_lru-keep-per-memcg-lists-with-nokmem-for-nonslab-backed-lrus
 +++ a/mm/list_lru.c
-@@ -41,6 +41,15 @@ static inline void unlock_list_lru(struc
- static LIST_HEAD(memcg_list_lrus);
- static DEFINE_MUTEX(list_lrus_mutex);
+@@ -712,7 +712,9 @@ int __list_lru_init(struct list_lru *lru
+ 	else
+ 		lru->shrinker_id = -1;
  
-+static inline unsigned long list_lru_memcg_idx(const struct mem_cgroup *memcg)
-+{
-+	/* Index 0 selects the per-node root list. */
-+	if (!memcg || mem_cgroup_is_root(memcg))
-+		return 0;
-+
-+	return memcg->css.id;
-+}
-+
- static inline bool list_lru_memcg_aware(struct list_lru *lru)
- {
- 	return lru->memcg_aware;
-@@ -74,9 +83,9 @@ static int lru_shrinker_id(struct list_l
- static inline struct list_lru_one *
- list_lru_from_memcg(struct list_lru *lru, int nid, struct mem_cgroup *memcg)
- {
--	int idx = memcg_kmem_id(memcg);
-+	unsigned long idx = list_lru_memcg_idx(memcg);
- 
--	if (list_lru_memcg_aware(lru) && idx >= 0) {
-+	if (list_lru_memcg_aware(lru) && idx) {
- 		struct list_lru_memcg *mlru = xa_load(&lru->xa, idx);
- 
- 		/* Lists at a reused index belong to another memcg. */
-@@ -425,25 +434,30 @@ unsigned long list_lru_walk_node(struct
- #ifdef CONFIG_MEMCG
- 	if (*nr_to_walk > 0 && list_lru_memcg_aware(lru)) {
- 		struct list_lru_memcg *mlru;
--		struct mem_cgroup *memcg;
-+		struct cgroup_subsys_state *css;
- 		unsigned long index;
- 
-+		/*
-+		 * Keep the ID from being reused between the two lookups.
-+		 * css_from_id() can see a CSS before ->css_online() succeeds.
-+		 */
-+		rcu_read_lock();
- 		xa_for_each(&lru->xa, index, mlru) {
--			rcu_read_lock();
--			memcg = mem_cgroup_from_private_id(index);
--			if (!memcg || !mem_cgroup_tryget(memcg)) {
--				rcu_read_unlock();
-+			css = css_from_id(index, &memory_cgrp_subsys);
-+			if (!css || !css_is_online(css) || !css_tryget(css))
- 				continue;
--			}
- 			rcu_read_unlock();
--			isolated += __list_lru_walk_one(lru, nid, memcg,
-+			isolated += __list_lru_walk_one(lru, nid,
-+							mem_cgroup_from_css(css),
- 							isolate, cb_arg,
- 							nr_to_walk, false);
--			mem_cgroup_put(memcg);
-+			css_put(css);
- 
-+			rcu_read_lock();
- 			if (*nr_to_walk <= 0)
- 				break;
- 		}
-+		rcu_read_unlock();
- 	}
+-	if (mem_cgroup_disabled() || mem_cgroup_kmem_disabled())
++	if (mem_cgroup_disabled() ||
++	    (mem_cgroup_kmem_disabled() &&
++	     (!shrinker || !(shrinker->flags & SHRINKER_NONSLAB))))
+ 		memcg_aware = false;
  #endif
  
-@@ -526,6 +540,7 @@ static void memcg_reparent_list_lru_one(
- 
- void memcg_reparent_list_lrus(struct mem_cgroup *memcg, struct mem_cgroup *parent)
- {
-+	unsigned long idx = list_lru_memcg_idx(memcg);
- 	struct list_lru *lru;
- 	int i;
- 
-@@ -538,7 +553,7 @@ void memcg_reparent_list_lrus(struct mem
- 		 * allocating a new mlru since CSS_DYING is already set for this
- 		 * memcg a rcu grace period ago.
- 		 */
--		mlru = xa_load(&lru->xa, memcg->kmemcg_id);
-+		mlru = xa_load(&lru->xa, idx);
- 		if (!mlru)
- 			continue;
- 
-@@ -553,7 +568,7 @@ void memcg_reparent_list_lrus(struct mem
- 		for_each_node(i)
- 			memcg_reparent_list_lru_one(lru, i, &mlru->node[i], parent);
- 
--		xa_erase_irq(&lru->xa, memcg->kmemcg_id);
-+		xa_erase_irq(&lru->xa, idx);
- 
- 		/*
- 		 * Here all list_lrus corresponding to the cgroup are guaranteed
-@@ -568,11 +583,11 @@ void memcg_reparent_list_lrus(struct mem
- static inline bool memcg_list_lru_allocated(struct mem_cgroup *memcg,
- 					    struct list_lru *lru)
- {
-+	unsigned long idx = list_lru_memcg_idx(memcg);
- 	struct list_lru_memcg *mlru;
- 	bool allocated;
--	int idx = memcg->kmemcg_id;
- 
--	if (idx < 0)
-+	if (!idx)
- 		return true;
- 
- 	rcu_read_lock();
-@@ -616,7 +631,7 @@ static int __memcg_list_lru_alloc(struct
- 		}
- 		/* Set before the lists are published, and never changed after. */
- 		mlru->memcg = pos;
--		xas_set(&xas, pos->kmemcg_id);
-+		xas_set(&xas, list_lru_memcg_idx(pos));
- 		do {
- 			xas_lock_irqsave(&xas, flags);
- 			if (!xas_load(&xas) && !css_is_dying(&pos->css)) {
---- a/mm/memcontrol.c~mm-list_lru-index-per-memcg-lists-by-memory-css-id
-+++ a/mm/memcontrol.c
-@@ -3884,33 +3884,6 @@ void folio_split_memcg_refs(struct folio
- 	obj_cgroup_get_many(folio_objcg(folio), new_refs);
- }
- 
--static void memcg_online_kmem(struct mem_cgroup *memcg)
--{
--	if (mem_cgroup_kmem_disabled())
--		return;
--
--	if (unlikely(mem_cgroup_is_root(memcg)))
--		return;
--
--	static_branch_enable(&memcg_kmem_online_key);
--
--	memcg->kmemcg_id = memcg->private_id;
--}
--
--static void memcg_offline_kmem(struct mem_cgroup *memcg)
--{
--	struct mem_cgroup *parent;
--
--	if (mem_cgroup_kmem_disabled())
--		return;
--
--	if (unlikely(mem_cgroup_is_root(memcg)))
--		return;
--
--	parent = parent_mem_cgroup(memcg);
--	memcg_reparent_list_lrus(memcg, parent);
--}
--
- #ifdef CONFIG_CGROUP_WRITEBACK
- 
- #include <trace/events/writeback.h>
-@@ -4390,7 +4363,6 @@ static struct mem_cgroup *mem_cgroup_all
- 	seqlock_init(&memcg->socket_pressure_seqlock);
- #endif
- 	memcg1_memcg_init(memcg);
--	memcg->kmemcg_id = -1;
- #ifdef CONFIG_CGROUP_WRITEBACK
- 	INIT_LIST_HEAD(&memcg->cgwb_list);
- 	for (i = 0; i < MEMCG_CGWB_FRN_CNT; i++)
-@@ -4464,7 +4436,8 @@ static int mem_cgroup_css_online(struct
- 	struct obj_cgroup *objcg;
- 	int nid;
- 
--	memcg_online_kmem(memcg);
-+	if (!mem_cgroup_kmem_disabled() && likely(!mem_cgroup_is_root(memcg)))
-+		static_branch_enable(&memcg_kmem_online_key);
- 
- 	/*
- 	 * A memcg must be visible for expand_shrinker_info()
-@@ -4472,7 +4445,7 @@ static int mem_cgroup_css_online(struct
- 	 * here, when mem_cgroup_iter() can't skip it.
- 	 */
- 	if (alloc_shrinker_info(memcg))
--		goto offline_kmem;
-+		goto reparent_lrus;
- 
- 	for_each_node(nid) {
- 		objcg = obj_cgroup_alloc();
-@@ -4530,8 +4503,8 @@ free_objcg:
- 		}
- 	}
- 	free_shrinker_info(memcg);
--offline_kmem:
--	memcg_offline_kmem(memcg);
-+reparent_lrus:
-+	memcg_reparent_list_lrus(memcg, parent_mem_cgroup(memcg));
- 	mem_cgroup_private_id_remove(memcg);
- 	return -ENOMEM;
- }
-@@ -4549,11 +4522,11 @@ static void mem_cgroup_css_offline(struc
- 
- 	zswap_memcg_offline_cleanup(memcg);
- 
--	memcg_offline_kmem(memcg);
-+	memcg_reparent_list_lrus(memcg, parent_mem_cgroup(memcg));
- 	/*
- 	 * The reparenting of objcg must be after the reparenting of
--	 * the list_lru in memcg_offline_kmem(), which ensures that
--	 * they will not mistakenly get the parent list_lru.
-+	 * the list_lru above, which ensures that they will not
-+	 * mistakenly get the parent list_lru.
- 	 */
- 	memcg_reparent_objcgs(memcg);
- 	reparent_shrinker_deferred(memcg);
-@@ -5999,8 +5972,6 @@ static void __init memcg_struct_check(vo
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_read_mostly,
- 				      private_id);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_read_mostly,
--				      kmemcg_id);
--	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_read_mostly,
- 				      oom_group);
- 
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup_per_node,
 _
 
 Patches currently in -mm which might be from qinyuntan@linux.alibaba.com are
