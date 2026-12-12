@@ -1,50 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065545;
-	b=vWnlsNUXpQJ29JNuQcNwadn/t1Fo1m9AJ5o1BeuUicht+XWuF/OUU/WyAc51JbZxWaaA
-	 A47JSwqmEoNYbG0Sm2B43tUdQmRbmELM1dWk27vtAvI4biQSSlVkZcDbZUjqxFHBOihJF
-	 EF84p2W571CX1Fls9lT6MuIaLUlw049rSEWAnqjawH75Ate5Qa+ZhECj/4rlwu6JeQU3x
-	 EM8Eb/BZOdEJPI2cKp+f3tlDsrAVtflZ7IcsOwKpHXWAPoJS93OjqzXxC3VJWKX0RNSwl
-	 0y77Eu5iALaiGbKtA7nocVFarWqApK+CxBMHGjAYvn89urFHNDPJ9TnRIL6VRg5FX1w==
+	t=1797065546;
+	b=aLTyxJZQlTZR3YYjNn0i68QeEd+9NpwXAMLJHyhNTs0GnBHsPpfKkaQwVCGwQxizVWHz
+	 cOGOgVeAc28zxuXYmGPq7mFVdXbShod1qx8y5USSPHW2gdEF6hudEc9YUZRfP0KjijQ86
+	 oXRhOuRtjvPkZ2BqG+ghQgf+cYvooCmKGhAtuTAWLNDjNViOwsDigNWMsHt5hpbDzzuBi
+	 98JV48nmhGksaw4+PQvmu3hjSm+17f6KOih5IR8jzEZ1FlW2P95T1IflnxwPL/4sxTLCj
+	 8QwG06eUbmq/s8rfLGbwzoKPl1kUuDglOo/Ed4E59uRZf7OfG71kNeYirhWvAr2GzYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065546;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=mdzXC2mdQoO0jIoxVphdhfHDq8Nc8JCUD/3f9Ns1h9Y=;
-	b=tGrZJBPTa8I1+e9YMXWOtF5NNfaIA63CPe6tx3a/XPfX//2W2EnuAg7BjboWcW08mICS
-	 A734i+ZvUanADvs4H/v8SkbAYChSDu4Z6wO1AbRrKDdbt2thu+ATv/j4JmfBxP5d99+V7
-	 2xl1JVBvApFqVABB6/CiqfCJB7Fp3FDJF93WR7Cs9gL79UNSO/7TawnH32+t+7sIAkm9n
-	 che4Jv467tdbDt3pHICO0CKhra7mFO3o4xWIfhqTxp8kHM5rDw3wwAUHipqdEsQVP9wlN
-	 K8p4nLIEP+03m0jpx7HPd78S5AyiLFZ+iFEgFl1F7HOxO5InaShWEKLiOxE1Jm0usxQ==
+	bh=2nyXkRsju1ZHbmL1q2S96NJ9EF5yNBvLFPopaXI+YTo=;
+	b=1tkQX8DA1iTeoEO1+9SRVkSOhTx4GjX00woqIfqky3+67seG+iNi9PAyssNHb6rGaX7w
+	 rNSYPBaqHa+LkTHksIUJPq1hHye/rh+9LNJ91fBRwOyumSStgrzoVZE/pLpuQyYfDPYGQ
+	 hFrcP7OAHz04eJKuZNJDNbo6Js9abPRruPOp6/FgXFPVYEY3gbFQfz3BPEsroVdYu6WG1
+	 xd30tZDXm3MqcQZeC9WTo2fRys9LBTJgq1VrxYtHwCGoM0+WEfILBkSX6W/PrxBOoM1Re
+	 RtVXArDU2ebd5vLLcI6Fpvu3/gdmENO08ABdVtyzGAwhzqZQLvlMFjX00J/1X5/TG8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OnyP5zm5;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="A/P8nQgY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B56D5606A32E
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5924606A325;
+	Sat, 12 Dec 2026 08:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OnyP5zm5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FB3A1F0156A;
-	Sat, 12 Dec 2026 08:52:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=A/P8nQgY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9501F01562;
+	Sat, 12 Dec 2026 08:52:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065545;
-	bh=mdzXC2mdQoO0jIoxVphdhfHDq8Nc8JCUD/3f9Ns1h9Y=;
+	d=linux-foundation.org; s=korg; t=1797065546;
+	bh=2nyXkRsju1ZHbmL1q2S96NJ9EF5yNBvLFPopaXI+YTo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=OnyP5zm5GSHBsV122RF7fclEa+230oS6sYTHkcQNUhaRx8kSkmGe2vy4ek6UEg7QD
-	 gTZtluHejKhbJFdmgPHyXWX3giul8PfDaZtg4aXTL6I/Yo1IwZNj0UqTOwXlcMDnhX
-	 DC1leb/iYcyHms8/vGPKKScDevq9eOgITwtwfyWk=
-Date: Sat, 12 Dec 2026 00:52:24 -0800
-To: mm-commits@vger.kernel.org,surenb@google.com,stable+noautosel@kernel.org,
-	richardycc@google.com,minchan@kernel.org,bgeffon@google.com,
-	senozhatsky@chromium.org,akpm@linux-foundation.org
+	b=A/P8nQgYTzkntsNraO5wdaki+SO0dtF6+aAhE19hniw3kc1/xr4gT1gWs7P0eqycW
+	 XGd+v16GkkgxN/CPBU9j4XZdlbeV8FZa0FCBa3iY88aAexWoHL0g/T63LZD14CLHkl
+	 fUr3w8cxZgRf0AwEyTSOyVO0FjwXINAHDmzjSOa4=
+Date: Sat, 12 Dec 2026 00:52:26 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,willy@infradead.org,
+	vbabka@kernel.org,usama.arif@linux.dev,surenb@google.com,
+	stable@vger.kernel.org,shakeel.butt@linux.dev,ryan.roberts@arm.com,
+	roman.gushchin@linux.dev,nico.pache@linux.dev,muchun.song@linux.dev,
+	mhocko@kernel.org,liam@infradead.org,lance.yang@linux.dev,kas@kernel.org,
+	hannes@cmpxchg.org,escape@deepseek.com,dev.jain@arm.com,david@kernel.org,
+	brendan.jackman@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
+	daejun7.park@samsung.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261130045410.68479-3-senozhatsky@chromium.org>
-References: <20261130045410.68479-3-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare.patch removed from -mm tree
-Message-Id: <20261212085225.2FB3A1F0156A@smtp.kernel.org>
+In-Reply-To: <20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com>
+References: <20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com>
+Subject: [merged mm-stable] mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio.patch removed from -mm tree
+Message-Id: <20261212085226.7D9501F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,125 +61,140 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: publish streams under lock in zcomp_cpu_up_prepare()
+     Subject: mm/huge_memory: set memcg_data before a split page leaves the folio
 has been removed from the -mm tree.  Its filename was
-     zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare.patch
+     mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: publish streams under lock in zcomp_cpu_up_prepare()
-Date: Mon, 30 Nov 2026 13:43:39 +0900
+From: Daejun Park <daejun7.park@samsung.com>
+Subject: mm/huge_memory: set memcg_data before a split page leaves the folio
+Date: Wed, 04 Nov 2026 18:59:08 +0900
 
-zcomp_cpu_up_prepare() writes ->ctx and assigns cstrm->buffer and
-dstrm->local_copy without taking the stream locks.  Because those unlocked
-stores do not pair with cstrm->lock or down_read(&dstrm->lock), a task
-resuming on another CPU with a stale stream pointer across an
-offline/online cycle (via raw_cpu_ptr() or for_each_online_cpu_wrap())
-races with zcomp_cpu_up_prepare(): on weakly ordered architectures such as
-arm64, it can observe a non-NULL buffer before ->ctx initialization is
-visible (missing release-acquire ordering, and a data race).
+Patch series "mm: fix memcg_data reads during a THP split".
 
-Publish ->buffer under cstrm->lock and ->local_copy under
-down_write(&dstrm->lock).  The GFP_KERNEL allocations must stay outside
-the locks: they can enter reclaim, and swap-out to zram takes cstrm->lock
-under fs_reclaim, so holding cstrm->lock across them would create a
-cstrm->lock -> fs_reclaim -> cstrm->lock dependency (the same reason zswap
-moved its prepare-time allocations outside the mutex in commit
-779b9955f643 ("mm: zswap: move allocations during CPU init outside the
-lock")).
+Tao Yi reported an oops in page_cgroup_ino() while reading
+/proc/kpagecgroup and traced it to the THP split in an RFC [1]. The
+RFC skips frozen folios in the reader. Patch 1 moves the memcg_data
+copy in the split instead. Patch 2 orders the same loads in
+page_owner and needs patch 1.
 
-Link: https://patch.msgid.link/20261130045410.68479-3-senozhatsky@chromium.org
-Fixes: 2efa9e9eb4db ("zram: permit preemption with active compression stream")
-Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+Charged large kmalloc pages are frozen, so the RFC would report them
+as uncharged. My review of the RFC [2] got no reply. Tested on x86_64
+with KASAN, see patch 1.
+
+
+This patch (of 2):
+
+__split_folio_to_order() copies memcg_data to a new folio after
+clear_compound_head(). Until then, memcg_data of the first tail page
+holds the folio's _nr_pages. page_cgroup_ino() can see that page as a
+folio in the window and take _nr_pages for an objcg pointer. Reading
+/proc/kpagecgroup as root then oopses while folios are split to
+order 0.
+
+Copy memcg_data before the smp_wmb(), as before commit fa23a338de93
+("mm: separate folio_split_memcg_refs() from split_page_memcg()"). Add
+the paired smp_rmb() to page_cgroup_ino().
+
+[akpm@linux-foundation.org: update comment, per Zi]
+  Link: https://lore.kernel.org/r/DMMKKOIGA9UJ.353PCUUMFLCCJ@nvidia.com
+Link: https://lore.kernel.org/20261104-kpagecgroup-split-v1-0-f70e947fec85@samsung.com
+Link: https://patch.msgid.link/20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com
+Link: https://lore.kernel.org/all/20260907124001.1544655-1-escape@deepseek.com/ [1]
+Link: https://lore.kernel.org/all/20261028040418epcms2p7ac0f584cdfdc6a0ea9b7f20eadeada3d@epcms2p7/ [2]
+Fixes: fa23a338de93 ("mm: separate folio_split_memcg_refs() from split_page_memcg()")
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Tao Yi <escape@deepseek.com>
+Closes: https://lore.kernel.org/all/20260907124001.1544655-1-escape@deepseek.com/
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Nico Pache <nico.pache@linux.dev>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Brian Geffon <bgeffon@google.com>
-Cc: Minchan Kim <minchan@kernel.org>
-Cc: Richard Chang <richardycc@google.com>
-Cc: <stable+noautosel@kernel.org> # depends on the zram R/W stream split, not in stable trees
+Cc: Brendan Jackman <brendan.jackman@linux.dev>
+Cc: <stable@vger.kernel.org>
 
- drivers/block/zram/zcomp.c |   28 +++++++++++++++++++++++-----
- drivers/block/zram/zcomp.h |    4 ++--
- 2 files changed, 25 insertions(+), 7 deletions(-)
+ mm/huge_memory.c |   18 ++++++++++++++----
+ mm/memcontrol.c  |    9 ++++++++-
+ 2 files changed, 22 insertions(+), 5 deletions(-)
 
---- a/drivers/block/zram/zcomp.c~zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare
-+++ a/drivers/block/zram/zcomp.c
-@@ -162,8 +162,9 @@ struct zcomp_cstrm *zcomp_cstrm_get(stru
- 		 * cpu_dead() from releasing this stream under us, however
- 		 * there is still a race window between raw_cpu_ptr() and
- 		 * mutex_lock(), during which we could have been migrated
--		 * from a CPU that has already destroyed its stream.  If
--		 * so then unlock and re-try on the current CPU.
-+		 * from a CPU that has already destroyed its stream (or is
-+		 * still rebuilding it).  If so then unlock and re-try on
-+		 * the current CPU.
- 		 */
- 		mutex_lock(&zstrm->lock);
- 		if (zstrm->buffer)
-@@ -192,8 +193,8 @@ static bool zcomp_dstrm_excl_trylock(str
- 	if (mutex_is_locked(&zstrm->excl_lock))
- 		return false;
- 	/*
--	 * Pin the stream.  The write side of ->lock is only taken by
--	 * zcomp_cpu_dead(), which also sets ->local_copy to NULL.
-+	 * Pin the stream.  The write side of ->lock is only taken by CPU
-+	 * hotplug callbacks, which publish and clear ->local_copy.
- 	 */
- 	if (!down_read_trylock(&zstrm->lock))
- 		return false;
-@@ -332,6 +333,12 @@ int zcomp_cpu_up_prepare(unsigned int cp
- 	void *buffer = NULL, *local_copy;
- 	int ret;
+--- a/mm/huge_memory.c~mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio
++++ a/mm/huge_memory.c
+@@ -3858,7 +3858,20 @@ static void __split_folio_to_order(struc
+ 		if (folio_test_swapcache(folio))
+ 			new_folio->swap.val = folio->swap.val + i;
  
-+	/*
-+	 * Allocate outside stream locks: allocations use GFP_KERNEL and
-+	 * may recurse into direct reclaim (zram swap), which acquires
-+	 * cstrm->lock.  Initializing ->ctx in place is safe while
-+	 * ->buffer / ->local_copy remain NULL.
-+	 */
- 	if (comp->cstream) {
- 		cstrm = per_cpu_ptr(comp->cstream, cpu);
- 		ret = zcomp_cstrm_ctx_init(comp, cstrm);
-@@ -366,9 +373,20 @@ int zcomp_cpu_up_prepare(unsigned int cp
- 		goto err;
- 	}
- 
--	if (cstrm)
-+	/*
-+	 * Publish under the stream locks to serialize with tasks that may
-+	 * hold a stale pointer to this CPU's stream across an offline/online
-+	 * cycle and to order ->ctx initialization before buffer visibility.
-+	 */
-+	if (cstrm) {
-+		mutex_lock(&cstrm->lock);
- 		cstrm->buffer = buffer;
-+		mutex_unlock(&cstrm->lock);
-+	}
+-		/* Page flags must be visible before we make the page non-compound. */
++#ifdef CONFIG_MEMCG
++		/*
++		 * clear_compound_head() makes new_folio visible as a folio to
++		 * lockless, reference-free PFN walkers. In the first tail page,
++		 * memcg_data overlays folio->_nr_pages. Set it before clearing
++		 * compound_head so readers cannot mistake _nr_pages for an objcg.
++		 */
++		new_folio->memcg_data = folio->memcg_data;
++#endif
 +
-+	down_write(&dstrm->lock);
- 	dstrm->local_copy = local_copy;
-+	up_write(&dstrm->lock);
++		/*
++		 * Page flags and memcg_data must be visible before we make the
++		 * page non-compound.
++		 */
+ 		smp_wmb();
  
- 	return 0;
+ 		/*
+@@ -3889,9 +3902,6 @@ static void __split_folio_to_order(struc
+ 			folio_set_young(new_folio);
+ 		if (folio_test_idle(folio))
+ 			folio_set_idle(new_folio);
+-#ifdef CONFIG_MEMCG
+-		new_folio->memcg_data = folio->memcg_data;
+-#endif
  
---- a/drivers/block/zram/zcomp.h~zram-publish-streams-under-lock-in-zcomp_cpu_up_prepare
-+++ a/drivers/block/zram/zcomp.h
-@@ -57,8 +57,8 @@ struct zcomp_cstrm {
- struct zcomp_dstrm {
- 	/*
- 	 * Pins the stream: held in read mode by every user, regardless
--	 * of the decompression mode, and in write mode only by
--	 * zcomp_cpu_dead().
-+	 * of the decompression mode, and in write mode only by CPU
-+	 * hotplug callbacks (zcomp_cpu_up_prepare() and zcomp_cpu_dead()).
- 	 */
- 	struct rw_semaphore lock;
- 	/* Serializes users of the mutable stream state: ->local_copy, ->ctx */
+ 		folio_xchg_last_cpupid(new_folio, folio_last_cpupid(folio));
+ 	}
+--- a/mm/memcontrol.c~mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio
++++ a/mm/memcontrol.c
+@@ -375,12 +375,19 @@ struct cgroup_subsys_state *get_mem_cgro
+  */
+ ino_t page_cgroup_ino(const struct page *page)
+ {
++	const struct folio *folio;
+ 	struct mem_cgroup *memcg;
+ 	unsigned long ino = 0;
+ 
+ 	rcu_read_lock();
+ 	/* page_folio() is racy here, but the entire function is racy anyway */
+-	memcg = folio_memcg_check(page_folio(page));
++	folio = page_folio(page);
++	/*
++	 * Order the memcg_data load after the compound_info load in
++	 * page_folio(). Pairs with smp_wmb() in __split_folio_to_order().
++	 */
++	smp_rmb();
++	memcg = folio_memcg_check(folio);
+ 
+ 	while (memcg && !css_is_online(&memcg->css))
+ 		memcg = parent_mem_cgroup(memcg);
 _
 
-Patches currently in -mm which might be from senozhatsky@chromium.org are
+Patches currently in -mm which might be from daejun7.park@samsung.com are
 
 
