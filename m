@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065539;
-	b=PYW7awk1sQhMgg8nIIU7AhHMe4XQ1f50d0LwgwsQO/cVdi0+e/xTkNfcxE4HQC7L/wul
-	 +Xcptazgj/YF+4GceiG3qRPiJNeqVtaZgFH0PyMGwxdzIMunFfcZI5bW/N8pf0wLK01+v
-	 ZTsM34M2TgDC1le5CTd6vB4lqjTkQyTac4B2I3kiYVOiVnm/TzJfxOyesN1PS5wFF5pqV
-	 778im0zGdBDU6/Q4L4As4ep4bJF+tjc4pwwYVxZXYTVwezwh8lGZFmUI5dGIbA9bks8ah
-	 RkguL+FomB/+04XfERMnMbgjbjVSzuoyXczIDTbLawrMNSE53hi8I+KqCZWNrUiVZ2Q==
+	t=1797065540;
+	b=JNzF088T7I9x3+xA6Z8jD5aZpz22+VVUCzz4xOEj6fG+z/6TBIlhMRG+KJA3K29/Klf/
+	 Ok0G6ZS4KpnTUWzIhDuso67wgkg9JWRQIgazXqM0VPeZo6trM4Prv2DxJPyA2azDW55/k
+	 +3X7/UafkTaOAWo4VtrSKKBSzHB+vszd/dJ3XGrNNROc1zAEts/6aInxEcgiUn8nxUMww
+	 Gkn7/YkWm+0U5mA4sEbdrFZZwwNdOG0TwGdixBJYjaoVW5ifiBaeioQDWtN6qu8HUqLVA
+	 XXavUs2eNcEd807Awdr7iz+V+H06YVzU7t3Us8VFwRrJR32ijuMak07UGwL7MNkjMHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065540;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=U8L2eGIZEPSIWMfR3YLijKgRxLzvOE5Pu39kXfF3ixU=;
-	b=Kl8+Xc+tBKGAmcW11qDcoqgStoKRdsaQXkM5rpyz8kSrsXHSqb49R6rYhtm4/4vVJCMp
-	 TWm4zMTnllF3ZEsuOCsDtsGTJ96tZJXyVCLDrQ3Csz2Nna5UWh+EDAtehSJTTILELfesq
-	 eJqtHb3wwR+/KJV2Mk4/K6HbLaCe+liIhcW7w6RE9gtZE7TJFF6O++8zVWdbaKMG62Rgi
-	 4+aCWiUKYqEHbzGp0Cbj9riA7dZ+Aj6BObRjJkBk9bp++uJg2usZM7ph0qyBgtcROiVLw
-	 NdXOHygQnRGdDdLz2arUSkJPrYyN6nPr3xPci+NVxBxZxtzg2hXsTkNryfXB8RPRFig==
+	bh=WNNZn35k176kRW6QP7/Mr3Pzor1sAGOzfHYGxSqJ3WE=;
+	b=cM3d9dgGH7UWED5/csNB3lPHvLzyQkfEfE5JUQCZ1AaPRJU4xk3uBxUTLmLJ+HzXpwnD
+	 tfi5v5Bk0EuOE6kXcx2g2KTAxntHOhszRZ/nvLQ8KdHzarqsX9Nfst4DLuu1LupOsae8f
+	 EijjyBHvCTSx1lMBVFy+MvkDR97p4TFDBBfTE0b9AFxNhCsRrm/Kl8VQjVhCcbJuzyEUD
+	 6ErPKNMeB9Jj66Y+XaHkjJiR3bF2Krtpe4DvIpKa/SkakYhzgiF6SrKvbKO6AWvDt03BW
+	 Bw74CSz6q+O/6LzoQHJmWk1P8jIRB09M4ii9WsU0eetDbAEv1ZHu1qhWYKUDuHVtHyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ca1TlRXG;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ugWH1nSi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30B3606A31A;
-	Sat, 12 Dec 2026 08:52:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F16C606A335;
+	Sat, 12 Dec 2026 08:52:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Ca1TlRXG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07A71F00936;
-	Sat, 12 Dec 2026 08:52:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ugWH1nSi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C2371F01562;
+	Sat, 12 Dec 2026 08:52:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065538;
-	bh=U8L2eGIZEPSIWMfR3YLijKgRxLzvOE5Pu39kXfF3ixU=;
+	d=linux-foundation.org; s=korg; t=1797065540;
+	bh=WNNZn35k176kRW6QP7/Mr3Pzor1sAGOzfHYGxSqJ3WE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Ca1TlRXGfcMDlT7iCClkiw/qwFU5I8OPv77mXg3PtK2iwHI/zIEJjM3q4g9+MlHG5
-	 8p26ejZu1R6FEjS8bDI6zMZ8+4c3l28kJYJociBCouYf28JWOQrPh489lLgWVZU/0w
-	 IG1EqqjDtDd1/Di596lOo9Zr2wwY0eCgdFU8RwC8=
-Date: Sat, 12 Dec 2026 00:52:18 -0800
+	b=ugWH1nSiG1OUJiYIdJcXJOLKC+HtOTpxRTSiXi3hKp+ZCjZ/ZXYgEjEJ2s8+I+v9K
+	 TMZv7wr6H6pJBGlngqRtuW3E6gj97XXMbtxaxByy5OaQA1YoXMmdjNXmfXReupMR24
+	 j6RTsF7/V6jYl6xNDp6RV5EjeUEvfjGWMfAIJ1l8=
+Date: Sat, 12 Dec 2026 00:52:19 -0800
 To: mm-commits@vger.kernel.org,zhangpeng362@huawei.com,yi.zhang@huawei.com,
 	willy@infradead.org,wangkefeng.wang@huawei.com,tytso@mit.edu,
 	stable@vger.kernel.org,ojaswin@linux.ibm.com,mcgrof@kernel.org,
-	mason@kernel.org,libaokun1@huawei.com,john.garry@linux.dev,jack@suse.cz,
-	huang.ying.caritas@gmail.com,hare@suse.de,brauner@kernel.org,
-	david@kernel.org,akpm@linux-foundation.org
+	libaokun1@huawei.com,john.garry@linux.dev,jack@suse.cz,
+	huang.ying.caritas@gmail.com,hare@suse.de,david@kernel.org,
+	brauner@kernel.org,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129-filemap_fixes-v1-1-1546675e3c97@kernel.org>
-References: <20261129-filemap_fixes-v1-1-1546675e3c97@kernel.org>
-Subject: [merged mm-stable] mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch removed from -mm tree
-Message-Id: <20261212085218.C07A71F00936@smtp.kernel.org>
+In-Reply-To: <20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org>
+References: <20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org>
+Subject: [merged mm-stable] mm-filemap-update-the-folio-order-range-atomically.patch removed from -mm tree
+Message-Id: <20261212085220.0C2371F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,60 +59,52 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/filemap: avoid retrying faults on uffd-wp markers
+     Subject: mm/filemap: update the folio order range atomically
 has been removed from the -mm tree.  Its filename was
-     mm-filemap-avoid-retrying-faults-on-uffd-wp-markers.patch
+     mm-filemap-update-the-folio-order-range-atomically.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/filemap: avoid retrying faults on uffd-wp markers
-Date: Sun, 29 Nov 2026 10:05:09 +0100
+From: Chris Mason <mason@kernel.org>
+Subject: mm/filemap: update the folio order range atomically
+Date: Sun, 29 Nov 2026 10:05:10 +0100
 
-Patch series "mm/filemap: two smaller fixes".
+mapping_set_folio_order_range() updates mapping->flags with a plain load
+and store, assuming that nobody can modify the flags concurrently.
+However, set_blocksize() and ext4_change_inode_journal_flag() call it on
+active inodes, and none of their locks protects from concurrent
+mm_take_all_locks():
 
-Two fairly small pagecache-related fixes.
+    set_blocksize()               mm_take_all_locks()
+    ===============               ===================
+    load mapping->flags
+                                  test_and_set_bit(AS_MM_ALL_LOCKS)
+                                  down_write(i_mmap_rwsem)
+    store mapping->flags
+                                  mm_drop_all_locks()
+                                    bit is clear, no up_write()
 
-I was surprised to learn under which circumstances ext4 can change the
-maximum folio order of a file, but I guess we just have to support that.
-I have a related khugepaged fix coming up.
+Consequently, we can lose concurrent setting/clearing of AS_MM_ALL_LOCKS,
+resulting in i_mmap_rwsem staying write-locked forever or being released
+by another task.
 
+Let's fix it by updating the order bits atomically, and document what
+callers on an active inode still have to ensure.
 
-This patch (of 2):
+This has medium urgency, as an unsuspecting admin can trigger it,
+leaving i_mmap_rwsem locked forever.
 
-filemap_fault_recheck_pte_none() avoids unnecessary major faults in
-mlocked mappings by checking whether an apparently empty PTE was only
-temporarily cleared. If the PTE is no longer empty, it returns
-VM_FAULT_NOPAGE to retry the fault before populating the page cache.
-
-However, filemap_fault() can also be reached with an uffd-wp marker in
-vmf->orig_pte. If the page is absent from the page cache, the recheck
-treats the nonempty marker as a reason to retry, but the marker remains
-unchanged.
-
-Consequently, the fault repeats indefinitely.
-
-This can be reproduced by mapping a fresh sparse regular file, applying
-mlock2(MLOCK_ONFAULT), registering for async uffd-wp and write-protecting
-the unpopulated mapping. A read from the mapping then fails to complete.
-
-Let's fix it by checking pte_present() instead, allowing marker faults to
-populate the page cache while still detecting temporarily cleared
-mappings, including NUMA hinting PTEs, and by renaming the helper
-accordingly.
-
-This has low urgency, as it requires the unusual combination of
-MLOCK_ONFAULT and async uffd-wp.
-
-Link: https://lore.kernel.org/20261129-filemap_fixes-v1-0-1546675e3c97@kernel.org
-Link: https://patch.msgid.link/20261129-filemap_fixes-v1-1-1546675e3c97@kernel.org
-Fixes: 58f327f2ce80 ("filemap: avoid unnecessary major faults in filemap_fault()")
+[david@kernel.org: adjust comment and description]
+Link: https://patch.msgid.link/20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org
+Fixes: 3c20917120ce ("block/bdev: enable large folio support for large logical block sizes")
+Fixes: 58fd191f99f3 ("ext4: make data=journal support large block size")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Jan Kara <jack@suse.cz>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Jan Kara <jack@suse.cz>
 Cc: Ying Huang <huang.ying.caritas@gmail.com>
 Cc: Kefeng Wang <wangkefeng.wang@huawei.com>
 Cc: ZhangPeng <zhangpeng362@huawei.com>
@@ -124,72 +116,64 @@ Cc: Zhang Yi <yi.zhang@huawei.com>
 Cc: Baokun Li <libaokun1@huawei.com>
 Cc: Ojaswin Mujoo <ojaswin@linux.ibm.com>
 Cc: Theodore Ts'o <tytso@mit.edu>
-Cc: Chris Mason <mason@kernel.org>
 Cc: <stable@vger.kernel.org>
 
- mm/filemap.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ include/linux/pagemap.h |   11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
---- a/mm/filemap.c~mm-filemap-avoid-retrying-faults-on-uffd-wp-markers
-+++ a/mm/filemap.c
-@@ -3511,7 +3511,7 @@ static struct file *do_async_mmap_readah
- 	return fpin;
+--- a/include/linux/pagemap.h~mm-filemap-update-the-folio-order-range-atomically
++++ a/include/linux/pagemap.h
+@@ -411,8 +411,8 @@ static inline size_t mapping_max_folio_s
+  * something the core cannot know).
+  * Do not tune it based on, eg, i_size.
+  *
+- * Context: This should not be called while the inode is active as it
+- * is non-atomic.
++ * Context: Safe to be called while the inode is active. However, the page
++ * cache must be empty and must be kept empty while setting the order range.
+  */
+ static inline void mapping_set_folio_order_range(struct address_space *mapping,
+ 						 unsigned int min,
+@@ -430,8 +430,8 @@ static inline void mapping_set_folio_ord
+ 	if (max < min)
+ 		max = min;
+ 
+-	mapping->flags = (mapping->flags & ~AS_FOLIO_ORDER_MASK) |
+-		(min << AS_FOLIO_ORDER_MIN) | (max << AS_FOLIO_ORDER_MAX);
++	set_mask_bits(&mapping->flags, AS_FOLIO_ORDER_MASK,
++		      (min << AS_FOLIO_ORDER_MIN) | (max << AS_FOLIO_ORDER_MAX));
  }
  
--static vm_fault_t filemap_fault_recheck_pte_none(struct vm_fault *vmf)
-+static vm_fault_t filemap_fault_recheck_pte_present(struct vm_fault *vmf)
+ static inline void mapping_set_folio_min_order(struct address_space *mapping,
+@@ -448,8 +448,7 @@ static inline void mapping_set_folio_min
+  * indicate that the VFS can use large folios to cache the contents of
+  * the file.
+  *
+- * Context: This should not be called while the inode is active as it
+- * is non-atomic.
++ * Context: See mapping_set_folio_order_range().
+  */
+ static inline void mapping_set_large_folios(struct address_space *mapping)
  {
- 	struct vm_area_struct *vma = vmf->vma;
- 	vm_fault_t ret = 0;
-@@ -3542,11 +3542,11 @@ static vm_fault_t filemap_fault_recheck_
- 	if (unlikely(!ptep))
- 		return VM_FAULT_NOPAGE;
- 
--	if (unlikely(!pte_none(ptep_get_lockless(ptep)))) {
-+	if (unlikely(pte_present(ptep_get_lockless(ptep)))) {
- 		ret = VM_FAULT_NOPAGE;
- 	} else {
- 		spin_lock(vmf->ptl);
--		if (unlikely(!pte_none(ptep_get(ptep))))
-+		if (unlikely(pte_present(ptep_get(ptep))))
- 			ret = VM_FAULT_NOPAGE;
- 		spin_unlock(vmf->ptl);
- 	}
-@@ -3611,7 +3611,7 @@ vm_fault_t filemap_fault(struct vm_fault
- 			mapping_locked = true;
- 		}
- 	} else {
--		ret = filemap_fault_recheck_pte_none(vmf);
-+		ret = filemap_fault_recheck_pte_present(vmf);
- 		if (unlikely(ret))
- 			return ret;
- 
 _
 
-Patches currently in -mm which might be from david@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
-mm-hugetlb-restore-the-reservation-when-racing-with-another-reservation.patch
-mm-hugetlb-return-the-reservation-to-the-subpool-on-error.patch
-mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
-mm-hugetlb-keep-hpage_resv_unmapped-when-forking.patch
-mm-hugetlb-always-mark-new-page-cache-folios-migratable.patch
-mm-memfd-mark-new-hugetlb-folios-migratable.patch
-mm-hugetlb-free-surplus-folios-of-other-nodes-on-free.patch
-mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
-fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
-hugetlbfs-fix-integer-overflow-when-punching-holes.patch
-hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
-hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
-hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
-mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
-hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
-mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
-mm-hugetlb-only-check-pmd-table-sharing-for-pmd-sized-folios.patch
-mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
-mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
-mm-hugetlb-dont-unshare-pmds-without-pmd-table-sharing.patch
-mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
-mm-hugetlb-stop-accounting-hugetlbpages-once-pmd-tables-were-shared.patch
-mm-hugetlb_cgroup-charge-faults-to-mm-owner.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+mm-make-mm_count-an-atomic_long_t.patch
 
