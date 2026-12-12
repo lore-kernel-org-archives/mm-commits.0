@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065172;
-	b=CvdShZMd070eMkvv5htu7R0xjrK07HgmvZDX+mYmL7zCZJSmebORym8vupkYfLxAFY8q
-	 WCuZ8lSsmalyf/mqhiyhj4kM3DpZXc+5hSgjCbEiUbHpW+IwlSOIloM/nGEnawDVblLPl
-	 8Ood6eX0ffjcyxt1OsI6dAdEA+rGL+q3roewRH4hlKsWP/PRtlH7Ll3kGyLFICTX0FXmU
-	 46sHOfXUBY3X8wzQACtnWwKd1TBbY+0/ia31OAkAMQVtSKU08Z1zdR9scjevkGy9GGoUb
-	 3AbNjM+ToKkjy5Sk5AQHqdcrWawStS+6Ykra153b3aS5Yf2eOmotFCM5cPi84DW+09w==
+	t=1797065500;
+	b=QDxgIOKAWsgpWcxV9rAmUoXiDZ4kA47p0ttRfRVX94Pf4iEkOcd4pMdpw+GBQ2Nx4KzD
+	 0Eh3E3yWrYmxz4w5oIpIjFISBmN++KKbax28Gamtbpy8tb5KA2zC6mo7++CW7VhImiImd
+	 EZcSybYQ594fKybOTOpHVFkIpMnqyVUrQ4YoQX6A2VFiusNOrExhabiugmORNTCTJkYAa
+	 os/tRtrR5WShBuRI4cV+yoTTm/qhEtMnyYYl/PH6dHKkdBhBK/Fa2wVgTr5XkAz+hPIly
+	 j+9Qw1RjLApylAgBTO6micjBMdbLgvyDVk+q7hhSjuTUL9xFTT2RA5Xlb6hDUj71xhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065172;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065500;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ehSm+Iev+0fo+PfFldM0GI2hEdjCUiJ4PmysnQ8eZMo=;
-	b=NuEKjgP/Sz7UHtKxW8JYPD0Oj1fFtQiD/Zi7/KUuGlDkDDYt6ptHjU+xOT+JeusjaMCn
-	 Wh5S+PG0NyamQIda0wupvEu/hypIhRbOvEIeHvUxuJ3mpY+Zw0YFKJMlF437Q8FL+mMEz
-	 n19HY5jucsfOnZ4fOTb/WRwHdkuOcCSGOlCQWKknIE2jvBcq4Jk9FAcK86N+o4fI+OUVt
-	 CIHIN0OVK64mblSNBc2MTRxTRRBn6p2ZaQoW6e5/HIEwaNt5Jo/K/LVTAIeS4cxDWXHYY
-	 NwqvkI9Rt1CrYCjvvSZ810vb9bRY9GDt15MD/aONgL4ct01XvSQA/9OfiV1aWyx1knQ==
+	bh=g5XiSMX2xxSps+DznMkr3Z3tDb4oXnni2Ji862f1m0U=;
+	b=T+2Zgog4xai7mZo9f6jtUIL6VJeqVUJhgOrgaV8pyHMn7pj1D05fEt9Q6Cq6S+uxk3S3
+	 h16nXL47dodMhkNku63vzG/GMjgviD0A3zWZ19+YrCRIDEVmwGDquy/d4NRAv8MYqvwAv
+	 g/BaRLQiwoTbeiyOk/QKW4P2M6XtZc2PqAlRR8AqcIoOfFEJRSk5CVKGuOvEcpsMFObxS
+	 i3krHbjNY87Actf+sSM9kU+NfiFOfKuCMKqeZme1ZZj6fPslg1PQRl+tvZj8wM/3eThlj
+	 SfVm5YvHOqLTMxesQTm1ltracyHvQOz6dEHc6EIN4yFCpjPCQ8H/rO40rEHr1EKcBiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=u+M6K4dB;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FRcraawV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E0E606A32E
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:46:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609DE606A32E
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:51:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=u+M6K4dB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30DA71F00936;
-	Sat, 12 Dec 2026 08:46:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FRcraawV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3001F01565;
+	Sat, 12 Dec 2026 08:51:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065172;
-	bh=ehSm+Iev+0fo+PfFldM0GI2hEdjCUiJ4PmysnQ8eZMo=;
+	d=linux-foundation.org; s=korg; t=1797065500;
+	bh=g5XiSMX2xxSps+DznMkr3Z3tDb4oXnni2Ji862f1m0U=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=u+M6K4dBiQgNLwQe7mK0i9pvVG8jdpqQRgW8hxHRiwJTp3+2tXYqRA25rCRsXG7Xj
-	 y874j9bYKgxic6a7k+NsaiDUZ/fFmQodgcQytaixxkWynULWO2gyKu5SQFNY46iOnN
-	 hev9gOJjb84RW1+po64bOtEkfV1OHJEwxnSnGHJE=
-Date: Sat, 12 Dec 2026 00:46:11 -0800
-To: mm-commits@vger.kernel.org,surenb@google.com,peterx@redhat.com,
-	david@kernel.org,rppt@kernel.org,akpm@linux-foundation.org
+	b=FRcraawVCDJIDyKE/L8/IOQ1/f3dm+6+AN5sPmaCoDebleGGWv+Of8VqKvmnUtXxM
+	 8Su8RHJZCmasW4//WsAGnfbhNvROvxo5A+NwhT/S4n79tRROyhpvsvrn3I109TBrJU
+	 DFY4YZ9GCU1vS9uw2M8JWCk2dUpdXYfVXcsakBPw=
+Date: Sat, 12 Dec 2026 00:51:39 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,willy@infradead.org,
+	vbabka@kernel.org,surenb@google.com,rppt@kernel.org,mhocko@suse.com,
+	ljs@kernel.org,liam@infradead.org,hannes@cmpxchg.org,david@kernel.org,
+	brendan.jackman@linux.dev,evanfengff@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <w70kCZ1GO7HQGFn@kernel.org>
-References: <w70kCZ1GO7HQGFn@kernel.org>
-Subject: [folded-merged] selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2.patch removed from -mm tree
-Message-Id: <20261212084612.30DA71F00936@smtp.kernel.org>
+In-Reply-To: <20261117214947.13471-1-evanfengff@gmail.com>
+References: <20261117214947.13471-1-evanfengff@gmail.com>
+Subject: [merged mm-stable] tools-mm-page_owner_sort-fix-slab-allocator-labelling.patch removed from -mm tree
+Message-Id: <20261212085140.0E3001F01565@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,91 +57,62 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2
+     Subject: tools/mm/page_owner_sort: fix slab allocator labelling
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2.patch
+     tools-mm-page_owner_sort-fix-slab-allocator-labelling.patch
 
-This patch was dropped because it was folded into selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
+This patch was dropped because it was merged into the mm-stable branch
+of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Mike Rapoport <rppt@kernel.org>
-Subject: selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2
-Date: Tue, 8 Dec 2026 19:46:14 +0200
+From: Yifan Feng <evanfengff@gmail.com>
+Subject: tools/mm/page_owner_sort: fix slab allocator labelling
+Date: Tue, 17 Nov 2026 13:49:47 -0800
 
-fix leak after mmap failure
+page_owner_sort labels a page as allocated by slab when the page flags in
+the "PFN" line contain "slab".  Since commit 46df8e73a4a3 ("mm: free up
+PG_slab") slab is a page type and is not printed there any more, so slab
+pages are reported as allocated by OTHERS.
 
-Link: https://patch.msgid.link/w70kCZ1GO7HQGFn@kernel.org
-Signed-off-by: Mike Rapoport <rppt@kernel.org>
+Also look for the slab page allocation in the stack trace, as is done for
+vmalloc.  The frame is new_slab(), or allocate_slab() when new_slab() is
+inlined, as in the example in Documentation/mm/page_owner.rst.  Slab pages
+allocated before page_owner is initialised have no stack trace and are
+still not labelled.
+
+Link: https://patch.msgid.link/20261117214947.13471-1-evanfengff@gmail.com
+Fixes: 46df8e73a4a3 ("mm: free up PG_slab")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Brendan Jackman <brendan.jackman@linux.dev>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 
- tools/testing/selftests/mm/uffd-common.c |   20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+ tools/mm/page_owner_sort.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/tools/testing/selftests/mm/uffd-common.c~selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails-fix-2
-+++ a/tools/testing/selftests/mm/uffd-common.c
-@@ -90,21 +90,24 @@ static int hugetlb_allocate_area(uffd_gl
- 	void *area_alias = NULL;
- 	char **alloc_area_alias;
- 	int mem_fd = uffd_mem_fd_create(size * 2, true);
-+	int ret;
+--- a/tools/mm/page_owner_sort.c~tools-mm-page_owner_sort-fix-slab-allocator-labelling
++++ a/tools/mm/page_owner_sort.c
+@@ -489,7 +489,8 @@ static int get_allocator(const char *buf
  
- 	*alloc_area = mmap(NULL, size, PROT_READ | PROT_WRITE,
- 			   (gopts->map_shared ? MAP_SHARED : MAP_PRIVATE) |
- 			   (is_src ? 0 : MAP_NORESERVE),
- 			   mem_fd, offset);
- 	if (*alloc_area == MAP_FAILED) {
--		*alloc_area = NULL;
--		return -errno;
-+		ret = -errno;
-+		goto err_close;
- 	}
- 
- 	if (gopts->map_shared) {
- 		area_alias = mmap(NULL, size, PROT_READ | PROT_WRITE,
- 				  MAP_SHARED, mem_fd, offset);
--		if (area_alias == MAP_FAILED)
--			return -errno;
-+		if (area_alias == MAP_FAILED) {
-+			ret = -errno;
-+			goto err_unmap;
-+		}
- 	}
- 
- 	if (is_src) {
-@@ -117,6 +120,13 @@ static int hugetlb_allocate_area(uffd_gl
- 
- 	close(mem_fd);
- 	return 0;
-+
-+err_unmap:
-+	munmap(*alloc_area, size);
-+err_close:
-+	*alloc_area = NULL;
-+	close(mem_fd);
-+	return ret;
- }
- 
- static void hugetlb_alias_mapping(uffd_global_test_opts_t *gopts, __u64 *start,
-@@ -341,7 +351,7 @@ int uffd_test_ctx_init(uffd_global_test_
- 	if (ret) {
- 		if (errmsg)
- 			*errmsg = "memory allocation failed";
--		return ret;
-+		goto err_unmap_src;
- 	}
- 
- 	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
+ 	if (strstr(migrate_info, "CMA"))
+ 		allocator |= ALLOCATOR_CMA;
+-	if (strstr(migrate_info, "slab"))
++	if (strstr(migrate_info, "slab") || strstr(buf, "new_slab") ||
++	    strstr(buf, "allocate_slab"))
+ 		allocator |= ALLOCATOR_SLAB;
+ 	tmp = strstr(buf, "__vmalloc_node_range");
+ 	if (tmp) {
 _
 
-Patches currently in -mm which might be from rppt@kernel.org are
+Patches currently in -mm which might be from evanfengff@gmail.com are
 
-mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch
-mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch
-userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch
-userfaultfd-mark-zero-pages-moved-by-uffdio_move-soft-dirty.patch
-userfaultfd-mark-thps-moved-by-uffdio_move-soft-dirty.patch
-selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
 
