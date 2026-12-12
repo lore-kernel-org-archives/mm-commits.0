@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065510;
-	b=ohcPDzpw7DmoL2w12T9kI7VOfJyj2ADMp/QpRv28z3AdpBPiCghuTo+kTRCsY4ZuhreR
-	 9Cr2sQh38zu/zhr66pfvkoOOs1cVJvqBHFgJA7vkex6UOJIKGBh++H67PG5icuZOhQNzq
-	 lQ2MVPjTwjzHZy14J30EPZJsxIJoj4dfgO7y9tkDs5yqEwyxmx/zohjlQsoB/GdxzOShI
-	 ZpltU/fyfZaxN4SGIR8uf1raMvMXKTq7Ed/4HiT36jttfKlECtYNUxptVV+F3JvEW+qMD
-	 hleLHeDfixQP92SO11XdVxatK3w62NPn4stuv4uvwP5VamTQM9hfzK4n9iiIiglmRjw==
+	t=1797065512;
+	b=mVi3yNp1sIaZvGEMvxuKzgVqO5rKj5gurDWXdvfdouaectZKUQra8altY/KgsWofcX6g
+	 Xd4iYL+AttWxHufbvtYrpZjdq9/pqCVz30HyMRe96DC/gSPbg6fLd+XqGbK8Wuv+tLRH9
+	 bERVsarEAs1V1QXKSTzH35HF+uP+9G/3siWxCbokeqR/DVJbK9Jq3APjhRrq+HebW1QwH
+	 gHIHEYp8Vo9Lb64kxKp7wxl2addBSYaOl+vHvzpCnJ0iOUFLSPxGj9YTgqotigbbF4UX4
+	 XFYqsFn+bPuFcrecPfGwwU8DWWQ+lmjGlc3dEqbmveiiiMnodJk89q/AF3tEVuOHp9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065512;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ReDknfRE6B38+q1HhN0602cy767LBqWi8AtOoiuefvo=;
-	b=r+5pM4pPZHSalVRKsAy6k65OKC9sv3P20lmAnqTNnJJhjJiYuY8GZVTzqhu47Utnocld
-	 uf1QM8gf7fLoYWQxYvxzq9z+I707DeDelU1Pe/C9LLMzToGcs4yP15PVRWWd90ZOxTcDw
-	 /vTxFdpA0D/O9BuuZe4LZes31tbZFD9MnOz39KwV0DrcQ1VWkBrao9UN4rCb+xTDFMa7R
-	 2qGae1O3/iMmA9FrvryUr12c2ITx0McSTyaLRMrUXLIE7NR6uGGRmb0o8V2zUK6Z8VTyb
-	 aWyHxxKMvm3SRdFWcXuegENXiQvJPh/j5hTYhFfRhKTFhjcZbXKc79Ye7B0bEhdHlOQ==
+	bh=UHZuQfs5EngN50uA5wbpeLSE95VzTNx/haI8qnjoGgU=;
+	b=uKyCyKid8IZ/pJzkfM4TZgdCrJvcIN+IGMWS5JcAeVCSrVmjYPEjHPNHqkb7UBF4hGbQ
+	 r/HQkCwTexQtOynosv4P+0F/ZZgbZtUvj4FE/JL0zjkwSE8QtcNejFTVr7P8Jm2exMPqv
+	 q/9+twjatbdkMIav2ka3yU/tCzLcjM2L5J0EKj6Tguh7GdL8hXPB9fgNu9B110r6jCem/
+	 kTaZScNFuMtNGaCJ6OSOoH4L3IpwA72EKH0v2brUXXuw75m+aTOxaH/EeruIxaaRH37QN
+	 J7TnLZfHUtT72HvUC0LSq8h6/Nql7MrHdLumxlyHkM0Lc0ZWzcJEH7wsMwoaBMlRdnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="F+8PyU/y";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Z1Nqgrmu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC36C606A331
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:51:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2994A606A329
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=F+8PyU/y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 644A51F00936;
-	Sat, 12 Dec 2026 08:51:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Z1Nqgrmu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A92901F00936;
+	Sat, 12 Dec 2026 08:51:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065510;
-	bh=ReDknfRE6B38+q1HhN0602cy767LBqWi8AtOoiuefvo=;
+	d=linux-foundation.org; s=korg; t=1797065511;
+	bh=UHZuQfs5EngN50uA5wbpeLSE95VzTNx/haI8qnjoGgU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=F+8PyU/yV9bxmKwVjR+x6FQ/Ho0creiobsKDpH5MkQ/DuFE3VyiTQYLCe280YNHZV
-	 Sb1UBM2KIAKHh50S46eXZU+1jPZS96fZK/CAC0yWh4RVWpFrectex3NfEq4tYdedHJ
-	 aEIckG1P8Emg2PivFAmAHyBsTc1DwN8YvqgDI2N4=
-Date: Sat, 12 Dec 2026 00:51:49 -0800
-To: mm-commits@vger.kernel.org,lienze@kylinos.cn,jm5905938@gmail.com,
-	enze.li@linux.dev,davidgow@davidgow.net,david@davidgow.net,
-	brendan.higgins@linux.dev,sj@kernel.org,akpm@linux-foundation.org
+	b=Z1Nqgrmugn4vbuEP7VSKzUZ4HrENtPNy7ljK0i0YCrYggoCHZN/9T4UblugMKivhi
+	 MWx/q5+NcA5TS8c6fHTXV8kR2LPltDRX3k3K7cwvAFojClclJvipD8yjsaUbyYCG6x
+	 HuRj9Nmqj8ByP8pXVQqx7NqSORnbT04Qth4JDQ/0=
+Date: Sat, 12 Dec 2026 00:51:51 -0800
+To: mm-commits@vger.kernel.org,lienze@kylinos.cn,sj@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129190821.91390-3-sj@kernel.org>
-References: <20261129190821.91390-3-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch removed from -mm tree
-Message-Id: <20261212085150.644A51F00936@smtp.kernel.org>
+In-Reply-To: <20261129191416.92575-2-sj@kernel.org>
+References: <20261129191416.92575-2-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch removed from -mm tree
+Message-Id: <20261212085151.A92901F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,78 +55,77 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/Kconfig: clarify kunit scope of kunit configs
+     Subject: mm/damon/vaddr: advance migration attempt in folio level for filter out
 has been removed from the -mm tree.  Its filename was
-     mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
+     mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: SJ Park <sj@kernel.org>
-Subject: mm/damon/Kconfig: clarify kunit scope of kunit configs
-Date: Sun, 29 Nov 2026 11:08:16 -0800
+Subject: mm/damon/vaddr: advance migration attempt in folio level for filter out
+Date: Sun, 29 Nov 2026 11:14:09 -0800
 
-The prompts for DAMON kunit configs are not clearly saying it is for
-kunit tests.  DAMON_KUNIT_TEST is only for the core layer, but the help
-message is not clarifying that.  Clarify those.
+Patch series "mm/damon: various improvements/cleanups for code, tests and
+comments".
 
-Link: https://patch.msgid.link/20261129190821.91390-3-sj@kernel.org
+Refactor code, optimize code speed, add missing feature supports, and
+update comments on various areas of DAMON.
+
+Optimize the efficiency of vaddr damos_migrate action under filter
+failures with patch 1.  Use damos->last_applied on damos_migrate action
+in vaddr and support sz_filter_passed for damos_migrate action in vaddr,
+respectively with patch 2 and 3.  Drop a redundant and racy quota goal
+target value validation in sysfs, in favor of that in the core layer,
+with patch 4.  Drop unused variables and imports from selftests with
+patch 5 and 6.  Update source file intro comments to call DAMON just
+DAMON, via patch 7.
+
+Issues for patches 1 and 3 were found by Sashiko.  Those are
+mild inefficiency and unsupported features, though.  Hence not Cc-ing
+stable.
+
+
+This patch (of 7):
+
+damos_va_migrate_pmd_entry() finds folios to migrate under the given
+pmd, using a loop for the pmd address range.  The loop advances in page
+size if a given folio is excluded by DAMOS ops filters.  DAMOS ops
+filters work in folio granularity.  Hence it is more efficient and makes
+sense to advance in the folio size.
+
+Advance the loop in folio size for the ops filter out decision.  For
+that, do the folio size based loop advancement offset update before
+applying DAMOS ops filters.
+
+Link: https://lore.kernel.org/20261129191416.92575-1-sj@kernel.org
+Link: https://patch.msgid.link/20261129191416.92575-2-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: David Gow <david@davidgow.net>
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Closes: https://sashiko.dev/#/bug/linux-67c34df7-6dfb-4e18-9ce0-0d26915e5785
 Reviewed-by: Enze Li <lienze@kylinos.cn>
-Cc: Brendan Higgins <brendan.higgins@linux.dev>
-Cc: David Gow <davidgow@davidgow.net>
-Cc: Enze Li <enze.li@linux.dev>
 
- mm/damon/Kconfig |   10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ mm/damon/vaddr.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/mm/damon/Kconfig~mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs
-+++ a/mm/damon/Kconfig
-@@ -23,11 +23,11 @@ config DAMON_DEBUG_SANITY
- 	  If unsure, say N.
- 
- config DAMON_KUNIT_TEST
--	bool "Test for damon" if !KUNIT_ALL_TESTS
-+	bool "KUnit tests for DAMON core" if !KUNIT_ALL_TESTS
- 	depends on DAMON && KUNIT=y
- 	default KUNIT_ALL_TESTS
- 	help
--	  This builds the DAMON Kunit test suite.
-+	  This builds the DAMON Kunit test suite for DAMON core.
- 
- 	  For more information on KUnit and unit tests in general, please refer
- 	  to the KUnit documentation.
-@@ -53,7 +53,7 @@ config DAMON_PADDR
- 	  physical address space.
- 
- config DAMON_VADDR_KUNIT_TEST
--	bool "Test for DAMON operations" if !KUNIT_ALL_TESTS
-+	bool "KUnit tests for DAMON virtual address operations" if !KUNIT_ALL_TESTS
- 	depends on DAMON_VADDR && KUNIT=y
- 	default KUNIT_ALL_TESTS
- 	help
-@@ -65,7 +65,7 @@ config DAMON_VADDR_KUNIT_TEST
- 	  If unsure, say N.
- 
- config DAMON_PADDR_KUNIT_TEST
--	bool "Tets for DAMON physical address operations" if !KUNIT_ALL_TESTS
-+	bool "KUnit tests for DAMON physical address operations" if !KUNIT_ALL_TESTS
- 	depends on DAMON_PADDR && KUNIT=y
- 	default KUNIT_ALL_TESTS
- 	help
-@@ -85,7 +85,7 @@ config DAMON_SYSFS
- 	  the interface for data access/attribute monitoring and operations.
- 
- config DAMON_SYSFS_KUNIT_TEST
--	bool "Test for damon sysfs interface" if !KUNIT_ALL_TESTS
-+	bool "KUnit tests for DAMON sysfs interface" if !KUNIT_ALL_TESTS
- 	depends on DAMON_SYSFS && KUNIT=y
- 	default KUNIT_ALL_TESTS
- 	help
+--- a/mm/damon/vaddr.c~mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out
++++ a/mm/damon/vaddr.c
+@@ -883,12 +883,12 @@ huge_out:
+ 		folio = vm_normal_folio(walk->vma, addr, ptent);
+ 		if (!folio)
+ 			continue;
++		page_idx = folio_page_idx(folio, pte_page(ptent));
++		nr = folio_nr_pages(folio) - page_idx;
+ 		if (damos_va_filter_out(s, folio, walk->vma, addr, pte, NULL))
+ 			continue;
+ 		damos_va_migrate_dests_add(folio, walk->vma, addr, s,
+ 				migration_lists);
+-		page_idx = folio_page_idx(folio, pte_page(ptent));
+-		nr = folio_nr_pages(folio) - page_idx;
+ 	}
+ 	pte_unmap_unlock(start_pte, ptl);
+ 	return 0;
 _
 
 Patches currently in -mm which might be from sj@kernel.org are
