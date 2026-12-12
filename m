@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065552;
-	b=nLP8+V/InuFvBIA8ONx6rw1Byt45j06nTPT+QRDUih1D0UuptGWU37gOgfaU1GLmo/xh
-	 ePUnnJYZa9uU8PbDb4mhGsRTZGsMMWJ22V+vn7Dcr+VyPiBKBgRiT10KUP4Q77V1YpD5H
-	 e8dZ+U65cUkylPcOu4M0mRXq4dWKqadAGs5hM3CE2SKCmNgcaKEWZp5sz4vkle6j5Bz8z
-	 qB1rdg1PpYzxIKc3kV4skdWSQav3sRHUxR5DqgCiHfT7wvTBAVjb60edCouyUan9kQM+p
-	 ppvH2K8O6DcelrT55wPrtqYm1v/+zIPIVUNugL93mFaOO6QIl/CsN8IIen0blehoePw==
+	t=1797065553;
+	b=bvL2x5QIlApzEpxrK3mMD0olbxtDtJpxC/xmd5m5ZgDHNj31QYW6s2eNy4SGmLelPSD8
+	 00vpZ3WgnjQ1BKcbaZbqKysFY8FXT45QujcZxFlfLKjHFpMu88EvM+Pu2KLTee8mr8RkG
+	 osfghcFJYIpo4NE2b9aUQ6OOCH8t/Li4MqA0hG4Y8ib3TVZv5Wmu+8IiI5c1+QEM1L69R
+	 EUPCsoLdpRuiEPOThGWSsOBVOQgM8BluwI7jOrA1Srz1YS92m9jYVfZiI5Tz3SJmpRQlu
+	 wGN6nInN2dL7p3QJ6xNoRIefpl2izruGYLIZGhKtV8Lsk3TfWJYtY91MiPQSomrjFlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065553;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=W3mBsOh0vfDsMBwRl8a5OliO+xOduSjlsLtdiorToy0=;
-	b=txzRjOKjNDHV630YA44X6n0IMzJiloitzfP8g3XK3/9RmceTXbvkhRyqMDptAXXOILLr
-	 r84C3TMAgYnWgoKZYcQujB2c9AfQuPFu2bJu+IRSe4ZxJCu6MyLlFKQ4QrZ7lFnSgvoZj
-	 l+lCy0SNwMYFNtDvMi8HGYaaHDpWI4au+rRFRvyTYOdOyWq+IYj/G4tFD6rRNh3MTwxoK
-	 abtTenuOxI329hl7XAKAnqcZeUgJgQp6dhhGNlu05VeAsqp9SJ3faSArN5Sc8Jg9Ai77D
-	 8keB5weJLS6fLZtN/SCoVa9WzNKXdC+e2PnHbZm0WW4iswBIAqem/TXYWNSQRd+UYUw==
+	bh=xaryKhF6dc4oT3EHqaOOzUtLSpMhn5LDUubMISuhkoY=;
+	b=UwZURtpbwyDuv/4j2s3mmSU7riFFUMsWFpTRA6x/5DcIkZMoTHA6EqdbLqFh4UddzgWe
+	 QT+y7fJ4MTfeeiydA7r1xFrVS5X9SHP+k+xYpw88nkxGqMQCoFbHWnofIJVjK7NjUL089
+	 2M6WqPdI29uTssJePsJ/BSkmzBp2QvwU3NXBSPhdf6deeRoB7i/BBwygxXhdfcdjQoAh1
+	 JpEUX9UJhWcRO+6mxQUUUVHbLMAaEmEojD2TDOxLVP9+YqY8rs7AH0D5epUc7RAs+FGif
+	 aerai+nGswruXTLI+yEapWyn5HM5Lofx76bImne5AgIJ4LzziWmka4VuilPmOFL6rmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fItaOdRx;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sjY1kwPl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20E6606A31A;
-	Sat, 12 Dec 2026 08:52:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E8CB606A31A
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fItaOdRx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA52A1F01562;
-	Sat, 12 Dec 2026 08:52:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sjY1kwPl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147F41F00936;
+	Sat, 12 Dec 2026 08:52:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065551;
-	bh=W3mBsOh0vfDsMBwRl8a5OliO+xOduSjlsLtdiorToy0=;
+	d=linux-foundation.org; s=korg; t=1797065553;
+	bh=xaryKhF6dc4oT3EHqaOOzUtLSpMhn5LDUubMISuhkoY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=fItaOdRxkiJOstPLF460UNJmL72z8PD9w+Kk8onLLQ6GvWE2a+GZnaAPcMdJuK/Ah
-	 BuD44ULji4p4yhzlfXXwbhYgGrmbAo824h/xIvRZhwGYOuguqEo+MQSlzGSzhPSsQa
-	 ywwP11N7jrGBfelqcaSwXPiVnjl2XVzuHUlmd0qA=
-Date: Sat, 12 Dec 2026 00:52:31 -0800
+	b=sjY1kwPlyg3NApw8Septw3yk48Jh8ufIOlae89YGfeOejdFoMQil3mCZjKw139v16
+	 8RdZyVwDEOOrZJMdA0hiPYi+PU1X/DSS8G+R3Qd/eveBAYSQRMvZlUtkMfErdNGs3y
+	 iO7S4jm6llItAW1Bd+Z+687Gn/Y299qGbQGlbpKg=
+Date: Sat, 12 Dec 2026 00:52:32 -0800
 To: mm-commits@vger.kernel.org,vbabka@kernel.org,usama.anjum@arm.com,
-	surenb@google.com,stable@vger.kernel.org,skhan@linuxfoundation.org,
-	sfr@canb.auug.org.au,rppt@kernel.org,rientjes@google.com,riel@redhat.com,
-	rdunlap@infradead.org,pfalcato@suse.de,mirq-linux@rere.qmqm.pl,
-	mhocko@suse.com,mason@kernel.org,liam@infradead.org,jannh@google.com,
-	jaharkes@cs.cmu.edu,hughd@google.com,hannes@cmpxchg.org,david@readahead.eu,
-	david@kernel.org,corbet@lwn.net,avagin@gmail.com,arnd@arndb.de,
-	alexs@kernel.org,akpm@linux-foundation.org,ljs@kernel.org
+	surenb@google.com,skhan@linuxfoundation.org,sfr@canb.auug.org.au,
+	rppt@kernel.org,rientjes@google.com,riel@redhat.com,rdunlap@infradead.org,
+	pfalcato@suse.de,mirq-linux@rere.qmqm.pl,mhocko@suse.com,ljs@kernel.org,
+	liam@infradead.org,jannh@google.com,jaharkes@cs.cmu.edu,hughd@google.com,
+	hannes@cmpxchg.org,david@readahead.eu,david@kernel.org,corbet@lwn.net,
+	avagin@gmail.com,arnd@arndb.de,alexs@kernel.org,mason@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
-References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
-Subject: [merged mm-stable] coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch removed from -mm tree
-Message-Id: <20261212085231.AA52A1F01562@smtp.kernel.org>
+In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org>
+References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org>
+Subject: [merged mm-stable] mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch removed from -mm tree
+Message-Id: <20261212085233.147F41F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,107 +61,56 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: coda: never point a file's f_mapping at a container's mapping
+     Subject: mm/madvise: don't declare OOM for MADV_WILLNEED swapin
 has been removed from the -mm tree.  Its filename was
-     coda-never-point-a-files-f_mapping-at-a-containers-mapping.patch
+     mm-madvise-dont-declare-oom-for-madv_willneed-swapin.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: coda: never point a file's f_mapping at a container's mapping
-Date: Fri, 27 Nov 2026 19:45:40 +0000
+From: Chris Mason <mason@kernel.org>
+Subject: mm/madvise: don't declare OOM for MADV_WILLNEED swapin
+Date: Fri, 27 Nov 2026 19:45:41 +0000
 
-Patch series "mm: AI-generated fixes for coda, madvise, mprotect and
-PAGEMAP_SCAN".
+MADV_WILLNEED on memory in swap can OOM kill a task when the memcg that
+the swap entries are charged to is at its limit.
 
-The usual stuff - glorious gifts of AI goodness transmuted into a smoother
-form by yours truly.
+The hint is only a prefetch, so it has to give up on a page when memory
+is short. But swapin_walk_pmd_entry() and shmem_swapin_range() call
+read_swap_cache_async() with GFP_HIGHUSER_MOVABLE and with the gfp mask
+of the mapping, so the allocation and the memcg charge can both go as
+far as the OOM killer.
 
+The charge goes to the memcg of the swap entry, which need not be the
+caller's.
 
-This patch (of 4):
+The fix used here is to allocate with the gfp mask of readahead, and to
+flush the block plug when a page fails. madvise_do_behavior() plugs the
+whole walk, so the swap writes of reclaim can sit in that plug. Their
+folios stay under writeback, and with no retries the rest of the range
+can fail as well.
 
-Coda file systems stack differently from other stacked file systems.
+The hint can now skip pages when memory is short, whether in a memcg at
+its limit or on the system as a whole, since neither the allocation nor
+the memcg charge is retried any longer.
 
-On mmap(), coda_file_mmap() switches both the Coda inode's i_mapping and
-the Coda file's f_mapping for the mapping of the container file. This
-causes two problems.
+This applies in particular where reclaim has to write to swap to make
+room. Skipped pages stay in swap until a fault reads them.
 
-Firstly, the container file may not remain pinned, at which point this may
-result in a dangling reference in coda_file->f_mapping, and so a
-use-after-free in mmap() or lseek().
-
-This can happen when you open the same inode across two files, mmap()'ing
-in one, which assigns the i_mapping, and open()'ing another, which assigns
-that i_mapping to the file's f_mapping, if the cache manager gave the two
-files different containers. Each file pins only its own container.
-
-Consider (A, B = separate open files of the same inode):
-
-    A, with container C1            B, with container C2
-    ====================            ====================
-    mmap()
-      coda_file_mmap()
-        i_mapping = C1's mapping
-                                    open()
-                                      do_dentry_open()
-                                        f_mapping = i_mapping
-                                        coda_open()
-                                          cfi_container = C2
-    munmap()
-    close()
-      coda_release()
-        i_mapping = &i_data
-        fput(C1), the last one
-                                    mmap()
-                                      mmap_region()
-                                        mapping_map_writable(f_mapping)
-
-Secondly, mmap_region() takes a temporary i_mmap_writable count on
-file->f_mapping ahead of the mmap hook, and drops it on file->f_mapping
-afterwards. As the hook changes f_mapping in between, the count is dropped
-on the container's mapping rather than on the mapping it was taken on:
-
-    i_mmap_writable of                          Coda  container
-    mmap_region()
-      mapping_map_writable(file->f_mapping)       1       0
-      __mmap_region()
-        coda_file_mmap()
-          coda_file->f_mapping = host_file->f_mapping
-          vma->vm_file = get_file(host_file)
-        vma_link_file()
-          mapping_allow_writable()                1       1
-      mapping_unmap_writable(file->f_mapping)     1       0
-    munmap()
-      mapping_unmap_writable()                    1      -1
-
-The container's count is negative after munmap(), so the next shared
-mapping of that Coda file, if it is open for writing, fails with -EPERM.
-
-Fix both issues by no longer updating coda_file->f_mapping in
-coda_file_mmap(), and by having coda_open() always assign the canonical
-mapping of the inode, as do_dentry_open() may have propagated an i_mapping
-which coda_file_mmap() redirected.
-
-Link: https://lore.kernel.org/20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org
-Link: https://patch.msgid.link/20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: 4bb5f5d9395b ("mm: allow drivers to prevent new writable mappings")
-Fixes: 5de195060b2e ("mm: resolve faulty mmap_region() error path behaviour")
+[ljs@kernel.org: commit message tweak]
+Link: https://patch.msgid.link/20261127-mlock-madvise-mprotect-ai-fixes-v1-2-e46b2b1eb435@kernel.org
+Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Acked-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-  Link: https://lore.kernel.org/aw2EjGyP_g-VGVGf@gremlin
+Reviewed-by: Pedro Falcato <pfalcato@suse.de> 
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 Cc: Jan Harkes <jaharkes@cs.cmu.edu>
 Cc: David Rheinsberg <david@readahead.eu>
 Cc: Hugh Dickins <hughd@google.com>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
-Cc: David Hildenbrand <david@kernel.org>
 Cc: Jann Horn <jannh@google.com>
 Cc: Alex Shi <alexs@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
@@ -178,58 +127,73 @@ Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Stephen Rothwell <sfr@canb.auug.org.au>
 Cc: Muhammad Usama Anjum <usama.anjum@arm.com>
 Cc: Andrei Vagin <avagin@gmail.com>
-Cc: <stable@vger.kernel.org> # 5.3.x
 
- fs/coda/file.c |   14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ mm/madvise.c |   19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
---- a/fs/coda/file.c~coda-never-point-a-files-f_mapping-at-a-containers-mapping
-+++ a/fs/coda/file.c
-@@ -182,7 +182,6 @@ coda_file_mmap(struct file *coda_file, s
+--- a/mm/madvise.c~mm-madvise-dont-declare-oom-for-madv_willneed-swapin
++++ a/mm/madvise.c
+@@ -196,6 +196,8 @@ static int madvise_update_vma(vm_flags_t
+ static int swapin_walk_pmd_entry(pmd_t *pmd, unsigned long start,
+ 		unsigned long end, struct mm_walk *walk)
+ {
++	/* Only a prefetch, as in readahead_gfp_mask() */
++	const gfp_t gfp = GFP_HIGHUSER_MOVABLE | __GFP_NORETRY | __GFP_NOWARN;
+ 	struct vm_area_struct *vma = walk->private;
+ 	struct swap_io_ctx ctx = {};
+ 	pte_t *ptep = NULL;
+@@ -221,10 +223,13 @@ static int swapin_walk_pmd_entry(pmd_t *
+ 		pte_unmap_unlock(ptep, ptl);
+ 		ptep = NULL;
  
- 	cii = ITOC(coda_inode);
- 	spin_lock(&cii->c_lock);
--	coda_file->f_mapping = host_file->f_mapping;
- 	if (coda_inode->i_mapping == &coda_inode->i_data)
- 		coda_inode->i_mapping = host_inode->i_mapping;
+-		folio = read_swap_cache_async(&ctx, entry, GFP_HIGHUSER_MOVABLE,
+-					vma, addr);
+-		if (folio)
++		folio = read_swap_cache_async(&ctx, entry, gfp, vma, addr);
++		if (folio) {
+ 			folio_put(folio);
++		} else {
++			/* Reclaim queues its swap writes in our plug */
++			blk_flush_plug(current->plug, false);
++		}
+ 	}
  
-@@ -248,6 +247,19 @@ int coda_open(struct inode *coda_inode,
+ 	if (ptep)
+@@ -267,9 +272,13 @@ static void shmem_swapin_range(struct vm
+ 		rcu_read_unlock();
  
- 	host_file->f_flags |= coda_file->f_flags & (O_APPEND | O_SYNC);
+ 		folio = read_swap_cache_async(&ctx, entry,
+-				mapping_gfp_mask(mapping), vma, addr);
+-		if (folio)
++				readahead_gfp_mask(mapping), vma, addr);
++		if (folio) {
+ 			folio_put(folio);
++		} else {
++			/* Reclaim queues its swap writes in our plug */
++			blk_flush_plug(current->plug, false);
++		}
  
-+	/*
-+	 * On mmap coda_inode->i_mapping is updated to point at the mapping of
-+	 * the mmap()'d file's container, and do_dentry_open() propagates that
-+	 * to coda_file->f_mapping.
-+	 *
-+	 * However coda_file's container may differ, in which case the lifetime
-+	 * of that mapping may not match that of coda_file.
-+	 *
-+	 * To avoid a dangling pointer, reassign the mapping to the canonical
-+	 * one.
-+	 */
-+	coda_file->f_mapping = &coda_inode->i_data;
-+
- 	cfi->cfi_magic = CODA_MAGIC;
- 	cfi->cfi_mapcount = 0;
- 	cfi->cfi_container = host_file;
+ 		rcu_read_lock();
+ 	}
 _
 
-Patches currently in -mm which might be from ljs@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-vma-fix-mk_vma_flags-failing-to-constant-fold.patch
-mm-vma-ensure-constant-folding-of-vma-flag-operations.patch
-mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch
-percpu-fix-contig-hints-that-are-too-low.patch
-percpu-search-the-whole-reserved-chunk.patch
-mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch
-mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch
-mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch
-fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch
-fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch
-uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
-perf-convert-vma-flag-tests-to-use-vma_flags_t.patch
-apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ima-convert-vma-flag-tests-to-use-vma_flags_t.patch
-ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+mm-make-mm_count-an-atomic_long_t.patch
 
