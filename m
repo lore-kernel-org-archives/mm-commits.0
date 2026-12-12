@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797063664;
-	b=VEx5d07TwMQm+1q2WQbF1hOnYz8hAHy1C1IQ9YAk5t/iWjHrj8HoKEzbloKgTsDxWxSn
-	 W+MAvH20zqYt74xk4VR0pELhFHrgALzKtn/fM3xrnm92K0XStJIS8QXAxdGDpVzvHciwQ
-	 Y7iIAXRGQJd3QNXThK2n7lVveHysuPN7cKwjvdUqnQocZChhY8lHZPnMjX2G93BmJeCQg
-	 xZlKbRCeBxI1Kw08GKqnDo4TuKFANKzY9+ikduOHEQg2wdxgStEuigTLKCJn1ztRbGfwm
-	 GT+Ihm2AKaFBMcDebUoftNycRbz8/pR3aJr0IkWuFXQI7XB5BkUQc4jJ1/D0ZWNCDYQ==
+	t=1797063712;
+	b=bE6jOTene5emgwTe9orDDDsOAncTBNuc85cobfIKQ2SUdtNPl7U5Fa0Q3olgeXQKYWkI
+	 P8KJtvJd6LPcuv0t1XCyJxOLfezywMMo5H8lqSnpJJo5iK5VtlcmkyzL5L38p0hvzZhC5
+	 56zpB8FJyqSluTygehGHsJCeh/IYySDsSQfQjmV19tBoNMmIWGFNzx1S69gyFUHUPYPyg
+	 5ScbrI5SPSeO1TlGS98k251GRiSeWEnvgn1kSiKD3wQxapU5X4SPChKeCQhpU3SrklC9d
+	 S77DyeECWxaf3CWMhyNriwT/UipScaoN1yLF1VmvYb3tbSxLgIBcOqf8Kce9sNSA3Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797063712;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=tOtcr5xOSeRe104YAOVDYgDGQ2foJOkV/2cK3VbuQI0=;
-	b=5gKWKt5Eczkr0o2BoYT509eix3r9lOXNPqjxsnxfPrc4FnpL6xO/bxxmmlZKOa4Gs+fE
-	 qomHW38SCldQ9u1My+V/Qhz26vjpIbokFt4SNrl1jRH85XkC656paq3/a1WFnYEI72fso
-	 d9gr4pSWG/AVllTIMzho/HUXvovMksX81sCcaDwHdcfwY/jjwr5xVhFOGN374kfKLydyj
-	 C/LDybpsaUllcG4O2d2yw64NXhe91j+VgpNAbS2pZPYMgw/dAYc1xyn7zkqaed8pOvXZu
-	 rh+4mSwDvXd3nQ6pmRhG2VN9UcTAk6WwvbcowiaHYDej1s/8mn3rH6yPOwxr65DPAFg==
+	bh=TnUPnK60jGErxex8ljKvRsrzMVWuFhExhU2nKGlD9Bg=;
+	b=nuLyMJo4X3SjkVntdo2yLhGP81BvaPCd1QvhMVOK1Rr6bVQdAKeOs4Roq68KJNQ1jlMd
+	 G7lAR1ptcN9PRIikvJ8ex/uiy/entr+cVy9Ul0gfCoUvCv1N3Pv96CkSMuNlR9VlABe9n
+	 Oj6k/ArzBez/wlbMo+AEVEpWgD639paYF3g9kbctQIPl66geajMuo1NrIEOqmG3P/C9kb
+	 7yCu+3pi1lMji/JoXLgyVqgp0FUh5nedp65kzaRf4e5fyvW13olKV/lP9ROq4yM2hS7Cb
+	 QUQ6mlwxWOCBZM1InVfp5XiQrpDhpzE+rGvKDk1S/wUUspiyQe02vJLjwdmVVlwFuVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=n42sgqrp;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EOL6ZdGY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE553606A31A
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5790D606A32F
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=n42sgqrp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A78E1F00936;
-	Sat, 12 Dec 2026 08:21:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EOL6ZdGY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F2B31F01565;
+	Sat, 12 Dec 2026 08:21:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797063663;
-	bh=tOtcr5xOSeRe104YAOVDYgDGQ2foJOkV/2cK3VbuQI0=;
+	d=linux-foundation.org; s=korg; t=1797063712;
+	bh=TnUPnK60jGErxex8ljKvRsrzMVWuFhExhU2nKGlD9Bg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=n42sgqrp09YMTpYSznjAFD0jJrx1WQqHX+cyYd1PF3uc1+YQJcSuV5tMnYDWAf5oF
-	 3qZu7fw/w5Lg1fehrRO1uGXGBNzwWz49kpBUypxXqiQzbmRvMEkuVZuSEW7yoWP752
-	 pO4HUcoos+2f0/brGdbIw6CkozA04klRRWOjNy8c=
-Date: Sat, 12 Dec 2026 00:21:02 -0800
+	b=EOL6ZdGYtE5sbnRLrm5kZTEJFLJPkAX2dUxiwWTGFYFTETidYYfChPT+Vya+5t31w
+	 oaYBkvXhtQosHIxwjGgHb8bFvWUkzHkjEF5Awr5kOX8uMtpUfINAzOTkz/IDmOovmr
+	 277NRHSBrKtU/LppdbzZhNf454CyJq6IZpvz8wSM=
+Date: Sat, 12 Dec 2026 00:21:51 -0800
 To: mm-commits@vger.kernel.org,simona.vetter@ffwll.ch,paulmck@kernel.org,
 	nilay@linux.ibm.com,elver@google.com,ecree.xilinx@gmail.com,
 	dhowells@redhat.com,corbet@lwn.net,andriy.shevchenko@linux.intel.com,
 	ajordanr@google.com,zhangcoder@yeah.net,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261212075956.12809-1-zhangcoder@yeah.net>
-References: <20261212075956.12809-1-zhangcoder@yeah.net>
-Subject: + list-make-list_count_nodes-take-a-const-head.patch added to mm-nonmm-unstable branch
-Message-Id: <20261212082103.4A78E1F00936@smtp.kernel.org>
+In-Reply-To: <20261212080030.13009-1-zhangcoder@yeah.net>
+References: <20261212080030.13009-1-zhangcoder@yeah.net>
+Subject: + list-document-hlist_move_list-behavior-for-non-empty-new.patch added to mm-nonmm-unstable branch
+Message-Id: <20261212082152.0F2B31F01565@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,12 +57,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: list: make list_count_nodes() take a const head
+     Subject: list: document hlist_move_list() behavior for non-empty new
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     list-make-list_count_nodes-take-a-const-head.patch
+     list-document-hlist_move_list-behavior-for-non-empty-new.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/list-make-list_count_nodes-take-a-const-head.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/list-document-hlist_move_list-behavior-for-non-empty-new.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -81,19 +81,20 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Ziran Zhang <zhangcoder@yeah.net>
-Subject: list: make list_count_nodes() take a const head
-Date: Sat, 12 Dec 2026 15:59:55 +0800
+Subject: list: document hlist_move_list() behavior for non-empty new
+Date: Sat, 12 Dec 2026 16:00:30 +0800
 
-list_count_nodes() never modifies the head it traverses, so make the head
-argument const.
+hlist_move_list() overwrites new->first without checking whether new
+already contains entries.  If new is not empty, its original entries are
+silently discarded.
 
-No functional change.
+Document this in the kernel-doc comment to warn callers.
 
-Link: https://patch.msgid.link/20261212075956.12809-1-zhangcoder@yeah.net
+Link: https://patch.msgid.link/20261212080030.13009-1-zhangcoder@yeah.net
 Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Cc: Paul E. McKenney <paulmck@kernel.org>
 Cc: David Howells <dhowells@redhat.com>
 Cc: Jonathan Corbet <corbet@lwn.net>
@@ -102,23 +103,25 @@ Cc: Marco Elver <elver@google.com>
 Cc: Edward Cree <ecree.xilinx@gmail.com>
 Cc: Simona Vetter <simona.vetter@ffwll.ch>
 
- include/linux/list.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/linux/list.h |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/include/linux/list.h~list-make-list_count_nodes-take-a-const-head
+--- a/include/linux/list.h~list-document-hlist_move_list-behavior-for-non-empty-new
 +++ a/include/linux/list.h
-@@ -810,7 +810,7 @@ static inline void list_splice_tail_init
-  * list_count_nodes - count nodes in the list
-  * @head:	the head for your list.
+@@ -1171,6 +1171,9 @@ hlist_is_singular_node(struct hlist_node
+  *
+  * Move a list from one list head to another. Fixup the pprev
+  * reference of the first entry if it exists.
++ *
++ * The caller must ensure @new is empty; otherwise entries already
++ * linked to @new become unreachable from that list head.
   */
--static inline size_t list_count_nodes(struct list_head *head)
-+static inline size_t list_count_nodes(const struct list_head *head)
- {
- 	struct list_head *pos;
- 	size_t count = 0;
+ static inline void hlist_move_list(struct hlist_head *old,
+ 				   struct hlist_head *new)
 _
 
 Patches currently in -mm which might be from zhangcoder@yeah.net are
 
 list-make-list_count_nodes-take-a-const-head.patch
+list-document-hlist_move_list-behavior-for-non-empty-new.patch
 
