@@ -1,46 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797107745;
-	b=DVN//mPX4s+Rl/VOV3HQoObZPC64cA/sueb+ct51/SYmwUj9fnMQE/iFt0FEz3QI15py
-	 5/sZ8griXKx6WPpuZk3j9pWneIaoE4pPaEgDjVR0hbXPPh2/dXap7yFyn9rotORP0BUT+
-	 IqS07LuPUftkRhIghdNGdjnhYckMRnYKry0da8ypUBO8yj+N9OQaefr8GRfrUdOu5fehl
-	 vL4UvHwMWapo1N33ENGdF+5A7+r7fc/kes9XRI0mBPfwkK/js278SKkCD1U30n+HEVYPT
-	 l13KboPYnHbb/fDLKQ+H7kyjW1M/PAD4673tZ3dhQqDmtmcGELPuYbhs5FUse2q8T7w==
+	t=1797108098;
+	b=Xja8GuYYA1jzTErjjTqRySpvvuBxH/4Abl6qdS9Xid3GflQ3HZ2owayRp/wwfvmZPcV0
+	 sGBcuJQ9RttQve4CbCklCVTWIg6uZMXQol1g/l4TzPcP7wIc9ipgKrJj7Morh3op5GkyL
+	 LvXh1zHnMB+QscXIM3ntv96W/TPbEtChUajNSu7i0vsWNacFFR0EE38LTU45NWI66HXWY
+	 n1Rj1fGdYRMvtafW2WzI0jttDuw5/jLz+t2nxVNEnv5kgzaP8OiNxF5iQkj/olqLQuuMp
+	 zuGXrGt27NK3OpUayunXX9yreodHTa4mB02egqTVHfrH+fggkZvVGrOZMNtcXf/Snkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797107745;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=BkU2Z5OfMhm48FVLqYn8tV1hf0AeUdUP0Li4xSReyfY=;
-	b=kCE9dsJBFznQCp0TK1xk294m+nrUr7jssGMiJ6Gg8EvUnaHataSb9LBlWLkahqvV9/pc
-	 IHvwEvHEe+/EOIP29Kj17kXjj3g0vFF77loit6FRB9oOpQzR89Qpk0KZNmdViJi4qc/nq
-	 B+nBTOEWuNNv47KHg5QcyGZ1w53qp95Uh37kyJLLz97aiiswx6qTXlTVbG+YZS0HCz/Jp
-	 XKbp88uzLSIUAThMnLYrShMWuf5hrSIYRbLOsMtQtOE9CDkSYAECZqXzSC8RlpflCS1aH
-	 52dhIUnp3dSWfz81l9d0stI4Kx3/hX11ezwTs/ke2HHMBBS+lT9ZcCs2aKNXO21JFBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797108098;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=GCt1u2+U82wmRJZl6sk8ot3Bx4uzpDksNQGb8LfPRbQ=;
+	b=TLzJaWcY1Tx+xGBUjZMEhoiWYI/4D7p853PUKh/tiKG8l08g/1hmXCPz1R4jKAVfsm5r
+	 H02f/YWJqfGdCIONA0cShVzA21sQjZvFsb+w3O3QhSZGLAIN5KVwa8K7SFWxtjP13q7no
+	 NgDoAI+RUT3oBVkOskT5RKQ89fILPF1HnnzkbqXQPGvxWco8I85wQLsa0drISuMR+lnDa
+	 qXsNJ8Z2hMMdmunNF+bI+0vByK1BSphwpB17tXH6skKtF1DN/b10suwFth3o7GXLcM/sr
+	 ClK9Gq9vuXmIJ4uC0pFpqpe8v/mT4Ff5UIssWLPF637/descM1TDstab9vRaWg4aaaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Kf+gMI2Y;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yMgMKIEX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609D3606A31A
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 20:35:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C97606A325
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 20:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Kf+gMI2Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10BBE1F00936;
-	Sat, 12 Dec 2026 20:35:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yMgMKIEX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4271F01562;
+	Sat, 12 Dec 2026 20:41:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797107745;
-	bh=BkU2Z5OfMhm48FVLqYn8tV1hf0AeUdUP0Li4xSReyfY=;
-	h=Date:To:From:Subject;
-	b=Kf+gMI2YqxgbxweZ4ZVxPQCVdk7xLNp2MVtDXlaI37eAYd8W5gixiqIzEpPiispVk
-	 0Mu7HgwuMIgPF1/74GQlYmRzVRUG6qRLIvKE7VOsJftLlpOpfXzQhqZOqBCesuulIH
-	 a4UMIeI19EaxtxYEbmK1h7TxBXdzyuMHQ7CEm60w=
-Date: Sat, 12 Dec 2026 12:35:44 -0800
-To: mm-commits@vger.kernel.org,surenb@google.com,lkp@intel.com,
-	hao.ge@linux.dev,abhishekbapat@google.com,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1797108097;
+	bh=GCt1u2+U82wmRJZl6sk8ot3Bx4uzpDksNQGb8LfPRbQ=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=yMgMKIEXtJtmvzv2gvUuJj9w/e/XTjnCcOY15eM3Abc78vZIgZp3PdJR3JeXiSJ/k
+	 k/H+vsol/o6JUhRn7VRhhjiQdSLg3un7VfcqKEyEct0aQjv1RvZ0C0sG8929c6ttui
+	 c0znCRTNRQrAKN1+3gfWATNitm/NuQy4nPGnp/i4=
+Date: Sat, 12 Dec 2026 12:41:36 -0800
+To: mm-commits@vger.kernel.org,rppt@kernel.org,ritesh.list@gmail.com,
+	qi.zheng@linux.dev,pavrampu@linux.ibm.com,mpe@ellerman.id.au,
+	maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
+	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch removed from -mm tree
-Message-Id: <20261212203545.10BBE1F00936@smtp.kernel.org>
+In-Reply-To: <20261205050238.35554-1-songmuchun@bytedance.com>
+References: <20261205050238.35554-1-songmuchun@bytedance.com>
+Subject: [folded-merged] powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch removed from -mm tree
+Message-Id: <20261212204137.7F4271F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -52,52 +58,68 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: alloc_tag: force inline the allocation tracing check
+     Subject: powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
 has been removed from the -mm tree.  Its filename was
-     alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+     powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
 
-This patch was dropped because it was folded into alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints.patch
+This patch was dropped because it was folded into powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: alloc_tag: force inline the allocation tracing check
-Date: Thu, 05 Nov 2026 17:18:09 -0800
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
+Date: Sat,  5 Dec 2026 13:02:38 +0800
 
-alloc_tag_trace_enabled() is declared inline, but the compiler can
-still emit an out-of-line copy. Force it inline,
+Removing the PowerPC radix override makes vmemmap_set_pmd() use
+virt_to_phys().  With CONFIG_DEBUG_VIRTUAL, that checks pfn_valid() before
+sparsemem has necessarily published the backing section's memmap and can
+emit repeated warnings during early population.
 
+Use __pa(), matching vmemmap_pte_populate() and the removed override.
+
+Link: https://patch.msgid.link/20261205050238.35554-1-songmuchun@bytedance.com
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/202611052344.mDV2DB89-lkp@intel.com/
-Cc: Abhishek Bapat <abhishekbapat@google.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Hao Ge <hao.ge@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
+Cc: Pavithra <pavrampu@linux.ibm.com>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Chris Down <chris@chrisdown.name>
 
- include/linux/alloc_tag.h |    2 +-
+ mm/sparse-vmemmap.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/include/linux/alloc_tag.h~alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix
-+++ a/include/linux/alloc_tag.h
-@@ -162,7 +162,7 @@ static __always_inline bool alloc_tag_is
- 	return !!(atomic_read(&tag->ct.flags) & CODETAG_FLAG_TRACE_ON);
+--- a/mm/sparse-vmemmap.c~powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
++++ a/mm/sparse-vmemmap.c
+@@ -440,7 +440,7 @@ int __meminit vmemmap_populate_basepages
+ void __weak __meminit vmemmap_set_pmd(pmd_t *pmd, void *p, int node,
+ 				      unsigned long addr, unsigned long next)
+ {
+-	WARN_ON_ONCE(!pmd_set_huge(pmd, virt_to_phys(p), PAGE_KERNEL));
++	WARN_ON_ONCE(!pmd_set_huge(pmd, __pa(p), PAGE_KERNEL));
  }
  
--static inline bool alloc_tag_trace_enabled(const struct alloc_tag *tag)
-+static __always_inline bool alloc_tag_trace_enabled(const struct alloc_tag *tag)
- {
- 	if (static_branch_unlikely(&alloc_tag_trace_key))
- 		return tag && alloc_tag_is_traced(tag);
+ int __weak __meminit vmemmap_check_pmd(pmd_t *pmd, int node,
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints.patch
-powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
-userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
-selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
-userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
+mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
+mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
+mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
+powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
+powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
+powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
+mm-hugetlb_vmemmap-generalize-the-self-hosted-vmemmap-comment.patch
+mm-hugetlb_vmemmap-rename-vmemmap-page-list-helpers.patch
+mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
+mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
+mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
+mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
+maintainers-add-vmemmap-optimization-reviewers.patch
 
