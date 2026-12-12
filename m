@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065634;
-	b=xv6Bw4r4c0yuA9p3SdPGiDt2ZxuzvQ05aZOFzXLpBvEXT0rf4DG6L/mzLyYPjaFLWIDH
-	 mAHX+/U58Wf6pcCq2K248boJ88kncmmUILXbF1urrDg1r21h7m2UsXn40n1zUQPkeJWKt
-	 Xa5HEMsDN9S/IkIYhM3ppbNqKDKk7u8HuQflXwIWyVeME2X4UrC+INfsr50RzkMaYQLyF
-	 1PG3O9OEwruJhU8hU/MR3+G5FbtCIfzM2qwxiBBnbqUW6u0cp05u5lz5kdWHJUnVu8RMw
-	 TqwoFTu5oIP2m77bgs0PJG5ZPrFn678/qq3lMg/Ua1HfJwZQOpf+ah+NF2YRNq5az4g==
+	t=1797065635;
+	b=Ckd35p8O1qrNT4ovK3ni+Wj0W4goEDqDADxbgP64nk/nEP/2O6uxNgBEMr4xh+Q1E6Su
+	 t9Gp5EAzEqEYbCwPAc4/NUxx2MRwg5GhPHGlF7yC5VuyeP68Xh3h0RgjxvJOhxFoxkm3r
+	 ffWhAe+FffdwFc8Jd8A3vRmghZwYSsdBrwkar42Z6ysCHjzwvS3kJLeqCFvolZMgJfPol
+	 vVqgVnTvzYhc301wDn0UPvcPSEvUwy6OQxQj8MIaHg5LRQA167dsZs4jlFfAAdJJf2dVk
+	 6FFPJ9Z1AQ712/5NcHOcqvrz+qkFQ/RA+JYpYr7YhTc08DcNYfCoi4uC3hH8x8h7sSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065635;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=dW71NUA5MP+ja9xEljTHAVA3xdDGc535/lVBoYBgEfs=;
-	b=HX/Zj3/DmvNG2v+uH3XaaqamSQgm10erjM0O7oao+4Po6zJcP+Hc9E3pXpcY2QqiP1Aj
-	 4wUG6qoH/MgvpUt13NjIyC4GNn+IH0UziqDckR2s7kAVVS4vdVWrMSh3ruCl8ojxpWWuk
-	 DLzVBBkLEoQPfWxdp2GgxOAWOcNXXWSsafezmU0blVow51e0FMTjAvR9nLQThul3OVIX4
-	 JzAv0F6l3lEXFdkRuR7YPHFoRHPTR0Iyg1LKu643TyGyQBH+gieCjOJFiG1T4dtbh+94y
-	 zXN7afs/LH/DkJImm+3qL0ixAbcFk1pvaRjnPIN64jnvFHLQZOpAyNK+rrdCXixEoYg==
+	bh=nH8VnUxCJlm6hB6H48J6I59kKoEkuzPfIuHJlI5EpBo=;
+	b=BkzhPQl/GRKceEbBx2ZCOwAvcC1kqH03CwnCtbi2eUnBpgxsjONYG7Qw9Y4T2liC+1j3
+	 F77yfi8YIPEhFyC9pWc0Yr8NcAdtdKXXgYHvfqsKgcyHfB7wuvJmMgrrBVNpSDa27NdoX
+	 v3raYfQRdbvgRcvAsiWs19P3oRAQCIivcae7aZfejLCZL9MRBFOUm+oK83+uhcpGxRnie
+	 3FL1SO5dwMfQ/w5Iu4LU4pdCVV0U8WAB06+XTzlDm2sxWTr0/eY/0TAx79YcE7V0JPZ2B
+	 ONhHCT0WSIUU/TRXF87tiGpbcxsuVI+yYE0wBeKB9xzIsK+E30+TN0fqF1Ozt4c4nmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s0GrEqrB;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Iphi2qxP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EC6606A32D
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BEC606A33F
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s0GrEqrB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EE511F01562;
-	Sat, 12 Dec 2026 08:53:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Iphi2qxP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B5AE1F01562;
+	Sat, 12 Dec 2026 08:53:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065634;
-	bh=dW71NUA5MP+ja9xEljTHAVA3xdDGc535/lVBoYBgEfs=;
+	d=linux-foundation.org; s=korg; t=1797065635;
+	bh=nH8VnUxCJlm6hB6H48J6I59kKoEkuzPfIuHJlI5EpBo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=s0GrEqrBoxHQcpYafAuqUBZzo3ML1OhdxnvkrVZ/7q5PddbIkkqltJhAWRTagS8sV
-	 Mo+EDn+Oik42X+9ca+e1uZY3J52+NUP04vQ7ieeIKhTEu312hBUAo3O4ZW44ocgBWV
-	 popCiatXS8FT6EaPaxGM/DcUQ2XOh2ZRUtvRBblU=
-Date: Sat, 12 Dec 2026 00:53:53 -0800
-To: mm-commits@vger.kernel.org,osalvador@kernel.org,muchun.song@linux.dev,
-	lihongbo22@huawei.com,david@kernel.org,brauner@kernel.org,
-	studyjinhuang@gmail.com,akpm@linux-foundation.org
+	b=Iphi2qxPeqRWTsZMW1yqHKbEbW64DqwB6cybgYXGaeV8jf086S4C9kgGGRWAcmZdQ
+	 SGdKcV3gO0z8On5ocRQgo96TfQsBIviZMuxBpMO642CGUuFomFvAu71Dlf6dROL1UO
+	 0RzzkVdxzKXJ+Gz/caucp7ddA835zpeFs8qZ3GG8=
+Date: Sat, 12 Dec 2026 00:53:54 -0800
+To: mm-commits@vger.kernel.org,tj@kernel.org,shuah@kernel.org,
+	shakeel.butt@linux.dev,rppt@linux.vnet.ibm.com,roman.gushchin@linux.dev,
+	muchun.song@linux.dev,mkoutny@suse.com,mhocko@kernel.org,hannes@cmpxchg.org,
+	haifeng.xu@shopee.com,lihongfu@kylinos.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261210111950.852198-1-studyjinhuang@gmail.com>
-References: <20261210111950.852198-1-studyjinhuang@gmail.com>
-Subject: [merged mm-stable] hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint.patch removed from -mm tree
-Message-Id: <20261212085354.0EE511F01562@smtp.kernel.org>
+In-Reply-To: <20261211-for-selftests-cgroup-v2-1-2b322c75c4d8@kylinos.cn>
+References: <20261211-for-selftests-cgroup-v2-1-2b322c75c4d8@kylinos.cn>
+Subject: [merged mm-stable] selftests-cgroup-fix-unsigned-comparison-in-the-50m-charge-checks.patch removed from -mm tree
+Message-Id: <20261212085355.3B5AE1F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,57 +57,81 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode tracepoint
+     Subject: selftests: cgroup: fix unsigned comparison in the 50M charge checks
 has been removed from the -mm tree.  Its filename was
-     hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint.patch
+     selftests-cgroup-fix-unsigned-comparison-in-the-50m-charge-checks.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Jin Huang <studyjinhuang@gmail.com>
-Subject: hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode tracepoint
-Date: Thu, 10 Dec 2026 04:19:50 -0700
+From: Hongfu Li <lihongfu@kylinos.cn>
+Subject: selftests: cgroup: fix unsigned comparison in the 50M charge checks
+Date: Fri, 11 Dec 2026 09:23:59 +0800
 
-If security_inode_alloc() fails in inode_init_always(), e.g.  because the
-LSM inode blob cannot be allocated, alloc_inode() passes the inode
-straight to ->destroy_inode().  hugetlbfs_destroy_inode() then emits the
-hugetlbfs_destroy_inode event, which records i_mode, but nothing has set
-i_mode yet: hugetlbfs_get_inode() sets it only after new_inode() returns,
-and inode_init_always() does not reset it.  The event thus reports the
-mode of the hugetlbfs inode that last used the slab object, next to ino 0:
+Patch series "selftests: cgroup: fix error handling in test_memcontrol",
+v2.
 
-  hugetlbfs_destroy_inode: dev 0,62 ino 0 mode 0100751 size 0 nlink 1 ...
+This series fixes error-handling bugs in test_memcontrol.c. When a
+read or a syscall fails, the error is lost and the test reports a
+pass, hangs instead of failing, or fails for the wrong reason. No
+test expectation is changed.
 
-Zero i_mode in hugetlbfs_alloc_inode(), as xfs_inode_alloc() does.
 
-Link: https://patch.msgid.link/20261210111950.852198-1-studyjinhuang@gmail.com
-Fixes: 014ad7c42a69 ("hugetlbfs: use tracepoints in hugetlbfs functions.")
-Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+This patch (of 4):
+
+alloc_anon_50M_check() and alloc_pagecache_50M_check() compare the
+signed long value returned by cg_read_long() against size, which is a
+size_t. The usual arithmetic conversions turn the comparison into an
+unsigned one, so a failed read (cg_read_long() returns -1) is promoted
+to ULONG_MAX and the "current < size" check is bypassed. The test then
+compares the charge against an invalid value and fails for the wrong
+reason.
+
+Keep the comparison signed so a read error takes the cleanup path.
+
+Link: https://lore.kernel.org/20261211-for-selftests-cgroup-v2-0-2b322c75c4d8@kylinos.cn
+Link: https://patch.msgid.link/20261211-for-selftests-cgroup-v2-1-2b322c75c4d8@kylinos.cn
+Fixes: 84092dbcf901 ("selftests: cgroup: add memory controller self-tests")
+Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-e475efcf-eddb-4811-8c0f-aa346aae02fc
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Hongbo Li <lihongbo22@huawei.com>
-Cc: Christian Brauner <brauner@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Michal Koutný <mkoutny@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Mike Rapoport <rppt@linux.vnet.ibm.com>
+Cc: Haifeng Xu <haifeng.xu@shopee.com>
 
- fs/hugetlbfs/inode.c |    1 +
- 1 file changed, 1 insertion(+)
+ tools/testing/selftests/cgroup/test_memcontrol.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint
-+++ a/fs/hugetlbfs/inode.c
-@@ -1208,6 +1208,7 @@ static struct inode *hugetlbfs_alloc_ino
- 		hugetlbfs_inc_free_inodes(sbinfo);
- 		return NULL;
- 	}
-+	p->vfs_inode.i_mode = 0;
- 	return &p->vfs_inode;
- }
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c~selftests-cgroup-fix-unsigned-comparison-in-the-50m-charge-checks
++++ a/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -203,7 +203,7 @@ static int alloc_anon_50M_check(const ch
+ 		return -1;
  
+ 	current = cg_read_long(cgroup, "memory.current");
+-	if (current < size)
++	if (current < (long)size)
+ 		goto cleanup;
+ 
+ 	if (!values_close(size, current, 3))
+@@ -237,7 +237,7 @@ static int alloc_pagecache_50M_check(con
+ 		goto cleanup;
+ 
+ 	current = cg_read_long(cgroup, "memory.current");
+-	if (current < size)
++	if (current < (long)size)
+ 		goto cleanup;
+ 
+ 	file = cg_read_key_long(cgroup, "memory.stat", "file ");
 _
 
-Patches currently in -mm which might be from studyjinhuang@gmail.com are
+Patches currently in -mm which might be from lihongfu@kylinos.cn are
 
+mm-hugetlb-always-wait-for-free_hpage_work-in-test_pages_isolated.patch
 
