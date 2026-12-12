@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065540;
-	b=JNzF088T7I9x3+xA6Z8jD5aZpz22+VVUCzz4xOEj6fG+z/6TBIlhMRG+KJA3K29/Klf/
-	 Ok0G6ZS4KpnTUWzIhDuso67wgkg9JWRQIgazXqM0VPeZo6trM4Prv2DxJPyA2azDW55/k
-	 +3X7/UafkTaOAWo4VtrSKKBSzHB+vszd/dJ3XGrNNROc1zAEts/6aInxEcgiUn8nxUMww
-	 Gkn7/YkWm+0U5mA4sEbdrFZZwwNdOG0TwGdixBJYjaoVW5ifiBaeioQDWtN6qu8HUqLVA
-	 XXavUs2eNcEd807Awdr7iz+V+H06YVzU7t3Us8VFwRrJR32ijuMak07UGwL7MNkjMHw==
+	t=1797065536;
+	b=uQq11TJYtdV40Jt4F/AgKWigmuYKRZvXDl/EKaW5927m7dwDPd6F2qoLCngA4Xjdc2T9
+	 44d3PJJlA4YsV5W1lg3VpLL/KKEqcCDC98+5MbhTE9+Tj6b3m1pAuIjFxlbWy7ZfKwadQ
+	 z40KWvLwudujsFwJnFbmDhiOC8BoFbGsztIo3sVoOzOBTDEZ+TbcGp7te21L8VGnRTg5o
+	 tD2jDQQIk4KT0xAXnonxx1iq2u0to9wnSY5vehd4NqPioHqM/PQOa1ijrrZ0VtRPdWwZl
+	 i44hXLw7esEKPFZ9szUCo1y7+DkM2J9TyzALz2uFcTxH8bHrZdvUpfXgTZUtqQlL1XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065536;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=WNNZn35k176kRW6QP7/Mr3Pzor1sAGOzfHYGxSqJ3WE=;
-	b=cM3d9dgGH7UWED5/csNB3lPHvLzyQkfEfE5JUQCZ1AaPRJU4xk3uBxUTLmLJ+HzXpwnD
-	 tfi5v5Bk0EuOE6kXcx2g2KTAxntHOhszRZ/nvLQ8KdHzarqsX9Nfst4DLuu1LupOsae8f
-	 EijjyBHvCTSx1lMBVFy+MvkDR97p4TFDBBfTE0b9AFxNhCsRrm/Kl8VQjVhCcbJuzyEUD
-	 6ErPKNMeB9Jj66Y+XaHkjJiR3bF2Krtpe4DvIpKa/SkakYhzgiF6SrKvbKO6AWvDt03BW
-	 Bw74CSz6q+O/6LzoQHJmWk1P8jIRB09M4ii9WsU0eetDbAEv1ZHu1qhWYKUDuHVtHyA==
+	bh=2+HX1hJjxR4GnoGxo8rmfoMiS3ESk9YLOoA4GoZRzVM=;
+	b=eH+VXcayxUZtwQqQUNXYx/uPAdxx2DbU4VuF6Rsn5ZqXzBaIq1tvP+OwVob/7IUD0KVB
+	 0RRlzOmHySTdVvRn1H9sTWQXF8uOxrUysleWCRlcRNa2OimVl8Pb2RgGQ3SBQWMwG8Wqm
+	 1OWFNs3+/ENrZblJMkb07Z68TTNgiu/qnFYyN17BV9V2FNlwkAv4ttLO+Nv7mSmVh3reO
+	 ApbHJDA+K3kTdJzkSNPeR7GJBaXUn80w57a6WdyYeJHSrjm5eFDfBZBw1RiuNqRYw89+c
+	 gVP8PLLk+ut8o6WNkuHN7hvf+v0Cmv4WaJR7P5+UdJiFafAW0Dsx2IlUylz3zH872lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ugWH1nSi;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="po/VBObF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F16C606A335;
-	Sat, 12 Dec 2026 08:52:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70649606A325;
+	Sat, 12 Dec 2026 08:52:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ugWH1nSi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C2371F01562;
-	Sat, 12 Dec 2026 08:52:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=po/VBObF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9A11F00936;
+	Sat, 12 Dec 2026 08:52:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065540;
-	bh=WNNZn35k176kRW6QP7/Mr3Pzor1sAGOzfHYGxSqJ3WE=;
+	d=linux-foundation.org; s=korg; t=1797065536;
+	bh=2+HX1hJjxR4GnoGxo8rmfoMiS3ESk9YLOoA4GoZRzVM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ugWH1nSiG1OUJiYIdJcXJOLKC+HtOTpxRTSiXi3hKp+ZCjZ/ZXYgEjEJ2s8+I+v9K
-	 TMZv7wr6H6pJBGlngqRtuW3E6gj97XXMbtxaxByy5OaQA1YoXMmdjNXmfXReupMR24
-	 j6RTsF7/V6jYl6xNDp6RV5EjeUEvfjGWMfAIJ1l8=
-Date: Sat, 12 Dec 2026 00:52:19 -0800
-To: mm-commits@vger.kernel.org,zhangpeng362@huawei.com,yi.zhang@huawei.com,
-	willy@infradead.org,wangkefeng.wang@huawei.com,tytso@mit.edu,
-	stable@vger.kernel.org,ojaswin@linux.ibm.com,mcgrof@kernel.org,
-	libaokun1@huawei.com,john.garry@linux.dev,jack@suse.cz,
-	huang.ying.caritas@gmail.com,hare@suse.de,david@kernel.org,
-	brauner@kernel.org,mason@kernel.org,akpm@linux-foundation.org
+	b=po/VBObFDyEY5nApHMH3cIH5I1Q7iuO8BhjLoBhA+lb5AvhF+N+4dHZFdbjrALOsX
+	 7lgi4chWVqwmq+eZCE5kyQQxrQ0NH0BI0kBQ8hCCW+UjpRh0TVJBUp8+5R43dn9A3I
+	 3iiX7KRqecJeRSAPoJrT2Sih6zm+N8eKuyFVXwn8=
+Date: Sat, 12 Dec 2026 00:52:15 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
+	vbabka@kernel.org,surenb@google.com,stable@vger.kernel.org,
+	shakeel.butt@linux.dev,ryan.roberts@arm.com,rppt@kernel.org,riel@surriel.com,
+	pfalcato@suse.de,nico.pache@linux.dev,mhocko@suse.com,
+	matthew.brost@intel.com,ljs@kernel.org,liam@infradead.org,
+	lance.yang@linux.dev,kas@kernel.org,joshua.hahnjy@gmail.com,jannh@google.com,
+	hannes@cmpxchg.org,gourry@gourry.net,dev.jain@arm.com,david@kernel.org,
+	chris@chrisdown.name,byungchul@sk.com,baolin.wang@linux.alibaba.com,
+	baohua@kernel.org,apopple@nvidia.com,usama.arif@linux.dev,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org>
-References: <20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org>
-Subject: [merged mm-stable] mm-filemap-update-the-folio-order-range-atomically.patch removed from -mm tree
-Message-Id: <20261212085220.0C2371F01562@smtp.kernel.org>
+In-Reply-To: <20261125115014.4014507-3-usama.arif@linux.dev>
+References: <20261125115014.4014507-3-usama.arif@linux.dev>
+Subject: [merged mm-stable] fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps.patch removed from -mm tree
+Message-Id: <20261212085216.3E9A11F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,121 +63,99 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/filemap: update the folio order range atomically
+     Subject: fs/proc/task_mmu: don't read young/dirty from a non-present PMD in smaps
 has been removed from the -mm tree.  Its filename was
-     mm-filemap-update-the-folio-order-range-atomically.patch
+     fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/filemap: update the folio order range atomically
-Date: Sun, 29 Nov 2026 10:05:10 +0100
+From: Usama Arif <usama.arif@linux.dev>
+Subject: fs/proc/task_mmu: don't read young/dirty from a non-present PMD in smaps
+Date: Wed, 25 Nov 2026 03:49:58 -0800
 
-mapping_set_folio_order_range() updates mapping->flags with a plain load
-and store, assuming that nobody can modify the flags concurrently.
-However, set_blocksize() and ext4_change_inode_journal_flag() call it on
-active inodes, and none of their locks protects from concurrent
-mm_take_all_locks():
+smaps_pmd_entry() passes pmd_young() and pmd_dirty() to smaps_account()
+for every PMD, including softleaf entries (migration and device-private),
+where those bits encode the entry rather than accessed/dirty state.
+smaps_pte_entry() only reads them when the entry is present.
 
-    set_blocksize()               mm_take_all_locks()
-    ===============               ===================
-    load mapping->flags
-                                  test_and_set_bit(AS_MM_ALL_LOCKS)
-                                  down_write(i_mmap_rwsem)
-    store mapping->flags
-                                  mm_drop_all_locks()
-                                    bit is clear, no up_write()
+On x86_64 the entry's offset is stored inverted across bits 9-58, which
+overlap _PAGE_SAVED_DIRTY, so pmd_dirty() returns garbage: a clean 2MB
+device-private mapping is accounted as 2048 kB dirty, and lazyfree
+accounting is suppressed. pgtable_64.h also warns that the hardware can
+set the accessed and dirty bits on non-present entries by mistake.
 
-Consequently, we can lose concurrent setting/clearing of AS_MM_ALL_LOCKS,
-resulting in i_mmap_rwsem staying write-locked forever or being released
-by another task.
+Only read the bits when the PMD is present.
 
-Let's fix it by updating the order bits atomically, and document what
-callers on an active inode still have to ensure.
-
-This has medium urgency, as an unsuspecting admin can trigger it,
-leaving i_mmap_rwsem locked forever.
-
-[david@kernel.org: adjust comment and description]
-Link: https://patch.msgid.link/20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org
-Fixes: 3c20917120ce ("block/bdev: enable large folio support for large logical block sizes")
-Fixes: 58fd191f99f3 ("ext4: make data=journal support large block size")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261125115014.4014507-3-usama.arif@linux.dev
+Fixes: c94b6923fa0a ("/proc/PID/smaps: Add PMD migration entry parsing")
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Ying Huang <huang.ying.caritas@gmail.com>
-Cc: Kefeng Wang <wangkefeng.wang@huawei.com>
-Cc: ZhangPeng <zhangpeng362@huawei.com>
-Cc: Hannes Reinecke <hare@suse.de>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Luis Chamberlain <mcgrof@kernel.org>
-Cc: John Garry <john.garry@linux.dev>
-Cc: Zhang Yi <yi.zhang@huawei.com>
-Cc: Baokun Li <libaokun1@huawei.com>
-Cc: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Cc: Theodore Ts'o <tytso@mit.edu>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Cc: Nico Pache <nico.pache@linux.dev>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: Jann Horn <jannh@google.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Chris Down <chris@chrisdown.name>
 Cc: <stable@vger.kernel.org>
 
- include/linux/pagemap.h |   11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ fs/proc/task_mmu.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/include/linux/pagemap.h~mm-filemap-update-the-folio-order-range-atomically
-+++ a/include/linux/pagemap.h
-@@ -411,8 +411,8 @@ static inline size_t mapping_max_folio_s
-  * something the core cannot know).
-  * Do not tune it based on, eg, i_size.
-  *
-- * Context: This should not be called while the inode is active as it
-- * is non-atomic.
-+ * Context: Safe to be called while the inode is active. However, the page
-+ * cache must be empty and must be kept empty while setting the order range.
-  */
- static inline void mapping_set_folio_order_range(struct address_space *mapping,
- 						 unsigned int min,
-@@ -430,8 +430,8 @@ static inline void mapping_set_folio_ord
- 	if (max < min)
- 		max = min;
+--- a/fs/proc/task_mmu.c~fs-proc-task_mmu-dont-read-young-dirty-from-a-non-present-pmd-in-smaps
++++ a/fs/proc/task_mmu.c
+@@ -1020,7 +1020,7 @@ static void smaps_pmd_entry(pmd_t *pmd,
+ 	struct vm_area_struct *vma = walk->vma;
+ 	bool locked = !!(vma->vm_flags & VM_LOCKED);
+ 	struct page *page = NULL;
+-	bool present = false;
++	bool present = false, young = false, dirty = false;
+ 	struct folio *folio;
+ 	const pmd_t pmdval = pmdp_get(pmd);
  
--	mapping->flags = (mapping->flags & ~AS_FOLIO_ORDER_MASK) |
--		(min << AS_FOLIO_ORDER_MIN) | (max << AS_FOLIO_ORDER_MAX);
-+	set_mask_bits(&mapping->flags, AS_FOLIO_ORDER_MASK,
-+		      (min << AS_FOLIO_ORDER_MIN) | (max << AS_FOLIO_ORDER_MAX));
+@@ -1028,6 +1028,8 @@ static void smaps_pmd_entry(pmd_t *pmd,
+ 		return;
+ 	if (pmd_present(pmdval)) {
+ 		page = vm_normal_page_pmd(vma, addr, pmdval);
++		young = pmd_young(pmdval);
++		dirty = pmd_dirty(pmdval);
+ 		present = true;
+ 	} else if (unlikely(thp_migration_supported())) {
+ 		const softleaf_t entry = softleaf_from_pmd(pmdval);
+@@ -1047,8 +1049,7 @@ static void smaps_pmd_entry(pmd_t *pmd,
+ 	else
+ 		mss->file_thp += HPAGE_PMD_SIZE;
+ 
+-	smaps_account(mss, page, true, pmd_young(pmdval), pmd_dirty(pmdval),
+-		      locked, present);
++	smaps_account(mss, page, true, young, dirty, locked, present);
  }
- 
- static inline void mapping_set_folio_min_order(struct address_space *mapping,
-@@ -448,8 +448,7 @@ static inline void mapping_set_folio_min
-  * indicate that the VFS can use large folios to cache the contents of
-  * the file.
-  *
-- * Context: This should not be called while the inode is active as it
-- * is non-atomic.
-+ * Context: See mapping_set_folio_order_range().
-  */
- static inline void mapping_set_large_folios(struct address_space *mapping)
- {
+ #else
+ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from usama.arif@linux.dev are
 
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
-mm-make-mm_count-an-atomic_long_t.patch
 
