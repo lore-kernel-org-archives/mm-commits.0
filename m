@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065557;
-	b=W7bkw3UbSAopTdRxDxm4ac/ielV3EJtjFrpqH7IOEC4shGuPdsRhgbvInP5mBGeHxEoj
-	 xe3hIbdmyybQiikiLx8Op1wtiTit+F46IxcljxKItXh5OmGIJIz2ZxaoTMAbJvzGjQgry
-	 zvxlEmM4UYstbUKspgifh1XelsFPa7DS22BO8QcJsKtBtgXu7V/r23OrhwpwFXc+4GIuD
-	 uvxKQ9vc7Pr7H3e7Mad8lDmPLJdXVd6sHkWu7sCk0cszy8S1kMK2w+keaLkrL4R+bfd8y
-	 EalymPo5VJhOKYTLtKxFc++Jsvb4UatnT4tJ7dfCevEX6Yb6aI59u4s3NfHShzkt7Cg==
+	t=1797065558;
+	b=NwVFcRMhQlkV+RiopS617fn1eSgpvhHrhcQHp4T/bwzyVIxX848YbvvAyWJe0BeO+zQ1
+	 3VSV4sCVkJnQsYDcJfawzQCIySxnqJAiD6tf3AT/tuRMfhx0DJUQ5wPKCbx+YZ1X5fJ0T
+	 nM+AoP2zjjDr1uI8GncBo7kn7sSdMLJeWeJI7um/UUnlVeGOuA7P/ct5/4Kh/yMVqhuPa
+	 oUIz1OUpnmCYSdeILkeRn76p7aBlFMmNwCLYh2yvZ/OgtYe3l3EktaaBg8n/2HDz/CgTp
+	 uHgtyijxk3M/XBZSHqlVzEFbPUsZCBY+JherUmty/DcfEUVoQ0mZ00oEtveNBHPJigw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065558;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=dRjhDEnPcipB4j085lxUzhmVi20wdVF9RZ+O8jhcD6k=;
-	b=HNwLhqm48RpDbQGYDW5W33JTU7uARaXL59DBAQTjYOP3XI7Cky+acMvVaq3RKhfWGqRj
-	 ftWHirSupHkwjbuo8E/WPYaXHkTkNr09vi7LvbRo0Ef9JNBFNoPITvU8PllAZlbaYgXr4
-	 ShXvAUGFT2ba3g7bPiaF8OdrENDZLLOmUxBwBpIV4OH3FmsyUsh0QSOJrebTdqqjx5L6F
-	 TD6w4XmZ/NXbaPvEmXQcmZVSPzToBCF/kWQ2oSIT3+rSG3F6LkqYhXP9f5/ueXX+nLWYj
-	 6q42Zv1B1ZtLPmT/Nr3zhKZ8R+D0YxMfNgTbdmXHeZV3Kk919mMw/fJmfW438qS6zHg==
+	bh=DXJXOr8KEYbPA/eKDsOQ4Ai4+yEhuFQtBL6VETPuPQw=;
+	b=UCri4gAFWNlySj3bHyXJRy1JQm8BCwWyazZoUhyiUiky0/hQc9Q5kOKLCTE4SUE9aWl3
+	 Kf6r71N60SM7erIWKjjFE+UGDED/oNU9p7yk/GHaEwJBkfDNM0HLGIBBTf+5MY7tIyyfu
+	 q52YnmVgL68+DyRIIx/gQ3J0le2uuxT8NFo/9fMjSlB+JSEmeHuF20ta27JzwG50qNIq6
+	 FvluUHQbLc0Y1VoYsV3ue/qvs7xpyG7pTErORcYd3jsZK6I+i8Theq1SKgGq8jaIBY/Ki
+	 D4AFiF1Yt0Sm7xOFw1uQV3LXcMi673Eaj09KLaX/4B4nPZ6yOKDYOb1WsOhs2RiP5QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AXnJuXKh;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eByD6ztL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FEA5606A327
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86794606A325
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AXnJuXKh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0922B1F00936;
-	Sat, 12 Dec 2026 08:52:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eByD6ztL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D8861F00936;
+	Sat, 12 Dec 2026 08:52:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065557;
-	bh=dRjhDEnPcipB4j085lxUzhmVi20wdVF9RZ+O8jhcD6k=;
+	d=linux-foundation.org; s=korg; t=1797065558;
+	bh=DXJXOr8KEYbPA/eKDsOQ4Ai4+yEhuFQtBL6VETPuPQw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=AXnJuXKht3yHui72SETwCzV24HqpoFEkFEMHvS+EJBbstPpLO9Lc5u+UT4izznSbI
-	 Gf3070dc5+9wIN6vWOpOJyAOx07pHdUfxcOEa7p2vQ75QRng2A3wvFsjrf7/YRTS14
-	 0v/jytCSdo3pzzGZP5GXvShqKXtUBat5wyiei4r4=
-Date: Sat, 12 Dec 2026 00:52:36 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,ljs@kernel.org,
-	david@kernel.org,pocj8ur4in@gmail.com,akpm@linux-foundation.org
+	b=eByD6ztLGegp7f6QngaexzGKtKxkzsleTo/VClF6oLm9YPRlBrIQhGGr4WUh/MLPh
+	 Vh3XVGfUR+RTDtPB6wfBj8gCbCeBmrphy51OD+smuveeYrmqGT+7nfjA8Toa303Y1q
+	 ymUm5pV26gY6p/ccj4zzO8PPY+4ITOPpvrkze66Q=
+Date: Sat, 12 Dec 2026 00:52:37 -0800
+To: mm-commits@vger.kernel.org,thomas.hellstrom@linux.intel.com,
+	skinsburskii@gmail.com,matthew.brost@intel.com,leon@kernel.org,
+	jgg@nvidia.com,apopple@nvidia.com,nitin.r.gote@intel.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
-References: <179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com>
-Subject: [merged mm-stable] mm-secretmem-keep-locked-memory-accounting-until-inode-eviction.patch removed from -mm tree
-Message-Id: <20261212085237.0922B1F00936@smtp.kernel.org>
+In-Reply-To: <20261201130627.3544416-2-nitin.r.gote@intel.com>
+References: <20261201130627.3544416-2-nitin.r.gote@intel.com>
+Subject: [merged mm-stable] mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout.patch removed from -mm tree
+Message-Id: <20261212085238.4D8861F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,130 +57,86 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/secretmem: keep locked memory accounting until inode eviction
+     Subject: mm/hmm: fix premature -EBUSY in hmm_range_fault_unlocked_timeout()
 has been removed from the -mm tree.  Its filename was
-     mm-secretmem-keep-locked-memory-accounting-until-inode-eviction.patch
+     mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
-Subject: mm/secretmem: keep locked memory accounting until inode eviction
-Date: Mon, 30 Nov 2026 12:20:21 +0900
+From: Nitin Gote <nitin.r.gote@intel.com>
+Subject: mm/hmm: fix premature -EBUSY in hmm_range_fault_unlocked_timeout()
+Date: Tue,  1 Dec 2026 18:36:28 +0530
 
-A secretmem inode can outlive its original file.  An O_PATH descriptor
-opened through /proc/self/fd keeps the inode and its unevictable folios
-alive after the mapping and original descriptor are closed.  The file
-release path nevertheless drops the locked-memory charge, allowing the
-same user to reuse RLIMIT_MEMLOCK while those folios remain allocated.
+hmm_range_fault_unlocked_timeout() starts its retry deadline before
+mmu_interval_read_begin() and mmap_read_lock_killable(), and checks it
+before calling hmm_range_fault_locked().  Both calls can sleep for a long
+time if another thread is invalidating or holds mmap_lock for write. 
+Today, if that sleep is longer than the timeout, we return -EBUSY without
+even trying the fault, although nothing invalidated our range.
 
-Move private-state and locked-memory accounting cleanup to inode eviction,
-after truncating the page cache.  Keep secretmem_users active over the
-same lifetime so the hibernation guard covers retained secret pages.
+This is seen with igt@xe_exec_threads@threads-hang-*userptr-invalidate*:
+one thread's mmap(MAP_FIXED) holds mmap_lock for write while the xe
+notifier waits for a hung job to time out.  Another thread repinning its
+own userptr waits behind it for more than HMM_RANGE_DEFAULT_TIMEOUT, and
+DRM_IOCTL_XE_EXEC fails with -EBUSY:
 
-Initialize private state after creating the secure inode.  The filesystem
-root and an inode evicted before state attachment have no private state,
-so skip private cleanup in those cases.  Once state is attached, iput()
-handles file-creation failures and releases the user reference on
-eviction.
+  xe/xe_ioctl-CRITICAL: Failed assertion: __xe_exec(fd, exec) == 0
+  xe/xe_ioctl-CRITICAL: error: -16 != 0
 
-Link: https://patch.msgid.link/179600882107.30666.13893484586058179051.c113-v4-resend@gmail.com
-Fixes: 97d34aa65c29 ("mm/secretmem: properly account locked pages")
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+Time spent waiting in mmu_interval_read_begin() and
+mmap_read_lock_killable() still counts toward the deadline, but only check
+for expiry after hmm_range_fault_locked() returns -EBUSY with mmap_lock
+still held, i.e.  after an actual invalidation collision.  A long wait
+therefore no longer fails on its own; the fault is always attempted at
+least once.  The deadline is still reset when a fault drops mmap_lock.
+
+For drm_gpusvm_get_pages() this restores the behaviour of the open-coded
+loop the helper replaced, which only checked the deadline after
+hmm_range_fault() returned -EBUSY.
+
+Link: https://patch.msgid.link/20261201130627.3544416-2-nitin.r.gote@intel.com
+Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support")
+Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
+Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9096
+Reviewed-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Reviewed-by: Alistair Popple <apopple@nvidia.com>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
 
- mm/secretmem.c |   30 +++++++++++++++++-------------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+ mm/hmm.c |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
---- a/mm/secretmem.c~mm-secretmem-keep-locked-memory-accounting-until-inode-eviction
-+++ a/mm/secretmem.c
-@@ -189,14 +189,7 @@ static void secretmem_destroy_inode_priv
- 	free_uid(state->user);
- 	kfree(state);
- 	inode->i_private = NULL;
--}
+--- a/mm/hmm.c~mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout
++++ a/mm/hmm.c
+@@ -819,15 +819,15 @@ int hmm_range_fault_unlocked_timeout(str
+ 			return -EFAULT;
+ 		}
+ 
+-		if (timeout && time_after(jiffies, deadline)) {
+-			mmap_read_unlock(mm);
+-			return -EBUSY;
+-		}
 -
--static int secretmem_release(struct inode *inode, struct file *file)
--{
- 	atomic_dec(&secretmem_users);
--	secretmem_destroy_inode_priv(inode);
--
--	return 0;
- }
+ 		locked = true;
+ 		ret = hmm_range_fault_locked(range, &locked);
+-		if (locked)
++		if (locked) {
+ 			mmap_read_unlock(mm);
++			/* Only act on an expired deadline after an invalidation collision */
++			if (ret == -EBUSY && timeout &&
++			    time_after(jiffies, deadline))
++				return -EBUSY;
++		}
+ 	} while (ret == -EBUSY);
  
- static int secretmem_mmap_prepare(struct vm_area_desc *desc)
-@@ -216,7 +209,6 @@ bool vma_is_secretmem(struct vm_area_str
- }
- 
- static const struct file_operations secretmem_fops = {
--	.release	= secretmem_release,
- 	.mmap_prepare	= secretmem_mmap_prepare,
- };
- 
-@@ -274,6 +266,7 @@ static int secretmem_init_inode_priv(str
- 
- 	state->user = get_uid(current_user());
- 	inode->i_private = state;
-+	atomic_inc(&secretmem_users);
- 	return 0;
- }
- 
-@@ -296,7 +289,7 @@ static struct file *secretmem_file_creat
- 				 O_RDWR | O_LARGEFILE, &secretmem_fops);
- 	if (IS_ERR(file)) {
- 		err = PTR_ERR(file);
--		goto err_free_priv;
-+		goto err_free_inode;
- 	}
- 
- 	mapping_set_gfp_mask(inode->i_mapping, GFP_USER);
-@@ -309,11 +302,7 @@ static struct file *secretmem_file_creat
- 	inode->i_mode |= S_IFREG;
- 	inode->i_size = 0;
- 
--	atomic_inc(&secretmem_users);
--
- 	return file;
--err_free_priv:
--	secretmem_destroy_inode_priv(inode);
- err_free_inode:
- 	iput(inode);
- 	return ERR_PTR(err);
-@@ -335,6 +324,20 @@ SYSCALL_DEFINE1(memfd_secret, unsigned i
- 	return FD_ADD(flags & O_CLOEXEC, secretmem_file_create(flags));
- }
- 
-+static void secretmem_evict_inode(struct inode *inode)
-+{
-+	truncate_inode_pages_final(&inode->i_data);
-+	clear_inode(inode);
-+	/* The root has no state; failed setup can call iput() before attachment. */
-+	if (inode->i_private)
-+		secretmem_destroy_inode_priv(inode);
-+}
-+
-+static const struct super_operations secretmem_super_ops = {
-+	.statfs		= simple_statfs,
-+	.evict_inode	= secretmem_evict_inode,
-+};
-+
- static int secretmem_init_fs_context(struct fs_context *fc)
- {
- 	struct pseudo_fs_context *ctx;
-@@ -342,6 +345,7 @@ static int secretmem_init_fs_context(str
- 	ctx = init_pseudo(fc, SECRETMEM_MAGIC);
- 	if (!ctx)
- 		return -ENOMEM;
-+	ctx->ops = &secretmem_super_ops;
- 
- 	return 0;
- }
+ 	return ret;
 _
 
-Patches currently in -mm which might be from pocj8ur4in@gmail.com are
+Patches currently in -mm which might be from nitin.r.gote@intel.com are
 
 
