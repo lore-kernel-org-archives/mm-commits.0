@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065541;
-	b=2ItMHxgeyto9hkyqczy63e52IsT2oPe5+lL1Hb9+Enaq7Qqq7Vsu/fXbXesDdakNCShG
-	 WYys2eRqeQ/JMhoNdkd31CnrwjseMs+3BtJefJRkciRjp8jpm2726Bp7vLe/FFL9+8CqM
-	 w/7vhP2RQ0kVjHxDPwo5WqPWNpKlzq7m6IuDFwEPqCFWsbF5oarznnM9Z/oc/Zltw5Ttb
-	 BQ5dtz9k1N7gW8eUwa0wf4MNShXgwostYSd1f6zyBT1XzKk50JmNOqm7fveemOMfvyEPd
-	 bbpvXsQvlwTpQ9SFcWhLYnJ6mW2q+b7eMI503wvgosViX2nh+51DlI1Xu/8+NSMBUPg==
+	t=1797065542;
+	b=dxw9ra4/O2BIvCLmAzFfmF7+Bp7vqJLWcaq1dpzfSA7pUoxZHKpX/gzRdfRZgJqbwePs
+	 /61c9ctFmk6MTY/Om0SR04TDIWAU1z8PFIqHlst2sfop4ZcyaE1UmhCxYAkqa0TnBg6Mb
+	 mc2wGqHBxVB8ZTvPCTA9ZKhY7rGSZDPeIjlwOUqfCkmEhrityLCuaBSpOXKBKqiaJWdmq
+	 MNad/YsO4OZ5D2niH9+NcOWc1LbmkvELiVcO/CpDB+XE7UPSstrBA8Khvmgjs3YrneaPp
+	 kPFPL2uir8LgwbPhMd7QfLVj/bYU5PYf9aeff8XBsvDmqo5OQcHTI9w9b9Tdm37kYbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065542;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=XjaGRkPrTL6f84Vjt+L2ykP3ThO+uMatY4PGU+bzMXE=;
-	b=BHEGwIlGcSvGer2iQiSBvuNZksduEBShYlV5Ni8LISlKgAGIVjFL4DOJGvGXrq94dP0a
-	 o7Ppqrj5XTCA4/oOpfYqWvoZ1Aq49lDKGCMRI1u+uHLmVneX5SSBFqkM6c8GvotTyiwDf
-	 r9L8GFzmlQLDw+m3KYGKxNwsFqCewLnsWb5JR8MvKLa6K2GFbcIFybZ7bM2nLgPdylsmj
-	 JNsqNJ7cKtzlpGRdFxazJtIV1CEZ1YUWW5tTT0f6HYJ06UhVxFxiwnf/l6V/dIk2C8V94
-	 tc624S9kLyj4eKXJPkqQ2vcqj18R84Pd9eaAvFViOndzX0bTDbE//CcOckp4YYx2wtA==
+	bh=OKV0qE90nAjcz3u7KiXMo6xDfRkBl3jazMs3dDYju4k=;
+	b=PnVrWS/4bRZ+Q5SjVE95yU2MOiuXx8VQCba/iZGfFR3KKLJCh54cx8G2X/5YkcKGVHK1
+	 KzmqSasUFx4Of52+5Kbd6Rm62QzQzmjX6Mk6uUE8l232TsTTjvJdU1K+WQZxtqu/ANKyJ
+	 GaQpxJm3PfMPM0NphP80CsfKQMnSe9X01Xq6tUI7xjUv4KPkLK8vrOe3fnqGMcT3izHon
+	 4vlvNniH0sKpCvVgcHzb0T2PqC/8KUxC3HnMydOdED0JKHm52ZMKDvOiKIgOuZ9PAP8U0
+	 /fz7bYm8djflbFPj/fQD/Zf5G7+E9HxhoEIbPFDMfB73tsdrwyEIAgJru9vKQ7RKf5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=R5xkFaE4;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZYNBAy67;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85863606A31D
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC105606A31A
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=R5xkFaE4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F4401F01562;
-	Sat, 12 Dec 2026 08:52:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZYNBAy67
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92DD51F00936;
+	Sat, 12 Dec 2026 08:52:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065541;
-	bh=XjaGRkPrTL6f84Vjt+L2ykP3ThO+uMatY4PGU+bzMXE=;
+	d=linux-foundation.org; s=korg; t=1797065542;
+	bh=OKV0qE90nAjcz3u7KiXMo6xDfRkBl3jazMs3dDYju4k=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=R5xkFaE42LIWCv7tCmYCZMN5CIn61LIsAWCmnziYN987LYywuixb8JuhKvVTJbi8M
-	 GYYJ/bKb/Zs7gMe1BQPj7d7fbvjJ6yjhJncT8FUCnA04ekGeQWsJQuLDlpU15DwrAp
-	 Z46mb3ms/ZnRW3H4h2l47PKVCTWiaY/Xhteyss3g=
-Date: Sat, 12 Dec 2026 00:52:20 -0800
+	b=ZYNBAy67oW1ZokUeAeeQoMmMggNvpEKbZy1N4Vv+dDWsa1jUZkUQehh3ZkVAUNIp7
+	 DSBVAvc4bTucWtEEUilJ6v8SqA1JdabkzufGkb40RBT0dmgX//8pbS/KB0DM3cwztH
+	 UC5wVf31yj7yE86ENEnhi17GvAdd9Bc46yMMxtEQ=
+Date: Sat, 12 Dec 2026 00:52:22 -0800
 To: mm-commits@vger.kernel.org,rppt@kernel.org,peterx@redhat.com,
 	david@kernel.org,chris@chrisdown.name,azpijr@gmail.com,mason@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129-fixes-uffd-fork-acct-v1-1-f39cc449d92c@kernel.org>
-References: <20261129-fixes-uffd-fork-acct-v1-1-f39cc449d92c@kernel.org>
-Subject: [merged mm-stable] mm-userfaultfd-account-memory-allocated-for-unmap-events.patch removed from -mm tree
-Message-Id: <20261212085221.4F4401F01562@smtp.kernel.org>
+In-Reply-To: <20261129-fixes-uffd-fork-acct-v1-2-f39cc449d92c@kernel.org>
+References: <20261129-fixes-uffd-fork-acct-v1-2-f39cc449d92c@kernel.org>
+Subject: [merged mm-stable] mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch removed from -mm tree
+Message-Id: <20261212085222.92DD51F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,52 +56,46 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/userfaultfd: account memory allocated for unmap events
+     Subject: mm/userfaultfd: drop fork context reference outside event_wqh.lock
 has been removed from the -mm tree.  Its filename was
-     mm-userfaultfd-account-memory-allocated-for-unmap-events.patch
+     mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: mm/userfaultfd: account memory allocated for unmap events
-Date: Sun, 29 Nov 2026 18:25:07 +0200
+Subject: mm/userfaultfd: drop fork context reference outside event_wqh.lock
+Date: Sun, 29 Nov 2026 18:25:08 +0200
 
-Patch series "mm/userfaultfd: fixes for unmap and fork events".
+When userfaultfd_ctx_read() handles UFFD_EVENT_FORK, it takes a temporary
+reference to the userfaultfd context of the child and drops it with
+event_wqh.lock held and interrupts disabled.
 
-These are two small fixes for userfaultfd events.
+If the forking task is killed and userfaultfd_ctx_read() fails to create a
+file descriptor for the new context, this may be the last reference to
+that context.  The context, in turn, may hold the last reference to the
+mm_struct of the child.  Dropping it also frees the pgd, and x86 takes
+pgd_lock, which is not IRQ-safe, to remove the pgd from pgd_list.
 
-The first patch charges the memory allocated for unmap events to a memory
-cgroup, so that these events can't be abused to bypass memcg memory limits.
+This can deadlock with __split_large_page(), which calls flush_tlb_all()
+with pgd_lock held.  Unless the CPU supports INVLPGB, flush_tlb_all()
+sends IPIs and waits for all CPUs, but the CPU running
+userfaultfd_ctx_read() spins on pgd_lock with interrupts disabled.
 
-The second patch fixes a purely theoretical deadlock in the handling of
-fork events. So many unlikely things have to happen at the same time that
-it's hard to imagine anybody hitting it in real life, but it's easy to fix.
+There is also a possible deadlock with aio.  When free_ioctx_users()
+cancels poll requests, it can take fd_wqh.lock in softirq context. 
+event_wqh.lock nests inside fd_wqh.lock, so all the locks taken under
+event_wqh.lock must be IRQ-safe.
 
+The stars have to align for any of this to happen, but it's easy to avoid.
 
-This patch (of 2):
-
-When memory registered with UFFD_FEATURE_EVENT_UNMAP is unmapped,
-userfaultfd_unmap_prep() allocates a small structure for each userfaultfd
-context that should be notified. These structures are usually freed only
-after the monitor reads the events, so userspace controls how many of them
-are allocated and how long they stay around.
-
-They are allocated with GFP_KERNEL, so this memory is not charged to any
-memory cgroup and memory cgroup limits don't apply to it.
-
-Use GFP_KERNEL_ACCOUNT to charge this memory to the memory cgroup of the
-task that does the unmap.
-
-When the memory cgroup reaches its limit, the allocation can now trigger
-reclaim or the OOM killer there. If the charge fails, it is handled in the
-same way as any other failure of this allocation.
+Drop the reference after releasing event_wqh.lock, just like
+userfaultfd_event_wait_completion() does.
 
 [rppt@kernel.org: rewrote the changelog]
-Link: https://lore.kernel.org/20261129-fixes-uffd-fork-acct-v1-0-f39cc449d92c@kernel.org
-Link: https://patch.msgid.link/20261129-fixes-uffd-fork-acct-v1-1-f39cc449d92c@kernel.org
-Fixes: 897ab3e0c49e ("userfaultfd: non-cooperative: add event for memory unmaps")
+Link: https://patch.msgid.link/20261129-fixes-uffd-fork-acct-v1-2-f39cc449d92c@kernel.org
+Fixes: bfe4037e722e ("aio: implement IOCB_CMD_POLL")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
@@ -110,23 +104,47 @@ Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Reviewed-by: Chris Down <chris@chrisdown.name>
 Tested-by: Chris Down <chris@chrisdown.name>
-  Link: https://lore.kernel.org/axCm0wXyMbYOTHys@chrisdown.name
+  Link: https://lore.kernel.org/axCm1YqglJLIJp2r@chrisdown.name
 Cc: Peter Xu <peterx@redhat.com>
 
- mm/userfaultfd.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/userfaultfd.c |   17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
---- a/mm/userfaultfd.c~mm-userfaultfd-account-memory-allocated-for-unmap-events
+--- a/mm/userfaultfd.c~mm-userfaultfd-drop-fork-context-reference-outside-event_wqhlock
 +++ a/mm/userfaultfd.c
-@@ -3260,7 +3260,7 @@ int userfaultfd_unmap_prep(struct vm_are
- 	    has_unmap_ctx(ctx, unmaps, start, end))
- 		return 0;
+@@ -3540,12 +3540,6 @@ static ssize_t userfaultfd_ctx_read(stru
+ 		ret = resolve_userfault_fork(fork_nctx, inode, msg);
+ 		spin_lock_irq(&ctx->event_wqh.lock);
+ 		if (!list_empty(&fork_event)) {
+-			/*
+-			 * The fork thread didn't abort, so we can
+-			 * drop the temporary refcount.
+-			 */
+-			userfaultfd_ctx_put(fork_nctx);
+-
+ 			uwq = list_first_entry(&fork_event,
+ 					       typeof(*uwq),
+ 					       wq.entry);
+@@ -3581,10 +3575,17 @@ static ssize_t userfaultfd_ctx_read(stru
+ 			 * it succeeded we'll hold it because the new
+ 			 * uffd references it.
+ 			 */
+-			if (ret)
+-				userfaultfd_ctx_put(fork_nctx);
++			if (!ret)
++				fork_nctx = NULL;
+ 		}
+ 		spin_unlock_irq(&ctx->event_wqh.lock);
++
++		/*
++		 * Drop the temporary refcount unlocked, it can be the
++		 * last one and free the child mm.
++		 */
++		if (fork_nctx)
++			userfaultfd_ctx_put(fork_nctx);
+ 	}
  
--	unmap_ctx = kzalloc_obj(*unmap_ctx);
-+	unmap_ctx = kzalloc_obj(*unmap_ctx, GFP_KERNEL_ACCOUNT);
- 	if (!unmap_ctx)
- 		return -ENOMEM;
- 
+ 	return ret;
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
