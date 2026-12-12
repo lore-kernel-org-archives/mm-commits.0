@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065606;
-	b=bbteOxEYUTWaB2nDTLaP/NbU0Bfb5o3iG+F98oTcr7KY0zMVtF5ZtAT6kN5uIJ5Dau6W
-	 UaCe4FBrIXwoiHQ0oq2nl9gKI9O+6s+9+caijfHenrIJ131i/zXUGrfiSSF2zaZ/mVhen
-	 uqNN44eQGrTg5If/K+s4woc2DiNn+Hgdwog2ico/oX+B7kQSRT+G2spGNoiQZV23I/Yly
-	 bpu9qO/z2bkkpXOSPc8nr4DMbpfBVWqXMEzUvHUo59dS8oSZWUg/iUIxCOnT7MuRuyBDa
-	 8mmNifO7k7+hCO3FW6HS7+v/gXVNaXoDO9rC3Cvy3kmZN0EacUPUxksKOkjc1nAkFlg==
+	t=1797065607;
+	b=f5rupSFDXEPCb9J7aiIdHITUcm0bbA1P6RWiR3XQoFvJMCzICWrSZkoJIA89ic+4WwlT
+	 S/1pCXu5VxUCkmiZQbxRGZGF+vVB3jVSPk81jPl8g4lWgF7LRnDuEs8UdJY8lD1i3A20S
+	 gw1E6Y0RTTC510L+JEwnQTwtbdd4HbCREQSAcObHP+1tSMxJOJ+h6D0601zeFgIdamYf/
+	 4R4haDSzB3ycAETYgwwfj4i6Ya24gcmydTz+Yf/l4X7X+5MER+fg6Ycn8Z6KMOMUhzegO
+	 p863NKUI4EuakwYJA6VnT/IbdRiUBQnn0pRAnJckzgN9D69njNCGsllHMTwfI1uNWLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065607;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=XxkevxMoucKPeV+DZR2qnINbd9Mpb+BEz3MeCcYaGtc=;
-	b=5ZiK1p1pG9gXylpJRlub2L7TKe0fcEfQdipq2LuJmO9UAQpuX9vNObVNEiOD4GKfNOcf
-	 GWe/lyIZAYgI9tqk14GyMoW+3ygYMsJJi0cElcCz0aKWnaPSFMLzdZt6BCtSqyUjMs3Cy
-	 QadWc7CYBu39t9kE/feXBzGMmjvg6trLXRDeh99jV4O0EFPrsc+xJGxKKM2Cx2rtwgmTc
-	 Qs65dg6iXV+BeuZSrfDJ95lh0hw9DZB4kNyaB3z6L1w5VEFV8NWeSv0ij5WuU2L/iJnm5
-	 uYUcb3xtSM2ZQD+BNjoCpMqTs1upd9Xdz3ekHH3m1ndYlwaD8ckjguDyaMI6pPTcg3w==
+	bh=nWAD9Mvoue86uJucwRbtbRr2IQ+cLnLh/RkWVS+NoqQ=;
+	b=ZE/6yUvPURTDN6PAYjW125BZKZfSGx6lTbreUwfwyKdoaCJc6NdY12GnIi5yhziA9rIi
+	 WxlSALjCL5R9exqailPejOd3TfigYSsIYKCv+LKf7Q4aoIEen7MX0YBhjO5KOFGKSt0bY
+	 clA0lzrJD+oPSu+zJY/uBUVT3k0e7oA2x6w+k9iaV/eK26ipTz1TGdocidTZm7HvFjZGy
+	 4DeqErlwxK30hvtDXlQruz6GoX0eYSRbr1JfUPR1o9SFbQ8pQZtSdzwNkEEYlLrDI/urT
+	 pReXBSPy4iwSMC+jd2Ofe5lPsL07Jl3toTyoDEd5xD34bLuVbkGazCtXrAmkc/4O9Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2hWcwFpV;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y9HZinTU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FADA60A2606;
-	Sat, 12 Dec 2026 08:53:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA8A960A2613
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2hWcwFpV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C761F0156A;
-	Sat, 12 Dec 2026 08:53:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y9HZinTU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 742B91F01562;
+	Sat, 12 Dec 2026 08:53:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065606;
-	bh=XxkevxMoucKPeV+DZR2qnINbd9Mpb+BEz3MeCcYaGtc=;
+	d=linux-foundation.org; s=korg; t=1797065607;
+	bh=nWAD9Mvoue86uJucwRbtbRr2IQ+cLnLh/RkWVS+NoqQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2hWcwFpVXwd50ZunZCkOd4gORvKpDonE1rW/uNNjCYaQw9Wkpi4IvhCOQ1SZXPTvR
-	 yWFWDELVZKGpXAdOi0rP7HNjRBB+LF5fHRV5cvjv3WDXrCOBSm5/KmBY5OZj2XCGtq
-	 qFAI/PB7iueoxwS59AsccFY3Qo7mo+2TjkEFHP+c=
-Date: Sat, 12 Dec 2026 00:53:25 -0800
-To: mm-commits@vger.kernel.org,youngjun.park@lge.com,stable@vger.kernel.org,
-	nphamcs@gmail.com,kasong@tencent.com,chrisl@kernel.org,baoquan.he@linux.dev,
-	baohua@kernel.org,albinwyang@tencent.com,akpm@linux-foundation.org
+	b=y9HZinTUl+nqrCxwG6I+rZIWH8Tu3fgyasVOZvmPxGKoL5JRvBk0tyv2D6wvpAw14
+	 WKuQNetMURRbFg+W8/JgoQ0zqEV6HdrLJavGVDYPUBjTt9mdhuu8tQtu1Zd7bPcE4z
+	 S8jbVc8Skxa2k+dig2kOG1QepiBixv/MTZgNN+ng=
+Date: Sat, 12 Dec 2026 00:53:27 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,tj@kernel.org,
+	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
+	harry@kernel.org,hannes@cmpxchg.org,ast@kernel.org,shakeel.butt@linux.dev,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205031449.319131-1-albin_yang@163.com>
-References: <20261205031449.319131-1-albin_yang@163.com>
-Subject: [merged mm-stable] mm-swap-skip-devices-without-swp_page_discard-in-swap_sync_discard.patch removed from -mm tree
-Message-Id: <20261212085326.48C761F0156A@smtp.kernel.org>
+In-Reply-To: <20261204215709.4129739-2-shakeel.butt@linux.dev>
+References: <20261204215709.4129739-2-shakeel.butt@linux.dev>
+Subject: [merged mm-stable] memcg-add-nmi-stat-deltas-before-marking-the-css-updated.patch removed from -mm tree
+Message-Id: <20261212085327.742B91F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,95 +57,139 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
+     Subject: memcg: add NMI stat deltas before marking the css updated
 has been removed from the -mm tree.  Its filename was
-     mm-swap-skip-devices-without-swp_page_discard-in-swap_sync_discard.patch
+     memcg-add-nmi-stat-deltas-before-marking-the-css-updated.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Wei Yang <albinwyang@tencent.com>
-Subject: mm/swap: skip devices without SWP_PAGE_DISCARD in swap_sync_discard()
-Date: Sat,  5 Dec 2026 11:14:49 +0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+Subject: memcg: add NMI stat deltas before marking the css updated
+Date: Fri, 04 Dec 2026 13:57:08 -0800
 
-swap_sync_discard() walks swap_active_head and, for every device, drops
-and re-takes the global swap_lock and does a get/put_swap_device() round
-trip.  A device without SWP_PAGE_DISCARD can never make this function
-return true, because swap_do_scheduled_discard() is only reached under
-that flag.  For such devices all of that work is pure overhead.
+Patch series "memcg: fix memcg stat updates made in NMI".
 
-Skip them without dropping swap_lock.  A skipped device cannot affect ret
-or any global state, so folio_alloc_swap() behaves identically.  Holding
-the lock keeps 'next' on the list (plist_del() takes the same lock), so
-the plist_node_empty() re-check below is unnecessary here; visited devices
-still unlock/relock and re-validate as before.  The inner check after
-spin_unlock() is redundant, so drop it as well.
+Two fixes for memcg stat updates made in NMI.  Both affect only the
+architectures where this_cpu operations are not NMI safe but atomics are
+(CONFIG_MEMCG_NMI_SAFETY_REQUIRES_ATOMIC: powerpc, sparc64, and arm and sh
+where cmpxchg is NMI safe).  There, stat updates made in NMI go to
+atomics, and flush_nmi_stats() folds them in when the css is flushed.
 
-We backported the upstream swap sync-discard changes into our 6.6-based
-kernel.  LTP/stress-ng swap stress testing then drove swap 100% full and
-triggered a hung_task panic: the vmcore showed 17 of 256 CPUs spinning on
-swap_lock here, with 25 active devices and none carrying SWP_PAGE_DISCARD,
-while the mmap_read_lock holder starved on block tags.
+Patch 1 fixes the order in account_kmem_nmi_safe() and
+account_slab_nmi_safe().  They mark the css for flushing before they add
+the delta, so a flush on another CPU can run in between and miss the
+delta.  The delta then waits for the next update of that memcg, or never
+reaches the ancestors if the memcg is freed first.
 
-With swap full, each failed folio_alloc_swap() on an order-0,
-non-swapcache folio walks all N devices, costing 1+N+N+1 global swap_lock
-operations plus N get/put round trips.  The walk is over swap_active_head,
-so an empty avail list no longer lets it exit early.  The same code is
-present in current mainline.
+Patch 2 sends the MEMCG_KMEM update in memcg_uncharge_kmem() through
+account_kmem_nmi_safe().  memcg_uncharge_kmem() runs in NMI when
+kmalloc_nolock() or kfree_nolock() evicts an object stock slot, and it
+still calls mod_memcg_state(), whose per-CPU read-modify-writes are not
+NMI safe there.  Hitting it also needs slub_debug and a page size below
+64K.
 
-Measured on v7.4-rc4, strictly paired on the same machine (26 x 256MB swap
-devices, 16 concurrent workers, 512MB MADV_PAGEOUT chunks, swap 100%
-full), unpatched vs patched:
+A separate series makes percpu_ref gets, puts and releases NMI safe.  The
+two series don't depend on each other.
 
-  folio_alloc_swap avg      32.745 us  ->  1.505 us   (21.8x)
-  allocations in 30s         916,734   ->  6,216,609  (6.8x)
-  per-page                   30.2 us   ->  4.0 us     (7.6x)
-  spinlock slowpath/alloc     27.1     ->  1.87       (14.5x lower)
+Testing:
 
-The per-allocation cost used to grow linearly with the device count and is
-now independent of it.
+- Built for x86-64 (W=1 on mm/memcontrol.o at each patch), and for
+  ppc64le with 4K pages and ppc32 with LLVM, where
+  CONFIG_MEMCG_NMI_SAFETY_REQUIRES_ATOMIC=y.
 
-Semantics are unchanged: swap stayed 100% full in both runs, so allocation
-outcomes were identical, and swap_do_scheduled_discard() had 0 hits.  A
-separate test with 25 no-flag devices plus one enabled with
---discard=pages confirmed that flag-bearing devices still take the
-original path: swap_do_scheduled_discard() was called once per
-folio_alloc_swap() call, with no hung tasks or regression.
+- On x86-64 with ARCH_HAS_NMI_SAFE_THIS_CPU_OPS turned off, so that the
+  atomic NMI paths are used, a test runs kmalloc_nolock() and
+  kfree_nolock() in NMI, through a self NMI IPI, across 8 memcgs.
+  memcg_uncharge_kmem() ran in NMI 7 or 8 times per run, and afterwards
+  MEMCG_KMEM matched the page counter in every memcg. The race that
+  patch 1 fixes needs a flush to land between two instructions, and the
+  test does not reproduce it.
 
-Link: https://patch.msgid.link/20261205031449.319131-1-albin_yang@163.com
-Fixes: f9e82f99b377 ("mm/swapfile: fix list iteration when next node is removed during discard")
-Signed-off-by: Wei Yang <albinwyang@tencent.com>
+- The cgroup selftests test_core, test_kmem and test_memcontrol in a VM
+  give the same results with and without the series. The test cases
+  that fail in that VM also fail on the base kernel.
+
+
+This patch (of 2):
+
+On CONFIG_MEMCG_NMI_SAFETY_REQUIRES_ATOMIC architectures,
+account_kmem_nmi_safe() and account_slab_nmi_safe() keep stat updates made
+in NMI in atomics, which flush_nmi_stats() folds in when the css is
+flushed.  Since commit 8dcb0ed834a3 ("memcg: cgroup: call
+css_rstat_updated irrespective of in_nmi()"), they mark the css updated
+first and add the delta second.  Regular stat updates do it the other way
+around.
+
+With this order, a flush on another CPU can take the css off the update
+list and run flush_nmi_stats() between the two steps.  The delta then
+lands after the flush, while the css is no longer on the update list.  It
+waits there until the next update marks the css again.  If the memcg is
+freed first, the delta never reaches the ancestors, because
+css_rstat_exit() only flushes csses that are on the update list.
+
+Add the delta first.  If the css is not on the update list yet,
+__css_rstat_updated() puts it there with fully ordered cmpxchg operations,
+so a flush that takes the css off the list also sees the delta.  If the
+css is already on the list, a concurrent flush can still miss the update. 
+That is the race described in css_process_update_tree(), which regular
+updates have too.
+
+Link: https://lore.kernel.org/20261204215709.4129739-1-shakeel.butt@linux.dev
+Link: https://patch.msgid.link/20261204215709.4129739-2-shakeel.butt@linux.dev
+Fixes: 8dcb0ed834a3 ("memcg: cgroup: call css_rstat_updated irrespective of in_nmi()")
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Acked-by: Kairui Song <kasong@tencent.com>
-Reviewed-by: Baoquan He <baoquan.he@linux.dev>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: <stable@vger.kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Alexei Starovoitov <ast@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Tejun Heo <tj@kernel.org>
 
- mm/swapfile.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ mm/memcontrol.c |   14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
---- a/mm/swapfile.c~mm-swap-skip-devices-without-swp_page_discard-in-swap_sync_discard
-+++ a/mm/swapfile.c
-@@ -1509,10 +1509,11 @@ static bool swap_sync_discard(void)
- 	spin_lock(&swap_lock);
- start_over:
- 	plist_for_each_entry_safe(si, next, &swap_active_head, list) {
-+		if (!(si->flags & SWP_PAGE_DISCARD))
-+			continue;
- 		spin_unlock(&swap_lock);
- 		if (get_swap_device_info(si)) {
--			if (si->flags & SWP_PAGE_DISCARD)
--				ret = swap_do_scheduled_discard(si);
-+			ret = swap_do_scheduled_discard(si);
- 			put_swap_device(si);
- 		}
- 		if (ret)
+--- a/mm/memcontrol.c~memcg-add-nmi-stat-deltas-before-marking-the-css-updated
++++ a/mm/memcontrol.c
+@@ -3011,12 +3011,15 @@ static inline void account_slab_nmi_safe
+ 	} else {
+ 		struct mem_cgroup_per_node *pn = memcg->nodeinfo[pgdat->node_id];
+ 
+-		/* preemption is disabled in_nmi(). */
+-		__css_rstat_updated(&memcg->css, smp_processor_id());
+ 		if (idx == NR_SLAB_RECLAIMABLE_B)
+ 			atomic_add(nr, &pn->slab_reclaimable);
+ 		else
+ 			atomic_add(nr, &pn->slab_unreclaimable);
++		/*
++		 * Mark the css after the update, like regular stat updates
++		 * do. Preemption is disabled in_nmi().
++		 */
++		__css_rstat_updated(&memcg->css, smp_processor_id());
+ 	}
+ }
+ #else
+@@ -3235,9 +3238,12 @@ static inline void account_kmem_nmi_safe
+ 	if (likely(!in_nmi())) {
+ 		mod_memcg_state(memcg, MEMCG_KMEM, val);
+ 	} else {
+-		/* preemption is disabled in_nmi(). */
+-		__css_rstat_updated(&memcg->css, smp_processor_id());
+ 		atomic_add(val, &memcg->kmem_stat);
++		/*
++		 * Mark the css after the update, like regular stat updates
++		 * do. Preemption is disabled in_nmi().
++		 */
++		__css_rstat_updated(&memcg->css, smp_processor_id());
+ 	}
+ }
+ #else
 _
 
-Patches currently in -mm which might be from albinwyang@tencent.com are
+Patches currently in -mm which might be from shakeel.butt@linux.dev are
 
 
