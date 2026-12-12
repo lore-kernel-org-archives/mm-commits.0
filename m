@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065632;
-	b=Q160fhiHE9qzyEhOtuNigbOgdaTaakmsg2KnLSI4lUQl3wUEJwsMIfHVGp/RotbCUz91
-	 Z6qkkhVdv+8q7/HT4jxcG0ChEwfbH0PVgzU0OHs6aTTYe802Sr8kEat+z3Nd8KEiG1P0P
-	 msp9qBlTpB+ni/a5hz3ulXWwOQx1oIlrExcs39UlYcpIHbl7W+rCrhWb2Go0JtEWbGX/I
-	 1/ihw8cX2frf9xcFTHXarwYRgHFs8vzI/6HKe1MgkomLdVNPJo63wYEY05wU+JoB1pZRW
-	 hsypodpr0TzBw2jXHv1zT3t7YyoVc+tUyCplRBzGR/i4tPl8dbTBTp9uloLUjVw+afA==
+	t=1797065634;
+	b=xv6Bw4r4c0yuA9p3SdPGiDt2ZxuzvQ05aZOFzXLpBvEXT0rf4DG6L/mzLyYPjaFLWIDH
+	 mAHX+/U58Wf6pcCq2K248boJ88kncmmUILXbF1urrDg1r21h7m2UsXn40n1zUQPkeJWKt
+	 Xa5HEMsDN9S/IkIYhM3ppbNqKDKk7u8HuQflXwIWyVeME2X4UrC+INfsr50RzkMaYQLyF
+	 1PG3O9OEwruJhU8hU/MR3+G5FbtCIfzM2qwxiBBnbqUW6u0cp05u5lz5kdWHJUnVu8RMw
+	 TqwoFTu5oIP2m77bgs0PJG5ZPrFn678/qq3lMg/Ua1HfJwZQOpf+ah+NF2YRNq5az4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065632;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065634;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=dLrvFVVpzQCgv59lEj/MDLtWJ8fFpUyCZ+BeBFHH1tw=;
-	b=GfhI6l5op6Jz+FnfWxF+90/sdmZsCaRtz1ludrwJMdjYn9W4V2+MOp9iJhVhcjSL5Ai9
-	 ugZ3cRYNUOq0m3sRN0MbzG0V4LJCDHZvXq3Qpmm5OiWMM1jDrV/gjhtmXuI2G5F0WjZDh
-	 dOc5CahBHhwErLiMScFMWc2Xs/pKgCdNFKbhAXitkOAdqFw7nhzxPH7R+TMakLpwuDOLB
-	 Cpd6f8ghaIsl/cQEWVKsR7LU6UGmFruU0rJ9uutnuE14prjtbZ3hO3OzBx8BvGzyhaMyE
-	 Ozizthux3mqbzXIVdBXGw884DcCXB0O0r5+jYN91bf8jOn5L7Cxut5O6GlPOxyBM36g==
+	bh=dW71NUA5MP+ja9xEljTHAVA3xdDGc535/lVBoYBgEfs=;
+	b=HX/Zj3/DmvNG2v+uH3XaaqamSQgm10erjM0O7oao+4Po6zJcP+Hc9E3pXpcY2QqiP1Aj
+	 4wUG6qoH/MgvpUt13NjIyC4GNn+IH0UziqDckR2s7kAVVS4vdVWrMSh3ruCl8ojxpWWuk
+	 DLzVBBkLEoQPfWxdp2GgxOAWOcNXXWSsafezmU0blVow51e0FMTjAvR9nLQThul3OVIX4
+	 JzAv0F6l3lEXFdkRuR7YPHFoRHPTR0Iyg1LKu643TyGyQBH+gieCjOJFiG1T4dtbh+94y
+	 zXN7afs/LH/DkJImm+3qL0ixAbcFk1pvaRjnPIN64jnvFHLQZOpAyNK+rrdCXixEoYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SxY3oTKj;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s0GrEqrB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8A8606A695
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EC6606A32D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SxY3oTKj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E581F00936;
-	Sat, 12 Dec 2026 08:53:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s0GrEqrB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EE511F01562;
+	Sat, 12 Dec 2026 08:53:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065632;
-	bh=dLrvFVVpzQCgv59lEj/MDLtWJ8fFpUyCZ+BeBFHH1tw=;
+	d=linux-foundation.org; s=korg; t=1797065634;
+	bh=dW71NUA5MP+ja9xEljTHAVA3xdDGc535/lVBoYBgEfs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=SxY3oTKj6NIjoaKAfbMRBluDK60pjIf+ReM4Ek3FiJ2+JKSPR9iPxvdP3ylM0RsS/
-	 zDn9fDA1UH+I1+7E9pczVQEE5TPrQMxG17xYz8JcYB8nRh2Nz4sf2b8JKD3tRYGvJN
-	 Vsx8rJo/vlOvzA4JdrXzyIqVR7TTEdF3Q0rit+sc=
-Date: Sat, 12 Dec 2026 00:53:52 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,sstabellini@kernel.org,
-	rppt@kernel.org,qi.zheng@linux.dev,osalvador@suse.de,
-	oleksandr_tyshchenko@epam.com,mhocko@suse.com,liam@infradead.org,
-	lance.yang@linux.dev,jgross@suse.com,david@kernel.org,azpijr@gmail.com,
-	songmuchun@bytedance.com,akpm@linux-foundation.org
+	b=s0GrEqrBoxHQcpYafAuqUBZzo3ML1OhdxnvkrVZ/7q5PddbIkkqltJhAWRTagS8sV
+	 Mo+EDn+Oik42X+9ca+e1uZY3J52+NUP04vQ7ieeIKhTEu312hBUAo3O4ZW44ocgBWV
+	 popCiatXS8FT6EaPaxGM/DcUQ2XOh2ZRUtvRBblU=
+Date: Sat, 12 Dec 2026 00:53:53 -0800
+To: mm-commits@vger.kernel.org,osalvador@kernel.org,muchun.song@linux.dev,
+	lihongbo22@huawei.com,david@kernel.org,brauner@kernel.org,
+	studyjinhuang@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208034431.2106799-5-songmuchun@bytedance.com>
-References: <20261208034431.2106799-5-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch removed from -mm tree
-Message-Id: <20261212085352.76E581F00936@smtp.kernel.org>
+In-Reply-To: <20261210111950.852198-1-studyjinhuang@gmail.com>
+References: <20261210111950.852198-1-studyjinhuang@gmail.com>
+Subject: [merged mm-stable] hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint.patch removed from -mm tree
+Message-Id: <20261212085354.0EE511F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,253 +56,57 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
+     Subject: hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode tracepoint
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
+     hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/hugetlb_vmemmap: remove HPG_vmemmap_optimized
-Date: Tue, 08 Dec 2026 11:44:31 +0800
+From: Jin Huang <studyjinhuang@gmail.com>
+Subject: hugetlbfs: fix stale i_mode in hugetlbfs_destroy_inode tracepoint
+Date: Thu, 10 Dec 2026 04:19:50 -0700
 
-HPG_vmemmap_optimized duplicates the state recorded in the shared vmemmap
-backing page and must be updated on every mapping transition.  Derive the
-state with folio_test_vmemmap_optimized() instead and remove the flag and
-its explicit updates to simplify the code.
+If security_inode_alloc() fails in inode_init_always(), e.g.  because the
+LSM inode blob cannot be allocated, alloc_inode() passes the inode
+straight to ->destroy_inode().  hugetlbfs_destroy_inode() then emits the
+hugetlbfs_destroy_inode event, which records i_mode, but nothing has set
+i_mode yet: hugetlbfs_get_inode() sets it only after new_inode() returns,
+and inode_init_always() does not reset it.  The event thus reports the
+mode of the hugetlbfs inode that last used the slab object, next to ino 0:
 
-Link: https://patch.msgid.link/20261208034431.2106799-5-songmuchun@bytedance.com
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+  hugetlbfs_destroy_inode: dev 0,62 ino 0 mode 0100751 size 0 nlink 1 ...
+
+Zero i_mode in hugetlbfs_alloc_inode(), as xfs_inode_alloc() does.
+
+Link: https://patch.msgid.link/20261210111950.852198-1-studyjinhuang@gmail.com
+Fixes: 014ad7c42a69 ("hugetlbfs: use tracepoints in hugetlbfs functions.")
+Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Oscar Salvador <osalvador@suse.de>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-e475efcf-eddb-4811-8c0f-aa346aae02fc
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Juergen Gross <jgross@suse.com>
-Cc: Stefano Stabellini <sstabellini@kernel.org>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>
+Cc: Hongbo Li <lihongbo22@huawei.com>
+Cc: Christian Brauner <brauner@kernel.org>
 
- include/linux/hugetlb.h |    3 --
- mm/hugetlb.c            |   15 +++++--------
- mm/hugetlb_vmemmap.c    |   43 ++++++--------------------------------
- mm/memory-failure.c     |    4 +--
- 4 files changed, 15 insertions(+), 50 deletions(-)
+ fs/hugetlbfs/inode.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/include/linux/hugetlb.h~mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized
-+++ a/include/linux/hugetlb.h
-@@ -610,7 +610,6 @@ hugetlb_get_unmapped_area(struct file *f
-  *	modifications require hugetlb_lock.
-  * HPG_freed - Set when page is on the free lists.
-  *	Synchronization: hugetlb_lock held for examination and modification.
-- * HPG_vmemmap_optimized - Set when the vmemmap pages of the page are freed.
-  * HPG_raw_hwp_unreliable - Set when the hugetlb page has a hwpoison sub-page
-  *     that is not tracked by raw_hwp_page list.
-  */
-@@ -619,7 +618,6 @@ enum hugetlb_page_flags {
- 	HPG_migratable,
- 	HPG_temporary,
- 	HPG_freed,
--	HPG_vmemmap_optimized,
- 	HPG_raw_hwp_unreliable,
- 	HPG_cma,
- 	__NR_HPAGEFLAGS,
-@@ -679,7 +677,6 @@ HPAGEFLAG(RestoreReserve, restore_reserv
- HPAGEFLAG(Migratable, migratable)
- HPAGEFLAG(Temporary, temporary)
- HPAGEFLAG(Freed, freed)
--HPAGEFLAG(VmemmapOptimized, vmemmap_optimized)
- HPAGEFLAG(RawHwpUnreliable, raw_hwp_unreliable)
- HPAGEFLAG(Cma, cma)
- 
---- a/mm/hugetlb.c~mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized
-+++ a/mm/hugetlb.c
-@@ -1466,7 +1466,7 @@ void remove_hugetlb_folio(struct hstate
- 	 * pages.  Otherwise, someone (memory error handling) may try to write
- 	 * to tail struct pages.
- 	 */
--	if (!folio_test_hugetlb_vmemmap_optimized(folio))
-+	if (!folio_test_vmemmap_optimized(folio))
- 		__folio_clear_hugetlb(folio);
- 
- 	h->nr_huge_pages--;
-@@ -1478,14 +1478,13 @@ void add_hugetlb_folio(struct hstate *h,
- {
- 	int nid = folio_nid(folio);
- 
--	VM_BUG_ON_FOLIO(!folio_test_hugetlb_vmemmap_optimized(folio), folio);
-+	VM_BUG_ON_FOLIO(!folio_test_vmemmap_optimized(folio), folio);
- 
- 	lockdep_assert_held(&hugetlb_lock);
- 
- 	/* Callers must clear transient flags before returning to the pool. */
- 	VM_WARN_ON_ONCE_FOLIO((unsigned long)folio->private &
--			      ~(BIT(HPG_vmemmap_optimized) |
--				BIT(HPG_raw_hwp_unreliable) |
-+			      ~(BIT(HPG_raw_hwp_unreliable) |
- 				BIT(HPG_cma)), folio);
- 
- 	INIT_LIST_HEAD(&folio->lru);
-@@ -1506,7 +1505,7 @@ void add_hugetlb_folio(struct hstate *h,
- static void __update_and_free_hugetlb_folio(struct hstate *h,
- 						struct folio *folio)
- {
--	bool clear_flag = folio_test_hugetlb_vmemmap_optimized(folio);
-+	bool clear_flag = folio_test_vmemmap_optimized(folio);
- 
- 	if (hstate_is_gigantic_no_runtime(h)) {
- 		/* Callers must filter gigantic_no_runtime upstream. */
-@@ -1614,7 +1613,7 @@ static inline void flush_free_hpage_work
- static void update_and_free_hugetlb_folio(struct hstate *h, struct folio *folio,
- 				 bool atomic)
- {
--	if (!folio_test_hugetlb_vmemmap_optimized(folio) || !atomic) {
-+	if (!folio_test_vmemmap_optimized(folio) || !atomic) {
- 		__update_and_free_hugetlb_folio(h, folio);
- 		return;
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-fix-stale-i_mode-in-hugetlbfs_destroy_inode-tracepoint
++++ a/fs/hugetlbfs/inode.c
+@@ -1208,6 +1208,7 @@ static struct inode *hugetlbfs_alloc_ino
+ 		hugetlbfs_inc_free_inodes(sbinfo);
+ 		return NULL;
  	}
-@@ -3384,8 +3383,6 @@ static void __init gather_bootmem_preall
- 		memmap_init_compound_page(page, pfn, zone, huge_page_order(h));
- 		init_new_hugetlb_folio(folio);
- 
--		if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
--			folio_set_hugetlb_vmemmap_optimized(folio);
- 		section_set_compound_order_range(pfn, nr_pages, 0);
- 
- 		list_add(&folio->lru, &folio_list);
-@@ -4018,7 +4015,7 @@ static long demote_free_hugetlb_folios(s
- 		int i;
- 		bool cma;
- 
--		if (folio_test_hugetlb_vmemmap_optimized(folio))
-+		if (folio_test_vmemmap_optimized(folio))
- 			continue;
- 
- 		cma = folio_test_hugetlb_cma(folio);
---- a/mm/hugetlb_vmemmap.c~mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized
-+++ a/mm/hugetlb_vmemmap.c
-@@ -399,6 +399,9 @@ static int vmemmap_restore_folio(const s
- 	int ret, nid = folio_nid(folio);
- 	LIST_HEAD(vmemmap_pages);
- 
-+	if (!folio_test_vmemmap_optimized(folio))
-+		return 0;
-+
- 	start += VMEMMAP_OPTIMIZATION_SIZE;
- 	ret = alloc_vmemmap_page_list(&vmemmap_pages, (end - start) / PAGE_SIZE,
- 				      nid, GFP_KERNEL);
-@@ -418,18 +421,8 @@ early_param("hugetlb_free_vmemmap", huge
- 
- static int __hugetlb_vmemmap_restore_folio(struct folio *folio, unsigned long flags)
- {
--	int ret;
--
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
--
--	if (!folio_test_hugetlb_vmemmap_optimized(folio))
--		return 0;
--
--	ret = vmemmap_restore_folio(folio, flags);
--	if (!ret)
--		folio_clear_hugetlb_vmemmap_optimized(folio);
--
--	return ret;
-+	return vmemmap_restore_folio(folio, flags);
++	p->vfs_inode.i_mode = 0;
+ 	return &p->vfs_inode;
  }
  
- /**
-@@ -467,7 +460,7 @@ long hugetlb_vmemmap_restore_folios(stru
- 	unsigned long flags = VMEMMAP_DEFER_TLB_FLUSH;
- 
- 	list_for_each_entry_safe(folio, t_folio, folio_list, lru) {
--		if (folio_test_hugetlb_vmemmap_optimized(folio)) {
-+		if (folio_test_vmemmap_optimized(folio)) {
- 			ret = __hugetlb_vmemmap_restore_folio(folio, flags);
- 			if (ret)
- 				break;
-@@ -489,37 +482,15 @@ static int __hugetlb_vmemmap_optimize_fo
- 					    struct list_head *vmemmap_pages,
- 					    unsigned long flags)
- {
--	int ret;
--
- 	VM_WARN_ON_ONCE_FOLIO(!folio_test_hugetlb(folio), folio);
--
--	/*
--	 * Very Subtle
--	 * If VMEMMAP_DEFER_TLB_FLUSH is set, TLB flushing is not performed
--	 * immediately after remapping.  As a result, subsequent accesses
--	 * and modifications to struct pages associated with the hugetlb
--	 * page could be to the OLD struct pages.  Set the vmemmap optimized
--	 * flag here so that it is copied to the new head page.  This keeps
--	 * the old and new struct pages in sync.
--	 * If there is an error during optimization, we will immediately FLUSH
--	 * the TLB and clear the flag below.
--	 */
--	folio_set_hugetlb_vmemmap_optimized(folio);
--	ret = vmemmap_optimize_folio(folio, vmemmap_pages, flags);
--	if (ret)
--		folio_clear_hugetlb_vmemmap_optimized(folio);
--
--	return ret;
-+	return vmemmap_optimize_folio(folio, vmemmap_pages, flags);
- }
- 
- /**
-  * hugetlb_vmemmap_optimize_folio - optimize @folio's vmemmap pages.
-  * @folio:     the folio whose vmemmap pages will be optimized.
-  *
-- * This function only tries to optimize @folio's vmemmap pages and does not
-- * guarantee that the optimization will succeed after it returns. The caller
-- * can use folio_test_hugetlb_vmemmap_optimized(@folio) to detect if @folio's
-- * vmemmap pages have been optimized.
-+ * On success, folio_test_vmemmap_optimized(@folio) returns true.
-  */
- void hugetlb_vmemmap_optimize_folio(struct folio *folio)
- {
---- a/mm/memory-failure.c~mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized
-+++ a/mm/memory-failure.c
-@@ -2028,7 +2028,7 @@ static unsigned long folio_free_raw_hwp(
- 	 * hugetlb_vmemmap_optimized hugepages can't be freed because struct
- 	 * pages for tail pages are required but they don't exist.
- 	 */
--	if (move_flag && folio_test_hugetlb_vmemmap_optimized(folio))
-+	if (move_flag && folio_test_vmemmap_optimized(folio))
- 		return 0;
- 
- 	/*
-@@ -2045,7 +2045,7 @@ void folio_clear_hugetlb_hwpoison(struct
- {
- 	if (folio_test_hugetlb_raw_hwp_unreliable(folio))
- 		return;
--	if (folio_test_hugetlb_vmemmap_optimized(folio))
-+	if (folio_test_vmemmap_optimized(folio))
- 		return;
- 	folio_clear_hwpoison(folio);
- 	folio_free_raw_hwp(folio, true);
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from studyjinhuang@gmail.com are
 
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
-mm-hugetlb_vmemmap-generalize-the-self-hosted-vmemmap-comment.patch
-mm-hugetlb_vmemmap-rename-vmemmap-page-list-helpers.patch
-mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
-mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
-mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
-mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
-maintainers-add-vmemmap-optimization-reviewers.patch
 
