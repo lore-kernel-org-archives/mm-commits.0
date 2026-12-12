@@ -1,41 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064592;
-	b=mWGYG/bnBiqy+t4H0/cmdNDgm+LxRyeeoYKwvq9eVx6RMOUfhuZTqw0fGvx7rgEINogY
-	 dEIlNF3evaJor8vAWYpdR4d8cfv6jylGG/vKGK5va5JyNebvT5g2+f4xdzW5x30xX+dpt
-	 IB9x5N4I9VBmBPdBRpdV/D7eQJYDyHu96HTBFXc1SAPGVnNwWcJg/eHtJabTSpEae7QxX
-	 W/0pXvvY+hrbcFLyo6tvkuugWLdK6K8XCaMFxdogQpLrOBfQ90RByRf8yUdEDiBNVgXWj
-	 Nk3wf9XQlHY7BF5OjYdhB1mxWeIV+rwNxhQ7ol9G5xvKrh7AWQoFR5bcoJQ4nYmmr3A==
+	t=1797064699;
+	b=KxoJNGC9v0pcga5+L1DCixwyJDN2ujNEfk5JxyWgIUCD0kOxTcVyoB6a77a43cMRIUey
+	 YQR/Z7MwbOmyBb/BVWdQA2t/3vBFDbuT9RCUuDwsKaWenk6qdvsOSyj3AVnINT6XncYCa
+	 zVu9nrZtuShasDRKQOrCBHroKVcJaKCNeKP7V7xysfPMj7JeuRpKL158G1hlhRFbF1XGW
+	 PJvLmoXvSlcuKcG+KiFLiR3nNL6x+57mzLowF7mplGZRGH262LDO6445xUIjoGjqezWqe
+	 1JkXBd5e44DALOgAT7VZaftnIi/+YvY2AwR6HcirK+eeQkrzfkNRiastzHndH26ldUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064592;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=M0R6OYiifmE8y6j1Nnq5aQw4b8tjd/5/lbBHZaogTE4=;
-	b=BH+Lr5XUoMVca3Wgi4kQma/tcYhs7ygT7polByB3cNA0WIl8GIfBigFpzKDPNcvG7SLA
-	 ENsNt80gj/pLXyLX0hlOBzwtRuJUBJ6tz/kIXCFyy1xnsNIGx2vmGx8QVDnuSJW+jlVZK
-	 KuN+mHdzWjGBWh7hS1rfZ/8d1VxpetRX8i2ORh7aYL2KwmvMs8raROMLW15uOlvpJDhfh
-	 zVjSUTooUIBgmt1Suf/hw8LEL6u3qaKLHSpNvC16HDsUJXvBqTZVRNxP7LmM3Sb/vlE8d
-	 G5av/Xh3LC073iDuTPyqgwvoOI7Lqi6u6y0jXI+oNT37Lf7MQxhUBqcpWVMRvI5L7qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064699;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=nhZe1ZV1TG39n/6IzB4bVgFbrTpFI/Q16v/WmrfNwRc=;
+	b=BkT3noTifu8ej7zBcIDVULjHYII+PSP3sD9xenik6GOJqkJgiVmO5OALOIEtRM+9yWvL
+	 U2eECeYEJHyLAN4Fpf6Sz662f4ovUbpCLrcFJa0oP96n4oXH/EZUl9c5OuNfkXiZVMc3t
+	 e8zrprrCIay9qrJVRwLETDItcrFq0XTaDiFyIru50sKZ7pSYk0iYAkU5SvA5BIM9kaBut
+	 Py99KPt/BlPhzVAbQSMDYfHS9yiIxSOfaR9UULtt2SZVZ32g3Ugbvlq8eD2cKWTTBsXyo
+	 5nkmjjUN3i4sSA1mQnr+GS9aKfLULmvCSrHiTMBi+9IwTmzzkfkXrp694KEderxr0zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=u4pgELT4;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=afvIOfK2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA462606A31D
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:36:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF02606A31D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=u4pgELT4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AB951F00936;
-	Sat, 12 Dec 2026 08:36:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=afvIOfK2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2CE1F00936;
+	Sat, 12 Dec 2026 08:38:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797064592;
-	bh=M0R6OYiifmE8y6j1Nnq5aQw4b8tjd/5/lbBHZaogTE4=;
-	h=Date:To:From:Subject;
-	b=u4pgELT4vcBFna2sGgY0ZnwnfnOdcoFnb1X1T9BbSp5dmuZkQR3c40c5MsK5mSMG+
-	 Tc7z5s9fjmHEPSieGhlbI8rJDW9W5YaYcCtyvqamnizI89rp3FLTzSZ4L4LFfSEeIB
-	 e3e+8UR1vH6p8e7RqA3/m45fCgl/zy6qiYifnGHY=
-Date: Sat, 12 Dec 2026 00:36:31 -0800
+	d=linux-foundation.org; s=korg; t=1797064699;
+	bh=nhZe1ZV1TG39n/6IzB4bVgFbrTpFI/Q16v/WmrfNwRc=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=afvIOfK2grV97ffhKrQ+DP/rZFoIMT2jqoumrTyGxv/pYKSkhYnURAVMb0MXGEmsc
+	 iRUrXofblGtM3TJJ1Dbs5msz/ZvHVwRukbVUdN3IPV4ETl98CPn/gpRXrNYhhEXdyg
+	 1f8+1MY5cVEkCC7f2VmOfDJYbjwF+G2cKhSJEKf0=
+Date: Sat, 12 Dec 2026 00:38:18 -0800
 To: mm-commits@vger.kernel.org,willy@infradead.org,viro@zeniv.linux.org.uk,
 	tom.leiming@gmail.com,tj@kernel.org,shakeel.butt@linux.dev,
 	roman.gushchin@linux.dev,qi.zheng@linux.dev,muchun.song@linux.dev,
@@ -43,8 +44,10 @@ To: mm-commits@vger.kernel.org,willy@infradead.org,viro@zeniv.linux.org.uk,
 	gthelen@google.com,greg@kroah.com,david@kernel.org,chris@chrisdown.name,
 	brauner@kernel.org,axboe@kernel.dk,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [folded-merged] mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch removed from -mm tree
-Message-Id: <20261212083632.3AB951F00936@smtp.kernel.org>
+In-Reply-To: <20261126180228.9b672a945d480e3d3f301985@linux-foundation.org>
+References: <20261126180228.9b672a945d480e3d3f301985@linux-foundation.org>
+Subject: [withdrawn] mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch removed from -mm tree
+Message-Id: <20261212083819.4C2CE1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,21 +59,42 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix
+     Subject: mm/vmscan: scope freeze writeback skip to the reclaim target
 has been removed from the -mm tree.  Its filename was
-     mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix.patch
+     mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
 
-This patch was dropped because it was folded into mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
+This patch was dropped because it was withdrawn
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix
-Date: Sat Nov 28 07:00:09 PM PST 2026
+Subject: mm/vmscan: scope freeze writeback skip to the reclaim target
+Date: Tue, 17 Nov 2026 14:04:43 -0800
 
-update memcg_struct_check(), per Chris DOwn
+The freeze workaround sets memcg_wb_wait_skip globally when a memcg's
+writeback wait times out.  While any superblock freeze is pending, this
+makes reclaimers in unrelated memcgs bypass their writeback waits and can
+drive an otherwise recoverable cgroup to OOM.
 
+Store the flag in the reclaim target memcg instead.  Use
+sc->target_mem_cgroup, not the folio's memcg: reclaim against a parent
+limit scans descendants.  This also keeps the skip across successive
+try_to_free_mem_cgroup_pages() calls in try_charge_memcg(), each of which
+creates a new scan_control.  Reclaim against a different target must first
+time out on its own writeback.
+
+Reclaimers sharing the target can still OOM early during a freeze.
+
+Reclaimers of the same target can run concurrently, without a lock
+protecting this flag.  Keep READ_ONCE() and WRITE_ONCE() for its lockless
+loads and stores.  The flag does not publish any other data.  As with the
+global flag, a clear racing with a new timeout may cost another 15-second
+wait; the timeout path can set the flag again.
+
+[akpm@linux-foundation.org: update memcg_struct_check(), per Chris]
+Link: https://lore.kernel.org/20261126180228.9b672a945d480e3d3f301985@linux-foundation.org
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Chris Down <chris@chrisdown.name>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Cc: Tejun Heo <tj@kernel.org>
 Cc: Al Viro <viro@zeniv.linux.org.uk>
 Cc: Christian Brauner (Amutable) <brauner@kernel.org>
 Cc: Christoph Hellwig <hch@lst.de>
@@ -88,12 +112,121 @@ Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Tejun Heo <tj@kernel.org>
 
- mm/memcontrol.c |    2 ++
- 1 file changed, 2 insertions(+)
+ include/linux/memcontrol.h |    2 +
+ mm/memcontrol.c            |    2 +
+ mm/vmscan.c                |   52 ++++++++++++++++++++---------------
+ 3 files changed, 35 insertions(+), 21 deletions(-)
 
---- a/mm/memcontrol.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target-fix
+--- a/include/linux/memcontrol.h~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/include/linux/memcontrol.h
+@@ -255,6 +255,8 @@ struct mem_cgroup {
+ 	struct list_head memory_peaks;
+ 	struct list_head swap_peaks;
+ 	spinlock_t	 peaks_lock;
++	/* Legacy writeback wait timed out during a filesystem freeze. */
++	bool wb_wait_skip;
+ 
+ 	/* memory.events and memory.events.local */
+ 	struct cgroup_file events_file;
+--- a/mm/vmscan.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
++++ a/mm/vmscan.c
+@@ -1057,39 +1057,49 @@ static bool may_enter_fs(struct folio *f
+  *
+  * Reclaim can't tell which filesystem a writeback depends on. As a crude
+  * workaround, memcg_wait_writeback() times out and, if any filesystem is being
+- * frozen at that point, sets memcg_wb_wait_skip. While it is set, legacy memcg
+- * reclaim neither waits for nor throttles on writeback, so that the task a
+- * freeze may be waiting for isn't held up in reclaim and can drop its freeze
+- * protection. This can cause premature memcg OOM kills.
++ * frozen at that point, sets a skip flag on the reclaim target memcg. While
++ * it is set, reclaim against that target neither waits for nor throttles on
++ * writeback, so that the task a freeze may be waiting for isn't held up in
++ * reclaim and can drop its freeze protection. This can cause premature memcg
++ * OOM kills in that reclaim target.
+  */
+-static bool memcg_wb_wait_skip;
+-
+-/*
+- * Test memcg_wb_wait_skip. It takes effect only while a filesystem is being
+- * frozen and is cleared here once none is. A freeze that starts before it is
+- * cleared inherits the skip.
+- */
+-static bool memcg_skip_wb_wait(void)
++#ifdef CONFIG_MEMCG
++/* Retain the skip across separate reclaim attempts against the same limit. */
++static bool memcg_skip_wb_wait(struct scan_control *sc)
+ {
+-	if (!READ_ONCE(memcg_wb_wait_skip))
++	struct mem_cgroup *memcg = sc->target_mem_cgroup;
++
++	if (!memcg || !READ_ONCE(memcg->wb_wait_skip))
+ 		return false;
+ 	if (atomic_read(&sb_nr_freezing))
+ 		return true;
+-	WRITE_ONCE(memcg_wb_wait_skip, false);
++	WRITE_ONCE(memcg->wb_wait_skip, false);
+ 	return false;
+ }
+ 
+-/* wait for writeback of @folio, see memcg_wb_wait_skip for the timeout */
+-static void memcg_wait_writeback(struct folio *folio)
++/* Wait for writeback, unless a freeze stalls this reclaim target. */
++static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
+ {
+ 	while (!folio_wait_bit_timeout(folio, PG_writeback, 15 * HZ)) {
+ 		if (atomic_read(&sb_nr_freezing)) {
+-			WRITE_ONCE(memcg_wb_wait_skip, true);
+-			pr_warn("memcg1 writeback wait timed out during fs freeze, skipping waits, may OOM early\n");
++			WRITE_ONCE(sc->target_mem_cgroup->wb_wait_skip, true);
++			pr_warn("memcg writeback wait timed out during fs freeze; "
++				"skipping waits for reclaim target, may OOM early\n");
+ 			return;
+ 		}
+ 	}
+ }
++#else
++static bool memcg_skip_wb_wait(struct scan_control *sc)
++{
++	return false;
++}
++
++static void memcg_wait_writeback(struct folio *folio, struct scan_control *sc)
++{
++	folio_wait_writeback(folio);
++}
++#endif
+ 
+ /*
+  * shrink_folio_list() returns the number of reclaimed pages
+@@ -1237,7 +1247,7 @@ retry:
+ 
+ 			/* Case 2 above */
+ 			} else if (writeback_throttling_sane(sc) ||
+-			    memcg_skip_wb_wait() ||
++			    memcg_skip_wb_wait(sc) ||
+ 			    !folio_test_reclaim(folio) ||
+ 			    !may_enter_fs(folio, sc->gfp_mask) ||
+ 			    (mapping &&
+@@ -1263,7 +1273,7 @@ retry:
+ 			/* Case 3 above */
+ 			} else {
+ 				folio_unlock(folio);
+-				memcg_wait_writeback(folio);
++				memcg_wait_writeback(folio, sc);
+ 				/* then go back and try same folio again */
+ 				list_add_tail(&folio->lru, folio_list);
+ 				continue;
+@@ -2025,7 +2035,7 @@ static void handle_reclaim_writeback(uns
+ 		 * enough for cgroupv1 writeback throttling to work
+ 		 * on a large system.
+ 		 */
+-		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait())
++		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait(sc))
+ 			reclaim_throttle(pgdat, VMSCAN_THROTTLE_WRITEBACK);
+ 	}
+ 
+--- a/mm/memcontrol.c~mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target
 +++ a/mm/memcontrol.c
 @@ -5923,6 +5923,8 @@ static void __init memcg_struct_check(vo
  	CACHELINE_ASSERT_GROUP_MEMBER(struct mem_cgroup, memcg_cold,
@@ -113,7 +246,6 @@ lib-test_hmm-serialize-chunk-removal-with-migration.patch
 mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
 alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
 alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-mm-vmscan-scope-freeze-writeback-skip-to-the-reclaim-target.patch
 powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
 userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
 userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
