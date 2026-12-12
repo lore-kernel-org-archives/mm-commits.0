@@ -1,52 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108098;
-	b=Xja8GuYYA1jzTErjjTqRySpvvuBxH/4Abl6qdS9Xid3GflQ3HZ2owayRp/wwfvmZPcV0
-	 sGBcuJQ9RttQve4CbCklCVTWIg6uZMXQol1g/l4TzPcP7wIc9ipgKrJj7Morh3op5GkyL
-	 LvXh1zHnMB+QscXIM3ntv96W/TPbEtChUajNSu7i0vsWNacFFR0EE38LTU45NWI66HXWY
-	 n1Rj1fGdYRMvtafW2WzI0jttDuw5/jLz+t2nxVNEnv5kgzaP8OiNxF5iQkj/olqLQuuMp
-	 zuGXrGt27NK3OpUayunXX9yreodHTa4mB02egqTVHfrH+fggkZvVGrOZMNtcXf/Snkw==
+	t=1797117732;
+	b=qo73s+vmprrDLCAGjlNYU/XG7K0PFiQl6JbXJoE/FwoT+pqh57opk9su/VsR78vNlGD2
+	 N8XmZ+HrDQoCE7x4TYIr/bdKIv97tB6EPETRrEQCDcUz08X1W7La0vre5naHO2BzhtiJO
+	 DZ2u7yCKshgsgHoTa4hj8WLRCrjAXjJYKrXd4Pl+cVT/FE1wUr/KpFnAfGu1FsIGavw3k
+	 f27Gd48BHK3k7iyYMGv7ICjFX3zUZZ45EFKMA19l1VES2NClHkf95O0/FxQXjcwOh6AcY
+	 6WARKBKqg+j3T1zUgv8J6k1zlH+qQppXcCJJsFuTNQPleoX35jHzAT+DqJAvTIeevMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108098;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=GCt1u2+U82wmRJZl6sk8ot3Bx4uzpDksNQGb8LfPRbQ=;
-	b=TLzJaWcY1Tx+xGBUjZMEhoiWYI/4D7p853PUKh/tiKG8l08g/1hmXCPz1R4jKAVfsm5r
-	 H02f/YWJqfGdCIONA0cShVzA21sQjZvFsb+w3O3QhSZGLAIN5KVwa8K7SFWxtjP13q7no
-	 NgDoAI+RUT3oBVkOskT5RKQ89fILPF1HnnzkbqXQPGvxWco8I85wQLsa0drISuMR+lnDa
-	 qXsNJ8Z2hMMdmunNF+bI+0vByK1BSphwpB17tXH6skKtF1DN/b10suwFth3o7GXLcM/sr
-	 ClK9Gq9vuXmIJ4uC0pFpqpe8v/mT4Ff5UIssWLPF637/descM1TDstab9vRaWg4aaaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797117732;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=pxB+2XNrXvKqeWw9YVRPFEyiZLrpdGHk1/HpVx3+oFM=;
+	b=zarcyONPtWhSaldjCvB8/JJmUYlYUcW492IfN5407FDRZ0lsTqwvkJNJf0YYRtU0O5bE
+	 GQ3yzDEqGhFwd8wh4OdIy/+eIcgtLhiVB7/cvkttlBKoaaJCYVVUdX8ukekNhkuPeRUav
+	 pWXPK8+Er9V6xxIAU+2NIm5KLke0puktPWoy7OjVmhxk+oRyEgBLCrP5gEzCa8siFw5GT
+	 WKNewPfZWvlFBg64h6ykLu0ds+YUjcHbdeB8dPK3EX7KsTs3GCZTQtYikebS5M4curwmj
+	 2kNOhkSvTPwJmGbEUAkZ3/erYjxrtNxhuDTLiQVFh6/+UO7mPXahG0yuJA8g41vxrFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yMgMKIEX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fJEXKhFe;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C97606A325
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 20:41:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6568B606A31A
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 23:22:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6568B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yMgMKIEX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4271F01562;
-	Sat, 12 Dec 2026 20:41:37 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fJEXKhFe
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797108097;
-	bh=GCt1u2+U82wmRJZl6sk8ot3Bx4uzpDksNQGb8LfPRbQ=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=yMgMKIEXtJtmvzv2gvUuJj9w/e/XTjnCcOY15eM3Abc78vZIgZp3PdJR3JeXiSJ/k
-	 k/H+vsol/o6JUhRn7VRhhjiQdSLg3un7VfcqKEyEct0aQjv1RvZ0C0sG8929c6ttui
-	 c0znCRTNRQrAKN1+3gfWATNitm/NuQy4nPGnp/i4=
-Date: Sat, 12 Dec 2026 12:41:36 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,ritesh.list@gmail.com,
-	qi.zheng@linux.dev,pavrampu@linux.ibm.com,mpe@ellerman.id.au,
-	maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
-	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
-	akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205050238.35554-1-songmuchun@bytedance.com>
-References: <20261205050238.35554-1-songmuchun@bytedance.com>
-Subject: [folded-merged] powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch removed from -mm tree
-Message-Id: <20261212204137.7F4271F01562@smtp.kernel.org>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797117732; x=1828653732;
+  h=date:from:to:cc:subject:message-id;
+  bh=pxB+2XNrXvKqeWw9YVRPFEyiZLrpdGHk1/HpVx3+oFM=;
+  b=fJEXKhFe9/y2hkKxU2zxZ2+8ipD8Q9Q+0l6lCHTCp7EaBy1yX4kmPkKE
+   Sv0sy0Oz//pCMd2hYK4MJ/Zgk9qe0HTvLCxk87ggLPicMMrc+6lhW2VIO
+   4hE3H8xcTyuhDh1rJB++MRA51s1SfRzWnj/6P6bB83XDvxik9Shpxd3GQ
+   SpXU8F7RBvqTU84lWXbn84NGyDCwD/apgNLzqmxwpQ1OmhNXiUaeLQx54
+   m5zN+fUTpWAEkkgkrOmQ0hgv6RMfeQsV7b9ldJ072BoQZR6IQqq1BMHoM
+   rCki5OP0KcgenJCsyohNDsP34SafeNLqZ+7QE7OuGsA9Nv/Xk+5jvT9Ke
+   Q==;
+X-CSE-ConnectionGUID: I/mqGPutTRS+JYpLVVu7nQ==
+X-CSE-MsgGUID: BNWUd4pdTmSSOM56C8Eoaw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6187731"
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="6187731"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 15:22:11 -0800
+X-CSE-ConnectionGUID: tHesbKDgR5eXB+vfk88hsQ==
+X-CSE-MsgGUID: y9oDxJnGQFW+ADAZJOlphw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
+   d="scan'208";a="16423876"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa001.jf.intel.com with ESMTP; 12 Dec 2026 15:22:09 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xcWPm-000000002Gd-2BNy;
+	Sat, 12 Dec 2026 23:22:06 +0000
+Date: Sun, 13 Dec 2026 00:21:32 +0100
+From: kernel test robot <lkp@intel.com>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Memory Management List <linux-mm@kvack.org>,
+ mm-commits@vger.kernel.org,
+ "Liam R. Howlett (Google)" <liam@infradead.org>
+Subject: [akpm-mm:mm-unstable 20/170] include/linux/mm.h:1047:2:
+ error: too few arguments provided to function-like macro invocation
+Message-ID: <20261213001713.BWsSofH1-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,70 +84,78 @@ List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
+head:   9598e09f9bf4e5985ec8d079b505fb1de7b47ef0
+commit: 0337db80fce487a8bfc2bc5fec807995ba3efbda [20/170] mm/vma: fix mk_vma_flags() failing to constant-fold
+config: mips-randconfig-r2309-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/config)
+compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+sparse: v0.6.5-rc1-360-g56b9aef7
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/reproduce)
 
-The quilt patch titled
-     Subject: powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
-has been removed from the -mm tree.  Its filename was
-     powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
 
-This patch was dropped because it was folded into powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
+All errors (new ones prefixed by >>):
 
-------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
-Date: Sat,  5 Dec 2026 13:02:38 +0800
+   In file included from arch/mips/txx9/generic/setup.c:39:
+   In file included from arch/mips/include/asm/txx9/pci.h:9:
+   In file included from include/linux/pci.h:2308:
+   In file included from arch/mips/include/asm/pci.h:9:
+>> include/linux/mm.h:1047:2: error: too few arguments provided to function-like macro invocation
+    1047 |         unrolled_full
+         |         ^
+   include/linux/unroll.h:48:2: note: expanded from macro 'unrolled_full'
+      48 |         __pick_unrolled(clang loop unroll(full), GCC unroll 65534)
+         |         ^
+   include/linux/unroll.h:13:32: note: expanded from macro '__pick_unrolled'
+      13 | #define __pick_unrolled(x, y)           _Pragma(#x)
+         |                                         ^
+   <scratch space>:91:24: note: expanded from here
+      91 |  clang loop unroll(full)
+         |                        ^
+   arch/mips/include/asm/unroll.h:16:9: note: macro 'unroll' defined here
+      16 | #define unroll(times, fn, ...) do {                             \
+         |         ^
+   In file included from arch/mips/txx9/generic/setup.c:39:
+   In file included from arch/mips/include/asm/txx9/pci.h:9:
+   In file included from include/linux/pci.h:2308:
+   In file included from arch/mips/include/asm/pci.h:9:
+>> include/linux/mm.h:1047:2: error: expected '('
+    1047 |         unrolled_full
+         |         ^
+   include/linux/unroll.h:48:2: note: expanded from macro 'unrolled_full'
+      48 |         __pick_unrolled(clang loop unroll(full), GCC unroll 65534)
+         |         ^
+   include/linux/unroll.h:13:32: note: expanded from macro '__pick_unrolled'
+      13 | #define __pick_unrolled(x, y)           _Pragma(#x)
+         |                                         ^
+   <scratch space>:91:25: note: expanded from here
+      91 |  clang loop unroll(full)
+         |                         ^
+   arch/mips/txx9/generic/setup.c:418:21: warning: cast from 'void (*)(void) __attribute__((noreturn))' to 'void (*)(char *)' converts to incompatible function type [-Wcast-function-type-strict]
+     418 |         _machine_restart = (void (*)(char *))txx9_machine_halt;
+         |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   1 warning and 2 errors generated.
 
-Removing the PowerPC radix override makes vmemmap_set_pmd() use
-virt_to_phys().  With CONFIG_DEBUG_VIRTUAL, that checks pfn_valid() before
-sparsemem has necessarily published the backing section's memmap and can
-emit repeated warnings during early population.
 
-Use __pa(), matching vmemmap_pte_populate() and the removed override.
+vim +1047 include/linux/mm.h
 
-Link: https://patch.msgid.link/20261205050238.35554-1-songmuchun@bytedance.com
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
-Cc: Pavithra <pavrampu@linux.ibm.com>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Chris Down <chris@chrisdown.name>
+  1040	
+  1041	static __always_inline vma_flags_t __mk_vma_flags(vma_flags_t flags,
+  1042			size_t count, const vma_flag_t *bits)
+  1043	{
+  1044		int i;
+  1045	
+  1046		/* Unroll so the compiler can constant-fold. */
+> 1047		unrolled_full
+  1048		for (i = 0; i < count; i++)
+  1049			vma_flags_set_flag(&flags, bits[i]);
+  1050		return flags;
+  1051	}
+  1052	
 
- mm/sparse-vmemmap.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
---- a/mm/sparse-vmemmap.c~powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix
-+++ a/mm/sparse-vmemmap.c
-@@ -440,7 +440,7 @@ int __meminit vmemmap_populate_basepages
- void __weak __meminit vmemmap_set_pmd(pmd_t *pmd, void *p, int node,
- 				      unsigned long addr, unsigned long next)
- {
--	WARN_ON_ONCE(!pmd_set_huge(pmd, virt_to_phys(p), PAGE_KERNEL));
-+	WARN_ON_ONCE(!pmd_set_huge(pmd, __pa(p), PAGE_KERNEL));
- }
- 
- int __weak __meminit vmemmap_check_pmd(pmd_t *pmd, int node,
-_
-
-Patches currently in -mm which might be from songmuchun@bytedance.com are
-
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
-mm-hugetlb_vmemmap-generalize-the-self-hosted-vmemmap-comment.patch
-mm-hugetlb_vmemmap-rename-vmemmap-page-list-helpers.patch
-mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
-mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
-mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
-mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
-maintainers-add-vmemmap-optimization-reviewers.patch
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
