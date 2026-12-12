@@ -1,47 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065622;
-	b=5iKQnF6ciSO/xsNHNcAHhrAbpnh0qFiokeORWM1qtCKeNAJljlzXvyosZuAUTLQI4QFu
-	 xVlPGKeylFTf5VaL4aGfM/SKSnhrUeqmCQZn49mvtoA+XicIIzos97keLnA2hfBgfqjnA
-	 1KEOiLyN7Kq6blqrJA+2Kbs4UqrHLYV0rIJUUWsCk5E4b2eZnv8y8iGTe+5SAPmKwOeNo
-	 Q0bf2y0oBDkgTQVeJBEbTtUV0Q/5yjNE1Ekse3kpNym1Dt4D4MlpYNOQZc1WGUQ9ByjT8
-	 d5I1mREbVqBbfSogOAy2FXcxFJvibEn3k5S4rJm6W90N85zBOP45uMWZvcu6LAWN2NQ==
+	t=1797065623;
+	b=BouZJBp61qz9megQxlonJqyNGH3Zpzx1JjtwblZP0blypFa8gkRKC9LrykR4KXS5+wsy
+	 JFuYXHyMYRJYy3jGXKdC9OMj6Ms6qwzeeLZt+/u+U4aNL7nm7ox+lQw37VonZvshcpp6W
+	 dqjpKCCamrd0+C/2pjTOw+/QcBaTHPxlY1Z1AHxo++I5xJTGw2GBXuLtERsvabCCr+2PX
+	 mslEQOdTU2vqQwV62KHUEvqI6Dx/Ja2c/pmtBH0FHp+Ba3eaaJAZ9VnQVX8PkTDv9HyMI
+	 Lg00AlA5x4ktY3BUDDVgJXa4INOiNyJ+MeMvf09hvJjPGPO3RxgayvZhnIpVSNqQMnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065622;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=1y7haDBF1l+3b3U4nYKvRYzxH0QySEgUlgtfBIuaoxE=;
-	b=Y42VwH0qL67EOjqZrG5M7TbOEGIWB7jbVvu+q/Wqp1+DuWxd2gQw1hA7UIxNG+BEeKrK
-	 duMRxRn6rA5JizrLFKxICuvONPT/O1FGFkd9+vs4KtPvM0kDZrInMIQw1bdKO+Fn13VaG
-	 MLYTTukXAxfKxv1S01ygznZf2g/1d/Cx41xSdWAJEZqUaigTNIxFWPDpONQG7RoEBysOq
-	 CNqCtfwrnEnHQIf+5Y6jl0WtPzYl0pj0ZkTViBI9Ckrhk7IvG3PzJjbja+MrNnS+hLJox
-	 C8R+NVur7e3LFOGUKTuu1SpkHiItrkqTV9xATHCx+DZhLA8sk95i8huSNjW/H0JrSPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065623;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=uYHLaYaNhNV92XOtI2W4uSrx6SL0Bq81qjxvOEmvVyc=;
+	b=OcU9NyjCbp0fXE5E6VTy4Hw/zX5eswvO2IHorHo7bCqxTfDYDviKs6lHqqp3iFaz1DmS
+	 gPyCeP/SR6OCBGKAJssFx8/eXADqCtSSCJZRI52ohaalp8NXKCXSagWWKNUlEZkJtWzVn
+	 kvvHz/WCnEGQvOTmW1Yi5MG1bvdlJwOp2Ocwv2xHSP3As7wcYX0ineOU94b3RTO6qPW3/
+	 R19oklToXWvVEKa7JbCJFcoguBxv5sGaxzhySrmDOhzlOarbZl+CxYHSf4srsN+XllzLa
+	 XxxE0RrCjXVFWKBCJu7xp0LY868CF98Y56JDNgyvcYV1BpRRS1NKgcL0ZBw3sFYaV9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eOfxD5kk;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xmYo9Oec;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B25B606A68B
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8082606A327
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eOfxD5kk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F7BD1F01564;
-	Sat, 12 Dec 2026 08:53:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xmYo9Oec
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E3B1F00936;
+	Sat, 12 Dec 2026 08:53:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065622;
-	bh=1y7haDBF1l+3b3U4nYKvRYzxH0QySEgUlgtfBIuaoxE=;
-	h=Date:To:From:Subject;
-	b=eOfxD5kk63PV0S7RqRR3dOPkFzpp1n3meQOeRsFEIKyek5MKuV2aNutgUy0TBIb3a
-	 STbw6iVMgxD5k/OjYdycMmhCdac3aFGVnUvXkv4y77r0aUc9+OrqBI1IKMX810+sjg
-	 FjKT4OyKzZ6AcZNSQMdXlw30r7d2XDkW+tCRIsMM=
-Date: Sat, 12 Dec 2026 00:53:41 -0800
-To: mm-commits@vger.kernel.org,osalvador@suse.de,nao.horiguchi@gmail.com,
-	muchun.song@linux.dev,linmiaohe@huawei.com,david@kernel.org,
+	d=linux-foundation.org; s=korg; t=1797065623;
+	bh=uYHLaYaNhNV92XOtI2W4uSrx6SL0Bq81qjxvOEmvVyc=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=xmYo9Oec2PgJB3H+lzyfLXUSE3r4BPZsBvJCezvBaVZJAxt07TVxfrsOfFYjpEOgK
+	 QlWKUC/B0v0rBgNYStV88QcH2XvDhEOgi+ok9JcUZf/J9Kp1HfjGY6EEgdvczDusP8
+	 alYRy8Xdw9EXXSmeYb2SL+Rkv5Ee8NPsWvT4i9Ac=
+Date: Sat, 12 Dec 2026 00:53:42 -0800
+To: mm-commits@vger.kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,qi.zheng@linux.dev,muchun.song@linux.dev,
+	mhocko@kernel.org,kasong@tencent.com,harry@kernel.org,hannes@cmpxchg.org,
+	david@kernel.org,david@fromorbit.com,chris@chrisdown.name,mason@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged mm-stable] mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch removed from -mm tree
-Message-Id: <20261212085342.1F7BD1F01564@smtp.kernel.org>
+In-Reply-To: <20261204173929.2355221-1-hannes@cmpxchg.org>
+References: <20261204173929.2355221-1-hannes@cmpxchg.org>
+Subject: [merged mm-stable] mm-list_lru-fix-xarray-node-leak-at-destroy.patch removed from -mm tree
+Message-Id: <20261212085343.52E3B1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,118 +58,92 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/memory-failure: don't leave a filtered HugeTLB page poisoned
+     Subject: mm: list_lru: fix XArray node leak at destroy
 has been removed from the -mm tree.  Its filename was
-     mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
+     mm-list_lru-fix-xarray-node-leak-at-destroy.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm/memory-failure: don't leave a filtered HugeTLB page poisoned
-Date: Sat, 05 Dec 2026 14:50:00 -0800
+From: Chris Mason <mason@kernel.org>
+Subject: mm: list_lru: fix XArray node leak at destroy
+Date: Fri, 04 Dec 2026 12:39:28 -0500
 
-When hwpoison_filter() rejects an error in a HugeTLB page,
-memory_failure() returns -EOPNOTSUPP but leaves the page marked as
-poisoned.
+memcg_destroy_list_lru() tears down lru->xa by erasing its entries,
+and relies on the XArray to free each node once its last entry is
+gone. That is not how an XArray is torn down. A node can exist
+without entries, and nothing frees that one; it also keeps the count
+of its parent up, so the parent and everything above it stay
+allocated as well. The API has xa_destroy() for this: free the
+entries, then call it to free the nodes.
 
-The filter rejects a page when a tester has used the hwpoison-inject
-module's corrupt-filter-* debugfs files to limit a memory failure test to
-one filesystem, one memcg or pages with certain flags, and the page is not
-one of those.  Nothing else registers a filter, so only such tests are
-affected.  Found by reading the code.
+Empty nodes come from a store that gave up partway. xas_create()
+builds the path to a new index one level at a time, and links each
+node into the tree before it allocates the next. If that allocation
+fails, the linked node stays. This is by design: once xas_nomem()
+has refilled the cache, the retry descends into the node and
+completes the path, and later stores reuse it too. But if the retry
+cannot allocate either, the store returns -ENOMEM and the node stays
+empty. __memcg_list_lru_alloc() gets there with GFP_NOWAIT when the
+page cache allocates a node under memory pressure.
 
-Depending on where the error was, the folio stays poisoned, or a tail page
-still has PG_hwpoison set when the folio is later freed to the page
-allocator.  free_pages_prepare() only refuses a PG_hwpoison page at order
-0, so that page goes onto the free lists.  When it is later allocated, a
-kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
-init_on_free) quietly discards the allocated block and retries, so the
-memory is lost.  Other kernels hand the page out with PG_hwpoison set.
+The leak is small, a few nodes per list_lru, and shows at umount.
 
-The filter paths undo hugetlb_update_hwpoison() with
-folio_clear_hugetlb_hwpoison().  That function is for a folio which is
-being freed to the page allocator: it moves PG_hwpoison to the raw error
-pages, and it does nothing if the folio's vmemmap is optimized or
-HPG_raw_hwp_unreliable is set.  Add hugetlb_undo_hwpoison(), which removes
-what hugetlb_update_hwpoison() added, and use it at both places.
+Fix it by calling xa_destroy() once the entries are freed.
 
-A/B testing result: the same hwpoison filter rejected injections into four
-distinct HugeTLB folios on adjacent A and B kernels.  On A, injections
-into the head of both a free and a mapped folio left KPF_HWPOISON set.  On
-B, the head flag was clear after those injections.  Tail injections did
-not leave the head flag set on A, so the observed A failure concerns the
-head cases.
-
-Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
+Link: https://patch.msgid.link/20261204173929.2355221-1-hannes@cmpxchg.org
+Fixes: bbca91cca9a9 ("mm: list_lru: replace linear array with xarray")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: David Hildenbrand <david@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
+  Link: https://lore.kernel.org/axXizDYakr9fde5J@chrisdown.name
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Cc: Dave Chinner <david@fromorbit.com>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
 
- mm/memory-failure.c |   23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ mm/list_lru.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/memory-failure.c~mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned
-+++ a/mm/memory-failure.c
-@@ -2003,6 +2003,25 @@ static int hugetlb_update_hwpoison(struc
- 	return ret;
+--- a/mm/list_lru.c~mm-list_lru-fix-xarray-node-leak-at-destroy
++++ a/mm/list_lru.c
+@@ -513,6 +513,9 @@ static void memcg_destroy_list_lru(struc
+ 		xas_store(&xas, NULL);
+ 	}
+ 	xas_unlock_irq(&xas);
++
++	/* Erasing the entries leaves nodes that never held one; free those too. */
++	xa_destroy(&lru->xa);
  }
  
-+/*
-+ * hwpoison_filter() rejected the error which hugetlb_update_hwpoison() just
-+ * recorded.  The folio was not poisoned before that, so clear all of its
-+ * HWPoison state.  The error was not counted in num_poisoned_pages.
-+ */
-+static void hugetlb_undo_hwpoison(struct folio *folio)
-+{
-+	struct raw_hwp_page *p, *next;
-+	struct llist_node *head;
-+
-+	lockdep_assert_held(&mf_mutex);
-+
-+	head = llist_del_all(raw_hwp_list_head(folio));
-+	llist_for_each_entry_safe(p, next, head, node)
-+		kfree(p);
-+	folio_clear_hugetlb_raw_hwp_unreliable(folio);
-+	folio_clear_hwpoison(folio);
-+}
-+
- static unsigned long folio_free_raw_hwp(struct folio *folio, bool move_flag)
- {
- 	/*
-@@ -2076,7 +2095,7 @@ static int get_huge_page_for_hwpoison(un
- 	 * and reuse.
- 	 */
- 	if (ret == MF_HUGETLB_FREED && hwpoison_filter(page)) {
--		folio_clear_hugetlb_hwpoison(folio);
-+		hugetlb_undo_hwpoison(folio);
- 		ret = MF_HUGETLB_FILTERED;
- 		goto out_unlock;
- 	}
-@@ -2164,7 +2183,7 @@ retry:
- 	folio_lock(folio);
- 
- 	if (hwpoison_filter(p)) {
--		folio_clear_hugetlb_hwpoison(folio);
-+		hugetlb_undo_hwpoison(folio);
- 		if (migratable_cleared)
- 			folio_set_hugetlb_migratable(folio);
- 		folio_unlock(folio);
+ static void memcg_reparent_list_lru_one(struct list_lru *lru, int nid,
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
-alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
-powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
-userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
-userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+mm-make-mm_count-an-atomic_long_t.patch
 
