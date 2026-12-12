@@ -1,51 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065621;
-	b=Ain7KpyLi5tBIzFgxjTBSIRLvXClr2mVeoq4XcR0p8j9DSy/ugQ+y6GGFfOx3oXqsZdC
-	 J+gsAYQG3bOX8ocInb/5MbgDGL8BiDxcuUt+J5gHXA/f5vZH2NKJJv77pp3jHktsHixJc
-	 htXC4MGCY1ZucPLt/UGKIB0RU9MyeX58umvoqGhYN+V+xVNWHIrJGmwcX9y1i8bVqnrQm
-	 rv4dnnMdASTNODf99YUWInEO0AkPPWPy9mF3JYUFVe9dPf/Jgq5zQxMAG6MUKW73V4duA
-	 qm8xf6aXZXNpo6xWT09/YhLA4JyvSUroZtYrTt1Xy8fioihkF2Z6K7sabdfAX7jwkYQ==
+	t=1797065622;
+	b=5iKQnF6ciSO/xsNHNcAHhrAbpnh0qFiokeORWM1qtCKeNAJljlzXvyosZuAUTLQI4QFu
+	 xVlPGKeylFTf5VaL4aGfM/SKSnhrUeqmCQZn49mvtoA+XicIIzos97keLnA2hfBgfqjnA
+	 1KEOiLyN7Kq6blqrJA+2Kbs4UqrHLYV0rIJUUWsCk5E4b2eZnv8y8iGTe+5SAPmKwOeNo
+	 Q0bf2y0oBDkgTQVeJBEbTtUV0Q/5yjNE1Ekse3kpNym1Dt4D4MlpYNOQZc1WGUQ9ByjT8
+	 d5I1mREbVqBbfSogOAy2FXcxFJvibEn3k5S4rJm6W90N85zBOP45uMWZvcu6LAWN2NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065621;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=FOGt8BspO44ZqnDDUy/EZ6UuJiJLtwZoyihXEHpjDps=;
-	b=FVPLPj+i7zXiVAh4RRq9vDyGTzh/ctvAgPWQLEGt7d4zSJnQzx6NFaBS84or6mvdfWqr
-	 xXJvwMcD2eIHG4dIauDcXzt3Y4/msVM+jZsu1IzTtohiViYV/hRmd3UzPRLfZPF46Loyz
-	 OSnfTQ+K2HJaBiSAoKDm1EBl5OWUPO/brxDpHsZ3QMPVyIrW49HF5Gty3b7kfxNlP5goO
-	 3w/L8AWVluCERZz2dlAblU/ozmq+ASV7EifNWrom36Xh/DG2VsNr6q73FYFLpI76LPeAv
-	 UgkT7u0T9DKpNxU+jHCShx20X+bUdyb54wsuFEBZ2PCE+WfHOEzJsg7rS6QF/6+GcaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065622;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=1y7haDBF1l+3b3U4nYKvRYzxH0QySEgUlgtfBIuaoxE=;
+	b=Y42VwH0qL67EOjqZrG5M7TbOEGIWB7jbVvu+q/Wqp1+DuWxd2gQw1hA7UIxNG+BEeKrK
+	 duMRxRn6rA5JizrLFKxICuvONPT/O1FGFkd9+vs4KtPvM0kDZrInMIQw1bdKO+Fn13VaG
+	 MLYTTukXAxfKxv1S01ygznZf2g/1d/Cx41xSdWAJEZqUaigTNIxFWPDpONQG7RoEBysOq
+	 CNqCtfwrnEnHQIf+5Y6jl0WtPzYl0pj0ZkTViBI9Ckrhk7IvG3PzJjbja+MrNnS+hLJox
+	 C8R+NVur7e3LFOGUKTuu1SpkHiItrkqTV9xATHCx+DZhLA8sk95i8huSNjW/H0JrSPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RiKy3Gku;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eOfxD5kk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DBB360A2606;
-	Sat, 12 Dec 2026 08:53:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B25B606A68B
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RiKy3Gku
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E13E11F01562;
-	Sat, 12 Dec 2026 08:53:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eOfxD5kk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F7BD1F01564;
+	Sat, 12 Dec 2026 08:53:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065621;
-	bh=FOGt8BspO44ZqnDDUy/EZ6UuJiJLtwZoyihXEHpjDps=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=RiKy3GkuDvi2rdl+Dg1c61DbonR1pV+X01+Sma425hgwN07r017qXZ1PhAijdfkdY
-	 Mj1Dt5GMD/lrURnlosPP5BMLxcbtOGvCC7MMMBW4OUZwIwGytemB3UCFXejV52q/vW
-	 WmuKZqN46rkduWfZV5Wk7fET8tPS8EXFA6z1gEhw=
-Date: Sat, 12 Dec 2026 00:53:40 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
-	osalvador@suse.de,nao.horiguchi@gmail.com,linmiaohe@huawei.com,
-	joao.m.martins@oracle.com,david@kernel.org,azpijr@gmail.com,
-	akpm@linux-foundation.org,songmuchun@bytedance.com
+	d=linux-foundation.org; s=korg; t=1797065622;
+	bh=1y7haDBF1l+3b3U4nYKvRYzxH0QySEgUlgtfBIuaoxE=;
+	h=Date:To:From:Subject;
+	b=eOfxD5kk63PV0S7RqRR3dOPkFzpp1n3meQOeRsFEIKyek5MKuV2aNutgUy0TBIb3a
+	 STbw6iVMgxD5k/OjYdycMmhCdac3aFGVnUvXkv4y77r0aUc9+OrqBI1IKMX810+sjg
+	 FjKT4OyKzZ6AcZNSQMdXlw30r7d2XDkW+tCRIsMM=
+Date: Sat, 12 Dec 2026 00:53:41 -0800
+To: mm-commits@vger.kernel.org,osalvador@suse.de,nao.horiguchi@gmail.com,
+	muchun.song@linux.dev,linmiaohe@huawei.com,david@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205121205.83068-1-songmuchun@bytedance.com>
-References: <20261205121205.83068-1-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch removed from -mm tree
-Message-Id: <20261212085340.E13E11F01562@smtp.kernel.org>
+Subject: [merged mm-stable] mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch removed from -mm tree
+Message-Id: <20261212085342.1F7BD1F01564@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,220 +53,118 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/memory-failure: fix races when handling free HugeTLB folios
+     Subject: mm/memory-failure: don't leave a filtered HugeTLB page poisoned
 has been removed from the -mm tree.  Its filename was
-     mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
+     mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/memory-failure: fix races when handling free HugeTLB folios
-Date: Sat,  5 Dec 2026 20:12:05 +0800
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/memory-failure: don't leave a filtered HugeTLB page poisoned
+Date: Sat, 05 Dec 2026 14:50:00 -0800
 
-try_memory_failure_hugetlb() does not hold a folio reference when
-get_huge_page_for_hwpoison() returns MF_HUGETLB_FREED, but it still
-locks the folio and may clear its HugeTLB HWPoison state after dropping
-hugetlb_lock.
+When hwpoison_filter() rejects an error in a HugeTLB page,
+memory_failure() returns -EOPNOTSUPP but leaves the page marked as
+poisoned.
 
-A concurrent pool shrink can dissolve and free the folio during this
-window. Locking it can race with the page allocator's free checks and
-cause a bad-page report and a leak, or modify a page that has already
-been freed or reused.
+The filter rejects a page when a tester has used the hwpoison-inject
+module's corrupt-filter-* debugfs files to limit a memory failure test to
+one filesystem, one memcg or pages with certain flags, and the page is not
+one of those.  Nothing else registers a filter, so only such tests are
+affected.  Found by reading the code.
 
-CPU 0                           CPU 1
-try_memory_failure_hugetlb()
-  get_huge_page_for_hwpoison()
-    spin_unlock_irq(&hugetlb_lock)
-    return MF_HUGETLB_FREED
-  folio = page_folio(p)
-                                remove_hugetlb_folio()
-                                __update_and_free_hugetlb_folio()
-                                  folio_clear_hugetlb_hwpoison()
-  folio_lock(folio)
-                                  free_frozen_pages()
-                                    __free_pages_prepare()
-                                      free_page_is_bad()
-                                        /* PG_locked is set. */
-                                        bad_page()
+Depending on where the error was, the folio stays poisoned, or a tail page
+still has PG_hwpoison set when the folio is later freed to the page
+allocator.  free_pages_prepare() only refuses a PG_hwpoison page at order
+0, so that page goes onto the free lists.  When it is later allocated, a
+kernel with page checking enabled (CONFIG_DEBUG_VM, init_on_alloc,
+init_on_free) quietly discards the allocated block and retries, so the
+memory is lost.  Other kernels hand the page out with PG_hwpoison set.
 
-Cleanup can also interpret reused tail-page metadata as raw_hwp_page
-entries. Resolving page_folio() again does not ensure that it identifies
-the folio originally marked HWPoison.
+The filter paths undo hugetlb_update_hwpoison() with
+folio_clear_hugetlb_hwpoison().  That function is for a folio which is
+being freed to the page allocator: it moves PG_hwpoison to the raw error
+pages, and it does nothing if the folio's vmemmap is optimized or
+HPG_raw_hwp_unreliable is set.  Add hugetlb_undo_hwpoison(), which removes
+what hugetlb_update_hwpoison() added, and use it at both places.
 
-CPU 0                           CPU 1
-try_memory_failure_hugetlb()
-  get_huge_page_for_hwpoison()
-    spin_unlock_irq(&hugetlb_lock)
-    return MF_HUGETLB_FREED
-  folio = page_folio(p)
-                                remove_hugetlb_folio()
-                                __update_and_free_hugetlb_folio()
-                                  hugetlb_vmemmap_restore_folio()
-                                  __folio_clear_hugetlb()
-                                  folio_clear_hugetlb_hwpoison()
-                                  free_frozen_pages()
-                                /* Tail private is reused. */
-  folio_lock(folio)
-  if (hwpoison_filter(p))
-    folio_clear_hugetlb_hwpoison()
-      folio_free_raw_hwp(..., true)
-        __folio_free_raw_hwp()
-          /* Reads and clears reused private. */
-          llist_del_all(raw_hwp_list_head(folio))
+A/B testing result: the same hwpoison filter rejected injections into four
+distinct HugeTLB folios on adjacent A and B kernels.  On A, injections
+into the head of both a free and a mapped folio left KPF_HWPOISON set.  On
+B, the head flag was clear after those injections.  Tail injections did
+not leave the head flag set on A, so the observed A failure concerns the
+head cases.
 
-Batched vmemmap restoration exposes another race in the same window:
-HPG_vmemmap_optimized is cleared before the final TLB flush. Cleanup can
-then write HWPoison to a raw tail page through a stale shared mapping,
-corrupting metadata shared by other HugeTLB folios.
-
-CPU 0                           CPU 1
-try_memory_failure_hugetlb()
-  get_huge_page_for_hwpoison()
-    hugetlb_update_hwpoison()
-    spin_unlock_irq(&hugetlb_lock)
-    return MF_HUGETLB_FREED
-  folio = page_folio(p)
-                                remove_hugetlb_folio()
-                                hugetlb_vmemmap_restore_folios()
-                                  __hugetlb_vmemmap_restore_folio()
-                                    /* Restore without a TLB flush. */
-                                    folio_clear_hugetlb_vmemmap_optimized()
-  folio_lock(folio)
-  if (hwpoison_filter(p))
-    folio_clear_hugetlb_hwpoison()
-      folio_test_hugetlb_vmemmap_optimized() -> false
-      folio_free_raw_hwp(..., true)
-        __folio_free_raw_hwp()
-          /* May use a stale shared TLB mapping. */
-          SetPageHWPoison(raw tail)
-                                  flush_tlb_all()
-
-Perform free-folio filtering and HWPoison cleanup in the same
-hugetlb_lock critical section that identifies and marks the folio.
-This prevents concurrent dissolution and vmemmap restoration during
-cleanup.
-
-Only lock in-use folios, whose lifetime is pinned by a reference.
-
-Link: https://patch.msgid.link/20261205121205.83068-1-songmuchun@bytedance.com
-Fixes: 8c6c2ecb4466 ("HWPOSION, hugetlb: recover from free hugepage error when !MF_COUNT_INCREASED")
 Fixes: 161df60e9e89 ("mm, hwpoison, hugetlb: support saving mechanism of raw error pages")
-Fixes: c24f188b2289 ("hugetlb: batch TLB flushes when restoring vmemmap")
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-  Link: https://lore.kernel.org/20261205173355.b23201f43437ce8a182a7d27@linux-foundation.org
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Acked-by: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Joao Martins <joao.m.martins@oracle.com>
-Cc: <stable@vger.kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
 
- mm/memory-failure.c |   46 +++++++++++++++++++++++++-----------------
- 1 file changed, 28 insertions(+), 18 deletions(-)
+ mm/memory-failure.c |   23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
---- a/mm/memory-failure.c~mm-memory-failure-fix-races-when-handling-free-hugetlb-folios
+--- a/mm/memory-failure.c~mm-memory-failure-dont-leave-a-filtered-hugetlb-page-poisoned
 +++ a/mm/memory-failure.c
-@@ -1958,6 +1958,7 @@ static unsigned long __folio_free_raw_hw
- #define	MF_HUGETLB_FOLIO_PRE_POISONED	3	/* folio already poisoned */
- #define	MF_HUGETLB_PAGE_PRE_POISONED	4	/* exact page already poisoned */
- #define	MF_HUGETLB_RETRY		5	/* hugepage is busy, retry */
-+#define	MF_HUGETLB_FILTERED		6	/* rejected by hwpoison filter */
- /*
-  * Set hugetlb folio as hwpoisoned, update folio private raw hwpoison list
-  * to keep track of the poisoned pages.
-@@ -2070,6 +2071,17 @@ static int get_huge_page_for_hwpoison(un
- 	}
+@@ -2003,6 +2003,25 @@ static int hugetlb_update_hwpoison(struc
+ 	return ret;
+ }
  
- 	/*
-+	 * Free folios have no reference pinning them. Filter and clear their
-+	 * HWPoison state under hugetlb_lock to prevent concurrent dissolution
-+	 * and reuse.
-+	 */
-+	if (ret == MF_HUGETLB_FREED && hwpoison_filter(page)) {
-+		folio_clear_hugetlb_hwpoison(folio);
-+		ret = MF_HUGETLB_FILTERED;
-+		goto out_unlock;
-+	}
++/*
++ * hwpoison_filter() rejected the error which hugetlb_update_hwpoison() just
++ * recorded.  The folio was not poisoned before that, so clear all of its
++ * HWPoison state.  The error was not counted in num_poisoned_pages.
++ */
++static void hugetlb_undo_hwpoison(struct folio *folio)
++{
++	struct raw_hwp_page *p, *next;
++	struct llist_node *head;
 +
-+	/*
- 	 * Clearing hugetlb_migratable for hwpoisoned hugepages to prevent them
- 	 * from being migrated by memory hotremove.
++	lockdep_assert_held(&mf_mutex);
++
++	head = llist_del_all(raw_hwp_list_head(folio));
++	llist_for_each_entry_safe(p, next, head, node)
++		kfree(p);
++	folio_clear_hugetlb_raw_hwp_unreliable(folio);
++	folio_clear_hwpoison(folio);
++}
++
+ static unsigned long folio_free_raw_hwp(struct folio *folio, bool move_flag)
+ {
+ 	/*
+@@ -2076,7 +2095,7 @@ static int get_huge_page_for_hwpoison(un
+ 	 * and reuse.
  	 */
-@@ -2129,8 +2141,22 @@ retry:
- 		else
- 			action_result(pfn, MF_MSG_HUGE, MF_FAILED);
- 		return rv;
-+	case MF_HUGETLB_FILTERED:
-+		return -EOPNOTSUPP;
-+	case MF_HUGETLB_FREED:
-+		/*
-+		 * PageHWPoison prevents allocation or demotion from the HugeTLB
-+		 * pool. The folio cannot be locked without a reference.
-+		 */
-+		if (__page_handle_poison(p) > 0) {
-+			page_ref_inc(p);
-+			res = MF_RECOVERED;
-+		} else {
-+			res = MF_FAILED;
-+		}
-+		return action_result(pfn, MF_MSG_FREE_HUGE, res);
- 	default:
--		WARN_ON((res != MF_HUGETLB_FREED) && (res != MF_HUGETLB_IN_USED));
-+		WARN_ON(res != MF_HUGETLB_IN_USED);
- 		break;
+ 	if (ret == MF_HUGETLB_FREED && hwpoison_filter(page)) {
+-		folio_clear_hugetlb_hwpoison(folio);
++		hugetlb_undo_hwpoison(folio);
+ 		ret = MF_HUGETLB_FILTERED;
+ 		goto out_unlock;
  	}
+@@ -2164,7 +2183,7 @@ retry:
+ 	folio_lock(folio);
  
-@@ -2142,26 +2168,10 @@ retry:
+ 	if (hwpoison_filter(p)) {
+-		folio_clear_hugetlb_hwpoison(folio);
++		hugetlb_undo_hwpoison(folio);
  		if (migratable_cleared)
  			folio_set_hugetlb_migratable(folio);
  		folio_unlock(folio);
--		if (res == MF_HUGETLB_IN_USED)
--			folio_put(folio);
-+		folio_put(folio);
- 		return -EOPNOTSUPP;
- 	}
- 
--	/*
--	 * Handling free hugepage.  The possible race with hugepage allocation
--	 * or demotion can be prevented by PageHWPoison flag.
--	 */
--	if (res == MF_HUGETLB_FREED) {
--		folio_unlock(folio);
--		if (__page_handle_poison(p) > 0) {
--			page_ref_inc(p);
--			res = MF_RECOVERED;
--		} else {
--			res = MF_FAILED;
--		}
--		return action_result(pfn, MF_MSG_FREE_HUGE, res);
--	}
--
- 	page_flags = folio->flags.f;
- 
- 	if (!hwpoison_user_mappings(folio, p, pfn, flags)) {
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from akpm@linux-foundation.org are
 
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
-mm-hugetlb_vmemmap-generalize-the-self-hosted-vmemmap-comment.patch
-mm-hugetlb_vmemmap-rename-vmemmap-page-list-helpers.patch
-mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
-mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
-mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
-mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
-maintainers-add-vmemmap-optimization-reviewers.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix-fix.patch
+alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints-fix.patch
+powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
+userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
+userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
+userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
+userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
