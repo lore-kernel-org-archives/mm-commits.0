@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065583;
-	b=SQ8jTLI3iQv4JFEvegazG15XLI1bH0ZDKmuY/5XgeDKm/AR+4GoMAOEF5Tgz372lOY8t
-	 NA+C3FNjlB1dMuXoij24MiFbVJBRGs8jWPurfyJRI3aEIAzI+0l1/iYxNyNEd5b5wlZ6Q
-	 cvncBo4dknhYgZNQemp9k0pW6SMe4zSzwb4RmkMSwKA8yZkeqPAqpf7150pR2s4oGMQ6O
-	 DAAIwJN4BE00ElZDirCI6E8HMcMWTf24Oh95jSVKC3n4F2Zqtqte9FGc3uY5zpGE0x2uF
-	 HOtkvzLy0yZWFkOjtjUsOKJyXBXYJHWn0z+tUyYgZ5pV3mIPxfGMN8+oC+8DoMsCHnw==
+	t=1797065584;
+	b=qLmHjLGsjZ4awVa89cZZnVULWdJ2mnPEpW6lg5IBoFjEst41wpaySUP3Z+dSMr6nvkvh
+	 sxxsGvL11y5Lja6EDZa2/EOQ4IsLjVxEk6CXpybVScU67ZZpnc1l+zk0ECjdzkXqaEFSw
+	 NjHjD1b9SozIVEJcNsmhrkTOOMESnqXEGeBIRmPWB54QCqFJyzC3mWdFJtLafhMCoFRNK
+	 g0TTxMET22us/bklpux0xzzFQqNlfANzVyvGoDzT3Fw0CnQt2YqCj7r//su8flSVHIX4C
+	 XdXyZ9rPPSFn/p4VekQ3hFa5Gvp77RvEJpbVmmHnrALmmIVymyrRcHHERj8e1Xruvsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065584;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=DD14+3YSDcenbdIfdqbhH5dnlPwa94BUzkrcsaXaZeE=;
-	b=WLGWKA132ahBxUifFwpNH8//vRNXPonKd4G2nMMUaWNHOKBL1Wcrf4XcfU0wOfkGSiRM
-	 2vX798FaLiHp+UzNC3vZTt0DnnVBKSDKbQYLG/msadb/WDGZKbCX7CdnA+sFRASYnkmvA
-	 HvuCrgZ3hYo1mViyFAXL8zU20SVPgmBHq0mJItE9GlfRLXS8was/XFPNuY8wKx7a6DCGN
-	 wr0Ul3M/nKQ/mRi9gIaQ6/bMoO33667gxcXsI7mCiDz4NS31D06SHxHMoPtjVBni3EUMM
-	 SNupWjN3oRSrb8e1s/Mg1xL+Fdfi4Eh7jkx88m/sgwCTxgM1jhuK8dPKAVNtk0zTONg==
+	bh=n1xmawVV3lLrFwMQbLfCHdwqxVLuT16fKOs9h8WOUX8=;
+	b=R//NB80xWPZjQDvyYFFfvitnSbflPVk8nsMfiaS/Bf6Qb3eIxbXhM2tmh0qRiQwebbKd
+	 biJQkicn7zok3+km2pFpjpf/PBLOJCfmPp8egc1MRjYCl1pkJlBhQSI4t71WMFZTfEkZe
+	 M6b5NuqNy49NGgfEJrCKtjsZsEcCeUF0Pe4tThcA4arDWr33xcFGDzjcU2KzN+HYZJ/Tx
+	 lXXhSZKmm4nXlvzIXJ7vK9NZ2ZWhu3e5FX0zc+M8UW+ZtzdevS9VJI7swH6dh5MNTiLjB
+	 H9beav9HSB2KWw3D1+uasBgTGKKy4zk0om5XdFCYdAIEAyBKCH3582kF5LHEdBVMZ9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=f7P98f3h;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WAFG8ZCu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1532E606A31D
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D039606A325
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=f7P98f3h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD47E1F00936;
-	Sat, 12 Dec 2026 08:53:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WAFG8ZCu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4AC1F00936;
+	Sat, 12 Dec 2026 08:53:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065582;
-	bh=DD14+3YSDcenbdIfdqbhH5dnlPwa94BUzkrcsaXaZeE=;
+	d=linux-foundation.org; s=korg; t=1797065584;
+	bh=n1xmawVV3lLrFwMQbLfCHdwqxVLuT16fKOs9h8WOUX8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=f7P98f3hMPo2DynBF0kvWi85JeMAjfFRk5d3FWGwv9mjpfOBrscTiM165UiA1RfZe
-	 fxRWFI6QJoZaWdrv/emBcpJUd6c001cU6pf9807mHt2A20zAx3uvhuLrhLm+sz2cYd
-	 90zxBHI8IzS94YXWj4fzpMmiV2blWwSz6k/bKT+Q=
-Date: Sat, 12 Dec 2026 00:53:02 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,lienze@kylinos.cn,
-	arijit.desai@crusoe.ai,akpm@linux-foundation.org
+	b=WAFG8ZCuPOs6ogJL2OI8tMnICfv7gfmnrZ3OOyi7wJcCWZb9R93GZui5Mn5p//I06
+	 YZ43XOKLI7Ztcv9KMu/Ay75fRaAs7LE4wHQlBdenHM6RI26Vi7On9wAZKRY0MfEW4n
+	 KkxPPQjycL9/AV4IbmOjaBf7XUx7XW+Uup0tfDFY=
+Date: Sat, 12 Dec 2026 00:53:03 -0800
+To: mm-commits@vger.kernel.org,jm5905938@gmail.com,sj@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203153215.733163-3-sj@kernel.org>
-References: <20261203153215.733163-3-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-reclaim-use-age_ms-filter-for-min_age.patch removed from -mm tree
-Message-Id: <20261212085302.CD47E1F00936@smtp.kernel.org>
+In-Reply-To: <20261203151352.731319-2-sj@kernel.org>
+References: <20261203151352.731319-2-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-core-expose-damon_has_probe_weights.patch removed from -mm tree
+Message-Id: <20261212085304.1C4AC1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,122 +55,82 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/reclaim: use age_ms filter for min_age
+     Subject: mm/damon/core: expose damon_has_probe_weights()
 has been removed from the -mm tree.  Its filename was
-     mm-damon-reclaim-use-age_ms-filter-for-min_age.patch
+     mm-damon-core-expose-damon_has_probe_weights.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Arijit Desai <arijit.desai@crusoe.ai>
-Subject: mm/damon/reclaim: use age_ms filter for min_age
-Date: Thu, 03 Dec 2026 07:32:14 -0800
+From: SJ Park <sj@kernel.org>
+Subject: mm/damon/core: expose damon_has_probe_weights()
+Date: Thu, 03 Dec 2026 07:13:50 -0800
 
-DAMON_RECLAIM converts its min_age parameter (in microseconds) into
-DAMOS min_age_region, which is in aggregation intervals, once when the
-parameters are applied.  When autotune_monitoring_intervals is enabled,
-the conversion uses the initial 100 ms aggregation interval, but the
-auto-tuning soon grows the interval.  The region age threshold therefore
-stays at the same number of aggregation intervals while each interval
-becomes much longer.  For the default min_age of 120 seconds, the
-threshold becomes 1,200 aggregation intervals, which is about 2.5 hours
-once the aggregation interval grows to about 7.5 seconds.  As a result,
-DAMON_RECLAIM reclaims almost nothing [1] in that setup.
+Patch series "mm/damon: aware attr-only mode in DAMOS quota region
+selection".
 
-Use a DAMOS_FILTER_TYPE_AGE_MS filter that rejects regions younger than
-min_age instead, and set min_age_region to zero.  The filter compares
-the region age converted with the current aggregation interval, so it
-stays correct while the intervals change.  For fixed intervals, the
-behavior is unchanged.  Regions rejected by the filter are not charged
-to the quota and do not count as tried regions.
+DAMOS quota's region prioritization/selection is not aware of the data
+attributes only monitoring mode.  It uses wrong information for the
+decision and therefore becomes useless in this mode.  Make it be aware of
+and properly work in the mode.
 
-Keep accepting any min_age, as before.  If min_age is smaller than a
-millisecond, add no filter, so every region is old enough.
+Introduce a core API function for determining if it is in the mode, via
+patch 1.  Update the prioritization score calculation to use the
+attributes monitoring results in the mode, via patch 2.
 
-Tested on a 16 vCPU / 62 GiB VM with a cold anonymous buffer plus 1 GiB
-of hot anonymous memory, autotune_monitoring_intervals=Y, min_age=120 s
-and watermarks forced active:
 
-  kernel     cold buffer  10 min result
-  unpatched  8 GiB        no region tried, nothing paged out
-  unpatched  48 GiB       no region tried, nothing paged out
-  patched    48 GiB       nothing paged out before 181 s, then
-                          steady pageout (~1 GiB swapped out by
-                          600 s, limited by the time quota)
+This patch (of 2):
 
-The same age_ms filter based min_age was also tested with a DAMOS
-pageout scheme set up via the DAMON sysfs interface, on a vLLM CPU
-inference workload (3B model, 32 concurrent users, intervals
-auto-tuning, min_age 120 s, 4 runs per setup).  Compared to no DAMON,
-it reduced the vLLM worker's resident memory by about 1.8 GiB (of
-18.4 GiB), at a cost of 0.2% output throughput and 0.3% inter-token
-latency.  With the classic LRU instead of MGLRU, it reduced 1.55 GiB at
-0.1% throughput and 0.1% latency cost.  The same scheme with min_age
-converted to aggregation intervals once, as DAMON_RECLAIM does now,
-reduced only 0.06 GiB.
+When a DAMON context is configured with data attribute probe weights, it
+runs in attributes only monitoring mode.  In the mode, the traditional
+page idleness based access monitoring is turned off.
 
-Link: https://patch.msgid.link/20261203153215.733163-3-sj@kernel.org
-Link: https://lore.kernel.org/20261121015324.83753-1-sj@kernel.org [1]
-Signed-off-by: Arijit Desai <arijit.desai@crusoe.ai>
+Users could manually do effectively the same thing in more flexible
+ways.  They can use a set_pgidle probe prep and a pgidle_unset probe
+filter, with flexible setup of additional probes.  In this case, hence,
+the API callers should use the probe_hits instead of the traditional
+access frequency counter (nr_acceses).  Some callers such as DAMOS quota
+region prioritization score logic would need to be aware of the mode.
+There is, however, no core API for determining the mode status.  Expose
+damon_has_probe_weights(), which is effectively working for the purpose,
+to DAMON core API callers.
+
+Link: https://lore.kernel.org/20261203151352.731319-1-sj@kernel.org
+Link: https://patch.msgid.link/20261203151352.731319-2-sj@kernel.org
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Enze Li <lienze@kylinos.cn>
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
- mm/damon/reclaim.c |   18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ include/linux/damon.h |    1 +
+ mm/damon/core.c       |    2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
---- a/mm/damon/reclaim.c~mm-damon-reclaim-use-age_ms-filter-for-min_age
-+++ a/mm/damon/reclaim.c
-@@ -164,7 +164,7 @@ DEFINE_DAMON_MODULES_DAMOS_STATS_PARAMS(
- static struct damon_ctx *ctx;
- static struct damon_target *target;
+--- a/include/linux/damon.h~mm-damon-core-expose-damon_has_probe_weights
++++ a/include/linux/damon.h
+@@ -1195,6 +1195,7 @@ bool damon_initialized(void);
+ int damon_start(struct damon_ctx **ctxs, int nr_ctxs, bool exclusive);
+ void damon_stop(struct damon_ctx **ctxs, int nr_ctxs);
+ bool damon_is_running(struct damon_ctx *ctx);
++bool damon_has_probe_weights(struct damon_ctx *ctx);
+ int damon_kdamond_pid(struct damon_ctx *ctx);
  
--static struct damos *damon_reclaim_new_scheme(unsigned long aggr_interval)
-+static struct damos *damon_reclaim_new_scheme(void)
+ int damon_call(struct damon_ctx *ctx, struct damon_call_control *control);
+--- a/mm/damon/core.c~mm-damon-core-expose-damon_has_probe_weights
++++ a/mm/damon/core.c
+@@ -271,7 +271,7 @@ static struct damon_probe *damon_nth_pro
+ 	return NULL;
+ }
+ 
+-static bool damon_has_probe_weights(struct damon_ctx *c)
++bool damon_has_probe_weights(struct damon_ctx *c)
  {
- 	struct damos_access_pattern pattern = {
- 		/* Find regions having PAGE_SIZE or larger size */
-@@ -173,8 +173,8 @@ static struct damos *damon_reclaim_new_s
- 		/* and not accessed at all */
- 		.min_nr_accesses = 0,
- 		.max_nr_accesses = 0,
--		/* for min_age or more micro-seconds */
--		.min_age_region = min_age / aggr_interval,
-+		/* min_age is applied via a DAMOS_FILTER_TYPE_AGE_MS filter */
-+		.min_age_region = 0,
- 		.max_age_region = UINT_MAX,
- 	};
+ 	struct damon_probe *p;
  
-@@ -227,7 +227,7 @@ static int damon_reclaim_apply_parameter
- 		goto out;
- 
- 	err = -ENOMEM;
--	scheme = damon_reclaim_new_scheme(attrs.aggr_interval);
-+	scheme = damon_reclaim_new_scheme();
- 	if (!scheme)
- 		goto out;
- 	damon_set_schemes(param_ctx, &scheme, 1);
-@@ -249,6 +249,16 @@ static int damon_reclaim_apply_parameter
- 		damos_add_quota_goal(&scheme->quota, goal);
- 	}
- 
-+	if (min_age >= USEC_PER_MSEC) {
-+		filter = damos_new_filter(DAMOS_FILTER_TYPE_AGE_MS, true,
-+				false);
-+		if (!filter)
-+			goto out;
-+		filter->range_min = 0;
-+		filter->range_max = min_age / USEC_PER_MSEC - 1;
-+		damos_add_filter(scheme, filter);
-+	}
-+
- 	if (skip_anon) {
- 		filter = damos_new_filter(DAMOS_FILTER_TYPE_ANON, true, false);
- 		if (!filter)
 _
 
-Patches currently in -mm which might be from arijit.desai@crusoe.ai are
+Patches currently in -mm which might be from sj@kernel.org are
 
+mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp.patch
+mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch
 
