@@ -1,49 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065576;
-	b=bCovneehYT9qZip6QuGtBHUAx2WHKhY9Z3qt9u0laBr128pXjqjVDN1hu8xqTFmAtIs2
-	 +bKrf+/ZqLHXDZqgvysMsXoLSl3RLTpv/B7RkKve//M5FiyenqjSYD3RH5UyCqAb5P6Lv
-	 JNQ3leJn6/jiEhoUSPKluyJOM9Qyfc/q/XdSHRNYZh7fKoHcHLO39FiP2ke4Tjdh4Ob3d
-	 9a21crLuVRbVEnqkSo0fjuaXUWu0QgQ8w89GmAmwTN+3j53anfkAw4NId2zZd+EHybT/z
-	 1rB0Efqf49/PXpTTFkmCEzqWx+xOsE5gqwwCtK2Yy91QcHa0oO5ODELxSutOU/SFvWg==
+	t=1797065577;
+	b=RbF0CagHD0AautjV5+ylL0J0aSMpRHX2YxU8NYMaXE8dKSHfk4++Ehu1pk5p0JntModl
+	 cnnEgswMgEYftYcJt2wraa6k8pjaJaOgwIRqsEYVHszoMxtXukipGaWSNqBxoKr0lscwf
+	 qe7cPh91/iMIYCQOZUdJ348II/uDl19HO9b9Q8vOYXQMUdlItjzTtfC9kui+Cc3YJ4JQK
+	 Ww8cnYKVcDvlxKHkhptqA7T5NJGdQAAndQX5HyonroDlHVAMItiwJh8/n9XXGZ0l2LQ7s
+	 G0fBCzrsmFdIqopcNlwqieHXPaTPJ/ld00PgZQPr/Y3EYVNrboOz1zO2D2+FxFEMicw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065577;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=AMXnix88+jo5DSNECOIscIdYdCJiFLLF01HC2H2ImZg=;
-	b=3vV67sGkHBgafQh/PwSpt2a739Db0kjIg22J1NOoWWPt15ApA2JP9HbRwS9c/6jd2KiZ
-	 pCfQ219WXI4ofl7MDvU1wnLlDHtB6h5gbcemN2IGM4HpVTqWbfBVr/U5qYvcCN4DUL1ef
-	 LNBSLQB6tjGVoklNU3z3L4JFgYQBWlCDCeSLTHqtR6e0RAtcUZlLWMMOzZcfM9LVNu9Hk
-	 uhV2RTF4IHPgDY0jje3MnGC33erY+YZsl1jpaDRhgTF4ZH6dsjd0VNs+dUY6ymJ8aj72Y
-	 NXagVCCBch3nTCzw4l0QPAZWXsUjTlFnd7vkrDB9BifZBr9Ju4V1alEGIROg9tzVvEw==
+	bh=hgVVCR0z1q3SGEraiX2LnCxmcswPnWAPYaxTCpfwb1E=;
+	b=nuEtsoABDCgGgArQLYbS6SJMVuxMgEAd71cunyyUGzfLOJNIPGymSl024uNzbpkTFSzQ
+	 g7O/g79Xmy2e/6WJBFHI8lNnser9sy1P/GtpCHv7wx784cfGrmH5txpbkUkFlQyvXKqLH
+	 wn0lnteqROR+QMV6dacuPLbUGDOyHgPM3wFKWjqGJRNaDRvIeSvnnEmd06iFqpkQRI/tY
+	 UqyBAjh035sbM733XdgD2olYPNq8k+REDGn49ZlGtUqI0pRqJw/odFm0k+zID/miDk67a
+	 KnD2Iuhw0xtHAiFwh0jSNBTU9Ft7BGGvNKUo9TICGepPqwMXxuO5KnjnY1hRhJoZauA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lwR8OwRS;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OIirDzAJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D9EE606A327
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3092606A327
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lwR8OwRS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D871F00936;
-	Sat, 12 Dec 2026 08:52:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OIirDzAJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 896121F00936;
+	Sat, 12 Dec 2026 08:52:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065576;
-	bh=AMXnix88+jo5DSNECOIscIdYdCJiFLLF01HC2H2ImZg=;
+	d=linux-foundation.org; s=korg; t=1797065577;
+	bh=hgVVCR0z1q3SGEraiX2LnCxmcswPnWAPYaxTCpfwb1E=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=lwR8OwRSTd41iBaSlo9W7/5PINZTKac5uFB1Rxi4k+lxwPWFnTlyx01wcUxoPTQ2F
-	 ScEtE0ctRutNM0/nqPfILIrzQr8TMHyLfM4AnjnEXSMcrxnxIhPGXeb/ZhU2o7bD/2
-	 09DAUk9CW4pR9JosfXEHv4FwME0RjyWUmNlnbayQ=
-Date: Sat, 12 Dec 2026 00:52:55 -0800
-To: mm-commits@vger.kernel.org,david@kernel.org,rppt@kernel.org,
-	akpm@linux-foundation.org
+	b=OIirDzAJ4cSeox5TYb0H+SgHo2uvr2G1hPK/TItG4Ba7VWv5bChOAOf6IUaq6bY/L
+	 R0eeHeysli+O/n6ugqzGZT6cW7i+gWUg2I1eQcX3g2vj7MtV5O9HoXx56TejFlHF2u
+	 vFOvrkTots5B34WuLaSGOZ4gTBPANClYpDtNn8bc=
+Date: Sat, 12 Dec 2026 00:52:57 -0800
+To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
+	shakeel.butt@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,
+	kasong@tencent.com,hannes@cmpxchg.org,baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
+	hanchuanhua@xiaomi.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202113847.1412019-1-rppt@kernel.org>
-References: <20261202113847.1412019-1-rppt@kernel.org>
-Subject: [merged mm-stable] mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch removed from -mm tree
-Message-Id: <20261212085256.46D871F00936@smtp.kernel.org>
+In-Reply-To: <20261202135055.5703-1-hanchuanhua@xiaomi.com>
+References: <20261202135055.5703-1-hanchuanhua@xiaomi.com>
+Subject: [merged mm-stable] mm-mglru-remove-the-unused-scan_control-argument-of-isolate_folio.patch removed from -mm tree
+Message-Id: <20261212085257.896121F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,56 +58,66 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/secretmem: disable memfd_secret() if secretmem_init() fails
+     Subject: mm/mglru: remove the unused scan_control argument of isolate_folio()
 has been removed from the -mm tree.  Its filename was
-     mm-secretmem-disable-memfd_secret-if-secretmem_init-fails.patch
+     mm-mglru-remove-the-unused-scan_control-argument-of-isolate_folio.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: mm/secretmem: disable memfd_secret() if secretmem_init() fails
-Date: Wed, 02 Dec 2026 13:38:46 +0200
+From: Chuanhua Han <hanchuanhua@xiaomi.com>
+Subject: mm/mglru: remove the unused scan_control argument of isolate_folio()
+Date: Wed,  2 Dec 2026 21:50:55 +0800
 
-If kern_mount() fails in secretmem_init(), secretmem_mnt holds an error
-pointer, but secretmem_enable remains set.  A later memfd_secret() call
-then dereferences secretmem_mnt in secretmem_file_create() and oopses.
+Since commit acd22fbb9f47 ("mm/mglru: remove redundant swap constrained
+check upon isolation") removed the sc->gfp_mask check, isolate_folio() no
+longer uses its scan_control argument.  Remove it.
 
-At fs_initcall time kern_mount() of a pseudo filesystem realistically
-fails only when a memory allocation fails, so this is unlikely to happen
-in practice.
+No functional change.
 
-Clear secretmem_enable when kern_mount() fails, so that memfd_secret()
-returns -ENOSYS as if secretmem was disabled.
-
-Link: https://patch.msgid.link/20261202113847.1412019-1-rppt@kernel.org
-Fixes: 4eb5bbde3ccb ("mm: fix dereferencing possible ERR_PTR")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Link: https://patch.msgid.link/20261202135055.5703-1-hanchuanhua@xiaomi.com
+Link: https://lore.kernel.org/20261203022545.505520-1-hanchuanhua802@gmail.com
+Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-ad411cd2-f343-445a-b61d-9fb3eb712762
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
 
- mm/secretmem.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ mm/vmscan.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/mm/secretmem.c~mm-secretmem-disable-memfd_secret-if-secretmem_init-fails
-+++ a/mm/secretmem.c
-@@ -362,8 +362,10 @@ static int __init secretmem_init(void)
- 		return 0;
- 
- 	secretmem_mnt = kern_mount(&secretmem_fs);
--	if (IS_ERR(secretmem_mnt))
-+	if (IS_ERR(secretmem_mnt)) {
-+		secretmem_enable = false;
- 		return PTR_ERR(secretmem_mnt);
-+	}
- 
- 	return 0;
+--- a/mm/vmscan.c~mm-mglru-remove-the-unused-scan_control-argument-of-isolate_folio
++++ a/mm/vmscan.c
+@@ -4824,7 +4824,7 @@ static bool sort_folio(struct lruvec *lr
+ 	return false;
  }
+ 
+-static bool isolate_folio(struct lruvec *lruvec, struct folio *folio, struct scan_control *sc)
++static bool isolate_folio(struct lruvec *lruvec, struct folio *folio)
+ {
+ 	bool success;
+ 
+@@ -4889,7 +4889,7 @@ static int scan_folios(unsigned long nr_
+ 
+ 			if (sort_folio(lruvec, folio, sc, tier))
+ 				sorted += delta;
+-			else if (isolate_folio(lruvec, folio, sc)) {
++			else if (isolate_folio(lruvec, folio)) {
+ 				list_add(&folio->lru, list);
+ 				isolated += delta;
+ 			} else {
 _
 
-Patches currently in -mm which might be from rppt@kernel.org are
+Patches currently in -mm which might be from hanchuanhua@xiaomi.com are
 
+mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command.patch
 
