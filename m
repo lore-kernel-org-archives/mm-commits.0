@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065587;
-	b=J9+JSzDXchI9C14cx8Ms2olOrjw7rBk1WFDgUCrmJ+941ncba5peX0MeGddB0MnYfHPr
-	 Kwn8m5RvA9FG+ps9LNPnNuXojvZfgEiCuIpUzvi1Puw0YFUK9WkoMIzLBp12hsuRFqjFK
-	 gv1HSoAtEzvnPOrs+PWBZ7OzvRpyLAYaX85+8jzkIR59nbVVAD9OUA99vhcTsxcvFNqmL
-	 oli+LiIwWViP7mWWfbmLFvG+IO8CFpQUwAnFJgD3c831QuJQtLABdI84KOVHgS2tfgV56
-	 f66m7hVi/RsJG7CelbTbwHEHHBsyqhZl7sCTUqcdILNlrTz9gtgrOCGM+++bupH58TQ==
+	t=1797065588;
+	b=j9qcP60u+lAx12hU1QlfriXo2P8AUAZdy6tiR3Tn+RweCxz26/4cUJsYT7d59b7Z2hZw
+	 l1IG4iNNeaQZl7DDffHNdNQonC/MnuoSjLpdrtQSNP99tBfsMnluhjCgT1j4wYvKMW1YG
+	 p0EN2Y9e98xa7ojKMyo+Pxv86hzKtR4wwaV4LbI/TSGnTWoEx7CKtalFGf/itG66tzmwz
+	 iYA4pxZQSXmE1uscjNB6aIblBs7bQhTPEj+TWhIdzSVGEH3i6Fw6j76cFJuRztNkqVdl/
+	 xQqx0Lr5Xpa0zT0aFsPjDBoX46+4eEWBU22tMsL7+e4wFMVCBct7QATT/fAnKY1HYyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065588;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=G880Mc8yL8mVMMLxGitF/tj1oNwJILJC9faonpEuHRs=;
-	b=OweGqIOcF7cMnMNAVc7Dc6Q41oFUBU9FasvL53OsS4V6LdaYTbGCrDdxbjqeu+e6BY0B
-	 AuwTrLwoEa94T1F3wTMAsfCeZ6UjXkdsg34ziLUuKcATeDpOxo2GAJzRYvSvIda7YG9oP
-	 +xWwoGLnuQJWw27q4oXGNqy+nVeAL69elUdwx5Kqwi76TrdOd+GZt0iTtMK+2qGbrYVkW
-	 45Jk8hMIlMut3o+QtjO5nljgquL9UhCBsSWWiKYTvV623V7hVmt1Z69Qvw060cUen3nju
-	 5/ArQXHIRWStL2gReZFw1r8+ahq5YG/jOfTpwTKrLOyxaFfb11jGIL2r+uYLYWc8Neg==
+	bh=b6LHlnNqnJQrovGpCRZv3Ml56ZsJBJN0CM6GwchMwas=;
+	b=nRsRPQroxPWznxz2urZCaSGnBu5lTveS1NCjWIbNXGtU0hggLJWVXvx+mIOevPLnGv+G
+	 /sDXA3XD/HAM2Bfm7syTjJv7DA5uRFk9RDW5CEE7OzABYZ8u/d063DN5o+wqNGi5AbpG/
+	 0WQt4ovaVoWtqWUeWwrh+0XJHbT6a9m8SQc2P3gOgdzpTTeLS4Dz8H2NAUrfVtGKz4Yn0
+	 FAGYc8lk7NRcfl0tj9sESHZqjs7QdRokFw5S4J44sLlfUjjK6j1uXVDGJRV90XeRpNfv0
+	 U416gdOYPCqbP7KfciR4Mfb3dap5ka3Ziz8l9cz5omsVxML6VbGoZCBV3fwU6OUHpig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qHYL3d2Q;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dW0Sx9hz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A2B606A325
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D2F606A31D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qHYL3d2Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3ED1F01562;
-	Sat, 12 Dec 2026 08:53:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dW0Sx9hz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F10641F00936;
+	Sat, 12 Dec 2026 08:53:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065586;
-	bh=G880Mc8yL8mVMMLxGitF/tj1oNwJILJC9faonpEuHRs=;
+	d=linux-foundation.org; s=korg; t=1797065588;
+	bh=b6LHlnNqnJQrovGpCRZv3Ml56ZsJBJN0CM6GwchMwas=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=qHYL3d2QkNeUs7okAcFIOKWcMmq5scp0vQeLXTJCu90turYlg7NAWGtoFUl6X4OFs
-	 7yYwzLKnONvGNiY9GU3iKCVH3aviD6lR3lZw+zqAqpbhG5FxQMrgdSB+QpmDhgNi+O
-	 /PxLdnuTnUeSJOgv/7csu+5fxIAnBvD3gatdLVpM=
-Date: Sat, 12 Dec 2026 00:53:06 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
-	usama.arif@linux.dev,tz2294@columbia.edu,surenb@google.com,
-	shakeel.butt@linux.dev,ryan.roberts@arm.com,pfalcato@suse.de,
-	osalvador@suse.de,nico.pache@linux.dev,muchun.song@linux.dev,ljs@kernel.org,
-	liam@infradead.org,lance.yang@linux.dev,kas@kernel.org,jannh@google.com,
-	dev.jain@arm.com,david@kernel.org,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,chris@chrisdown.name,akpm@linux-foundation.org
+	b=dW0Sx9hzVNQxzsxN4TEPYUZIP5Tb8NT8MfssoMn7aYdH1Z7EIF3yFkoQPI4sAxt9F
+	 k1UY2x+MK3/k51p4x1MXRMR6oIc2L/WJkDYmrW63jz6KiY3i0txYzZ5WQ3hHBsxyQv
+	 cPtZyt9PSJ4lgRoxIbC2mas96uK/RRWuqzbkuHaU=
+Date: Sat, 12 Dec 2026 00:53:07 -0800
+To: mm-commits@vger.kernel.org,surenb@google.com,peterx@redhat.com,
+	david@kernel.org,azpijr@gmail.com,rppt@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
-References: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
-Subject: [merged mm-stable] mm-use-softleaf_migration_mkreadable-in-change_protection.patch removed from -mm tree
-Message-Id: <20261212085306.AE3ED1F01562@smtp.kernel.org>
+In-Reply-To: <20261203-fixes-uffd-sashiko-v2-1-308ce557a7b6@kernel.org>
+References: <20261203-fixes-uffd-sashiko-v2-1-308ce557a7b6@kernel.org>
+Subject: [merged mm-stable] userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch removed from -mm tree
+Message-Id: <20261212085307.F10641F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,130 +55,103 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: use softleaf_migration_mkreadable() in change_protection()
+     Subject: userfaultfd: write-lock the VMA before clearing its uffd state
 has been removed from the -mm tree.  Its filename was
-     mm-use-softleaf_migration_mkreadable-in-change_protection.patch
+     userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Down <chris@chrisdown.name>
-Subject: mm: use softleaf_migration_mkreadable() in change_protection()
-Date: Tue, 01 Dec 2026 20:59:09 -0800
+From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
+Subject: userfaultfd: write-lock the VMA before clearing its uffd state
+Date: Thu, 03 Dec 2026 19:15:21 +0200
 
-change_protection() downgrades a writable migration entry to a readable
-one in change_softleaf_pte(), change_non_present_huge_pmd() and
-hugetlb_change_protection().  Each of them open codes the same choice: the
-new entry is readable exclusive if the folio is anonymous, since a
-writable anon migration entry implies AnonExclusive, and plain readable
-otherwise.
+Patch series "userfaultfd: fixes for sashiko reports", v2.
 
-PAGEMAP_SCAN's write-protect path needed the same downgrade, so
-softleaf_migration_mkreadable() was added to leafops.h for it.  Let's use
-it in change_protection() too.  Each site still handles the soft-dirty and
-uffd bits itself as before.  hugetlb_change_protection() only looked up
-the folio for this choice, so its local goes away.
+These are fixes for userfaultfd bugs reported by sashiko, plus a THP
+variant of one of them found while looking at the reports.
 
-The other places that choose between readable exclusive and readable
-migration entries, such as try_to_migrate_one() and
-__split_huge_pmd_locked(), carry over the exclusive state of the page or
-of the old entry rather than downgrade a writable one, so they are left
-alone.
+The first patch closes a race between closing a userfaultfd and uffd
+operations of another userfaultfd of the same mm that can leave a
+writable PTE with the uffd marker bit set.
 
-No functional change intended.
+The next two make UFFDIO_MOVE mark moved zero pages and THPs soft-dirty,
+like it does for other PTEs and for the huge zero page.
 
-Link: https://patch.msgid.link/1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name
-Signed-off-by: Chris Down <chris@chrisdown.name>
+The last one makes uffd-unit-tests free the test context when its setup
+fails.
+
+
+This patch (of 4):
+
+UFFDIO_COPY and other uffd operations run under the per-VMA lock. They
+check that the VMA is registered with a userfaultfd, but not that it is
+registered with the userfaultfd that issued the operation.
+
+When a userfaultfd is closed, userfaultfd_release_all() clears the uffd
+state of its VMAs without write-locking them. Another userfaultfd of the
+same mm can then install a write-protected PTE in a part of the VMA that
+userfaultfd_clear_ptes() has already walked. The PTE keeps its uffd bit
+after the VMA is unregistered, and a later write fault makes it writable
+with the uffd bit still set.
+
+  close(uffd1)                        UFFDIO_COPY(uffd2, MODE_WP)
+
+  userfaultfd_release_all()
+    mmap_write_lock()
+    userfaultfd_clear_vma()
+      userfaultfd_clear_ptes()
+        change_protection()
+          // walks past addr
+                                      lock_vma_under_rcu()
+                                      validate_dst_vma()
+                                      // installs PTE with the uffd bit
+                                      // at addr
+                                      vma_end_read()
+      userfaultfd_reset_ctx()
+        vma_start_write()
+    mmap_write_unlock()
+
+  write fault at addr
+    do_wp_page()
+      // the PTE becomes writable with the uffd bit set
+
+UFFDIO_UNREGISTER is not affected since commit 35f7ecd55ce7
+("mm/userfaultfd: write-lock the VMA before waking waiters when
+unregistering").
+
+Write-lock the VMA in userfaultfd_clear_ptes() before walking it.
+
+Link: https://lore.kernel.org/20261203-fixes-uffd-sashiko-v2-0-308ce557a7b6@kernel.org
+Link: https://patch.msgid.link/20261203-fixes-uffd-sashiko-v2-1-308ce557a7b6@kernel.org
+Fixes: c88033efe9a3 ("mm/userfaultfd: reset ptes when close() for wr-protected ones")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Jann Horn <jannh@google.com>
-Cc: Tal Zussman <tz2294@columbia.edu>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-5cddfd13-146a-47fc-97f8-feca4b2339b4
+Reviewed-by: Suren Baghdasaryan <surenb@google.com>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Peter Xu <peterx@redhat.com>
 
- mm/huge_memory.c |    7 +------
- mm/hugetlb.c     |    8 +-------
- mm/mprotect.c    |    7 +------
- 3 files changed, 3 insertions(+), 19 deletions(-)
+ mm/userfaultfd.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/huge_memory.c~mm-use-softleaf_migration_mkreadable-in-change_protection
-+++ a/mm/huge_memory.c
-@@ -2704,16 +2704,11 @@ static void change_non_present_huge_pmd(
+--- a/mm/userfaultfd.c~userfaultfd-write-lock-the-vma-before-clearing-its-uffd-state
++++ a/mm/userfaultfd.c
+@@ -2221,6 +2221,9 @@ static void userfaultfd_clear_ptes(struc
+ 	if (!userfaultfd_protected(vma))
+ 		return;
  
- 	VM_WARN_ON(!pmd_is_valid_softleaf(*pmd));
- 	if (softleaf_is_migration_write(entry)) {
--		const struct folio *folio = softleaf_to_folio(entry);
--
- 		/*
- 		 * A protection check is difficult so
- 		 * just be safe and disable write
- 		 */
--		if (folio_test_anon(folio))
--			entry = make_readable_exclusive_migration_entry(swp_offset(entry));
--		else
--			entry = make_readable_migration_entry(swp_offset(entry));
-+		entry = softleaf_migration_mkreadable(entry);
- 		newpmd = softleaf_to_pmd(entry);
- 		if (pmd_swp_soft_dirty(*pmd))
- 			newpmd = pmd_swp_mksoft_dirty(newpmd);
---- a/mm/hugetlb.c~mm-use-softleaf_migration_mkreadable-in-change_protection
-+++ a/mm/hugetlb.c
-@@ -6787,16 +6787,10 @@ long hugetlb_change_protection(struct vm
- 		if (unlikely(softleaf_is_hwpoison(entry))) {
- 			/* Nothing to do. */
- 		} else if (unlikely(softleaf_is_migration(entry))) {
--			struct folio *folio = softleaf_to_folio(entry);
- 			pte_t newpte = pte;
- 
- 			if (softleaf_is_migration_write(entry)) {
--				if (folio_test_anon(folio))
--					entry = make_readable_exclusive_migration_entry(
--								swp_offset(entry));
--				else
--					entry = make_readable_migration_entry(
--								swp_offset(entry));
-+				entry = softleaf_migration_mkreadable(entry);
- 				newpte = swp_entry_to_pte(entry);
- 				pages++;
- 			}
---- a/mm/mprotect.c~mm-use-softleaf_migration_mkreadable-in-change_protection
-+++ a/mm/mprotect.c
-@@ -221,16 +221,11 @@ static long change_softleaf_pte(struct v
- 	pte_t newpte;
- 
- 	if (softleaf_is_migration_write(entry)) {
--		const struct folio *folio = softleaf_to_folio(entry);
--
- 		/*
- 		 * A protection check is difficult so
- 		 * just be safe and disable write
- 		 */
--		if (folio_test_anon(folio))
--			entry = make_readable_exclusive_migration_entry(swp_offset(entry));
--		else
--			entry = make_readable_migration_entry(swp_offset(entry));
-+		entry = softleaf_migration_mkreadable(entry);
- 		newpte = swp_entry_to_pte(entry);
- 		if (pte_swp_soft_dirty(oldpte))
- 			newpte = pte_swp_mksoft_dirty(newpte);
++	/* keep uffd operations under the per-VMA lock away from the walk */
++	vma_start_write(vma);
++
+ 	if (userfaultfd_wp(vma))
+ 		mm_cp_flags |= MM_CP_UFFD_WP_RESOLVE;
+ 	if (userfaultfd_rwp(vma))
 _
 
-Patches currently in -mm which might be from chris@chrisdown.name are
+Patches currently in -mm which might be from rppt@kernel.org are
 
 
