@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797028910;
-	b=xPWoI1W4P1Ap09eiA0lEgvnQmIuC9BtUKX9xxFKQzF+IUGnU1xIZWdDSwWgfEEGOX0xK
-	 bPgGqcenJbyIH29yWekEhqELMd3GHx1QvMV9kSPNcR1pgHzENojNeKZssiM/qlMagi99u
-	 m5Q+LQK0rkdLebAJmwWxm1LLQAAG5pv/hzWxCzePKb1IcoawpTV560mo3xXXyVW0WBGY8
-	 MOuwYWdgzNRcz2ErxKLkLKxlBvCephZbhv+313w5zD7oUzKJSaH+kk3Y5t1hu4rSaNGfg
-	 /UQ1mISv32fokGWr89c/p2p5rInosdCho86nJ3D9jPgihsisBKV5RpnD1KkhoENry5A==
+	t=1797033971;
+	b=pxleC6fvvuCeZpxIHKT8Dz/TV4crW76UVCp2j4+5HfBNMj3atXia7oLvULVFOSxELUhY
+	 8HWCH9jN7SC6GBMf0Nh76jXr2F0hCtXM16tO96rc/z/B7BxXqBDb6vAbuzJeXQjc5bUqo
+	 FPuJjlbncfeSkh5N3q53SthK6TxdBjL0HXjiU1ZyqaiyyTv/f3kTq3b1GnGBN4rB/SrlI
+	 XTd4HpTw9JSpvqcJdEbSrIttN1ZaknmnixSyTEOrE67L1pp0pmVVg4urZd5ted+zqHo6O
+	 fraVAlgZ2dU+n0KCcG/UElQZQHeo+Lcp2uxbvZoHBdWoZuLrRboWlkJfprKzKjWVdOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797028910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033971;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=xGM5ab4YvWBtwBhjqD75ViWj0ilJZe6/e+L2NdSXfYc=;
-	b=EU7hzm8wi7fEEKv7Ri+4UjgjA9LOeqveRNzRCvH3jweXgnTIfW8/nf/N39zQArPIxI3i
-	 xGEjpJmm2HK3kTypLOi1TaboFTMw4HV4kyfzMz3/i9cgFwNA98e530BU0jM8StFlm0Aep
-	 XRGyd7kjJqFCBMPpax8q50htaOhTjur9LjYbJ95PQwKhaGlJ21Un7pwAVNifq7wiurSzg
-	 aYiitfSjDuKyzMR72caAJtroOqc3hWkiZvX4Z9vgsOisMvQGTy2wD9wJggkCfxWtpmpMd
-	 kNluoCVihxtSedD75TK27Q8m+jzByLUa5V2kJx2xC/jqHI+CUiJ3HaPEW7zKD0qR9ng==
+	bh=nJhF4Z4idIlhhirWYnerTrja6BaPY/3qS8l3ZTvx7zU=;
+	b=NY+iDLsl7uHRzMh0icsYiWPasJs+Ad1WbXxHsajrP+eE88dmR1EPxD0yILECBld4RNB+
+	 eCP+Z2V4YNGSzbKEU03nYJiWOb9KE9pZOlVdGj5bMDtknlPDo1aPh8prTz2OMYa2e//L/
+	 QbCLj/YamXAn4ZD6gIFvUai413AJvc/MmygKdyZyjSt25iRJE8ybKEfNoIjV10KoDfxlf
+	 mUzgowVyjeyfmRPweYlVANtMGS57Dwyy5F3rQKy9puW8alHWT7RS59VUDHrAC2PracWhe
+	 tPAHAUdt6HoKWRHdwLpHxkm+0MOVZUHh8U0ubiMcJqxkFdo3qAHyOQeI0preuDqhF1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Fpagcin4;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J1DTOosy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA7C606A325
-	for <mm-commits@vger.kernel.org>; Fri, 11 Dec 2026 22:41:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC1A606A31D;
+	Sat, 12 Dec 2026 00:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Fpagcin4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DED51F01562;
-	Fri, 11 Dec 2026 22:41:50 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=J1DTOosy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E1A31F01566;
+	Sat, 12 Dec 2026 00:06:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797028910;
-	bh=xGM5ab4YvWBtwBhjqD75ViWj0ilJZe6/e+L2NdSXfYc=;
+	d=linux-foundation.org; s=korg; t=1797033970;
+	bh=nJhF4Z4idIlhhirWYnerTrja6BaPY/3qS8l3ZTvx7zU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Fpagcin4M5c874dW8ltb92Sb+qpGNynVfcEFIdsHLaxUCpakg4WX0V/I0Vr1JvYZM
-	 6BAtuYs+D0LSD6+5FrpeW3FN5w1KtrXtYOYfQv4CtNn35f8XThp4OoYRWQO7R6IEtg
-	 lwTmJDw+p8NriObuNK1FVtqElTL2AFd2ksdGwQFo=
-Date: Fri, 11 Dec 2026 14:41:49 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
-	osalvador@suse.de,lance.yang@linux.dev,david@kernel.org,
-	songmuchun@bytedance.com,akpm@linux-foundation.org
+	b=J1DTOosyvwN64b5wZY5PZt2Ooz7FPCpb4TZ4M5PrtYojplPestRuUS0osQJQGJxj+
+	 BOD3j2y8KRklW8tDD14sO399JYn5mNmYNPS10oek48c55TXLHe/KV+apUV08M2QaDn
+	 fsmcFuujsVQQvnOxGXtKHZmMKTGVJsZgViVQWy9o=
+Date: Fri, 11 Dec 2026 16:06:09 -0800
+To: mm-commits@vger.kernel.org,yaozhenguo1@gmail.com,yaoma@linux.alibaba.com,
+	tglx@kernel.org,stable@vger.kernel.org,pmladek@suse.com,mrungta@google.com,
+	liusong@linux.alibaba.com,dianders@chromium.org,bradley.morgan@linux.dev,
+	thnkslprpt@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211094320.1731184-8-songmuchun@bytedance.com>
-References: <20261211094320.1731184-8-songmuchun@bytedance.com>
-Subject: + maintainers-add-vmemmap-optimization-reviewers.patch added to mm-unstable branch
-Message-Id: <20261211224150.3DED51F01562@smtp.kernel.org>
+In-Reply-To: <20261206044337.93661-1-thnkslprpt@gmail.com>
+References: <20261206044337.93661-1-thnkslprpt@gmail.com>
+Subject: + watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound.patch added to mm-nonmm-unstable branch
+Message-Id: <20261212000610.5E1A31F01566@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,14 +57,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: MAINTAINERS: add vmemmap optimization reviewers
-has been added to the -mm mm-unstable branch.  Its filename is
-     maintainers-add-vmemmap-optimization-reviewers.patch
+     Subject: watchdog/softlockup: fix CPU utilization across counter wraparound
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/maintainers-add-vmemmap-optimization-reviewers.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -79,68 +80,66 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: MAINTAINERS: add vmemmap optimization reviewers
-Date: Fri, 11 Dec 2026 17:43:20 +0800
+From: Avi Weiss <thnkslprpt@gmail.com>
+Subject: watchdog/softlockup: fix CPU utilization across counter wraparound
+Date: Sun,  6 Dec 2026 06:43:37 +0200
 
-Lance Yang and Qi Zheng have consistently and actively reviewed a
-substantial portion of the vmemmap optimization work and have agreed to
-help review future changes.
+update_cpustat() keeps the low 16 bits of each quantized CPU time counter.
+Subtracting two u16 values promotes them to int, so a counter that wraps
+gives a negative delta.
 
-Add them as reviewers to MEMORY MANAGEMENT - MEMORY MAP, and annotate
-their entries to make the intended vmemmap optimization scope explicit.
+For the sample that spans the wraparound, the softlockup report can show
+100% utilization instead of 58%, for example when the counter advances
+from 65500 to 100 over the default four-second sample period.
 
-Link: https://patch.msgid.link/20261211094320.1731184-8-songmuchun@bytedance.com
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Store the difference in a u16 to recover the modular delta before scaling
+it.  Keep the percentage in an unsigned int until after applying the 100%
+cap.
+
+Link: https://patch.msgid.link/20261206044337.93661-1-thnkslprpt@gmail.com
+Fixes: d7037381d002 ("watchdog/softlockup: Low-overhead detection of interrupt storm")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Lance Yang <lance.yang@linux.dev>
-Acked-by: Qi Zheng <qi.zheng@linux.dev>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Petr Mladek <pmladek@suse.com>
+Cc: Douglas Anderson <dianders@chromium.org>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Bitao Hu <yaoma@linux.alibaba.com>
+Cc: ZhenguoYao <yaozhenguo1@gmail.com>
+Cc: Mayank Rungta <mrungta@google.com>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: <liusong@linux.alibaba.com>
+Cc: <stable@vger.kernel.org> # v6.18+
 
- MAINTAINERS |    2 ++
- 1 file changed, 2 insertions(+)
+ kernel/watchdog.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/MAINTAINERS~maintainers-add-vmemmap-optimization-reviewers
-+++ a/MAINTAINERS
-@@ -17616,6 +17616,8 @@ MEMORY MANAGEMENT - MEMORY MAP
- M:	Muchun Song <muchun.song@linux.dev>
- M:	Mike Rapoport <rppt@kernel.org>
- M:	David Hildenbrand <david@kernel.org>
-+R:	Lance Yang <lance.yang@linux.dev> (VMEMMAP OPTIMIZATION)
-+R:	Qi Zheng <qi.zheng@linux.dev> (VMEMMAP OPTIMIZATION)
- L:	linux-mm@kvack.org
- S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
+--- a/kernel/watchdog.c~watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound
++++ a/kernel/watchdog.c
+@@ -489,8 +489,8 @@ static u16 get_16bit_precision(u64 data_
+ static void update_cpustat(void)
+ {
+ 	int i;
+-	u8 util;
+-	u16 old_stat, new_stat;
++	unsigned int util;
++	u16 old_stat, new_stat, delta;
+ 	struct kernel_cpustat kcpustat;
+ 	u64 *cpustat = kcpustat.cpustat;
+ 	u8 tail = __this_cpu_read(cpustat_tail);
+@@ -501,7 +501,9 @@ static void update_cpustat(void)
+ 	for (i = 0; i < NUM_STATS_PER_GROUP; i++) {
+ 		old_stat = __this_cpu_read(cpustat_old[i]);
+ 		new_stat = get_16bit_precision(cpustat[tracked_stats[i]]);
+-		util = DIV_ROUND_UP(100 * (new_stat - old_stat), sample_period_16);
++		/* Take the delta modulo 2^16 before scaling it. */
++		delta = new_stat - old_stat;
++		util = DIV_ROUND_UP(100U * delta, sample_period_16);
+ 		/*
+ 		 * Since we use 16-bit precision, the raw data will undergo
+ 		 * integer division, which may sometimes result in data loss,
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from thnkslprpt@gmail.com are
 
-mm-hugetlb_vmemmap-remove-the-vmemmap-savings-boot-message.patch
-mm-hugetlb_vmemmap-fold-vmemmap_should_optimize-into-its-callers.patch
-mm-hugetlb_vmemmap-drop-the-redundant-hstate-argument.patch
-mm-hugetlb_vmemmap-open-code-free_vmemmap_page.patch
-mm-hugetlb_vmemmap-drop-obsolete-restore-refcount-warning.patch
-mm-vmemmap-optimization-centralize-the-vmemmap-optimization-support-check.patch
-mm-memory-failure-fix-races-when-handling-free-hugetlb-folios.patch
-mm-move-max_folio_vmemmap_align-to-mmzoneh.patch
-xen-grant-table-reject-compound-pages-in-xen_page_foreign.patch
-mm-vmemmap-optimization-track-optimization-state-in-shared-vmemmap-pages.patch
-mm-hugetlb_vmemmap-remove-hpg_vmemmap_optimized.patch
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides-fix.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
-mm-hugetlb_vmemmap-generalize-the-self-hosted-vmemmap-comment.patch
-mm-hugetlb_vmemmap-rename-vmemmap-page-list-helpers.patch
-mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
-mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
-mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
-mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
-maintainers-add-vmemmap-optimization-reviewers.patch
+watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound.patch
 
