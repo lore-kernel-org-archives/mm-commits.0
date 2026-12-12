@@ -1,50 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065533;
-	b=EavkJIv9+/HU0mczJc3cfm+X2BF3e/frZ6hYR9Dya6VhheDuAWjxKavpUVWT2J2roUxF
-	 WuMNjbeJFltOhdTI7sie0Umo+cYm2axY4sJa6dBeK8ol11F0kVYAFzGx9AAXHeHFd6YCH
-	 Mx6frODHzvghhSoG1siidezJ6DmUrqjVk1OFKzOBdP1aNR5J0atL+9jqGXWNOvCDDbgp0
-	 DytNG+sHfTFuDjhdG8mr7Z3lyV/2YWf7VUa1P1LoLY1b1SEziqDPseRfsv5oGa2Tej8YW
-	 fzUFoR3iBstfA/8L/SZBVo1w3b8CbNxNbG/jt9Qxfp1MkFspnFGeZoDUlM7idAIWISQ==
+	t=1797065535;
+	b=T+ZQ36iSMOpBm0oxeVTMk5+wkZrCyihDEruIntvM+Z8WuVAOKqTOaxx3YpHqGBg9zFYF
+	 PFEseD3RJi/n+49ndu9r0MZlAV/cLt6mN71r6bUQDi4e2eV4QCsQTNBSHm069VBR9zW8Y
+	 O/b3RE8AE3Pub1KD9e5go5/JR3/wEadheEohTn70MuBes6f3dJ5B0qar0ZivxOILaJkiN
+	 KeN/eF+Xrr1zmRwCjcGOlOmKH4+KQnlpad4J+EkqOXngHfWFCxsnOVT2DmdsbNjgb9iSB
+	 nOLBA2q8rZSyqtow9uGnQEIPZcY0L63xqVDmQOqZGrOyVLf5r38xgGPsC2S/TVaoGeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065535;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=eUQ+NPB4cj2xz1HU/iGJDY5hZBJtQxHiuf0arLpm0jQ=;
-	b=u3YuOiH0AEHaEaC4P0XHtFd6Na2fuLRiZNW7cGg+lVUNXGiShmY25vw7OIofBEkhT6D7
-	 Vv/VOxlYG2klAhN6wwQNURPLBvPyAISvYnxmOdTg2+JEAoiQHHfLrElN1qCoX2hLBR43O
-	 pyJWipozVMcHQDFUWhoaWv1YjK8JWWpSzM5UKrP9Uyvrb/QIpG+I9TxCQspPMZZqqci1b
-	 EhMGqrIwGjFYqeDxM5eJPWl9pEyXvhSTCBv6Msd0ZoGVo/mXYSKuGKxY8jl52RT4l4RZL
-	 SteptvkDbDxz7o+6h9Fwo42dVXqpI/zscR9O0cIBskK5++nWgjds9nATqH0Viu1z0Yg==
+	bh=0KMXM01b3XD3pajmUowKI2pE6M6qgoj0BnNGrgLUyBQ=;
+	b=ASm0HT5bQlu1mMZao2n80URiQ273nxIR0TTz9CDjrgXmXzddG6N1Ay5s+GAkr9HOt8sJ
+	 8qHWBzvJB6y2W8MAOgxkbxorm+Fi6tSrlkJmGBMFBZgXR7SZw73Cx3YZsdhrhQs4mkObS
+	 f+R8MVkYloD4kQDcA4OMRL2rjxiurU8eLrsBjDFH3t8iWfxAbRudX68d4Oex4yPA/iDzi
+	 KkMHzZtDbHWTYonkgxNiF+MCCW4U5O9JJsWlfpflshOmFKfMm/RyE2U5oEfbUiRj8cyLo
+	 RIKnnBx/yBFJ7ZaEBQk0J1JeB73TSR8tSQizB9r71m0OsWXsY/tTWOxvGq7mnpUy7Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Z3EPHbYg;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1PYbj1sh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24E2606A31A
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351A8606A31A
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Z3EPHbYg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BDA21F00936;
-	Sat, 12 Dec 2026 08:52:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1PYbj1sh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E51CB1F01562;
+	Sat, 12 Dec 2026 08:52:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065533;
-	bh=eUQ+NPB4cj2xz1HU/iGJDY5hZBJtQxHiuf0arLpm0jQ=;
+	d=linux-foundation.org; s=korg; t=1797065535;
+	bh=0KMXM01b3XD3pajmUowKI2pE6M6qgoj0BnNGrgLUyBQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Z3EPHbYgb1IKavHNmzYmjRZj+zbr6IItGCTFpi3QtWByDR9aen0nHM12hHFtUDlvl
-	 UjZKbkiI9mVk7HIIKrYoXJXuRhuULOONafCXReMLGCuL8tOmS/BYdIrE+F3FkwkMXX
-	 QZo8cH296F0UiIprZyOZFlxDWEhn+wLpEaRQX70E=
-Date: Sat, 12 Dec 2026 00:52:13 -0800
-To: mm-commits@vger.kernel.org,glider@google.com,elver@google.com,
-	dvyukov@google.com,david@kernel.org,mason@kernel.org,
-	akpm@linux-foundation.org
+	b=1PYbj1sh/qTFlVvsGImrUq8alOC2Zs4c7XYhr+7vYkakUFFk8XqYX3rKrPG4dJWsj
+	 ALchwndzrdVUsqajjybQkL7qSJMRzHCqdSx6Zpo6jkqkNYnKFyUZGY75Xx4jjjaWwQ
+	 phmyojmj+zUmaK2gr5PNmjFQOGqsuCKkW7QzxBVk=
+Date: Sat, 12 Dec 2026 00:52:14 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
+	vbabka@kernel.org,surenb@google.com,shakeel.butt@linux.dev,
+	ryan.roberts@arm.com,rppt@kernel.org,riel@surriel.com,pfalcato@suse.de,
+	nico.pache@linux.dev,mhocko@suse.com,matthew.brost@intel.com,ljs@kernel.org,
+	liam@infradead.org,lance.yang@linux.dev,kas@kernel.org,
+	joshua.hahnjy@gmail.com,jannh@google.com,hannes@cmpxchg.org,
+	gourry@gourry.net,dev.jain@arm.com,david@kernel.org,chris@chrisdown.name,
+	byungchul@sk.com,baolin.wang@linux.alibaba.com,baohua@kernel.org,
+	apopple@nvidia.com,usama.arif@linux.dev,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129-kfence_guard_zero-v2-1-d99b004b1671@kernel.org>
-References: <20261129-kfence_guard_zero-v2-1-d99b004b1671@kernel.org>
-Subject: [merged mm-stable] kfence-use-a-nofault-store-to-zero-the-guard-page.patch removed from -mm tree
-Message-Id: <20261212085213.9BDA21F00936@smtp.kernel.org>
+In-Reply-To: <20261125115014.4014507-2-usama.arif@linux.dev>
+References: <20261125115014.4014507-2-usama.arif@linux.dev>
+Subject: [merged mm-stable] fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch removed from -mm tree
+Message-Id: <20261212085214.E51CB1F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,106 +62,113 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: kfence: use a nofault store to zero the guard page
+     Subject: fs/proc/task_mmu: read the PMD once in smaps_pmd_entry()
 has been removed from the -mm tree.  Its filename was
-     kfence-use-a-nofault-store-to-zero-the-guard-page.patch
+     fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: kfence: use a nofault store to zero the guard page
-Date: Sun, 29 Nov 2026 11:35:42 +0100
+From: Usama Arif <usama.arif@linux.dev>
+Subject: fs/proc/task_mmu: read the PMD once in smaps_pmd_entry()
+Date: Wed, 25 Nov 2026 03:49:57 -0800
 
-After an out-of-bounds report, freeing the reported object can deadlock on
-its own meta->lock with interrupts disabled, or trigger a false
-out-of-bounds report on a neighbouring object.
+Patch series "fs/proc/task_mmu: smaps fixes for non-present and
+device-private PMDs", v4.
 
-With kfence.fault=oops, this can happen more reliably, without races.
+This series contains two fixes for the smaps PMD path, plus the cleanup
+they build on. They were extracted from the work on PMD swap entries for
+anonymous THPs [1] and can be merged independently.
 
-kfence_guarded_free() zeroes the guard page that meta->unprotected_page
-points at while holding meta->lock, assuming that the page is unprotected.
-However, the page might still be protected:
+1. Read the PMD once in smaps_pmd_entry(), the way smaps_pte_entry()
+   already does. No functional change.
 
- - kfence_handle_page_fault() calls kfence_unprotect() only after
-   dropping the lock, so a concurrent free is possible.
+2. Stop reading the accessed and dirty bits out of a non-present PMD
+   in smaps, where they encode the softleaf entry rather than
+   accessed/dirty state.
 
- - With kfence.fault=oops, kfence_handle_fault() calls BUG(), so we
-   never get to kfence_unprotect().
+3. Account device-private PMDs using mapcounts in smaps, matching the
+   PTE path. Shared mappings get proportional PSS, and exclusive
+   mappings are counted as private.
 
- - If both neighbours of a guard page recorded it, freeing the first one
-   protects it again.
 
-The store then faults, and kfence_handle_page_fault() either tries to take
-the meta->lock we are holding, or reports a bogus out-of-bounds access on
-the other neighbour.
+This patch (of 3):
 
-Let's fix it by zeroing the page with copy_to_kernel_nofault(), so that a
-store to a protected page simply fails.  All architectures that support
-KFENCE try exception fixups before they call kfence_handle_page_fault().
+smaps_pmd_entry() dereferences the pmd pointer six times. Read it once
+into a local with pmdp_get(), the way smaps_pte_entry() already does
+with ptep_get(), so that every test sees the same value.
 
-Skipping the zeroing is fine: either the other neighbour zeroed the page
-before protecting it, or it was never unprotected.
+No functional change intended.
 
-[david@kernel.org: adjust comment and description]
-Link: https://patch.msgid.link/20261129-kfence_guard_zero-v2-1-d99b004b1671@kernel.org
-Fixes: 94868a1e127b ("kfence: zero guard page after out-of-bounds access")
-Fixes: da735962d05c ("kfence: add kfence.fault parameter")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://lore.kernel.org/20261125115014.4014507-1-usama.arif@linux.dev
+Link: https://patch.msgid.link/20261125115014.4014507-2-usama.arif@linux.dev
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Marco Elver <elver@google.com>
-Cc: Alexander Potapenko <glider@google.com>
-Cc: Dmitry Vyukov <dvyukov@google.com>
+Suggested-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Nico Pache <nico.pache@linux.dev>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: Jann Horn <jannh@google.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Chris Down <chris@chrisdown.name>
 
- mm/kfence/core.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/proc/task_mmu.c |   11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
---- a/mm/kfence/core.c~kfence-use-a-nofault-store-to-zero-the-guard-page
-+++ a/mm/kfence/core.c
-@@ -33,6 +33,7 @@
- #include <linux/slab.h>
- #include <linux/spinlock.h>
- #include <linux/string.h>
-+#include <linux/uaccess.h>
+--- a/fs/proc/task_mmu.c~fs-proc-task_mmu-read-the-pmd-once-in-smaps_pmd_entry
++++ a/fs/proc/task_mmu.c
+@@ -1022,14 +1022,15 @@ static void smaps_pmd_entry(pmd_t *pmd,
+ 	struct page *page = NULL;
+ 	bool present = false;
+ 	struct folio *folio;
++	const pmd_t pmdval = pmdp_get(pmd);
  
- #include <asm/kfence.h>
+-	if (pmd_none(*pmd))
++	if (pmd_none(pmdval))
+ 		return;
+-	if (pmd_present(*pmd)) {
+-		page = vm_normal_page_pmd(vma, addr, *pmd);
++	if (pmd_present(pmdval)) {
++		page = vm_normal_page_pmd(vma, addr, pmdval);
+ 		present = true;
+ 	} else if (unlikely(thp_migration_supported())) {
+-		const softleaf_t entry = softleaf_from_pmd(*pmd);
++		const softleaf_t entry = softleaf_from_pmd(pmdval);
  
-@@ -553,7 +554,13 @@ static void kfence_guarded_free(void *ad
+ 		if (softleaf_has_pfn(entry))
+ 			page = softleaf_to_page(entry);
+@@ -1046,7 +1047,7 @@ static void smaps_pmd_entry(pmd_t *pmd,
+ 	else
+ 		mss->file_thp += HPAGE_PMD_SIZE;
  
- 	/* Restore page protection if there was an OOB access. */
- 	if (meta->unprotected_page) {
--		memzero_explicit((void *)ALIGN_DOWN(meta->unprotected_page, PAGE_SIZE), PAGE_SIZE);
-+		/*
-+		 * The fault handler may not have unprotected the page, or
-+		 * freeing a neighbouring object may have re-protected it. Don't
-+		 * fault, otherwise we can deadlock on meta->lock.
-+		 */
-+		copy_to_kernel_nofault((void *)ALIGN_DOWN(meta->unprotected_page, PAGE_SIZE),
-+				       page_address(ZERO_PAGE(0)), PAGE_SIZE);
- 		kfence_protect(meta->unprotected_page);
- 		meta->unprotected_page = 0;
- 	}
+-	smaps_account(mss, page, true, pmd_young(*pmd), pmd_dirty(*pmd),
++	smaps_account(mss, page, true, pmd_young(pmdval), pmd_dirty(pmdval),
+ 		      locked, present);
+ }
+ #else
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from usama.arif@linux.dev are
 
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
-mm-make-mm_count-an-atomic_long_t.patch
 
