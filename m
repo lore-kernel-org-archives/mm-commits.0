@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065580;
-	b=TpMs8AGQVMZSIpSPYBZ4r4eErl57hSsnlmRrykqNhd+f5BqJq5jO0w9UegougVPd3sM0
-	 EheEObHldladMKNiAi/F+PJRVVoRoTnDTPi1/S7kebtIjkt5gQCiaeNGb5idbEVE8z0hd
-	 AYmPZZNucuEmrOt4aeXoZXIB6EwHz4Wsi0Ub/yAuK+LMDok4KYuAAO2UJT+EhztqI7z/m
-	 XImgx6JTGgDJ+0Fq2b+Tsi+ziPwXhOUsH92YLzlK7H3P/zAKIMN7zn1p+HA124BHOBw3i
-	 oGRVHyXxaRyHtGxDz6G8+CXg/4vx3TS5x6l6fbWdRfIMdBu0O52zBo3SxW6aqItHc3w==
+	t=1797065581;
+	b=gkIuUdaIHfJP2SjNn9HyYKJ+73Yzh6c4ABNYq1qIs6IF8fqW9ft0rAlg9cej8Ct5wTiu
+	 dT5QJQ35RIB49dGLVYJ9FGKi8nlx5hgNHJ3IW49No3ysNkbmWfS4TTeH2jERkSz0EHP4a
+	 pRw0qz619m4m1HQadinwYndHkr5fbR0Mi3T62JJltZ3yJ31E87uFZv4HbYvXTg1PY/rkB
+	 7R0UV92B7oNDbAsyCj5EUrE3PVqaYEbDYbwAl32/PK+WGU38WjcLr8BPT56jEZ/4tfk6V
+	 Vu8W/JOsWkoFTz2LYnMv9zm86cwlDVOvnxGSGq+nqJL5KvfoD9gW7ZygHkulX7mHEmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065581;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Zpe+0NRvMl9hQAvtDMRCM6FyQ9gQFsXhpAmCoOonOvI=;
-	b=FOPuVz17I6J7PiK/35otyRm+c45HIyHJEIjUdFUECPOdrWWdWoGaBTlJgfsPk+BDS6eu
-	 b70H83x3M6xQwyS5y/yKpFWxjp55+9U8r4WoLew9QKV1o5mrhR0Ml/NWjFJ5pD/MWjNx5
-	 syKhBxzEqDFy21VGruYL5kTqb2Xa6qrpx7h/soFXzXT0q8eHlMikbqOL4xZ/XfmBSTtZq
-	 sad+lmRO4kRlkQHGS7N72pOjjwuWG2dR7gZ87GKsyKX0o1rnZ1W53S2yAAWbbSEcxYRCi
-	 1pCBgkFaFsxN4MGmhhv3XhEwTOut8tVVDggY+GlvbvigdVhq7sp8I1RKFlMGOhk1kIQ==
+	bh=xfd9ebPK4HgyvoyoSHbUvT7aIlh2h91bsN8EZTwCqtU=;
+	b=pFXRBj428Zz92dgPEdNsQ9Axv0PsufqHC/fIS2RhP1/GNLmgIM6EGl5YX+rB41bdlugq
+	 HUiupXB1kq3VSBMSdCQy94cIpAWy5+Zb/iK66hKtPzHHcc/kiFSWAWDGniKHslgNLehzP
+	 HzeZZqh5cdbr+OoEroM2skt1VIIhsmYZZQpjT1pPtKTJiVZsXaa6fzyfF4ERQZC3byEve
+	 Q4ZmY/+/t5ydfAUWBnsYRI5fwl7n9QPiOddzZJ8F4VbZQBvmmXhSebyhnWGnoXwfVDgCc
+	 JBxhizLxhEdqulG5TZVEht4xy7kwHZ0+hgOkRdH/RnvxTrbi2PRrgUezoaZ14+qWwbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HmTAG5Rh;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pHClvvOO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8229D606A31D
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB948606A31D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HmTAG5Rh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516B61F00936;
-	Sat, 12 Dec 2026 08:53:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pHClvvOO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9285A1F00936;
+	Sat, 12 Dec 2026 08:53:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065580;
-	bh=Zpe+0NRvMl9hQAvtDMRCM6FyQ9gQFsXhpAmCoOonOvI=;
+	d=linux-foundation.org; s=korg; t=1797065581;
+	bh=xfd9ebPK4HgyvoyoSHbUvT7aIlh2h91bsN8EZTwCqtU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=HmTAG5RhE1MTp5HOF2Xd52HFHm9fNXaXvD61Vene/hd/cK1okwZAMp4lVyYM/5HQ0
-	 /2hI8Wc7wdh+zTJe2njbOZdOSdfYTjhUZL9/rdeWaNC1kBh4oROKC2JrHBxJYmuIg6
-	 zbYzJAxpMjxGLSrYLvHHWWzHJqkn31ZdtYDn+h1o=
-Date: Sat, 12 Dec 2026 00:52:59 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,mhocko@suse.com,
-	liam@infradead.org,david@kernel.org,rppt@kernel.org,akpm@linux-foundation.org
+	b=pHClvvOOY13+W56sHZIt+21Syi2kfOWjCOb1np9mxpJEDpXN83ndNdQFpf+ZN1YER
+	 QJ6lPxGzMDvh+2xxds/iRN0xn2EFm22zRy+txJ3WQtsWP+r6cjgopUhjNpx0Z/JO1b
+	 ZtyKD8Cw+m05wCR7xY7iA7Wk7BvUVCuietFx6Rfg=
+Date: Sat, 12 Dec 2026 00:53:01 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,shuah@kernel.org,
+	arijit.desai@crusoe.ai,lienze@kylinos.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261202113910.1412130-1-rppt@kernel.org>
-References: <20261202113910.1412130-1-rppt@kernel.org>
-Subject: [merged mm-stable] mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch removed from -mm tree
-Message-Id: <20261212085300.516B61F00936@smtp.kernel.org>
+In-Reply-To: <20261203153215.733163-2-sj@kernel.org>
+References: <20261203153215.733163-2-sj@kernel.org>
+Subject: [merged mm-stable] selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch removed from -mm tree
+Message-Id: <20261212085301.9285A1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,90 +55,73 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/cma: fix handling of free ranges that cross 4G for multi-range areas
+     Subject: selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
 has been removed from the -mm tree.  Its filename was
-     mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas.patch
+     selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: mm/cma: fix handling of free ranges that cross 4G for multi-range areas
-Date: Wed, 02 Dec 2026 13:39:09 +0200
+From: Enze Li <lienze@kylinos.cn>
+Subject: selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
+Date: Thu, 03 Dec 2026 07:32:13 -0800
 
-Multi-range CMA areas are placed only above 4G.  cma_find_free_range()
-enforces this by skipping free ranges that start below 4G, including the
-ranges that cross 4G.
+Patch series "mm/damon: cleanup memcg_path_leak selftest and fix
+DAMON_RECLAIM age_ms".
 
-On systems where RAM is contiguous across 4G, like QEMU arm64 virt
-machines with more than 3G of RAM, the largest free range of a node may
-cross 4G.  When hugetlb_cma falls back to a multi-range area, it cannot
-use any part of that range and the reservation fails if the remaining
-ranges are too small.
+Cleanup sysfs_memcg_path_leak to consistently use check_dependencies()
+helper, via patch 1.  Fixup DAMON_RECLAIM age_ms parameter to use age_ms
+DAMOS filter to properly work in the intervals auto-tuning mode.
 
-Use the part of such ranges above 4G instead of skipping them.
+This is a batched reposting of separately posted and reviewed patches
+for being merged into the mm.git.  Refer to changelog on each patch for
+changes that were made before this reposting.
 
-Comparing a phys_addr_t with SZ_4G causes warnings on 32-bit builds, so
-make cma_find_free_range() a stub that returns 0.
 
-Link: https://patch.msgid.link/20261202113910.1412130-1-rppt@kernel.org
-Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+This patch (of 2):
+
+The sysfs_memcg_path_leak test is the only DAMON selftest shell script
+that does not source _common.sh.  Instead it open-codes the root
+permission check that check_dependencies() already provides.
+
+Source _common.sh and call check_dependencies() to drop the duplicate.
+
+Link: https://lore.kernel.org/20261203153215.733163-1-sj@kernel.org
+Link: https://patch.msgid.link/20261203153215.733163-2-sj@kernel.org
+Signed-off-by: Enze Li <lienze@kylinos.cn>
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-59c2cbb5-4dcf-49a5-90c2-72f5b734d510
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
+Reviewed-by: SJ Park <sj@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Arijit Desai <arijit.desai@crusoe.ai>
 
- mm/cma.c |   17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ tools/testing/selftests/damon/sysfs_memcg_path_leak.sh |    8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
---- a/mm/cma.c~mm-cma-fix-handling-of-free-ranges-that-cross-4g-for-multi-range-areas
-+++ a/mm/cma.c
-@@ -504,6 +504,7 @@ static int __init __cma_declare_contiguo
-  * Find the largest free range above 4G that can hold a part of a multi-range
-  * CMA area.
-  */
-+#ifdef CONFIG_PHYS_ADDR_T_64BIT
- static phys_addr_t __init cma_find_free_range(phys_addr_t align,
- 		phys_addr_t size_align, int nid, phys_addr_t *basep)
- {
-@@ -511,13 +512,9 @@ static phys_addr_t __init cma_find_free_
- 	phys_addr_t max = 0;
- 	u64 i;
+--- a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh~selftests-damon-sysfs_memcg_path_leak-use-common-check_dependencies
++++ a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
+@@ -1,14 +1,12 @@
+ #!/bin/bash
+ # SPDX-License-Identifier: GPL-2.0
  
--	/* no point searching if the system can't address above 4G */
--	if (!IS_ENABLED(CONFIG_PHYS_ADDR_T_64BIT))
--		return 0;
--
- 	for_each_free_mem_range(i, nid, MEMBLOCK_NONE, &start, &end, NULL) {
--		if (!upper_32_bits(start))
--			continue;
-+		if (start < SZ_4G)
-+			start = SZ_4G;
++source _common.sh
++
+ # Kselftest framework requirement - SKIP code is 4.
+ ksft_skip=4
  
- 		start = ALIGN(start, align);
- 		if (start >= end)
-@@ -532,6 +529,14 @@ static phys_addr_t __init cma_find_free_
+-if [ $EUID -ne 0 ]
+-then
+-	echo "Run as root"
+-	exit $ksft_skip
+-fi
++check_dependencies
  
- 	return max;
- }
-+#else
-+/* no point searching if the system can't address above 4G */
-+static inline phys_addr_t __init cma_find_free_range(phys_addr_t align,
-+		phys_addr_t size_align, int nid, phys_addr_t *basep)
-+{
-+	return 0;
-+}
-+#endif /* CONFIG_PHYS_ADDR_T_64BIT */
- 
- static int __init cma_range_cmp(const void *a, const void *b)
- {
+ damon_sysfs="/sys/kernel/mm/damon/admin"
+ if [ ! -d "$damon_sysfs" ]
 _
 
-Patches currently in -mm which might be from rppt@kernel.org are
+Patches currently in -mm which might be from lienze@kylinos.cn are
 
+mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch
 
