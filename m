@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065558;
-	b=NwVFcRMhQlkV+RiopS617fn1eSgpvhHrhcQHp4T/bwzyVIxX848YbvvAyWJe0BeO+zQ1
-	 3VSV4sCVkJnQsYDcJfawzQCIySxnqJAiD6tf3AT/tuRMfhx0DJUQ5wPKCbx+YZ1X5fJ0T
-	 nM+AoP2zjjDr1uI8GncBo7kn7sSdMLJeWeJI7um/UUnlVeGOuA7P/ct5/4Kh/yMVqhuPa
-	 oUIz1OUpnmCYSdeILkeRn76p7aBlFMmNwCLYh2yvZ/OgtYe3l3EktaaBg8n/2HDz/CgTp
-	 uHgtyijxk3M/XBZSHqlVzEFbPUsZCBY+JherUmty/DcfEUVoQ0mZ00oEtveNBHPJigw==
+	t=1797065559;
+	b=Nw8Up0hatK1m0XL7hs6mKu6mL6YNKngeLLIWYhriDNS76x2TXnQScx7aKE+0ew1f1rl1
+	 b5g8PDLjH/QhCYyc5Rit1wHwgDuclXjLUEozPKNNGlwv6L5hnPQf2WgWamW77BepG1khZ
+	 jk2JMXbR/ytgt58mzpmQm3rXlkLHkAQpFQNnOW1X9HzhkzaAY14sPeBvX9kT3nCWA2jpW
+	 dqA2ZFfcJdAXPrrWxodE3cWQQSRLbpb2nZTGMUHDkH2t+fST2zhgpgQG3LlMf5OujF5u1
+	 RKv+s5L598oiH26VPsYP5eZBD1HuyycMPdDMy7EmzhM+ahNk7QVpDgvIRyAcZ0UzaLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065559;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=DXJXOr8KEYbPA/eKDsOQ4Ai4+yEhuFQtBL6VETPuPQw=;
-	b=UCri4gAFWNlySj3bHyXJRy1JQm8BCwWyazZoUhyiUiky0/hQc9Q5kOKLCTE4SUE9aWl3
-	 Kf6r71N60SM7erIWKjjFE+UGDED/oNU9p7yk/GHaEwJBkfDNM0HLGIBBTf+5MY7tIyyfu
-	 q52YnmVgL68+DyRIIx/gQ3J0le2uuxT8NFo/9fMjSlB+JSEmeHuF20ta27JzwG50qNIq6
-	 FvluUHQbLc0Y1VoYsV3ue/qvs7xpyG7pTErORcYd3jsZK6I+i8Theq1SKgGq8jaIBY/Ki
-	 D4AFiF1Yt0Sm7xOFw1uQV3LXcMi673Eaj09KLaX/4B4nPZ6yOKDYOb1WsOhs2RiP5QQ==
+	bh=d8mJEP8xKm3xJMlkgp4pMOSyd7YQZIIxgVqguuwD8No=;
+	b=UqGT0fo3ZBkl54KfAWI6NeqhBznYHsSLmJhMWYgFFzz2SYELfnKuwcjvtaTiFQYqkNTy
+	 kxBCoXbhdv1ssPAC9uKYDiHhfaAM2YhFTp+fbeMRnGcKAFAgUhhpRm/7hI2omI8OJchWm
+	 lbRVSlETrIkWodDiEkbdOD7jHNLOo4gsIJScD0FFuhAacIKW+3EAevOu6oWGfNvFXHR8o
+	 AHDblqyXYPnjM9nyzsLMMJftyCSEd8rT13qn45kkQ1Ul9mk8Lpeppr+V4O6kT53JcL2xc
+	 673iuKokGUND5IJTSSDj7zsO8YYnx7xmtLtxw3pCmzIfOsO8yQPSRzOhnIV6C8WD7/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eByD6ztL;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GhRYXkIM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86794606A325
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D65606A31D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eByD6ztL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D8861F00936;
-	Sat, 12 Dec 2026 08:52:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GhRYXkIM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 974411F01562;
+	Sat, 12 Dec 2026 08:52:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065558;
-	bh=DXJXOr8KEYbPA/eKDsOQ4Ai4+yEhuFQtBL6VETPuPQw=;
+	d=linux-foundation.org; s=korg; t=1797065559;
+	bh=d8mJEP8xKm3xJMlkgp4pMOSyd7YQZIIxgVqguuwD8No=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=eByD6ztLGegp7f6QngaexzGKtKxkzsleTo/VClF6oLm9YPRlBrIQhGGr4WUh/MLPh
-	 Vh3XVGfUR+RTDtPB6wfBj8gCbCeBmrphy51OD+smuveeYrmqGT+7nfjA8Toa303Y1q
-	 ymUm5pV26gY6p/ccj4zzO8PPY+4ITOPpvrkze66Q=
-Date: Sat, 12 Dec 2026 00:52:37 -0800
-To: mm-commits@vger.kernel.org,thomas.hellstrom@linux.intel.com,
-	skinsburskii@gmail.com,matthew.brost@intel.com,leon@kernel.org,
-	jgg@nvidia.com,apopple@nvidia.com,nitin.r.gote@intel.com,
-	akpm@linux-foundation.org
+	b=GhRYXkIMAY31KBvAvLZY4EbAG99rgeGP5DJrUDbtmvsX2T+JDPe5a24rmekrxSYh5
+	 lZvX6pv4OGFh4dkOc+P235cclhWf9vo1IO4A1QYn/IK4Csdc+Go0k84QVimsBpsDyz
+	 GC7JNjqkTh8bqkCG24K+n99ubYiVQOsevImY4lDU=
+Date: Sat, 12 Dec 2026 00:52:39 -0800
+To: mm-commits@vger.kernel.org,richardycc@google.com,minchan@kernel.org,
+	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201130627.3544416-2-nitin.r.gote@intel.com>
-References: <20261201130627.3544416-2-nitin.r.gote@intel.com>
-Subject: [merged mm-stable] mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout.patch removed from -mm tree
-Message-Id: <20261212085238.4D8861F00936@smtp.kernel.org>
+In-Reply-To: <20261201090703.1040645-2-senozhatsky@chromium.org>
+References: <20261201090703.1040645-2-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-allocate-comp-only-if-it-is-supported.patch removed from -mm tree
+Message-Id: <20261212085239.974411F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,86 +55,75 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hmm: fix premature -EBUSY in hmm_range_fault_unlocked_timeout()
+     Subject: zram: allocate comp only if it is supported
 has been removed from the -mm tree.  Its filename was
-     mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout.patch
+     zram-allocate-comp-only-if-it-is-supported.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Nitin Gote <nitin.r.gote@intel.com>
-Subject: mm/hmm: fix premature -EBUSY in hmm_range_fault_unlocked_timeout()
-Date: Tue,  1 Dec 2026 18:36:28 +0530
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: zram: allocate comp only if it is supported
+Date: Tue, 01 Dec 2026 18:06:34 +0900
 
-hmm_range_fault_unlocked_timeout() starts its retry deadline before
-mmu_interval_read_begin() and mmap_read_lock_killable(), and checks it
-before calling hmm_range_fault_locked().  Both calls can sleep for a long
-time if another thread is invalidating or holds mmap_lock for write. 
-Today, if that sleep is longer than the timeout, we return -EBUSY without
-even trying the fault, although nothing invalidated our range.
+Patch series "zram: a set of trivial code cleanups and tweaks".
 
-This is seen with igt@xe_exec_threads@threads-hang-*userptr-invalidate*:
-one thread's mmap(MAP_FIXED) holds mmap_lock for write while the xe
-notifier waits for a hung job to time out.  Another thread repinning its
-own userptr waits behind it for more than HMM_RANGE_DEFAULT_TIMEOUT, and
-DRM_IOCTL_XE_EXEC fails with -EBUSY:
+Trivial cleanups, like allocating memory only after params validation
+succeeds, dropping some goto labels, etc.  Most of these were spotted
+during recent zcomp redesign work, but were not critical to the redesign
+itself, so they are split out.
 
-  xe/xe_ioctl-CRITICAL: Failed assertion: __xe_exec(fd, exec) == 0
-  xe/xe_ioctl-CRITICAL: error: -16 != 0
 
-Time spent waiting in mmu_interval_read_begin() and
-mmap_read_lock_killable() still counts toward the deadline, but only check
-for expiry after hmm_range_fault_locked() returns -EBUSY with mmap_lock
-still held, i.e.  after an actual invalidation collision.  A long wait
-therefore no longer fails on its own; the fault is always attempted at
-least once.  The deadline is still reset when a fault drops mmap_lock.
+This patch (of 7):
 
-For drm_gpusvm_get_pages() this restores the behaviour of the open-coded
-loop the helper replaced, which only checked the deadline after
-hmm_range_fault() returned -EBUSY.
+Currently comp allocation happens before zram checks if requested
+algorithm is even supported.  Defer comp allocation.
 
-Link: https://patch.msgid.link/20261201130627.3544416-2-nitin.r.gote@intel.com
-Fixes: 121170831228 ("mm/hmm: add hmm_range_fault_unlocked_timeout() for mmap lock-drop support")
-Signed-off-by: Nitin Gote <nitin.r.gote@intel.com>
+Link: https://lore.kernel.org/20261201090703.1040645-1-senozhatsky@chromium.org
+Link: https://patch.msgid.link/20261201090703.1040645-2-senozhatsky@chromium.org
+Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9096
-Reviewed-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Thomas Hellstrom <thomas.hellstrom@linux.intel.com>
+Cc: Minchan Kim <minchan@kernel.org>
+Cc: Richard Chang <richardycc@google.com>
 
- mm/hmm.c |   12 ++++++------
+ drivers/block/zram/zcomp.c |   12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
---- a/mm/hmm.c~mm-hmm-fix-premature-ebusy-in-hmm_range_fault_unlocked_timeout
-+++ a/mm/hmm.c
-@@ -819,15 +819,15 @@ int hmm_range_fault_unlocked_timeout(str
- 			return -EFAULT;
- 		}
+--- a/drivers/block/zram/zcomp.c~zram-allocate-comp-only-if-it-is-supported
++++ a/drivers/block/zram/zcomp.c
+@@ -506,6 +506,7 @@ void zcomp_destroy(struct zcomp *comp)
+ struct zcomp *zcomp_create(const char *alg, struct zcomp_params *params,
+ 			   bool recomp)
+ {
++	const struct zcomp_ops *ops;
+ 	struct zcomp *comp;
+ 	int error;
  
--		if (timeout && time_after(jiffies, deadline)) {
--			mmap_read_unlock(mm);
--			return -EBUSY;
--		}
+@@ -517,16 +518,15 @@ struct zcomp *zcomp_create(const char *a
+ 	 */
+ 	BUILD_BUG_ON(ARRAY_SIZE(backends) <= 1);
+ 
++	ops = lookup_backend_ops(alg);
++	if (!ops)
++		return ERR_PTR(-EINVAL);
++
+ 	comp = kzalloc_obj(struct zcomp);
+ 	if (!comp)
+ 		return ERR_PTR(-ENOMEM);
+ 
+-	comp->ops = lookup_backend_ops(alg);
+-	if (!comp->ops) {
+-		kfree(comp);
+-		return ERR_PTR(-EINVAL);
+-	}
 -
- 		locked = true;
- 		ret = hmm_range_fault_locked(range, &locked);
--		if (locked)
-+		if (locked) {
- 			mmap_read_unlock(mm);
-+			/* Only act on an expired deadline after an invalidation collision */
-+			if (ret == -EBUSY && timeout &&
-+			    time_after(jiffies, deadline))
-+				return -EBUSY;
-+		}
- 	} while (ret == -EBUSY);
- 
- 	return ret;
++	comp->ops = ops;
+ 	error = zcomp_init(comp, params, recomp);
+ 	if (error) {
+ 		kfree(comp);
 _
 
-Patches currently in -mm which might be from nitin.r.gote@intel.com are
+Patches currently in -mm which might be from senozhatsky@chromium.org are
 
 
