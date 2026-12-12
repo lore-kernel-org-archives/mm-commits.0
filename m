@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065592;
-	b=sIeTRZop5Lyd8k7BIpbqMYwgq7L+kSbFCnpOfiMFI9OZqrHXH+7M7XBp7k2aFKXy7ZCI
-	 0w+iNF8J/HQmISEY8TYu3ybztlfQb2Liv2ofG+CB8dNo02u9oymFhYaLvlpt+lO9flL4D
-	 HW3qITesVJi6gZxVS//iZ4wzj5oaU/dkiKSQwKvgK//mE7sSXnQWX3Fuq6tdDeIi/rJDE
-	 ySXEHWCY5hBwY/49k2Hf/HOjhfa/rp0bnx5fX6y4AdDosOX7PjoY3JcoB0toYLNoFZhD5
-	 +Ci/Z+CReztUWM9lq85KxzuV8ZT6MzMVw3sJLric3ZSiyuMXJDm5RclprPX+KZE6X0w==
+	t=1797065596;
+	b=PB7p8YssRzgA/FnzZBTyvmyIzeX1JTRBuaQ3IX0qlLK0mk1KjoEqxecr7dat9jSKILQ2
+	 JeMqO7Ct7ZRkl3Bg9F+rcJqqHS7TCzxHYW4DVgydR87vkw20CbKbTfZciwPT5NDIdEkNu
+	 cQx1fTQDp0PbevUUAxhXbLKPrceoKkLrRM9ftYE5PpjPLbhL96Cbu0pFm6nxYepwJt0Uf
+	 0N1R1vE8mPAeNezuMpRqZd58h1tiLd2Mtjcy6paRmCiYaqHttWglhE5oCuZmGSWahVU9n
+	 wjkwBJrAk8ukG7M/2VmJPzdVWt+6/ZNEC97fgr+OgOpAAyWtHyC2jlwusOETJV/OWPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065596;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=kYuvfxI+NmRX6fT+sKIx08pGBmpTQCcPd0kSLbvJtzk=;
-	b=4CPeSK+7TXDcQTAOduUa4OPxSQttib3PJoXPl/18VgwEfB+5pmsjyrgKnVgAh38WhWid
-	 N+izuSZhOWWs0zPzexstySrCQM48D3Vd1B8hQ0y22tsv2xYSbbhkbs7tdys9l1GofDFr6
-	 FBTfjqQIqlGjmmDMg2h9rsGG22E8LVpSBjCPTU4piczoftnwojjz2BR5P6n/47AC2Bqfr
-	 UyUUG4lEP9T+5eQjIHd7C9oOnqIHP0Pn+eD2dIbpUw7pIcXYQDXNdHzjOel99e/B7HJUm
-	 qLXmf+Y9ZwHHP9tEtaUQ1ayikvotu9oS6JIfyyPSsGAzCS7eytA+4xv5kCyXNZVluqA==
+	bh=fgvwqdNmaudbJWrw8fMMIPCHVvs292jIou69FYjhXZk=;
+	b=2DDdXyBAb+n53SS5Ba9VjIJp6bqTDuFKlgTgYi54GIz1i8dzVXMzFb44DWX911/RI9My
+	 haChW6/8DteKAm5dLiRh7vNSkG7h4EZw3Yerj9goaz8f3qqZskWADAU3sr0n2CKDG0ZYF
+	 kdlmkQCbouJXdDfub8/zsn9DokpEbdVZ0KRJJQsmIjONnfiKtBo6M+qlTjCUzeV12T19g
+	 FPXCIbkcHni5zdLwBxuUJH1W2CFQ1BLPkhNVn0gFk1A106gVt094qIJhHCG9j0e2v6pfC
+	 HLL8x6lA7z5vkKPUigZGspbCMrS5JDtFwGYopNlPg0q+8464WFpcGTYyfqwklrTP5kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mQwB0jS8;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jH4gQas1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B952606A325
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9D6606A31A;
+	Sat, 12 Dec 2026 08:53:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mQwB0jS8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8CC1F00936;
-	Sat, 12 Dec 2026 08:53:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jH4gQas1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5349A1F00936;
+	Sat, 12 Dec 2026 08:53:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065591;
-	bh=kYuvfxI+NmRX6fT+sKIx08pGBmpTQCcPd0kSLbvJtzk=;
+	d=linux-foundation.org; s=korg; t=1797065596;
+	bh=fgvwqdNmaudbJWrw8fMMIPCHVvs292jIou69FYjhXZk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=mQwB0jS8/vuuggjAZQxnUh7bVA81jKdrNAJDSiS3Y/jAw9rggL/GDl2+oAR5MXPIQ
-	 d4P3xf337m9cLv0BG1W5KBOiBWGoRqAogQ/cYTmLF991qw/Pw0lpl2+vdmueZ7LC4C
-	 9K55sXh0KUoDcT3rRhbR7hstYkKVHzOxjwWsdwh8=
-Date: Sat, 12 Dec 2026 00:53:11 -0800
-To: mm-commits@vger.kernel.org,surenb@google.com,peterx@redhat.com,
-	david@kernel.org,azpijr@gmail.com,rppt@kernel.org,akpm@linux-foundation.org
+	b=jH4gQas1JoAl2amqSWAPiyAAhDk1a41amo63I+EOBWzOxiUW+hVKswNJe2mIGiix8
+	 IsdCF94IMOn8Z9eYlWT3sjCD+xS3bKzv6v7jgM4tXeyqhZbA6v4bPDcXOyCiTqEOO2
+	 X2/A9UlffFXCt+P5JqmSJ5VPB6WeMIUnODu4kTRw=
+Date: Sat, 12 Dec 2026 00:53:15 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,leon@kernel.org,
+	jgg@ziepe.ca,akpm@linux-foundation.org,zihengw03@163.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
-References: <20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org>
-Subject: [merged mm-stable] selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch removed from -mm tree
-Message-Id: <20261212085311.CF8CC1F00936@smtp.kernel.org>
+In-Reply-To: <20261205074354.83986-1-zihengw03@163.com>
+References: <20261205074354.83986-1-zihengw03@163.com>
+Subject: [merged mm-stable] lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release.patch removed from -mm tree
+Message-Id: <20261212085316.5349A1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,163 +55,63 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: free the test context when uffd_test_ctx_init() fails
+     Subject: lib/test_hmm: hold devmem_lock in dmirror_fops_release()
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails.patch
+     lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: selftests/mm: free the test context when uffd_test_ctx_init() fails
-Date: Thu, 03 Dec 2026 19:15:24 +0200
+From: Ziheng Wei <zihengw03@163.com>
+Subject: lib/test_hmm: hold devmem_lock in dmirror_fops_release()
+Date: Sat,  5 Dec 2026 15:43:54 +0800
 
-uffd_test_ctx_init() returns on errors without unmapping the test areas
-it has already allocated, and userfaultfd_open() leaves the userfaultfd
-open when UFFDIO_API fails. uffd-unit-tests then skips the test and goes
-on to the next one in the same process, so everything allocated for the
-failed test stays around until the end of the run.
+dmirror_fops_release() iterates mdevice->devmem_chunks[0..devmem_count-1]
+and calls dmirror_device_evict_chunk() without holding
+mdevice->devmem_lock.  A concurrent HMM_DMIRROR_RELEASE ioctl calling
+dmirror_device_remove_chunks() under devmem_lock can free each chunk and
+the devmem_chunks array while dmirror_fops_release() is walking them,
+causing a use-after-free.
 
-For hugetlb, the leaked areas keep their huge pages reserved, and the
-following hugetlb tests can fail to allocate their areas and get skipped
-with a misleading "memory allocation failed".
+Protect the devmem_chunks walk in dmirror_fops_release() with
+mdevice->devmem_lock, matching dmirror_device_remove_chunks().
 
-Unmap the areas allocated so far when uffd_test_ctx_init() fails and
-close the userfaultfd when userfaultfd_open() fails.
+Found by LLM-assisted static analysis.
 
-[rppt@kernel.org: fix leak after mmap failure]
-  Link: https://patch.msgid.link/w70kCZ1GO7HQGFn@kernel.org
-Link: https://patch.msgid.link/20261203-fixes-uffd-sashiko-v2-4-308ce557a7b6@kernel.org
-Fixes: 1c8d39fa7b63 ("selftests/mm: call uffd_test_ctx_clear at the end of the test")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Link: https://patch.msgid.link/20261205074354.83986-1-zihengw03@163.com
+Fixes: 744dd97752ef ("lib: test_hmm: evict device pages on file close to avoid use-after-free")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-3a91f55a-ede8-4950-bbda-cd0b03f9076a
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+  Link: https://lore.kernel.org/20261205155023.075eafd003c2d06fee0d88c3@linux-foundation.org
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: <stable@vger.kernel.org>
 
- tools/testing/selftests/mm/uffd-common.c |   47 ++++++++++++++++-----
- 1 file changed, 38 insertions(+), 9 deletions(-)
+ lib/test_hmm.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/tools/testing/selftests/mm/uffd-common.c~selftests-mm-free-the-test-context-when-uffd_test_ctx_init-fails
-+++ a/tools/testing/selftests/mm/uffd-common.c
-@@ -90,21 +90,24 @@ static int hugetlb_allocate_area(uffd_gl
- 	void *area_alias = NULL;
- 	char **alloc_area_alias;
- 	int mem_fd = uffd_mem_fd_create(size * 2, true);
-+	int ret;
+--- a/lib/test_hmm.c~lib-test_hmm-hold-devmem_lock-in-dmirror_fops_release
++++ a/lib/test_hmm.c
+@@ -245,6 +245,7 @@ static int dmirror_fops_release(struct i
  
- 	*alloc_area = mmap(NULL, size, PROT_READ | PROT_WRITE,
- 			   (gopts->map_shared ? MAP_SHARED : MAP_PRIVATE) |
- 			   (is_src ? 0 : MAP_NORESERVE),
- 			   mem_fd, offset);
- 	if (*alloc_area == MAP_FAILED) {
--		*alloc_area = NULL;
--		return -errno;
-+		ret = -errno;
-+		goto err_close;
+ 	mmu_interval_notifier_remove(&dmirror->notifier);
+ 
++	mutex_lock(&mdevice->devmem_lock);
+ 	if (mdevice->devmem_chunks) {
+ 		for (i = 0; i < mdevice->devmem_count; i++) {
+ 			struct dmirror_chunk *devmem =
+@@ -253,6 +254,7 @@ static int dmirror_fops_release(struct i
+ 			dmirror_device_evict_chunk(devmem);
+ 		}
  	}
++	mutex_unlock(&mdevice->devmem_lock);
  
- 	if (gopts->map_shared) {
- 		area_alias = mmap(NULL, size, PROT_READ | PROT_WRITE,
- 				  MAP_SHARED, mem_fd, offset);
--		if (area_alias == MAP_FAILED)
--			return -errno;
-+		if (area_alias == MAP_FAILED) {
-+			ret = -errno;
-+			goto err_unmap;
-+		}
- 	}
- 
- 	if (is_src) {
-@@ -117,6 +120,13 @@ static int hugetlb_allocate_area(uffd_gl
- 
- 	close(mem_fd);
- 	return 0;
-+
-+err_unmap:
-+	munmap(*alloc_area, size);
-+err_close:
-+	*alloc_area = NULL;
-+	close(mem_fd);
-+	return ret;
- }
- 
- static void hugetlb_alias_mapping(uffd_global_test_opts_t *gopts, __u64 *start,
-@@ -269,12 +279,17 @@ int userfaultfd_open(uffd_global_test_op
- 	uffdio_api.features = *features;
- 	if (ioctl(gopts->uffd, UFFDIO_API, &uffdio_api))
- 		/* Probably lack of CAP_PTRACE? */
--		return -1;
-+		goto err_close;
- 	if (uffdio_api.api != UFFD_API)
- 		err("UFFDIO_API error: %" PRIu64, (uint64_t)uffdio_api.api);
- 
- 	*features = uffdio_api.features;
- 	return 0;
-+
-+err_close:
-+	close(gopts->uffd);
-+	gopts->uffd = -1;
-+	return -1;
- }
- 
- static inline void munmap_area(uffd_global_test_opts_t *gopts, void **area)
-@@ -333,24 +348,30 @@ int uffd_test_ctx_init(uffd_global_test_
- 	}
- 
- 	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_src, true);
--	ret |= uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
- 	if (ret) {
- 		if (errmsg)
- 			*errmsg = "memory allocation failed";
--		return ret;
-+		goto err_unmap_src;
-+	}
-+
-+	ret = uffd_test_ops->allocate_area(gopts, (void **) &gopts->area_dst, false);
-+	if (ret) {
-+		if (errmsg)
-+			*errmsg = "memory allocation failed";
-+		goto err_unmap_src;
- 	}
- 
- 	if (uffd_test_case_ops && uffd_test_case_ops->post_alloc) {
- 		ret = uffd_test_case_ops->post_alloc(gopts, errmsg);
- 		if (ret)
--			return ret;
-+			goto err_unmap_dst;
- 	}
- 
- 	ret = userfaultfd_open(gopts, &features);
- 	if (ret) {
- 		if (errmsg)
- 			*errmsg = "possible lack of privilege";
--		return ret;
-+		goto err_unmap_dst;
- 	}
- 
- 	gopts->count_verify = malloc(gopts->nr_pages * sizeof(unsigned long long));
-@@ -399,6 +420,14 @@ int uffd_test_ctx_init(uffd_global_test_
- 			err("pipe");
- 
- 	return 0;
-+
-+err_unmap_dst:
-+	munmap_area(gopts, (void **)&gopts->area_dst);
-+	munmap_area(gopts, (void **)&gopts->area_dst_alias);
-+err_unmap_src:
-+	munmap_area(gopts, (void **)&gopts->area_src);
-+	munmap_area(gopts, (void **)&gopts->area_src_alias);
-+	return ret;
- }
- 
- void wp_range(int ufd, __u64 start, __u64 len, bool wp)
+ 	xa_destroy(&dmirror->pt);
+ 	kfree(dmirror);
 _
 
-Patches currently in -mm which might be from rppt@kernel.org are
+Patches currently in -mm which might be from zihengw03@163.com are
 
 
