@@ -1,49 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065585;
-	b=FYSaEJJYOgZ2PUpuIFeAy1MeejMU7TBz5KlDPbe9O3dWqpr69nOCijuZcXUtYR1+9yOM
-	 +/LeR2jc5Yq8Hc5PSWp/tLMaW/4Qd4/oipycNbtn5/TZpaMUfHkhFOn4CXKMLDf4kgEQs
-	 +oPXTWMnZZ0MWkgFyqnPWFNT3yUJ4EdXX+DMtDhbrOFBaHtz9PxoixjBx/taAsVKYqQcT
-	 t5VqL43XDGvjXWTSTN6+cN6etZO5iaWnk4g75//exX8OSlTJrwNCWL98pyWOT3IWrN9eb
-	 yPZr7r+LVNf53WGw5OdolZgxzgQSzOks+ksUFO/VmD6n8DKn+voKX9JUdCeCXUNyUgw==
+	t=1797065587;
+	b=J9+JSzDXchI9C14cx8Ms2olOrjw7rBk1WFDgUCrmJ+941ncba5peX0MeGddB0MnYfHPr
+	 Kwn8m5RvA9FG+ps9LNPnNuXojvZfgEiCuIpUzvi1Puw0YFUK9WkoMIzLBp12hsuRFqjFK
+	 gv1HSoAtEzvnPOrs+PWBZ7OzvRpyLAYaX85+8jzkIR59nbVVAD9OUA99vhcTsxcvFNqmL
+	 oli+LiIwWViP7mWWfbmLFvG+IO8CFpQUwAnFJgD3c831QuJQtLABdI84KOVHgS2tfgV56
+	 f66m7hVi/RsJG7CelbTbwHEHHBsyqhZl7sCTUqcdILNlrTz9gtgrOCGM+++bupH58TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065587;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=dZDuw5PX7ljZyH+W0b4f1TO4UQlkXEE8qEdLAVJvBvo=;
-	b=5tOW/hc081Ta4FMK56GnvcIj/U+QBQiYsmgI3/CfV5T09f4VYI8L+fUI5vQjwERmW2vx
-	 nlpMOjpM3U6ikoC5q2uIl2xdkP4jO9fM8OdG1PxB1CDdDQmNsclbl5J/NCmc1dlPzNQBW
-	 O/eEBXSiGn9Rsb7+teIKUiY/GCzFdFgpsHA+3VIJ+d1xfdNX2xJAvVnjrqzLISEDykfcj
-	 7DkuyQslep4x+GFGuvLUywTBTsee8Yi85OTPIU5+CbxLjW3HHBHurMttu0/0EHJ7DhF3H
-	 a5siNwmgwQdxFEY4Tt+zc1uXOf8JtcOTClUQBHlqXnLZcaxsFOpf4B4Zm8L/9tL24Ew==
+	bh=G880Mc8yL8mVMMLxGitF/tj1oNwJILJC9faonpEuHRs=;
+	b=OweGqIOcF7cMnMNAVc7Dc6Q41oFUBU9FasvL53OsS4V6LdaYTbGCrDdxbjqeu+e6BY0B
+	 AuwTrLwoEa94T1F3wTMAsfCeZ6UjXkdsg34ziLUuKcATeDpOxo2GAJzRYvSvIda7YG9oP
+	 +xWwoGLnuQJWw27q4oXGNqy+nVeAL69elUdwx5Kqwi76TrdOd+GZt0iTtMK+2qGbrYVkW
+	 45Jk8hMIlMut3o+QtjO5nljgquL9UhCBsSWWiKYTvV623V7hVmt1Z69Qvw060cUen3nju
+	 5/ArQXHIRWStL2gReZFw1r8+ahq5YG/jOfTpwTKrLOyxaFfb11jGIL2r+uYLYWc8Neg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="co9ZQ/j9";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qHYL3d2Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D826606A31D
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A2B606A325
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=co9ZQ/j9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 653991F00936;
-	Sat, 12 Dec 2026 08:53:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qHYL3d2Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3ED1F01562;
+	Sat, 12 Dec 2026 08:53:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065585;
-	bh=dZDuw5PX7ljZyH+W0b4f1TO4UQlkXEE8qEdLAVJvBvo=;
+	d=linux-foundation.org; s=korg; t=1797065586;
+	bh=G880Mc8yL8mVMMLxGitF/tj1oNwJILJC9faonpEuHRs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=co9ZQ/j9CibgKAEIDPF6XssiK/4YOu4X/bX5+3Y8fHklujep81EJ0GrjN/7CsbsbA
-	 mcnT592lr4d7eQLZlbL6WRSq6gMSZZRyVRb1E7fcwU+8kyUva8Dn/k8tXbfD7ntuPE
-	 0a/M22oij2K8Nb5EtVebjPBxV+u3UQTcoDxPXkM4=
-Date: Sat, 12 Dec 2026 00:53:04 -0800
-To: mm-commits@vger.kernel.org,jm5905938@gmail.com,sj@kernel.org,
-	akpm@linux-foundation.org
+	b=qHYL3d2QkNeUs7okAcFIOKWcMmq5scp0vQeLXTJCu90turYlg7NAWGtoFUl6X4OFs
+	 7yYwzLKnONvGNiY9GU3iKCVH3aviD6lR3lZw+zqAqpbhG5FxQMrgdSB+QpmDhgNi+O
+	 /PxLdnuTnUeSJOgv/7csu+5fxIAnBvD3gatdLVpM=
+Date: Sat, 12 Dec 2026 00:53:06 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
+	usama.arif@linux.dev,tz2294@columbia.edu,surenb@google.com,
+	shakeel.butt@linux.dev,ryan.roberts@arm.com,pfalcato@suse.de,
+	osalvador@suse.de,nico.pache@linux.dev,muchun.song@linux.dev,ljs@kernel.org,
+	liam@infradead.org,lance.yang@linux.dev,kas@kernel.org,jannh@google.com,
+	dev.jain@arm.com,david@kernel.org,baolin.wang@linux.alibaba.com,
+	baohua@kernel.org,chris@chrisdown.name,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203151352.731319-3-sj@kernel.org>
-References: <20261203151352.731319-3-sj@kernel.org>
-Subject: [merged mm-stable] mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch removed from -mm tree
-Message-Id: <20261212085305.653991F00936@smtp.kernel.org>
+In-Reply-To: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
+References: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
+Subject: [merged mm-stable] mm-use-softleaf_migration_mkreadable-in-change_protection.patch removed from -mm tree
+Message-Id: <20261212085306.AE3ED1F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,102 +60,130 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
+     Subject: mm: use softleaf_migration_mkreadable() in change_protection()
 has been removed from the -mm tree.  Its filename was
-     mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score.patch
+     mm-use-softleaf_migration_mkreadable-in-change_protection.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
-Date: Thu, 03 Dec 2026 07:13:51 -0800
+From: Chris Down <chris@chrisdown.name>
+Subject: mm: use softleaf_migration_mkreadable() in change_protection()
+Date: Tue, 01 Dec 2026 20:59:09 -0800
 
-DAMOS finds memory that is eligible to apply the action, using DAMOS
-core filters and target access pattern.  If the total amount of the
-eligible memory is larger than DAMOS quota, DAMOS selects memory to
-apply the action based on their relative hotness and the action type.
-For migrate_hot action, hotter regions are selected.  For migrate_cold
-action, colder regions are selected.
+change_protection() downgrades a writable migration entry to a readable
+one in change_softleaf_pte(), change_non_present_huge_pmd() and
+hugetlb_change_protection().  Each of them open codes the same choice: the
+new entry is readable exclusive if the folio is anonymous, since a
+writable anon migration entry implies AnonExclusive, and plain readable
+otherwise.
 
-The hotness is calculated using the age and the access frequency.  The
-frequency is counted by the traditional access monitoring and saved in
-damon_region->nr_accesses.  When DAMON is configured with data attribute
-probes and probe weights, it runs in attributes-only monitoring mode. In
-the mode, the traditional access monitoring is skipped and therefore the
-access frequency counter is not updated.  If the mode is enabled at
-runtime, the counter would have a stale value for the remaining
-aggregation interval.  Though the counter will eventually be reset after
-the aggregation interval.
+PAGEMAP_SCAN's write-protect path needed the same downgrade, so
+softleaf_migration_mkreadable() was added to leafops.h for it.  Let's use
+it in change_protection() too.  Each site still handles the soft-dirty and
+uffd bits itself as before.  hugetlb_change_protection() only looked up
+the folio for this choice, so its local goes away.
 
-Assuming the counter values are zero for the above mentioned reason, the
-prioritization logic will show all regions as having zero access
-frequency.  For actions that prefer hot regions such as migrate_hot,
-regions of shorter age will be prioritized.  For actions that prefer
-cold regions such as migrate_cold and pageout, regions of longer age
-will be prioritized.  No real access frequency or the attributes
-monitoring results are considered.  It is only chaotic and useless.  It
-could be even more chaotic if the counters have stale values.
+The other places that choose between readable exclusive and readable
+migration entries, such as try_to_migrate_one() and
+__split_huge_pmd_locked(), carry over the exclusive state of the page or
+of the old entry rather than downgrade a writable one, so they are left
+alone.
 
-In the attribute-only mode, probe hits weighted sum plays the role that
-is similar to that of the traditional access frequency.  The adaptive
-region adjustment logic uses it in the attributes only mode.  Do the
-same for the DAMOS quota region prioritization purpose hotness
-calculation.  Replace the access frequency with the probe hits weighted
-sum for the hotness calculation in the mode.
+No functional change intended.
 
-Link: https://patch.msgid.link/20261203151352.731319-3-sj@kernel.org
-Signed-off-by: SJ Park <sj@kernel.org>
+Link: https://patch.msgid.link/1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name
+Signed-off-by: Chris Down <chris@chrisdown.name>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Aveline Noir <jm5905938@gmail.com>
+Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Nico Pache <nico.pache@linux.dev>
+Cc: Ryan Roberts <ryan.roberts@arm.com>
+Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Jann Horn <jannh@google.com>
+Cc: Tal Zussman <tz2294@columbia.edu>
 
- mm/damon/ops-common.c |   23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ mm/huge_memory.c |    7 +------
+ mm/hugetlb.c     |    8 +-------
+ mm/mprotect.c    |    7 +------
+ 3 files changed, 3 insertions(+), 19 deletions(-)
 
---- a/mm/damon/ops-common.c~mm-damon-ops-common-use-probe-hits-weighted-sum-in-damon_hot_score
-+++ a/mm/damon/ops-common.c
-@@ -165,6 +165,25 @@ void damon_hugetlb_mkold(pte_t *pte, str
- #define DAMON_MAX_SUBSCORE	(100)
- #define DAMON_MAX_AGE_IN_LOG	(32)
+--- a/mm/huge_memory.c~mm-use-softleaf_migration_mkreadable-in-change_protection
++++ a/mm/huge_memory.c
+@@ -2704,16 +2704,11 @@ static void change_non_present_huge_pmd(
  
-+static int damon_freq_subscore(struct damon_ctx *c,
-+		struct damon_region *r)
-+{
-+	unsigned int num, denom, samples_per_aggr;
-+	struct damon_probe *p;
-+
-+	samples_per_aggr = damon_nr_samples_per_aggr(&c->attrs);
-+	if (damon_has_probe_weights(c)) {
-+		num = damon_probe_hits_wsum(r, false, true, c);
-+		denom = 0;
-+		damon_for_each_probe(p, c)
-+			denom += samples_per_aggr * p->weight;
-+	} else {
-+		num = damon_nr_accesses_mvsum(r, c);
-+		denom = samples_per_aggr;
-+	}
-+	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
-+}
-+
- int damon_hot_score(struct damon_ctx *c, struct damon_region *r,
- 			struct damos *s)
- {
-@@ -175,9 +194,7 @@ int damon_hot_score(struct damon_ctx *c,
- 	unsigned int age_weight = s->quota.weight_age;
- 	int hotness;
+ 	VM_WARN_ON(!pmd_is_valid_softleaf(*pmd));
+ 	if (softleaf_is_migration_write(entry)) {
+-		const struct folio *folio = softleaf_to_folio(entry);
+-
+ 		/*
+ 		 * A protection check is difficult so
+ 		 * just be safe and disable write
+ 		 */
+-		if (folio_test_anon(folio))
+-			entry = make_readable_exclusive_migration_entry(swp_offset(entry));
+-		else
+-			entry = make_readable_migration_entry(swp_offset(entry));
++		entry = softleaf_migration_mkreadable(entry);
+ 		newpmd = softleaf_to_pmd(entry);
+ 		if (pmd_swp_soft_dirty(*pmd))
+ 			newpmd = pmd_swp_mksoft_dirty(newpmd);
+--- a/mm/hugetlb.c~mm-use-softleaf_migration_mkreadable-in-change_protection
++++ a/mm/hugetlb.c
+@@ -6787,16 +6787,10 @@ long hugetlb_change_protection(struct vm
+ 		if (unlikely(softleaf_is_hwpoison(entry))) {
+ 			/* Nothing to do. */
+ 		} else if (unlikely(softleaf_is_migration(entry))) {
+-			struct folio *folio = softleaf_to_folio(entry);
+ 			pte_t newpte = pte;
  
--	freq_subscore = mult_frac(damon_nr_accesses_mvsum(r, c),
--			DAMON_MAX_SUBSCORE,
--			damon_nr_samples_per_aggr(&c->attrs));
-+	freq_subscore = damon_freq_subscore(c, r);
+ 			if (softleaf_is_migration_write(entry)) {
+-				if (folio_test_anon(folio))
+-					entry = make_readable_exclusive_migration_entry(
+-								swp_offset(entry));
+-				else
+-					entry = make_readable_migration_entry(
+-								swp_offset(entry));
++				entry = softleaf_migration_mkreadable(entry);
+ 				newpte = swp_entry_to_pte(entry);
+ 				pages++;
+ 			}
+--- a/mm/mprotect.c~mm-use-softleaf_migration_mkreadable-in-change_protection
++++ a/mm/mprotect.c
+@@ -221,16 +221,11 @@ static long change_softleaf_pte(struct v
+ 	pte_t newpte;
  
- 	age_in_sec = div_u64((u64)r->age * c->attrs.aggr_interval,
- 			     USEC_PER_SEC);
+ 	if (softleaf_is_migration_write(entry)) {
+-		const struct folio *folio = softleaf_to_folio(entry);
+-
+ 		/*
+ 		 * A protection check is difficult so
+ 		 * just be safe and disable write
+ 		 */
+-		if (folio_test_anon(folio))
+-			entry = make_readable_exclusive_migration_entry(swp_offset(entry));
+-		else
+-			entry = make_readable_migration_entry(swp_offset(entry));
++		entry = softleaf_migration_mkreadable(entry);
+ 		newpte = swp_entry_to_pte(entry);
+ 		if (pte_swp_soft_dirty(oldpte))
+ 			newpte = pte_swp_mksoft_dirty(newpte);
 _
 
-Patches currently in -mm which might be from sj@kernel.org are
+Patches currently in -mm which might be from chris@chrisdown.name are
 
-mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp.patch
-mm-damon-paddr-return-pfns-covered-address-from-damon_pa_phys_addr.patch
 
