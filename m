@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065526;
-	b=0afO6zEAPP21SbgA5Ecjw54NwNOLjfNwEsrfYkyJ8hJZ5PmTjJhywGKPjk+Wy2P0vBFu
-	 HYuO7OF3m7tFakMno7lKK2dbIIPy6DR6Qqbx9AqdjSnBktcL2avFjMHnZUees5mM9IYqw
-	 Yw3EoGOvOgmL1XeFv+4g0H8ncn4Dp/bWGYqPVxyMxkrpxFhY6hLP/WeagVH0jqLIqP97i
-	 lv8qa38+mWPzpzBxW6a5Hs/8DUoHzdyeJYG0ANo57arQgGGjZ39kNYQ8qf5Phpky+g4l9
-	 RCUOaN/ILucaLzkEeRROnWjkZeKmfSHfiQJX/QiKGPb8yIQcm2FO9D2sPnm1ta8oxvw==
+	t=1797065527;
+	b=Lsmds/PSb1yyU+u+gFnl93pWATUcbAANZhReYZ+0dJ9NWm9f65oasb9KuqkaG8V7h6wq
+	 McCvHkDqwgIQ8bLBjFwLEKB0ME2M1mPFkWWl8ZnNjZgk0euOHZucfW3apmEzRUOxNhFyO
+	 mseVxtSoNmlD2kZPq2OzSi39sLfe/5wLxy1fwKCEwZCCTD1KkHwEIPvXzC63sVWp6Wpcc
+	 RioIluB6Gl4F7xUU4cKyCDidMVAFkLCNwfEJNvvpzLehWo29X9REMNLk4nSMh64JGyQ0t
+	 Y2v/HmK71V5VaPCeUXSASa4u8LIwpUcq2khG7cfpkbXYh8IqfeakX90/o1cHEm4EPnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065527;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=oCCPLH3EhSMkr5hKIQ3qbBsAqgpTqrxGMORJ1RIWMSo=;
-	b=Fn1t9ENtZPY+jtWsurm71v3uh0wozIb0Z+FsiXfnyXhuwYB9EzIRvNknD00gqwosYq2w
-	 sYn/JeI0ViBCGkue8D3bbkHUNXVlPZAb6fylmSn15BjZ84PR856oJpqus+YFM/gLk3HAy
-	 KYZybee6HDF5VlLfHmEQUZN2640iEfkNCX+rVbMe/jvkR9WiuQpfYoT+btpfo/MeP8paS
-	 WnIKdmIB2soiaUyP2EuXDCF5iYcqQALUp9o9/+9osvO8+7WnyGDj1WAk3lDQTpQImwIPI
-	 LEmdd+3QaQBun14QpDdwtDoBM+gcNBpLJnid+qgcGJsTk5T/uDzALJoIRktb/dBzS5A==
+	bh=7f4YOOBK6/gRpc4lp6tOE1y2M2nSjspXmENXqpEgd54=;
+	b=myWF8/SEcS4BF9srtDfeU6XU4onNxLyKuMl3gXsDcn0cenkS/4u7v50Y/3uQE+Asplab
+	 aSSGdMBg2sq6vd0Nu584tvIkK0FdWeCir9javtE7OyAUazZk6/Cf2jBzKrOUaUmGuxRdD
+	 hCVxIFOtG7IMHq5nLIU0aVUxljDK8HQid22+K7GJ+RJ4421pcHEQ215dl+z8nkimsic3X
+	 1Pl8AVCw96NS7w82IldbkgkxGyRx32H5fD+IAMJq5qOkPPn+LjzgVA2G/gRekAWe3uymD
+	 lhjfs4/Ua4r5ATxMYoQtJpvdYHP10N/H3JnsFaPPcZ864tz2pYr9B0LNUynILD4i/EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kvWfyi3r;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RY2Yszp1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2138A606A32D;
-	Sat, 12 Dec 2026 08:52:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E32606A32F
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kvWfyi3r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E27E71F00936;
-	Sat, 12 Dec 2026 08:52:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RY2Yszp1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FAA41F00936;
+	Sat, 12 Dec 2026 08:52:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065526;
-	bh=oCCPLH3EhSMkr5hKIQ3qbBsAqgpTqrxGMORJ1RIWMSo=;
+	d=linux-foundation.org; s=korg; t=1797065527;
+	bh=7f4YOOBK6/gRpc4lp6tOE1y2M2nSjspXmENXqpEgd54=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=kvWfyi3r17ATdBHgtL03/lo5hiFLG/j7Vw6mMLiQ7cueCJuGbjgluq05lYJwkSatO
-	 /WPxb+uqPqNdtgxMMqH2LS3Tg/KkcSL3c80vqM36WhQbqxp+fTx5bnBo22rF481rko
-	 IoeE4ktADIyTUHTa4qphsPCrd9riy/0w0z2JJkOY=
-Date: Sat, 12 Dec 2026 00:52:05 -0800
-To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
-	stable@vger.kernel.org,shakeel.butt@linux.dev,qi.zheng@linux.dev,
-	mhocko@kernel.org,ljs@kernel.org,kasong@tencent.com,harry@kernel.org,
-	hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
-	zhuhui@kylinos.cn,akpm@linux-foundation.org
+	b=RY2Yszp1fMEGOqKLkyNN41LUCrpJCPUzg2h6nGbID6dNvu94OYoysOUdJEdv1CEuv
+	 XdQZ7dQm2qPBJJC5RBrLoTdkJXBkE7mg5I2Q3o3IG5AafZDKuqirZItyWvU8rLTzva
+	 U/QGOv2KqvgANdPIjMm7dWkatrQsFd2cYZ6f0oh8=
+Date: Sat, 12 Dec 2026 00:52:06 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
+	sj@kernel.org,rppt@kernel.org,mhocko@suse.com,ljs@kernel.org,
+	liam@infradead.org,david@kernel.org,chansen3@cisco.com,wangxuewen@kylinos.cn,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125113518.1207280-1-hui.zhu@linux.dev>
-References: <20261125113518.1207280-1-hui.zhu@linux.dev>
-Subject: [merged mm-stable] mm-mglru-reset-the-mm-iteration-cursor-in-try_to_inc_max_seq_nowalk.patch removed from -mm tree
-Message-Id: <20261212085205.E27E71F00936@smtp.kernel.org>
+In-Reply-To: <20261125091408.1584017-1-wangxuewen_ky@163.com>
+References: <20261125091408.1584017-1-wangxuewen_ky@163.com>
+Subject: [merged mm-stable] tools-mm-page-types-flush-pending-idle-bitmap-bits-after-walking.patch removed from -mm tree
+Message-Id: <20261212085207.2FAA41F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,78 +57,128 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: mglru: reset the mm iteration cursor in try_to_inc_max_seq_nowalk()
+     Subject: tools/mm: page-types: flush pending idle bitmap bits after walking
 has been removed from the -mm tree.  Its filename was
-     mm-mglru-reset-the-mm-iteration-cursor-in-try_to_inc_max_seq_nowalk.patch
+     tools-mm-page-types-flush-pending-idle-bitmap-bits-after-walking.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Hui Zhu <zhuhui@kylinos.cn>
-Subject: mm: mglru: reset the mm iteration cursor in try_to_inc_max_seq_nowalk()
-Date: Wed, 25 Nov 2026 19:35:18 +0800
+From: Xuewen Wang <wangxuewen@kylinos.cn>
+Subject: tools/mm: page-types: flush pending idle bitmap bits after walking
+Date: Wed, 25 Nov 2026 17:14:08 +0800
 
-try_to_inc_max_seq_nowalk() advances mm_state->seq without walking the
-mm_list, but unlike iterate_mm_list_nowalk() it leaves head and tail
-alone.  If it races with an ongoing page table walk, the cursor is left in
-the middle of the fifo.
+mark_page_idle() buffers bits for one 64-page bitmap word and writes that
+word when a page in another word is encountered.
 
-The next walker reads that as "this generation already started": it skips
-reset_bloom_filter() and resumes after the cursor.  The mm it visits are
-the ones the aborted walk never reached, so they have no bits in the
-filter being read and walk_pmd_range() descends into none of their PMDs. 
-Those mm miss a generation of accessed-bit harvesting, so their aging is
-less accurate and hot folios can be under-promoted.  Eviction can still
-detect their references via rmap and lru_gen_look_around(), so this
-weakens aging rather than guaranteeing reclaim and refault.
+walk_addr_ranges() tries to flush the final word by marking PFN 0.  If the
+last buffered PFN is below 64, this only adds a bit to the same word and
+nothing is written.  Otherwise it writes the pending word but leaves an
+unwanted PFN 0 bit buffered.  walk_page_cache() does not flush at all, so
+its final pending bits are not written.
 
-Reset head and tail with the seq increment, as iterate_mm_list_nowalk()
-does.  It is safe: get_next_mm() holds an mmgrab() reference and a
-concurrent walker bails out at "walk->seq <= mm_state->seq" before
-touching head again.
+Extract the write operation into flush_page_idle() and use it both when
+changing words and after either walker returns to main().  Clear the
+buffer after a successful write and skip writes when it is empty.  Place
+the final flush before the no-summary early return and return EXIT_FAILURE
+if it fails.
 
-Only reachable from memcg_reparent_objcgs() -> max_lru_gen_memcg(); not a
-memory safety issue, since lru_gen_del_mm() repoints head and tail under
-mm_list->lock.
+Use 1ULL for the bit mask so shifts by 32 through 63 are also valid on
+32-bit hosts.
 
-Link: https://patch.msgid.link/20261125113518.1207280-1-hui.zhu@linux.dev
-Fixes: f304652609ea ("mm: vmscan: prepare for reparenting MGLRU folios")
-Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+Link: https://patch.msgid.link/20261125091408.1584017-1-wangxuewen_ky@163.com
+Fixes: 59ae96ffc3a6 ("tools/vm/page-types.c: add support for idle page tracking")
+Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Baoquan He <baoquan.he@linux.dev>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: <stable@vger.kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Christian Hansen <chansen3@cisco.com>
+Cc: SJ Park <sj@kernel.org>
 
- mm/vmscan.c |    2 ++
- 1 file changed, 2 insertions(+)
+ tools/mm/page-types.c |   38 +++++++++++++++++++++++++-------------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
 
---- a/mm/vmscan.c~mm-mglru-reset-the-mm-iteration-cursor-in-try_to_inc_max_seq_nowalk
-+++ a/mm/vmscan.c
-@@ -4644,6 +4644,8 @@ static void try_to_inc_max_seq_nowalk(st
- 		spin_lock(&mm_list->lock);
- 		VM_WARN_ON_ONCE(mm_state->seq + 1 < max_seq);
- 		if (max_seq > mm_state->seq) {
-+			mm_state->head = NULL;
-+			mm_state->tail = NULL;
- 			WRITE_ONCE(mm_state->seq, mm_state->seq + 1);
- 			success = true;
- 		}
+--- a/tools/mm/page-types.c~tools-mm-page-types-flush-pending-idle-bitmap-bits-after-walking
++++ a/tools/mm/page-types.c
+@@ -575,27 +575,39 @@ static int unpoison_page(unsigned long o
+ 	return 0;
+ }
+ 
+-static int mark_page_idle(unsigned long offset)
++static unsigned long page_idle_offset;
++static uint64_t page_idle_buf;
++
++static int flush_page_idle(void)
+ {
+-	static unsigned long off;
+-	static uint64_t buf;
+ 	int len;
+ 
+-	if ((offset / 64 == off / 64) || buf == 0) {
+-		buf |= 1UL << (offset % 64);
+-		off = offset;
++	if (!page_idle_buf)
+ 		return 0;
+-	}
+ 
+-	len = pwrite(page_idle_fd, &buf, 8, 8 * (off / 64));
++	len = pwrite(page_idle_fd, &page_idle_buf, 8,
++		     8 * (page_idle_offset / 64));
+ 	if (len < 0) {
+ 		perror("mark page idle");
+ 		return len;
+ 	}
+ 
+-	buf = 1UL << (offset % 64);
+-	off = offset;
++	page_idle_buf = 0;
++	return 0;
++}
+ 
++static int mark_page_idle(unsigned long offset)
++{
++	int ret;
++
++	if (offset / 64 != page_idle_offset / 64) {
++		ret = flush_page_idle();
++		if (ret < 0)
++			return ret;
++	}
++
++	page_idle_buf |= 1ULL << (offset % 64);
++	page_idle_offset = offset;
+ 	return 0;
+ }
+ 
+@@ -798,9 +810,6 @@ static void walk_addr_ranges(void)
+ 		else
+ 			walk_task(opt_offset[i], opt_size[i]);
+ 
+-	if (opt_mark_idle)
+-		mark_page_idle(0);
+-
+ 	close(kpageflags_fd);
+ }
+ 
+@@ -1364,6 +1373,9 @@ int main(int argc, char *argv[])
+ 	else
+ 		walk_addr_ranges();
+ 
++	if (opt_mark_idle && flush_page_idle() < 0)
++		return EXIT_FAILURE;
++
+ 	if (opt_list == 1)
+ 		flush_page_range();
+ 
 _
 
-Patches currently in -mm which might be from zhuhui@kylinos.cn are
+Patches currently in -mm which might be from wangxuewen@kylinos.cn are
 
-revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch
+lib-test_vmalloc-check-vrealloc-page-counts-and-data-ranges.patch
 
