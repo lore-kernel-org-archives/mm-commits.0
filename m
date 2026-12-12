@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065626;
-	b=MREt9CJSjJ0oVj9NAPagJUJ7Y5x8fhgdABUqpaqyufn/63nsUV/E8M2rwFpcaM0MhMk5
-	 ON0yqZ+WpjBcylyUkTYt2luBPbYRn6VR7NXNWrhJVFdDQceWZ9CQ6/BjyQ0nmcBfoVggs
-	 MnpcfKrNGewKSNzwhKlGs/292OsnVcMCOiJ4UPkjmkALNKzyRAxQK+Z1MAkCAZT559W4x
-	 490s1maVY7/R95/JkXg5hihebEhFUQ3l4h51ppV0PnYNuvkyoB80g/6fYidsYyWb18Zvk
-	 1AP/ifPaa0OIqCDop9LzXWO28wunQvAbQFlFvx7hmTXEE/vGXzRlBBG7cZQWaPd8WBA==
+	t=1797065627;
+	b=rNo/U5I6cxaezLLtOmRGoCmktRBgitS2lgtEhsrQf7y2lq/Aj4tgEcgdLA50CktNHWrG
+	 t/NCcDVmZlKQe7fIWlOP1tT1dz1gLOe6efxLVEwMxX2wXsrwO+KCcldN4VBZ8y/u+KNvx
+	 9x0LL7tFIvAoMmyShD6uf38SN68UaHPz6QRKKbPtBZKoJI9Br3Tj3msbEnqzFHBWCWSm0
+	 dcsoMYc7m7AX8tvoIY8jRWOtiZCoxYGpMkhRyXRGeRhiNG1llI/xmj+yZiS1ryb5CoHU1
+	 0E2Lv4dDbiSR3nIiomEeVvOgHtffcz52brdr1+KbM+rwABdfOBfCN/L/smGSleeSZsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065627;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=h9s7+75xj7sAhWHdA+uPQO8SAA33uZMoafs/tisWaPQ=;
-	b=BCYIUS98Ky55uoee8mA8Nel4MiVijrrjZ4zZpNSrkI1+8CJ26KdKVMDS+SDjyW1L4z7z
-	 xaSg0JHadqT0cHjjq5qoAZ+J11aFoTTwHWONrdllKkgMY5/4ed5mza8gNke9fMAWY4Sj7
-	 UjPmFDIDzA1hhNNKk6kjDmiKtHVoqlWoCihFZcNXyCC4xuOF5em/crhaK0JDKDHUrrZMo
-	 k+sDaSQqOBK7JgxLeCJViAy7OQXm01Fhd2HA8yNu9MXx5haQn/OJJeM2Tk+wpfsB9CCeN
-	 y9L6fbLy0ki2ik0+wnrwEA3hOUL6a75feshUTCoUUDMruH8hdFGUHFoQNa7PLIAa9ug==
+	bh=/5dVDJ6zMYra53Wt2eHWQm0102HS9D8/p12lp2wMyQI=;
+	b=UcCgTgiRXoHzUQeqqvAbdT/LBgwHH8NkQxvrapgZXg6+ReckCrCmXJOAu+fxV4J0ldaA
+	 VCwGBq//9nUuXP0XNQpqQd3/QUOiCP/dtDgvRZgRCUUHyXx/tWH9UqDBhYswv0PZlBEU0
+	 lhibul97exgi+X0GwHw+osGYeNKj+5jNpTERahemG55DEOjerV/JohDbUksgksAF2euI6
+	 7f14yzy3TuNT8CLJGiH8bAbDAg2rLnSgHIaLjAA5FNpcfLIkqqUT1jFDoMqh410Ld45QB
+	 DKqbnMEs1zuMXHiXa2ExUq+oBALFBXzht/ud+08XVJgsFvPV/7YIotoMZQPrPVBKGWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BYGq33fD;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=v2CF+FMX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD1F606A327
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20919606A68D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BYGq33fD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C331F00936;
-	Sat, 12 Dec 2026 08:53:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=v2CF+FMX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF6C01F00936;
+	Sat, 12 Dec 2026 08:53:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065625;
-	bh=h9s7+75xj7sAhWHdA+uPQO8SAA33uZMoafs/tisWaPQ=;
+	d=linux-foundation.org; s=korg; t=1797065627;
+	bh=/5dVDJ6zMYra53Wt2eHWQm0102HS9D8/p12lp2wMyQI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=BYGq33fDl8Th49t3mtsIZqaj6x/H5rqRP5eeSPh0ochCY8IcnAYfBg4svoLB2KkmO
-	 lIy/lzzIKssVwofQd3J0Nl1I0GliOjMTuToiVZaI0m38WSPy53uRVrP4TYc8bm+9dF
-	 MpwKYddeNEVN4rPeTDkXpohjehO0qc9PO4OkdBMY=
-Date: Sat, 12 Dec 2026 00:53:45 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,shuah@kernel.org,
-	rppt@kernel.org,mhocko@suse.com,liam@infradead.org,david@kernel.org,
-	warren.xiong@ugreen.com,akpm@linux-foundation.org
+	b=v2CF+FMXy9HPYhp3ENxl5ezkg3PFC5hcCQScda+KBKEJ3cc23YE/DMlxKxSpPMu5n
+	 CJc3f2Z3FkaTCPrNzPsAH52cM2tO8dAdhNBzlikrwzf5FWDGS72vobOw6wziF0FENP
+	 f/NVwSDuS6Tntr1jSrqgUcd207lfdo69DmYER/c4=
+Date: Sat, 12 Dec 2026 00:53:46 -0800
+To: mm-commits@vger.kernel.org,shy828301@gmail.com,osalvador@suse.de,
+	nao.horiguchi@gmail.com,muchun.song@linux.dev,jthoughton@google.com,
+	david@kernel.org,lihongfu@kylinos.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <28A603EA0DDD56D6+20261208061340.3146-1-warren.xiong@ugreen.com>
-References: <28A603EA0DDD56D6+20261208061340.3146-1-warren.xiong@ugreen.com>
-Subject: [merged mm-stable] selftests-mm-check-mprotect-return-values-in-soft-dirty-test.patch removed from -mm tree
-Message-Id: <20261212085345.B6C331F00936@smtp.kernel.org>
+In-Reply-To: <20261208-for-truncate_error-v1-1-c9325c3cd376@kylinos.cn>
+References: <20261208-for-truncate_error-v1-1-c9325c3cd376@kylinos.cn>
+Subject: [merged mm-stable] hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio.patch removed from -mm tree
+Message-Id: <20261212085346.DF6C01F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,70 +56,78 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/mm: check mprotect return values in soft-dirty test
+     Subject: hugetlbfs: report MF_DELAYED from hugetlbfs_error_remove_folio()
 has been removed from the -mm tree.  Its filename was
-     selftests-mm-check-mprotect-return-values-in-soft-dirty-test.patch
+     hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Warren Xiong <warren.xiong@ugreen.com>
-Subject: selftests/mm: check mprotect return values in soft-dirty test
-Date: Tue,  8 Dec 2026 14:13:40 +0800
+From: Hongfu Li <lihongfu@kylinos.cn>
+Subject: hugetlbfs: report MF_DELAYED from hugetlbfs_error_remove_folio()
+Date: Tue, 08 Dec 2026 16:53:54 +0800
 
-test_mprotect() does not check the return values of mprotect() when
-changing a mapping to read-only and back to read-write.
+hugetlbfs_error_remove_folio() unconditionally returns 0 while the
+truncation of a hugetlbfs folio is actually deferred: me_huge_page() keeps
+the folio in the page cache and sets extra_pins unconditionally.
 
-If the first mprotect() fails, the mapping remains writable and the
-subsequent soft-dirty checks can still pass without exercising the
-intended protection change.
+Returning 0 makes truncate_error_folio() believe the folio was removed. 
+It then calls filemap_release_folio(), which for hugetlb has nothing to
+release and returns success, so it reports MF_RECOVERED.  The memory
+failure is therefore accounted, in the per-node statistics and the kernel
+log, as immediately and completely recovered even though the corrupted
+huge page is still around.
 
-Check both return values and abort the test if either call fails, matching
-the existing error handling in test_merge().
+The "return 0" is a leftover from commit 8625147cafaa ("hugetlbfs: don't
+delete error page from pagecache"), which stopped removing the poisoned
+folio from the page cache: keeping it there is what makes a later read()
+fail with -EIO and a later fault deliver SIGBUS, rather than silently
+allocating a fresh folio and hiding the corruption.
 
-Tested on x86-64 with Linux 7.0.0-44-generic.  All 19 tests pass. 
-Temporarily passing an unaligned address to the first mprotect() call
-makes the original test pass while the updated test exits with failure.
+hugetlbfs_error_remove_folio() should therefore return MF_DELAYED. 
+truncate_error_folio() already has a code path handling this value: since
+commit 9d442b019b0f ("mm: memory_failure: Allow truncate_error_folio to
+return MF_DELAYED"), it checks the callback's return value for MF_DELAYED
+and passes it up unchanged instead of treating it as an error. 
+me_huge_page() is written for exactly this situation, keeping the folio in
+the page cache and accounting for its extra pin.
 
-ChatGPT was used to identify the unchecked return values, draft the fix
-and changelog, and design the fault injection test.  The submitter
-reviewed, built and tested the patch.
+shmem and guest_memfd already report MF_DELAYED from their
+error_remove_folio handlers; hugetlbfs is the remaining one that keeps the
+folio but reports success.
 
-Link: https://patch.msgid.link/28A603EA0DDD56D6%2B20261208061340.3146-1-warren.xiong@ugreen.com
-Signed-off-by: Warren Xiong <warren.xiong@ugreen.com>
+Link: https://patch.msgid.link/20261208-for-truncate_error-v1-1-c9325c3cd376@kylinos.cn
+Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shuah Khan <shuah@kernel.org>
+Cc: James Houghton <jthoughton@google.com>
+Cc: Yang Shi <shy828301@gmail.com>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
 
- tools/testing/selftests/mm/soft-dirty.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ fs/hugetlbfs/inode.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/tools/testing/selftests/mm/soft-dirty.c~selftests-mm-check-mprotect-return-values-in-soft-dirty-test
-+++ a/tools/testing/selftests/mm/soft-dirty.c
-@@ -167,11 +167,13 @@ static void test_mprotect(int pagemap_fd
- 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
- 			 "Test %s-%s soft-dirty clear after clear_refs\n",
- 			 __func__, type[anon]);
--	mprotect(map, pagesize, PROT_READ);
-+	if (mprotect(map, pagesize, PROT_READ))
-+		ksft_exit_fail_msg("mprotect RO failed\n");
- 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
- 			 "Test %s-%s soft-dirty clear after marking RO\n",
- 			 __func__, type[anon]);
--	mprotect(map, pagesize, PROT_READ|PROT_WRITE);
-+	if (mprotect(map, pagesize, PROT_READ|PROT_WRITE))
-+		ksft_exit_fail_msg("mprotect RW failed\n");
- 	ksft_test_result(pagemap_is_softdirty(pagemap_fd, map) == 0,
- 			 "Test %s-%s soft-dirty clear after marking RW\n",
- 			 __func__, type[anon]);
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-report-mf_delayed-from-hugetlbfs_error_remove_folio
++++ a/fs/hugetlbfs/inode.c
+@@ -1076,7 +1076,11 @@ static int hugetlbfs_migrate_folio(struc
+ static int hugetlbfs_error_remove_folio(struct address_space *mapping,
+ 				struct folio *folio)
+ {
+-	return 0;
++	/*
++	 * The huge page is kept in the page cache and cannot be released
++	 * here; the cleanup is deferred, so report MF_DELAYED.
++	 */
++	return MF_DELAYED;
+ }
+ 
+ /*
 _
 
-Patches currently in -mm which might be from warren.xiong@ugreen.com are
+Patches currently in -mm which might be from lihongfu@kylinos.cn are
 
-selftests-mm-check-errno-for-map_fixed_noreplace-collisions.patch
+mm-hugetlb-always-wait-for-free_hpage_work-in-test_pages_isolated.patch
 
