@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065527;
-	b=Lsmds/PSb1yyU+u+gFnl93pWATUcbAANZhReYZ+0dJ9NWm9f65oasb9KuqkaG8V7h6wq
-	 McCvHkDqwgIQ8bLBjFwLEKB0ME2M1mPFkWWl8ZnNjZgk0euOHZucfW3apmEzRUOxNhFyO
-	 mseVxtSoNmlD2kZPq2OzSi39sLfe/5wLxy1fwKCEwZCCTD1KkHwEIPvXzC63sVWp6Wpcc
-	 RioIluB6Gl4F7xUU4cKyCDidMVAFkLCNwfEJNvvpzLehWo29X9REMNLk4nSMh64JGyQ0t
-	 Y2v/HmK71V5VaPCeUXSASa4u8LIwpUcq2khG7cfpkbXYh8IqfeakX90/o1cHEm4EPnQ==
+	t=1797065528;
+	b=R+iCJMousa2m4ntrCNt5J436ZtjoRdCV2sIx90rdyWz99bdMhtY8GBUQDGzORliVvO4r
+	 l63v90qz9ZBjKrwMCxw4WbpoEbECeXYBsGkFqnSA/Ng5WUjwzqD7VDRx+F7sguNl1E/Qk
+	 p9riX66hHFVnPLCmlTnWZybeVeR00hkuzca8JM+pKqwxZvTgSzgNl/IIvyxQwQoWCmkyp
+	 4DH8IvfmYV/t/ZowtBPGr8BXVIDZ2DE2fi9KwO9JWCtB8btnNDYcktNMl9LZBo9wr7s8g
+	 +ZvA/IUmElr/uahWSOu2QvUEYdR23C+23fNnxrH+OGiiWBQKAVbAzp3ScXFJZ6WBMfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065528;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7f4YOOBK6/gRpc4lp6tOE1y2M2nSjspXmENXqpEgd54=;
-	b=myWF8/SEcS4BF9srtDfeU6XU4onNxLyKuMl3gXsDcn0cenkS/4u7v50Y/3uQE+Asplab
-	 aSSGdMBg2sq6vd0Nu584tvIkK0FdWeCir9javtE7OyAUazZk6/Cf2jBzKrOUaUmGuxRdD
-	 hCVxIFOtG7IMHq5nLIU0aVUxljDK8HQid22+K7GJ+RJ4421pcHEQ215dl+z8nkimsic3X
-	 1Pl8AVCw96NS7w82IldbkgkxGyRx32H5fD+IAMJq5qOkPPn+LjzgVA2G/gRekAWe3uymD
-	 lhjfs4/Ua4r5ATxMYoQtJpvdYHP10N/H3JnsFaPPcZ864tz2pYr9B0LNUynILD4i/EA==
+	bh=Ubn0nojMEwsGA4vPmg6GEJYxpREhu4BBHLZp6wvXjfE=;
+	b=OYiC7FIJ1OtNShdvjvoIKYoJcK8ibtNidJFQeAdjgMClVZvdfk8pIGx2oammVwZefa7h
+	 kOW2R3ukpwZ8Z/V7VCczPnz5ZjopyQVgr7BGf78Fsy39NGV9pCWCs44vAklZlsiGxzeps
+	 sIme8vhAcjz0bS/cPoA5dFuaeI92xchdq1ZqPPP/1JrbNcX57KzsWEQWFAOmJRx1tgrUv
+	 ey1FaS8chBIu3zm4Laos4QfLyqXbhZ3Awhsy7Tz0BFqrTPDpxSJKWRL+MC815p361x+2t
+	 K/ya6L/0S/r1e+ZVnix5Dc39t10vu49qpDmb+viQiUnlIIxeQ6ghW24XPuS5hlCy6ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RY2Yszp1;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FKkGSMg4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E32606A32F
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC670606A31D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RY2Yszp1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FAA41F00936;
-	Sat, 12 Dec 2026 08:52:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FKkGSMg4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75EAE1F00936;
+	Sat, 12 Dec 2026 08:52:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065527;
-	bh=7f4YOOBK6/gRpc4lp6tOE1y2M2nSjspXmENXqpEgd54=;
+	d=linux-foundation.org; s=korg; t=1797065528;
+	bh=Ubn0nojMEwsGA4vPmg6GEJYxpREhu4BBHLZp6wvXjfE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=RY2Yszp1fMEGOqKLkyNN41LUCrpJCPUzg2h6nGbID6dNvu94OYoysOUdJEdv1CEuv
-	 XdQZ7dQm2qPBJJC5RBrLoTdkJXBkE7mg5I2Q3o3IG5AafZDKuqirZItyWvU8rLTzva
-	 U/QGOv2KqvgANdPIjMm7dWkatrQsFd2cYZ6f0oh8=
-Date: Sat, 12 Dec 2026 00:52:06 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	sj@kernel.org,rppt@kernel.org,mhocko@suse.com,ljs@kernel.org,
-	liam@infradead.org,david@kernel.org,chansen3@cisco.com,wangxuewen@kylinos.cn,
-	akpm@linux-foundation.org
+	b=FKkGSMg4nWgpkLcauoT8xxXxjpxfMAHCAD22JLG1kLcEhmnRDFbEpjJe67smfZt/X
+	 30PnpDP4MO/q5Gd0EtIkJGKypvObUaTg818Y6sxz/QulV0veLYsf0PMZyZxpZYz/Wt
+	 Y+V7VRQf+S5LtTIgutgRK3vmeVa+VWHDyY375Vgc=
+Date: Sat, 12 Dec 2026 00:52:08 -0800
+To: mm-commits@vger.kernel.org,minchan@kernel.org,alx@kernel.org,
+	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261125091408.1584017-1-wangxuewen_ky@163.com>
-References: <20261125091408.1584017-1-wangxuewen_ky@163.com>
-Subject: [merged mm-stable] tools-mm-page-types-flush-pending-idle-bitmap-bits-after-walking.patch removed from -mm tree
-Message-Id: <20261212085207.2FAA41F00936@smtp.kernel.org>
+In-Reply-To: <20261126014518.1318583-1-senozhatsky@chromium.org>
+References: <20261126014518.1318583-1-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-do-not-modify-cont-sysfs-store-buffers.patch removed from -mm tree
+Message-Id: <20261212085208.75EAE1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,128 +55,126 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: tools/mm: page-types: flush pending idle bitmap bits after walking
+     Subject: zram: do not modify cont sysfs store buffers
 has been removed from the -mm tree.  Its filename was
-     tools-mm-page-types-flush-pending-idle-bitmap-bits-after-walking.patch
+     zram-do-not-modify-cont-sysfs-store-buffers.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Xuewen Wang <wangxuewen@kylinos.cn>
-Subject: tools/mm: page-types: flush pending idle bitmap bits after walking
-Date: Wed, 25 Nov 2026 17:14:08 +0800
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: zram: do not modify cont sysfs store buffers
+Date: Thu, 26 Nov 2026 10:45:07 +0900
 
-mark_page_idle() buffers bits for one 64-page bitmap word and writes that
-word when a page in another word is encountered.
+zram sysfs handlers that accept key=value arguments (e.g. 
+algorithm_params_store(), etc.) pass their const char *buf parameter
+through skip_spaces(), discarding const, and then mutate it in-place via
+next_arg().  This is not dangerous per se because kernfs_fop_write_iter()
+passes a temp copy of user string to zram, however it is still probably
+worth fixing, just for the sake of correctness.
 
-walk_addr_ranges() tries to flush the final word by marking PFN 0.  If the
-last buffered PFN is below 64, this only adds a bit to the same word and
-nothing is written.  Otherwise it writes the pending word but leaves an
-unwanted PFN 0 bit buffered.  walk_page_cache() does not flush at all, so
-its final pending bits are not written.
+Allocate a temp non-const buffer for args tokenisation.
 
-Extract the write operation into flush_page_idle() and use it both when
-changing words and after either walker returns to main().  Clear the
-buffer after a successful write and skip writes when it is empty.  Place
-the final flush before the no-summary early return and return EXIT_FAILURE
-if it fails.
-
-Use 1ULL for the bit mask so shifts by 32 through 63 are also valid on
-32-bit hosts.
-
-Link: https://patch.msgid.link/20261125091408.1584017-1-wangxuewen_ky@163.com
-Fixes: 59ae96ffc3a6 ("tools/vm/page-types.c: add support for idle page tracking")
-Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
+Link: https://patch.msgid.link/20261126014518.1318583-1-senozhatsky@chromium.org
+Link: https://lore.kernel.org/all/awcpkJD6K1xtx_Pe@devuan/
+Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Christian Hansen <chansen3@cisco.com>
-Cc: SJ Park <sj@kernel.org>
+Reported-by: Alejandro Colomar <alx@kernel.org>
+Reviewed-by: Alejandro Colomar <alx@kernel.org>
+Cc: Minchan Kim <minchan@kernel.org>
 
- tools/mm/page-types.c |   38 +++++++++++++++++++++++++-------------
- 1 file changed, 25 insertions(+), 13 deletions(-)
+ drivers/block/zram/zram_drv.c |   28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
---- a/tools/mm/page-types.c~tools-mm-page-types-flush-pending-idle-bitmap-bits-after-walking
-+++ a/tools/mm/page-types.c
-@@ -575,27 +575,39 @@ static int unpoison_page(unsigned long o
- 	return 0;
- }
+--- a/drivers/block/zram/zram_drv.c~zram-do-not-modify-cont-sysfs-store-buffers
++++ a/drivers/block/zram/zram_drv.c
+@@ -1294,10 +1294,15 @@ static ssize_t writeback_store(struct de
+ 	unsigned long lo = 0, hi;
+ 	struct zram_pp_ctl *pp_ctl = NULL;
+ 	struct zram_wb_ctl *wb_ctl = NULL;
++	char *kbuf __free(kfree) = NULL;
+ 	char *args, *param, *val;
+ 	ssize_t ret = len;
+ 	int err, mode = 0;
  
--static int mark_page_idle(unsigned long offset)
-+static unsigned long page_idle_offset;
-+static uint64_t page_idle_buf;
++	kbuf = kstrndup(buf, len, GFP_KERNEL);
++	if (!kbuf)
++		return -ENOMEM;
 +
-+static int flush_page_idle(void)
- {
--	static unsigned long off;
--	static uint64_t buf;
- 	int len;
- 
--	if ((offset / 64 == off / 64) || buf == 0) {
--		buf |= 1UL << (offset % 64);
--		off = offset;
-+	if (!page_idle_buf)
- 		return 0;
--	}
- 
--	len = pwrite(page_idle_fd, &buf, 8, 8 * (off / 64));
-+	len = pwrite(page_idle_fd, &page_idle_buf, 8,
-+		     8 * (page_idle_offset / 64));
- 	if (len < 0) {
- 		perror("mark page idle");
- 		return len;
+ 	guard(rwsem_write)(&zram->dev_lock);
+ 	if (!init_done(zram))
+ 		return -EINVAL;
+@@ -1318,7 +1323,7 @@ static ssize_t writeback_store(struct de
+ 		goto out;
  	}
  
--	buf = 1UL << (offset % 64);
--	off = offset;
-+	page_idle_buf = 0;
-+	return 0;
-+}
+-	args = skip_spaces(buf);
++	args = skip_spaces(kbuf);
+ 	while (*args) {
+ 		args = next_arg(args, &param, &val);
  
-+static int mark_page_idle(unsigned long offset)
-+{
-+	int ret;
+@@ -1794,12 +1799,17 @@ static ssize_t algorithm_params_store(st
+ 	char *args, *param, *val, *algo = NULL, *dict_path = NULL;
+ 	struct deflate_params deflate_params;
+ 	struct zram *zram = dev_to_zram(dev);
++	char *kbuf __free(kfree) = NULL;
+ 	bool prio_param = false;
+ 	int ret;
+ 
+ 	deflate_params.winbits = ZCOMP_PARAM_NOT_SET;
+ 
+-	args = skip_spaces(buf);
++	kbuf = kstrndup(buf, len, GFP_KERNEL);
++	if (!kbuf)
++		return -ENOMEM;
 +
-+	if (offset / 64 != page_idle_offset / 64) {
-+		ret = flush_page_idle();
-+		if (ret < 0)
-+			return ret;
-+	}
++	args = skip_spaces(kbuf);
+ 	while (*args) {
+ 		args = next_arg(args, &param, &val);
+ 
+@@ -1914,12 +1924,17 @@ static ssize_t recomp_algorithm_store(st
+ 				      size_t len)
+ {
+ 	struct zram *zram = dev_to_zram(dev);
++	char *kbuf __free(kfree) = NULL;
+ 	int prio = ZRAM_SECONDARY_COMP;
+ 	char *args, *param, *val;
+ 	char *alg = NULL;
+ 	int ret;
+ 
+-	args = skip_spaces(buf);
++	kbuf = kstrndup(buf, len, GFP_KERNEL);
++	if (!kbuf)
++		return -ENOMEM;
 +
-+	page_idle_buf |= 1ULL << (offset % 64);
-+	page_idle_offset = offset;
- 	return 0;
- }
++	args = skip_spaces(kbuf);
+ 	while (*args) {
+ 		args = next_arg(args, &param, &val);
  
-@@ -798,9 +810,6 @@ static void walk_addr_ranges(void)
- 		else
- 			walk_task(opt_offset[i], opt_size[i]);
+@@ -2593,6 +2608,7 @@ static ssize_t recompress_store(struct d
+ 	struct zram *zram = dev_to_zram(dev);
+ 	char *args, *param, *val, *algo = NULL;
+ 	u64 num_recomp_pages = ULLONG_MAX;
++	char *kbuf __free(kfree) = NULL;
+ 	struct zram_pp_ctl *ctl = NULL;
+ 	s32 prio = ZRAM_SECONDARY_COMP;
+ 	u32 mode = 0, threshold = 0;
+@@ -2601,7 +2617,11 @@ static ssize_t recompress_store(struct d
+ 	bool prio_param = false;
+ 	ssize_t ret;
  
--	if (opt_mark_idle)
--		mark_page_idle(0);
--
- 	close(kpageflags_fd);
- }
- 
-@@ -1364,6 +1373,9 @@ int main(int argc, char *argv[])
- 	else
- 		walk_addr_ranges();
- 
-+	if (opt_mark_idle && flush_page_idle() < 0)
-+		return EXIT_FAILURE;
+-	args = skip_spaces(buf);
++	kbuf = kstrndup(buf, len, GFP_KERNEL);
++	if (!kbuf)
++		return -ENOMEM;
 +
- 	if (opt_list == 1)
- 		flush_page_range();
++	args = skip_spaces(kbuf);
+ 	while (*args) {
+ 		args = next_arg(args, &param, &val);
  
 _
 
-Patches currently in -mm which might be from wangxuewen@kylinos.cn are
+Patches currently in -mm which might be from senozhatsky@chromium.org are
 
-lib-test_vmalloc-check-vrealloc-page-counts-and-data-ranges.patch
 
