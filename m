@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065566;
-	b=CTTkOnUfR3MtFqKynVndHIjhqakoiEHuFCM9lv7TaaTvmVFqhqskOnr4ImkcpPSMTyN+
-	 9YhbrkocIt8/qmhEY+ZfxHAcKGiaP/mm4T5Xh4Qi8pAyJ9gMDWf69CuhOh7hwhHqn9Fb6
-	 Afk6xwfV0lBijo5f3w3B1lwISLN8bmjEpl2h6XpG52oQd7/WxWfQ3nTZpuF891wQXrb6y
-	 gFTNm2+LKxmwYShpMmTjSfWDiVnes9INjcFbweX/LKli2bQLTw84Edjv8mOm7CNnZ5p0/
-	 Bgv7dfNaJYIeQ/0vvpImiupXpBmnsZwwxcEumae7gU4onGIpeVyAMyfDz8TWKRcq1lA==
+	t=1797065567;
+	b=o8M0GiqWGQ417zvcFBYph5X9kO2HsmgrO9TP9wjIYBU2MLloCVSQRhfl0DvOvrmXhHCc
+	 VE0B0YwhM7Y6n2jZcqaba4RFqZEOemEWjxC/1s9i8NO0rqg3BevcjIb0PM0RUQDA/n58/
+	 dvIMTWOR1Dd0loDzOo0M1EzbxSGoDAXKHsQ3OU6pQyUnX+LDRbZ9EvfesVGe3n1FcD6Dp
+	 Hw+c12qdgA8PocfZJpx6LjlbdmirXhkUsjKgv0elVEk2l0Ahwu4DZu/3v/WiBC4MXmsI3
+	 yS3/1jToRqIUJRT2/oya1nzQS3PBQSDs2aJjmy2ODUu3X/fcxeYRp/4NOO/6yV7oZPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065567;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Tn6w0iGKaOIhpzhbYo3ONBzXn1PPBW/46jpD3QVKShM=;
-	b=zqAiFGVAIak9dzUbQRkEdI/uDzU+JnNr2gSVuJr19tRGxuanA1cfjQO3wmOPBDocxjM2
-	 bb/nSy+zKcLc81wow2D5l1cmDitahJhv7ljWrHI3kmNOkSM/lh7atu5uVDEQmqcCiZFq4
-	 tlUR8xZqvtYUWRKvbHnaRcBSPaHIE8muojywVHkRMEZ/zSVnWozgCCKDkcHvmkgl9F65s
-	 IczLtYZg11SGWX3/9jIBUirHYyUzDcVJWsy54wNkp2Umi73U+aLUUw8YEjq4x3oA2PnpP
-	 DmUQ5KT1G7jMITiUXnN5JpvOJrtlaXBAHIVxBruqp73arKvKSDFumCzoMXHvZJy7H7A==
+	bh=KXx+ZG3NJAWV8yiB6JqWCXhpmysYrteDWE5iSRco3LI=;
+	b=xWJZ/LxENv2w4ElZZdMznPG7lv+rLbc+qC8IFw3uOMZk9vYShlQmAteM/GI62PGMA+Vc
+	 3U38xUeR7acVaWc1e1gtgjbeCruZwa2x8aNsYwk+4FHfRvg2E5g0jNtjobsg51eL8+uT5
+	 JTf3/mbsSk69EFl2EHctISoRS2KE+MZLVek6AlxiQ2AH2TPIEa2Hr6SMuZ/OcXJifhbNH
+	 DDzgAw2ZihXWfwBoF6NTDBCMDuA7Wxa8Sw3HJ4JHrAFJm4sa1mfF07O4WWVrETXHs6mI0
+	 aJ/sLwMZCKi2J/g+RRK/2pOy0xsUPLTNieeRAaCkxDAOI+188MER6OiMk7fxSw4pPrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BpA1seoP;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="OQDo/CaC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 464A7606A325
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CDA606A327
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BpA1seoP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C5791F00936;
-	Sat, 12 Dec 2026 08:52:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OQDo/CaC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51FFB1F00936;
+	Sat, 12 Dec 2026 08:52:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065566;
-	bh=Tn6w0iGKaOIhpzhbYo3ONBzXn1PPBW/46jpD3QVKShM=;
+	d=linux-foundation.org; s=korg; t=1797065567;
+	bh=KXx+ZG3NJAWV8yiB6JqWCXhpmysYrteDWE5iSRco3LI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=BpA1seoPftKlRFfwKQ+b+yJCWT4ua77JUCsRO0ytaISsBYbPcGLRLcWa8YbKHsmpd
-	 UEol6leD22APWu8cEWrDPyxA2cxirILNIMj1oEUbJ9EuHxtFy+ZVN+aEmYblcBAGjk
-	 lUa5zjNvaiyOTKXXlDILzI8S491YcnzaNPcenA4o=
-Date: Sat, 12 Dec 2026 00:52:45 -0800
+	b=OQDo/CaCwDDfaXYWJTHMlYitZ+ByGkvWnthkpiFFeoqgXnb+yrNUymDLn9dTgwpgg
+	 ICsJGtMjP6/XHOtVkt1G9NZsn2O/Vz5h507AEDZ+jGK3u0Lm8Ov7fKCKGrdFVg2nVX
+	 1FQUpM52ndNW8qe4tG2G1CbBuOEqhGAPa4fUSJaI=
+Date: Sat, 12 Dec 2026 00:52:46 -0800
 To: mm-commits@vger.kernel.org,richardycc@google.com,minchan@kernel.org,
 	senozhatsky@chromium.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261201090703.1040645-7-senozhatsky@chromium.org>
-References: <20261201090703.1040645-7-senozhatsky@chromium.org>
-Subject: [merged mm-stable] zram-respect-80-cols-limit-in-zram_meta_alloc.patch removed from -mm tree
-Message-Id: <20261212085246.0C5791F00936@smtp.kernel.org>
+In-Reply-To: <20261201090703.1040645-8-senozhatsky@chromium.org>
+References: <20261201090703.1040645-8-senozhatsky@chromium.org>
+Subject: [merged mm-stable] zram-rename-mark_idle-to-mark_slots_idle.patch removed from -mm tree
+Message-Id: <20261212085247.51FFB1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,41 +55,72 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: zram: respect 80-cols limit in zram_meta_alloc()
+     Subject: zram: rename mark_idle() to mark_slots_idle()
 has been removed from the -mm tree.  Its filename was
-     zram-respect-80-cols-limit-in-zram_meta_alloc.patch
+     zram-rename-mark_idle-to-mark_slots_idle.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: zram: respect 80-cols limit in zram_meta_alloc()
-Date: Tue, 01 Dec 2026 18:06:39 +0900
+Subject: zram: rename mark_idle() to mark_slots_idle()
+Date: Tue, 01 Dec 2026 18:06:40 +0900
 
-Make lockdep_init_map() call follow the 80-cols limit.
+Rename mark_idle() to mark_slots_idle() so that its naming follows current
+zram conventions: mark_slot_accessed(), set_slot_flag(), etc.
 
-Link: https://patch.msgid.link/20261201090703.1040645-7-senozhatsky@chromium.org
+While at it, fix up the comments (there is no init lock anymore, and the
+cutoff check has always been strict) and make trivial coding style tweaks.
+
+Link: https://patch.msgid.link/20261201090703.1040645-8-senozhatsky@chromium.org
 Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Minchan Kim <minchan@kernel.org>
 Cc: Richard Chang <richardycc@google.com>
 
- drivers/block/zram/zram_drv.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/block/zram/zram_drv.c |   14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
---- a/drivers/block/zram/zram_drv.c~zram-respect-80-cols-limit-in-zram_meta_alloc
+--- a/drivers/block/zram/zram_drv.c~zram-rename-mark_idle-to-mark_slots_idle
 +++ a/drivers/block/zram/zram_drv.c
-@@ -2084,7 +2084,8 @@ static bool zram_meta_alloc(struct zram
- 		huge_class_size = zs_huge_class_size(zram->mem_pool);
- 
- 	lockdep_register_key(&zram->table_lock_key);
--	lockdep_init_map(&zram->table_lock_map, "zram->table[index].lock", &zram->table_lock_key, 0);
-+	lockdep_init_map(&zram->table_lock_map, "zram->table[index].lock",
-+			 &zram->table_lock_key, 0);
- 
- 	return true;
+@@ -444,10 +444,10 @@ static ssize_t mem_used_max_store(struct
  }
+ 
+ /*
+- * Mark all pages which are older than or equal to cutoff as IDLE.
+- * Callers should hold the zram init lock in read mode
++ * Mark all slots which are older than cutoff as IDLE.
++ * Callers should hold the zram dev lock in read mode
+  */
+-static void mark_idle(struct zram *zram, time64_t cutoff)
++static void mark_slots_idle(struct zram *zram, time64_t cutoff)
+ {
+ 	int is_idle = 1;
+ 	unsigned long nr_pages = zram->disksize >> PAGE_SHIFT;
+@@ -470,8 +470,7 @@ static void mark_idle(struct zram *zram,
+ 		}
+ 
+ #ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
+-		is_idle = !cutoff ||
+-			cutoff > zram->table[index].attr.ac_time;
++		is_idle = !cutoff || cutoff > zram->table[index].attr.ac_time;
+ #endif
+ 		if (is_idle)
+ 			set_slot_flag(zram, index, ZRAM_IDLE);
+@@ -512,10 +511,9 @@ static ssize_t idle_store(struct device
+ 		return -EINVAL;
+ 
+ 	/*
+-	 * A cutoff of 0 marks everything as idle, this is the
+-	 * "all" behavior.
++	 * A cutoff of 0 marks everything as idle, this is the "all" behavior.
+ 	 */
+-	mark_idle(zram, cutoff);
++	mark_slots_idle(zram, cutoff);
+ 	return len;
+ }
+ 
 _
 
 Patches currently in -mm which might be from senozhatsky@chromium.org are
