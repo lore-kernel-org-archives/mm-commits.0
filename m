@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797065637;
-	b=t6tRwX539EtAvgRrjTRKjlTCMAwdhYPMjgm6GDgI8qPKk1zncgfU6jwpvewpPjQ4Agyh
-	 M3LgpEflNO78e7P0owZ3o4T0y5UMVd/YLyJlk8h/eRhxVGyY4E9eg2aCqqUK5zHhWsI3R
-	 eIZsCwTjvCZfd7F7DOOtwjyxH7a7aBdBdzQuVZRGico3q+Kc/ry4MzieK2gWVsGvUJcmD
-	 Hj/WNsIJ3NCqZ+G8Xu0Uf/+Yu1/9glxvnqOigGPnwipUH/vgUgPFRoL1L+DUtBXsuLNol
-	 ESndwHlG8NLyTH8BekWwg71SUxhFNbMAHtEpHzkuFOObYsqxGws5LsRAZtE90XEBYfg==
+	t=1797065639;
+	b=4nyVLpUe1uswAui7U3R+fUR5WPsbxUVCZnfiddqTVd6PoxJFE6AEZrng5X1RIIjTGkTZ
+	 ZMKMon3PA9He8aDCeiEIIQW1WwYYfgzzNGRnMoajcLIWKsT41kwZu7w1OsncradVIKfFn
+	 21vZDgIkRPog3LxgFXz/f10j0SK6pZ5ODhThqXVDxbJ0wmVK4ols9KjCfZjqGpRajA5sw
+	 wNyWZDZLWjLXXIIRXpLJjg4gIFpjxO+b+Knxu1oLbAdU/n88TPmPyfvaQTtr+d41fy60u
+	 MN6FY5ooSPVQfpmfhkzSoDAPbmusVWyjCggKLpvUOafrTwfN5kOFZ8gFG7kLBvLqaLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797065637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065639;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Wjb3gBEUtSmf88rgDA81U5+3mSG4wWOB8fsyqj8h5rw=;
-	b=RYm90BdnXHGz9ZeCihEWx288ATlbgTmWN9kY534NBOuUgU3vKO/g8Bbnh5BGOnq+Bkuc
-	 jcMaq/1Y95N6qbEgbcz7zq+6KkLN42PD+3ZZHIXraRUuq2CV1CA8/PGTqSsxKOsTNfgNN
-	 gJnrz7YCSCFB8rnB2303OQWvDj0FCG9vzq3+9J8fpGN5qUJLzyeasCJdMH6Z8fk36+wlo
-	 n1hV6k9wOXa2I1BdsymGSb+TPGT/V+W8sA8Ma7ZAuaE3H0ySh+dZWbx6BN/igzH84z85W
-	 vMNlRVY6ttHpbR0N2qgCpPPYsctQIW77NeG5B83FVal7DKCQmqfYdJwBybZR3+4mNDg==
+	bh=zQdiSn6+niwhOBgwqHxd1JtvATls17uUTFFz4VP1EJI=;
+	b=WtP/8eqfui6Ef3FEs1rUaFIVjLnQtuqt59laemPpaE8kE2fn99F2TFmVD+Km00Zs7/JM
+	 nWj5B+MA/dgtZrgP30katytCdXqXo1G6tavcP4H46jL/j0OWYLR/YVqO1xYxNvr9FXOxZ
+	 UFuSsIDI4//AXk+jXXy/AjoHV0u4KHSw5YGkFLetODF/JMTw3iaOqmsQapAiWS7emuBxV
+	 4BomsSym7s79iQINOGkFUAJYw0wdvRxQidGpY5iUkzPc5L3x3B+/xN2PMXWivQmxHC4+D
+	 t3yoB8u5mtUQBHU8uoQU4Q2UmYCeW7/vFyJ5S8EiI4KkvzY2KbRvhu/sZi8oBHm+xAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dvArFb+K;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D21Dtqpj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8350606A32D
-	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02695606A32D
+	for <mm-commits@vger.kernel.org>; Sat, 12 Dec 2026 08:53:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dvArFb+K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9951C1F00936;
-	Sat, 12 Dec 2026 08:53:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D21Dtqpj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF02A1F01562;
+	Sat, 12 Dec 2026 08:53:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797065637;
-	bh=Wjb3gBEUtSmf88rgDA81U5+3mSG4wWOB8fsyqj8h5rw=;
+	d=linux-foundation.org; s=korg; t=1797065638;
+	bh=zQdiSn6+niwhOBgwqHxd1JtvATls17uUTFFz4VP1EJI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=dvArFb+KDCdCSw77biWL9lyhASGIi+sHbAJTLHngyu6HLvNyO9pfgXgstYl2yNGFv
-	 enAdQ77j03PrQK/trRT+A6sON40+/yOZHJs8eSkv+0Y7FP41c8evID/m09CDAlGqkH
-	 6fvjdj3TYB7HIHjjS0/h6fl1eyvWXtj1KQ95ZDPk=
-Date: Sat, 12 Dec 2026 00:53:57 -0800
+	b=D21Dtqpj8RjyuhiwJGKMZQ/8LokaK/sFprewMUro+x3iDz+IptUSm5Ih4WJECk3rv
+	 CXxmMq8/++ShrQFrTvP1dD4K09X/Gr9Mij4rrWNfRrQR34Umim7aJM7SkZ0G+4UJsE
+	 2sEEg6mjjoWVJ6WXPL6UVGSZNDREFQ9xqYSHAUfc=
+Date: Sat, 12 Dec 2026 00:53:58 -0800
 To: mm-commits@vger.kernel.org,tj@kernel.org,shuah@kernel.org,
 	shakeel.butt@linux.dev,rppt@linux.vnet.ibm.com,roman.gushchin@linux.dev,
 	muchun.song@linux.dev,mkoutny@suse.com,mhocko@kernel.org,hannes@cmpxchg.org,
 	haifeng.xu@shopee.com,lihongfu@kylinos.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211-for-selftests-cgroup-v2-3-2b322c75c4d8@kylinos.cn>
-References: <20261211-for-selftests-cgroup-v2-3-2b322c75c4d8@kylinos.cn>
-Subject: [merged mm-stable] selftests-cgroup-check-the-initial-memorycurrent-read-in-tcp_client.patch removed from -mm tree
-Message-Id: <20261212085357.9951C1F00936@smtp.kernel.org>
+In-Reply-To: <20261211-for-selftests-cgroup-v2-4-2b322c75c4d8@kylinos.cn>
+References: <20261211-for-selftests-cgroup-v2-4-2b322c75c4d8@kylinos.cn>
+Subject: [merged mm-stable] selftests-cgroup-dont-report-success-when-socket-fails-in-tcp_client.patch removed from -mm tree
+Message-Id: <20261212085358.BF02A1F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,28 +57,30 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests: cgroup: check the initial memory.current read in tcp_client()
+     Subject: selftests: cgroup: don't report success when socket() fails in tcp_client()
 has been removed from the -mm tree.  Its filename was
-     selftests-cgroup-check-the-initial-memorycurrent-read-in-tcp_client.patch
+     selftests-cgroup-dont-report-success-when-socket-fails-in-tcp_client.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Hongfu Li <lihongfu@kylinos.cn>
-Subject: selftests: cgroup: check the initial memory.current read in tcp_client()
-Date: Fri, 11 Dec 2026 09:24:01 +0800
+Subject: selftests: cgroup: don't report success when socket() fails in tcp_client()
+Date: Fri, 11 Dec 2026 09:24:02 +0800
 
-tcp_client() stores the result of cg_read_long(cgroup,
-"memory.current") in the local variable allocated without checking
-it. cg_read_long() returns -1 on a failed read, and that value is
-then used as the baseline in "current - allocated", which becomes
-current + 1 and shifts the socket accounting comparison by one byte.
+getaddrinfo() returns 0 on success, so ret is still 0 (KSFT_PASS) when
+tcp_client() continues with socket(). If socket() then fails, the
+function jumps to free_ainfo and returns that value, so a failed
+connection attempt is reported as KSFT_PASS. test_memcg_sock() then
+trusts the result and calls waitpid() on a server that is still blocked
+in accept(), which hangs the test indefinitely.
 
-Bail out with KSFT_FAIL if the baseline could not be read.
+Reset ret to KSFT_FAIL right after getaddrinfo() returns 0, so a
+socket() failure is no longer reported as success.
 
-Link: https://patch.msgid.link/20261211-for-selftests-cgroup-v2-3-2b322c75c4d8@kylinos.cn
-Fixes: 3360cd30a4c5 ("selftests: cgroup: fix unexpected failure on test_memcg_sock")
+Link: https://patch.msgid.link/20261211-for-selftests-cgroup-v2-4-2b322c75c4d8@kylinos.cn
+Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
 Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
@@ -92,21 +94,20 @@ Cc: Shuah Khan <shuah@kernel.org>
 Cc: Mike Rapoport <rppt@linux.vnet.ibm.com>
 Cc: Haifeng Xu <haifeng.xu@shopee.com>
 
- tools/testing/selftests/cgroup/test_memcontrol.c |    3 +++
- 1 file changed, 3 insertions(+)
+ tools/testing/selftests/cgroup/test_memcontrol.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/tools/testing/selftests/cgroup/test_memcontrol.c~selftests-cgroup-check-the-initial-memorycurrent-read-in-tcp_client
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c~selftests-cgroup-dont-report-success-when-socket-fails-in-tcp_client
 +++ a/tools/testing/selftests/cgroup/test_memcontrol.c
-@@ -1342,6 +1342,9 @@ static int tcp_client(const char *cgroup
- 	long allocated;
- 
- 	allocated = cg_read_long(cgroup, "memory.current");
-+	if (allocated < 0)
-+		return KSFT_FAIL;
-+
- 	snprintf(servport, sizeof(servport), "%hd", port);
- 	ret = getaddrinfo(server, servport, NULL, &ai);
+@@ -1350,6 +1350,8 @@ static int tcp_client(const char *cgroup
  	if (ret)
+ 		return ret;
+ 
++	ret = KSFT_FAIL;
++
+ 	sk = socket(ai->ai_family, ai->ai_socktype, ai->ai_protocol);
+ 	if (sk < 0)
+ 		goto free_ainfo;
 _
 
 Patches currently in -mm which might be from lihongfu@kylinos.cn are
