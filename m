@@ -1,56 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797120004;
-	b=gYrRLFF2ybUUS9EvVmyuxplrzbpYTfxEvHajlpZZkA0Ycj5M3QAFs5uIHZtU92YAN0vT
-	 VUl501d1wCC7cZb8pJygn4wH6Ny5JiFzhOqlJqzXY/eP54aUVXFvK7J5WguCyBHnx8ow4
-	 uYpldusPlBREWH88pgd85+1Rr2XFQs6iZ72oDHSpPkfYHnDHlEntuF1bi3900dCe6ezFf
-	 J9WZyjBkoweJa2XIEU7hO/GJ8N58Mf2B4cS1kwet70XhF7e6ufKyX9PISYgIgX8ak/jF9
-	 kGrq9Ket7gT8IgqSgCrPnCIUC2BztcfOmmHYw377TXgcR2wLY0H5tuRPQtAbfUO/Mng==
+	t=1797120013;
+	b=2HA2imS+nC7Dr0EcWQRwdeVXjV0vjuHXA+Ixpdlx7qPjOek0jXwhx/LEHNCGWj9wXGkz
+	 8LcZxVEPkuBgYOfgsslj45oU2YRzA6dFU0NA6rmQtjTwoG8+HzKsz4bfI/kqR7RmB4Iu5
+	 iZ9V5vFKJ3d7TISIfETOWH3XcmNCL6sGU3EtW5227zcb0cSM1iw14iuAxRjYhkyCDGWOG
+	 oqldNgICfH69brs9AJof8Ze41ljYZ491Ih3DzHkoHvfkfw1JQYD+JijQSouLFhQ36+tQS
+	 cY8nnFD0Z/BbTfvF6bJ40xhpWGl1q9o4dgPhhvDUocP+OuJUfe0RJ9DuTJ7ysjmFJ1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120004;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sZsrmRY+uil1I4eY9ulpIaxgFAGhanGOKKhXIvNHwNQ=;
-	b=Es8GycagnKOvmpEJxabTQoiWGwM3W1VrVYdaJt6kwN1SRV3GsHEMCXhAZOU8CirS1z+f
-	 eAhrjfRGJiLFDhLYEge9rDIIYTOmeN8uu8Hj5AYU9ozmQU9EAuWQ8QW6qm2ErtrBzhqUG
-	 vIqa7ReMenKVab6wLLuRHvowwXrBmDO4EeWq9rHRsOn2YEQmqdC7p6WgXnjGVcVUv3n2b
-	 Rv8C9c2xI/CSsQPKygRI//vEda9MnBg583laRD9e0/luiHY3hh6Va9zfueyhe1aXjPDO5
-	 Nh7iFN259+yjbXmchfGhyWc+BXE98v+nJM0+7O9woppQ5vTg15wT0ZVNfnAT0bDmn3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797120013;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=zweXIUTmZcXlngW8jI3+AzH4wk+ivWfjCKb/Z5tFoto=;
+	b=G8DRRTWAFwf5ayCUzAVK6AP/6io+uIIs9trvZKkjEHN6ZkJB2qIe25GmD7uKxSz40RJ3
+	 fMeT/Ou6jOnocYinTnrOW0paw4xX00VL5iF/yujVFqNpuR3tBjb4KgS032eyTY9Vb0zeH
+	 CmB4pl49jMsax6cJVnMi63axb67e+ZE36oIAATICYwkj9X6ABCAwg/y2INAzF9XiIEgJK
+	 Ff50CMp5c6bTPNF7E909dJXczRHKa6v+y63YlBG9dFvPuDE2LXttE88LCs+uqNgde0AC+
+	 TcCTxdgRHRQTD7EnuqqSkqb7CcZNrUn1KoUDvPYAj8zC9DpgeRhylij7GSsBHRjCWQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PXx4YTPD;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HL+8yglq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23F0606A31A;
-	Sun, 13 Dec 2026 00:00:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E548F606A31D
+	for <mm-commits@vger.kernel.org>; Sun, 13 Dec 2026 00:00:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PXx4YTPD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16CCB1F01562;
-	Sun, 13 Dec 2026 00:00:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HL+8yglq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FA841F01563;
+	Sun, 13 Dec 2026 00:00:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797120003;
-	bh=sZsrmRY+uil1I4eY9ulpIaxgFAGhanGOKKhXIvNHwNQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PXx4YTPDVu4tgzKxc1KYUJW8z4KlUQqqGErbXMen1/mhpuq9wMm3NUB4JlKn/x0EQ
-	 gHKH6CajSmAmZX1htk6WbrgTPj2HEKir/8opnOV+gqqMmG2cJJTV0hsrnPiq3i41U7
-	 qQ6rF4MO0TqQLCG4bMS5v9anP+fyfkU/NKutSw3A=
-Date: Sat, 12 Dec 2026 16:00:02 -0800
+	d=linux-foundation.org; s=korg; t=1797120012;
+	bh=zweXIUTmZcXlngW8jI3+AzH4wk+ivWfjCKb/Z5tFoto=;
+	h=Date:To:From:Subject;
+	b=HL+8yglqEnZcf7iTzgv/KvxRXw2qPbPv/kYyhaxJ6ZzpQlCMAqQ2DR+Jq/mbky5GC
+	 d3F8ApSMUFDnpTwgJMeyl8BX4UQrGMDUl7aHjtCE7TjDBCRwY880x+PJIWW6h+PJz5
+	 nPJMAjzgsrmd+YXcs3QOF27tiVm/LwMUaE/Ajj0A=
+Date: Sat, 12 Dec 2026 16:00:12 -0800
+To: mm-commits@vger.kernel.org,tsbogend@alpha.franken.de,surenb@google.com,
+	lkp@intel.com,ljs@kernel.org,liam@infradead.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-To: kernel test robot <lkp@intel.com>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, oe-kbuild-all@lists.linux.dev,
- David Hildenbrand <david@kernel.org>, Linux Memory Management List
- <linux-mm@kvack.org>, mm-commits@vger.kernel.org,
- "Liam R. Howlett (Google)" <liam@infradead.org>, Thomas Bogendoerfer
- <tsbogend@alpha.franken.de>
-Subject: Re: [akpm-mm:mm-unstable 20/170] include/linux/mm.h:1047:2: error:
- too few arguments provided to function-like macro invocation
-Message-Id: <20261212160002.4473643405b8b7618ddac49e@linux-foundation.org>
-In-Reply-To: <20261213001713.BWsSofH1-lkp@intel.com>
-References: <20261213001713.BWsSofH1-lkp@intel.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+Subject: + mips-rename-unroll-to-avoid-clang-pragma-collision.patch added to mm-unstable branch
+Message-Id: <20261213000012.9FA841F01563@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,42 +49,32 @@ List-Subscribe: <mailto:mm-commits+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-
-On Sun, 13 Dec 2026 00:21:32 +0100 kernel test robot <lkp@intel.com> wrote:
-
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
-> head:   9598e09f9bf4e5985ec8d079b505fb1de7b47ef0
-> commit: 0337db80fce487a8bfc2bc5fec807995ba3efbda [20/170] mm/vma: fix mk_vma_flags() failing to constant-fold
-> config: mips-randconfig-r2309-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/config)
-> compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-> sparse: v0.6.5-rc1-360-g56b9aef7
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
-> 
-> All errors (new ones prefixed by >>):
-> 
->    In file included from arch/mips/txx9/generic/setup.c:39:
->    In file included from arch/mips/include/asm/txx9/pci.h:9:
->    In file included from include/linux/pci.h:2308:
->    In file included from arch/mips/include/asm/pci.h:9:
-> >> include/linux/mm.h:1047:2: error: too few arguments provided to function-like macro invocation
->     1047 |         unrolled_full
->          |         ^
-
-bah, mips already had an unroll[_full].
-
-I'll slip this in immediately ahead of Lorenzo's collision-causing
-2-patch series "mm/vma: ensure VMA flag operations are
-constant-folded".
 
 
+The patch titled
+     Subject: mips: rename unroll() to avoid a Clang loop pragma collision
+has been added to the -mm mm-unstable branch.  Its filename is
+     mips-rename-unroll-to-avoid-clang-pragma-collision.patch
+
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mips-rename-unroll-to-avoid-clang-pragma-collision.patch
+
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
 Subject: mips: rename unroll() to avoid a Clang loop pragma collision
 Date: Sat, 12 Dec 2026 15:52:40 -0800
@@ -145,4 +125,19 @@ Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
  		__compiletime_error("Unsupported unroll");	\
  								\
 _
+
+Patches currently in -mm which might be from akpm@linux-foundation.org are
+
+mips-rename-unroll-to-avoid-clang-pragma-collision.patch
+powerpc-mm-radix-map-only-the-requested-vmemmap-range-with-base-pages.patch
+userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
+userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
+userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
+selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
+userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
+mm-migrate-let-movable_ops-be-unregistered-while-pages-are-isolated.patch
+mm-mempolicy-fix-the-interleave-position-after-a-bulk-allocation.patch
+mm-mempolicy-mbind-dont-test-pages-against-a-relative-nodemask.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
