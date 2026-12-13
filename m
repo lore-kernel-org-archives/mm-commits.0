@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797196681;
-	b=pMWq2M5Df26FMLPzaUT3ZpE/ObzRsTifnNUGzTGsUh4UU/BkKx0dsMEnNNYsyd4vOdiu
-	 Qige8yQsFtfFED0uWm3Hj3i53b2DMlRW0ERzpA1OZVn1h2B0FWDP/gAiIAufp6tuO4aOW
-	 3MowXVjh9AhJDNdyEzGDVFK2qapyhi97fhba2fs/CtaO2NnSRhZuT0RIosMGBpoAElwFq
-	 Z2Pf1vO9EUzzCp6RcmFPiA3Rv6KzW8gbuQpDvm6r5t+q9CQym6gru8jo3eTIxVtuf2QBP
-	 i2E55dWSsvHgtPyOw5PuVJpzAMtz5V18KetfOdDWGELNX96RUTBk9PDPBJUQqKFEXLw==
+	t=1797205875;
+	b=e/N5NjgDZ0Q6fUOJcZttLrLSOWIQLg3n3By0tNzp1gyQFQi3GPmxDMNFVNDTsV1ninhQ
+	 aUvPdlzcDPr+HekagIPHvnf8Yba+WYmdEsh6aKdFv8QFUBWSVYhfJGZ5d+1Kj5bCt3wgI
+	 juSyN09qsz8TMfLhzj+/CTga1pd4WO0cdw9b8cNgz6BYQcNz2R+tlBEfuL0HmaotSkwTk
+	 BKcvb1zy1SpM/CZqaXn8t7RtiHyEgATMN5GDywMTWuvy7XrAAU4vq0ol40zN3xpvKsv18
+	 m2rdxK8t04SEq170ICERm4zRGW9SrItEiHF+0+i2PMD8NPg0L6B0m+ZJ8+XWhN1mfWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797196681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205875;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=3u/IT+UYo6vQCW1Dpoq0OEN6a+qLTYDCxhfC+0+XFBQ=;
-	b=GF5TW+lbHO7JgwEkM482bXrxpsH1EHHkfudNWrDhWKLDcTRxIedd6oaMj7G6BC+KNDGu
-	 NTEMD99ibjp9/Gs5CS3BvrMN5VFlmUeWyI7+OUVcEOZB2M4DO0gmOcgXeRDZEnVn4mvcU
-	 H5+DQfn8daPtobKUkMHkIEFSvkPYC7qlZGvLUCnPfMmUKDRBnrwOOUW8qKOl2duBRIg9l
-	 6dBZolXhciPN4EJpju2sOPPpxZzLaBSxNlOM3bX82+E16GIJjK75pvHtaNHyx/aRFmD2N
-	 1OF8MzCbgQuunlvXhmLX+cMgybeAPxo1qgLBvmVcBkHsyNd/wzxHZ9miiC8GQBeQ/3g==
+	bh=gTn2CPT078qoKSXRkwnFd30il/hd96Z/sUsgYwzsG1g=;
+	b=4X9/OGSPPC5MYEdqJqXkZRK2oqIuyjQG9pohWK7zu7fbAQ8/1Ss1n3pmd2bwgn8P+GJa
+	 lo3E00+Qx7b1VkbmCBjGVapHaADagPbutOTlxGlvxss/KBU2FeydXD9jUNv9Q2yBoO7m/
+	 1HU6uUBoN2X1/ZkHYg3JDv9iT38/fuNoBRMW/e6J3DVHTndd00VVKfGvfW2956xAahP3x
+	 pTfyg5VNyr0xdeRFS4QLaK7M40JReDBYry5vddFTEXEmjY3M6q5eLmwJd2r7AcajFCSuh
+	 lA52XersrXpLQxoB76d0+cUc89vJXuY0aUGGGr6ICXhC9/QuiLyby/zUxP7YadIEpmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=R5CQsUQi;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Bv5BsmTf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963DA606A31D
-	for <mm-commits@vger.kernel.org>; Sun, 13 Dec 2026 21:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795A0606A31D
+	for <mm-commits@vger.kernel.org>; Sun, 13 Dec 2026 23:51:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=R5CQsUQi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D806F1F00936;
-	Sun, 13 Dec 2026 21:18:00 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Bv5BsmTf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C6821F00936;
+	Sun, 13 Dec 2026 23:51:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797196681;
-	bh=3u/IT+UYo6vQCW1Dpoq0OEN6a+qLTYDCxhfC+0+XFBQ=;
+	d=linux-foundation.org; s=korg; t=1797205875;
+	bh=gTn2CPT078qoKSXRkwnFd30il/hd96Z/sUsgYwzsG1g=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=R5CQsUQikNXkzC5I5+o5wB3Dg0oP/cNR47pZw9CzqL+FvqoBeOQgkHo+GpdNl85I6
-	 GitnjYetH3/80Exq5WGd0HqNIH6AiG+5ElhjyAJIfXw4W9GUkMzmXOnybwSp/nadr8
-	 Dbp+J2Mo4GHJbJzBhzP04IaVxa+rLNLH69i9Z0l0=
-Date: Sun, 13 Dec 2026 13:18:00 -0800
-To: mm-commits@vger.kernel.org,javier.carrasco.cruz@gmail.com,
+	b=Bv5BsmTf9/Nz3of5QHnC72NZoz80yjJqT/4e2Vz6yu9KHHtVurSKjZfZVKYs/gt53
+	 woELsP+g44r7/jeRsSX1ZoZWsgss8LsftjXTEHPCil2Y3zAG699RFHBNAV2AEkItYH
+	 5UdNYu4TNQsaGDTKsWRKxjdfkOoI4ifbu8Jgbmxo=
+Date: Sun, 13 Dec 2026 15:51:14 -0800
+To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
+	vbabka@kernel.org,tj@kernel.org,shakeel.butt@linux.dev,rppt@kernel.org,
+	roman.gushchin@linux.dev,ridong.chen@linux.dev,qi.zheng@linux.dev,
+	muchun.song@linux.dev,mkoutny@suse.com,mhocko@suse.com,liam@infradead.org,
+	kunwu.chan@gmail.com,kasong@tencent.com,harry@kernel.org,hannes@cmpxchg.org,
+	david@kernel.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
+	baohua@kernel.org,axelrasmussen@google.com,mason@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261213-mailmap_entry-v1-1-96703f197c63@gmail.com>
-References: <20261213-mailmap_entry-v1-1-96703f197c63@gmail.com>
-Subject: + mailmap-add-entry-for-javier-carrasco.patch added to mm-nonmm-unstable branch
-Message-Id: <20261213211800.D806F1F00936@smtp.kernel.org>
+In-Reply-To: <20261213223658.36553-1-baohua@kernel.org>
+References: <20261213223658.36553-1-baohua@kernel.org>
+Subject: + mm-mglru-reparent-without-aging-the-parent-memcg.patch added to mm-new branch
+Message-Id: <20261213235115.0C6821F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,15 +61,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: mailmap: add entry for Javier Carrasco
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     mailmap-add-entry-for-javier-carrasco.patch
+     Subject: mm/mglru: reparent without aging the parent memcg
+has been added to the -mm mm-new branch.  Its filename is
+     mm-mglru-reparent-without-aging-the-parent-memcg.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mailmap-add-entry-for-javier-carrasco.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-reparent-without-aging-the-parent-memcg.patch
 
-This patch will later appear in the mm-nonmm-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -78,33 +95,308 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Javier Carrasco <javier.carrasco.cruz@gmail.com>
-Subject: mailmap: add entry for Javier Carrasco
-Date: Sun, 13 Dec 2026 21:24:33 +0100
+From: Chris Mason <mason@kernel.org>
+Subject: mm/mglru: reparent without aging the parent memcg
+Date: Mon, 14 Dec 2026 06:36:58 +0800
 
-The email address javier.carrasco@wolfvision.net no longer exists.  Map it
-to my current address.
+With MGLRU, steady reclaim from a parent memcg can livelock the
+offlining of a child and stall other cgroup operations behind
+cgroup_mutex.
 
-Link: https://patch.msgid.link/20261213-mailmap_entry-v1-1-96703f197c63@gmail.com
-Signed-off-by: Javier Carrasco <javier.carrasco.cruz@gmail.com>
+Reparenting splices each list of the child onto the same gen of the
+parent, so the parent needs MAX_NR_GENS generations.
+memcg_reparent_objcgs() runs under cgroup_mutex, ages the parent before
+it takes the lru_locks, and starts over if the parent has fewer
+generations once they are held. Nothing bounds that, and the aging
+itself lets evict_folios() drop empty old generations again:
+
+    memcg_reparent_objcgs()             evict_folios()
+    =======================             ==============
+    retry:
+    max_lru_gen_memcg(parent)
+      nr_gens == MAX_NR_GENS
+                                        lruvec_lock_irq(parent)
+                                        try_to_inc_min_seq()
+                                          nr_gens < MAX_NR_GENS
+                                        lruvec_unlock_irq(parent)
+    reparent_locks()
+    recheck_lru_gen_max_memcg(parent)
+      fails
+    reparent_unlocks()
+    goto retry
+
+With commit 9436a736a148 ("mm: mglru: splice all generations when
+reparenting a memcg"), all generations are spliced regardless of
+min_seq and max_seq. In addition, lruvec_evictable_size() now accounts
+for all generations [1].
+
+There is therefore no need to force the parent to have MAX_NR_GENS
+generations before reparenting.
+
+Although some reparented folios may initially reside outside the
+parent's [min_seq, max_seq] range, they are still accounted for as
+evictable pages and will become eligible for reclaim as subsequent
+aging advances max_seq.
+
+Remove the forced aging and the associated retry loop. lru_gen_seq_show()
+may occasionally fail to reflect folios outside [min_seq, max_seq],
+but this is a pre-existing issue with reparenting. There is no need
+for debugfs to always reflect the instantaneous state of the LRU
+generations, as aging is inherently dynamic.
+
+Adjust lru_gen_imbalanced() to also account for folios reparented
+into generations beyond max_seq. This allows aging to correct the
+hotness of reparented folios when necessary and avoids potentially
+undercounting folios in the parent memcg after reparenting.
+
+With the help of ChatGPT, Barry developed a stress test [2] that creates a
+three-level memcg hierarchy (a -> b -> c).  Each memcg is populated with
+both anonymous and file-backed folios and is subject to a memory limit.
+
+~/reparent # ./reparent 10000
+MGLRU memcg reparent stress test
+Root: /sys/fs/cgroup/mglru-reparent-76
+Loops: 10000
+Anon per worker: 8 MB
+File per worker: 8 MB
+Memory limit per memcg: 10 MB
+
+Iteration 1:
+  a: current=10004 KB, swap=23744 KB, anon=832 KB, file=8208 KB
+  b: current=9640 KB, swap=15620 KB, anon=764 KB, file=8196 KB
+  c: current=9084 KB, swap=7700 KB, anon=492 KB, file=8192 KB
+  Reparenting c -> b ...
+  Reparenting b -> a ...
+  c -> b: 13.608 ms, b -> a: 4.758 ms, a -> root: 4.564 ms
+  pgscan_anon:  7059
+  pgscan_file:  8431
+  pgsteal_anon: 6052
+  pgsteal_file: 4475
+  Max latency: 13.608 / 4.758 / 4.564 ms
+...
+
+The test repeatedly exercises multi-level memcg reparenting under
+concurrent reclaim. No issues have been observed after running
+many iterations.
+
+Link: https://patch.msgid.link/20261213223658.36553-1-baohua@kernel.org
+Link: https://lore.kernel.org/linux-mm/20261129143759.96221-2-baohua@kernel.org/ [1]
+Link: https://github.com/21cnbao/mglru_testcases/blob/main/reparent.c [2]
+Fixes: f1cf8d2f36dc ("mm: memcontrol: eliminate the problem of dying memory cgroup for LRU folios")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Co-developed-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Michal Koutný <mkoutny@suse.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Ridong Chen <ridong.chen@linux.dev>
+Cc: Kunwu Chan <kunwu.chan@gmail.com>
 
- .mailmap |    1 +
- 1 file changed, 1 insertion(+)
+ include/linux/mmzone.h |   11 ----
+ mm/memcontrol.c        |    9 ---
+ mm/vmscan.c            |   91 ++++++---------------------------------
+ 3 files changed, 14 insertions(+), 97 deletions(-)
 
---- a/.mailmap~mailmap-add-entry-for-javier-carrasco
-+++ a/.mailmap
-@@ -438,6 +438,7 @@ Jason Wang <jasowangio@gmail.com> <jasow
- Jason Xing <kerneljasonxing@gmail.com>  <kernelxing@tencent.com>
- <javier@osg.samsung.com> <javier.martinez@collabora.co.uk>
- Javi Merino <javi.merino@kernel.org> <javi.merino@arm.com>
-+Javier Carrasco <javier.carrasco.cruz@gmail.com> <javier.carrasco@wolfvision.net>
- Jayachandran C <c.jayachandran@gmail.com> <jayachandranc@netlogicmicro.com>
- Jayachandran C <c.jayachandran@gmail.com> <jchandra@broadcom.com>
- Jayachandran C <c.jayachandran@gmail.com> <jchandra@digeo.com>
+--- a/include/linux/mmzone.h~mm-mglru-reparent-without-aging-the-parent-memcg
++++ a/include/linux/mmzone.h
+@@ -733,8 +733,6 @@ void lru_gen_init_memcg(struct mem_cgrou
+ void lru_gen_exit_memcg(struct mem_cgroup *memcg);
+ void lru_gen_online_memcg(struct mem_cgroup *memcg);
+ void lru_gen_release_memcg(struct mem_cgroup *memcg);
+-void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
+-bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
+ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+ 
+ #else /* !CONFIG_LRU_GEN */
+@@ -769,15 +767,6 @@ static inline void lru_gen_release_memcg
+ {
+ }
+ 
+-static inline void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-}
+-
+-static inline bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-	return true;
+-}
+-
+ static inline
+ void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
+ {
+--- a/mm/memcontrol.c~mm-mglru-reparent-without-aging-the-parent-memcg
++++ a/mm/memcontrol.c
+@@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct
+ 	int nid;
+ 
+ 	for_each_node(nid) {
+-retry:
+-		if (lru_gen_enabled())
+-			max_lru_gen_memcg(parent, nid);
+-
+ 		reparent_locks(memcg, parent, nid);
+ 
+ 		if (lru_gen_enabled()) {
+-			if (!recheck_lru_gen_max_memcg(parent, nid)) {
+-				reparent_unlocks(memcg, parent, nid);
+-				cond_resched();
+-				goto retry;
+-			}
+ 			lru_gen_reparent_memcg(memcg, parent, nid);
+ 		} else {
+ 			lru_reparent_memcg(memcg, parent, nid);
+--- a/mm/vmscan.c~mm-mglru-reparent-without-aging-the-parent-memcg
++++ a/mm/vmscan.c
+@@ -4852,68 +4852,6 @@ unlock:
+ 	}
+ }
+ 
+-bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+-	int type;
+-
+-	for (type = 0; type < ANON_AND_FILE; type++) {
+-		if (get_nr_gens(lruvec, type) != MAX_NR_GENS)
+-			return false;
+-	}
+-
+-	return true;
+-}
+-
+-static void try_to_inc_max_seq_nowalk(struct mem_cgroup *memcg,
+-				      struct lruvec *lruvec)
+-{
+-	struct lru_gen_mm_list *mm_list = get_mm_list(memcg);
+-	struct lru_gen_mm_state *mm_state = get_mm_state(lruvec);
+-	int swappiness = mem_cgroup_swappiness(memcg);
+-	DEFINE_MAX_SEQ(lruvec);
+-	bool success = false;
+-
+-	/*
+-	 * We are not iterating the mm_list here, updating mm_state->seq is just
+-	 * to make mm walkers work properly.
+-	 */
+-	if (mm_state) {
+-		spin_lock(&mm_list->lock);
+-		VM_WARN_ON_ONCE(mm_state->seq + 1 < max_seq);
+-		if (max_seq > mm_state->seq) {
+-			mm_state->head = NULL;
+-			mm_state->tail = NULL;
+-			WRITE_ONCE(mm_state->seq, mm_state->seq + 1);
+-			success = true;
+-		}
+-		spin_unlock(&mm_list->lock);
+-	} else {
+-		success = true;
+-	}
+-
+-	if (success)
+-		inc_max_seq(lruvec, max_seq, swappiness);
+-}
+-
+-/*
+- * We need to ensure that the folios of child memcg can be reparented to the
+- * same gen of the parent memcg, so the gens of the parent memcg needed be
+- * incremented to the MAX_NR_GENS before reparenting.
+- */
+-void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
+-{
+-	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
+-	int type;
+-
+-	for (type = 0; type < ANON_AND_FILE; type++) {
+-		while (get_nr_gens(lruvec, type) < MAX_NR_GENS) {
+-			try_to_inc_max_seq_nowalk(memcg, lruvec);
+-			cond_resched();
+-		}
+-	}
+-}
+-
+ /*
+  * Compared to traditional LRU, MGLRU faces the following challenges:
+  *
+@@ -4939,15 +4877,9 @@ void max_lru_gen_memcg(struct mem_cgroup
+  * during reparenting.
+  *
+  * The same generation has different meanings in the parent and child memcg,
+- * so this compromise method will cause the LRU inversion problem. But as the
+- * system runs, this problem will be fixed automatically.
+- *
+- * Move all MAX_NR_GENS lists, not only the gens from min_seq to max_seq.
+- * An earlier reparenting can leave a folio whose gen is older than the list
+- * it is on. Once min_seq passes that gen, sort_folio() puts the folio on the
+- * list for max_seq + 1, where it stays until the next aging. If that list
+- * were skipped, the folio would stay behind on a memcg that is about to be
+- * freed. The parent has MAX_NR_GENS gens here, so every index is valid in it.
++ * so this compromise method will cause the LRU inversion problem. Subsequent
++ * aging and reclaim will gradually correct this. For the same reason, move
++ * all MAX_NR_GENS lists regardless of the [min_seq, max_seq] range.
+  */
+ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
+ 				     int zone, int type)
+@@ -5444,13 +5376,18 @@ static bool lru_gen_imbalanced(struct lr
+ 		swappiness = MAX_SWAPPINESS + 1;
+ 
+ 	for_each_evictable_type(type, swappiness) {
+-		unsigned long seq;
++		unsigned long seq = min_seq[type], end = seq + MAX_NR_GENS;
+ 
+-		youngest += lruvec_gen_size(lrugen, type, max_seq,
+-					    sc->reclaim_idx + 1);
+-		for (seq = min_seq[type]; seq < max_seq; seq++)
+-			old += lruvec_gen_size(lrugen, type, seq,
+-					       sc->reclaim_idx + 1);
++		/* Reparenting may leave folios in generations beyond max_seq */
++		for (; seq < end; seq++) {
++			long size = lruvec_gen_size(lrugen, type, seq,
++					sc->reclaim_idx + 1);
++
++			if (seq < max_seq)
++				old += size;
++			else
++				youngest += size;
++		}
+ 	}
+ 
+ 	/* the vast majority of pages sit in the youngest gen */
 _
 
-Patches currently in -mm which might be from javier.carrasco.cruz@gmail.com are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mailmap-add-entry-for-javier-carrasco.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+mm-make-mm_count-an-atomic_long_t.patch
+mm-mglru-reparent-without-aging-the-parent-memcg.patch
 
