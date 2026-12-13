@@ -1,55 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797205875;
-	b=e/N5NjgDZ0Q6fUOJcZttLrLSOWIQLg3n3By0tNzp1gyQFQi3GPmxDMNFVNDTsV1ninhQ
-	 aUvPdlzcDPr+HekagIPHvnf8Yba+WYmdEsh6aKdFv8QFUBWSVYhfJGZ5d+1Kj5bCt3wgI
-	 juSyN09qsz8TMfLhzj+/CTga1pd4WO0cdw9b8cNgz6BYQcNz2R+tlBEfuL0HmaotSkwTk
-	 BKcvb1zy1SpM/CZqaXn8t7RtiHyEgATMN5GDywMTWuvy7XrAAU4vq0ol40zN3xpvKsv18
-	 m2rdxK8t04SEq170ICERm4zRGW9SrItEiHF+0+i2PMD8NPg0L6B0m+ZJ8+XWhN1mfWA==
+	t=1797205980;
+	b=u1VGVjidCvJBiVf2acitDdffWgafalXnnrdrhj1n1frNyCAVyfluForVz4THyqSmJ/rQ
+	 Cn7ODid3mYH69g6tVGNXwHDw/eEUuFqdoC3OtQLMqaNsTyop1cvt22tcLJKE3RcAvj1wq
+	 D8dKwVYBRmzwMHjJyQ7KbUb/R4MP/X+F1mDbLhPH9W1rnaWDG2/anGjTWA1QRM45+9o0f
+	 P9SdfKyvPcJg7fnJjccvNEoVE7v5iTr7Sz73qtsEICoU0aGTc5isJX2rIgLk1Kp7mDIuW
+	 rCBYtbSdQJtUtyQes1fQ/BmLpX4rq4Hi4vESgexI/8mWaT4J4drUbxY/KWNe9Coir5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797205875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205980;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=gTn2CPT078qoKSXRkwnFd30il/hd96Z/sUsgYwzsG1g=;
-	b=4X9/OGSPPC5MYEdqJqXkZRK2oqIuyjQG9pohWK7zu7fbAQ8/1Ss1n3pmd2bwgn8P+GJa
-	 lo3E00+Qx7b1VkbmCBjGVapHaADagPbutOTlxGlvxss/KBU2FeydXD9jUNv9Q2yBoO7m/
-	 1HU6uUBoN2X1/ZkHYg3JDv9iT38/fuNoBRMW/e6J3DVHTndd00VVKfGvfW2956xAahP3x
-	 pTfyg5VNyr0xdeRFS4QLaK7M40JReDBYry5vddFTEXEmjY3M6q5eLmwJd2r7AcajFCSuh
-	 lA52XersrXpLQxoB76d0+cUc89vJXuY0aUGGGr6ICXhC9/QuiLyby/zUxP7YadIEpmw==
+	bh=mwgQvWuBtz3fO34wH3wKXs2FDVjkvVOghyEcSYPMSwg=;
+	b=tsK3Vvlw6I4Rb5eSmIV45K/VVpJ/8+hsQhtzwivwhscVS2AtmR5OwZRc7vjV8V7m5jn8
+	 lE31cituFi+JAOLP7tqurull7ceDApyOB+tWowBu5nk0GUTY/VypbMDfRlwd3ESq9nZuX
+	 cAjS9hGay4GGVw8Ngl29PCxXgk8BklKLb5EsrQn7mP24RICE6lasnf+rmdGrf6YCQJ9OD
+	 7Zwe8c5sYUyiUvRQthMAxymjysckL4Tmx3Fti97kBgKiaUFZ3XkwyX1hhbsFoWY/RqkUl
+	 GJnpfWtc1+SN3INdjWSRIw1eVqXrueG7djWm25w9ZrTEeXFcuP3m61n0pA2UHgKKn6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Bv5BsmTf;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ei+WJV1X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795A0606A31D
-	for <mm-commits@vger.kernel.org>; Sun, 13 Dec 2026 23:51:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38582606A31D
+	for <mm-commits@vger.kernel.org>; Sun, 13 Dec 2026 23:53:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Bv5BsmTf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C6821F00936;
-	Sun, 13 Dec 2026 23:51:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ei+WJV1X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54A01F00936;
+	Sun, 13 Dec 2026 23:52:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797205875;
-	bh=gTn2CPT078qoKSXRkwnFd30il/hd96Z/sUsgYwzsG1g=;
+	d=linux-foundation.org; s=korg; t=1797205980;
+	bh=mwgQvWuBtz3fO34wH3wKXs2FDVjkvVOghyEcSYPMSwg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Bv5BsmTf9/Nz3of5QHnC72NZoz80yjJqT/4e2Vz6yu9KHHtVurSKjZfZVKYs/gt53
-	 woELsP+g44r7/jeRsSX1ZoZWsgss8LsftjXTEHPCil2Y3zAG699RFHBNAV2AEkItYH
-	 5UdNYu4TNQsaGDTKsWRKxjdfkOoI4ifbu8Jgbmxo=
-Date: Sun, 13 Dec 2026 15:51:14 -0800
-To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
-	vbabka@kernel.org,tj@kernel.org,shakeel.butt@linux.dev,rppt@kernel.org,
-	roman.gushchin@linux.dev,ridong.chen@linux.dev,qi.zheng@linux.dev,
-	muchun.song@linux.dev,mkoutny@suse.com,mhocko@suse.com,liam@infradead.org,
-	kunwu.chan@gmail.com,kasong@tencent.com,harry@kernel.org,hannes@cmpxchg.org,
-	david@kernel.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,axelrasmussen@google.com,mason@kernel.org,
-	akpm@linux-foundation.org
+	b=ei+WJV1XHU5pCvE2W1NRRBJ2fZNGpvhfVIAwuFHi+s6RnFQAp8bQwoaBiv8zCW1fH
+	 rP/ytiU0VUsIhr0E8K1tL4bAmUwbOeLh+6GUSd26w2j3jHnV2wvw3NeSdEE6tfz99B
+	 Smwb1feXpXoT/agmaTRSxCBpxOPSV6oBgtHaBiIs=
+Date: Sun, 13 Dec 2026 15:52:59 -0800
+To: mm-commits@vger.kernel.org,qi.zheng@linux.dev,osalvador@suse.de,
+	lance.yang@linux.dev,david@kernel.org,corbet@lwn.net,
+	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261213223658.36553-1-baohua@kernel.org>
-References: <20261213223658.36553-1-baohua@kernel.org>
-Subject: + mm-mglru-reparent-without-aging-the-parent-memcg.patch added to mm-new branch
-Message-Id: <20261213235115.0C6821F00936@smtp.kernel.org>
+In-Reply-To: <20261213085404.18807-2-songmuchun@bytedance.com>
+References: <20261213085404.18807-2-songmuchun@bytedance.com>
+Subject: + mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch added to mm-new branch
+Message-Id: <20261213235259.D54A01F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: reparent without aging the parent memcg
+     Subject: mm/vmemmap-optimization: redefine HVO as Hugepage Vmemmap Optimization
 has been added to the -mm mm-new branch.  Its filename is
-     mm-mglru-reparent-without-aging-the-parent-memcg.patch
+     mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-reparent-without-aging-the-parent-memcg.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -95,308 +90,191 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/mglru: reparent without aging the parent memcg
-Date: Mon, 14 Dec 2026 06:36:58 +0800
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: mm/vmemmap-optimization: redefine HVO as Hugepage Vmemmap Optimization
+Date: Sun, 13 Dec 2026 16:53:59 +0800
 
-With MGLRU, steady reclaim from a parent memcg can livelock the
-offlining of a child and stall other cgroup operations behind
-cgroup_mutex.
+Patch series "mm: Vmemmap optimization documentation updates", v2.
 
-Reparenting splices each list of the child onto the same gen of the
-parent, so the parent needs MAX_NR_GENS generations.
-memcg_reparent_objcgs() runs under cgroup_mutex, ages the parent before
-it takes the lru_locks, and starts over if the parent has fewer
-generations once they are held. Nothing bounds that, and the aging
-itself lets evict_folios() drop empty old generations again:
+This series updates the vmemmap optimization documentation to match the
+current design.  HVO no longer refers only to HugeTLB vmemmap
+optimization: the same optimization is now used for large compound pages
+in general, including device DAX, so the existing HugeTLB-focused
+terminology and description are too narrow.
 
-    memcg_reparent_objcgs()             evict_folios()
-    =======================             ==============
-    retry:
-    max_lru_gen_memcg(parent)
-      nr_gens == MAX_NR_GENS
-                                        lruvec_lock_irq(parent)
-                                        try_to_inc_min_seq()
-                                          nr_gens < MAX_NR_GENS
-                                        lruvec_unlock_irq(parent)
-    reparent_locks()
-    recheck_lru_gen_max_memcg(parent)
-      fails
-    reparent_unlocks()
-    goto retry
+The series first redefines HVO as Hugepage Vmemmap Optimization and
+updates the generic documentation, Kconfig text, and comments.  It then
+drops the powerpc-specific vmemmap_dedup.rst document, since PowerPC now
+uses the generic interface, and replaces vmemmap_dedup.rst with a generic
+vmemmap optimization document.  The new document covers the HVO design,
+the section-based and folio-based interfaces, their locking and TLB-flush
+rules, and the architecture and hardware requirements for enabling HVO. 
+The interfaces and helpers are also documented with kernel-doc comments
+included through a reference section.
 
-With commit 9436a736a148 ("mm: mglru: splice all generations when
-reparenting a memcg"), all generations are spliced regardless of
-min_seq and max_seq. In addition, lruvec_evictable_size() now accounts
-for all generations [1].
+No functional change.
 
-There is therefore no need to force the parent to have MAX_NR_GENS
-generations before reparenting.
 
-Although some reparented folios may initially reside outside the
-parent's [min_seq, max_seq] range, they are still accounted for as
-evictable pages and will become eligible for reclaim as subsequent
-aging advances max_seq.
+This patch (of 3):
 
-Remove the forced aging and the associated retry loop. lru_gen_seq_show()
-may occasionally fail to reflect folios outside [min_seq, max_seq],
-but this is a pre-existing issue with reparenting. There is no need
-for debugfs to always reflect the instantaneous state of the LRU
-generations, as aging is inherently dynamic.
+HVO no longer refers only to HugeTLB vmemmap optimization. The same
+optimization is now used more broadly for large compound-page mappings,
+so the old expansion is too narrow.
 
-Adjust lru_gen_imbalanced() to also account for folios reparented
-into generations beyond max_seq. This allows aging to correct the
-hotness of reparented folios when necessary and avoids potentially
-undercounting folios in the parent memcg after reparenting.
+Redefine HVO as Hugepage Vmemmap Optimization and update the generic
+documentation, Kconfig text, and comments accordingly.
 
-With the help of ChatGPT, Barry developed a stress test [2] that creates a
-three-level memcg hierarchy (a -> b -> c).  Each memcg is populated with
-both anonymous and file-backed folios and is subject to a memory limit.
-
-~/reparent # ./reparent 10000
-MGLRU memcg reparent stress test
-Root: /sys/fs/cgroup/mglru-reparent-76
-Loops: 10000
-Anon per worker: 8 MB
-File per worker: 8 MB
-Memory limit per memcg: 10 MB
-
-Iteration 1:
-  a: current=10004 KB, swap=23744 KB, anon=832 KB, file=8208 KB
-  b: current=9640 KB, swap=15620 KB, anon=764 KB, file=8196 KB
-  c: current=9084 KB, swap=7700 KB, anon=492 KB, file=8192 KB
-  Reparenting c -> b ...
-  Reparenting b -> a ...
-  c -> b: 13.608 ms, b -> a: 4.758 ms, a -> root: 4.564 ms
-  pgscan_anon:  7059
-  pgscan_file:  8431
-  pgsteal_anon: 6052
-  pgsteal_file: 4475
-  Max latency: 13.608 / 4.758 / 4.564 ms
-...
-
-The test repeatedly exercises multi-level memcg reparenting under
-concurrent reclaim. No issues have been observed after running
-many iterations.
-
-Link: https://patch.msgid.link/20261213223658.36553-1-baohua@kernel.org
-Link: https://lore.kernel.org/linux-mm/20261129143759.96221-2-baohua@kernel.org/ [1]
-Link: https://github.com/21cnbao/mglru_testcases/blob/main/reparent.c [2]
-Fixes: f1cf8d2f36dc ("mm: memcontrol: eliminate the problem of dying memory cgroup for LRU folios")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://lore.kernel.org/20261213085404.18807-1-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261213085404.18807-2-songmuchun@bytedance.com
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Co-developed-by: Barry Song (Xiaomi) <baohua@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Michal Koutný <mkoutny@suse.com>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Ridong Chen <ridong.chen@linux.dev>
-Cc: Kunwu Chan <kunwu.chan@gmail.com>
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
 
- include/linux/mmzone.h |   11 ----
- mm/memcontrol.c        |    9 ---
- mm/vmscan.c            |   91 ++++++---------------------------------
- 3 files changed, 14 insertions(+), 97 deletions(-)
+ Documentation/admin-guide/kernel-parameters.txt |    2 +-
+ Documentation/admin-guide/mm/hugetlbpage.rst    |    4 ++--
+ Documentation/admin-guide/mm/memory-hotplug.rst |    2 +-
+ Documentation/admin-guide/sysctl/vm.rst         |    3 ++-
+ Documentation/mm/vmemmap_dedup.rst              |    3 ++-
+ fs/Kconfig                                      |    9 +++++----
+ mm/Kconfig                                      |    2 +-
+ mm/hugetlb_vmemmap.c                            |    2 +-
+ mm/hugetlb_vmemmap.h                            |    2 +-
+ 9 files changed, 16 insertions(+), 13 deletions(-)
 
---- a/include/linux/mmzone.h~mm-mglru-reparent-without-aging-the-parent-memcg
-+++ a/include/linux/mmzone.h
-@@ -733,8 +733,6 @@ void lru_gen_init_memcg(struct mem_cgrou
- void lru_gen_exit_memcg(struct mem_cgroup *memcg);
- void lru_gen_online_memcg(struct mem_cgroup *memcg);
- void lru_gen_release_memcg(struct mem_cgroup *memcg);
--void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid);
--bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid);
- void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid);
+--- a/Documentation/admin-guide/kernel-parameters.txt~mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization
++++ a/Documentation/admin-guide/kernel-parameters.txt
+@@ -2097,7 +2097,7 @@ Kernel parameters
+ 	hugetlb_free_vmemmap=
+ 			[KNL] Requires CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP
+ 			enabled.
+-			Control if HugeTLB Vmemmap Optimization (HVO) is enabled.
++			Control if Hugepage Vmemmap Optimization (HVO) for HugeTLB is enabled.
+ 			Allows heavy hugetlb users to free up some more
+ 			memory (7 * PAGE_SIZE for each 2MB hugetlb page).
+ 			Format: { on | off (default) }
+--- a/Documentation/admin-guide/mm/hugetlbpage.rst~mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization
++++ a/Documentation/admin-guide/mm/hugetlbpage.rst
+@@ -175,8 +175,8 @@ default_hugepagesz
+ 	will all result in 256 2M huge pages being allocated.  Valid default
+ 	huge page size is architecture dependent.
+ hugetlb_free_vmemmap
+-	When CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP is set, this enables HugeTLB
+-	Vmemmap Optimization (HVO).
++	When CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP is set, this enables Hugepage
++	Vmemmap Optimization (HVO) for HugeTLB.
  
- #else /* !CONFIG_LRU_GEN */
-@@ -769,15 +767,6 @@ static inline void lru_gen_release_memcg
- {
- }
+ When multiple huge page sizes are supported, ``/proc/sys/vm/nr_hugepages``
+ indicates the current number of pre-allocated huge pages of the default size.
+--- a/Documentation/admin-guide/mm/memory-hotplug.rst~mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization
++++ a/Documentation/admin-guide/mm/memory-hotplug.rst
+@@ -682,7 +682,7 @@ block might fail:
+   ZONE_MOVABLE for increasing the reliability of gigantic page allocation
+   against the potential loss of hot-unplug reliability.
  
--static inline void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
--{
--}
--
--static inline bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
--{
--	return true;
--}
--
- static inline
- void lru_gen_reparent_memcg(struct mem_cgroup *memcg, struct mem_cgroup *parent, int nid)
- {
---- a/mm/memcontrol.c~mm-mglru-reparent-without-aging-the-parent-memcg
-+++ a/mm/memcontrol.c
-@@ -297,18 +297,9 @@ static void memcg_reparent_objcgs(struct
- 	int nid;
+-- Out of memory when dissolving huge pages, especially when HugeTLB Vmemmap
++- Out of memory when dissolving huge pages, especially when Hugepage Vmemmap
+   Optimization (HVO) is enabled.
  
- 	for_each_node(nid) {
--retry:
--		if (lru_gen_enabled())
--			max_lru_gen_memcg(parent, nid);
--
- 		reparent_locks(memcg, parent, nid);
+   Offlining code may be able to migrate huge page contents, but may not be able
+--- a/Documentation/admin-guide/sysctl/vm.rst~mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization
++++ a/Documentation/admin-guide/sysctl/vm.rst
+@@ -670,7 +670,8 @@ This knob is not available when the size
+ in include/linux/mm_types.h) is not power of two (an unusual system config could
+ result in this).
  
- 		if (lru_gen_enabled()) {
--			if (!recheck_lru_gen_max_memcg(parent, nid)) {
--				reparent_unlocks(memcg, parent, nid);
--				cond_resched();
--				goto retry;
--			}
- 			lru_gen_reparent_memcg(memcg, parent, nid);
- 		} else {
- 			lru_reparent_memcg(memcg, parent, nid);
---- a/mm/vmscan.c~mm-mglru-reparent-without-aging-the-parent-memcg
-+++ a/mm/vmscan.c
-@@ -4852,68 +4852,6 @@ unlock:
- 	}
- }
+-Enable (set to 1) or disable (set to 0) HugeTLB Vmemmap Optimization (HVO).
++Enable (set to 1) or disable (set to 0) Hugepage Vmemmap Optimization (HVO) for
++HugeTLB.
  
--bool recheck_lru_gen_max_memcg(struct mem_cgroup *memcg, int nid)
--{
--	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
--	int type;
--
--	for (type = 0; type < ANON_AND_FILE; type++) {
--		if (get_nr_gens(lruvec, type) != MAX_NR_GENS)
--			return false;
--	}
--
--	return true;
--}
--
--static void try_to_inc_max_seq_nowalk(struct mem_cgroup *memcg,
--				      struct lruvec *lruvec)
--{
--	struct lru_gen_mm_list *mm_list = get_mm_list(memcg);
--	struct lru_gen_mm_state *mm_state = get_mm_state(lruvec);
--	int swappiness = mem_cgroup_swappiness(memcg);
--	DEFINE_MAX_SEQ(lruvec);
--	bool success = false;
--
--	/*
--	 * We are not iterating the mm_list here, updating mm_state->seq is just
--	 * to make mm walkers work properly.
--	 */
--	if (mm_state) {
--		spin_lock(&mm_list->lock);
--		VM_WARN_ON_ONCE(mm_state->seq + 1 < max_seq);
--		if (max_seq > mm_state->seq) {
--			mm_state->head = NULL;
--			mm_state->tail = NULL;
--			WRITE_ONCE(mm_state->seq, mm_state->seq + 1);
--			success = true;
--		}
--		spin_unlock(&mm_list->lock);
--	} else {
--		success = true;
--	}
--
--	if (success)
--		inc_max_seq(lruvec, max_seq, swappiness);
--}
--
--/*
-- * We need to ensure that the folios of child memcg can be reparented to the
-- * same gen of the parent memcg, so the gens of the parent memcg needed be
-- * incremented to the MAX_NR_GENS before reparenting.
-- */
--void max_lru_gen_memcg(struct mem_cgroup *memcg, int nid)
--{
--	struct lruvec *lruvec = mem_cgroup_lruvec(memcg, NODE_DATA(nid));
--	int type;
--
--	for (type = 0; type < ANON_AND_FILE; type++) {
--		while (get_nr_gens(lruvec, type) < MAX_NR_GENS) {
--			try_to_inc_max_seq_nowalk(memcg, lruvec);
--			cond_resched();
--		}
--	}
--}
--
+ Once enabled, the vmemmap pages of subsequent allocation of HugeTLB pages from
+ buddy allocator will be optimized (7 pages per 2MB HugeTLB page and 4095 pages
+--- a/Documentation/mm/vmemmap_dedup.rst~mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization
++++ a/Documentation/mm/vmemmap_dedup.rst
+@@ -7,7 +7,8 @@ A vmemmap diet for HugeTLB and Device DA
+ HugeTLB
+ =======
+ 
+-This section is to explain how HugeTLB Vmemmap Optimization (HVO) works.
++This section is to explain how Hugepage Vmemmap Optimization (HVO) for HugeTLB
++works.
+ 
+ The ``struct page`` structures are used to describe a physical page frame. By
+ default, there is a one-to-one mapping from a page frame to its corresponding
+--- a/fs/Kconfig~mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization
++++ a/fs/Kconfig
+@@ -261,13 +261,14 @@ menuconfig HUGETLBFS
+ 
+ if HUGETLBFS
+ config HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON
+-	bool "HugeTLB Vmemmap Optimization (HVO) defaults to on"
++	bool "Hugepage Vmemmap Optimization (HVO) for HugeTLB defaults to on"
+ 	default n
+ 	depends on HUGETLB_PAGE_OPTIMIZE_VMEMMAP
+ 	help
+-	  The HugeTLB Vmemmap Optimization (HVO) defaults to off. Say Y here to
+-	  enable HVO by default. It can be disabled via hugetlb_free_vmemmap=off
+-	  (boot command line) or hugetlb_optimize_vmemmap (sysctl).
++	  The Hugepage Vmemmap Optimization (HVO) for HugeTLB defaults to off.
++	  Say Y here to enable HVO by default. It can be disabled via
++	  hugetlb_free_vmemmap=off (boot command line) or
++	  hugetlb_optimize_vmemmap (sysctl).
+ endif # HUGETLBFS
+ 
+ config HUGETLB_PAGE
+--- a/mm/hugetlb_vmemmap.c~mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization
++++ a/mm/hugetlb_vmemmap.c
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
  /*
-  * Compared to traditional LRU, MGLRU faces the following challenges:
+- * HugeTLB Vmemmap Optimization (HVO)
++ * Hugepage Vmemmap Optimization (HVO) for HugeTLB
   *
-@@ -4939,15 +4877,9 @@ void max_lru_gen_memcg(struct mem_cgroup
-  * during reparenting.
+  * Copyright (c) 2020, ByteDance. All rights reserved.
   *
-  * The same generation has different meanings in the parent and child memcg,
-- * so this compromise method will cause the LRU inversion problem. But as the
-- * system runs, this problem will be fixed automatically.
-- *
-- * Move all MAX_NR_GENS lists, not only the gens from min_seq to max_seq.
-- * An earlier reparenting can leave a folio whose gen is older than the list
-- * it is on. Once min_seq passes that gen, sort_folio() puts the folio on the
-- * list for max_seq + 1, where it stays until the next aging. If that list
-- * were skipped, the folio would stay behind on a memcg that is about to be
-- * freed. The parent has MAX_NR_GENS gens here, so every index is valid in it.
-+ * so this compromise method will cause the LRU inversion problem. Subsequent
-+ * aging and reclaim will gradually correct this. For the same reason, move
-+ * all MAX_NR_GENS lists regardless of the [min_seq, max_seq] range.
-  */
- static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
- 				     int zone, int type)
-@@ -5444,13 +5376,18 @@ static bool lru_gen_imbalanced(struct lr
- 		swappiness = MAX_SWAPPINESS + 1;
+--- a/mm/hugetlb_vmemmap.h~mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization
++++ a/mm/hugetlb_vmemmap.h
+@@ -1,6 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+- * HugeTLB Vmemmap Optimization (HVO)
++ * Hugepage Vmemmap Optimization (HVO) for HugeTLB
+  *
+  * Copyright (c) 2020, ByteDance. All rights reserved.
+  *
+--- a/mm/Kconfig~mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization
++++ a/mm/Kconfig
+@@ -458,7 +458,7 @@ config VMEMMAP_OPTIMIZATION
  
- 	for_each_evictable_type(type, swappiness) {
--		unsigned long seq;
-+		unsigned long seq = min_seq[type], end = seq + MAX_NR_GENS;
- 
--		youngest += lruvec_gen_size(lrugen, type, max_seq,
--					    sc->reclaim_idx + 1);
--		for (seq = min_seq[type]; seq < max_seq; seq++)
--			old += lruvec_gen_size(lrugen, type, seq,
--					       sc->reclaim_idx + 1);
-+		/* Reparenting may leave folios in generations beyond max_seq */
-+		for (; seq < end; seq++) {
-+			long size = lruvec_gen_size(lrugen, type, seq,
-+					sc->reclaim_idx + 1);
-+
-+			if (seq < max_seq)
-+				old += size;
-+			else
-+				youngest += size;
-+		}
- 	}
- 
- 	/* the vast majority of pages sit in the youngest gen */
+ #
+ # Select this config option from the architecture Kconfig, if it is preferred
+-# to enable the feature of HugeTLB/dev_dax vmemmap optimization.
++# to enable the feature of HVO.
+ #
+ config ARCH_WANT_OPTIMIZE_DAX_VMEMMAP
+ 	bool
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
-mm-make-mm_count-an-atomic_long_t.patch
-mm-mglru-reparent-without-aging-the-parent-memcg.patch
+mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
+mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
+mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
+mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
+powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
+powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
+powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
+mm-hugetlb_vmemmap-generalize-the-self-hosted-vmemmap-comment.patch
+mm-hugetlb_vmemmap-rename-vmemmap-page-list-helpers.patch
+mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
+mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
+mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
+mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
+maintainers-add-vmemmap-optimization-reviewers.patch
+mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
+documentation-arch-powerpc-drop-the-vmemmap_deduprst-document.patch
+documentation-mm-generalize-vmemmap-optimization-documentation.patch
 
