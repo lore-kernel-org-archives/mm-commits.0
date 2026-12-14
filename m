@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797281977;
-	b=jRjqAcrYQ/4Tn4WfiwoB1IJHJObhf2/CNkWsa4212D1ylkQCigzsd3nJn3a2ElvsaxK/
-	 SzuBR/dVGgCiZREGdosIdg0ifGxOEOqKJJ5bi8ygilkxv9EFztXk6SgRf3y5FQmiVd6HV
-	 /PuhIn1EOc9HEHCdK7V+3ieWoYm+Em2a9TEEEOV/YyDAjkJ8r3gusAoMB3DwRTUD5l7r2
-	 /DwYk5Spx2Ha+llMNldcwELr9f8ZeSunC96LB4NNbXdfGLM0nR5aJiKKnI2fFdpFQV15J
-	 uwZDFHZwqhYY/od4P5E7FPdyANjJJc1qCmPKsWllNC+7v5uR+RKOZWKq3sEZwzi8GtA==
+	t=1797282247;
+	b=nkWjrVo/9pLSJH7Im6TsuHAxfdcO7lTR0kzXDNKO7gcJsGHNpg2gDZ93sBVXvKSkOkAI
+	 3VugXL8iLZOZFcOFGKYkdSrk0AJNeDxi0yPR8lmpn5VEIcVrC92JtNA6ALBJeGLyDTHmG
+	 LMW6WZuZ7YYmg6AsavwpQQxHCtxkGIgMNe8AysFJ8RsKpSeplMdPpXCZ0WMN5pWsUxeav
+	 +HZtKnusU1uwFo+7/sh7faC1AzfqFyHEk9W5johU+GtlRl3BF4qHyLOlr/CVGyYC3jPpA
+	 qt+6PKYyKIwaCTLLgnHRcAyEJe77Nn8MLZ3fwDsDVz68onMpsNLtHoxoE4wQDhEVU1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797281977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797282247;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=j5gSo98YbqIGbP1+H59Qsfr4dNtjk4pEAaw2siCgGyI=;
-	b=npDCK8JF/VCy89MbFpGjT5DBm28IBaWS2mC7+q80a9J5jpr6y6bOE36k2G0mE2T2YlqP
-	 aJMBp1a0/o084PWImHo7CGmHsFVdGkOQxAZ0JkZp+h/blrWXXQa73pbhryeKOGpWMsgl5
-	 6wfXWrQYYofc8MUjlhD1iz38Ln3rm2VfZ1Xc89zV2n5ZY2YudqZQgfpHBFhwU5adCOcPw
-	 Wv5VqzdZ/GXzEx+sgtixWP2N1TtZXt8WKBGs49F/e47XApYzcVZIy0EYzj47P56vhsGpt
-	 prExu8YCsel93DxgrnoDPH+Q2RNY2wUtc8zMz/Nvm+U+34eJCQGdcEM3SUCn2DWMoPA==
+	bh=Ejx59eODRVfRCMaJKSrnaltXUxLZhqmaNu1tbnLutG8=;
+	b=FCmbaq567BIRpSMxTpWApyFs2Hf3flNmCsd48T2qJYDT1Iu/0WsRGhRs97oenJSwrLaT
+	 AHU/AFPJI7mjPj7h9n2fyUWfg8EzWAcBjFLKxQGopdSls9dDfd62ftIz053dYaJOApCjb
+	 S2f/F5dVBHAuAf1SJ96fKkA6yGluOM0I7yv/R4DGwVBdTIvok612em+OExQLvfLJTCrlp
+	 TgjTCiIE1T87B9UqHXPtVoeXTH/ArjogcFdLUE0hg0IxufRgFsZZ/0f6NfYA3KmWThzIq
+	 LyTCQvSVgoiTXzlyF97lIwQE+6ZW4ETh7Wt0u7VmLYvjgm+gBr169BG1cg4vNskt2JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fF4KZRma;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WiuONqY5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A03D606A31D;
-	Mon, 14 Dec 2026 20:59:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 966F1606A31D;
+	Mon, 14 Dec 2026 21:04:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fF4KZRma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0FAD1F00936;
-	Mon, 14 Dec 2026 20:59:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WiuONqY5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 016451F00936;
+	Mon, 14 Dec 2026 21:04:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797281976;
-	bh=j5gSo98YbqIGbP1+H59Qsfr4dNtjk4pEAaw2siCgGyI=;
+	d=linux-foundation.org; s=korg; t=1797282247;
+	bh=Ejx59eODRVfRCMaJKSrnaltXUxLZhqmaNu1tbnLutG8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=fF4KZRmaZ048EPckGoUU906ltwYqslO88WrD/N18rZlo74dsmGs2UGKTJCutletrK
-	 l34r3DBmxY4r9M65jNADu5zXnbRNXSiQOtfv3EI4l7vVMHsyI8eL9buhbxzHVtY6mL
-	 JdYNhcu+Pkn2bMLUwSFbRdLNTKRPOdQcUeyXyOjU=
-Date: Mon, 14 Dec 2026 12:59:36 -0800
-To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
-	ryncsn@gmail.com,qi.zheng@linux.dev,mhocko@kernel.org,kasong@tencent.com,
-	kaleshsingh@google.com,hannes@cmpxchg.org,david@kernel.org,
-	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	axelrasmussen@google.com,mason@kernel.org,akpm@linux-foundation.org
+	b=WiuONqY5fb9RYREuWmunyFlt3Ebl+IRQ3B22Di7OdRgglo/iAp2OkdEssnowPbHSN
+	 Tw/IzfyaCc2JMpS3dzLy/C9uIb2GBVOV7mi4HIh/s1DYSoPIqqXUbBKyO5i4y3lpEO
+	 oFBbZpOqe9Uv/eWHEyM9NvZkD7GRhLGpAfXOGgW0=
+Date: Mon, 14 Dec 2026 13:04:06 -0800
+To: mm-commits@vger.kernel.org,youngjun.park@lge.com,vbabka@kernel.org,
+	usama.arif@linux.dev,stable@vger.kernel.org,rppt@kernel.org,
+	nphamcs@gmail.com,mhocko@suse.com,liam@infradead.org,kernel-dev@igalia.com,
+	kasong@tencent.com,david@kernel.org,chrisl@kernel.org,baoquan.he@linux.dev,
+	baohua@kernel.org,alex@ghiti.fr,cascardo@igalia.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214200839.47372-1-baohua@kernel.org>
-References: <20261214200839.47372-1-baohua@kernel.org>
-Subject: + mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch added to mm-unstable branch
-Message-Id: <20261214205936.D0FAD1F00936@smtp.kernel.org>
+In-Reply-To: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
+References: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
+Subject: + mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs.patch added to mm-unstable branch
+Message-Id: <20261214210407.016451F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: fix a potential memory leak in reset_bloom_filter()
+     Subject: mm: swap: do not try to swapin large folios on non-THP_SWAP configs
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+     mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -82,106 +81,101 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/mglru: fix a potential memory leak in reset_bloom_filter()
-Date: Tue, 15 Dec 2026 04:08:39 +0800
+From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Subject: mm: swap: do not try to swapin large folios on non-THP_SWAP configs
+Date: Mon, 14 Dec 2026 17:15:30 -0300
 
-reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-to allocate it for the same lruvec.
+On a 32-bit non-PAE x86 system, CONFIG_THP_SWAP is disabled and
+SWAPFILE_CLUSTER is less than HPAGE_PMD_NR.  That means that attempting to
+swapin a huge page would try to allocate a swap cache folio larger than a
+cluster, which is not allowed.
 
-iterate_mm_list() picks the first walker of an iteration under
-mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-the lock.  lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-in between, which makes the next walker the first one too:
+That would trigger a WARNING like the one below and an unresolved fault
+that will loop until the process is killed.
 
-    walker 1                          walker 2
-    ========                          ========
-    iterate_mm_list()
-      spin_lock(&mm_list->lock)
-      first = true
-      spin_unlock(&mm_list->lock)
-      reset_bloom_filter()
-        filters[gen] == NULL
-                                      iterate_mm_list()
-                                        first = true
-                                        reset_bloom_filter()
-                                          filters[gen] == NULL
-                                          filters[gen] = bitmap_zalloc()
-        filters[gen] = bitmap_zalloc()
+[   51.828467] ------------[ cut here ]------------
+[   51.828467] !orders || (1UL << order) > SWAPFILE_CLUSTER
+[   51.828467] WARNING: mm/swap_state.c:551 at __swap_cache_alloc_folio+0x88/0x5c0, CPU#0: swap/49
+[   51.828467] CPU: 0 UID: 0 PID: 49 Comm: swap Not tainted 7.4.0-rc6 #239 PREEMPTLAZY
+[   51.828467] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[   51.828467] EIP: __swap_cache_alloc_folio+0x88/0x5c0
+[   51.828467] Code: e8 b8 ff ff ff ff 0f bd cf 0f 44 c8 85 ff 74 1a 83 f9 1f 8b 76 2c 0f 87 60 53 de ff b8 01 00 00 00 d3 e0 3d 00 01 00 00 76 50 <0f> 0b be 01 00 00 00 bf ff ff ff ff eb 18 2e 8d b4 26 00  0
+[   51.832762] EAX: 00000200 EBX: 00001200 ECX: 00000009 EDX: dfad4850
+[   51.832762] ESI: c2744000 EDI: 00000301 EBP: c254de30 ESP: c254ddf8
+[   51.832762] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010206
+[   51.832762] CR0: 80050033 CR2: b7200000 CR3: 02572000 CR4: 00000690
+[   51.832762] Call Trace:
+[   51.832762]  ? swap_cache_get_folio+0x35/0x1f0
+[   51.832762]  swapin_sync+0x5b/0xc0
+[   51.832762]  do_swap_page+0x223/0x12f0
+[   51.832762]  ? madvise_do_behavior+0x190/0x4f0
+[   51.832762]  ? folio_add_lru_vma+0x2d/0x70
+[   51.832762]  handle_mm_fault+0x790/0x16c0
+[   51.832762]  exc_page_fault+0x35d/0x7b0
+[   51.832762]  ? __do_fast_syscall_32+0xa8/0x3c0
+[   51.832762]  ? __common_interrupt+0x44/0xd0
+[   51.832762]  ? doublefault_shim+0x160/0x160
+[   51.832762]  handle_exception+0x12f/0x12f
+[   51.832762] EIP: 0x4f2278
+[   51.832762] Code: 72 a2 90 90 c9 c3 55 89 e5 56 53 83 ec 10 e8 7f fe ff ff 81 c3 93 2d 00 00 c7 45 f4 00 00 00 00 eb 5d 8b 55 f4 8b 45 08 01 d0 <0f> b6 00 0f be f0 83 7d 10 00 75 33 b9 00 10 00 00 8b 45  7
+[   51.836781] EAX: b7200000 EBX: 004f4ff4 ECX: 000004c2 EDX: 004c3000
+[   51.836781] ESI: 0000004c EDI: b7fa5b80 EBP: bff8d558 ESP: bff8d540
+[   51.836781] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00010286
+[   51.836781]  ? doublefault_shim+0x160/0x160
+[   51.836781] ---[ end trace 0000000000000000 ]---
+[   51.836781] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
+[   51.836781] Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
 
-Nothing points to walker 2's filter after that, so it is never freed.
+As large folio swapout on such systems will be split into 0-order folios,
+and those will rarely lead to aligned contiguous slots being used, such
+mTHP swapins will rarely happen.  That means that checks for such
+alignments will also waste CPU time, so just not try to attempt such large
+swapins in those systems.
 
-Fix the race by using cmpxchg() to install the newly allocated Bloom
-filter and bitmap_free() to free it if another walker has already
-installed one.
+Running thp_swap_allocater_test shows no such large swapins happen.  That
+is due to the splitting of folios leading to a reverse order swapout of
+the 0-order folios.  But even with that fixed, large order swapins rarely
+happen.
 
-[baohua@kernel.org: Changed the title and implemented Kairui's suggested fix using cmpxchg() and bitmap_free()]
-Link: https://patch.msgid.link/20261214200839.47372-1-baohua@kernel.org
-Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com
+Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io devices")
+Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Kairui Song <ryncsn@gmail.com>
+Suggested-by: Barry Song <baohua@kernel.org>
+Acked-by: Barry Song <baohua@kernel.org>
+Cc: Christopher Li <chrisl@kernel.org>
 Cc: Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Nhat Pham <nphamcs@gmail.com>
 Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Kalesh Singh <kaleshsingh@google.com>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Yu Zhao <yuzhao@google.com>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Usama Arif <usama.arif@linux.dev>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: <kernel-dev@igalia.com>
 Cc: <stable@vger.kernel.org>
 
- mm/vmscan.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ mm/memory.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/vmscan.c~mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter
-+++ a/mm/vmscan.c
-@@ -3170,7 +3170,7 @@ static void reset_bloom_filter(struct lr
- 	unsigned long *filter;
- 	int gen = filter_gen_from_seq(seq);
+--- a/mm/memory.c~mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs
++++ a/mm/memory.c
+@@ -4903,6 +4903,9 @@ static unsigned long thp_swapin_suitable
+ 	pte_t *pte;
+ 	int order;
  
--	filter = mm_state->filters[gen];
-+	filter = READ_ONCE(mm_state->filters[gen]);
- 	if (filter) {
- 		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
- 		return;
-@@ -3178,7 +3178,8 @@ static void reset_bloom_filter(struct lr
- 
- 	filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
- 			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
--	WRITE_ONCE(mm_state->filters[gen], filter);
-+	if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
-+		bitmap_free(filter);
- }
- 
- /******************************************************************************
++	if (!IS_ENABLED(CONFIG_THP_SWAP))
++		return 0;
++
+ 	/*
+ 	 * If uffd is active for the vma we need per-page fault fidelity to
+ 	 * maintain the uffd semantics.
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from cascardo@igalia.com are
 
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
-mm-make-mm_count-an-atomic_long_t.patch
-mm-mglru-reparent-without-aging-the-parent-memcg.patch
-mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+mm-swap-do-not-try-to-swapin-large-folios-on-non-thp_swap-configs.patch
 
