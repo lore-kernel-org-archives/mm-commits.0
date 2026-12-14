@@ -1,53 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797209216;
-	b=r+nE2tgfDhJ2JMGpPlsBIufYkLU+uFM0AG21rYEO91UrYCffC4yrdULopaJRMr+evge6
-	 ylIupu+Adp8GT4baXMNSA0DrEVtCoMFbVvpshcT9bpManFgaOoSbfY4QWTqzTsc7KT3aE
-	 usbL0ux+zi4s7ce9hb8WWh+wmSNk/4yaQsz9gTel2tVbB7Gco9B4dncc8wAh+ELcrBjsv
-	 OyDuWkDCy5DcWiIa/0Se3/CEi+odlFjCgipL/7FD/qu/XX7A4OaNoz6auMDK//283NktI
-	 BqUhdhxZhKPX8c81+UlaNVWmXRx39jSxOBLX5aXXV4dprkSZdBGB0/4CIpoKgBLKFYA==
+	t=1797210212;
+	b=CRO3Iui7svupj2H7ZWT5aisa7x63oQH9879gVxaJE9clCO+ne5OIUov/ASfdWIkO0M9i
+	 1Ng2gm3ci/G2Tx/V6oLLWMpEf5EHA7fkLM7g41McC8q52gy4OKsRyJkOTm8eWqoiW/Vfo
+	 8gTdkC83VLbkp1qJbCmNqSC86RGbQ9sjnLen6oaM5E732k9nGLj6mzhsvQoJttJL0rcFe
+	 rRZWO6sgpD/ypxJSUxurJBfMKHNovM1JMF7HDgmwNND7VPeCNVelncHIUSl0WS+t9bGuS
+	 HGnNV0wVGdl6ks8pSRMvj3hsuoGk95lVbETOuNY3sK0x28b56uZpqyM2UkKSRPjJpXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797209216;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=cDX2FvqTMvn8tHFGVoHbJcmQ3c+4z5nB7qopRw4o884=;
-	b=oQamNZkNrYUVI43sGd1TkpntD5KbJymr6qewV3YyDemYHI19c0/riD7msgUmJfd52gIn
-	 4KEUqHAGZhhf+8bKeOIikbOeougTsL/aXhJYvP0HF4ZsmJ2VkqkGpCy6xiZjlZNRyLL90
-	 hYLOZIImhqrlbKed7zh+Auv7Xa4wzpZ08Kziru6Fr2+VCaIPatCfTys0Tl8/GLiwfWzYE
-	 i0NE2nWyq7R2khHM0YiquenF/bfesGFua4Cl4/GePUlrj1/6GdyZVyOkfJblQ52KTZ1k/
-	 xlp3FbeG00nVszW/05Ggz9w7DwvQpw41IDgmcQrZb1tq/S9QDN3he53DU8Oc8WJsrPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797210212;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=5awu+2/B5GHaRuJFKiAhhqBZHOGpgLKywe9zvL5OFFk=;
+	b=PmdsOUipLIpT100xhFMtA+HEiAAY2aXZElaHjeW1SmIwuF/WTMC6uCK/OY5C4wTXl19S
+	 4qcUCQZMHDg/fUiPNGnfsvEVbtS0gX2oOSHw+UtZhJmRRX6geXFB4Js4Jzd9ZPKipgTLo
+	 rwt3l/LaTV/hDH9RvFUfwfGCq3ywJ75V1VXMMaTDZ8fOQp97Vj/uAEemDYumIwIMt/WvW
+	 MhJmjpTPGPaA8cZwlPyY7HNSEMxoPW5bwvEd0ZLOYr8QsuHeWDG6To4N29ocBDtH/XeUy
+	 5sLn8SvhVApRsbKGjhHpVcEQQhcQAOhEbMwAC946VZP1XXnxapekzW9oZsB++6VfKIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=m5PNKlsA;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fK5GGHtx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDAA2606A31D;
-	Mon, 14 Dec 2026 00:46:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F499606A31D
+	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 01:03:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=m5PNKlsA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 584951F01563;
-	Mon, 14 Dec 2026 00:46:55 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fK5GGHtx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74AC21F00936;
+	Mon, 14 Dec 2026 01:03:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797209215;
-	bh=cDX2FvqTMvn8tHFGVoHbJcmQ3c+4z5nB7qopRw4o884=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=m5PNKlsAjh5GGgoXO25fYeuuAvTfomhk5nrimr3bjwKK+ml4F0CiadJXZukJNR994
-	 oiwrp9Kjx/Q1vuyIwPJHpCUL0k0QJvz5OdqBd7HM1i1cSEdOln2QB2ga1uHeGN6g+V
-	 iEHWJIbzIGvY5N93v7ad56YusFEHNsO0yrK9oAi8=
-Date: Sun, 13 Dec 2026 16:46:54 -0800
-To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
-	qi.zheng@linux.dev,mhocko@kernel.org,kasong@tencent.com,
-	kaleshsingh@google.com,hannes@cmpxchg.org,david@kernel.org,
-	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	axelrasmussen@google.com,mason@kernel.org,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1797210211;
+	bh=5awu+2/B5GHaRuJFKiAhhqBZHOGpgLKywe9zvL5OFFk=;
+	h=Date:To:From:Subject;
+	b=fK5GGHtxD8RXz/DtU3/bhE4EeRI71z8D+TEfMCSyYINQ3GZPiKiKCTOXkWe5W8u8x
+	 wVlu/VYIY5nB0JphUmIeHiMBMaS3SSQWsCufQMzB4/KlSGXiXrMX86fyETS/7t1mPK
+	 CFrq+wSTNIrYmooyqHMcLfHULvnoUe1XOILIvBGQ=
+Date: Sun, 13 Dec 2026 17:03:31 -0800
+To: mm-commits@vger.kernel.org,songhh06101@gmail.com,manfred@colorfullife.com,
+	dave@stgolabs.net,z2ad0nam@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261212091933.58467-1-baohua@kernel.org>
-References: <20261212091933.58467-1-baohua@kernel.org>
-Subject: + mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch added to mm-unstable branch
-Message-Id: <20261214004655.584951F01563@smtp.kernel.org>
+Subject: + ipc-sem-recheck-access-of-sleeping-semops-after-ipc_set.patch added to mm-nonmm-unstable branch
+Message-Id: <20261214010331.74AC21F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,14 +52,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory leak
-has been added to the -mm mm-unstable branch.  Its filename is
-     mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
+     Subject: ipc/sem: recheck access of sleeping semops after IPC_SET
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     ipc-sem-recheck-access-of-sleeping-semops-after-ipc_set.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ipc-sem-recheck-access-of-sleeping-semops-after-ipc_set.patch
 
-This patch will later appear in the mm-unstable branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -82,99 +75,167 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory leak
-Date: Sat, 12 Dec 2026 17:19:33 +0800
+From: Sanghyun Park <z2ad0nam@gmail.com>
+Subject: ipc/sem: recheck access of sleeping semops after IPC_SET
+Date: Sun, 6 Dec 2026 21:14:03 +0900
 
-reset_bloom_filter() leaks a Bloom filter if two page table walkers race
-to allocate it for the same lruvec.
+semctl(IPC_SET) only updates the permissions of a semaphore set.  An
+operation that is already sleeping in semtimedop() stays queued, and
+update_queue() later performs it on behalf of its task without checking
+that task's access again.  A task whose alter access was revoked can
+therefore still change the semaphore values once someone else makes its
+operation possible.
 
-iterate_mm_list() picks the first walker of an iteration under
-mm_list->lock, but that walker calls reset_bloom_filter() after dropping
-the lock.  lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
-in between, which makes the next walker the first one too:
+For example, with a set created with mode 0666 and value 0, a task with
+another uid blocks in semop(-1); the owner then sets mode 0600 and does
+semop(+1).  A new semop() from the other uid now fails with EACCES, but
+the sleeping one is performed: it returns 0 and the value stays 0.
 
-    walker 1                          walker 2
-    ========                          ========
-    iterate_mm_list()
-      spin_lock(&mm_list->lock)
-      first = true
-      spin_unlock(&mm_list->lock)
-      reset_bloom_filter()
-        filters[gen] == NULL
-                                      iterate_mm_list()
-                                        first = true
-                                        reset_bloom_filter()
-                                          filters[gen] == NULL
-                                          filters[gen] = bitmap_zalloc()
-        filters[gen] = bitmap_zalloc()
+This is the semaphore counterpart of commit c24a7b1e6914 ("ipc/msg: keep
+expelled receivers from taking new messages").  Do what IPC_SET does for
+msgrcv() waiters: take every pending operation off the queues and wake its
+task with an internal status that makes semtimedop() start over from the
+permission check.  Tasks that still have access go back to sleep and
+behave as before; tasks that lost it get -EACCES.
 
-Nothing points to walker 2's filter after that, so it is never freed.
+semtimedop() checks access before taking the lock, so IPC_SET can also
+revoke it after that check and before the operation is queued, where
+sem_requeue_all() cannot see it.  Check again once the lock is held, as
+commit 3c19a3c827f1 ("ipc/msg: serialize receive permission checks with
+IPC_SET") does for msgrcv().
 
-The fix used here is to call reset_bloom_filter() before dropping
-mm_list->lock.
-
-[baohua@kernel.org: Clarify the patch title to highlight the memory leak]
-Link: https://patch.msgid.link/20261212091933.58467-1-baohua@kernel.org
-Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: Kalesh Singh <kaleshsingh@google.com>
-Cc: <stable@vger.kernel.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Hyunho Song <songhh06101@gmail.com>
+Cc: Manfred Spraul <manfred@colorfullife.com>
 
- mm/vmscan.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ ipc/sem.c |   62 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
 
---- a/mm/vmscan.c~mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak
-+++ a/mm/vmscan.c
-@@ -3418,11 +3418,11 @@ done:
- 	if (*iter || last)
- 		reset_mm_stats(walk, last);
+--- a/ipc/sem.c~ipc-sem-recheck-access-of-sleeping-semops-after-ipc_set
++++ a/ipc/sem.c
+@@ -823,6 +823,47 @@ static void unlink_queue(struct sem_arra
+ 		sma->complex_count--;
+ }
  
--	spin_unlock(&mm_list->lock);
--
- 	if (mm && first)
- 		reset_bloom_filter(mm_state, walk->seq + 1);
- 
-+	spin_unlock(&mm_list->lock);
++/*
++ * Status for a sleeping semtimedop() that must start over from the
++ * permission check. It is positive so that it cannot clash with an
++ * errno and is never returned to user space.
++ */
++#define SEM_QUEUE_RETRY		1
 +
- 	if (*iter)
- 		mmdrop(*iter);
++/*
++ * IPC_SET may have revoked the access of tasks sleeping in semtimedop().
++ * Take every pending operation off the queues and let its task retry from
++ * the permission check, so that an operation is not performed later on
++ * behalf of a task that may no longer alter or read the array. IPC_SET
++ * does the same for msgrcv() waiters.
++ */
++static void sem_requeue_all(struct sem_array *sma, struct wake_q_head *wake_q)
++{
++	struct sem_queue *q, *tq;
++	int i;
++
++	list_for_each_entry_safe(q, tq, &sma->pending_const, list) {
++		unlink_queue(sma, q);
++		wake_up_sem_queue_prepare(q, SEM_QUEUE_RETRY, wake_q);
++	}
++	list_for_each_entry_safe(q, tq, &sma->pending_alter, list) {
++		unlink_queue(sma, q);
++		wake_up_sem_queue_prepare(q, SEM_QUEUE_RETRY, wake_q);
++	}
++	for (i = 0; i < sma->sem_nsems; i++) {
++		struct sem *sem = &sma->sems[i];
++
++		list_for_each_entry_safe(q, tq, &sem->pending_const, list) {
++			unlink_queue(sma, q);
++			wake_up_sem_queue_prepare(q, SEM_QUEUE_RETRY, wake_q);
++		}
++		list_for_each_entry_safe(q, tq, &sem->pending_alter, list) {
++			unlink_queue(sma, q);
++			wake_up_sem_queue_prepare(q, SEM_QUEUE_RETRY, wake_q);
++		}
++	}
++}
++
+ /** check_restart(sma, q)
+  * @sma: semaphore array
+  * @q: the operation that just completed
+@@ -1622,6 +1663,7 @@ static int semctl_down(struct ipc_namesp
+ 	struct sem_array *sma;
+ 	int err;
+ 	struct kern_ipc_perm *ipcp;
++	DEFINE_WAKE_Q(wake_q);
+ 
+ 	down_write(&sem_ids(ns).rwsem);
+ 	rcu_read_lock();
+@@ -1651,6 +1693,7 @@ static int semctl_down(struct ipc_namesp
+ 		if (err)
+ 			goto out_unlock0;
+ 		sma->sem_ctime = ktime_get_real_seconds();
++		sem_requeue_all(sma, &wake_q);
+ 		break;
+ 	default:
+ 		err = -EINVAL;
+@@ -1663,6 +1706,7 @@ out_unlock1:
+ 	rcu_read_unlock();
+ out_up:
+ 	up_write(&sem_ids(ns).rwsem);
++	wake_up_q(&wake_q);
+ 	return err;
+ }
+ 
+@@ -2050,6 +2094,7 @@ long __do_semtimedop(int semid, struct s
+ 		}
+ 	}
+ 
++retry:
+ 	if (undos) {
+ 		/* On success, find_alloc_undo takes the rcu_read_lock */
+ 		un = find_alloc_undo(ns, semid);
+@@ -2109,6 +2154,16 @@ long __do_semtimedop(int semid, struct s
+ 	if (un && un->semid == -1)
+ 		goto out_unlock;
+ 
++	/*
++	 * IPC_SET may have revoked our access after the check above. It
++	 * holds the global lock, so checking again here serializes with it:
++	 * either we see the new permissions, or our operation is queued
++	 * before IPC_SET runs and sem_requeue_all() makes us retry.
++	 */
++	error = -EACCES;
++	if (ipcperms(ns, &sma->sem_perm, alter ? S_IWUGO : S_IRUGO))
++		goto out_unlock;
++
+ 	queue.sops = sops;
+ 	queue.nsops = nsops;
+ 	queue.undo = un;
+@@ -2201,6 +2256,8 @@ long __do_semtimedop(int semid, struct s
+ 			/* see SEM_BARRIER_2 for purpose/pairing */
+ 			smp_acquire__after_ctrl_dep();
+ 			rcu_read_unlock();
++			if (error == SEM_QUEUE_RETRY)
++				goto retry;
+ 			goto out;
+ 		}
+ 
+@@ -2218,6 +2275,11 @@ long __do_semtimedop(int semid, struct s
+ 		 * If queue.status != -EINTR we are woken up by another process.
+ 		 * Leave without unlink_queue(), but with sem_unlock().
+ 		 */
++		if (error == SEM_QUEUE_RETRY) {
++			sem_unlock(sma, locknum);
++			rcu_read_unlock();
++			goto retry;
++		}
+ 		if (error != -EINTR)
+ 			goto out_unlock;
  
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from z2ad0nam@gmail.com are
 
-mm-cachestat-count-each-page-only-once.patch
-mm-cachestat-restart-the-walk-after-each-entry.patch
-percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
-mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
-mm-mglru-count-all-generations-as-evictable.patch
-mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
-mm-mglru-report-root-reclaim-to-memorypressure_level.patch
-mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
-hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
-hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
-mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
-hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
-mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
-mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
-mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
-mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
-mm-make-mm_count-an-atomic_long_t.patch
-mm-mglru-reparent-without-aging-the-parent-memcg.patch
-mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
+ipc-sem-recheck-access-of-sleeping-semops-after-ipc_set.patch
 
