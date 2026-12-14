@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797249649;
-	b=DNjIqbugyYowSwyT6BYdcLZMiSVq4kcYIN6fwR/Xc8EXWMXWZRVzHR55mF0HtM//Wubu
-	 SqP2lFjgGMO6I3icFRKKwDiPtKYbDupyZQIaL14xxprz24K6e5GoTOQN0rsfcEq3+rNfM
-	 w8XWJs2mdDtnj6I+2+QIc4BPuz4eKDnG2Hl2PzLs6jyLnv8iQS+aTPhIvPXBxrDazB3xi
-	 zBxzm+393iltUxL3Aca0c9eNKAf/x5vVLWc9oEzidzsWMG2y6KSWA4T/HVIj3zAmJnZ8N
-	 WgIeG5bWeHueKA4wznsfJ381uktldEOGeAzp0XsABkwXw2rsTUdMJ2ghc77zletMNjw==
+	t=1797264495;
+	b=jfsE0R4+0eYIuMVu3b6W/LMpeekp+KNGQzLSsumL95T/LIFYaGu9sixkDIHerQ0TFBn0
+	 J2o/rS/hTUgQbdFGqEYDdThx07AkdvZdC0YKhitFZV5MwTvABvFWE0Z6YIExPYCcmn6FK
+	 CabX7sz78rhmaX0Zfv3gfBhyanIghx8EJ6FR8qHjpaHrcF6IYd3TJHHU/XqbwexBgIguP
+	 9f7r8935s+ING97uaej505YkpSBv6nUhx6NMkNX50oS5NKNk8Dxgr/AVug0I4OhDs2VRU
+	 SMMqygYD8pYXVS8DaOpSl4t7X4H/AnwChQIMbmQGHmI9rYdPonpsK0qFPIjeDuzyeUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797249649;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9AO+L/LM7vmNGosJa5dkwGZixF4yZtwZrIQV7dGCGrY=;
-	b=iY6kdgjeJMinfksuuOvzV1UlYEOI+kJL7Ba4URcgp7gPXo6AA6mN6XkduZ5ocIEjdxNZ
-	 JI6pnrtID+R+iF38tOXk2X4iUJKG7CHeBOVs15OuCCOe6PiCOOFzmNp06PJ4ulB6yu1mI
-	 pg0Xiuhe8BQGRInzMVFuCw/D0P31ERJXoTlmE534sLfdTboYzTUJ3MI8wctXK00FVJKqD
-	 fTo74mnWR84szvAa/aiKNeEUA5q63DLg0oqPmbmn/qfvxHTXgC3qOqIjq0BHkH9O86NIz
-	 gcanYCGj6UI9Wk0ke2OWGwa5TxqnmEL8IR5acWSeOZTyIb7l6sondxJ25zWGNHQ8DHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264495;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=A8EzsQUBD6c2ELD71FtVtwhyQEuohiLGiNScJ1PqDRc=;
+	b=NNTlU6bRtBQgsVQA+opNw5FKIDDA9eI2dkZa4xTr6IoSqb1gweNEZzQjPTPg+JPhxkrH
+	 yBS+Cs8j9mqxR0cM8LfEKQ+qY59IPyl/6aGwA9A2DC1tyLterCYrch7u0cEXZ3a5T+rt1
+	 GV44zXQmQxIoFYqsiBCXd0oMNjAdlsuzXhtHis+fIjlTZl+liAWEODZVwZFH5G5SC7TSc
+	 5lzLVoVEaih0GrlW8KSEbARP2llA2tA2ly3NihR7Opbj8ZtOda7eI2Ku7W4IXnK1dry7F
+	 1Bo8cIMUJ1Yk/RfdaCAzrNcgy1p7pa8XUCBWLapN+Re5NH1V3EWQgrUscUgK0A1Bgvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyLnGYmy;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TRbrySV+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B0C8606A31D;
-	Mon, 14 Dec 2026 12:00:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D56060A2604;
+	Mon, 14 Dec 2026 16:08:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OyLnGYmy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C191F00936;
-	Mon, 14 Dec 2026 12:00:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797249649;
-	bh=9AO+L/LM7vmNGosJa5dkwGZixF4yZtwZrIQV7dGCGrY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OyLnGYmyILzujeds03vBQDmF9des/Xz5BlwVVGNV0B5cxmly4lhElJYz9TKnV2hvQ
-	 4CTioyaneq9veWQSg/sD13fOX4T1ZmF5JPMxnmle9BMZY8gjNmZ0oigV40Z/CvMuLu
-	 EiGYYFTem8t6c8+t/Pb39E6CnajnAkHxifH3H+22rBuIWjl9jBsoWQc0FEV8djjrWK
-	 tohIFkYIFEzMDIF4idXAlscwge2PaSv+NWBrPWMUMz42zK8/nQIo4eAhfPLoSxGGd9
-	 uDUedRw5wcwCe6N2pvWspq53gMKUjSlnFBAb2cftp5ucmxHpK7TfXX8r9jEYkq2Vk8
-	 dIjsvrYPEdEGw==
-Date: Mon, 14 Dec 2026 12:00:45 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: kernel test robot <lkp@intel.com>, oe-kbuild-all@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Linux Memory Management List <linux-mm@kvack.org>, 
-	mm-commits@vger.kernel.org, "Liam R. Howlett (Google)" <liam@infradead.org>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Subject: Re: [akpm-mm:mm-unstable 20/170] include/linux/mm.h:1047:2: error:
- too few arguments provided to function-like macro invocation
-Message-ID: <ax_ZTYsurypxpHOv@gremlin>
-References: <20261213001713.BWsSofH1-lkp@intel.com>
- <20261212160002.4473643405b8b7618ddac49e@linux-foundation.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TRbrySV+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBB981F01567;
+	Mon, 14 Dec 2026 16:08:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797264495;
+	bh=A8EzsQUBD6c2ELD71FtVtwhyQEuohiLGiNScJ1PqDRc=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=TRbrySV+SB838Yj3mozrbeO/bbJVp75tveO7MVBex76wYNSPBNAyRTTPP6jd777U6
+	 /qgWVLlER5fJARcdame9Pj7qHI0W9MpUwd3LH938a1eIk1YiCQcOFRhO47QEtTCXuE
+	 u/oHcGzqXhP9xqxGRJGwuuQhG3+6vqRmi6DJX8Ws=
+Date: Mon, 14 Dec 2026 08:08:14 -0800
+To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
+	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
+	qi.zheng@linux.dev,mhocko@kernel.org,kasong@tencent.com,
+	kaleshsingh@google.com,hannes@cmpxchg.org,david@kernel.org,
+	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
+	axelrasmussen@google.com,mason@kernel.org,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261212091933.58467-1-baohua@kernel.org>
+References: <20261212091933.58467-1-baohua@kernel.org>
+Subject: [to-be-updated] mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch removed from -mm tree
+Message-Id: <20261214160814.DBB981F01567@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,103 +56,108 @@ List-Subscribe: <mailto:mm-commits+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212160002.4473643405b8b7618ddac49e@linux-foundation.org>
 
-On Sat, Dec 12, 2026 at 04:00:02PM -0800, Andrew Morton wrote:
-> On Sun, 13 Dec 2026 00:21:32 +0100 kernel test robot <lkp@intel.com> wrote:
->
-> > tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
-> > head:   9598e09f9bf4e5985ec8d079b505fb1de7b47ef0
-> > commit: 0337db80fce487a8bfc2bc5fec807995ba3efbda [20/170] mm/vma: fix mk_vma_flags() failing to constant-fold
-> > config: mips-randconfig-r2309-20261212 (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/config)
-> > compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-> > sparse: v0.6.5-rc1-360-g56b9aef7
-> > reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261213/20261213001713.BWsSofH1-lkp@intel.com/reproduce)
-> >
-> > If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> > the same patch/commit), kindly add following tags
-> > | Reported-by: kernel test robot <lkp@intel.com>
-> > | Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
-> >
-> > All errors (new ones prefixed by >>):
-> >
-> >    In file included from arch/mips/txx9/generic/setup.c:39:
-> >    In file included from arch/mips/include/asm/txx9/pci.h:9:
-> >    In file included from include/linux/pci.h:2308:
-> >    In file included from arch/mips/include/asm/pci.h:9:
-> > >> include/linux/mm.h:1047:2: error: too few arguments provided to function-like macro invocation
-> >     1047 |         unrolled_full
-> >          |         ^
->
-> bah, mips already had an unroll[_full].
 
-Ugh, damn!
+The quilt patch titled
+     Subject: mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory leak
+has been removed from the -mm tree.  Its filename was
+     mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
 
->
-> I'll slip this in immediately ahead of Lorenzo's collision-causing
-> 2-patch series "mm/vma: ensure VMA flag operations are
-> constant-folded".
->
->
-> From: Andrew Morton <akpm@linux-foundation.org>
-> Subject: mips: rename unroll() to avoid a Clang loop pragma collision
-> Date: Sat, 12 Dec 2026 15:52:40 -0800
->
-> The mm/vma constant-folding change uses unrolled_full in
-> include/linux/mm.h.  With Clang this expands to a pragma containing "clang
-> loop unroll(full)".  When a MIPS translation unit has included
-> asm/unroll.h, Clang interprets unroll(full) as an invocation of the MIPS
-> unroll(times, fn, ...) macro and rejects it for having too few arguments.
->
-> Give the MIPS cache-operation helper a MIPS-specific name.  It has only
-> one caller, in r4kcache.h.  This leaves the loop pragma in place and does
-> not change the generated cache-operation sequence.
->
-> Fixes: 0337db80fce4 ("mm/vma: fix mk_vma_flags() failing to constant-fold")
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+This patch was dropped because an updated version will be issued
 
-Thanks, LGTM so:
+------------------------------------------------------
+From: Chris Mason <mason@kernel.org>
+Subject: mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory leak
+Date: Sat, 12 Dec 2026 17:19:33 +0800
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+reset_bloom_filter() leaks a Bloom filter if two page table walkers race
+to allocate it for the same lruvec.
 
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/20261213001713.BWsSofH1-lkp@intel.com/
-> Cc: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Cc: Liam R. Howlett (Google) <liam@infradead.org>
-> Cc: Suren Baghdasaryan <surenb@google.com>
-> Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
->
->  arch/mips/include/asm/r4kcache.h |    2 +-
->  arch/mips/include/asm/unroll.h   |    2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
->
-> --- a/arch/mips/include/asm/r4kcache.h~mips-rename-unroll-to-avoid-clang-pragma-collision
-> +++ a/arch/mips/include/asm/r4kcache.h
-> @@ -194,7 +194,7 @@ static inline void invalidate_tcache_pag
->
->  #define cache_unroll(times, insn, op, addr, lsize) do {			\
->  	int i = 0;							\
-> -	unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
-> +	mips_unroll(times, _cache_op, insn, op, (addr) + (i++ * (lsize)));	\
->  } while (0)
->
->  /* build blast_xxx, blast_xxx_page, blast_xxx_page_indexed */
-> --- a/arch/mips/include/asm/unroll.h~mips-rename-unroll-to-avoid-clang-pragma-collision
-> +++ a/arch/mips/include/asm/unroll.h
-> @@ -13,7 +13,7 @@
->   * compiling our string functions. -funroll-all-loops leads to massive code
->   * bloat, even if only applied to the string functions.
->   */
-> -#define unroll(times, fn, ...) do {				\
-> +#define mips_unroll(times, fn, ...) do {			\
->  	extern void bad_unroll(void)				\
->  		__compiletime_error("Unsupported unroll");	\
->  								\
-> _
->
+iterate_mm_list() picks the first walker of an iteration under
+mm_list->lock, but that walker calls reset_bloom_filter() after dropping
+the lock.  lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
+in between, which makes the next walker the first one too:
 
---
-Cheers, Lorenzo
+    walker 1                          walker 2
+    ========                          ========
+    iterate_mm_list()
+      spin_lock(&mm_list->lock)
+      first = true
+      spin_unlock(&mm_list->lock)
+      reset_bloom_filter()
+        filters[gen] == NULL
+                                      iterate_mm_list()
+                                        first = true
+                                        reset_bloom_filter()
+                                          filters[gen] == NULL
+                                          filters[gen] = bitmap_zalloc()
+        filters[gen] = bitmap_zalloc()
+
+Nothing points to walker 2's filter after that, so it is never freed.
+
+The fix used here is to call reset_bloom_filter() before dropping
+mm_list->lock.
+
+[baohua@kernel.org: Clarify the patch title to highlight the memory leak]
+Link: https://patch.msgid.link/20261212091933.58467-1-baohua@kernel.org
+Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Yu Zhao <yuzhao@google.com>
+Cc: Kalesh Singh <kaleshsingh@google.com>
+Cc: <stable@vger.kernel.org>
+
+ mm/vmscan.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+--- a/mm/vmscan.c~mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak
++++ a/mm/vmscan.c
+@@ -3418,11 +3418,11 @@ done:
+ 	if (*iter || last)
+ 		reset_mm_stats(walk, last);
+ 
+-	spin_unlock(&mm_list->lock);
+-
+ 	if (mm && first)
+ 		reset_bloom_filter(mm_state, walk->seq + 1);
+ 
++	spin_unlock(&mm_list->lock);
++
+ 	if (*iter)
+ 		mmdrop(*iter);
+ 
+_
+
+Patches currently in -mm which might be from mason@kernel.org are
+
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+mm-make-mm_count-an-atomic_long_t.patch
+mm-mglru-reparent-without-aging-the-parent-memcg.patch
+
