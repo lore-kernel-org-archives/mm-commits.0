@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237721;
-	b=MQ60FQklqaya3uxBOpdvptNNfgldq1xKtXeLgNITvKkTo65tx+mL8nUzCnQk16aMvlMr
-	 Ru3tQ9mcSmzuqW0sD9T/RHYG0GPmIZOO0CZclqDHCmz+FWXCgzWeUsteQrTVMZxECha/M
-	 g/jZExJodYBdXR9M1bZUfjk7T8WR8FiTD0cGIzOyQcJ4xY+smr4j99AAkaRetFk8w3tZL
-	 SEqIk1+yaQXu1CfoD5CShhl0xSfn2kFpAbRsoSoVVvY14n+/tZuFeVLl3GN7PZyPZXh2r
-	 H9NygBq0wgTZHqtbOQFfeWWD5abHtpiM+y1ZeiMVO3RQAq0lQi8fkrpSWeB0TgsZvHQ==
+	t=1797237728;
+	b=h/Vj+NPG+SMocnXGj1VFRWFFrGyTFOdzV09pyDTjrkFh9UaxT5PbwW4med2sfs6l34Ti
+	 20EBWoH9RvIlmCBlsncJV8SoTYsr8+2zI5t21L+y+pVYn/45g7wAZ5kQN5lJesb0dG3Xp
+	 k8N8b8DTZdbmfWIQTtUUJAYnmq90wNzsNCzylb+2SMl4UYUqfxCL0d25L9WUPic7yq7cF
+	 wp2Otb+OXXB8JelOAiQP8RzZYV8UHo7qikncWf48NiYUMYTdf4VH3y9qfoqZoMkyTupPo
+	 Rl4FXdFJ+DVwmngkK6EYzpwAxwIVkGcklxOMGHOKknenkjPIa3ZXglqFQKA1tMIs+5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237728;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=wgSu4lKHzwfXxOqHoTw1Et8jROmc5MRQhnHKeMLnI8g=;
-	b=LVkxCimsJV9UOHtfw5pVVcQDexl2EZ48o5b6b15027rqDG9m5LYj2b6ncYT5o8JB9ndb
-	 HQXenB6nFL0ZaEBuaEXDzM+BoFJ6LHK9PdhNB7FMcUQtx0s+aRZYobDI+7RsTvVMV93AM
-	 715i8OhA02ibdi/UyRaIXXF3qc1ngptjwsTT/x3dgi0aZ6d7swLaovJGDpVeU98F3N42u
-	 f8Gx/KwKxe2Yrai/8tMIMUGt51MxpFTK3RV+sAqOevfGu5i5QnKpHVStQgzLuIQS7lfOX
-	 UYe0SBMHipAvrErQoBnhs3GJCTttVK+x4AWRy2oynkPgtDDS8PswogeBrQtoRaUT1lQ==
+	bh=68s0qnJalBle4aqrwNpOFMEjm6vmuSp6acoXY0AbN+M=;
+	b=hGHCbiTXOIyxLlcnmtBT4bKeldphxHEFL4OfUJ6iQFoZ8aM1ndeVsbMprNaDgt6iVkuE
+	 pYvhDMza9x3kGwqm8I2ymq6cXuKHRU07myFrydUFWHzBpGfKu6D57PspmKfORFedX/6Am
+	 czrfFSEjciU7UhWixXSqgczMmfV+KH6d3IsfkNgMG1pVg9p+4e2sSf3AbjfNKh2+ZLmJy
+	 k9ZFtvpszqCEGqyFFjrUXCtQqHRtGQ5ZILdZpCjJTCORhjLIrlOhreULBQ/mOkxiqOAG2
+	 dtNADRxxHG4Z2BZOPaV0sqkVpcWYgAkyWQIBs0uIEDFEhR14PHSgqQfd74F3SmVRsKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nX09FbtB;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=c9R4YKW0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EDE606A331
-	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 08:42:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F72606A31D
+	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 08:42:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nX09FbtB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F2EC1F00936;
-	Mon, 14 Dec 2026 08:42:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=c9R4YKW0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72B861F00936;
+	Mon, 14 Dec 2026 08:42:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797237721;
-	bh=wgSu4lKHzwfXxOqHoTw1Et8jROmc5MRQhnHKeMLnI8g=;
+	d=linux-foundation.org; s=korg; t=1797237728;
+	bh=68s0qnJalBle4aqrwNpOFMEjm6vmuSp6acoXY0AbN+M=;
 	h=Date:To:From:Subject;
-	b=nX09FbtBP3Oa0Iu7HdGyRWeqOsZ8/m4p2PcYBvOLvjpbK7OEnzWlZeL0GCMEFZ7fK
-	 I7dedj0CBzzMYefwBB6vy7JeY5Sto5J2yOh04bxdZyIoMVBEpXFRyVDFcb8CMIeu4x
-	 U9NkQpJxdDnTD1yQrnkm3YIbHIarmxa91HBlMZaI=
-Date: Mon, 14 Dec 2026 00:42:00 -0800
+	b=c9R4YKW0jc0HFffp+8IURSP83+peHGjENoNJj/Fb3VmxUp1DxEO9x78JFClIC7aTF
+	 WRS2+wyMHBJNJtNKvEdPRYBCYe/2d2OT6iy4pYFw/fzhW5a1QNr3sz+D7AzyqTzYin
+	 NfoFNXnuq+5r2yEcVFOrHJkMKG1duvHtHySobym8=
+Date: Mon, 14 Dec 2026 00:42:08 -0800
 To: mm-commits@vger.kernel.org,shuah@kernel.org,rppt@kernel.org,
 	peterx@redhat.com,panteleev_p@mcst.ru,ljs@kernel.org,kas@kernel.org,
 	david@kernel.org,azpijr@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: + userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch added to mm-new branch
-Message-Id: <20261214084201.2F2EC1F00936@smtp.kernel.org>
+Subject: + userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch added to mm-new branch
+Message-Id: <20261214084208.72B861F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,12 +53,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: userfaultfd: fix lost wakeup after UFFDIO_WRITEPROTECT unprotect
+     Subject: userfaultfd: don't wait on a missing entry for a write-protect fault
 has been added to the -mm mm-new branch.  Its filename is
-     userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
+     userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -88,154 +88,149 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: userfaultfd: fix lost wakeup after UFFDIO_WRITEPROTECT unprotect
-Date: Fri, 11 Dec 2026 14:45:00 -0800
-
-Patch series "mm/userfaultfd: various fixes".
-
-A fix for a race which Pavel reported plus fixes for three issues I
-encountered while working on that.
-
-Two of the races were demonstrated on regular mainline code; the third
-race is so tight I could only demonstrate it by adding a race-widening
-delay.
-
-Fixes 1-3 are minor and aren't securiy-affecting.  Patch #5 is probably
-less minor - we aren't doing what the manpage says we do.
-
-1: Fix race in the WP fault re-check against UFFDIO_WRITEPROTECT unprotect
-2: Don't sleep on a WP fault whose page was zapped and then unprotected
-3: The same as 2: for RWP faults
-4: Add a selftest for 5:
-5: Let UFFDIO_ZEROPAGE fill a uffd-wp marker rather than fail with -EEXIST
-
-
-This patch (of 5):
+Subject: userfaultfd: don't wait on a missing entry for a write-protect fault
+Date: Fri, 11 Dec 2026 19:20:00 -0800
 
 A thread which takes a userfaultfd write-protect fault can be left asleep
-after UFFDIO_WRITEPROTECT has unprotected the page.  It sleeps until a
-signal arrives or that address is unprotected or UFFDIO_WAKEd again.  A
-monitor which only protects and unprotects, and never reads fault
-messages, never wakes it.
+if the page is unmapped and then unprotected before the thread has put
+itself on the wait queue:
 
-	fault				UFFDIO_WRITEPROTECT, unprotect
-	do_wp_page()
-	  sees the uffd bit
-	  drops the page table lock
-					change_protection()
-					  clears the uffd bit
-					  leaves the write bit clear
-					wake_userfault()
-					  nobody is queued
-	handle_userfault()
-	  queues on fault_pending_wqh
-	  userfaultfd_must_wait()
-	    !pte_write(), so wait
+  CPU0 (write fault)                   CPU1 (monitor)
 
-Unprotect leaves the write bit clear when a write must still fault: a
-page which has to be copied, a clean PTE in a shared mapping, and any
-hugetlb page.  Before v6.3 unprotect never set the write bit in a private
-mapping, so there every anonymous page is affected.
+  do_wp_page()
+    userfaultfd_pte_wp() is true
+    pte_unmap_unlock()
+                                       madvise(MADV_DONTNEED)
+                                         zap_pte_range()
+                                           the PTE is now none
+                                       userfaultfd_writeprotect()
+                                         mwriteprotect_range()
+                                           nothing to unprotect
+                                         wake_userfault()
+                                           CPU0 is not queued yet
+    handle_userfault(vmf, VM_UFFD_WP)
+      __add_wait_queue()
+      userfaultfd_must_wait()
+        pte_none(ptent): return true
+      schedule()
 
-userfaultfd_must_wait() and userfaultfd_huge_must_wait() re-check the
-page table after queueing, but they test the write bit.  Test the uffd
-bit instead, as do_wp_page(), wp_huge_pmd() and hugetlb_fault() do before
-calling handle_userfault().
+userfaultfd_must_wait() is there to catch a wakeup which came before
+__add_wait_queue(), but for pte_none() it returns true whatever the fault
+was.  That is right for VM_UFFD_MISSING and VM_UFFD_MINOR faults, which
+wait for userspace to fill in the PTE.  It is wrong for VM_UFFD_WP: a none
+PTE is not write-protected and the wakeup has been and gone.  CPU0 sleeps
+until it gets a signal or the monitor wakes that address again, which a
+monitor that never reads fault messages won't do.
+
+Return false there for VM_UFFD_WP, so that the fault is retried on the
+missing entry.  Do the same for pmd_none() and for huge_pte_none() in
+userfaultfd_huge_must_wait(), which wp_huge_pmd() and hugetlb_fault()
+reach the same way.  A write-protected unpopulated PTE holds a marker,
+and pte_is_uffd_marker() still waits for that.
+
+A none PTE can also be seen briefly while change_protection() updates it.
+The fault is then retried and sees the updated PTE.
+
+CPU1 has to do all this between CPU0's pte_unmap_unlock() and
+userfaultfd_must_wait(), so it is rare.  It was found by reading the
+code and has only been reproduced with a delay added there.
 
 Fixes: 63b2d4174c4a ("userfaultfd: wp: add the writeprotect API to userfaultfd ioctl")
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Pavel V. Panteleev <panteleev_p@mcst.ru>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Cc: Peter Xu <peterx@redhat.com>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Pavel V. Panteleev <panteleev_p@mcst.ru>
 Cc: Shuah Khan <shuah@kernel.org>
 ---
-Testing (x86_64 KVM guest, 7.4-rc6 based mm tree, with and without
-this patch):
+Testing:
 
-To hit the window reliably, a test-only 2 second delay was added between
-dropping the fault locks and calling handle_userfault() in do_wp_page(),
-wp_huge_pmd() and hugetlb_fault().  The test registers a region with
-UFFDIO_REGISTER_MODE_WP, write-protects it and forks so the page is shared
-copy-on-write.  One thread writes the page.  Another thread unprotects it
-800ms later with UFFDIO_WRITEPROTECT (wake enabled) and never reads fault
-messages.
+To hit the window reliably, a test-only 2 second delay was added
+between dropping the fault locks and calling handle_userfault() in
+do_wp_page(), wp_huge_pmd() and hugetlb_fault().  One thread writes a
+populated, write-protected page.  During the delay another thread does
+MADV_DONTNEED on it and then unprotects it with UFFDIO_WRITEPROTECT.
+Nothing reads fault messages.
 
-                        without patch   with patch
-  anon pte, do_wp_page  3/3 hung        3/3 completed
-  THP pmd, wp_huge_pmd  3/3 hung        3/3 completed
-  hugetlb               3/3 hung        3/3 completed
+                              without patch   with patch
+  anon pte, do_wp_page        3/3 hung        3/3 completed
+  THP pmd, wp_huge_pmd        3/3 hung        3/3 completed
+  hugetlb                     3/3 hung        3/3 completed
+  shmem pte, do_wp_page       3/3 hung        3/3 completed
+  THP split in the window     3/3 hung        3/3 completed
 
-With the patch the write completes right after the delay and the written
-value is seen.  The THP stayed a single huge pmd on every run.
+With the patch the write completes right after the delay and the
+written value is seen.  UFFDIO_WRITEPROTECT_MODE_DONTWAKE, or migrating
+the page with move_pages() first, changes nothing.  Without the delay
+no hang was seen in 4.6 million writes, with or without the patch.
 
-Without the delay, 48 threads racing copy-on-write writes against
-unprotect on an otherwise idle 64 CPU guest lost the wakeup 57 times in
-2.29 million writes without the patch (about 1 in 40,000), and never in
-2.68 million writes with it.
+Faults which should still wait do so with the patch, and their messages
+are delivered:
 
-uffd-unit-tests (122/122) and uffd-stress on anon, shmem and hugetlb
-pass with and without the patch, with KASAN and lockdep enabled and no
-reports.
+- region also registered MISSING or MINOR: the retried fault blocks as
+  a missing or minor fault (pte, pmd, shmem, hugetlb)
+- MADV_DONTNEED with no unprotect on shmem and hugetlb, where the
+  re-check finds a write-protect marker
+- UFFDIO_REGISTER_MODE_RWP read and write faults, with MADV_DONTNEED
+  before the access or while blocked: same with and without the patch
 
-A write-protect fault loop which takes the re-check on every fault
-showed no performance difference: medians of five 20 second runs were
-83480 faults/sec without the patch and 83476 with it.
+A monitor which does read messages no longer gets a write-protect
+message for the missing entry.
 
- mm/userfaultfd.c |   10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+A write-protect fault loop which takes the re-check on every fault showed
+no performance difference (medians of six 20 second runs: 84895 faults/sec
+without the patch, 83629 with it).
 
---- a/mm/userfaultfd.c~userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect
+ mm/userfaultfd.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+--- a/mm/userfaultfd.c~userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault
 +++ a/mm/userfaultfd.c
-@@ -2646,7 +2646,7 @@ static inline bool userfaultfd_huge_must
- 	/*
- 	 * Concurrent migration may have replaced the present PTE with a
- 	 * non-marker swap entry between fault delivery and this lockless
--	 * re-check. huge_pte_write() on a swap entry decodes random offset
-+	 * re-check. huge_pte_uffd() on a swap entry decodes random offset
- 	 * bits, so gate it on pte_present(). The migration completion path
- 	 * will re-deliver the fault if it still needs userspace.
- 	 */
-@@ -2656,7 +2656,7 @@ static inline bool userfaultfd_huge_must
- 	 * If VMA has UFFD WP faults enabled and WP fault, wait for userspace to
- 	 * resolve the fault.
- 	 */
--	if (!huge_pte_write(pte) && (reason & VM_UFFD_WP))
-+	if (huge_pte_uffd(pte) && (reason & VM_UFFD_WP))
- 		return true;
- 	/*
- 	 * PTE is still RW-protected (protnone with uffd bit), wait for
-@@ -2725,7 +2725,7 @@ again:
- 		return false;
+@@ -2639,7 +2639,7 @@ static inline bool userfaultfd_huge_must
  
- 	if (pmd_trans_huge(_pmd)) {
--		if (!pmd_write(_pmd) && (reason & VM_UFFD_WP))
-+		if (pmd_uffd(_pmd) && (reason & VM_UFFD_WP))
- 			return true;
- 		if (pmd_protnone(_pmd) && pmd_uffd(_pmd) &&
- 		    (reason & VM_UFFD_RWP))
-@@ -2753,7 +2753,7 @@ again:
+ 	/* Entry is still missing, wait for userspace to resolve the fault. */
+ 	if (huge_pte_none(pte))
+-		return true;
++		return !(reason & VM_UFFD_WP);
+ 	/* UFFD PTE markers require userspace to resolve the fault. */
+ 	if (pte_is_uffd_marker(pte))
+ 		return true;
+@@ -2684,6 +2684,11 @@ static inline bool userfaultfd_huge_must
+  * userfault that has already been resolved, if userfaultfd_read_iter and
+  * UFFDIO_COPY|ZEROPAGE are being run simultaneously on two different
+  * threads.
++ *
++ * A pte_none() entry means wait, except for a write-protect fault: a pte_none()
++ * entry is not write-protected, so there is nothing for userspace to resolve,
++ * and the UFFDIO_WRITEPROTECT unprotect which cleared it may already have
++ * been and gone without waking us.  Return false and the fault is retried.
+  */
+ static inline bool userfaultfd_must_wait(struct userfaultfd_ctx *ctx,
+ 					 struct vm_fault *vmf,
+@@ -2714,7 +2719,7 @@ static inline bool userfaultfd_must_wait
+ again:
+ 	_pmd = pmdp_get_lockless(pmd);
+ 	if (pmd_none(_pmd))
+-		return true;
++		return !(reason & VM_UFFD_WP);
+ 
  	/*
- 	 * Concurrent swap-out / migration may have replaced the present PTE
- 	 * with a non-marker swap entry between fault delivery and this
--	 * lockless re-check. pte_write() on a swap entry decodes random
-+	 * lockless re-check. pte_uffd() on a swap entry decodes random
- 	 * offset bits, so gate it on pte_present(). The page-in path will
- 	 * re-deliver the fault if it still needs userspace.
- 	 */
-@@ -2765,7 +2765,7 @@ again:
- 	 * If VMA has UFFD WP faults enabled and WP fault, wait for userspace to
- 	 * resolve the fault.
- 	 */
--	if (!pte_write(ptent) && (reason & VM_UFFD_WP))
-+	if (pte_uffd(ptent) && (reason & VM_UFFD_WP))
+ 	 * A race could arise which would result in a softleaf entry such as
+@@ -2745,8 +2750,10 @@ again:
+ 
+ 	ret = true;
+ 	/* Entry is still missing, wait for userspace to resolve the fault. */
+-	if (pte_none(ptent))
++	if (pte_none(ptent)) {
++		ret = !(reason & VM_UFFD_WP);
  		goto out;
- 	/*
- 	 * PTE is still RW-protected (protnone with uffd bit), wait for
++	}
+ 	/* UFFD PTE markers require userspace to resolve the fault. */
+ 	if (pte_is_uffd_marker(ptent))
+ 		goto out;
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
