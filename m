@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292509;
-	b=pfpyRzXv2wjvmrGyBs7SJqVd1tbhZF9ohq6MlYwgoNL0oxYfZT4tFwrAWr6FNJNXb5yd
-	 fbdN9+iSWvBDb4BQuY79exNfBjW1mQPyLwGg2D71HVti1xMjVaXxQUTVUEvI+Ue4E5JXE
-	 Q+eqC7iz8xW1LkRSJPzDcC5bZY1S22w1MHVXYd7His+Yqw6Nwmay9vIvVEgBuChZLsDaZ
-	 gMTJva3kpHsYPVLOfDMxWkBlXtAhneJfYocqpvk2glzVMJlhJRFZ/k6z9xApgmiRaFAMA
-	 lLGFPBmW1z5MgcZ3P5UC3vnP2thhrD5IIV4ag9C0zkMR+lsjn+toCWbq6ClMhheEGmA==
+	t=1797292643;
+	b=hxEAMuNCKFPrYN77bLgQrMYKGQ+vqOuMbnLNPvYyLmHCW7KNig9jLQqvDoiekrp+cRyD
+	 a7XSs7/3Eu9QujUzJIsVJVZ+oJ48V9ytQNcpRjQWoCgC/5l4NlA3HJNZE1nsViotP4/QB
+	 xQvSoVSGt043TmcbY09AiD/xNjwNn0qffRJ66Ju7fLWfv+JH3vcEhoGxi1NaaE7nsNOG6
+	 snUpPk1EDSiU2WPE/YsTT+Tm1/rdqmhePLx4J+bnv+Wwzxh8JKzoBWKqFuW2G8vKv8gSE
+	 06IN1MWBmHoUafvf+SzhnYGHiQ6zQNFu6f+Up2Zw08fxAcCoK3yVGiWE68kQ/pyuiiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292643;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Z7kEiVOpDPdytR7TnhhjPq6kouSrRFBgqa0cSJIuePs=;
-	b=x6+4tC4cwwFeze5oIO2h7okvhSpG3xXimKy3ROwYQ3YYtZ4MnT4Cp62/2uJ0ja59WiP1
-	 jtdeeXECZzLfBLUFKgkWo/ufECEV5mnKajG93EsmJex+V05UuyNHIXTwXuOJJ6wKLh6wZ
-	 sKz2keOgZMix8riCVJiX/SAQtRBfbjJWaSlpCz+Wfow0qlgqdn66m5h6tmJT2tKz8fdfO
-	 b/1YKGHNdG4YCkYr5KwiafxuYK+YY5yJqJfLAdUa2P4gp8tMZDQBvFUbgHe6dtFZ3PrpU
-	 LFOiCCEv4UxgLFQSyLeh9t5meCJ8phFBjvQjHm/Am45b9oo4PTeW5+gi/c44e+NgPlw==
+	bh=c90vbDUEEs8sN7FXHuucn5mOfgwTbU90H5fuXszLmoc=;
+	b=SZDzBnERKH9XF8JW8PfhioE1918iGf96Q2ELfnavdzTrSj11JkWIKz3aVNERDVVDduq5
+	 0B2EkCwtQhKiN11mvwos9vjndIJ2lsmQ2R16PzD2tlsmnn10CoJuoEsgS1yZEIu30vRxb
+	 l3d82ySMLcbvafZJ+KioD3TpjnbKA9JSfpW62uy99x289XGSW9avvHD3Q8vMLbGX0Uixh
+	 4oDVUQ0D4e2mcMLIT3Ti5sYQCPTx6VxQoaqzrxCMUNs+zPSdF542TWa2b1tu7LAW5ETDZ
+	 CKnUJbgKBFNNJDlmyFV3/zdbawPuySH5TuLZr7W5WMiJ9HLUzIKBJw9QC4PE1dZ/frA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=do4fXdb9;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Md6d3kCt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D73606A31D
-	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 23:55:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE155606A338
+	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 23:57:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=do4fXdb9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C281F00936;
-	Mon, 14 Dec 2026 23:55:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Md6d3kCt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 568C61F01564;
+	Mon, 14 Dec 2026 23:57:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797292508;
-	bh=Z7kEiVOpDPdytR7TnhhjPq6kouSrRFBgqa0cSJIuePs=;
+	d=linux-foundation.org; s=korg; t=1797292643;
+	bh=c90vbDUEEs8sN7FXHuucn5mOfgwTbU90H5fuXszLmoc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=do4fXdb9LOf4Q5m+92NLDYcCGJBPjPDPa4ri7mFolN5WkxAJ833NVnt65XfOflXId
-	 o2TazOSSuzQeBu+R+maywcLnmPEtgGlFy0T12JVZe8AOGZdytzGU21tUmpDyaFIpp2
-	 vTydx0yDIqRx/SFe0uWfnIVNf1aMD2nv9HtA08vY=
-Date: Mon, 14 Dec 2026 15:55:08 -0800
-To: mm-commits@vger.kernel.org,zhuhu@kylinos.cn,tj@kernel.org,
-	shakeel.butt@linux.dev,roman@kernel.org,roman.gushchin@linux.dev,
-	muchun.song@linux.dev,mkoutny@suse.com,mhocko@suse.com,mhocko@kernel.org,
-	hui.zhu@linux.dev,harry@kernel.org,hannes@cmpxchg.org,chris@chrisdown.name,
-	akpm@linux-foundation.org
+	b=Md6d3kCtgtVrDThqEvSpk6wpHBDRC89JHANVJprRtaWqIWXLvpJIS4oXCCIIJ15M6
+	 1jaH5meIRY0HtcY/n2TYAr0I582O+0vQ6lGWShrYwkrBycrS+UbN+avtpZ8Le1mU4E
+	 UE9R6hqKUgB7oYd/JTbB3OqUmk7w2Zw3a15304V8=
+Date: Mon, 14 Dec 2026 15:57:22 -0800
+To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
+	weixugc@google.com,surenb@google.com,shakeel.butt@linux.dev,ryncsn@gmail.com,
+	quic_charante@quicinc.com,qi.zheng@linux.dev,mhocko@kernel.org,
+	ljs@kernel.org,lianux.mm@gmail.com,kasong@tencent.com,kaleshsingh@google.com,
+	hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
+	chenridong@xiaomi.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
-References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
-Subject: + memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race.patch added to mm-unstable branch
-Message-Id: <20261214235508.A4C281F00936@smtp.kernel.org>
+In-Reply-To: <20261211073611.3162162-1-ridong.chen@linux.dev>
+References: <20261211073611.3162162-1-ridong.chen@linux.dev>
+Subject: + mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch added to mm-unstable branch
+Message-Id: <20261214235723.568C61F01564@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,12 +60,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: memcg: mark the CSS_DYING read in memcg_is_dying() as a data race
+     Subject: mm/mglru: account refaults regardless of the evicting memcg
 has been added to the -mm mm-unstable branch.  Its filename is
-     memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race.patch
+     mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -81,70 +83,99 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Chris Down <chris@chrisdown.name>
-Subject: memcg: mark the CSS_DYING read in memcg_is_dying() as a data race
-Date: Sun, 13 Dec 2026 20:26:52 +0100
+From: Ridong Chen <chenridong@xiaomi.com>
+Subject: mm/mglru: account refaults regardless of the evicting memcg
+Date: Fri, 11 Dec 2026 15:36:11 +0800
 
-While working on another patch series I found that freeing memory
-charged to a memcg while it goes offline can
+lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec decoded
+from the shadow entry matches the lruvec of the refaulting folio.  When a
+folio is evicted from one memcg and faulted back in from another, the
+refault is dropped from the statistics entirely.  This happens whenever
+file pages are shared between memcgs, and also when the evicting memcg has
+been removed in the meantime: its private ID is gone, so the shadow
+resolves to the root lruvec.
 
-    BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
+The classic LRU accounts the refault to the memcg that owns the folio now
+and only uses the shadow's memcg for the activation decision.  Reading a
+200M file in memcg A, reclaiming it, then reading it again from a sibling
+memcg B gives:
 
-    write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
-     css_killed_work_fn+0x76/0x320
-     process_one_work+0x59c/0xc50
+                              workingset_refault_file
+                           classic   MGLRU   MGLRU, patched
+  A kept                    +48648      +0          +48643
+  A removed                 +48648      +0          +48643
+  read back in A            +48648  +48643          +48643
 
-    read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
-     mod_memcg_state.part.0+0x66/0x460
-     uncharge_batch+0x17d/0x2d0
-     __mem_cgroup_uncharge+0x64/0x90
-     __folio_put+0x12f/0x220
-     anon_pipe_put_page+0x15e/0x170
-     anon_pipe_read+0x2b6/0x6c0
+Userspace that watches refaults to detect thrashing, such as Android's
+LMKD, does not see these refaults.
 
-    value changed: 0x00000012 -> 0x00000014
+Account the refault to the folio's lruvec before looking at the shadow,
+like workingset_refault() does.  The per-tier refault stats and the
+workingset handling still require the lruvec the folio was evicted from,
+since they feed that lruvec's PID controller together with its eviction
+stats.
 
-get_non_dying_memcg_start() and __lruvec_get_live() check it under
-rcu_read_lock(), and CSS_DYING is set at least a grace period before the
-memcg is reparented, so that doesn't matter.
-
-Other callers only use it to stop retrying a limit write, reclaim, etc
-once the cgroup is being removed so it doesn't matter.
-
-Link: https://patch.msgid.link/801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Link: https://patch.msgid.link/20261211073611.3162162-1-ridong.chen@linux.dev
+Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Roman Gushchin <roman@kernel.org>
-Reviewed-by: Hui Zhu <zhuhu@kylinos.cn>
-Acked-by: Michal Hocko <mhocko@suse.com>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Kairui Song <kasong@tencent.com>
+Reviewed-by: Lian Wang <lianux.mm@gmail.com>
+Tested-by: Lian Wang <lianux.mm@gmail.com>
+  Link: https://lore.kernel.org/20261214041540.81329-2-lianux.mm@gmail.com
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Barry Song <baohua@kernel.org>
 Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Michal Koutný <mkoutny@suse.com>
-Cc: Hui Zhu <hui.zhu@linux.dev>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Yu Zhao <yuzhao@google.com>
+Cc: Kalesh Singh <kaleshsingh@google.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Charan Teja Kalla <quic_charante@quicinc.com>
+Cc: Kairui Song <ryncsn@gmail.com>
 
- include/linux/memcontrol.h |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/workingset.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/include/linux/memcontrol.h~memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race
-+++ a/include/linux/memcontrol.h
-@@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(v
+--- a/mm/workingset.c~mm-mglru-account-refaults-regardless-of-the-evicting-memcg
++++ a/mm/workingset.c
+@@ -307,12 +307,12 @@ static void lru_gen_refault(struct folio
  
- static inline bool memcg_is_dying(struct mem_cgroup *memcg)
- {
--	return memcg ? css_is_dying(&memcg->css) : false;
-+	/* lockless, callers must be able to cope with seeing CSS_DYING late */
-+	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
- }
+ 	rcu_read_lock();
  
- static inline void mem_cgroup_protection(const struct mem_cgroup *root,
++	mod_lruvec_state(folio_lruvec(folio), WORKINGSET_REFAULT_BASE + type, delta);
++
+ 	recent = lru_gen_test_recent(shadow, &lruvec, &token, &workingset, type);
+ 	if (lruvec != folio_lruvec(folio))
+ 		goto unlock;
+ 
+-	mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + type, delta);
+-
+ 	if (!recent)
+ 		goto unlock;
+ 
 _
 
-Patches currently in -mm which might be from chris@chrisdown.name are
+Patches currently in -mm which might be from chenridong@xiaomi.com are
 
-memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race.patch
+mm-memcontrol-drop-unused-vmscan-tracepoint-include.patch
+mm-vmscan-move-vmscan-tracepoints-to-a-local-header.patch
+mm-vmscan-move-struct-scan_control-to-a-dedicated-header.patch
+mm-vmscan-pass-scan_control-to-the-vmscan-tracepoints.patch
+mm-mglru-add-tracepoint-for-scan_folios.patch
+mm-mglru-add-lruvec_gen_size-helper.patch
+mm-mglru-add-tracepoint-for-aging.patch
+mm-mglru-pass-a-seq-range-to-lru_gen_add_folio.patch
+mm-mglru-deactivate-anon-folios-into-the-oldest-generation.patch
+mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq.patch
+mm-mglru-skip-the-flags-cmpxchg-when-nothing-changes.patch
+mm-mglru-prefetch-the-previous-folio-in-scan_folios.patch
+mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch
 
