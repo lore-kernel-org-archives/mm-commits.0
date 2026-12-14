@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797277048;
-	b=eplCSVwYX27ydJR4dLD6Y0QHNh4geI4JFiceNpmKEdYSVIvksK/H+7aH+Yzf11aGg8Kr
-	 r3hEP1Bx99y5UFM04M/pGi6m9+v1G44cnW78vjEjPl6dBwk8IpL3AEWb6o9CEWFnc2dgl
-	 MfacJdEL4E6BY+tyxmNlFoHLPF2Dn60KWcVhiVGJZ2eTmWvAEZsSN/++GEiv00HpLAEWd
-	 zHh5upmhHF4Q6MXrIE2jOCxQnVrPl0ZkL+A2D5zSU+JH1NTGHwGrbcQ2ItYWycXrQew4I
-	 HkJME8EkkIk/jrv0JMS5hcnQC8tPFsUzEdVAmMa91gBDZ006aSlzE8lN7k/ES/UgsDA==
+	t=1797281930;
+	b=4SUDD7Z03ELYv1/hrCGAsrVpGGmps4mz8yg+OHRRlbR9DQl7su6i7EYm4u6xt0kIF5dO
+	 R+st8BnwTWxomjJMm1KHGUwQ2aQQjkwyIHqk+i/qKJA4o088T1Cq4xzEDCQUYhde2JXDj
+	 pi12+QbIWoQzVvLzFoBEifWh5/ihxeCPfSTxoUZk4GC72LuhEHxiJ4I935Xl+uDr8ZQbm
+	 yIfJSJi4qmWfLuwUi8gOCsF7IMjBhNDIi05IPzA7SY+WWxsVn4jfuBJkhmu/an6Z+RaDB
+	 X2IxpFNWRbci2kJ/7V4G241h097OE48mn0/gCvQdHa2h1kTLUp1j/5kYBJy+ppxCpfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797277048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281930;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=xcia3rBdYmGy13H0FyfhpsNXRqL6ROP7HRRTFMnKWzk=;
-	b=I9+rADpwN98NjIA3UDhZC/txEJ1065CDN0IcTwq/StAJBEVHJ8zfz1aRCTDBD0WxKeXa
-	 LDMLQa7J6Ad9kT8rEFQ7ZNmf/EpQSpNxBp/N2F7Z+VE6N4LDDPp8HYD6lPLsq4GePfl5x
-	 uIICJfhQpgIvaG9SkLTnlgIqw/518whs6sStuxwJGejhefNs8obW6/VGnOL7FKqB0VKXV
-	 KqqRnMICnSpAttMvNZH38dJR67uy/maxFxU5DzzZ/LVRPGPtheIkP0daopuqI8IWAo4st
-	 dlo8qsirrPYANc1Lq5Vwi5iaWU85WCs5Tkcp8c8F7RABGTuTU0beotultuC0TZjmJGQ==
+	bh=Ze2QPhgo6s8XmcgE/gocFqnmqjtPAab1S8Az18Gdjoo=;
+	b=Hw3wB2xK3pjGNlt8s6khUOE1CfvsgU4+kLYeFbvXWcUJkIRhwKhpFCn4WCXja3irrqii
+	 jmFcv23cnUhF2Qg5JyLJDV/50xJ6zv5nAmFtJh2q+SMk+aBWSFWYDZ1su6jZKrXW/9ZkY
+	 mv7FCNd3njhWB5Fz3neNGPQKNWqw2LhQWa2X4W8Gl7yVGAguJk18gWVpUD/XCrNstm3z0
+	 p+W/voj3dTdK8Fwf/Ux+vUO+mdhmbHXv1/GhZNCcvXjfFljqkmC+F5Ivtzr1NjgW+RPFJ
+	 bnGTspbP9W4J8E9u4LX88mLNr/AQjmDxK7BAAqD5B0udnhaGMXtc5354poDj92S2IzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1ChD9lFT;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aO299RSu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CBE0606A31D;
-	Mon, 14 Dec 2026 19:37:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE31606A31F;
+	Mon, 14 Dec 2026 20:58:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1ChD9lFT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 975181F00936;
-	Mon, 14 Dec 2026 19:37:27 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aO299RSu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BB251F00936;
+	Mon, 14 Dec 2026 20:58:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797277047;
-	bh=xcia3rBdYmGy13H0FyfhpsNXRqL6ROP7HRRTFMnKWzk=;
+	d=linux-foundation.org; s=korg; t=1797281930;
+	bh=Ze2QPhgo6s8XmcgE/gocFqnmqjtPAab1S8Az18Gdjoo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1ChD9lFTkmkrIis4AwME/BqqAactqw/NN+03kt/ENs4vh+814qdjxruIIWv+9hqD1
-	 210U3chKEtAnBX6xBPsCYaKRuA0iKLjMJMWD8/Ckliy9r/5ZUIQVsRue8eBJm5DhEJ
-	 otnE+1m+t5sZiGoFizjw3uIVv/yuqlYJdpOKL4ww=
-Date: Mon, 14 Dec 2026 11:37:27 -0800
+	b=aO299RSuEUln4UUkR36JKMH8pCH2Y3e6/L/C8q2FTthbxOPjdb0gjRNNJjicuF4M0
+	 dQC1gOdtg9KDRnxsIzWwRL5fZ21k+kK+hU2uwBakt74hZh/WyW+DaWX42BUZ7Urk9w
+	 efbB/2oNu3LJyEaQQWh+AulOCwIlpURkOraQ6fgg=
+Date: Mon, 14 Dec 2026 12:58:49 -0800
 To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
 	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
 	ryncsn@gmail.com,qi.zheng@linux.dev,mhocko@kernel.org,kaleshsingh@google.com,
@@ -46,8 +46,8 @@ To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
 From: Andrew Morton <akpm@linux-foundation.org>
 In-Reply-To: <20261214095956.75498-1-baohua@kernel.org>
 References: <20261214095956.75498-1-baohua@kernel.org>
-Subject: + mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch added to mm-new branch
-Message-Id: <20261214193727.975181F00936@smtp.kernel.org>
+Subject: [to-be-updated] mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch removed from -mm tree
+Message-Id: <20261214205850.3BB251F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,39 +58,12 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
+The quilt patch titled
      Subject: mm/mglru: fix a potential memory leak in reset_bloom_filter()
-has been added to the -mm mm-new branch.  Its filename is
+has been removed from the -mm tree.  Its filename was
      mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
-
-This patch will later appear in the mm-new branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
@@ -193,5 +166,4 @@ mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
 mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
 mm-make-mm_count-an-atomic_long_t.patch
 mm-mglru-reparent-without-aging-the-parent-memcg.patch
-mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
 
