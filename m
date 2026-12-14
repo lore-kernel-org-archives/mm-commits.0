@@ -1,85 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797272944;
-	b=wnZ8cpmY1xpeYQHcIwC6cdPDgPsIEO/DjW6GZqVZlZuIJhJDztm4hWYmdRj4DiNA02y8
-	 iw3m1sPTm6vLyk1wBPByzVifL6wJ3rgOFql5/9g/QfkD4LhiTDWWFGxP/gg6v4+UmxgkH
-	 WjM4um+IO6muIfoioHvZL8/k1AGcMDdRz11P/UnhjX0YcBAfk3shQoMuTPW7PiO+YZ+5P
-	 +JKN27Evo9UjnIDRJXJYRsyc9TR7W3E/VT09yn2LY8mPn9I1k07/9vpZXHCSabOIR7l0S
-	 kivN7Kzs2LI5ZAnq76ChUvryrjnsomGh8nUkZStHYAKy2X9MGLxOoktkTHPZ1dDveNA==
+	t=1797274824;
+	b=H5Z5MJf+5hzAkdsb+PQ75mn2Em4QrzNd4cmOgFtKQ7nrkaK1mLpBgUfMk6sup38jHNgl
+	 a55ki4p1sfV28iN5cD4Jg5AzxEhn3/OtYRA7IZc1NkSiuP/8PPpLGvzxl7JAUZG8gSAq1
+	 C0WHDfNjhHN4yt9BlDa+OAXrfVgbSai0Qb1bTUrSztHjZuCmW04NvqRpfF1//ATA74uMJ
+	 2Sc7hLKfAieIZC6qEpI32n+fvWAmCfUYbAWIDgUg+gOX7E8IDtHf9o2WpO5cKnea3zqtg
+	 C5GgQVKo4lfEKFgSj9ZLquKpQMcxipd/fSzcUsPRxZrCSj3nukstIZPFa+hpwSeYA+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797272944;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=ZJlM+1CfsIQDXWbvef55xRB8JTYeXSs4CBzxHYYfVF0=;
-	b=SeTnGvuNHIPpUSsf9k0QcOlnbcuEuw8woREFbQzbH+ggmY7O+6PS8PhTUwq37Ct+9v1w
-	 SdgWBnkmlIcILAZu3wEB7AKCe/B1V99mcPuxalfCNNhPhu0iw4fHWWIYuYrjo3VtazUY/
-	 WB/fACj5qNFRwJXNVUE7+h3fDtUp3TjUYhPDza17wKBdYUYAG++J5upT9riPz697wmghh
-	 Pz2t3wLlvocKPU3WYoBSdLHPGGYIBCUpeyECMdx8b6Yj8EKeSElJqnl0/nHGHWlX7ITdW
-	 A3OqrGc6voH7Ta+og/q50OIiXIBsOI+TF8Y/Q0tdTY+E8Cw/frXdtn4uQbMMQAQsSZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274824;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=obqQjQRaGmtxcIPcb6VLbPckgH9WEBVwaqpf7iQXXk4=;
+	b=Zmru2XM/EnYcJWJd7w4nqBO18hAluMJVO0eBz60STi04CtGG0ndZY065QuD7+duHMgpt
+	 +YJW8p1eRlNbvW1Dmcmh3t/p7cYpkUlc57wrWzOZAEwfAzT+7WoLYHwQnf8po+eNQmvP0
+	 RDwP7UVwpP6i/lxrV/dfT9ajSZWrqaojqfsOI5+b2lL1jsgzxqRcurmglFm4SFEg7zPaw
+	 oIieCkYU2/5M9pRTsDOx5T5jxUcEXWRqw4Y4PVa1RD8Qs5MEQqWwZqitVu04Ls2IOHC1+
+	 r8rqJiJoj+Pf9zbzr9GWDUwNT+2DWZsQBG2dJ1XaIEpdC4iYfD1vts+7rQHPJBw2QIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RS4e4eJi;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NmkhNEHA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3334606A32D
-	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 18:29:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3334606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F316606A32F
+	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 19:00:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RS4e4eJi
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f14dd53363so13031885ad.1
-        for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 10:29:03 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NmkhNEHA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EF361F01564;
+	Mon, 14 Dec 2026 19:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797272943; x=1797877743; darn=vger.kernel.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZJlM+1CfsIQDXWbvef55xRB8JTYeXSs4CBzxHYYfVF0=;
-        b=RS4e4eJiQhOJsZgFE07JIryQT0ANIP58LOPawB4tOxf2QFB2pwR5YeTUE1BPjh8taV
-         B4Prkm2yt/Hsgwcb3p0OjLn2YlxJmTKmQUoWjb/+oozTbE0trPqBjjwbvLR9Gq0Aw4Dj
-         JxVjaYNxOZHwD+32LK4Ricnis/Zgry/id0yvmVZ0wIA5rlByItcCLBJ1xQOxNsiteiEj
-         3Mjj93obv9vdGJZxDdaCMtIpjbsK6KQvWS0ZAC9RsyuH/lohwZQNELepU64hg9ey1yaE
-         sruOHC6cpqfuIH3tpz70/NODyLUx/s41VGoKi3GuhDgdzH5ZLX81sj7jy27FqQDelrtE
-         /WEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797272943; x=1797877743;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZJlM+1CfsIQDXWbvef55xRB8JTYeXSs4CBzxHYYfVF0=;
-        b=uhMmaBhppMQ0Nl/LgrKGFd85rMh6JU+FUj2rjq5/GzRnzl3i2eodnGioHBCVu1JEqo
-         QELRR7A8g2Kbsa65FzxQa4sB2sRVzXMiFvTgHr2nyAmbUrFVnNwkF+XjuNOz75h3DI7m
-         SrT+qUVTnzt1XUhKjuBBGzzBgeObSZQp7vk07lK6bCy+5Qu3zZrkkeoG4dDRTwXEFOIm
-         LCvVdpikcJDQv9Bu+yoKyOwdO2oCihS/HrGZKa/Tw3kD6BmOplxo/Uri6lHPJOnzu/WT
-         lvWaGtLotjqx4472eNBJp1hd7Vd2pOCoAioBNklD/9c3FWn52Ll86y1TNj59ZzGhUfyT
-         T7cg==
-X-Forwarded-Encrypted: i=1; AL+hErGwO3rCZm7CHYiuVpqhPXrCdIqBDB7UE3vFAGBbIUEXkJwoRX3GlDzql2Qi961572FArW4vXdAaPvfb@vger.kernel.org
-X-Gm-Message-State: APuU4Z9QCoYG1acTUDALth2JpyJG4Q9F6N+USDUS9H0j3AjZRHgK46JQ
-	Flby9gXITt0nr1N8OsBGqOUSP4/KAh0XDcGudCc/LInx0ykK/IryADUd
-X-Gm-Gg: AZFdTZcDQIteT5XM50SyMfKYBGG5o8s3k6eU9+6MSmD0F6KS4WWTRINw73+rq8A0/s/
-	EI0MeXWAH7JcBiQ4m3pCo2wqLJgC8LHY4JxWcmc2PCL5pcFjrmVoG+vFuczPPf3sA/URWru1ucP
-	hN//9eKhnkijzBYTxD9p6JaK8XMswJ6YTbK9P98ks4hml7K+T7Bsr5k6IXmtplUSk87lm4SLccj
-	ZKZAsvj8/gkdehrAMeuhTyPp2DtRg1e6XtJ4iTaLGCX+E//y8RqWWkyYdCd1CAiqhUSWkQZmU9u
-	AtlIbCsKJQbuK8J1DLSnyJ++5ONUUAzeQUUwk5wHwKL12KTsuvhkDmJFKYzYEBdUgF8tj/s2Pbr
-	cPO2ok+VUEoch2LCkKwmGdY+u2Br9Jz6zzvaITsKExP5v9IhbsZ4iXCYuTD/mPMAI3DJ/pWaBhV
-	r/Ptpq8e2/BEzI9oqKdWkf9U9+0canjVBHyOeEb+w48Vr1/9NcyxMiHhPTmwzxBnxjYoD9dftox
-	ycsV45H6P1wxVg+9MmFQnVaB65bTrX4jeYAN8QZPPViSAHWlBDMKy7NMqWE9+kIEovh8bBYI8OO
-	rhiu4yjqQDOQjEEDwyu27rZUBMQuTvaK57YZAM0LfHXkYfUwzBhCHHLl21SUY29L0MwEzPZiV82
-	uP+uAmeQ7QR3/eytej+vlQ6vC9D1QhhQBKy/mtMETZGkAonuyNL34hfAPfJoLNw==
-X-Received: by 2002:a05:6a20:3d0e:b0:41c:945f:7083 with SMTP id adf61e73a8af0-42342219548mr6497547637.60.1797272943142;
-        Mon, 14 Dec 2026 10:29:03 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbda42asm4133066a12.16.2026.12.14.10.28.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 10:29:02 -0800 (PST)
+	d=linux-foundation.org; s=korg; t=1797274823;
+	bh=obqQjQRaGmtxcIPcb6VLbPckgH9WEBVwaqpf7iQXXk4=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=NmkhNEHAP664LhP8Bs11/zF/y9ifLV2vLU1khxFQZyFHH9CAm8QzFE/FSW7jC3tW4
+	 nvAXyBOmKBjY1Key9UxlYi2ZhsJpx75NsNslvQDX0IzERS+/kDVv3o3FioZ2OV8BBt
+	 XGlGN/WRVV71st8CjniwvfCg8MGB51uqVlpJX07A=
+Date: Mon, 14 Dec 2026 11:00:23 -0800
+To: mm-commits@vger.kernel.org,urezki@gmail.com,rppt@kernel.org,
+	ljs@kernel.org,gor@linux.ibm.com,gerald.schaefer@linux.ibm.com,
+	david@kernel.org,agordeev@linux.ibm.com,hca@linux.ibm.com,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261214183458.976462-1-hca@linux.ibm.com>
+References: <20261214183458.976462-1-hca@linux.ibm.com>
+Subject: + mm-vmalloc-acquire-init_mm-read-lock-in-vread_iter.patch added to mm-unstable branch
+Message-Id: <20261214190023.7EF361F01564@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -88,36 +54,103 @@ List-Subscribe: <mailto:mm-commits+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 4/4] mm/damon/paddr: prevent address wrap in stat
- walks
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Tue, 15 Dec 2026 05:06:11 +1100
-Message-Id: <179727157154.129.11956166063088750168.b4-reply@b4>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
- Honggyu Kim <honggyu.kim@sk.com>, Hyeongtak Ji <hyeongtak.ji@sk.com>, 
- Kyuwon Cho <kyuwon.cho@skku.edu>, linux-mm@kvack.org, 
- mm-commits@vger.kernel.org, sashiko-bot@kernel.org, 
- sashiko-reviews@lists.linux.dev, stable@vger.kernel.org, 
- Quanmin Yan <yanquanmin1@huawei.com>
-In-Reply-To: <20261207151050.88453-5-sj@kernel.org>
-References: <20261207151050.88453-1-sj@kernel.org>
- <20261207151050.88453-5-sj@kernel.org>
-X-Mailer: b4 0.16.0
 
-Hi SJ and Kyuwon,
 
-On Mon, 07 Dec 2026 07:10:48 -0800 SJ Park wrote:
+The patch titled
+     Subject: mm/vmalloc: acquire init_mm read lock in vread_iter()
+has been added to the -mm mm-unstable branch.  Its filename is
+     mm-vmalloc-acquire-init_mm-read-lock-in-vread_iter.patch
 
-> Calculate the converted end once before the loop and saturate each advance
-> at that end.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmalloc-acquire-init_mm-read-lock-in-vread_iter.patch
 
-Looks good to me.
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-Thanks,
-Aveline Noir
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Heiko Carstens <hca@linux.ibm.com>
+Subject: mm/vmalloc: acquire init_mm read lock in vread_iter()
+Date: Mon, 14 Dec 2026 19:34:58 +0100
+
+Reading /proc/kcore calls vread_iter(), which walks kernel page tables via
+vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
+
+Concurrent page table modifications, e.g. via set_memory(), can lead to
+use-after-free races when page tables are collapsed / freed.
+
+This was reported by Sashiko [1] on a patch series which enables large
+vmalloc mappings for s390:
+
+"
+__set_memory() holds only init_mm.mmap_lock, while /proc/kcore reads
+live vmalloc and module areas through read_kcore_iter() -> vread_iter()
+-> aligned_vread_iter() -> vmalloc_to_page() without taking
+init_mm.mmap_lock.  Live initialized areas such as BPF program packs
+(alloc_new_pack()) call set_memory_rox() while visible to vread_iter().
+
+CPU0 (set_memory_rox)              CPU1 (/proc/kcore)
+__set_memory()                     read_kcore_iter() -> vread_iter()
+  mmap_write_lock(&init_mm)          aligned_vread_iter()
+  ...                                  __vmalloc_to_page()
+  collapse_pmd_page()                    pmd = pmd_offset(pud, addr)
+                                         ptep = pte_offset_kernel(pmd, addr)
+    pmdp_replace_kernel(pmdp, ...)
+    vmem_pte_free(pmd_deref(old))
+                                         pte = ptep_get(ptep)
+                                           <-- use-after-free
+"
+
+Address this by acquiring the mmap read lock of init_mm in vread_iter(). 
+This pairs with the write lock held in the page table collapse paths (e.g.
+cpa_collapse_large_pages()), similar to what x86 __text_poke() does via
+poke_vmalloc_pages() when walking vmalloc pages.
+
+Link: https://patch.msgid.link/20261214183458.976462-1-hca@linux.ibm.com
+Link: https://lore.kernel.org/all/sashiko-outbox-252751@kernel.org/ [1]
+Fixes: 41d88484c71c ("x86/mm/pat: restore large ROX pages after fragmentation")
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+
+ mm/vmalloc.c |    5 +++++
+ 1 file changed, 5 insertions(+)
+
+--- a/mm/vmalloc.c~mm-vmalloc-acquire-init_mm-read-lock-in-vread_iter
++++ a/mm/vmalloc.c
+@@ -4820,6 +4820,11 @@ static size_t vmap_ram_vread_iter(struct
+ 	if (!(flags & VMAP_BLOCK))
+ 		return aligned_vread_iter(iter, addr, count);
+ 
++	/*
++	 * Avoid use-after-free by concurrent kernel page table
++	 * modifications, e.g. page table collapsing.
++	 */
++	guard(mmap_read_lock)(&init_mm);
+ 	remains = count;
+ 
+ 	/*
+_
+
+Patches currently in -mm which might be from hca@linux.ibm.com are
+
+mm-vmalloc-acquire-init_mm-write-lock-in-vread_iter.patch
+mm-vmalloc-acquire-init_mm-read-lock-in-vread_iter.patch
+
