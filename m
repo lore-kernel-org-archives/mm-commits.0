@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292643;
-	b=hxEAMuNCKFPrYN77bLgQrMYKGQ+vqOuMbnLNPvYyLmHCW7KNig9jLQqvDoiekrp+cRyD
-	 a7XSs7/3Eu9QujUzJIsVJVZ+oJ48V9ytQNcpRjQWoCgC/5l4NlA3HJNZE1nsViotP4/QB
-	 xQvSoVSGt043TmcbY09AiD/xNjwNn0qffRJ66Ju7fLWfv+JH3vcEhoGxi1NaaE7nsNOG6
-	 snUpPk1EDSiU2WPE/YsTT+Tm1/rdqmhePLx4J+bnv+Wwzxh8JKzoBWKqFuW2G8vKv8gSE
-	 06IN1MWBmHoUafvf+SzhnYGHiQ6zQNFu6f+Up2Zw08fxAcCoK3yVGiWE68kQ/pyuiiw==
+	t=1797292797;
+	b=N5G1g7/Ri64Gbe8qrctbocr9Bls+lNM76ABx7mRexs/3psKEkLgv1cdpOhRQ7KZ14SWI
+	 8fr7kkfC+BC+UUyFQZq9gqfO1miRGez8Az3zdCL9K1qKlWtJCp8FmFySOzeeTGim3ArQh
+	 qNwIbi8ZriisTh7uVBdneEVucZQD9skuChAoaUZmMXoFxUfpKEaW0NRdogcaNz4YJND0s
+	 KXC2x5DXVzdUt1czO0d19gUEvUiYHmoxNbg2c2+FckbCh9l20TBflm+wye+nH2836/5Xx
+	 U3VZO2LBkbOhSgjtqC3e/pBfw1hw6hNKsRXf3Zojq5OCMv+nmUZKl4YY2mTNkm495HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292797;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=c90vbDUEEs8sN7FXHuucn5mOfgwTbU90H5fuXszLmoc=;
-	b=SZDzBnERKH9XF8JW8PfhioE1918iGf96Q2ELfnavdzTrSj11JkWIKz3aVNERDVVDduq5
-	 0B2EkCwtQhKiN11mvwos9vjndIJ2lsmQ2R16PzD2tlsmnn10CoJuoEsgS1yZEIu30vRxb
-	 l3d82ySMLcbvafZJ+KioD3TpjnbKA9JSfpW62uy99x289XGSW9avvHD3Q8vMLbGX0Uixh
-	 4oDVUQ0D4e2mcMLIT3Ti5sYQCPTx6VxQoaqzrxCMUNs+zPSdF542TWa2b1tu7LAW5ETDZ
-	 CKnUJbgKBFNNJDlmyFV3/zdbawPuySH5TuLZr7W5WMiJ9HLUzIKBJw9QC4PE1dZ/frA==
+	bh=mTkrlVNyIpsnHoQJWV0/5cty60pqwdlsztOAiCqm3Bs=;
+	b=ek8pWhJyUSFucRaBUrikRIR5t6K+bLWC3PjuYZFmVEWVLziL5hKobDraYAZdyACSy2tU
+	 sDEpoMso3f1CBmBJaBiqrlsQTvsms5jr0mt1yOkQzgbmUJM9oH8selEaU0UxsCbj24x/7
+	 QkfDIG0QXX8YOBiDms3SaFbjb7JtYnPO4S5zND+E+gHZMqwOzDFN7vyW4kIDFL8VHPCxI
+	 UAUzhv3r8+ReP7g7U5rzLTXfacgGs4px5afWhQjQyoW8EfhgWHvEYWqyaSWL/xinaF8T7
+	 tVauimNZZ+554rJE3UTzmo3ZpbwHHuVIQkPY1EPbCUtsy16kYO/m0D11r3DAHUPF5Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Md6d3kCt;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="HJE1/I+W";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE155606A338
-	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 23:57:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6DA606A31D;
+	Mon, 14 Dec 2026 23:59:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Md6d3kCt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 568C61F01564;
-	Mon, 14 Dec 2026 23:57:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HJE1/I+W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83FBE1F01564;
+	Mon, 14 Dec 2026 23:59:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797292643;
-	bh=c90vbDUEEs8sN7FXHuucn5mOfgwTbU90H5fuXszLmoc=;
+	d=linux-foundation.org; s=korg; t=1797292796;
+	bh=mTkrlVNyIpsnHoQJWV0/5cty60pqwdlsztOAiCqm3Bs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Md6d3kCtgtVrDThqEvSpk6wpHBDRC89JHANVJprRtaWqIWXLvpJIS4oXCCIIJ15M6
-	 1jaH5meIRY0HtcY/n2TYAr0I582O+0vQ6lGWShrYwkrBycrS+UbN+avtpZ8Le1mU4E
-	 UE9R6hqKUgB7oYd/JTbB3OqUmk7w2Zw3a15304V8=
-Date: Mon, 14 Dec 2026 15:57:22 -0800
-To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,surenb@google.com,shakeel.butt@linux.dev,ryncsn@gmail.com,
-	quic_charante@quicinc.com,qi.zheng@linux.dev,mhocko@kernel.org,
-	ljs@kernel.org,lianux.mm@gmail.com,kasong@tencent.com,kaleshsingh@google.com,
-	hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
-	chenridong@xiaomi.com,akpm@linux-foundation.org
+	b=HJE1/I+W2ZspVo0h5fkl6rZ2VNta+frgCCfiMHnFHiSrzEPmFn4kjln5xnRCxIWaj
+	 tS0FikWVJhp/6S7bAGxr6yRsBbstuuHoduo6Mjq7rrtbg846YVBLGURFb6fDmveaQZ
+	 iZF5M1Q5B1iBgH1F+NCVB7RO31eY8+ErXxAku0So=
+Date: Mon, 14 Dec 2026 15:59:56 -0800
+To: mm-commits@vger.kernel.org,vincenzo.frascino@arm.com,vbabka@kernel.org,
+	stable@vger.kernel.org,ryabinin.a.a@gmail.com,harry@kernel.org,
+	glider@google.com,elver@google.com,dvyukov@google.com,andreyknvl@gmail.com,
+	ptosi@google.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211073611.3162162-1-ridong.chen@linux.dev>
-References: <20261211073611.3162162-1-ridong.chen@linux.dev>
-Subject: + mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch added to mm-unstable branch
-Message-Id: <20261214235723.568C61F01564@smtp.kernel.org>
+In-Reply-To: <20261201-fix-mempool-resample-v1-1-79bdf0278f68@google.com>
+References: <20261201-fix-mempool-resample-v1-1-79bdf0278f68@google.com>
+Subject: + kasan-fix-resampling-of-mempool-page-unpoisoning.patch added to mm-unstable branch
+Message-Id: <20261214235956.83FBE1F01564@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,12 +57,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/mglru: account refaults regardless of the evicting memcg
+     Subject: kasan: fix resampling of mempool page unpoisoning
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch
+     kasan-fix-resampling-of-mempool-page-unpoisoning.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/kasan-fix-resampling-of-mempool-page-unpoisoning.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -83,99 +80,116 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Ridong Chen <chenridong@xiaomi.com>
-Subject: mm/mglru: account refaults regardless of the evicting memcg
-Date: Fri, 11 Dec 2026 15:36:11 +0800
+From: "Pierre-Clément Tosi" <ptosi@google.com>
+Subject: kasan: fix resampling of mempool page unpoisoning
+Date: Tue, 01 Dec 2026 16:22:45 +0100
 
-lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec decoded
-from the shadow entry matches the lruvec of the refaulting folio.  When a
-folio is evicted from one memcg and faulted back in from another, the
-refault is dropped from the statistics entirely.  This happens whenever
-file pages are shared between memcgs, and also when the evicting memcg has
-been removed in the meantime: its private ID is gone, so the shadow
-resolves to the root lruvec.
+With CONFIG_KASAN_HW_TAGS and kasan.page_alloc.sample > 1, alloc_pages()
+tags sampled allocations with a random tag while skipped allocations
+are marked with KASAN_TAG_KERNEL.
 
-The classic LRU accounts the refault to the memcg that owns the folio now
-and only uses the shadow's memcg for the activation decision.  Reading a
-200M file in memcg A, reclaiming it, then reading it again from a sibling
-memcg B gives:
+When a page-backed mempool caches an allocation in add_element(),
+__kasan_mempool_poison_pages() already skips unsampled pages. However,
+a later remove_element() ends up rolling kasan_sample_page_alloc() a
+second time, from executing __kasan_unpoison_pages() through
+__kasan_mempool_unpoison_pages().
 
-                              workingset_refault_file
-                           classic   MGLRU   MGLRU, patched
-  A kept                    +48648      +0          +48643
-  A removed                 +48648      +0          +48643
-  read back in A            +48648  +48643          +48643
+When remove_element() rolls a "no-sample" on an element previously
+sampled by alloc_pages(), it skips unpoisoning and the region stays
+tagged with KASAN_PAGE_FREE while page_address(page) is tagged with
+the random tag. Any subsequent access to the allocation (or returning it
+to the mempool) triggers tag mismatches and false-positives such as
 
-Userspace that watches refaults to detect thrashing, such as Android's
-LMKD, does not see these refaults.
+    "BUG: KASAN: double-free [...] Pointer tag: [fd], memory tag: [fe]"
 
-Account the refault to the folio's lruvec before looking at the shadow,
-like workingset_refault() does.  The per-tier refault stats and the
-workingset handling still require the lruvec the folio was evicted from,
-since they feed that lruvec's PID controller together with its eviction
-stats.
+during mempool_free(), under
 
-Link: https://patch.msgid.link/20261211073611.3162162-1-ridong.chen@linux.dev
-Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+    kasan.mode=sync
+    kasan.page_alloc.sample=2
+    kasan.page_alloc.sample.order=2
+
+Note that in this illustration, mempool then drops the element (as it
+should for genuine double-frees) which leaks its pages, permanently
+shrinking the pool's reserve.
+
+Therefore, skip unsampled allocs in __kasan_mempool_unpoison_pages() and
+remove the double-sampling, as likely originally intended.
+
+Link: https://patch.msgid.link/20261201-fix-mempool-resample-v1-1-79bdf0278f68@google.com
+Fixes: 44383cef54c0 ("kasan: allow sampling page_alloc allocations for HW_TAGS")
+Fixes: 9f41c59ae316 ("kasan: introduce kasan_mempool_unpoison_pages")
+Signed-off-by: Pierre-Clément Tosi <ptosi@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Kairui Song <kasong@tencent.com>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-Tested-by: Lian Wang <lianux.mm@gmail.com>
-  Link: https://lore.kernel.org/20261214041540.81329-2-lianux.mm@gmail.com
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: Kalesh Singh <kaleshsingh@google.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Charan Teja Kalla <quic_charante@quicinc.com>
-Cc: Kairui Song <ryncsn@gmail.com>
+Reviewed-by: Andrey Ryabinin <ryabinin.a.a@gmail.com>
+Cc: Andrey Konovalov <andreyknvl@gmail.com>
+Cc: Alexander Potapenko <glider@google.com>
+Cc: Dmitry Vyukov <dvyukov@google.com>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: Marco Elver <elver@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: <stable@vger.kernel.org>
 
- mm/workingset.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ mm/kasan/common.c |   28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
---- a/mm/workingset.c~mm-mglru-account-refaults-regardless-of-the-evicting-memcg
-+++ a/mm/workingset.c
-@@ -307,12 +307,12 @@ static void lru_gen_refault(struct folio
+--- a/mm/kasan/common.c~kasan-fix-resampling-of-mempool-page-unpoisoning
++++ a/mm/kasan/common.c
+@@ -137,22 +137,28 @@ asmlinkage void kasan_unpoison_task_stac
+ }
+ #endif /* CONFIG_KASAN_STACK */
  
- 	rcu_read_lock();
+-bool __kasan_unpoison_pages(struct page *page, unsigned int order, bool init)
++static void unpoison_page_alloc(struct page *page, unsigned int order,
++				bool init)
+ {
+ 	u8 tag;
+ 	unsigned long i;
  
-+	mod_lruvec_state(folio_lruvec(folio), WORKINGSET_REFAULT_BASE + type, delta);
++	tag = kasan_random_tag();
++	kasan_unpoison(set_tag(page_address(page), tag),
++		       PAGE_SIZE << order, init);
++	for (i = 0; i < (1UL << order); i++)
++		page_kasan_tag_set(page + i, tag);
++}
 +
- 	recent = lru_gen_test_recent(shadow, &lruvec, &token, &workingset, type);
- 	if (lruvec != folio_lruvec(folio))
- 		goto unlock;
++bool __kasan_unpoison_pages(struct page *page, unsigned int order, bool init)
++{
+ 	if (unlikely(PageHighMem(page)))
+ 		return false;
  
--	mod_lruvec_state(lruvec, WORKINGSET_REFAULT_BASE + type, delta);
--
- 	if (!recent)
- 		goto unlock;
+ 	if (!kasan_sample_page_alloc(order))
+ 		return false;
  
+-	tag = kasan_random_tag();
+-	kasan_unpoison(set_tag(page_address(page), tag),
+-		       PAGE_SIZE << order, init);
+-	for (i = 0; i < (1 << order); i++)
+-		page_kasan_tag_set(page + i, tag);
++	unpoison_page_alloc(page, order, init);
+ 
+ 	return true;
+ }
+@@ -527,7 +533,15 @@ bool __kasan_mempool_poison_pages(struct
+ void __kasan_mempool_unpoison_pages(struct page *page, unsigned int order,
+ 				    unsigned long ip)
+ {
+-	__kasan_unpoison_pages(page, order, false);
++	if (unlikely(PageHighMem(page)))
++		return;
++
++	/* Bail out if allocation was excluded due to sampling. */
++	if (!IS_ENABLED(CONFIG_KASAN_GENERIC) &&
++	    page_kasan_tag(page) == KASAN_TAG_KERNEL)
++		return;
++
++	unpoison_page_alloc(page, order, false);
+ }
+ 
+ bool __kasan_mempool_poison_object(void *ptr, unsigned long ip)
 _
 
-Patches currently in -mm which might be from chenridong@xiaomi.com are
+Patches currently in -mm which might be from ptosi@google.com are
 
-mm-memcontrol-drop-unused-vmscan-tracepoint-include.patch
-mm-vmscan-move-vmscan-tracepoints-to-a-local-header.patch
-mm-vmscan-move-struct-scan_control-to-a-dedicated-header.patch
-mm-vmscan-pass-scan_control-to-the-vmscan-tracepoints.patch
-mm-mglru-add-tracepoint-for-scan_folios.patch
-mm-mglru-add-lruvec_gen_size-helper.patch
-mm-mglru-add-tracepoint-for-aging.patch
-mm-mglru-pass-a-seq-range-to-lru_gen_add_folio.patch
-mm-mglru-deactivate-anon-folios-into-the-oldest-generation.patch
-mm-mglru-rename-the-generation-offset-in-lru_gen_folio_seq.patch
-mm-mglru-skip-the-flags-cmpxchg-when-nothing-changes.patch
-mm-mglru-prefetch-the-previous-folio-in-scan_folios.patch
-mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch
+kasan-fix-resampling-of-mempool-page-unpoisoning.patch
 
