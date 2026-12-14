@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797292426;
-	b=r3H8K4F6ewrlkImNwDLasqifvU1++ABtQTlaz8umEY9L4DsXx8W3iLFXxIYSDfLfn6AD
-	 Z/S+zlMiwh7Ishc1YsrXtCXC9u/Mn8qfNVM86pq0MthPQnU3JR65fFSz606epZGsD85lN
-	 VYI2kTCBSRqFmeGA4s14U5nMeaceGzw9vD523KiSWLHLligJUthHWu3BOICPLHS9Kxztq
-	 gytKHZFAoKcbBWdyz6OboPwCQ/rYbeVTtkTKMcqYvLv0sVcbiB+xqVhfSFuyQ6UbgH3cF
-	 Nf5STShS9ydGwQrg0KmL1RmcfOFE47MG8llIxG8GcbhqxSoso0RUPVz9sGGH86fNqvA==
+	t=1797292509;
+	b=pfpyRzXv2wjvmrGyBs7SJqVd1tbhZF9ohq6MlYwgoNL0oxYfZT4tFwrAWr6FNJNXb5yd
+	 fbdN9+iSWvBDb4BQuY79exNfBjW1mQPyLwGg2D71HVti1xMjVaXxQUTVUEvI+Ue4E5JXE
+	 Q+eqC7iz8xW1LkRSJPzDcC5bZY1S22w1MHVXYd7His+Yqw6Nwmay9vIvVEgBuChZLsDaZ
+	 gMTJva3kpHsYPVLOfDMxWkBlXtAhneJfYocqpvk2glzVMJlhJRFZ/k6z9xApgmiRaFAMA
+	 lLGFPBmW1z5MgcZ3P5UC3vnP2thhrD5IIV4ag9C0zkMR+lsjn+toCWbq6ClMhheEGmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797292426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797292509;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=iu9pulG7+94tyyJ5hgwDV5qIO2alPubZ5n2PJlpKRTA=;
-	b=3FItp/5eHVCy3SUvp2Kor51MryLORySY+yXwt6G/fGENIEzQ5Chumxt/exalhwaWQnzb
-	 ePk0ZwYxtaqh4/Q+ZqHMXob0xK6P2Xf2Wq95nxO5py8aY8ysnj9EbkZ5/Sh02Z0bmjEPD
-	 X5GcNltVLbJbFLgjxppMonG+Vhy/+Qv42QlWk1TMft4oVcjPK2HnXmJ0Yg71eNGcaYm6m
-	 lhjCVF89LoUnjFfJcCGz1fe73Q6xnp+YgMVIxh7EWyS0HqyHnJcKjt35S46SKvjOAd7yG
-	 pZQJv+2aveBRdfEFN5o21vCYzC5wgilyDeAyBaNVb880qAculPXe4vV/Zch2/fvqRFw==
+	bh=Z7kEiVOpDPdytR7TnhhjPq6kouSrRFBgqa0cSJIuePs=;
+	b=x6+4tC4cwwFeze5oIO2h7okvhSpG3xXimKy3ROwYQ3YYtZ4MnT4Cp62/2uJ0ja59WiP1
+	 jtdeeXECZzLfBLUFKgkWo/ufECEV5mnKajG93EsmJex+V05UuyNHIXTwXuOJJ6wKLh6wZ
+	 sKz2keOgZMix8riCVJiX/SAQtRBfbjJWaSlpCz+Wfow0qlgqdn66m5h6tmJT2tKz8fdfO
+	 b/1YKGHNdG4YCkYr5KwiafxuYK+YY5yJqJfLAdUa2P4gp8tMZDQBvFUbgHe6dtFZ3PrpU
+	 LFOiCCEv4UxgLFQSyLeh9t5meCJ8phFBjvQjHm/Am45b9oo4PTeW5+gi/c44e+NgPlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ArDdEdOS;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=do4fXdb9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28511606A31D
-	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 23:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D73606A31D
+	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 23:55:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ArDdEdOS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 843641F01564;
-	Mon, 14 Dec 2026 23:53:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=do4fXdb9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C281F00936;
+	Mon, 14 Dec 2026 23:55:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797292425;
-	bh=iu9pulG7+94tyyJ5hgwDV5qIO2alPubZ5n2PJlpKRTA=;
+	d=linux-foundation.org; s=korg; t=1797292508;
+	bh=Z7kEiVOpDPdytR7TnhhjPq6kouSrRFBgqa0cSJIuePs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ArDdEdOS5aWCUXocSGOc41h7bQhoLb7mGBytyTWKtyuuDYCOalzcLFOWEAsrcmt5r
-	 KUPFjIUf9lUxcZozlYXDNXi3nJ/XmtmHCkpkkFcFEFW6kVvl0U+BUKFx9ShHhoMY2D
-	 cCPt4wjda4fmirDDP93jubNGrJgoyIzvd1q3BRDs=
-Date: Mon, 14 Dec 2026 15:53:45 -0800
-To: mm-commits@vger.kernel.org,youngjun.park@lge.com,
-	shikemeng@huaweicloud.com,nphamcs@gmail.com,kasong@tencent.com,
-	chrisl@kernel.org,baoquan.he@linux.dev,baohua@kernel.org,
+	b=do4fXdb9LOf4Q5m+92NLDYcCGJBPjPDPa4ri7mFolN5WkxAJ833NVnt65XfOflXId
+	 o2TazOSSuzQeBu+R+maywcLnmPEtgGlFy0T12JVZe8AOGZdytzGU21tUmpDyaFIpp2
+	 vTydx0yDIqRx/SFe0uWfnIVNf1aMD2nv9HtA08vY=
+Date: Mon, 14 Dec 2026 15:55:08 -0800
+To: mm-commits@vger.kernel.org,zhuhu@kylinos.cn,tj@kernel.org,
+	shakeel.butt@linux.dev,roman@kernel.org,roman.gushchin@linux.dev,
+	muchun.song@linux.dev,mkoutny@suse.com,mhocko@suse.com,mhocko@kernel.org,
+	hui.zhu@linux.dev,harry@kernel.org,hannes@cmpxchg.org,chris@chrisdown.name,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214205942.73554-1-baohua@kernel.org>
-References: <20261214205942.73554-1-baohua@kernel.org>
-Subject: + mm-swap-update-stale-comments-in-get_swap_device.patch added to mm-unstable branch
-Message-Id: <20261214235345.843641F01564@smtp.kernel.org>
+In-Reply-To: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+References: <801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name>
+Subject: + memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race.patch added to mm-unstable branch
+Message-Id: <20261214235508.A4C281F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/swap: update stale comments in get_swap_device()
+     Subject: memcg: mark the CSS_DYING read in memcg_is_dying() as a data race
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-swap-update-stale-comments-in-get_swap_device.patch
+     memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-swap-update-stale-comments-in-get_swap_device.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,65 +81,70 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-Subject: mm/swap: update stale comments in get_swap_device()
-Date: Tue, 15 Dec 2026 04:59:42 +0800
+From: Chris Down <chris@chrisdown.name>
+Subject: memcg: mark the CSS_DYING read in memcg_is_dying() as a data race
+Date: Sun, 13 Dec 2026 20:26:52 +0100
 
-__swap_duplicate() and swap_map no longer exist.  Update the comments in
-get_swap_device() to reflect the current swap cache insertion path and
-swap table implementation.
+While working on another patch series I found that freeing memory
+charged to a memcg while it goes offline can
 
-Link: https://patch.msgid.link/20261214205942.73554-1-baohua@kernel.org
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+    BUG: KCSAN: data-race in css_killed_work_fn / mod_memcg_state.part.0
+
+    write to 0xffff8ab1c029df4c of 4 bytes by task 87 on cpu 0:
+     css_killed_work_fn+0x76/0x320
+     process_one_work+0x59c/0xc50
+
+    read to 0xffff8ab1c029df4c of 4 bytes by task 161 on cpu 1:
+     mod_memcg_state.part.0+0x66/0x460
+     uncharge_batch+0x17d/0x2d0
+     __mem_cgroup_uncharge+0x64/0x90
+     __folio_put+0x12f/0x220
+     anon_pipe_put_page+0x15e/0x170
+     anon_pipe_read+0x2b6/0x6c0
+
+    value changed: 0x00000012 -> 0x00000014
+
+get_non_dying_memcg_start() and __lruvec_get_live() check it under
+rcu_read_lock(), and CSS_DYING is set at least a grace period before the
+memcg is reparented, so that doesn't matter.
+
+Other callers only use it to stop retrying a limit write, reclaim, etc
+once the cgroup is being removed so it doesn't matter.
+
+Link: https://patch.msgid.link/801e4a5faf956d31f851f91f11804f0f85534c93.1797189982.git.chris@chrisdown.name
+Signed-off-by: Chris Down <chris@chrisdown.name>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Youngjun Park <youngjun.park@lge.com>
+Acked-by: Roman Gushchin <roman@kernel.org>
+Reviewed-by: Hui Zhu <zhuhu@kylinos.cn>
+Acked-by: Michal Hocko <mhocko@suse.com>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Michal Koutný <mkoutny@suse.com>
+Cc: Hui Zhu <hui.zhu@linux.dev>
 
- mm/swapfile.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ include/linux/memcontrol.h |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/mm/swapfile.c~mm-swap-update-stale-comments-in-get_swap_device
-+++ a/mm/swapfile.c
-@@ -1950,15 +1950,15 @@ void folio_put_swap(struct folio *folio,
-  *   do_swap_page()
-  *     ...				swapoff+swapon
-  *     __swap_cache_alloc_folio()
-- *       // check swap_map
-+ *       // check swap table
-  *     // verify PTE not changed
-  *
-- * In __swap_duplicate(), the swap_map need to be checked before
-- * changing partly because the specified swap entry may be for another
-- * swap device which has been swapoff.  And in do_swap_page(), after
-- * the page is read from the swap device, the PTE is verified not
-- * changed with the page table locked to check whether the swap device
-- * has been swapoff or swapoff+swapon.
-+ * In __swap_cache_add_check(), the swap table needs to be checked before
-+ * adding a folio to the swap cache partly because the specified swap
-+ * entry may be for another swap device which has been swapoff.  And in
-+ * do_swap_page(), after the page is read from the swap device, the PTE
-+ * is verified not changed with the page table locked to check whether
-+ * the swap device has been swapoff or swapoff+swapon.
-  */
- struct swap_info_struct *get_swap_device(swp_entry_t entry)
+--- a/include/linux/memcontrol.h~memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race
++++ a/include/linux/memcontrol.h
+@@ -571,7 +571,8 @@ static inline bool mem_cgroup_disabled(v
+ 
+ static inline bool memcg_is_dying(struct mem_cgroup *memcg)
  {
+-	return memcg ? css_is_dying(&memcg->css) : false;
++	/* lockless, callers must be able to cope with seeing CSS_DYING late */
++	return memcg ? data_race(css_is_dying(&memcg->css)) : false;
+ }
+ 
+ static inline void mem_cgroup_protection(const struct mem_cgroup *root,
 _
 
-Patches currently in -mm which might be from baohua@kernel.org are
+Patches currently in -mm which might be from chris@chrisdown.name are
 
-mm-mglru-avoid-placing-rejected-folios-below-populated-gen.patch
-mm-mglru-run-aging-when-one-type-is-drained.patch
-mm-mglru-run-aging-when-one-type-is-drained-fix.patch
-mm-mglru-restrict-eviction-accounting-to-eligible-zones.patch
-mm-mglru-reduce-lru-lock-contention-by-shrinking-folio-batches-in-inc_min_seq.patch
-mm-mglru-make-swappiness=1-file-reclaim-more-aggressive.patch
-mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command-fix.patch
-mm-swap-remove-unused-swap_entry_order.patch
-mm-mglru-reparent-without-aging-the-parent-memcg-fix.patch
-mm-swap-update-stale-comments-in-get_swap_device.patch
-tools-mm-thp_swap_allocator_test-also-print-swapin-counters.patch
+memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race.patch
 
