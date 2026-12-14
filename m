@@ -1,49 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797207928;
-	b=KnEBtbsxSIQVH+Zs6q/PYpWeRmd2M/5KgmNOx+gilrCRaV+/bv2p+ww6ezb7GqF2AZtk
-	 4WpmZ38fMzsab46Va8O7rTvcCQpIBB5v9ebvvltnja+1dN4EubX0hnmSxXG2XbIUBB/QU
-	 S2Wv+Mr9YpS0OcvpBZqvFWQpHLi4UmLeq6xPuJL+yB9gSBWAgF1n5i/HMuzvL1HX4wIgj
-	 QEI01NVF6i0qf1TSbsosvPcsdq00OxPKslpnprFEf1HvUSQsHkCeosnv+QBn1VN/ZZIk6
-	 pUGORwkAe17CXLQ5mVYhNrCZNWPkExby79V1Zw8kE/ro4Fesfh446bB7KuACRQe7kqw==
+	t=1797209216;
+	b=r+nE2tgfDhJ2JMGpPlsBIufYkLU+uFM0AG21rYEO91UrYCffC4yrdULopaJRMr+evge6
+	 ylIupu+Adp8GT4baXMNSA0DrEVtCoMFbVvpshcT9bpManFgaOoSbfY4QWTqzTsc7KT3aE
+	 usbL0ux+zi4s7ce9hb8WWh+wmSNk/4yaQsz9gTel2tVbB7Gco9B4dncc8wAh+ELcrBjsv
+	 OyDuWkDCy5DcWiIa/0Se3/CEi+odlFjCgipL/7FD/qu/XX7A4OaNoz6auMDK//283NktI
+	 BqUhdhxZhKPX8c81+UlaNVWmXRx39jSxOBLX5aXXV4dprkSZdBGB0/4CIpoKgBLKFYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797207928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797209216;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=EgZnoTd38WkVZq2DsZL5MEsfRy2liEYA2bLr3jILZdc=;
-	b=q5qxnvj5q+YQzQcw/7NyZpzM+/ZWBtCxSTEvXlwRLel8SyMHqknIu1uWzYC3LhY8Z838
-	 wAIDUUYwSYoKl/J30tVwzc420tmRjLMksDn6bS0mjOUXUjHS7TIsIn356mvzF17NQN5h3
-	 sqY91cnFqQVL9ArS/Z2QJfgsvBnXJOrL5OV31B/V501k9DS6M6iuvhnbkEWjq/72NBooK
-	 YSuu9jjW1wBcqF0U4QKJzINC4K+pgMkT+lRe1wJ4d/NQGG4tsj+H0p+UsCfAtcU2H2Ux9
-	 Aba/zDNsAQAztKMD1WM9T7jNyAn0mtr5nZzTov3dN7fmU9/r+5xGFCVIpq7mabLN1LA==
+	bh=cDX2FvqTMvn8tHFGVoHbJcmQ3c+4z5nB7qopRw4o884=;
+	b=oQamNZkNrYUVI43sGd1TkpntD5KbJymr6qewV3YyDemYHI19c0/riD7msgUmJfd52gIn
+	 4KEUqHAGZhhf+8bKeOIikbOeougTsL/aXhJYvP0HF4ZsmJ2VkqkGpCy6xiZjlZNRyLL90
+	 hYLOZIImhqrlbKed7zh+Auv7Xa4wzpZ08Kziru6Fr2+VCaIPatCfTys0Tl8/GLiwfWzYE
+	 i0NE2nWyq7R2khHM0YiquenF/bfesGFua4Cl4/GePUlrj1/6GdyZVyOkfJblQ52KTZ1k/
+	 xlp3FbeG00nVszW/05Ggz9w7DwvQpw41IDgmcQrZb1tq/S9QDN3he53DU8Oc8WJsrPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LEnYrwJZ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=m5PNKlsA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556D0606A31D
-	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 00:25:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDAA2606A31D;
+	Mon, 14 Dec 2026 00:46:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LEnYrwJZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D260E1F00936;
-	Mon, 14 Dec 2026 00:25:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=m5PNKlsA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 584951F01563;
+	Mon, 14 Dec 2026 00:46:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797207928;
-	bh=EgZnoTd38WkVZq2DsZL5MEsfRy2liEYA2bLr3jILZdc=;
+	d=linux-foundation.org; s=korg; t=1797209215;
+	bh=cDX2FvqTMvn8tHFGVoHbJcmQ3c+4z5nB7qopRw4o884=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=LEnYrwJZWQL2qE1l35xe4NlX8fSSUNvl7E6Mytsc/bPP8cnDHo3DUcvCH2WeOX2eb
-	 G4SdBNTNYqla1crBZJ8bP92wXD/jLiOmjpeSGHoJhZBfbWWwxFLfJ8lO7uAhISz2zk
-	 879g+79QLXS83XNxFgJhaSqqKhllLolECv4kZ8AA=
-Date: Sun, 13 Dec 2026 16:25:27 -0800
-To: mm-commits@vger.kernel.org,tj@kernel.org,dennis@kernel.org,cl@gentwo.org,
-	ndokutovich@gmail.com,akpm@linux-foundation.org
+	b=m5PNKlsAjh5GGgoXO25fYeuuAvTfomhk5nrimr3bjwKK+ml4F0CiadJXZukJNR994
+	 oiwrp9Kjx/Q1vuyIwPJHpCUL0k0QJvz5OdqBd7HM1i1cSEdOln2QB2ga1uHeGN6g+V
+	 iEHWJIbzIGvY5N93v7ad56YusFEHNsO0yrK9oAi8=
+Date: Sun, 13 Dec 2026 16:46:54 -0800
+To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
+	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
+	qi.zheng@linux.dev,mhocko@kernel.org,kasong@tencent.com,
+	kaleshsingh@google.com,hannes@cmpxchg.org,david@kernel.org,
+	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
+	axelrasmussen@google.com,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261212201547.38-1-ndokutovich@gmail.com>
-References: <20261212201547.38-1-ndokutovich@gmail.com>
-Subject: + percpu-add-kernel-doc-summary-for-pcpu_block_refresh_hint.patch added to mm-unstable branch
-Message-Id: <20261214002527.D260E1F00936@smtp.kernel.org>
+In-Reply-To: <20261212091933.58467-1-baohua@kernel.org>
+References: <20261212091933.58467-1-baohua@kernel.org>
+Subject: + mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch added to mm-unstable branch
+Message-Id: <20261214004655.584951F01563@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +59,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: percpu: add kernel-doc summary for pcpu_block_refresh_hint()
+     Subject: mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory leak
 has been added to the -mm mm-unstable branch.  Its filename is
-     percpu-add-kernel-doc-summary-for-pcpu_block_refresh_hint.patch
+     mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/percpu-add-kernel-doc-summary-for-pcpu_block_refresh_hint.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,39 +82,99 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Nikolai Dokutovich <ndokutovich@gmail.com>
-Subject: percpu: add kernel-doc summary for pcpu_block_refresh_hint()
-Date: Sat, 12 Dec 2026 23:15:47 +0300
+From: Chris Mason <mason@kernel.org>
+Subject: mm/mglru: reset the Bloom filter under mm_list->lock to avoid a memory leak
+Date: Sat, 12 Dec 2026 17:19:33 +0800
 
-kernel-doc -Wall reports a missing initial short description for
-pcpu_block_refresh_hint() (mm/percpu.c:765): the comment starts with the
-bare function name and has no "function - description" summary.  Add one
-so the generated MM API documentation has a summary for the function.
+reset_bloom_filter() leaks a Bloom filter if two page table walkers race
+to allocate it for the same lruvec.
 
-Link: https://patch.msgid.link/20261212201547.38-1-ndokutovich@gmail.com
-Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+iterate_mm_list() picks the first walker of an iteration under
+mm_list->lock, but that walker calls reset_bloom_filter() after dropping
+the lock.  lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
+in between, which makes the next walker the first one too:
+
+    walker 1                          walker 2
+    ========                          ========
+    iterate_mm_list()
+      spin_lock(&mm_list->lock)
+      first = true
+      spin_unlock(&mm_list->lock)
+      reset_bloom_filter()
+        filters[gen] == NULL
+                                      iterate_mm_list()
+                                        first = true
+                                        reset_bloom_filter()
+                                          filters[gen] == NULL
+                                          filters[gen] = bitmap_zalloc()
+        filters[gen] = bitmap_zalloc()
+
+Nothing points to walker 2's filter after that, so it is never freed.
+
+The fix used here is to call reset_bloom_filter() before dropping
+mm_list->lock.
+
+[baohua@kernel.org: Clarify the patch title to highlight the memory leak]
+Link: https://patch.msgid.link/20261212091933.58467-1-baohua@kernel.org
+Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Dennis Zhou <dennis@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Yu Zhao <yuzhao@google.com>
+Cc: Kalesh Singh <kaleshsingh@google.com>
+Cc: <stable@vger.kernel.org>
 
- mm/percpu.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/vmscan.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/mm/percpu.c~percpu-add-kernel-doc-summary-for-pcpu_block_refresh_hint
-+++ a/mm/percpu.c
-@@ -750,7 +750,7 @@ static void pcpu_chunk_refresh_hint(stru
- }
+--- a/mm/vmscan.c~mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak
++++ a/mm/vmscan.c
+@@ -3418,11 +3418,11 @@ done:
+ 	if (*iter || last)
+ 		reset_mm_stats(walk, last);
  
- /**
-- * pcpu_block_refresh_hint
-+ * pcpu_block_refresh_hint - refresh a block's free-space hints
-  * @chunk: chunk of interest
-  * @index: index of the metadata block
-  *
+-	spin_unlock(&mm_list->lock);
+-
+ 	if (mm && first)
+ 		reset_bloom_filter(mm_state, walk->seq + 1);
+ 
++	spin_unlock(&mm_list->lock);
++
+ 	if (*iter)
+ 		mmdrop(*iter);
+ 
 _
 
-Patches currently in -mm which might be from ndokutovich@gmail.com are
+Patches currently in -mm which might be from mason@kernel.org are
 
-percpu-add-kernel-doc-summary-for-pcpu_block_refresh_hint.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+mm-mglru-count-all-generations-as-evictable.patch
+mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+mm-mglru-report-root-reclaim-to-memorypressure_level.patch
+mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
+hugetlbfs-fix-deadlock-between-hole-punching-and-memory-failure.patch
+hugetlbfs-recheck-the-vma-range-after-the-lock-wait.patch
+mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+hugetlbfs-seal-shm_hugetlb-files-against-growth.patch
+mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+mm-hugetlb_cgroup-track-in-use-folios-per-cgroup.patch
+mm-hugetlb-resolve-protnone-faults-without-a-uffd-bit.patch
+mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
+mm-make-mm_count-an-atomic_long_t.patch
+mm-mglru-reparent-without-aging-the-parent-memcg.patch
+mm-mglru-reset-the-bloom-filter-under-mm_list-lock-to-avoid-a-memory-leak.patch
 
