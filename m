@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237731;
-	b=un5U4+8/Gbd10/uQW8Re1G/INAqh/sTJDVm1nh3sSx7iGb7R7KT9e9Hg8qSeEx1sESUd
-	 SXoOMtr79Muyz5rpHKJdVVXtPzm4uQwkxkpFeUI1cjSIovgwX646ikW4MCBXN5sguTZXp
-	 DmozZxklUOuVhwYdb0zmJY92QBdHyZExW9WlpZ8mgEhdhiIYmS53D4hR96YjrQ6n4OaBY
-	 XUu901PTWgzDGNk6dY959aXoQuwmD7/VfRSCLKXAUQ6tzCl1WwN/lDsomRBjpSzbTNypJ
-	 AZ2mI/qB0Re7eYQr65w9NA9mW4IKxeRtDQbyLEtYpbVilRDx3QxESIppRwDoteeptNg==
+	t=1797237734;
+	b=ePrgAKEZqNMTTpRpy+YsEbNQgbFYUkO2HCm106decDuvPWJ+wEAxcaZVp6uhv4Kuzj0W
+	 AUDckqi1FxIMLzHebXV14MtO++NfMH/t536sDtulfGR7i+NrwXreG1qSyDriIvisU9kTw
+	 kkp9vCNfyzxX1K4obaqRNEw2nqJsZk6PRdN2w7W2TxMQqj0/U9RjLWfixvzwnHGLaDsRy
+	 6I5zUalZb+PspGt3HiL10CTo18NM1oBpKtNWao8LyT5vQ3IdDTYtdbBMhTia8f2x3tw0q
+	 HaBdzMxlcRujJ35O9QaK9qFTcURNnPMhMudUSe96WmtUwcF+68LV7I+kdu5PXKaA53A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237734;
 	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=L1StHqAxeD9rhSldCVukzNsPhb5uA4xqSXpcq1xt5gs=;
-	b=b5s4QvYLja5CH8alGOAFc0Uk8lZUjsVarlB0HnFTMnZcIiFPuE0/5aqfIkYMzq8JzLOL
-	 bKEemWODahi62yf1HuEWgLoHtE6SYGvTiHP7bpQS4GpqeZ6JxwQxom2IjJAY0cVtcS0tm
-	 NUTvuHqHbckgyVXqcfFrjEzpd73KVMqu+VlEgN+7d6iekX1mS2F68gQ1eNduG93mF4STg
-	 +gxsPbCK7x7zUNoji7O/TxjweqqM80DsokzcAmAcShw1Er2KDjny+nyOPNVeDmceeaEBD
-	 zD1q2DMFYK3rSuOAm3w8lhXtukcY0RVJHR+MEDtCsNGFZTrhv86B+II1fRiWWsNuheA==
+	bh=q+v0x97BbwJ3GHhRaf7/aCmmVYWdMvepk/zVXNg13mg=;
+	b=RNedHb/DQHea5Cao43jQPx486BQr6Sta+WSPZTeA2NlU4/oKBUmdzktkxcY9aq5sScLz
+	 o2F0f9wQdl+8tHRypo01hNZwp1cLxq9onTTnGsWRIeUahg8eEI3QIfHovxrRPq1XWmNEG
+	 hwtjrmBZQbj/WDQHykKtnTdt5MkaYgKfUDCnC/KFLlAewXlbyvfxPYUst+o8TkG5VLIrP
+	 cjIXI1CzIUJfbqJxwuOPmXW9Z+XxhWgBqGfa0eEx3GtVmuc6FDBvprfdpOvuk6hS325RI
+	 y8UMvA7lN/NRd2zF5R4jK1rvJbNuLordpMo1cXPM7g0iM7e7bI8jX2kvV6UEzfCfbpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SSTv8Lhd;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Bb5dP5TU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33BE606A31D
-	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 08:42:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E08D606A31D
+	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 08:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SSTv8Lhd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DAB71F00936;
-	Mon, 14 Dec 2026 08:42:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Bb5dP5TU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5EC1F00936;
+	Mon, 14 Dec 2026 08:42:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797237731;
-	bh=L1StHqAxeD9rhSldCVukzNsPhb5uA4xqSXpcq1xt5gs=;
+	d=linux-foundation.org; s=korg; t=1797237734;
+	bh=q+v0x97BbwJ3GHhRaf7/aCmmVYWdMvepk/zVXNg13mg=;
 	h=Date:To:From:Subject;
-	b=SSTv8LhdGDSqZbeivJE1mgwD8YmVldUmRR6UcItffwIQq2LCtNhOGN2Fl7FM8zEML
-	 4bNgEm3w+4y7lo7sUGcsxauGEYvZ7ABqMkXGABDGYdZOuGe0QodegdPnTsf1OP3YBQ
-	 VJXL7Uts47MKOwugJJT+B/qzIDrr1zgvaLjTCHKg=
-Date: Mon, 14 Dec 2026 00:42:10 -0800
+	b=Bb5dP5TUS4E5OkRNQsJPaacAqkLtkScPN7unoEqUyPwiKakfa8Kysd99VtIJ7LAnC
+	 qCZUd6jScGDgJ6XYB7N/mnSVG7X57keAj1bzs9bpFyp9ZDDv9HHlHwbif0RwAhPHRK
+	 KndYNL0Uv9IKV36/H+YchAn1Qd334HEeL3nnfFXs=
+Date: Mon, 14 Dec 2026 00:42:13 -0800
 To: mm-commits@vger.kernel.org,shuah@kernel.org,rppt@kernel.org,
 	peterx@redhat.com,panteleev_p@mcst.ru,ljs@kernel.org,kas@kernel.org,
 	david@kernel.org,azpijr@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: + userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch added to mm-new branch
-Message-Id: <20261214084211.2DAB71F00936@smtp.kernel.org>
+Subject: + userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch added to mm-new branch
+Message-Id: <20261214084214.0B5EC1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,12 +53,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: userfaultfd: don't wait on a missing entry for an RWP fault
+     Subject: userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker
 has been added to the -mm mm-new branch.  Its filename is
-     userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
+     userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -88,38 +88,40 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: userfaultfd: don't wait on a missing entry for an RWP fault
+Subject: userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker
 Date: Fri, 11 Dec 2026 22:10:00 -0800
 
-"userfaultfd: don't wait on a missing entry for a write-protect fault"
-fixed a hang for VM_UFFD_WP.  VM_UFFD_RWP faults have the same hang:
+UFFDIO_ZEROPAGE fails with -EEXIST on an address whose missing fault it is
+meant to resolve, when a uffd-wp marker sits in the PTE.  The faulting
+thread is not woken.  A monitor which takes -EEXIST to mean "already
+filled" and does UFFDIO_WAKE sends the thread round the same fault
+forever.
 
-  CPU0 (read fault)                    CPU1 (monitor)
+That happens for a range registered MISSING|WP in two cases:
 
-  handle_pte_fault()
-    userfaultfd_pte_rwp() is true
-    do_uffd_rwp()
-      pte_unmap()
-                                       madvise(MADV_DONTNEED)
-                                         zap_pte_range()
-                                           the PTE is now none
-                                       userfaultfd_rwprotect()
-                                         mrwprotect_range()
-                                           nothing to unprotect
-                                         wake_userfault()
-                                           CPU0 is not queued yet
-      handle_userfault(vmf, VM_UFFD_RWP)
-        __add_wait_queue()
-        userfaultfd_must_wait()
-          pte_none(ptent): return true
-        schedule()
+- a MAP_PRIVATE shmem or file mapping: UFFDIO_WRITEPROTECT on a none
+  PTE installs a marker, and UFFDIO_ZEROPAGE on a private mapping goes
+  to mfill_atomic_pte_zeropage()
 
-RWP never leaves a marker in a none entry, so a none entry is not
-RWP-protected and there is nothing to wait for.  Treat VM_UFFD_RWP like
-VM_UFFD_WP in the pte_none(), pmd_none() and huge_pte_none() tests.
-do_huge_pmd_uffd_rwp() and hugetlb_fault() reach them the same way.
+- an anonymous mapping with UFFD_FEATURE_WP_UNPOPULATED
 
-Fixes: 2d427bb01639 ("mm/userfaultfd: add RWP fault delivery and expose UFFDIO_REGISTER_MODE_RWP")
+A read of the marked address goes handle_pte_marker() -> do_pte_missing()
+and reports a VM_UFFD_MISSING fault.  mfill_atomic_pte_zeropage() then
+refuses anything but pte_none().  mfill_atomic_install_pte(), which
+UFFDIO_COPY uses, already accepts a marker for this reason.
+
+Then userfaultfd(2) manpage tells users that with
+UFFDIO_REGISTER_MODE_MISSING the faulting thread stays stopped until the
+fault is resolved by either UFFDIO_COPY or UFFDIO_ZEROPAGE.  The kernel
+does report a missing fault on an address which holds a uffd-wp marker,
+and UFFDIO_COPY resolves it, but UFFDIO_ZEROPAGE fails with -EEXIST and
+leaves the thread stopped.
+
+Accept a uffd-wp marker in mfill_atomic_pte_zeropage() too, and keep the
+write protection it held on the zero page PTE, as do_anonymous_page()
+does, so a later write is still reported.  Test pte_none() first, so
+the common case does not pay for decoding a marker.
+
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
@@ -132,96 +134,63 @@ Cc: Shuah Khan <shuah@kernel.org>
 ---
 Testing (x86_64 KVM guest, with and without this patch):
 
-To hit the window reliably, a test-only 2 second delay was added between
-pte_unmap() and handle_userfault() in do_uffd_rwp(),
-do_huge_pmd_uffd_rwp() and hugetlb_fault().  One thread reads an
-RWP-protected page.  During the delay another thread does MADV_DONTNEED
-on it and then unprotects it with UFFDIO_RWPROTECT.  Nothing reads fault
-messages.
+A thread reads an address holding a uffd-wp marker in a range registered
+MISSING|WP.  The monitor answers each MISSING fault with UFFDIO_ZEROPAGE
+and wakes the thread on -EEXIST.
 
-                              without patch   with patch
-  anon pte                    3/3 hung        3/3 completed
-  THP pmd                     3/3 hung        3/3 completed
-  hugetlb                     3/3 hung        3/3 completed
-  shmem pte                   2/2 hung        2/2 completed
-  page table freed, pmd_none  2/2 hung        2/2 completed
+                                without patch       with patch
+  MAP_PRIVATE memfd             3/3 never complete  3/3 completed
+  MAP_PRIVATE tmpfs file        3/3 never complete  3/3 completed
+  anon, WP_UNPOPULATED          3/3 never complete  3/3 completed
 
-Unlike the write-protect case, this one also hits without the delay.
-Eight reader/unprotect pairs on a 64 CPU guest, 20 seconds per run,
-counting readers left asleep:
+Without the patch the monitor saw about 100,000 MISSING faults and
+-EEXIST returns in 3 seconds.  With it the first UFFDIO_ZEROPAGE
+succeeds, the read returns zero, the PTE maps the zero page with the
+uffd-wp bit set, and a later write raises one write-protect fault.
 
-                              without patch   with patch
-  anon pte                    2 in 2.57M      0 in 2.59M
-  anon pte, reader preempted  352 in 725k     0 in 1.26M
-  THP pmd                     0 in 505k       0 in 488k
-  THP pmd, reader preempted   110 in 343k     0 in 375k
-  hugetlb                     547 in 125k     0 in 148k
-  hugetlb, reader preempted   556 in 107k     0 in 99k
+Unchanged with the patch: DONTWAKE is honoured, hugetlb still gets
+-EINVAL, and present, poison, guard and swap entries still get -EEXIST.
+UFFDIO_ZEROPAGE holding the page table lock serializes correctly against
+UFFDIO_WRITEPROTECT and a read fault on the same page.
 
-("reader preempted": a SCHED_FIFO thread preempts the reader in the
-window.)
+uffd-unit-tests, uffd-stress and uffd-wp-mremap pass with and without the
+patch, with KASAN and lockdep enabled and no reports.
 
-Faults which should still wait do so with the patch: a region also
-registered MISSING or MINOR (the retried fault blocks as a missing or
-minor fault and its message is delivered), and a page which was
-migrated, paged out or had its THP split but was not unprotected.  A
-thread whose page is dropped and never unprotected now completes
-instead of waiting, and no RWP message is sent for it.
+UFFDIO_ZEROPAGE over 256MB of none PTEs, medians of ten 20 second runs:
+27.30ns/page without the patch, 27.50ns/page with it (ranges 27.2-27.7
+and 27.4-27.9).
 
-uffd-unit-tests (122/122), uffd-stress and uffd-wp-mremap pass with and
-without the patch, with KASAN and lockdep enabled and no reports.
+ mm/userfaultfd.c |   12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-The patch changes only a constant mask on the slow path, so no
-performance test was run.
-
- mm/userfaultfd.c |   15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
-
---- a/mm/userfaultfd.c~userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault
+--- a/mm/userfaultfd.c~userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker
 +++ a/mm/userfaultfd.c
-@@ -2639,7 +2639,7 @@ static inline bool userfaultfd_huge_must
+@@ -618,7 +618,7 @@ static int mfill_atomic_pte_zeropage(str
+ 	struct vm_area_struct *dst_vma = state->vma;
+ 	unsigned long dst_addr = state->dst_addr;
+ 	pmd_t *dst_pmd = state->pmd;
+-	pte_t _dst_pte, *dst_pte;
++	pte_t _dst_pte, *dst_pte, dst_ptep;
+ 	spinlock_t *ptl;
+ 	int ret;
  
- 	/* Entry is still missing, wait for userspace to resolve the fault. */
- 	if (huge_pte_none(pte))
--		return !(reason & VM_UFFD_WP);
-+		return !(reason & (VM_UFFD_WP | VM_UFFD_RWP));
- 	/* UFFD PTE markers require userspace to resolve the fault. */
- 	if (pte_is_uffd_marker(pte))
- 		return true;
-@@ -2685,10 +2685,11 @@ static inline bool userfaultfd_huge_must
-  * UFFDIO_COPY|ZEROPAGE are being run simultaneously on two different
-  * threads.
-  *
-- * A pte_none() entry means wait, except for a write-protect fault: a pte_none()
-- * entry is not write-protected, so there is nothing for userspace to resolve,
-- * and the UFFDIO_WRITEPROTECT unprotect which cleared it may already have
-- * been and gone without waking us.  Return false and the fault is retried.
-+ * A pte_none() entry means wait, except for a WP or RWP fault: a pte_none()
-+ * entry is not protected, so there is nothing for userspace to resolve, and
-+ * the UFFDIO_WRITEPROTECT or UFFDIO_RWPROTECT unprotect which cleared it may
-+ * already have been and gone without waking us.  Return false and the fault
-+ * is retried.
-  */
- static inline bool userfaultfd_must_wait(struct userfaultfd_ctx *ctx,
- 					 struct vm_fault *vmf,
-@@ -2719,7 +2720,7 @@ static inline bool userfaultfd_must_wait
- again:
- 	_pmd = pmdp_get_lockless(pmd);
- 	if (pmd_none(_pmd))
--		return !(reason & VM_UFFD_WP);
-+		return !(reason & (VM_UFFD_WP | VM_UFFD_RWP));
- 
- 	/*
- 	 * A race could arise which would result in a softleaf entry such as
-@@ -2751,7 +2752,7 @@ again:
- 	ret = true;
- 	/* Entry is still missing, wait for userspace to resolve the fault. */
- 	if (pte_none(ptent)) {
--		ret = !(reason & VM_UFFD_WP);
-+		ret = !(reason & (VM_UFFD_WP | VM_UFFD_RWP));
- 		goto out;
+@@ -637,8 +637,14 @@ static int mfill_atomic_pte_zeropage(str
+ 		goto out_unlock;
  	}
- 	/* UFFD PTE markers require userspace to resolve the fault. */
+ 	ret = -EEXIST;
+-	if (!pte_none(ptep_get(dst_pte)))
+-		goto out_unlock;
++	dst_ptep = ptep_get(dst_pte);
++	/* A uffd-wp marker holds no data, only the protection: keep that */
++	if (unlikely(!pte_none(dst_ptep))) {
++		if (pte_is_uffd_wp_marker(dst_ptep))
++			_dst_pte = pte_mkuffd(_dst_pte);
++		else
++			goto out_unlock;
++	}
+ 	set_pte_at(dst_vma->vm_mm, dst_addr, dst_pte, _dst_pte);
+ 	/* No need to invalidate - it was non-present before */
+ 	update_mmu_cache(dst_vma, dst_addr, dst_pte);
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
