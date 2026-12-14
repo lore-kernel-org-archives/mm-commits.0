@@ -1,50 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237740;
-	b=h5gUM2ha+2uG3y3KDnBMvwDXLQUI+xfPnBDN9PTB4q0R3zgOb0mbPdKH3cuaREH8Cwts
-	 JpO9FI8OIdaLEVQtxgYAZOZtb4r4eIeH3HzBWI0cYmHRvgmHJCNFKt6WIcV0mEZOlXKyV
-	 AF3xybs3bvfWApz7MZggxXgOekvB82Q/l8yw1IlxmZ3rRL7XQPMqlYdvWy0wuiTmOMZFu
-	 E/iA4auyAzefg5O+8FhinPnto3RV334xZ1WJz05IMvYWw0u9HDJn3pl7rR8htSsPDtTqA
-	 uuJUI65uiHvc10YZxSdmRlejBAyAWQo73dwMKRNTiUC0el7OrMhtmEEwMxQ1lSfGIbA==
+	t=1797237747;
+	b=vCYFuiWpDcsoLNvaACoNVNqtoKB8cQDCNKSZLiXkTWlT4ji3WyZ8xQu6UfV0yG6PK4u+
+	 jnK8TwVeUbsfFvuTJWVnWGeJS3l4jtfDjFHPcX3SAfIsQS4q9+gesvOrLnt59MtJIU7Ub
+	 bZFK+8q1r+KIzuZatTObvwHbv/PQxBOaf679mbfJafeU78nx2H6jTCvvktuDoY8G7nG7v
+	 i41biZ4qIfVXlwG/Ruc1WhcqJexToV/zGUEDcZJiX0I+J6/uWpRXTP/GVcxAYlaW88iwO
+	 Gfz7G+VahKb7yIXLlboIqyOIB3FL3U7YMJoG3SCO1b4mtZd2cF+yi1Ex5Jt68qjHTJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237740;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=8wk4pBK/D7SStIaA3f/9wkrSDCs2Z52ufgPt53TQCBA=;
-	b=3sBT3hBgNl7IfyW9k2vC3zLllOg4ObFqHpzeW2rC1mbAoyYK3F7rhiuiq9sKsKxadbTP
-	 L6J1jLkiOBaD8tfXsBapzkr7gWL15Lh6qeoMJQVbsviuOkw5LAoPvRQG5d9Bx6x50Oldn
-	 PaPAWGRuSdS82Y8yuckGa6NcI6Xo9F2l/GXJMRds7l+cb6EHeerj2yokfgrp6woGLVIfH
-	 BDEnxSH0IKDyn92B4psZVrjBHO0YdWKkuoUPdoWRvS8VQAlt3u/FvNZ0tbK5Nky2oF229
-	 nf4q3YqDlw4to2ZVH6K4w8rSwLo9tEdmynzHvazAo0Wg3T0DfBITH1xqcIEWlQxXLLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237747;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=VCM49EIbQ5S04JuvhJALgw0VX9ToXUCUujhrfxQmKuM=;
+	b=0cWmH81iXEAV56YVIs+6CxFDoy+NfHsMULxf7elBVXKo2xsId8lxJ3qxQQ0glUd7TjhE
+	 GVmGGWp2A8/k67nHfUWcHFCDv4vM2ANvKFRTACgxgRzDk+xcFzEcD1eRxxGtEvxmQl3k2
+	 b0PvAMi9FT7LuLB0894GHP2NawpdHfSe9FHFviXCG+TJ57bYD7Pd8qHJUBY5DLaD5SBOz
+	 s98WQ0yJUmEH0aSpRLKZvYCseT5gX+imprOdu/X12tAn1bMBMrwapFeARyIwslcFNtWPM
+	 LX6CjgHDi/iURKzBmBChWa99XED+Ae4p8ZLWdt7piJJMWTD/qTXxg0T/KAx9wAyG70Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fPrhb0eR;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yma82fUS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE4E606A31D
-	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 08:42:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B642606A685
+	for <mm-commits@vger.kernel.org>; Mon, 14 Dec 2026 08:42:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fPrhb0eR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D8731F01563;
-	Mon, 14 Dec 2026 08:42:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yma82fUS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C86031F01570;
+	Mon, 14 Dec 2026 08:42:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797237740;
-	bh=8wk4pBK/D7SStIaA3f/9wkrSDCs2Z52ufgPt53TQCBA=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=fPrhb0eRSLfflE47f8E2I4v9niLsEZ6qkp0m7Vyt6Wsk3TNaNgBedAtygR5HRD/et
-	 yCnuOs8l8K8qYNfK7x1S1ZqRQyWpU+4H48fCkD0774GFTL9oglIUMDax5TJPZUm84s
-	 hxZ9pOiJ6mH4+XYv3YlT0TW3/B5yGsGxG9D6mgZ0=
-Date: Mon, 14 Dec 2026 00:42:20 -0800
+	d=linux-foundation.org; s=korg; t=1797237746;
+	bh=VCM49EIbQ5S04JuvhJALgw0VX9ToXUCUujhrfxQmKuM=;
+	h=Date:To:From:Subject;
+	b=yma82fUSbz48rWvUVczeeIy4mokb0VM3ZrJXIOQi54k27y2W1Y3SypWb8/RVDJDSe
+	 VeJ3viAoDC4+KPNW9F4mgB5f3Y+ae9iphuJmuZimf0LvInh3RvFdRGo6qnHMoczFBk
+	 tM/r2hfluqrzwO71ohiohvEp02uwiQyRTVgAidCM=
+Date: Mon, 14 Dec 2026 00:42:26 -0800
 To: mm-commits@vger.kernel.org,shuah@kernel.org,rppt@kernel.org,
 	peterx@redhat.com,panteleev_p@mcst.ru,ljs@kernel.org,kas@kernel.org,
 	david@kernel.org,azpijr@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <ax-lkTE08MmYm8Mm@kernel.org>
-References: <ax-lkTE08MmYm8Mm@kernel.org>
-Subject: + userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker-fix.patch added to mm-new branch
-Message-Id: <20261214084220.8D8731F01563@smtp.kernel.org>
+Subject: + selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch added to mm-new branch
+Message-Id: <20261214084226.C86031F01570@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +53,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker-fix
+     Subject: selftests/mm: test UFFDIO_ZEROPAGE on a uffd-wp marker
 has been added to the -mm mm-new branch.  Its filename is
-     userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker-fix.patch
+     selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker-fix.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -91,50 +88,110 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker-fix
-Date: Mon, 14 Dec 2026 00:40:00 -0800
+Subject: selftests/mm: test UFFDIO_ZEROPAGE on a uffd-wp marker
+Date: Sat, 12 Dec 2026 01:25:00 -0800
 
-s/dst_ptep/old_dst_pte/, per Mike
+Add wp-marker-zeropage to uffd-unit-tests.  On a range registered
+MISSING|WP it write-protects an unpopulated page, which leaves a uffd-wp
+marker, then resolves it with UFFDIO_ZEROPAGE as a monitor would for a
+MISSING fault there.  The ioctl must succeed, the page must read as zero
+and pagemap must still show it write-protected.
 
-Link: https://lore.kernel.org/ax-lkTE08MmYm8Mm@kernel.org
+It runs on anonymous memory with UFFD_FEATURE_WP_UNPOPULATED.  Without
+"userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker" it fails with
+-EEXIST.
+
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Mike Rapoport <rppt@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Cc: Peter Xu <peterx@redhat.com>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Pavel V. Panteleev <panteleev_p@mcst.ru>
 Cc: Shuah Khan <shuah@kernel.org>
+Cc: Pavel V. Panteleev <panteleev_p@mcst.ru>
+---
+Testing (x86_64 KVM guest):
 
- mm/userfaultfd.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Without "userfaultfd: let UFFDIO_ZEROPAGE fill a uffd-wp marker":
 
---- a/mm/userfaultfd.c~userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker-fix
-+++ a/mm/userfaultfd.c
-@@ -618,7 +618,7 @@ static int mfill_atomic_pte_zeropage(str
- 	struct vm_area_struct *dst_vma = state->vma;
- 	unsigned long dst_addr = state->dst_addr;
- 	pmd_t *dst_pmd = state->pmd;
--	pte_t _dst_pte, *dst_pte, dst_ptep;
-+	pte_t _dst_pte, *dst_pte, old_dst_pte;
- 	spinlock_t *ptl;
- 	int ret;
+  # failed reason: [UFFDIO_ZEROPAGE on a uffd-wp marker: -17]
+  not ok 40 wp-marker-zeropage on anon
+
+and the run carries on to the end: 122 pass, 1 fail.  With it, 123 pass.
+No other test changed.
+
+ tools/testing/selftests/mm/uffd-unit-tests.c |   52 +++++++++++++++++
+ 1 file changed, 52 insertions(+)
+
+--- a/tools/testing/selftests/mm/uffd-unit-tests.c~selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker
++++ a/tools/testing/selftests/mm/uffd-unit-tests.c
+@@ -404,6 +404,51 @@ static void uffd_wp_unpopulated_test(uff
+ 	uffd_test_pass();
+ }
  
-@@ -637,10 +637,10 @@ static int mfill_atomic_pte_zeropage(str
- 		goto out_unlock;
- 	}
- 	ret = -EEXIST;
--	dst_ptep = ptep_get(dst_pte);
-+	old_dst_pte = ptep_get(dst_pte);
- 	/* A uffd-wp marker holds no data, only the protection: keep that */
--	if (unlikely(!pte_none(dst_ptep))) {
--		if (pte_is_uffd_wp_marker(dst_ptep))
-+	if (unlikely(!pte_none(old_dst_pte))) {
-+		if (pte_is_uffd_wp_marker(old_dst_pte))
- 			_dst_pte = pte_mkuffd(_dst_pte);
- 		else
- 			goto out_unlock;
++/*
++ * A monitor resolves a MISSING fault on a uffd-wp marker with
++ * UFFDIO_ZEROPAGE.  If that fails with -EEXIST the fault is retried
++ * forever, so it must fill the page and keep the write protection.
++ */
++static void uffd_wp_marker_zeropage_test(uffd_global_test_opts_t *gopts,
++					 uffd_test_args_t *args)
++{
++	struct uffdio_zeropage zeropage = { 0 };
++	uint64_t value;
++	int pagemap_fd;
++
++	if (uffd_register(gopts->uffd, gopts->area_dst, gopts->page_size,
++			  true, true, false))
++		err("register failed");
++
++	pagemap_fd = pagemap_open();
++
++	wp_range(gopts->uffd, ptr_to_u64(gopts->area_dst), gopts->page_size, true);
++	value = pagemap_get_entry(pagemap_fd, gopts->area_dst);
++	pagemap_check_wp(value, true);
++
++	zeropage.range.start = ptr_to_u64(gopts->area_dst);
++	zeropage.range.len = gopts->page_size;
++	if (ioctl(gopts->uffd, UFFDIO_ZEROPAGE, &zeropage)) {
++		uffd_test_fail("UFFDIO_ZEROPAGE on a uffd-wp marker: %"PRId64,
++			       (int64_t)zeropage.zeropage);
++		goto out;
++	}
++
++	value = pagemap_get_entry(pagemap_fd, gopts->area_dst);
++	if (!(value & PM_UFFD_WP)) {
++		uffd_test_fail("uffd-wp bit lost");
++		goto out;
++	}
++	if (*(volatile char *)gopts->area_dst) {
++		uffd_test_fail("page is not zero");
++		goto out;
++	}
++
++	uffd_test_pass();
++out:
++	close(pagemap_fd);
++}
++
+ struct wp_copy_args {
+ 	uffd_global_test_opts_t *gopts;
+ 	char *src;
+@@ -2749,6 +2794,13 @@ uffd_test_case_t uffd_tests[] = {
+ 		.mem_targets = MEM_ANON,
+ 		.uffd_feature_required =
+ 		UFFD_FEATURE_PAGEFAULT_FLAG_WP | UFFD_FEATURE_WP_UNPOPULATED,
++	},
++	{
++		.name = "wp-marker-zeropage",
++		.uffd_fn = uffd_wp_marker_zeropage_test,
++		.mem_targets = MEM_ANON,
++		.uffd_feature_required =
++		UFFD_FEATURE_PAGEFAULT_FLAG_WP | UFFD_FEATURE_WP_UNPOPULATED,
+ 	},
+ 	{
+ 		.name = "wp-copy-reregister",
 _
 
 Patches currently in -mm which might be from akpm@linux-foundation.org are
