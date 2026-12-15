@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313630;
-	b=aJ3q2KsYfvsJubjN/r5OGA/nDB6yBaodDOUIY7yqqT+f2g2Y6+8p9uSMdfXUarE2r1d0
-	 6y1ESR3PdXP42JT7zOG6JzTWyBFUInht03w27gyxhDh7tYyNv3ibmiFNvANdjl+OWJGoN
-	 zo0VQilHdt5q6NQ9ohK00hyeUljiXRtddiwhxysYyHPyvm+SBdClYYV2Iyhde14w16jlL
-	 JeZE7zn+I7fca7e2IC0soqr+w/iWIYJFLJA9rPt5ZBEJZTEi1fmMCQoRlXiTChoA60sju
-	 8wj43TGJ3Zt5oAlfLYxLbefEbqK9zUxLwLW45i5q8fVryHWtnmDLusPzSQZR0vLeUVw==
+	t=1797313631;
+	b=Mn8UF+/KNr5aGvJZcZRhECT9gukOnebJTD8yBJx9kE6FBAX9IojnJ0YICFE1yEK+647r
+	 tj3GB082mhSWECzEGUJ5DNzMiIIDWScc2bPUyTEs+dUkmMK7CmCjs8so20MWL+xFhc/08
+	 GcfS+SCCw9L6UO3IPAuHLy4SrpyXaTliYj+mmaIy+E9Y3Bxf+sHYKJcdo7w1bUYKaNBMO
+	 BG8mEP27h1j2befA3ep8eDuFwQH9dzcCNpSbg6cd8sv7VJmMnvJsDbTDFuUNFzOYsVp7l
+	 v8gwFavgL4CC5F82trX+CWS9C4YgUtH0GpICtQEfcTRsHbY3Ur6jsBY2tT0G2y9pQQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313630;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313631;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=kEfqMWjfebNW+sJj8PtVV4Ol3Hlj/er1yzZLJSu/Jy0=;
-	b=m41ioy2Y2bGtFs5pwOeVrvGCGt9YPX8zCqj5SZs3dusClHJYIpBQtO8/iAKuGzRwjUE7
-	 mKWj69d3YEewL7NAh6NzVOubc+RB9yyqE6zfwGx2hmQJkt+6A//Ng9c75WTGKU91ZJue9
-	 2MBjbS40YSsiSMfHd2TliM+CmsTLCDrVlQbhH4+KK8bD4bGi1oLNjJpALlZLlSFL18g3v
-	 o6KfDd7RsIYcZpCLWDr9PMeqhGz3sakR2jWw4BR54gDvhXp58FWQ0VjGLE7wPX6og3sVE
-	 CwKiFkNowvmOyQ9dH6GD0+tKGuFkI4+0k27g2mhHr+Rd43+IAzZTgI9L5hJJx5PcXZg==
+	bh=9C/bKUHQCe5ul7MIDMPFWYa9LLiTl7wx1nm0o/0bm6o=;
+	b=TCyzeCNEopKsQ5zcsLCCS9R31zBbXIDIqKlp0XvKOsSf4eDyR/ZV9ojAVn94MdzPtoc/
+	 woG2MaxfUPfPvPJAwaJzfDzhcIW+6DT4UV8TS+f9IDLeVRA29Xj+b6NGXa5/UTuvSxONd
+	 QD2ZuyYg64uiyPA2PYZwa0hml7bn5Dx+h023kCih5F0Ic+1zZ9Jqtc1E+KNOUZovN63ac
+	 pvl5hsCGRPBmoDbS4i75CparbLRiu89ZNaHN15L6zdAY6BpUkXmM+sdYBilNJCb9NpxgC
+	 cfpmZJxjcr9AXMPrjHN8Ks/b+ErRoJehl1fxqoxfaXzLs9Dn0p4o5y91D1SX5N+Kj8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VzWmfl09;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JclD2kLy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7C8606A322;
-	Tue, 15 Dec 2026 05:47:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF85E606A31F
+	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=VzWmfl09
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F7D1F00936;
-	Tue, 15 Dec 2026 05:47:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JclD2kLy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989E71F00936;
+	Tue, 15 Dec 2026 05:47:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313630;
-	bh=kEfqMWjfebNW+sJj8PtVV4Ol3Hlj/er1yzZLJSu/Jy0=;
+	d=linux-foundation.org; s=korg; t=1797313631;
+	bh=9C/bKUHQCe5ul7MIDMPFWYa9LLiTl7wx1nm0o/0bm6o=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=VzWmfl090WGK4a9dssY9E0D8AZcnuiuxs4YrH3juF+jVjRLarGtivZeRRdicUH9wn
-	 r2srFWX46MmsZkrJs+XTmoGRF0UhumWc4GEQ0ymUjnHSVjvRd+dbGF5TkurKPDI1W3
-	 Gt9ITAdmA0jyU+qUl35ggrYy7pPQ6jp4BkarodbY=
-Date: Mon, 14 Dec 2026 21:47:09 -0800
-To: mm-commits@vger.kernel.org,yaozhenguo1@gmail.com,yaoma@linux.alibaba.com,
-	tglx@kernel.org,stable@vger.kernel.org,pmladek@suse.com,mrungta@google.com,
-	liusong@linux.alibaba.com,dianders@chromium.org,bradley.morgan@linux.dev,
-	thnkslprpt@gmail.com,akpm@linux-foundation.org
+	b=JclD2kLykWzvssyqmeebBmErdbZFyWPQYCWWG/WetXN/NMHTWMa79WNeqpLgOZufj
+	 i7bJIFD+qJbqBxfeFYoUqICwmsdWXNMzGAXjEp+Pc0d+fI0D9kCpUO5l+FB/av7Sxy
+	 /bn9uAlvNN7f67l6A0rql/n38C0QVZCos7JJb3mc=
+Date: Mon, 14 Dec 2026 21:47:11 -0800
+To: mm-commits@vger.kernel.org,simona.vetter@ffwll.ch,paulmck@kernel.org,
+	nilay@linux.ibm.com,elver@google.com,ecree.xilinx@gmail.com,
+	dhowells@redhat.com,corbet@lwn.net,andriy.shevchenko@linux.intel.com,
+	ajordanr@google.com,zhangcoder@yeah.net,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261206044337.93661-1-thnkslprpt@gmail.com>
-References: <20261206044337.93661-1-thnkslprpt@gmail.com>
-Subject: [merged mm-nonmm-stable] watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound.patch removed from -mm tree
-Message-Id: <20261215054710.55F7D1F00936@smtp.kernel.org>
+In-Reply-To: <20261212075956.12809-1-zhangcoder@yeah.net>
+References: <20261212075956.12809-1-zhangcoder@yeah.net>
+Subject: [merged mm-nonmm-stable] list-make-list_count_nodes-take-a-const-head.patch removed from -mm tree
+Message-Id: <20261215054711.989E71F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,73 +57,52 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: watchdog/softlockup: fix CPU utilization across counter wraparound
+     Subject: list: make list_count_nodes() take a const head
 has been removed from the -mm tree.  Its filename was
-     watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound.patch
+     list-make-list_count_nodes-take-a-const-head.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Avi Weiss <thnkslprpt@gmail.com>
-Subject: watchdog/softlockup: fix CPU utilization across counter wraparound
-Date: Sun,  6 Dec 2026 06:43:37 +0200
+From: Ziran Zhang <zhangcoder@yeah.net>
+Subject: list: make list_count_nodes() take a const head
+Date: Sat, 12 Dec 2026 15:59:55 +0800
 
-update_cpustat() keeps the low 16 bits of each quantized CPU time counter.
-Subtracting two u16 values promotes them to int, so a counter that wraps
-gives a negative delta.
+list_count_nodes() never modifies the head it traverses, so make the head
+argument const.
 
-For the sample that spans the wraparound, the softlockup report can show
-100% utilization instead of 58%, for example when the counter advances
-from 65500 to 100 over the default four-second sample period.
+No functional change.
 
-Store the difference in a u16 to recover the modular delta before scaling
-it.  Keep the percentage in an unsigned int until after applying the 100%
-cap.
-
-Link: https://patch.msgid.link/20261206044337.93661-1-thnkslprpt@gmail.com
-Fixes: d7037381d002 ("watchdog/softlockup: Low-overhead detection of interrupt storm")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Link: https://patch.msgid.link/20261212075956.12809-1-zhangcoder@yeah.net
+Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Petr Mladek <pmladek@suse.com>
-Cc: Douglas Anderson <dianders@chromium.org>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Bitao Hu <yaoma@linux.alibaba.com>
-Cc: ZhenguoYao <yaozhenguo1@gmail.com>
-Cc: Mayank Rungta <mrungta@google.com>
-Cc: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: <liusong@linux.alibaba.com>
-Cc: <stable@vger.kernel.org> # v6.18+
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Cc: Paul E. McKenney <paulmck@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Jordan R Abrahams-Whitehead <ajordanr@google.com>
+Cc: Marco Elver <elver@google.com>
+Cc: Edward Cree <ecree.xilinx@gmail.com>
+Cc: Simona Vetter <simona.vetter@ffwll.ch>
 
- kernel/watchdog.c |    8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ include/linux/list.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/kernel/watchdog.c~watchdog-softlockup-fix-cpu-utilization-across-counter-wraparound
-+++ a/kernel/watchdog.c
-@@ -489,8 +489,8 @@ static u16 get_16bit_precision(u64 data_
- static void update_cpustat(void)
+--- a/include/linux/list.h~list-make-list_count_nodes-take-a-const-head
++++ a/include/linux/list.h
+@@ -810,7 +810,7 @@ static inline void list_splice_tail_init
+  * list_count_nodes - count nodes in the list
+  * @head:	the head for your list.
+  */
+-static inline size_t list_count_nodes(struct list_head *head)
++static inline size_t list_count_nodes(const struct list_head *head)
  {
- 	int i;
--	u8 util;
--	u16 old_stat, new_stat;
-+	unsigned int util;
-+	u16 old_stat, new_stat, delta;
- 	struct kernel_cpustat kcpustat;
- 	u64 *cpustat = kcpustat.cpustat;
- 	u8 tail = __this_cpu_read(cpustat_tail);
-@@ -501,7 +501,9 @@ static void update_cpustat(void)
- 	for (i = 0; i < NUM_STATS_PER_GROUP; i++) {
- 		old_stat = __this_cpu_read(cpustat_old[i]);
- 		new_stat = get_16bit_precision(cpustat[tracked_stats[i]]);
--		util = DIV_ROUND_UP(100 * (new_stat - old_stat), sample_period_16);
-+		/* Take the delta modulo 2^16 before scaling it. */
-+		delta = new_stat - old_stat;
-+		util = DIV_ROUND_UP(100U * delta, sample_period_16);
- 		/*
- 		 * Since we use 16-bit precision, the raw data will undergo
- 		 * integer division, which may sometimes result in data loss,
+ 	struct list_head *pos;
+ 	size_t count = 0;
 _
 
-Patches currently in -mm which might be from thnkslprpt@gmail.com are
+Patches currently in -mm which might be from zhangcoder@yeah.net are
 
 
