@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313619;
-	b=vherYMq7MvAEWOZowDI8ynrM5RfcwL+Q2bV/A08maNarasiAzuNamfdilgWLjX/SQAsp
-	 8so64EJZGH1u/lAHR/b/MaXel077pdMnPSKWOh1PVzyWm/a95VqeT9DY9XOBTTwm5BDBe
-	 v6E06ZbNLuVAiSAlsjxXGhePBsLRoFik9Pjj8v+KMVcIKYZTQlO1W0hJoLm/C9IgwniVs
-	 ko1fLuDI+dP4jbgQ3VDHHrP1V0Vx3v/hIpp/Q9DuN/3Hs0yxXuLGEhwQRGt4cAwUYFuwU
-	 24gjH0KCTReYhSh2AOlYxI1zw+VM25R4UhE7ZJ/PUN0LlQgDhacT+4TQDyfxl0zAVzA==
+	t=1797313622;
+	b=joIWA6C2VmFTgx3704wMHDJyrwxA0KyKKgxldWL/UEtEX7JDpPMxqOJYiQJq/p9N0hBf
+	 2+mvDjsfzKxDvptIY3rr7YDCagI5zPcm/mq/KbP8r0avA7HQa6DwsLjCkUGkbCCOLPqJi
+	 zDpBiGVucS3RHN/xH3tQ7Fwd3hyKr7LVg1aZofraX7HEqkGZa/cM12mRbyPBCgsbFvb7m
+	 KtqmtMMPqSe+cz0WOP4nKR8mKX/EYouU+fh35S8QbNUIyURVe3idNjkTNkPy7nLUWwK5J
+	 DUMoLWC/SCkGtwMFMhxBxvj5VreP0p03+qvtN1eh9An8a62EasqwsJEDB727Xd62r7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313619;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313622;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7CzdW88f1NWXZrYuxzhGBuKBJVYPLbh3md4BeFtjvQM=;
-	b=hMNlFSAt5To610Y7Owjf5QbQaXukakhekhhxaWo+KFrTieJT2b3HaHu2trd8utxtrnFF
-	 /xTQByhb3/o1uT6SnP0svkV4sHjaOzkc6I6GtAu7ZDKWAfJpqshEKw98M+dMc+LyB53oz
-	 nYJssainfXS4jD2Rp/u18IE50QMyDnMnOHeU7tCShGQ3anyFMNTVQ0T8SzRzhV9a/bW+J
-	 c3Jnlxm2035Sm9Ma8eoR85rRI2gHzAcyhoG4jfVep1o5qBQaS/zh4jtQW+KwTXVnYIvuM
-	 vgu8lD2ocXePZMY4IXAWr4M3FhhWxVV7vnR/lcW7AV3JDEysTPSZ9wVUq3JPc9u6zSg==
+	bh=WOG90YfJ1qfhu/ZPUWGybe5tOi6BFgssPbam/2ddf3Y=;
+	b=wRO05OHPA/PRoTA1NKPV7VbQI82evwh0B7BI5CPrN+fUvppolXLq29naTRWRrvhI6ODN
+	 jY7rSe6nV1Dx7Zdad24hnVm40oNdWyNhGlupz8oBQLjkXo1rVqcZnFCnPocX2oSHHDUII
+	 AtYeMurCvTGVidROBKaz8UpUaDDiUIBW6zFk93WEUSxMLJKhdI1Gh+YG91g6Tw6fpVh9q
+	 jNgQPPLyMtS9qntFEByerr1kO6Z1nt6j6k2B86OvnqSZkrHN8ZI8LRa3ihIrLc7Y8GgbJ
+	 Lzenlgd2jkmdsL+h+WlQlNwgG8Io0h8oXg0CvEcE3gKKcr/B2o9gaVakWHYhopdKrcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WamRPi6n;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="1XyAp/ex";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1610606A31D;
-	Tue, 15 Dec 2026 05:46:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E62606A321;
+	Tue, 15 Dec 2026 05:47:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WamRPi6n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AB091F00936;
-	Tue, 15 Dec 2026 05:46:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1XyAp/ex
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A8F81F00936;
+	Tue, 15 Dec 2026 05:47:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313619;
-	bh=7CzdW88f1NWXZrYuxzhGBuKBJVYPLbh3md4BeFtjvQM=;
+	d=linux-foundation.org; s=korg; t=1797313622;
+	bh=WOG90YfJ1qfhu/ZPUWGybe5tOi6BFgssPbam/2ddf3Y=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=WamRPi6nJW9dVyp8TMqiOo+rEDaWaa7IncOTSbidm4v4QBAKggmi+U715KtE60idw
-	 T4OC07K+YVtMBkZ2F1NKJklXMtMpl/TtXd/ElXbfLf3lnRjf3f5+H4PwQHOdSEMxHA
-	 sv6pib/BCmkugGsvj4BdJUYDiQbfYd9ZV3EVGXow=
-Date: Mon, 14 Dec 2026 21:46:58 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
-	senozhatsky@chromium.org,pmladek@suse.com,muchun.song@linux.dev,
-	mhiramat@kernel.org,leon.hwang@linux.dev,lance.yang@linux.dev,
-	atomlin@atomlin.com,zhujia.zj@bytedance.com,akpm@linux-foundation.org
+	b=1XyAp/exTK2qHykRsHN64CY8naalZ0Vi9+i5EdL94poGL9xsEk8sCKxlf/cicUVlz
+	 RXxwleBev1L7OJ3DsVtCCD9I2oSgKmTz6YQvrFqXjQHkM5S4B8m5NUb8fTpn0dXMB5
+	 OgQXFZXoCzBrIO+o+eVQq+hY6FnQfWVCMNWjYdzA=
+Date: Mon, 14 Dec 2026 21:47:01 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
+	nico.schmidt@pegaprox.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209115056.58598-1-zhujia.zj@bytedance.com>
-References: <20261209115056.58598-1-zhujia.zj@bytedance.com>
-Subject: [merged mm-nonmm-stable] partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung.patch removed from -mm tree
-Message-Id: <20261215054659.8AB091F00936@smtp.kernel.org>
+In-Reply-To: <20261209171146.3492957-1-nico.schmidt@pegaprox.com>
+References: <20261209171146.3492957-1-nico.schmidt@pegaprox.com>
+Subject: [merged mm-nonmm-stable] ocfs2-cluster-clear-a-removed-regions-bit-in-the-failed-region-bitmap.patch removed from -mm tree
+Message-Id: <20261215054702.2A8F81F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,111 +56,74 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Partially revert "hung_task: dump blocker task if it is not hung"
+     Subject: ocfs2/cluster: clear a removed region's bit in the failed region bitmap
 has been removed from the -mm tree.  Its filename was
-     partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung.patch
+     ocfs2-cluster-clear-a-removed-regions-bit-in-the-failed-region-bitmap.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Jia Zhu <zhujia.zj@bytedance.com>
-Subject: Partially revert "hung_task: dump blocker task if it is not hung"
-Date: Wed, 09 Dec 2026 19:50:56 +0800
+From: Nico Schmidt <nico.schmidt@pegaprox.com>
+Subject: ocfs2/cluster: clear a removed region's bit in the failed region bitmap
+Date: Wed, 09 Dec 2026 18:11:59 +0100
 
-This partially reverts commit 1440648c0fee ("hung_task: dump blocker
-task if it is not hung").
+In global heartbeat mode o2hb_write_timeout() fences the node once the
+failed regions reach half of the quorum regions.  A region that times out
+gets its bit set in o2hb_failed_region_bitmap, and the bit is cleared
+again only when that region arms its write timeout after a successful
+heartbeat.
 
-Skipping the blocker dump in debug_show_blocker() when the blocker is
-also hung assumes the outer scan will report it later. However, if
-earlier tasks exhaust hung_task_warnings_budget first, the hung
-blocker's stack trace is never printed (~21%-60% of hung-owner scans in
-our production logs).
+o2hb_heartbeat_group_drop_item() clears the bit of a removed region in the
+region, live and quorum bitmaps, but not in the failed bitmap.  So when
+the admin removes a region whose device has failed, its failed bit stays
+behind: the node counts one failed region more than it runs, and the next
+timeout of any remaining region can fence the node although a majority of
+its regions is alive.  With four regions, one failed and then removed, the
+node runs three regions with failed = 1; one more timeout gives failed = 2
+against quorum = 3, and it fences.  The stale bit also applies to the next
+region that gets the same region number, until that region arms its write
+timeout.
 
-Since non-panic per-task reports are already budgeted, always dump the
-blocker in debug_show_blocker() again, while keeping the task_is_hung()
-helper now used by check_hung_uninterruptible_tasks().
+Reproduced on v7.4-rc5 with two QEMU nodes, four global heartbeat regions
+and a mounted volume: after the device of one region failed (SCSI device
+state "offline") and that region timed out and was removed the way o2cb
+does it, /sys/kernel/debug/o2hb/failed_regions still listed its number
+with three quorum regions left, and the timeout of a second region fenced
+the node.  With this change failed_regions was empty after the removal and
+the second timeout left failed = 1 of 3, without a fence.
 
-[akpm@linux-foundation.org: changelog tweak, per Lance]
-Link: https://patch.msgid.link/20261209115056.58598-1-zhujia.zj@bytedance.com
-Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+Clear the bit together with the others when the region is dropped, as
+commit ffee223a9af4 ("ocfs2/cluster: Remove dropped region from o2hb
+quorum region bitmap") did for the quorum bitmap.  The analysis, the
+reproduction and this patch were prepared with the help of an AI coding
+assistant (Claude Code).
+
+Link: https://patch.msgid.link/20261209171146.3492957-1-nico.schmidt@pegaprox.com
+Fixes: b1c5ebfbe398 ("ocfs2/cluster: Maintain bitmap of failed regions")
+Signed-off-by: Nico Schmidt <nico.schmidt@pegaprox.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Acked-by: Leon Hwang <leon.hwang@linux.dev>
-Reviewed-by: Aaron Tomlin <atomlin@atomlin.com>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Petr Mladek <pmladek@suse.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
 Cc: <stable@vger.kernel.org>
 
- kernel/hung_task.c |   15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ fs/ocfs2/cluster/heartbeat.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/kernel/hung_task.c~partially-revert-hung_task-dump-blocker-task-if-it-is-not-hung
-+++ a/kernel/hung_task.c
-@@ -146,7 +146,7 @@ static bool task_is_hung(struct task_str
- }
- 
- #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
--static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-+static void debug_show_blocker(struct task_struct *task)
- {
- 	struct task_struct *g, *t;
- 	unsigned long owner, blocker, blocker_type;
-@@ -223,14 +223,12 @@ static void debug_show_blocker(struct ta
- 			       t->pid, rwsem_blocked_by);
- 			break;
- 		}
--		/* Avoid duplicated task dump, skip if the task is also hung. */
--		if (!task_is_hung(t, timeout))
--			sched_show_task(t);
-+		sched_show_task(t);
- 		return;
- 	}
- }
- #else
--static inline void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-+static inline void debug_show_blocker(struct task_struct *task)
- {
- }
- #endif
-@@ -238,13 +236,12 @@ static inline void debug_show_blocker(st
- /**
-  * hung_task_info - Print diagnostic details for a hung task
-  * @t: Pointer to the detected hung task.
-- * @timeout: Timeout threshold for detecting hung tasks
-  * @this_round_count: Count of hung tasks detected in the current iteration
-  *
-  * Print structured information about the specified hung task, if warnings
-  * are enabled or if the panic batch threshold is exceeded.
-  */
--static void hung_task_info(struct task_struct *t, unsigned long timeout,
-+static void hung_task_info(struct task_struct *t,
- 			   unsigned long this_round_count)
- {
- 	trace_sched_process_hang(t);
-@@ -274,7 +271,7 @@ static void hung_task_info(struct task_s
- 		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""
- 			" disables this message.\n");
- 		sched_show_task(t);
--		debug_show_blocker(t, timeout);
-+		debug_show_blocker(t);
- 
- 		if (!hung_task_warnings_budget && !hung_task_call_panic)
- 			pr_info("hung_task: further per-task details suppressed until warning budget is reset (see sysctl kernel.hung_task_warnings)\n");
-@@ -351,7 +348,7 @@ static void check_hung_uninterruptible_t
- 			 */
- 			atomic_long_inc(&sysctl_hung_task_detect_count);
- 			this_round_count++;
--			hung_task_info(t, timeout, this_round_count);
-+			hung_task_info(t, this_round_count);
- 		}
- 	}
-  unlock:
+--- a/fs/ocfs2/cluster/heartbeat.c~ocfs2-cluster-clear-a-removed-regions-bit-in-the-failed-region-bitmap
++++ a/fs/ocfs2/cluster/heartbeat.c
+@@ -2262,6 +2262,7 @@ static void o2hb_heartbeat_group_drop_it
+ 		if (test_bit(reg->hr_region_num, o2hb_quorum_region_bitmap))
+ 			quorum_region = 1;
+ 		clear_bit(reg->hr_region_num, o2hb_quorum_region_bitmap);
++		clear_bit(reg->hr_region_num, o2hb_failed_region_bitmap);
+ 		spin_unlock(&o2hb_live_lock);
+ 		printk(KERN_NOTICE "o2hb: Heartbeat %s on region %s (%pg)\n",
+ 		       ((atomic_read(&reg->hr_steady_iterations) == 0) ?
 _
 
-Patches currently in -mm which might be from zhujia.zj@bytedance.com are
+Patches currently in -mm which might be from nico.schmidt@pegaprox.com are
 
 
