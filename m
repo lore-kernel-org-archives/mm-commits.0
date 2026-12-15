@@ -1,49 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364315;
-	b=mM+zDwGIQC3UEw0RLYmf3kcIxk4gOlRTHLreRh0MJhd60yuyhq1HNdhid1YW8Iurpi0P
-	 TFcREAF4mU4Sxmv46TKIS6N0PV6AT0RjvYwLCDG8CmbRUUIXw1OAM2l+V1TK0tdv6g0mb
-	 +4DKSPiN+kz/OLiD5xYie5cojrvP72BEk0oo5rsnbJtMaqxGiqpDx8grQ7BCPpqzEstZw
-	 C37TdbjI6YxJFuq7wEhs3aITY+TWfunNPqmkXb1g3gj4c8on4wfeetEflCspTm4Bp/INo
-	 hkRgEaRCubgiQPla+vd8IpcN2P5GZCzogr/2UcvLMB8sYh313TNR78iz7GqZ7pHUq4g==
+	t=1797364342;
+	b=ZPho/MZoGC2VE0MHw9xZKQAdg2iy8YNSuQa/W+Fj3YJRFMvPbE99/nL0Y2zhre7ZB4YR
+	 fHfb2WSYvCP8xjB3XIvW+IAUu2RTcRgwl3gLllDi3tnoMIjJLdmbEVpKl5LiUlGPnu/WJ
+	 8NWxHuuWm619cSLD+OzIKbe6G5eLdeB2E6gjlJ6TUty1WJ5W8nIYiRYSSxW7S2/45RL/J
+	 Gc/gc91ozyOUSzUrH8H6iFIitOA94oCyiPbwksnrkAtazrSVEtqRhoiJvQXPbeSk5TWRk
+	 aLN0lTZ9++sNfZay+kzSQ5kRxPdz5LdyfXwFAnXYL/0rsm02XOu3Mug2xKoYjMj2pzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364342;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=lV4cDlwjOplmI6CNjBTox8kYk1rAxDK9bmbWhEzpumo=;
-	b=ztwIwiK/p0AhQ689sDKwKK0vY0LDlesCf7WcRLz2spobFPklWkY4tyQRk5cCbUaCl0D1
-	 2Fk3AAe6IQADZGLgtrZ/Yiw12to1jw5+G9Nxq5YKpSI8vmgIwWzah1y4zENOHSTOsKrb3
-	 CjebUM+nldCK2oBbcG6AXR+h1yubQTE/2WX+ZOZ2IAEn7klntPGDPhJqFrr1WTBPIHncb
-	 A1L4O5dAZ0usqwuVnqk4WvIYTluNrLZaizvXbOuFnxuB3zhTatBrzfbA/GuCMmlmeSRpz
-	 4gIujf5DMjf4wOcvHiRzFVmrbovLpAgaPQmp1gRVrMGgEl5t0gyrySd1gdJZlJaM9UQ==
+	bh=rGVlvpT9UuaSjHPVXwHb/L9Vwtqbrc0c+Jzw6dmxvB4=;
+	b=EuBJvZRASCNGlkjrio60yxckNEU76qkdc4/g7il4/xeO/mo3Iv/0SPdHDPsH7Xna6Wf5
+	 6DK8e8T8nqO1ycrgALrWQX58yvgMkDyZuK79X9AItb5LG+LcimMHEBAqVZ4046fjfndnj
+	 v+i6BYf/RV/9NidMwO45NMkouX7PH28OJZqrrEomAAe9+QEKMiMLKduN8H/9Cf7mZ+Dm4
+	 Iy/ynHxrQxAc7eZaI6g8lZXZCLLGp3I6WyrtKF+FAcaTS6zT1G/44ZTAxccjoG4YmUr6v
+	 RDop8qLzoE/CrSEON5FmVUyC6ceuPY+8PucBFrPc7MsP7JaGId93QrrIkDJtMvbESCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JGu2fSRQ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hqwwvnhS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC222606A31D
-	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 19:51:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED86606A31D;
+	Tue, 15 Dec 2026 19:52:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JGu2fSRQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E9C31F00936;
-	Tue, 15 Dec 2026 19:51:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hqwwvnhS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E58E1F00936;
+	Tue, 15 Dec 2026 19:52:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797364314;
-	bh=lV4cDlwjOplmI6CNjBTox8kYk1rAxDK9bmbWhEzpumo=;
+	d=linux-foundation.org; s=korg; t=1797364342;
+	bh=rGVlvpT9UuaSjHPVXwHb/L9Vwtqbrc0c+Jzw6dmxvB4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=JGu2fSRQctqieGbDtcDoSyBP3OOCtqgGF37dKHXG5PhYGo00GkBbGly31dsE1gu6T
-	 YL4eQ1gRAdkma+0jezXhp3kLli3i5SedLc8QiWLz6Ic55GCtVovIdlL2+tKqDTIWXW
-	 QOeUfum0Sp9FZ2sHV1AVVmtye/8CT5FaLs3ASyds=
-Date: Tue, 15 Dec 2026 11:51:54 -0800
-To: mm-commits@vger.kernel.org,catalin.marinas@arm.com,
-	stefan.wiehler@nokia.com,akpm@linux-foundation.org
+	b=hqwwvnhSWsi1d3P+RvBqR5TsrZcoKWLza4keIVc8Am5LeOU3NvLStu7vnU2gz+IPd
+	 y1uN/DTnlzfShd2thyEQYE0c8dWpo3AqNvpN5nRRGEEWFZq5m0vp52nGDLFIM4+5Xu
+	 icsK6RviDIbFE+2IvH4v2DY+zoB80x5J38mU8s6g=
+Date: Tue, 15 Dec 2026 11:52:21 -0800
+To: mm-commits@vger.kernel.org,tj@kernel.org,stable@vger.kernel.org,
+	shuah@kernel.org,shakeel.butt@linux.dev,rppt@kernel.org,
+	roman.gushchin@linux.dev,muchun.song@linux.dev,mkoutny@suse.com,
+	mhocko@kernel.org,hannes@cmpxchg.org,studyjinhuang@gmail.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261215153650.3108345-1-stefan.wiehler@nokia.com>
-References: <20261215153650.3108345-1-stefan.wiehler@nokia.com>
-Subject: + mm-kmemleak-keep-full-physical-address-for-object_phys-objects.patch added to mm-unstable branch
-Message-Id: <20261215195154.6E9C31F00936@smtp.kernel.org>
+In-Reply-To: <20261210010125.723547-1-studyjinhuang@gmail.com>
+References: <20261210010125.723547-1-studyjinhuang@gmail.com>
+Subject: + selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock.patch added to mm-unstable branch
+Message-Id: <20261215195222.2E58E1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +58,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm: kmemleak: keep full physical address for OBJECT_PHYS objects
+     Subject: selftests: cgroup: fix pipe fd leak in test_memcg_sock()
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-kmemleak-keep-full-physical-address-for-object_phys-objects.patch
+     selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-kmemleak-keep-full-physical-address-for-object_phys-objects.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -78,462 +81,67 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Stefan Wiehler <stefan.wiehler@nokia.com>
-Subject: mm: kmemleak: keep full physical address for OBJECT_PHYS objects
-Date: Tue, 15 Dec 2026 16:32:56 +0100
+From: Jin Huang <studyjinhuang@gmail.com>
+Subject: selftests: cgroup: fix pipe fd leak in test_memcg_sock()
+Date: Wed,  9 Dec 2026 18:01:25 -0700
 
-On 32-bit kernels with CONFIG_ARM_LPAE, kmemleak_alloc_phys() and the
-other *_phys() helpers pass a phys_addr_t, but kmemleak stored the address
-in an unsigned long.  Memory above 4GB therefore lost its upper bits.  At
-scan time the lowmem check then compared the truncated page frame against
-min_low_pfn/max_low_pfn, painted the object black, and skipped scanning
-it.
+test_memcg_sock() creates a pipe for each tcp_server child it starts,
+through which the child reports whether it could set up its listening
+socket.  Two error paths jump to cleanup without closing that pipe:
 
-On our KeyStone II setup, the unflattened device tree lives in a memblock
-above 4GB.  Every pointer that only exists in that tree, such as kobject
-names, property names and fwnode links created during of_core_init(), was
-therefore reported as an unreferenced object.
+- if cg_run_nowait() fails, both ends of the pipe are leaked;
+- if the report cannot be read, e.g. because the child exited or was
+  killed before writing it, the read end is leaked.
 
-Store object addresses as kmemleak_addr_t, which is a phys_addr_t, in
-struct kmemleak_object, and carry them through the object tree, lookup,
-create, delete, paint and scan paths.  phys_addr_t is at least as wide as
-unsigned long on every configuration, so virtual and per-CPU addresses fit
-in it.  On 32-bit kernels without a 64-bit phys_addr_t the tree
-comparisons stay 32-bit.  Virtual addresses are still untagged and cast to
-unsigned long where they are dereferenced or printed.
+The leaked fds stay open until test_memcontrol exits.
 
-Lookups reject virtual and per-CPU addresses above ULONG_MAX instead of
-truncating them into a match with an unrelated object.  The debugfs dump=
-parser reads a u64 and only searches the trees whose address type can hold
-the value, so OBJECT_PHYS objects above 4GB can be dumped.
+Close the remaining pipe ends on both error paths.
 
-Link: https://patch.msgid.link/20261215153650.3108345-1-stefan.wiehler@nokia.com
-Fixes: 0c24e061196c ("mm: kmemleak: add rbtree and store physical address for objects allocated with PA")
-Signed-off-by: Stefan Wiehler <stefan.wiehler@nokia.com>
+Link: https://patch.msgid.link/20261210010125.723547-1-studyjinhuang@gmail.com
+Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
+Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-fe34da2e-65ed-4efa-8c39-30afefad3e4b
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Michal Koutný <mkoutny@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: <stable@vger.kernel.org>
 
- mm/kmemleak.c |  152 ++++++++++++++++++++++++++++++------------------
- 1 file changed, 97 insertions(+), 55 deletions(-)
+ tools/testing/selftests/cgroup/test_memcontrol.c |    9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
---- a/mm/kmemleak.c~mm-kmemleak-keep-full-physical-address-for-object_phys-objects
-+++ a/mm/kmemleak.c
-@@ -127,6 +127,15 @@ struct kmemleak_scan_area {
- #define KMEMLEAK_BLACK	-1
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c~selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock
++++ a/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -1449,12 +1449,17 @@ static int test_memcg_sock(const char *r
+ 		port = args.port = 1000 + rand() % 60000;
  
- /*
-+ * Address type stored in kmemleak_object and used for object tree lookups.
-+ * phys_addr_t is always at least as wide as unsigned long, so it can hold both
-+ * virtual/per-CPU pointers and physical addresses (including >4GB on 32-bit
-+ * kernels with 64-bit phys_addr_t) while keeping tree arithmetic 32-bit when
-+ * physical addresses are 32-bit.
-+ */
-+typedef phys_addr_t kmemleak_addr_t;
-+
-+/*
-  * Structure holding the metadata for each allocated memory block.
-  * Modifications to such objects should be made while holding the
-  * object->lock. Insertions or deletions from object_list, gray_list or
-@@ -144,7 +153,7 @@ struct kmemleak_object {
- 	/* object usage count; object freed when use_count == 0 */
- 	atomic_t use_count;
- 	unsigned int del_state;		/* deletion state */
--	unsigned long pointer;
-+	kmemleak_addr_t pointer;
- 	size_t size;
- 	/* pass surplus references to this pointer */
- 	unsigned long excess_ref;
-@@ -306,7 +315,7 @@ static void warn_or_seq_hex_dump(struct
- static void hex_dump_object(struct seq_file *seq,
- 			    struct kmemleak_object *object)
- {
--	const u8 *ptr = (const u8 *)object->pointer;
-+	const u8 *ptr = (const u8 *)(unsigned long)object->pointer;
- 	size_t len;
+ 		pid = cg_run_nowait(memcg, tcp_server, &args);
+-		if (pid < 0)
++		if (pid < 0) {
++			close(args.ctl[0]);
++			close(args.ctl[1]);
+ 			goto cleanup;
++		}
  
- 	if (WARN_ON_ONCE(object->flags & OBJECT_PHYS))
-@@ -320,7 +329,7 @@ static void hex_dump_object(struct seq_f
- 		return;
+ 		close(args.ctl[1]);
+-		if (read(args.ctl[0], &err, sizeof(err)) != sizeof(err))
++		if (read(args.ctl[0], &err, sizeof(err)) != sizeof(err)) {
++			close(args.ctl[0]);
+ 			goto cleanup;
++		}
+ 		close(args.ctl[0]);
  
- 	if (object->flags & OBJECT_PERCPU)
--		ptr = (const u8 *)this_cpu_ptr((void __percpu *)object->pointer);
-+		ptr = (const u8 *)this_cpu_ptr((void __percpu *)(unsigned long)object->pointer);
- 
- 	/* limit the number of lines to HEX_MAX_LINES */
- 	len = min_t(size_t, object->size, HEX_MAX_LINES * HEX_ROW_SIZE);
-@@ -390,9 +399,9 @@ static void __print_unreferenced(struct
- 	unsigned int nr_entries;
- 
- 	nr_entries = stack_depot_fetch(object->trace_handle, &entries);
--	warn_or_seq_printf(seq, "unreferenced object%s 0x%08lx (size %zu):\n",
-+	warn_or_seq_printf(seq, "unreferenced object%s 0x%08llx (size %zu):\n",
- 			   __object_type_str(object),
--			   object->pointer, object->size);
-+			   (unsigned long long)object->pointer, object->size);
- 	warn_or_seq_printf(seq, "  comm \"%s\", pid %d, jiffies %lu\n",
- 			   object->comm, object->pid, object->jiffies);
- 	if (hex_dump)
-@@ -418,8 +427,9 @@ static void print_unreferenced(struct se
-  */
- static void dump_object_info(struct kmemleak_object *object)
- {
--	pr_notice("Object%s 0x%08lx (size %zu):\n",
--		  __object_type_str(object), object->pointer, object->size);
-+	pr_notice("Object%s 0x%08llx (size %zu):\n",
-+		  __object_type_str(object),
-+		  (unsigned long long)object->pointer, object->size);
- 	pr_notice("  comm \"%s\", pid %d, jiffies %lu\n",
- 		  object->comm, object->pid, object->jiffies);
- 	pr_notice("  min_count = %d\n", object->min_count);
-@@ -441,23 +451,42 @@ static struct rb_root *object_tree(unsig
- }
- 
- /*
-+ * Address used as the object-tree key. Physical addresses are kept whole so
-+ * a 32-bit kernel with 64-bit phys_addr_t does not drop the upper bits.
-+ * Virtual addresses are untagged.
-+ */
-+static kmemleak_addr_t object_tree_addr(kmemleak_addr_t ptr,
-+					unsigned int objflags)
-+{
-+	if (objflags & OBJECT_PHYS)
-+		return ptr;
-+
-+	return (unsigned long)kasan_reset_tag((void *)(unsigned long)ptr);
-+}
-+
-+/*
-  * Look-up a memory block metadata (kmemleak_object) in the object search
-  * tree based on a pointer value. If alias is 0, only values pointing to the
-  * beginning of the memory block are allowed. The kmemleak_lock must be held
-  * when calling this function.
-  */
--static struct kmemleak_object *__lookup_object(unsigned long ptr, int alias,
-+static struct kmemleak_object *__lookup_object(kmemleak_addr_t ptr, int alias,
- 					       unsigned int objflags)
- {
- 	struct rb_node *rb = object_tree(objflags)->rb_node;
--	unsigned long untagged_ptr = (unsigned long)kasan_reset_tag((void *)ptr);
-+	kmemleak_addr_t untagged_ptr;
-+
-+	if (!(objflags & OBJECT_PHYS) && ptr > ULONG_MAX)
-+		return NULL;
-+
-+	untagged_ptr = object_tree_addr(ptr, objflags);
- 
- 	while (rb) {
- 		struct kmemleak_object *object;
--		unsigned long untagged_objp;
-+		kmemleak_addr_t untagged_objp;
- 
- 		object = rb_entry(rb, struct kmemleak_object, rb_node);
--		untagged_objp = (unsigned long)kasan_reset_tag((void *)object->pointer);
-+		untagged_objp = object_tree_addr(object->pointer, objflags);
- 
- 		if (untagged_ptr < untagged_objp)
- 			rb = object->rb_node.rb_left;
-@@ -471,8 +500,8 @@ static struct kmemleak_object *__lookup_
- 			 * This is done to avoid deadlock.
- 			 */
- 			printk_deferred_enter();
--			kmemleak_warn("Found object by alias at 0x%08lx\n",
--				      ptr);
-+			kmemleak_warn("Found object by alias at 0x%08llx\n",
-+				      (unsigned long long)ptr);
- 			dump_object_info(object);
- 			printk_deferred_exit();
- 			break;
-@@ -600,7 +629,8 @@ static void put_object(struct kmemleak_o
- /*
-  * Look up an object in the object search tree and increase its use_count.
-  */
--static struct kmemleak_object *__find_and_get_object(unsigned long ptr, int alias,
-+static struct kmemleak_object *__find_and_get_object(kmemleak_addr_t ptr,
-+						     int alias,
- 						     unsigned int objflags)
- {
- 	unsigned long flags;
-@@ -637,7 +667,7 @@ static void __remove_object(struct kmeml
- 	object->del_state |= DELSTATE_REMOVED;
- }
- 
--static struct kmemleak_object *__find_and_remove_object(unsigned long ptr,
-+static struct kmemleak_object *__find_and_remove_object(kmemleak_addr_t ptr,
- 							int alias,
- 							unsigned int objflags)
- {
-@@ -655,7 +685,8 @@ static struct kmemleak_object *__find_an
-  * tree root and object_list. The returned object's use_count should be at
-  * least 1, as initially set by create_object().
-  */
--static struct kmemleak_object *find_and_remove_object(unsigned long ptr, int alias,
-+static struct kmemleak_object *find_and_remove_object(kmemleak_addr_t ptr,
-+						      int alias,
- 						      unsigned int objflags)
- {
- 	unsigned long flags;
-@@ -733,40 +764,43 @@ static struct kmemleak_object *__alloc_o
- 	return object;
- }
- 
--static int __link_object(struct kmemleak_object *object, unsigned long ptr,
-+static int __link_object(struct kmemleak_object *object, kmemleak_addr_t ptr,
- 			 size_t size, int min_count, unsigned int objflags)
- {
--
-+	kmemleak_addr_t untagged_ptr, untagged_objp;
- 	struct kmemleak_object *parent;
- 	struct rb_node **link, *rb_parent;
--	unsigned long untagged_ptr;
--	unsigned long untagged_objp;
- 
- 	object->flags = OBJECT_ALLOCATED | objflags;
- 	object->pointer = ptr;
--	object->size = kfence_ksize((void *)ptr) ?: size;
-+	object->size = (objflags & OBJECT_PHYS) ? size :
-+		(kfence_ksize((void *)(unsigned long)ptr) ?: size);
- 	object->min_count = min_count;
- 	object->jiffies = jiffies;
- 
--	untagged_ptr = (unsigned long)kasan_reset_tag((void *)ptr);
-+	untagged_ptr = object_tree_addr(ptr, objflags);
- 	/*
- 	 * Only update min_addr and max_addr with object storing virtual
- 	 * address. And update min_percpu_addr max_percpu_addr for per-CPU
- 	 * objects.
- 	 */
- 	if (objflags & OBJECT_PERCPU) {
--		min_percpu_addr = min(min_percpu_addr, untagged_ptr);
--		max_percpu_addr = max(max_percpu_addr, untagged_ptr + size);
-+		unsigned long addr = untagged_ptr;
-+
-+		min_percpu_addr = min(min_percpu_addr, addr);
-+		max_percpu_addr = max(max_percpu_addr, addr + size);
- 	} else if (!(objflags & OBJECT_PHYS)) {
--		min_addr = min(min_addr, untagged_ptr);
--		max_addr = max(max_addr, untagged_ptr + size);
-+		unsigned long addr = untagged_ptr;
-+
-+		min_addr = min(min_addr, addr);
-+		max_addr = max(max_addr, addr + size);
- 	}
- 	link = &object_tree(objflags)->rb_node;
- 	rb_parent = NULL;
- 	while (*link) {
- 		rb_parent = *link;
- 		parent = rb_entry(rb_parent, struct kmemleak_object, rb_node);
--		untagged_objp = (unsigned long)kasan_reset_tag((void *)parent->pointer);
-+		untagged_objp = object_tree_addr(parent->pointer, objflags);
- 		if (untagged_ptr + size <= untagged_objp)
- 			link = &parent->rb_node.rb_left;
- 		else if (untagged_objp + parent->size <= untagged_ptr)
-@@ -777,8 +811,8 @@ static int __link_object(struct kmemleak
- 			 * This is done to avoid deadlock.
- 			 */
- 			printk_deferred_enter();
--			kmemleak_stop("Cannot insert 0x%lx into the object search tree (overlaps existing)\n",
--				      ptr);
-+			kmemleak_stop("Cannot insert 0x%llx into the object search tree (overlaps existing)\n",
-+				      (unsigned long long)ptr);
- 			/*
- 			 * No need for parent->lock here since "parent" cannot
- 			 * be freed while the kmemleak_lock is held.
-@@ -799,7 +833,7 @@ static int __link_object(struct kmemleak
-  * Create the metadata (struct kmemleak_object) corresponding to an allocated
-  * memory block and add it to the object_list and object tree.
-  */
--static void __create_object(unsigned long ptr, size_t size,
-+static void __create_object(kmemleak_addr_t ptr, size_t size,
- 				int min_count, gfp_t gfp, unsigned int objflags)
- {
- 	struct kmemleak_object *object;
-@@ -825,7 +859,7 @@ static void create_object(unsigned long
- }
- 
- /* Create kmemleak object which allocated with physical address. */
--static void create_object_phys(unsigned long ptr, size_t size,
-+static void create_object_phys(phys_addr_t ptr, size_t size,
- 			       int min_count, gfp_t gfp)
- {
- 	__create_object(ptr, size, min_count, gfp, OBJECT_PHYS);
-@@ -862,7 +896,7 @@ static void __delete_object(struct kmeml
-  * Look up the metadata (struct kmemleak_object) corresponding to ptr and
-  * delete it.
-  */
--static void delete_object_full(unsigned long ptr, unsigned int objflags)
-+static void delete_object_full(kmemleak_addr_t ptr, unsigned int objflags)
- {
- 	struct kmemleak_object *object;
- 
-@@ -881,11 +915,12 @@ static void delete_object_full(unsigned
-  * delete it. If the memory block is partially freed, the function may create
-  * additional metadata for the remaining parts of the block.
-  */
--static void delete_object_part(unsigned long ptr, size_t size,
-+static void delete_object_part(kmemleak_addr_t ptr, size_t size,
- 			       unsigned int objflags)
- {
- 	struct kmemleak_object *object, *object_l, *object_r;
--	unsigned long start, end, flags;
-+	kmemleak_addr_t start, end;
-+	unsigned long flags;
- 
- 	object_l = __alloc_object(GFP_KERNEL);
- 	if (!object_l)
-@@ -922,8 +957,8 @@ unlock:
- 		__delete_object(object);
- 	} else {
- #ifdef DEBUG
--		kmemleak_warn("Partially freeing unknown object at 0x%08lx (size %zu)\n",
--			      ptr, size);
-+		kmemleak_warn("Partially freeing unknown object at 0x%08llx (size %zu)\n",
-+			      (unsigned long long)ptr, size);
- #endif
- 	}
- 
-@@ -950,7 +985,7 @@ static void paint_it(struct kmemleak_obj
- 	raw_spin_unlock_irqrestore(&object->lock, flags);
- }
- 
--static void paint_ptr(unsigned long ptr, int color, unsigned int objflags)
-+static void paint_ptr(kmemleak_addr_t ptr, int color, unsigned int objflags)
- {
- 	struct kmemleak_object *object;
- 
-@@ -978,7 +1013,7 @@ static void make_gray_object(unsigned lo
-  * Mark the object as black-colored so that it is ignored from scans and
-  * reporting.
-  */
--static void make_black_object(unsigned long ptr, unsigned int objflags)
-+static void make_black_object(kmemleak_addr_t ptr, unsigned int objflags)
- {
- 	paint_ptr(ptr, KMEMLEAK_BLACK, objflags);
- }
-@@ -1025,7 +1060,7 @@ static void add_scan_area(unsigned long
- 	}
- 
- 	untagged_ptr = (unsigned long)kasan_reset_tag((void *)ptr);
--	untagged_objp = (unsigned long)kasan_reset_tag((void *)object->pointer);
-+	untagged_objp = (unsigned long)kasan_reset_tag((void *)(unsigned long)object->pointer);
- 
- 	if (scan_area_cache)
- 		area = kmem_cache_alloc_noprof(scan_area_cache,
-@@ -1376,7 +1411,7 @@ void __ref kmemleak_alloc_phys(phys_addr
- 		 * Create object with OBJECT_PHYS flag and
- 		 * assume min_count 0.
- 		 */
--		create_object_phys((unsigned long)phys, size, 0, gfp);
-+		create_object_phys(phys, size, 0, gfp);
- }
- EXPORT_SYMBOL(kmemleak_alloc_phys);
- 
-@@ -1392,7 +1427,7 @@ void __ref kmemleak_free_part_phys(phys_
- 	pr_debug("%s(0x%px)\n", __func__, &phys);
- 
- 	if (READ_ONCE(kmemleak_enabled))
--		delete_object_part((unsigned long)phys, size, OBJECT_PHYS);
-+		delete_object_part(phys, size, OBJECT_PHYS);
- }
- EXPORT_SYMBOL(kmemleak_free_part_phys);
- 
-@@ -1406,7 +1441,7 @@ void __ref kmemleak_ignore_phys(phys_add
- 	pr_debug("%s(0x%px)\n", __func__, &phys);
- 
- 	if (READ_ONCE(kmemleak_enabled))
--		make_black_object((unsigned long)phys, OBJECT_PHYS);
-+		make_black_object(phys, OBJECT_PHYS);
- }
- EXPORT_SYMBOL(kmemleak_ignore_phys);
- 
-@@ -1427,13 +1462,15 @@ static bool update_checksum(struct kmeml
- 
- 		object->checksum = 0;
- 		for_each_possible_cpu(cpu) {
--			void *ptr = per_cpu_ptr((void __percpu *)object->pointer, cpu);
-+			void *ptr = per_cpu_ptr((void __percpu *)(unsigned long)object->pointer,
-+						 cpu);
- 
- 			object->checksum = crc32(object->checksum,
- 						 kasan_reset_tag((void *)ptr), object->size);
- 		}
- 	} else {
--		object->checksum = crc32(0, kasan_reset_tag((void *)object->pointer), object->size);
-+		object->checksum = crc32(0, kasan_reset_tag((void *)(unsigned long)object->pointer),
-+					 object->size);
- 	}
- 	kasan_enable_current();
- 	kcsan_enable_current();
-@@ -1646,7 +1683,8 @@ static void scan_object(struct kmemleak_
- 		unsigned int cpu;
- 
- 		for_each_possible_cpu(cpu) {
--			void *start = per_cpu_ptr((void __percpu *)object->pointer, cpu);
-+			void *start = per_cpu_ptr((void __percpu *)(unsigned long)object->pointer,
-+						  cpu);
- 			void *end = start + object->size;
- 
- 			scan_block(start, end, object);
-@@ -1660,8 +1698,8 @@ static void scan_object(struct kmemleak_
- 	} else if (hlist_empty(&object->area_list) ||
- 	    object->flags & OBJECT_FULL_SCAN) {
- 		void *start = object->flags & OBJECT_PHYS ?
--				__va((phys_addr_t)object->pointer) :
--				(void *)object->pointer;
-+				__va(object->pointer) :
-+				(void *)(unsigned long)object->pointer;
- 		void *end = start + object->size;
- 		void *next;
- 
-@@ -1989,7 +2027,7 @@ static int __kmemleak_scan(bool full)
- 		/* ignore objects outside lowmem (paint them black) */
- 		if ((object->flags & OBJECT_PHYS) &&
- 		   !(object->flags & OBJECT_NO_SCAN)) {
--			unsigned long phys = object->pointer;
-+			phys_addr_t phys = object->pointer;
- 
- 			if (PHYS_PFN(phys) < min_low_pfn ||
- 			    PHYS_PFN(phys + object->size) > max_low_pfn)
-@@ -2363,7 +2401,7 @@ static int kmemleak_open(struct inode *i
- 	return seq_open(file, &kmemleak_seq_ops);
- }
- 
--static bool __dump_str_object_info(unsigned long addr, unsigned int objflags)
-+static bool __dump_str_object_info(kmemleak_addr_t addr, unsigned int objflags)
- {
- 	unsigned long flags;
- 	struct kmemleak_object *object;
-@@ -2383,18 +2421,22 @@ static bool __dump_str_object_info(unsig
- 
- static int dump_str_object_info(const char *str)
- {
--	unsigned long addr;
- 	bool found = false;
-+	u64 addr;
- 
--	if (kstrtoul(str, 0, &addr))
-+	if (kstrtou64(str, 0, &addr))
- 		return -EINVAL;
- 
--	found |= __dump_str_object_info(addr, 0);
--	found |= __dump_str_object_info(addr, OBJECT_PHYS);
--	found |= __dump_str_object_info(addr, OBJECT_PERCPU);
-+	if (addr <= ULONG_MAX) {
-+		found |= __dump_str_object_info(addr, 0);
-+		found |= __dump_str_object_info(addr, OBJECT_PERCPU);
-+	}
-+	if (addr <= PHYS_ADDR_MAX)
-+		found |= __dump_str_object_info(addr, OBJECT_PHYS);
- 
- 	if (!found) {
--		pr_info("Unknown object at 0x%08lx\n", addr);
-+		pr_info("Unknown object at 0x%08llx\n",
-+			(unsigned long long)addr);
- 		return -EINVAL;
- 	}
- 
+ 		/* Skip if address family not supported by protocol */
 _
 
-Patches currently in -mm which might be from stefan.wiehler@nokia.com are
+Patches currently in -mm which might be from studyjinhuang@gmail.com are
 
-mm-kmemleak-keep-full-physical-address-for-object_phys-objects.patch
+selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock.patch
 
