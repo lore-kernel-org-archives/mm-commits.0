@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313617;
-	b=TP5eO9krmIDC3s/ARD25WyiDdJ94G18Bflo9gxws8ED3KUzZBadpL0sY/rcyYt1b8TPY
-	 xZcbtj8MqGSj+Y26F5Vs1Q8G0TavAhWZaZprpND9olmhHIQxPgn5CwqKMuCMpekOM3jJv
-	 +p36lX+ga7OK313fpCZwYy5vK3XxfRIZhr3iOmcTb+6aZ8H2LR42NrX1k5/rvY7JRHxwN
-	 aXnXHBwrjAMEKWiqAoxFySNaqhQliW6tMAVO71MSRiyNlJMFMKshvb/Iz1qjlIVYcHu3A
-	 J18euyAY72j1RDIHSveMWuwuKMWYfx1N/chPbS64O4UdsYfrVgpitk3VA72uXOSjbdg==
+	t=1797313618;
+	b=EpxQ/JSjlpqdBsXpQ/gua92hWSGbAV18V2A9Hn1kMHaLP19q+RND1lHwGovUmd2pnD4R
+	 b8zXvsGwq4RY8L/eHMfYz6bMxQJMCxgV7PFF9hMVM2DkM2gd2AMvK0hYXpXeZst0wbrgt
+	 PMS8gFfQ+7LXortk12MS086E9uWSAQUFKtYaE0V6eD81KzZnYQhtmU25kgYtbtTULNKL5
+	 V3No6a9hVhmyjCxUS7Vo7X5X7ohXWMEyibRl0/Kr4LZ6jzdGUlxE9Y+3Lxh4lEYwk5lXw
+	 lrYi+3wsnYaIQAIKaROvEz4M3mKJ4Kiht1XALATScRrXZ/3eMvGMrLJyj/erBUfPaMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313618;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=6M5rkq+p8i33C3NZtZSV5DBoJTK4WgaPpZzrlRTI67U=;
-	b=HWPk1FwmEUjWegZNwVIkbUBxNr9SiBvTITQ/e3G8781vevIobirfXV38is2rVqt1+6Ge
-	 Gpi5TN5TvLmlBHJoDHs4cTaG3hUvaREgiqvJ0zN/Os3dQzy6Sks6eUTpz/3tC9eEuZwTR
-	 J7yGsrR90u3ZAAMEEZYuPcDMSomNT2rWSUkwaUuYhUvepKFeEtIFsxYewiNDTOJ3685Kf
-	 4ZibUKLdr2E7QXUnpN1o5q3AbzFIyGh+BG1bIYjEQ1JdwhIMJ/yVv/56qsCvrcofnOKZf
-	 w/GfYZkygJXXX9ZwFKuB+c5fghs01ejTjDD7AQjEzzcn0cjGQCluJDMrtJniU7f7TOw==
+	bh=xk8Glk0YcMuspaIDT6r8uPh+gKI0yiY0z43WDdLg3II=;
+	b=PNkxx8dBePd/spv7eteCFrvYeMlTcfWFcj2pf05Ho0YXqSzvGh8P9D88dJXhtT3rhQ9e
+	 WORfyxoHJuz6sZy06UQaPJoHlqJgsIpaATYHEVy8WPnVP+JQo6ZOBg4HJpYkBZuc7p14r
+	 hay8p58Gt2f1ojC0pH+olqwxRuCe7X279kZ4DN5tRnLynqkeLnqa0S5fmJ2vKnLML0plx
+	 wvxrrTtTdfFqGsRsg9fgF0mXiPh+mpSt6pVtW83jpDb/ysEpHU/bMt8VTy3wAEvUifRJo
+	 DyQLB/KeKIuvijJIb4OaVXlp3pyFkiR/uttu7j9vqaJTQ6jHgXIYYAcIpOr9TUcURcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Skod7qYE;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=N8gZXkAT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 033AB606A31F
-	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F5FB606A31D
+	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Skod7qYE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C098E1F00936;
-	Tue, 15 Dec 2026 05:46:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=N8gZXkAT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 084AD1F00936;
+	Tue, 15 Dec 2026 05:46:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313616;
-	bh=6M5rkq+p8i33C3NZtZSV5DBoJTK4WgaPpZzrlRTI67U=;
+	d=linux-foundation.org; s=korg; t=1797313618;
+	bh=xk8Glk0YcMuspaIDT6r8uPh+gKI0yiY0z43WDdLg3II=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Skod7qYEZVoPbwnK1WyZkFO/Oy8+Oe4Ji3xGZl+C7q2Bbhf+0kxmYBcuVnVn2u5Bp
-	 KbptHNvEav/AlFcgkJDyRAbJzU2b6MxhcK0ZhRbaEjt2DL2L7B1Y9/MpKj30ep+G19
-	 ikjYw66yRfXmR2wPh0O82iOw022iW8eeg7QUQMe0=
-Date: Mon, 14 Dec 2026 21:46:56 -0800
-To: mm-commits@vger.kernel.org,zenghui.yu@linux.dev,yujiacheng3@huawei.com,
-	shashank.mahadasyam@sony.com,samitolvanen@google.com,petr.pavlu@suse.com,
-	da.gomez@samsung.com,atomlin@atomlin.com,wangxiaolei01@kaihong.com,
-	akpm@linux-foundation.org
+	b=N8gZXkATkRBpA+JFa5NxDMZZcCq13i/chSWV97Ta3QzWs2Fbb4cDT6e8gFXfcstHi
+	 bn1lv0Bzr3YBD48EkJPj5snGhwV1v+1sHbuyr5lamo7k6uum6lBQjbRWejYjDIVHv3
+	 mIn4cOJmRZnNMV37kzVZogRav5sHepefEa/tDmp8=
+Date: Mon, 14 Dec 2026 21:46:57 -0800
+To: mm-commits@vger.kernel.org,kuba@kernel.org,hawk@kernel.org,
+	tianyi.gao@linux.dev,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261210014522.332727-1-xiaoleiwangxiaolei@gmail.com>
-References: <20261210014522.332727-1-xiaoleiwangxiaolei@gmail.com>
-Subject: [merged mm-nonmm-stable] params-reject-command-line-values-for-parameters-without-a-setter.patch removed from -mm tree
-Message-Id: <20261215054656.C098E1F00936@smtp.kernel.org>
+In-Reply-To: <20261209144620.23733-1-tianyi.gao@linux.dev>
+References: <20261209144620.23733-1-tianyi.gao@linux.dev>
+Subject: [merged mm-nonmm-stable] mailmap-add-entry-for-tianyi-gao.patch removed from -mm tree
+Message-Id: <20261215054658.084AD1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,79 +55,44 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: params: reject command-line values for parameters without a setter
+     Subject: mailmap: add entry for Tianyi Gao
 has been removed from the -mm tree.  Its filename was
-     params-reject-command-line-values-for-parameters-without-a-setter.patch
+     mailmap-add-entry-for-tianyi-gao.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Subject: params: reject command-line values for parameters without a setter
-Date: Thu, 10 Dec 2026 09:45:22 +0800
+From: Tianyi Gao <tianyi.gao@linux.dev>
+Subject: mailmap: add entry for Tianyi Gao
+Date: Wed,  9 Dec 2026 14:46:17 +0000
 
-parse_one() calls kp->ops->set() whenever a value is supplied on the
-command line, assuming every kernel_param_ops has a setter.  The API
-allows .set to be absent: a parameter registered read-only through
-module_param_cb() with an ops that implements only .get is legal, and the
-sysfs store path checks for it and returns -EPERM.  parse_one() does not,
-so the same parameter is rejected cleanly on a sysfs write but
-dereferences a NULL function pointer when it is given as "name=value"
-instead.  Both the boot path and the module load path go through
-parse_args(), so the missing check is reachable from either:
+Map my employer address to my linux.dev address.  I am leaving my current
+employer and will use the linux.dev address for kernel work from 18
+December 2026, so get_maintainer.pl should pick it instead of the employer
+one.
 
- Unable to handle kernel NULL pointer dereference at virtual address
-   ESR = 0x0000000086000004
-   EC = 0x21: IABT (current EL), IL = 32 bits
-   FSC = 0x04: level 0 translation fault
- Internal error: Oops: 0000000086000004 [#1]  SMP
- Modules linked in: dmatest(+) [last unloaded: dmatest]
- CPU: 3 UID: 0 PID: 1769 Comm: insmod
-   Tainted: G    B            N  7.4.0-rc6-...-dirty #18 PREEMPT_{RT,(full)}
- pc : 0x0
- lr : parse_args+0x454/0x5f0
- Call trace:
-  0x0 (P)
-  load_module+0x5078/0x5be0
-  init_module_from_file+0x15c/0x180
-  idempotent_init_module+0x2e0/0x578
-  ...
-  el0t_64_sync+0x198/0x1a0
- ---[ end trace 0000000000000000 ]---
-
-Handle the case before the call: if the parameter has no setter, return
--EPERM as param_attr_store() does.  parse_args() then reports the
-parameter as invalid and the value is ignored, and load_module() fails
-cleanly instead of dereferencing NULL.
-
-Link: https://patch.msgid.link/20261210014522.332727-1-xiaoleiwangxiaolei@gmail.com
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Link: https://patch.msgid.link/20261209144620.23733-1-tianyi.gao@linux.dev
+Signed-off-by: Tianyi Gao <tianyi.gao@linux.dev>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Petr Pavlu <petr.pavlu@suse.com>
-Cc: Sami Tolvanen <samitolvanen@google.com>
-Cc: Aaron Tomlin <atomlin@atomlin.com>
-Cc: Daniel Gomez <da.gomez@samsung.com>
-Cc: Zenghui Yu <zenghui.yu@linux.dev>
-Cc: Shashank Balaji <shashank.mahadasyam@sony.com>
-Cc: Jiacheng Yu <yujiacheng3@huawei.com>
+Acked-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Cc: Jakub Kicinski <kuba@kernel.org>
 
- kernel/params.c |    2 ++
- 1 file changed, 2 insertions(+)
+ .mailmap |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/kernel/params.c~params-reject-command-line-values-for-parameters-without-a-setter
-+++ a/kernel/params.c
-@@ -143,6 +143,8 @@ static int parse_one(char *param,
- 			if (!val &&
- 			    !(params[i].ops->flags & KERNEL_PARAM_OPS_FL_NOARG))
- 				return -EINVAL;
-+			if (!params[i].ops->set)
-+				return -EPERM;
- 			pr_debug("handling %s with value '%s'\n", param,
- 				val ? val : "no-arg");
- 			kernel_param_lock(params[i].mod);
+--- a/.mailmap~mailmap-add-entry-for-tianyi-gao
++++ a/.mailmap
+@@ -969,6 +969,7 @@ Thomas Körper <socketcan@esd.eu> <thoma
+ Thomas Pedersen <twp@codeaurora.org>
+ Thorsten Blum <blum@kernel.org> <thorsten.blum@toblux.com>
+ Thorsten Blum <blum@kernel.org> <thorsten.blum@linux.dev>
++Tianyi Gao <tianyi.gao@linux.dev> <tianyi@cloudflare.com>
+ Tiezhu Yang <yangtiezhu@loongson.cn> <kernelpatch@126.com>
+ Tingwei Zhang <quic_tingwei@quicinc.com> <tingwei@codeaurora.org>
+ Tirupathi Reddy <quic_tirupath@quicinc.com> <tirupath@codeaurora.org>
 _
 
-Patches currently in -mm which might be from wangxiaolei01@kaihong.com are
+Patches currently in -mm which might be from tianyi.gao@linux.dev are
 
 
