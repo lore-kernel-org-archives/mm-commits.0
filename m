@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313621;
-	b=Fp/gzLbkOkgFnzCYEEoiqKmdx4+mN1rCQOf9Z/J3v8EzjJ1fC8RPNPsAC0WagmzOlC6V
-	 QLT15Ltr9U/OY1qMiE+gXoF5ZPYWPvbAz8VRnIMQQDEIVixPFUws4F8OOwNSrNO3DwzYv
-	 0fG+CIZrS+ThJSotQqA+qEpouWrb+74Owe71dBF1FstuU5nf1qspEWo1UMGtWB2WNnmtt
-	 ln/2/p1eIik6jBbt74+97wlFcbtKlOowcD/KHkwkBmh0urAUf9H3vFolo8A44pNWp8RUJ
-	 RTJryHAsFQbezYIHc9hjBo8lV8cN/V4CLfEJFXH/vx7h2s7rFBvqTIUUJe0kLt2m5tw==
+	t=1797313626;
+	b=AKBDtXQiWatY25KCCv2/+mvVnSA6zlXashdJ2+EAt5xisSJtph0dWRAS9zgxdXxYQjP1
+	 Q9aMYa3ObcVp3RvWLEij9WsDXJwkwJ8lGZHNhl/ljU9es74fZ9wnA8gS/9l7dDfLuRT9o
+	 KrYguncRtVMG/1T/FYRmd88qAmHJ73Cu/Aof14f31ji5f8N7q2o2TPNZuQGxAeo/CoRGC
+	 DiC1e1bBAYeUm68suVP2uTV8At9sunNQsW6k8tfJq/jC9wht8PXbsMsJ7tG/eXJoBRP24
+	 lOrxyt4GRluz80ulpKUr64RGz48WlG9jGnAh5wqefqKfr7cNsYXwiOs0r+rYcfco8mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313626;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=eY6Wl+XKV9pbvQC6BFqWTfK67gpzfG+TuFbjx2pgYQ8=;
-	b=T+l65kAVMvzd+z0cor4ygFz5djUlnueSwvJiZJHd3IXxY1tl9bF6A/9R0etRMdpzDjpk
-	 +wc/c6Nlsp29baAWkNBGEPFpLEQZPJn/mcA1lt5M/x6nrCxu7dfVuekCxRV0ucwIXaE9V
-	 JtNy+JgzwXHyER98j03pi59grsaDtchhQhT22lGh9jgbNqqyBHHHW044KZcjV7Dp6YmmP
-	 MCk1gbtOLWHHdJ2e7RlHHZHAsjWy4zEheTkXUHYQRNSb5OFATbGiQRxRExdb6UkrgEDpt
-	 +UwzPpwv7addoPK5Y0NLEtdKHyKAJZVUwenbWPHP6llt8gIwCk4YFYk3LVz4nxTd3YQ==
+	bh=nCCrVLtbQYstZ8BR6/kVZtsXQoKO2w+yydrGFsnvdb4=;
+	b=4+J8cYifU5g5dR+n5Dm8Rj9PyZidNtd38CorxS00z574jlJKXOcaFB+UTY9MHUaA+Hx5
+	 zro1nYcMjE6u8i1w2x/CuHycr7C4zoHIBZFL4NziYtd47YXQRAFiHQEZiSJZAxKRwcBEL
+	 v/hRs4E7ExbGMS1uGFRPLZEJQokwtitJo/JZ0JE5sZAFyX5BNdpl8FlkD6gKF7AiWW36b
+	 YyQ4DR2SWLr40MwAft/Z9SowOAJTMXlSXDVjqi2G/J39GNxPjXCi6jufxGcpCerQkWI6O
+	 zeRPFcnlehiCrKDqyPsRF6R+MXmo1u6IPJf3Xqg1ItbktWQltGCEB5IzWULm9UrN0AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dokhcYW0;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XRv7OzXe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1174A606A326;
-	Tue, 15 Dec 2026 05:47:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C226606A31F
+	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dokhcYW0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF08F1F01564;
-	Tue, 15 Dec 2026 05:47:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XRv7OzXe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0587E1F00936;
+	Tue, 15 Dec 2026 05:47:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313620;
-	bh=eY6Wl+XKV9pbvQC6BFqWTfK67gpzfG+TuFbjx2pgYQ8=;
+	d=linux-foundation.org; s=korg; t=1797313626;
+	bh=nCCrVLtbQYstZ8BR6/kVZtsXQoKO2w+yydrGFsnvdb4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=dokhcYW0E6FIhyUkKA6j0UvZNggzesYWtog6sQiQRbNQZtY7ClYwWIOy3egvLToNF
-	 T0YlP25wt42pgCw8zHhJy/ypNHN8MBNDbA+1wl/wyhX0HW63b/CyBV7jP4oC6yJukA
-	 YDdiOgOue8MR2ApoWAMiJm1PAngbcMA7nNKiaKBY=
-Date: Mon, 14 Dec 2026 21:47:00 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
-	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
-	djwong@kernel.org,anhnh.4work@gmail.com,akpm@linux-foundation.org
+	b=XRv7OzXeDg1QlgC3wHb1I3nbKC+lZKEZ9ajlg5GxVgXZirDvMlk6VHNzKQaCuNnEO
+	 +gJcH6/PlCegCc5DypPOhx3MrKxTb/Iy2aJS+JdVg781Orfa4x/3FgoGnBWK7wYbRM
+	 1/ekDjgEBZrcTuTC+A/jDUAHVMYALM8nUf0aWAEQ=
+Date: Mon, 14 Dec 2026 21:47:05 -0800
+To: mm-commits@vger.kernel.org,osalvador@suse.de,nao.horiguchi@gmail.com,
+	muchun.song@linux.dev,manfred@colorfullife.com,hannes@cmpxchg.org,
+	david@kernel.org,dave@stgolabs.net,yanglincheng@kylinos.cn,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
-References: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
-Subject: [merged mm-nonmm-stable] ocfs2-respect-the-destination-layout-when-remapping-inline-data.patch removed from -mm tree
-Message-Id: <20261215054700.CF08F1F01564@smtp.kernel.org>
+In-Reply-To: <20261211064748.759170-1-vernon2gm@gmail.com>
+References: <20261211064748.759170-1-vernon2gm@gmail.com>
+Subject: [merged mm-nonmm-stable] ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch removed from -mm tree
+Message-Id: <20261215054706.0587E1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,136 +57,66 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ocfs2: respect the destination layout when remapping inline data
+     Subject: ipc/shm: fix SHM_HUGETLB size overflow in newseg()
 has been removed from the -mm tree.  Its filename was
-     ocfs2-respect-the-destination-layout-when-remapping-inline-data.patch
+     ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Subject: ocfs2: respect the destination layout when remapping inline data
-Date: Sun, 06 Dec 2026 21:39:34 -0600
+From: Vernon Yang <yanglincheng@kylinos.cn>
+Subject: ipc/shm: fix SHM_HUGETLB size overflow in newseg()
+Date: Fri, 11 Dec 2026 14:47:48 +0800
 
-A whole-file remap from an inline-data file calls
-ocfs2_duplicate_inline_data() on the existing destination.  That helper is
-meant for a new reflink target.  It sets id_count to the source's value
-and copies id_count bytes.  If the destination has inline xattrs and the
-source has none, the destination loses them and is left with an id_count
-above its limit.  If the destination has allocated clusters, its extent
-list is overwritten.
+Two missing size overflow checks on the SHM_HUGETLB path in newseg()
+allow shmget() to create invalid shared memory segments:
 
-On a default mkfs.ocfs2 volume, a plain cp of a 12-byte file into a
-directory with a default ACL succeeds.  After a remount, the copy fails
-validation and the volume goes read-only:
+1. hugesize = ALIGN(size, huge_page_size(hs)) can wrap to 0 when
+   huge_page_size(hs) > 16 MiB (e.g. 1 GiB) and size is near SHMMAX.
+   This creates an unattachable segment backed by a 0-byte inode with
+   no reserved hugepages while charging ns->shm_tot.
 
-  Invalid dinode #17944: inline data id_count 3896 exceeds max 3640
+2. hugesize is passed to hugetlb_file_setup() and assigned to signed
+   loff_t inode->i_size without checking MAX_LFS_FILESIZE. With
+   SHM_NORESERVE and hugesize > LLONG_MAX, hugetlb_reserve_pages()
+   succeeds and leaves an inode with a negative i_size.
 
-Copy only i_size bytes and keep the destination's id_count.  If the
-destination is not inline-data and has no clusters, make it inline first. 
-If the data does not fit or the destination has clusters, return
--EOPNOTSUPP and do not log it as an error.
+So check for ALIGN() wraparound and (u64)hugesize > MAX_LFS_FILESIZE in
+newseg(), returning -EINVAL for both.
 
-Found by a static analysis tool.
-
-Link: https://patch.msgid.link/20261206-kbug-l1981-v1-1-88598e038644@gmail.com
-Fixes: 29ac8e856cb3 ("ocfs2: implement the VFS clone_range, copy_range, and dedupe_range features")
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Link: https://patch.msgid.link/20261211064748.759170-1-vernon2gm@gmail.com
+Fixes: af73e4d9506d ("hugetlbfs: fix mmap failure in unaligned size request")
+Signed-off-by: Vernon Yang <yanglincheng@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: Darrick J. Wong <djwong@kernel.org>
-Cc: <stable@vger.kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-839d5886-6759-40eb-860b-64bf7599f112
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
 
- fs/ocfs2/file.c         |    3 +-
- fs/ocfs2/refcounttree.c |   52 ++++++++++++++++++++++++++++++++++++--
- 2 files changed, 52 insertions(+), 3 deletions(-)
+ ipc/shm.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/fs/ocfs2/file.c~ocfs2-respect-the-destination-layout-when-remapping-inline-data
-+++ a/fs/ocfs2/file.c
-@@ -3119,7 +3119,8 @@ static loff_t ocfs2_remap_file_range(str
- 		up_write(&OCFS2_I(inode_out)->ip_alloc_sem);
- 	if (remapped < 0) {
- 		ret = remapped;
--		mlog_errno(ret);
-+		if (ret != -EOPNOTSUPP)
-+			mlog_errno(ret);
- 		goto out_unlock;
- 	}
+--- a/ipc/shm.c~ipc-shm-fix-shm_hugetlb-size-overflow-in-newseg
++++ a/ipc/shm.c
+@@ -748,6 +748,11 @@ static int newseg(struct ipc_namespace *
+ 			goto no_file;
+ 		}
+ 		hugesize = ALIGN(size, huge_page_size(hs));
++		/* First check catches ALIGN() wraparound to 0 */
++		if (hugesize < size || (u64)hugesize > MAX_LFS_FILESIZE) {
++			error = -EINVAL;
++			goto no_file;
++		}
  
---- a/fs/ocfs2/refcounttree.c~ocfs2-respect-the-destination-layout-when-remapping-inline-data
-+++ a/fs/ocfs2/refcounttree.c
-@@ -4656,6 +4656,54 @@ out:
- 	return remapped_bytes > 0 ? remapped_bytes : ret;
- }
- 
-+/* Copy inline data to t_inode, which keeps its own layout. */
-+static int ocfs2_remap_inline_data(struct buffer_head *s_bh,
-+				   struct inode *t_inode,
-+				   struct buffer_head *t_bh,
-+				   loff_t len)
-+{
-+	int ret;
-+	handle_t *handle;
-+	struct ocfs2_super *osb = OCFS2_SB(t_inode->i_sb);
-+	struct ocfs2_inode_info *t_oi = OCFS2_I(t_inode);
-+	struct ocfs2_dinode *s_di = (struct ocfs2_dinode *)s_bh->b_data;
-+	struct ocfs2_dinode *t_di = (struct ocfs2_dinode *)t_bh->b_data;
-+	bool t_inline = t_oi->ip_dyn_features & OCFS2_INLINE_DATA_FL;
-+
-+	if (t_inline) {
-+		if (len > le16_to_cpu(t_di->id2.i_data.id_count))
-+			return -EOPNOTSUPP;
-+	} else if (t_oi->ip_clusters != 0 ||
-+		   len > ocfs2_max_inline_data_with_xattr(t_inode->i_sb, t_di)) {
-+		return -EOPNOTSUPP;
-+	}
-+
-+	handle = ocfs2_start_trans(osb, OCFS2_INODE_UPDATE_CREDITS);
-+	if (IS_ERR(handle)) {
-+		ret = PTR_ERR(handle);
-+		mlog_errno(ret);
-+		goto out;
-+	}
-+
-+	ret = ocfs2_journal_access_di(handle, INODE_CACHE(t_inode), t_bh,
-+				      OCFS2_JOURNAL_ACCESS_WRITE);
-+	if (ret) {
-+		mlog_errno(ret);
-+		goto out_commit;
-+	}
-+
-+	if (!t_inline)
-+		ocfs2_set_inode_data_inline(t_inode, t_di);
-+	memcpy(t_di->id2.i_data.id_data, s_di->id2.i_data.id_data, len);
-+
-+	ocfs2_journal_dirty(handle, t_bh);
-+
-+out_commit:
-+	ocfs2_commit_trans(osb, handle);
-+out:
-+	return ret;
-+}
-+
- /* Set up refcount tree and remap s_inode to t_inode. */
- loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
- 				  struct buffer_head *s_bh,
-@@ -4683,8 +4731,8 @@ loff_t ocfs2_reflink_remap_blocks(struct
- 	if (pos_in == pos_out && pos_in == 0 && len == i_size_read(s_inode) &&
- 	    i_size_read(t_inode) <= len &&
- 	    (OCFS2_I(s_inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL)) {
--		ret = ocfs2_duplicate_inline_data(s_inode, s_bh, t_inode, t_bh);
--		if (ret)
-+		ret = ocfs2_remap_inline_data(s_bh, t_inode, t_bh, len);
-+		if (ret && ret != -EOPNOTSUPP)
- 			mlog_errno(ret);
- 		goto out;
- 	}
+ 		/* hugetlb_file_setup applies strict accounting */
+ 		if (has_no_reserve)
 _
 
-Patches currently in -mm which might be from anhnh.4work@gmail.com are
+Patches currently in -mm which might be from yanglincheng@kylinos.cn are
 
 
