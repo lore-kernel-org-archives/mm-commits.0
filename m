@@ -1,51 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313633;
-	b=1Ngp0DC8fOy5qMp2YZ9jfVMYP6W218jNpu7Y1SFqNRu69g4HaaMoxPdD2+6zujkOB1e2
-	 wGjngbHN6BUA9qsn9GMASuT6rthN14gR1SUzSWZui+0LZabsR+lN4Os4pUG1CxYmf5xqV
-	 1MRCOIuz1yrlyTpxvyAgmgj9DcwWbq4dcjPT8QcI2TxVipizADUT7gHkWS7rvODxQ2jC/
-	 GOPd1zV/VRpvShf1SbVuBLsIkqGCFYx7SOYima6PJqHZbaq7Z9jZU/3qZMo5szKVG4FSs
-	 ynqnAjxs/xx05vOp314yv9Y8W/Gb9JbbKYETk2nR6Zclkjm8LqZEh0SOpJ81B3ovSSQ==
+	t=1797313634;
+	b=wVxuDmv8Dss1yne3ic5ZpuWDCGShn88TyCNLZsM6ckFCpm3ZsJM0mS18H/owS/fgXiLG
+	 eo8wblM1Vm6/L8vwmrp/SfhbjfywxdfaYpRjEJtdR6K+A0wwjwUhX3dHQqCrHGhLIbAMe
+	 h2UgEUkW2EKxIEn/MPY+/qdRxCC8RnIerh9U4+65QIPZ0VQTezvL8iMWwCrpdtxJsU1G/
+	 HVICl5KucMKONFBGjFe3XGYmwjPCUPwqhnJUPE7+wZW7AwSYFIQUn47/OUHFwaUUfwEB+
+	 9Zp9+NiFzHUu54kurFJEl7wxQojBwhsrATiPEeoBjhqjr7XbOZbR1owDjUXAvF24frQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313634;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=jxatLaVZhPvLm/IHYeLiph1304A+NnuuuA5TspqSY7g=;
-	b=f7lH0Eln1ubC5gS25NaIpx5oZ8T/4MwuLpjMVFMF+Rt0UAOjdNtTPwRBAerDfMtTD8EX
-	 TMCCF5lxbe1mhcxbeRYono6QQ3tL9AyKh9SQOgsKpk64z9/V7Ocfi8Tx7Oe66c7h8mcbI
-	 2Aw/xXEwHF6DPFdyd814ewYuibLEX4PsQfNmvI4OZOZQ51kuddpitCb0KFeVugB6JOl7B
-	 ak+jnqDxE6sQGtxEnyUVxtdNI1uuLsZ1ZFyy4wLdPpklMLzo3e31nackvXBGg81HBYBUx
-	 QG3ftjUpj5JEw3wGF/P+S09fJL0T35+UCRcITZkFiPQejbdIGFMz2x0fgweD4otaZBg==
+	bh=Pk7KDS37KCwZLJ4pHIIP9Q3o1hydH1UQEJ5G3ncx6TI=;
+	b=2iOn94KGdGFWf3kD6n/AArPMGapm9tajMrhu10cU8wJZfOBetxraKVQRDLqc3gKbGjwk
+	 1UEn96V26F1p4UjFjOLw+XJ+AXpubFigmDf45T6BWzWblMybzAXilwL9XY/AsORWq80f4
+	 z45ERQGxL6IiQIzS0uyG1quwJGh3mqDzx7FvZHXSWxyr76t4rbG/5D7xATavfUSBd+j6o
+	 zxFOLkuwR+7+YY6m9i74jdQ1oRoXGfV1Yce80EZGlzS+dIgDTyavbMUP/SS+rs/xkRCl/
+	 ByM1aMTUky0Ek6PmHS4asA4EtxIhGxEIQ3t3PdCusups5JdlpRfmaN7CIAYnS/6JdjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HtYIR3k+;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0cw4oZU6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282A2606A31F
-	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69061606A31D
+	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HtYIR3k+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E53971F01564;
-	Tue, 15 Dec 2026 05:47:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0cw4oZU6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B181F00936;
+	Tue, 15 Dec 2026 05:47:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313633;
-	bh=jxatLaVZhPvLm/IHYeLiph1304A+NnuuuA5TspqSY7g=;
+	d=linux-foundation.org; s=korg; t=1797313634;
+	bh=Pk7KDS37KCwZLJ4pHIIP9Q3o1hydH1UQEJ5G3ncx6TI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=HtYIR3k+J0h7nfwFbzG+TQ3ZcWP22DHVUOfYzfbgZk8cuJ9xUWax2V/JORp0Dkhfx
-	 WSqW4hCMlqSb43zka0iA8BdmVZARgds/Iv4VrClBL3TQBN8sRJKTh+9SAZ/skkgzag
-	 95y09jGLLq6Y8zzz/CkQ66KyJiculPU5KgFy5ZUI=
-Date: Mon, 14 Dec 2026 21:47:12 -0800
-To: mm-commits@vger.kernel.org,simona.vetter@ffwll.ch,paulmck@kernel.org,
-	nilay@linux.ibm.com,elver@google.com,ecree.xilinx@gmail.com,
-	dhowells@redhat.com,corbet@lwn.net,andriy.shevchenko@linux.intel.com,
-	ajordanr@google.com,zhangcoder@yeah.net,akpm@linux-foundation.org
+	b=0cw4oZU6ceFglW+ZkxcHtUf+DMHz7dVCbdeHvUD2D1f6Re1DbeH0Hc1JCRVnKX9e9
+	 X5eMeeELob9m+fmcqIxROwCYL3KLD3JiQNh5/oiCUYDZWryFB243JyN9JJTwS8l4XY
+	 1vvAwiZVCpzfLAAEOiYeb9aaa/JFPjF8ir+rFTg4=
+Date: Mon, 14 Dec 2026 21:47:13 -0800
+To: mm-commits@vger.kernel.org,shuah@kernel.org,ndokutovich@gmail.com,
+	asiyee994@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261212080030.13009-1-zhangcoder@yeah.net>
-References: <20261212080030.13009-1-zhangcoder@yeah.net>
-Subject: [merged mm-nonmm-stable] list-document-hlist_move_list-behavior-for-non-empty-new.patch removed from -mm tree
-Message-Id: <20261215054712.E53971F01564@smtp.kernel.org>
+In-Reply-To: <20261101194814.188536-1-asiyee994@gmail.com>
+References: <20261101194814.188536-1-asiyee994@gmail.com>
+Subject: [merged mm-nonmm-stable] selftests-ipc-use-ipc_stat-to-get-queue-information.patch removed from -mm tree
+Message-Id: <20261215054714.32B181F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,54 +55,69 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: list: document hlist_move_list() behavior for non-empty new
+     Subject: selftests/ipc: use IPC_STAT to get queue information
 has been removed from the -mm tree.  Its filename was
-     list-document-hlist_move_list-behavior-for-non-empty-new.patch
+     selftests-ipc-use-ipc_stat-to-get-queue-information.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Ziran Zhang <zhangcoder@yeah.net>
-Subject: list: document hlist_move_list() behavior for non-empty new
-Date: Sat, 12 Dec 2026 16:00:30 +0800
+From: Muhammed Sariyildiz <asiyee994@gmail.com>
+Subject: selftests/ipc: use IPC_STAT to get queue information
+Date: Sun,  1 Nov 2026 22:48:14 +0300
 
-hlist_move_list() overwrites new->first without checking whether new
-already contains entries.  If new is not empty, its original entries are
-silently discarded.
+dump_queue() finds the message queue's stats by brute-forcing kernel
+indexes 0..255 with MSG_STAT and comparing the returned identifier with
+msgque->msq_id.  This misses queues whose index is 256 or larger, and if
+no match is found the loop ends and the code goes on using a stale or
+uninitialized struct msqid_ds.
 
-Document this in the kernel-doc comment to warn callers.
+The identifier is already known, so query it directly with IPC_STAT.
+This removes the loop and reports a failure if the queue cannot be
+queried.
 
-Link: https://patch.msgid.link/20261212080030.13009-1-zhangcoder@yeah.net
-Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
+Link: https://patch.msgid.link/20261101194814.188536-1-asiyee994@gmail.com
+Signed-off-by: Muhammed Sariyildiz <asiyee994@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Paul E. McKenney <paulmck@kernel.org>
-Cc: David Howells <dhowells@redhat.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Jordan R Abrahams-Whitehead <ajordanr@google.com>
-Cc: Marco Elver <elver@google.com>
-Cc: Edward Cree <ecree.xilinx@gmail.com>
-Cc: Simona Vetter <simona.vetter@ffwll.ch>
+Tested-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+  Link: https://lore.kernel.org/0e376ae141a7b8308af63f7c4e3bbdf3.ndokutovich@gmail.com
+Cc: Shuah Khan <shuah@kernel.org>
 
- include/linux/list.h |    3 +++
- 1 file changed, 3 insertions(+)
+ tools/testing/selftests/ipc/msgque.c |   18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
---- a/include/linux/list.h~list-document-hlist_move_list-behavior-for-non-empty-new
-+++ a/include/linux/list.h
-@@ -1171,6 +1171,9 @@ hlist_is_singular_node(struct hlist_node
-  *
-  * Move a list from one list head to another. Fixup the pprev
-  * reference of the first entry if it exists.
-+ *
-+ * The caller must ensure @new is empty; otherwise entries already
-+ * linked to @new become unreachable from that list head.
-  */
- static inline void hlist_move_list(struct hlist_head *old,
- 				   struct hlist_head *new)
+--- a/tools/testing/selftests/ipc/msgque.c~selftests-ipc-use-ipc_stat-to-get-queue-information
++++ a/tools/testing/selftests/ipc/msgque.c
+@@ -130,21 +130,13 @@ err:
+ int dump_queue(struct msgque_data *msgque)
+ {
+ 	struct msqid_ds ds;
+-	int kern_id;
+ 	int i, ret;
+ 
+-	for (kern_id = 0; kern_id < 256; kern_id++) {
+-		ret = msgctl(kern_id, MSG_STAT, &ds);
+-		if (ret < 0) {
+-			if (errno == EINVAL)
+-				continue;
+-			ksft_test_result_fail("Failed to get stats for IPC queue with id %d\n",
+-					kern_id);
+-			return -errno;
+-		}
+-
+-		if (ret == msgque->msq_id)
+-			break;
++	ret = msgctl(msgque->msq_id, IPC_STAT, &ds);
++	if (ret < 0) {
++		ksft_test_result_fail("Failed to get stats for IPC queue with id %d\n",
++				      msgque->msq_id);
++		return -errno;
+ 	}
+ 
+ 	msgque->messages = malloc(sizeof(struct msg1) * ds.msg_qnum);
 _
 
-Patches currently in -mm which might be from zhangcoder@yeah.net are
+Patches currently in -mm which might be from asiyee994@gmail.com are
 
 
