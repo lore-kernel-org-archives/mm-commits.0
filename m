@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313577;
-	b=ndShH39Q7VYvhj8x/VP6kq4D5zqzCYwl/tpQyaCLFyZpiBn+C5bbHUHeiTzodcLTk3MH
-	 UiTHj7w12Nago0GCxmtBfPqwGq2frjlA3rQDATqLUpzlUO76y/2YWxt/U92ZPXxC9bJZZ
-	 +uT+KR+jMaxGf0IplB1XepVjMC2XGBkY/U9jSqowfAj+CUlU8Zo0iT36CxyHMG+Ztteda
-	 XfsHm14pr0fNKS6QT2JcdryycEJYR2TJ6BlJ4rbfdiO1/aAJ6AKtwq5xtoO2tchcdHp7x
-	 V4ViYCDPdTqpuwFA1YZT8Ml0NPnggUYKQJLYWaU+xz7pJuMhlBNFZLachxkKFXze/iQ==
+	t=1797313578;
+	b=L/QgjWKYbZGBjoCJ1EX/0i8nKUXQaXR1odUt+t8ZR4mK5nHNxuh7zytJ4cmPHLT+zwW8
+	 C0HtTi8BcqcdvNmzzk7DF05+X6s/HXo5jSgHRCmS+N1UXTLVPWhmp78m++27bpqtBymmJ
+	 kbKDBczncau51U5zDg7/1/C0rlCG3TXQTqSEH8mzeiH304wTN30MlFP4TMr6pm/d+6d34
+	 yE7Jbj1I9nklmVNV2e4awdkk1seP6+m+YlmvZQDNQ2nkqWsb3gpjlRXJGYYezkdimAIAI
+	 5W7iU7rCVciPsdbRS3Z1bk4nEDxZiKD0bt+OSSBkVyUZb2hQz5oy87g+gVRBio+k+hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313578;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=mXFa2PFL5xl0cqI3T6AULsprYxKXPZVbOF30zsFEdkw=;
-	b=XjTe3i+Kuxt7dvuW3FzcBuN7ych885xd4NVNC52LyRSgMg+Zmsb0xMdE1rFdjS5HFcjS
-	 NsFMbC6vkI0OTK8nj3XYWiFxXd1CAhVQdVHv9lIIDsVX58UC3RuqNtOc359n5xK77yrxq
-	 cTZnwewaJAjvZBFZitfETcY0JF061zHDK0medf0BPSIDWPExWWhU8bwB1YOnEEyc022xo
-	 6JiYHNWQ/2CyDqNX+l0J8pMupd66eaaS1+RADMjInyNXlCUG7Zimi2s1eWgZJGWjCbFAE
-	 cLphPvKx49IO+auh77lRtTbmFtmPlnyFjjmsvIiQ3LZ1QtC6qWEv2Z+655yDiBvjQKw==
+	bh=sineI9idI+OrrW6R2yoEDCYFpDnLdIW0kEt8Qprm9qE=;
+	b=qZXN18SlazwMc9FGYKroVX8p+qmcZeTCVyvF6qfi47n1IiKhnChUCvFJUpd2vYecolHD
+	 E++9RBiJmMDfThX1QvAmBW8HrCuOs0i12yBaUFQwYn+vJyH5WRqHRHyP8N82NbeD1qOW6
+	 GwJbZ1EjB7YNifE5s/IWqWVuQRCFREElnwb+XolQ222j4oFJuy5RviFqgE00O1AwjRq7d
+	 5d0a0zqii7041wpo57TIOIjc6PNsXzWrJ/aBYebyeYEnUEqhH7qf/XAbTkZaSnFPviFK9
+	 QzDfS+yq94QepO9jhuuDCL/Uhn6Cn3efCNC6W9oUrEse8UjUa/CHUCWw83AWqECoueA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jm36oX46;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FGlZdxKB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D561C606A31D;
-	Tue, 15 Dec 2026 05:46:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114AD606A31D
+	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:46:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jm36oX46
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33B9E1F01565;
-	Tue, 15 Dec 2026 05:46:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FGlZdxKB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7FA91F00936;
+	Tue, 15 Dec 2026 05:46:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313576;
-	bh=mXFa2PFL5xl0cqI3T6AULsprYxKXPZVbOF30zsFEdkw=;
+	d=linux-foundation.org; s=korg; t=1797313577;
+	bh=sineI9idI+OrrW6R2yoEDCYFpDnLdIW0kEt8Qprm9qE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=jm36oX46eNybW9kp8fiMLx2ONVnWQ9X1CMQ5lc+bpNyMJ5kWbjLXhP8JcSQ31+owe
-	 D4G098E2XBywgJlFSzJi0ccarqt/8JwfLiEUQ31+HM5V70gCtXKD5EDzoead98oees
-	 bFB2ZtimOmI6jI06BS8jnaA1JEoef0eOhxRxFhC0=
-Date: Mon, 14 Dec 2026 21:46:15 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,phillip@squashfs.org.uk,
+	b=FGlZdxKBpxeSyYq4t6+h/ZPHKIOlDLhRiKoC182Mkzgd6Dcw7oHurVNyuItxVcP9f
+	 rJL7v+fEwYpfz+T9BZkLd9YM8o1QMJFVDvEp8imQHTl91r9mXHT04OY0G5rWR/jlc9
+	 CUvgRPXoKolB3hb8OST8X49hqf1lQSJ0uy4jKa+o=
+Date: Mon, 14 Dec 2026 21:46:17 -0800
+To: mm-commits@vger.kernel.org,phillip@squashfs.org.uk,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209235049.821595-2-phillip@squashfs.org.uk>
-References: <20261209235049.821595-2-phillip@squashfs.org.uk>
-Subject: [merged mm-nonmm-stable] squashfs-fix-regression-in-squashfs_copy_cache.patch removed from -mm tree
-Message-Id: <20261215054616.33B9E1F01565@smtp.kernel.org>
+In-Reply-To: <20261209235049.821595-3-phillip@squashfs.org.uk>
+References: <20261209235049.821595-3-phillip@squashfs.org.uk>
+Subject: [merged mm-nonmm-stable] squashfs-convert-squashfs_compressed_-to-inline-functions.patch removed from -mm tree
+Message-Id: <20261215054617.B7FA91F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,244 +55,185 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Squashfs: fix regression in squashfs_copy_cache()
+     Subject: Squashfs: convert SQUASHFS_COMPRESSED_* to inline functions
 has been removed from the -mm tree.  Its filename was
-     squashfs-fix-regression-in-squashfs_copy_cache.patch
+     squashfs-convert-squashfs_compressed_-to-inline-functions.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Phillip Lougher <phillip@squashfs.org.uk>
-Subject: Squashfs: fix regression in squashfs_copy_cache()
-Date: Wed, 09 Dec 2026 23:50:27 +0000
+Subject: Squashfs: convert SQUASHFS_COMPRESSED_* to inline functions
+Date: Wed, 09 Dec 2026 23:50:28 +0000
 
-Patch series "Squashfs: fix a lot of AI issues and AI style issues", v5.
+Convert old fashioned #define macros into inline functions.  This has
+the following improvements:
 
-This is the v5 patch-set taking into account AI driven feedback
-(Sashiko and Claude Fable) from the previous v3 and v4 patch-sets.
+1. Inline functions are typed, which makes the width and signedness of
+   input and outputs explicit, which reduces errors.
 
-The AI driven changes to this patch-set are as follows:
+2. The inline functions enable more sanity checking to be added in
+   later commits.
 
-1. Sashiko on the v4 patch-set.
-
-v4 issues:
-
-https://sashiko.dev/#/patchset/20261125014737.347231-1-phillip%40squashfs.org.uk
-
-1.1 Complaints about lack of Fixes: tags
-
-Andrew Morton asked me to remove the Fixes: tags from all patches that
-were not destined for stable.  Hence I removed them all from the
-intermediary v4 patch-set as none were destined for stable.  This
-patch-set has added a Fixes: tag for patch [01/23] which is intended
-for stable.
-
-1.2 SQUASHFS_INVALID_BLK being used as a no-xattrs sentinel.
-
-The code has been updated to use an inode flag.
-
-1.3 Incomplete sanity checking against squashfs_i(inode)->xattr_size
-
-This has been rejected for the reasons that the Claude Fable AI later
-raised.  There is no guarantee that Squashfs filesystems generated using
-third-party implementations are 100% correct here, and more explict
-checking may break these.
-
-2. Claude Fable on the v3 patch-set
-
-2.1 Tightening of fragment index table sanity check to not allow padding
-
-Due to the previously mentioned reasons that filesystems generated using
-third-party implementations may not be 100% correct, the tightening of
-the sanity check has been removed.
-
-2.2  Rejection of full size compressed blocks
-
-If a block compresses to be equal to the uncompressed size there isn't
-any data saving using the compressed data.  But again filesystems
-generated using third-party implementations may not be 100% correct,
-and so this sanity check has been removed.
-
-2.3 Removal of checking every index entry with its neighbour if a cache
-    is used
-
-Extra commit message comments added to patches [19/23] - [21/23]
-describing why this is now unnecessary. This is:
-
-When a 4 page cache is used, the index table is not fully scanned for
-correctness. This is because there are now sanity checks within the
-code which do the same thing, and the fact that memory is limited to a
-maximum of four pages make it unnecessary.  Previously, the scan of the
-index table was part of the mount time checks to ensure malicious
-alteration of the table entry count within the super-block couldn't on
-its own force the code to make a large memory allocation, because the
-entire index on disk also had to match the table entry count, which is
-much more difficult to achieve.
-
-2.4 Move regression fix patch
-
-Regression fix patch [22/23] has been moved to [01/23], and it is now
-independent of the other patches.
-
-2.5 [01/23] squashfs_compressed_size() isn't a pure conversion of
-    SQUASHFS_COMPRESSED_SIZE()
+3. Inline functions are easier to read than #define macros, which
+   improves code comprehension.
 
 The conversion of the SQUASHFS_COMPRESSED_SIZE macro also removes some
 obsolete code which was used only by Squashfs v1.x filesystems.
 
-A commit message comment has been added.
-
-2.6 [10/23]'s reproducer says fragment_table_start is at offset 72
-
-Reproducer comment fixed.
-
-2.7 [20/23] has "Read fragment indexes into memory" in the xattr code.
-
-Comment fixed.
-
-2.8 Patches [19/23], [20/23], [21/23] Introduce variables of the same
-    name holding different values
-
-Variables renamed to avoid confusion, for example
-msblk->lookup_table_start renamed to msblk->lookup_blocks_start.
-
-3. Additional changes
-
-3.1 Patch [15/23]
-
-Add commit comment that the reproducer needs a 64-bit architecture using
-4K pages to create the exploit.
-
-3.2 Patch [16/23]
-
-Rewrite reproducer so that it doesn't rely on the removed sanity check
-to produce the exploit.
-
-3.3 Patches [19/23], [20/23], [21/23]
-
-New functions renamed to avoid confusion, for example
-squashfs_inode_lookup_start() renamed to squashfs_get_lookup_block().
-
-4. Patch-set description
-
-This large patch-set is inspired by the recent spate of AI generated
-code reports.  Four of the patches directly fix AI reported issues, and
-the rest have been found manually by a read-through and testing of the
-code.
-
-In all cases (except patches 2 - 9, 19 - 21) the patches deal with
-over-sights relating to variable overflow, arithmetic overflow, variable
-signedness or just lack of sanity checking of data read from disk.
-These can cause the code to fail, and which could be used as a potential
-exploit.
-
-Patches 19, 20, and 21 fix potential excessive memory use exploits.  The
-code in question was written in the early days when Squashfs filesystems
-were small, but with very large filesystems it could try to allocate
-memory in excess of 4 MiB, and up to 64 MiB.
-
-The patches can be broken down as follows:
-
-Patch 1 is a fix for a regression introduced in folio conversion.  It
-is independent of the other patches, and it is targetted for stable.
-
-Patches 2 - 6 are preparatory patches.  They convert old fashioned
-#define macros into inline functions.  These being typed make widths and
-signedness explicit, and allow additional checking to be added in later
-patches.
-
-Patch 8 fixes an incorrect offset value in TRACE statements in
-squashfs_read_inode().  This was new to the v2 patch-set.
-
-Patch 9 was new to the v3 patch-set.  The patch is an attempt to stop
-Sashiko from getting stuck in logical contradictions when some
-sanity checks are introduced later.
-
-Patches 10 - 18 fix various issues relating to variable overflow,
-arithmetic overflow and add additional sanity checking to prevent these
-issues from occurring.
-
-Patches 19 - 21 remove the excessive allocation of memory by introducing
-caches, which limit the maximum usage to 4 pages.
-
-Patch 22 was new to the v2 patch-set.  It deals with some issues Sashiko
-reported in the original patch-set.
-
-Patch 23 was also new to the v2 patch-set.  It adds an additional belts
-and braces sanity check.
-
-Patches 10 - 22 have reproducers which show how the existing code faults
-can be exploited, in some cases which can allow a Squashfs filesystem
-to be tampered with to make files readable by unprivileged users.
-
-
-This patch (of 23):
-
-In a recent commit updating the code to use folios, the bytes variable
-was changed from signed to unsigned in squashfs_copy_cache().
-
-The bytes variable is used in a loop where PAGE_SIZE bytes are
-subtracted from it each time around the loop, and where the loop
-terminates once bytes is less than or equal to zero.
-
-The effect of the change in signedness is bytes no longer becomes
-negative when it is not a multiple of PAGE_SIZE, and the loop does not
-terminate when it should do, and instead folios are created and filled
-after file EOF.
-
-These beyond EOF folios are not visible to user-space and hence this is
-a silent regression.
-
-This commit fixes the code to only subtract the minimum of bytes or
-PAGE_SIZE, and which ensures the variable does not underflow.
-
-Link: https://lore.kernel.org/20261209235049.821595-1-phillip@squashfs.org.uk
-Link: https://patch.msgid.link/20261209235049.821595-2-phillip@squashfs.org.uk
-Fixes: 5641371fd0b3 ("squashfs; convert squashfs_copy_cache() to take a folio")
+Link: https://patch.msgid.link/20261209235049.821595-3-phillip@squashfs.org.uk
 Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: <stable@vger.kernel.org>
 
- fs/squashfs/file.c |   10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ fs/squashfs/block.c            |   11 +++++----
+ fs/squashfs/cache.c            |    1 
+ fs/squashfs/file.c             |    3 +-
+ fs/squashfs/squashfs_fs.h      |   17 ---------------
+ fs/squashfs/squashfs_helpers.h |   35 +++++++++++++++++++++++++++++++
+ 5 files changed, 44 insertions(+), 23 deletions(-)
 
---- a/fs/squashfs/file.c~squashfs-fix-regression-in-squashfs_copy_cache
+--- a/fs/squashfs/block.c~squashfs-convert-squashfs_compressed_-to-inline-functions
++++ a/fs/squashfs/block.c
+@@ -23,6 +23,7 @@
+ 
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "decompressor.h"
+ #include "page_actor.h"
+@@ -292,7 +293,7 @@ int squashfs_read_data(struct super_bloc
+ {
+ 	struct squashfs_sb_info *msblk = sb->s_fs_info;
+ 	struct bio *bio = NULL;
+-	int compressed;
++	bool compressed;
+ 	int res;
+ 	int offset;
+ 
+@@ -300,8 +301,8 @@ int squashfs_read_data(struct super_bloc
+ 		/*
+ 		 * Datablock.
+ 		 */
+-		compressed = SQUASHFS_COMPRESSED_BLOCK(length);
+-		length = SQUASHFS_COMPRESSED_SIZE_BLOCK(length);
++		compressed = squashfs_compressed_block(length);
++		length = squashfs_compressed_size_block(length);
+ 		TRACE("Block @ 0x%llx, %scompressed size %d, src size %d\n",
+ 			index, compressed ? "" : "un", length, output->length);
+ 	} else {
+@@ -341,8 +342,8 @@ int squashfs_read_data(struct super_bloc
+ 		bio_uninit(bio);
+ 		kfree(bio);
+ 
+-		compressed = SQUASHFS_COMPRESSED(length);
+-		length = SQUASHFS_COMPRESSED_SIZE(length);
++		compressed = squashfs_compressed(length);
++		length = squashfs_compressed_size(length);
+ 		index += 2;
+ 
+ 		TRACE("Block @ 0x%llx, %scompressed size %d\n", index - 2,
+--- a/fs/squashfs/cache.c~squashfs-convert-squashfs_compressed_-to-inline-functions
++++ a/fs/squashfs/cache.c
+@@ -42,6 +42,7 @@
+ 
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "page_actor.h"
+ 
+--- a/fs/squashfs/file.c~squashfs-convert-squashfs_compressed_-to-inline-functions
 +++ a/fs/squashfs/file.c
-@@ -398,6 +398,7 @@ void squashfs_copy_cache(struct folio *f
- 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
- 	int i, mask = (1 << (msblk->block_log - PAGE_SHIFT)) - 1;
- 	int start_index = folio->index & ~mask, end_index = start_index | mask;
-+	size_t avail;
+@@ -39,6 +39,7 @@
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
+ #include "squashfs_fs_i.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "page_actor.h"
  
- 	/*
- 	 * Loop copying datablock into pages.  As the datablock likely covers
-@@ -405,12 +406,13 @@ void squashfs_copy_cache(struct folio *f
- 	 * grab the pages from the page cache, except for the page that we've
- 	 * been called to fill.
- 	 */
--	for (i = start_index; i <= end_index && bytes > 0; i++,
--			bytes -= PAGE_SIZE, offset += PAGE_SIZE) {
-+	for (i = start_index; i <= end_index && bytes; i++,
-+			bytes -= avail, offset += avail) {
- 		struct folio *push_folio;
--		size_t avail = buffer ? min(bytes, PAGE_SIZE) : 0;
- 		bool updated = false;
+@@ -188,7 +189,7 @@ static long long read_indexes(struct sup
+ 				err = size;
+ 				goto failure;
+ 			}
+-			block += SQUASHFS_COMPRESSED_SIZE_BLOCK(size);
++			block += squashfs_compressed_size_block(size);
+ 		}
+ 		n -= blocks;
+ 	}
+--- a/fs/squashfs/squashfs_fs.h~squashfs-convert-squashfs_compressed_-to-inline-functions
++++ a/fs/squashfs/squashfs_fs.h
+@@ -101,22 +101,6 @@
+ #define SQUASHFS_XATTR_VALUE_OOL        256
+ #define SQUASHFS_XATTR_PREFIX_MASK      0xff
  
-+		avail = min(bytes, PAGE_SIZE);
+-/* Flag whether block is compressed or uncompressed, bit is set if block is
+- * uncompressed */
+-#define SQUASHFS_COMPRESSED_BIT		(1 << 15)
+-
+-#define SQUASHFS_COMPRESSED_SIZE(B)	(((B) & ~SQUASHFS_COMPRESSED_BIT) ? \
+-		(B) & ~SQUASHFS_COMPRESSED_BIT :  SQUASHFS_COMPRESSED_BIT)
+-
+-#define SQUASHFS_COMPRESSED(B)		(!((B) & SQUASHFS_COMPRESSED_BIT))
+-
+-#define SQUASHFS_COMPRESSED_BIT_BLOCK	(1 << 24)
+-
+-#define SQUASHFS_COMPRESSED_SIZE_BLOCK(B)	((B) & \
+-						~SQUASHFS_COMPRESSED_BIT_BLOCK)
+-
+-#define SQUASHFS_COMPRESSED_BLOCK(B)	(!((B) & SQUASHFS_COMPRESSED_BIT_BLOCK))
+-
+ static inline int squashfs_block_size(__le32 raw)
+ {
+ 	u32 size = le32_to_cpu(raw);
+@@ -449,5 +433,4 @@ struct squashfs_xattr_id_table {
+ 	__le32			xattr_ids;
+ 	__le32			unused;
+ };
+-
+ #endif
+diff --git a/fs/squashfs/squashfs_helpers.h a/fs/squashfs/squashfs_helpers.h
+new file mode 100644
+--- /dev/null
++++ a/fs/squashfs/squashfs_helpers.h
+@@ -0,0 +1,35 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef SQUASHFS_HELPERS_H
++#define SQUASHFS_HELPERS_H
++/*
++ * Copyright (c) 2026
++ * Phillip Lougher <phillip@squashfs.org.uk>
++ */
 +
- 		TRACE("bytes %zu, i %d, available_bytes %zu\n", bytes, i, avail);
- 
- 		push_folio = (i == folio->index) ? folio :
-@@ -424,7 +426,7 @@ void squashfs_copy_cache(struct folio *f
- 		if (folio_test_uptodate(push_folio))
- 			goto skip_folio;
- 
--		updated = squashfs_fill_page(push_folio, buffer, offset, avail);
-+		updated = squashfs_fill_page(push_folio, buffer, offset, buffer ? avail : 0);
- skip_folio:
- 		folio_end_read(push_folio, updated);
- 		if (i != folio->index)
++/* Flag whether block is compressed or uncompressed, bit is set if block is
++ * uncompressed
++ */
++#define SQUASHFS_COMPRESSED_BIT		(1 << 15)
++
++static inline s16 squashfs_compressed_size(s16 size)
++{
++	return size & ~SQUASHFS_COMPRESSED_BIT;
++}
++
++static inline bool squashfs_compressed(s16 size)
++{
++	return (size & SQUASHFS_COMPRESSED_BIT) == 0;
++}
++
++#define SQUASHFS_COMPRESSED_BIT_BLOCK		(1 << 24)
++
++static inline s32 squashfs_compressed_size_block(s32 size)
++{
++	return size & ~SQUASHFS_COMPRESSED_BIT_BLOCK;
++}
++
++static inline bool squashfs_compressed_block(s32 size)
++{
++	return (size & SQUASHFS_COMPRESSED_BIT_BLOCK) == 0;
++}
++#endif
 _
 
 Patches currently in -mm which might be from phillip@squashfs.org.uk are
