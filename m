@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313634;
-	b=wVxuDmv8Dss1yne3ic5ZpuWDCGShn88TyCNLZsM6ckFCpm3ZsJM0mS18H/owS/fgXiLG
-	 eo8wblM1Vm6/L8vwmrp/SfhbjfywxdfaYpRjEJtdR6K+A0wwjwUhX3dHQqCrHGhLIbAMe
-	 h2UgEUkW2EKxIEn/MPY+/qdRxCC8RnIerh9U4+65QIPZ0VQTezvL8iMWwCrpdtxJsU1G/
-	 HVICl5KucMKONFBGjFe3XGYmwjPCUPwqhnJUPE7+wZW7AwSYFIQUn47/OUHFwaUUfwEB+
-	 9Zp9+NiFzHUu54kurFJEl7wxQojBwhsrATiPEeoBjhqjr7XbOZbR1owDjUXAvF24frQ==
+	t=1797313635;
+	b=UwL1YlX5qenQKA7LlvKGZxEdKQDys+ac4a1sS3Nmem2YlrpCeuLcYvkvIulUeN9GOuKa
+	 FgnY8z3mTIhbc9cD+DA/tceZ6EDmHFbE/nGcUbDSEX6nnTlxU8Gdrz9hVKE6XFIuCAGaw
+	 35fiCsOqvsoVJes8RgqM2cH9tWbgwHHSmSsCOHCThWdSIb4W46sZt9M/Y/ZeTlowa3/MY
+	 urmaNRVMJX4YV+gX8ZMVxpOh6b8BCPug04xX4A3W+R5ketdItEFYsXg+Ijv7DewMjY7Ku
+	 JYIMv13I/qF/elNZjkdObQU1M13PeK1KsxQaXgM/LMJabj2Srzi7nj8YKtvgtahCwiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313635;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Pk7KDS37KCwZLJ4pHIIP9Q3o1hydH1UQEJ5G3ncx6TI=;
-	b=2iOn94KGdGFWf3kD6n/AArPMGapm9tajMrhu10cU8wJZfOBetxraKVQRDLqc3gKbGjwk
-	 1UEn96V26F1p4UjFjOLw+XJ+AXpubFigmDf45T6BWzWblMybzAXilwL9XY/AsORWq80f4
-	 z45ERQGxL6IiQIzS0uyG1quwJGh3mqDzx7FvZHXSWxyr76t4rbG/5D7xATavfUSBd+j6o
-	 zxFOLkuwR+7+YY6m9i74jdQ1oRoXGfV1Yce80EZGlzS+dIgDTyavbMUP/SS+rs/xkRCl/
-	 ByM1aMTUky0Ek6PmHS4asA4EtxIhGxEIQ3t3PdCusups5JdlpRfmaN7CIAYnS/6JdjQ==
+	bh=4xiXe8ZsXqP2yMuG+Z3k9Avk1h++7GxWVAIcJ/5RxD8=;
+	b=DOmFdfHvVFB7I/EZQ/iSPtUt5OCruj5SWXe95smaQKbqEfaUqN8P22kNH1X2bSt+Zc4e
+	 MJUKUThX9HjiWL+cezqcoSgZ1FXNv78QDRr9VT21BQZxt+DNgmyKnFPR6jzkR608Prmjc
+	 qp6xW2UIpD3a3Dmavf8P0GN3qpjkHzSvhhGjsaN5qMI7R9Ii9/VDuWW/i9Pby7AOK689/
+	 99fi1bfh5/uX5JGs0wfr1HvZ4beGd+nsWR7+VZTwwZTmXw1g2Ob3ThIcKYMHPGauL9W7t
+	 dSrtfmtcRhuHrVXeK2fEfeaVtYjyTxc/PgUkuvo9VZmyGctpYEEkEGdTnDuxG+lzelw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0cw4oZU6;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pODLfGGH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69061606A31D
-	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:47:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD721606A31D
+	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0cw4oZU6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B181F00936;
-	Tue, 15 Dec 2026 05:47:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pODLfGGH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77AE61F00936;
+	Tue, 15 Dec 2026 05:47:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313634;
-	bh=Pk7KDS37KCwZLJ4pHIIP9Q3o1hydH1UQEJ5G3ncx6TI=;
+	d=linux-foundation.org; s=korg; t=1797313635;
+	bh=4xiXe8ZsXqP2yMuG+Z3k9Avk1h++7GxWVAIcJ/5RxD8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=0cw4oZU6ceFglW+ZkxcHtUf+DMHz7dVCbdeHvUD2D1f6Re1DbeH0Hc1JCRVnKX9e9
-	 X5eMeeELob9m+fmcqIxROwCYL3KLD3JiQNh5/oiCUYDZWryFB243JyN9JJTwS8l4XY
-	 1vvAwiZVCpzfLAAEOiYeb9aaa/JFPjF8ir+rFTg4=
-Date: Mon, 14 Dec 2026 21:47:13 -0800
-To: mm-commits@vger.kernel.org,shuah@kernel.org,ndokutovich@gmail.com,
-	asiyee994@gmail.com,akpm@linux-foundation.org
+	b=pODLfGGH9mFoK3St4BZQa67juRMphjrOryjwsByP5qzxSfpBA0B445wAajloN5Nyz
+	 XkEBYYUI7VZsmlnVfW5L65f+XLrr17D12AKvoko1NNlmet8+pr/plO5dejqITrc+h0
+	 EOYtiQV7davUnNwjEFlZZNXhpJfSq3WxK0Zv0JJM=
+Date: Mon, 14 Dec 2026 21:47:15 -0800
+To: mm-commits@vger.kernel.org,wuqiang.matt@bytedance.com,mhiramat@kernel.org,
+	jain.sm@gmail.com,baijiaju1990@gmail.com,hanguidong02@gmail.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261101194814.188536-1-asiyee994@gmail.com>
-References: <20261101194814.188536-1-asiyee994@gmail.com>
-Subject: [merged mm-nonmm-stable] selftests-ipc-use-ipc_stat-to-get-queue-information.patch removed from -mm tree
-Message-Id: <20261215054714.32B181F00936@smtp.kernel.org>
+In-Reply-To: <20261128124922.3900189-1-hanguidong02@gmail.com>
+References: <20261128124922.3900189-1-hanguidong02@gmail.com>
+Subject: [merged mm-nonmm-stable] objpool-fix-missing-acquire-when-reading-slot-last.patch removed from -mm tree
+Message-Id: <20261215054715.77AE61F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,69 +56,88 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: selftests/ipc: use IPC_STAT to get queue information
+     Subject: objpool: fix missing acquire when reading slot->last
 has been removed from the -mm tree.  Its filename was
-     selftests-ipc-use-ipc_stat-to-get-queue-information.patch
+     objpool-fix-missing-acquire-when-reading-slot-last.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muhammed Sariyildiz <asiyee994@gmail.com>
-Subject: selftests/ipc: use IPC_STAT to get queue information
-Date: Sun,  1 Nov 2026 22:48:14 +0300
+From: Gui-Dong Han <hanguidong02@gmail.com>
+Subject: objpool: fix missing acquire when reading slot->last
+Date: Sat, 28 Nov 2026 20:49:22 +0800
 
-dump_queue() finds the message queue's stats by brute-forcing kernel
-indexes 0..255 with MSG_STAT and comparing the returned identifier with
-msgque->msq_id.  This misses queues whose index is 256 or larger, and if
-no match is found the loop ends and the code goes on using a stale or
-uninitialized struct msqid_ds.
+__objpool_try_add_slot() writes slot->entries[idx] and publishes it with
+smp_store_release(&slot->last, tail + 1).  __objpool_try_get_slot() checks
+slot->last with plain READ_ONCE() before loading slot->entries[idx].
 
-The identifier is already known, so query it directly with IPC_STAT.
-This removes the loop and reports a failure if the queue cannot be
-queried.
+Because idx is derived from head rather than slot->last, there is no
+address dependency to order the entry load after the slot->last checks. 
+On weakly ordered architectures, the entry load can be reordered after
+smp_load_acquire(&slot->head) but before the slot->last checks, reading a
+stale entry from the previous ring cycle:
 
-Link: https://patch.msgid.link/20261101194814.188536-1-asiyee994@gmail.com
-Signed-off-by: Muhammed Sariyildiz <asiyee994@gmail.com>
+  // Initially: head == last == k, entries[idx] holds old_obj
+
+  CPU 0                         CPU 1
+  -----                         -----
+  // __objpool_try_add_slot()   // __objpool_try_get_slot()
+                                head = smp_load_acquire(&slot->head);
+                                // reordered before slot->last checks:
+                                obj = READ_ONCE(slot->entries[idx]);
+                                  // reads old_obj
+  WRITE_ONCE(slot->entries[idx], new_obj);
+  smp_store_release(&slot->last, k + 1);
+                                while (head != READ_ONCE(slot->last))
+                                  // sees k + 1
+                                if (READ_ONCE(slot->last) - head - 1
+                                    >= pool->nr_objs)
+                                  // sees k + 1
+                                try_cmpxchg_release(&slot->head,
+                                                    &head, k + 1);
+                                return obj;
+
+CPU 1 then returns old_obj while new_obj is lost.
+
+I reproduced it on ARM64 (Apple M5 Pro via QEMU HVF with -cpu host,
+running Ubuntu 26.04.1 LTS, kernel 7.0.0-43-generic).  Using a 2-CPU
+ping-pong test module (2 pre-allocated objects cycled between CPU 0 push
+and CPU 1 pop, checking whether the popped pointer matches the expected
+object for each round), the unpatched code returned a stale object (2/5
+runs failed within 200M iterations, 3/3 within 1B).  With
+smp_load_acquire(), 1x200M + 2x1B runs all passed.
+
+Use smp_load_acquire(&slot->last) in the range check to pair with
+smp_store_release(&slot->last, ...). The initial loop condition can
+remain READ_ONCE().
+
+Link: https://patch.msgid.link/20261128124922.3900189-1-hanguidong02@gmail.com
+Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPMC")
+Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Nikolai Dokutovich <ndokutovich@gmail.com>
-  Link: https://lore.kernel.org/0e376ae141a7b8308af63f7c4e3bbdf3.ndokutovich@gmail.com
-Cc: Shuah Khan <shuah@kernel.org>
+Reviewed-by: Matt Wu <wuqiang.matt@bytedance.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Jia-Ju Bai <baijiaju1990@gmail.com>
+Cc: Shashank Mohan Jain <jain.sm@gmail.com>
 
- tools/testing/selftests/ipc/msgque.c |   18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ include/linux/objpool.h |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/tools/testing/selftests/ipc/msgque.c~selftests-ipc-use-ipc_stat-to-get-queue-information
-+++ a/tools/testing/selftests/ipc/msgque.c
-@@ -130,21 +130,13 @@ err:
- int dump_queue(struct msgque_data *msgque)
- {
- 	struct msqid_ds ds;
--	int kern_id;
- 	int i, ret;
- 
--	for (kern_id = 0; kern_id < 256; kern_id++) {
--		ret = msgctl(kern_id, MSG_STAT, &ds);
--		if (ret < 0) {
--			if (errno == EINVAL)
--				continue;
--			ksft_test_result_fail("Failed to get stats for IPC queue with id %d\n",
--					kern_id);
--			return -errno;
--		}
--
--		if (ret == msgque->msq_id)
--			break;
-+	ret = msgctl(msgque->msq_id, IPC_STAT, &ds);
-+	if (ret < 0) {
-+		ksft_test_result_fail("Failed to get stats for IPC queue with id %d\n",
-+				      msgque->msq_id);
-+		return -errno;
- 	}
- 
- 	msgque->messages = malloc(sizeof(struct msg1) * ds.msg_qnum);
+--- a/include/linux/objpool.h~objpool-fix-missing-acquire-when-reading-slot-last
++++ a/include/linux/objpool.h
+@@ -144,7 +144,8 @@ static inline void *__objpool_try_get_sl
+ 		 * that is equivalent to 'last - head - 1 < nr_objs' as
+ 		 * 'last' and 'head' are both unsigned int32
+ 		 */
+-		if (READ_ONCE(slot->last) - head - 1 >= pool->nr_objs) {
++		/* pair with smp_store_release() in __objpool_try_add_slot() */
++		if (smp_load_acquire(&slot->last) - head - 1 >= pool->nr_objs) {
+ 			head = READ_ONCE(slot->head);
+ 			continue;
+ 		}
 _
 
-Patches currently in -mm which might be from asiyee994@gmail.com are
+Patches currently in -mm which might be from hanguidong02@gmail.com are
 
 
