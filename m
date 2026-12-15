@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313600;
-	b=1pVwMh+9A7TdDAvnR0SX8VhBf+4frPOKNeDb9k2wsVaVrpsGo8gf3vm8vb5VpRH31Q/z
-	 jyQcOKly4zgKfQj8YRtyj6fmdnhIn4PG2ovMdBGEGX0aWPVGkIRcTz7bZzJ7TgoX9ct47
-	 KbI4R+3Jpfuu32LLL7AtiZy4ztYD0YqoPrAlbSqIMy/yuMHAEt1CWebQWGGehW5jBaI27
-	 7VPdEmajBCe6SJ85jxYtot7G5bdGRU4iRubUEQzRlgzAoxT2SUd1sIr7gJLZ4PEmdxWeF
-	 xDn+MwSFTay28iJwxlG312Jj5ZwK8eeYH9GC7uofdR6Jn9zov9p4TsEMf2zs76CgbjA==
+	t=1797313602;
+	b=qO2NQIKnfHRWA0qPsF2UxuOM4yGHKohriO52YTdSeOU7RoBxNEVqJ+svxaoZbnELDwkT
+	 3hxWI1Ou24HYzXo2qbT1rglbUJV9uXIK22dgzNSJspFJsdmypJYYn6w6KDlJnCrgJZkkF
+	 I9GTyJMexCRKhyZMnZAZvpuoOR0H9Fg9rxgzJ6MaTOtZjFDVRERd3EuWKJ7lf8f8gDfb1
+	 pfCFqn1wTUJY/mTgFtpM44ELBFXOjUdxH6a2GMFyTYrFTik67yaK6xMc05shjvsFU2/4z
+	 Y7bEIlHH0O8U8XdqQ+x0cU7OGF5PHpc72O8ukm4OO35Lkc6E9VB0QsYTH0zxh/oNStQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313602;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=n99GIth0Im6FLWP5RMVHThRlFlCSlbyiYZbnjDrN3f4=;
-	b=2Ic54ZBN5o8dZgnwhIbUu6sLZzosOZtd7CdEb1nDorPfZmzfjp2asAGjmslyVAKeLMSn
-	 1+N96G5l5LTuvWjhxEEwMIjpOwelqcNcAaKAM8igxTIE2Vlql7grONOIu7ZqQEnGCKua5
-	 watlMn4ppwV9riJFmTriONKsuOT9qLwM24apYppuZODmQHqPeUMkm6IibTGUpIfyoCSkR
-	 X7NE1lm0EDHjwe5VlpADMndHBPRcTyORs7C69jOGt0lEAmEt58OfggLCvaidUVJg8S+TS
-	 asDMKAWexh2BP247rpKW/xZp+va2VtTDMetXfebs8APSrs8Vd6gUzTqjyOAYp6kPr1A==
+	bh=TlyzqHQtwfQ9S2qnJs16AEISTsep8lxq0FQGI6J5FJU=;
+	b=pFoMha9tJHwxXSgS8dlQEK7FZLAoYuw2kHnq2Y4oF/1cpBEyD9fPy9YuGX2TFEIEoMaJ
+	 RV1Sptgd4GWoiHhqKSLzgYYF4iIJzvStRl2ovXUXubLmpTk/GdsK+9v2Z6Si3kTvyYMpQ
+	 /T/S4f+pZeB8jIY1swI8MigNIuqRxU07ypuYC9seknbjkW0g3opcQKNds/pbhkzYInQEb
+	 hI1J/T0PSd6p2VwljvW8nBmP0IEdwRdkBcsdruKs86RSNz741OVHJSKbDlfuZ2dMoGsef
+	 dQjl5bLRZHiFdnBgnVg+v2fmqtz/nGEdDdts9kbxjaCz+dR51BHo2odk8m7g57GUnIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zf6lzvGY;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="U4z7N/mp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42DA7606A31F
-	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:46:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B47606A31D
+	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:46:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zf6lzvGY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D28D1F00936;
-	Tue, 15 Dec 2026 05:46:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=U4z7N/mp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9C61F00936;
+	Tue, 15 Dec 2026 05:46:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313600;
-	bh=n99GIth0Im6FLWP5RMVHThRlFlCSlbyiYZbnjDrN3f4=;
+	d=linux-foundation.org; s=korg; t=1797313601;
+	bh=TlyzqHQtwfQ9S2qnJs16AEISTsep8lxq0FQGI6J5FJU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=zf6lzvGYBLn+lWIN6t4j5qXOgWuv6yEReD59CokcJ75fTW8RmAoVf8gy7u7UtrSD/
-	 M1roU/ySnbCj1151DEb8LcJf6Bl2iZ9ExiMnrWaiHwxslCeoj0Ff0CbIXpCiTKEw9X
-	 nA0YEvUnh41HIitb6juj2yD73aWNyitaOU3o6Vvk=
-Date: Mon, 14 Dec 2026 21:46:39 -0800
+	b=U4z7N/mpfkiHvDtq7jZLJ4Tmr01hmX84xwIg1G0Xbg8FOypGflIFrEOYpERZYLoeW
+	 WLsS2OpeEXWarmDuUGaueBBTksxG/Qcc89f1RKy9hF2QeZidFzCrPT6KM4orMwkuuk
+	 4AajEKuFdzifwTSfE7WuPJVDzC69+BGFcsfPjHNk=
+Date: Mon, 14 Dec 2026 21:46:41 -0800
 To: mm-commits@vger.kernel.org,phillip@squashfs.org.uk,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209235049.821595-16-phillip@squashfs.org.uk>
-References: <20261209235049.821595-16-phillip@squashfs.org.uk>
-Subject: [merged mm-nonmm-stable] squashfs-very-large-files-can-exceed-an-int-or-size_t.patch removed from -mm tree
-Message-Id: <20261215054640.0D28D1F00936@smtp.kernel.org>
+In-Reply-To: <20261209235049.821595-17-phillip@squashfs.org.uk>
+References: <20261209235049.821595-17-phillip@squashfs.org.uk>
+Subject: [merged mm-nonmm-stable] squashfs-add-more-sanity-checking-to-squashfs_block_size.patch removed from -mm tree
+Message-Id: <20261215054641.BA9C61F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,47 +55,53 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: Squashfs: very large files can exceed an int or size_t
+     Subject: Squashfs: add more sanity checking to squashfs_block_size()
 has been removed from the -mm tree.  Its filename was
-     squashfs-very-large-files-can-exceed-an-int-or-size_t.patch
+     squashfs-add-more-sanity-checking-to-squashfs_block_size.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Phillip Lougher <phillip@squashfs.org.uk>
-Subject: Squashfs: very large files can exceed an int or size_t
-Date: Wed, 09 Dec 2026 23:50:41 +0000
+Subject: Squashfs: add more sanity checking to squashfs_block_size()
+Date: Wed, 09 Dec 2026 23:50:42 +0000
 
-Squashfs in many places uses a signed int to store the block number and
-block count of a file.  If the block size is using the Linux page size
-(normally 4 KiB), it means any file larger than 8 TiB (2^43) will
-overflow a signed int.
+Squashfs_block_size() sanity checks the data and fragment block sizes
+read from disk.  However, it doesn't do all the sanity checking that
+it could do.  This means the results of detectably invalid block sizes
+are passed down to squashfs_read_data().
 
-If the block number and block count is in terms of the Squashfs
-filesystem block size (which can be between 4 kiB and 1 MiB), it
-depends on the block size as to when a signed int will overflow, but a
-file larger than 256 TiB (2^48) using 128 KiB blocks will overflow a
-signed int.
+This situation is sub-optimal because in the case of fragment
+blocks, a fragment cache buffer has to obtained (with possible
+waits for a free buffer etc.) before squashfs_read_data() is called.
 
-Additionally on 32-bit architectures, size_t is defined as an unsigned
-int, and where variables are being used as a block count (len) or mask,
-these can overflow on very large files too.
+In both fragment and data block cases if the buffer is compressed, it
+means a free decompressor may be obtained (with possible waits for a
+decompressor) by squashfs_read_data(), only to have the decompression
+fail.
 
-This commit widens all appropriate variables to avoid overflow.
+In both these cases this adds unnecessary overhead which may impact
+performance, and this is with values that should have been detected
+earlier.
+
+This commit adds extra sanity checking to trap additional incorrect
+values.
 
 Reproducer
 ==========
 
-The following reproducer creates a Squashfs filesystem with a 8 TiB +
-4096 byte sparse file.  The filestem is mounted, and the last 4096
-bytes are read from the file.  On a 64-bit architecture with 4K pages,
-if the reproducer is successful the process will hang.  This is because
-signed int overflow occurs in squashfs_copy_cache() with the result that
-folio_end_read() is not called.
+The reproducer generates a Squashfs filesystem and then corrupts the
+block size value for file zero block 0.  If the exploit succeeds this
+corrupted value is not detected, and an incorrect data block location is
+passed to the decompressor via squashfs_read_data() which then fails at
+that point.
 
 ====================================================================
 #!/bin/bash
+
+ARGS="-quiet -no-progress -no-fragments -noI -no-sparse -comp gzip -b 128K"
+ARGS+=" -action uncompressed@name(zero2)"
 
 finish() {
 	popd 2>&1 > /dev/null
@@ -107,183 +113,164 @@ DIR=$(mktemp -d)
 
 pushd $DIR 2>&1 > /dev/null
 
-echo "Create an 8 Tib (2^43) + 4096 byte sparse file"
+echo Create Squashfs filesystem with two files
 
-if ! truncate --size 8796093026304 bigfile; then
-	echo Create of sparse file failed.
+truncate -s 256K zero
+truncate -s 1M zero2
+
+if ! mksquashfs zero zero2 img.sqsh $ARGS; then
+	echo Failed to create Squashfs filesystem
 	finish
-fi	
+fi
 
-echo Generate the Squashfs filesystem containing the sparse file
-echo This will be VERY slow on Squashfs-tools older than 4.7.3
+echo Corrupt the data block size for block 0 in file zero.
+echo This starts at byte offset 1049004
 
-mksquashfs bigfile bigfile.sqsh -b 1M -quiet
+echo -en "\x01\x00\x02\x00" | dd of=img.sqsh seek=1049004 bs=1 count=4 conv=notrunc status=none
 
 echo Mount the filesystem to /mnt
 
-if ! mount -t squashfs bigfile.sqsh /mnt; then
+if ! mount -t squashfs img.sqsh /mnt; then
 	echo Mount of Squashfs filesystem failed
 	finish
 fi
 
-echo Read the last 4096 bytes from the sparse file.
-echo If the exploit succeeds the process will hang
+echo Read the file zero.
+echo If the exploit succeeds, dmesg should show the following:
+echo "SQUASHFS error: zlib decompression failed, data probably corrupt"
+echo "SQUASHFS error: Failed to read block 0x20061: -5"
+echo "SQUASHFS error: zlib decompression failed, data probably corrupt"
+echo "SQUASHFS error: Failed to read block 0x20061: -5"
+echo "SQUASHFS error: Unable to read data cache entry [20061]"
+echo "SQUASHFS error: Unable to read page, block 20061, size 95"
 
-dd if=/mnt/bigfile bs=1 skip=8796093022208
+dd if=/mnt/zero bs=1024 skip=128 count=1
 
-popd 2>&1 > /dev/null
+popd 2>&1> /dev/null
+
 rm -rf $DIR
-exit 0
 ====================================================================
 
-Link: https://patch.msgid.link/20261209235049.821595-16-phillip@squashfs.org.uk
+Link: https://patch.msgid.link/20261209235049.821595-17-phillip@squashfs.org.uk
 Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 
- fs/squashfs/file.c |   37 +++++++++++++++++++------------------
- 1 file changed, 19 insertions(+), 18 deletions(-)
+ fs/squashfs/file.c             |    8 ++++---
+ fs/squashfs/fragment.c         |    2 -
+ fs/squashfs/squashfs_fs.h      |    6 -----
+ fs/squashfs/squashfs_helpers.h |   32 +++++++++++++++++++++++++++++++
+ 4 files changed, 38 insertions(+), 10 deletions(-)
 
---- a/fs/squashfs/file.c~squashfs-very-large-files-can-exceed-an-int-or-size_t
+--- a/fs/squashfs/file.c~squashfs-add-more-sanity-checking-to-squashfs_block_size
 +++ a/fs/squashfs/file.c
-@@ -35,6 +35,7 @@
- #include <linux/string.h>
- #include <linux/pagemap.h>
- #include <linux/mutex.h>
-+#include <linux/math64.h>
- 
- #include "squashfs_fs.h"
- #include "squashfs_fs_sb.h"
-@@ -160,7 +161,7 @@ static void release_meta_index(struct in
-  * Read the next n blocks from the block list, starting from
-  * metadata block <start_block, offset>.
-  */
--static long long read_indexes(struct super_block *sb, int n,
-+static long long read_indexes(struct super_block *sb, s64 n,
- 				u64 *start_block, int *offset)
+@@ -166,6 +166,7 @@ static long long read_indexes(struct sup
  {
  	int err, i;
-@@ -173,7 +174,7 @@ static long long read_indexes(struct sup
- 	}
+ 	long long block = 0;
++	struct squashfs_sb_info *msblk = sb->s_fs_info;
+ 	__le32 *blist = kmalloc(PAGE_SIZE, GFP_KERNEL);
  
- 	while (n) {
--		int blocks = min_t(int, n, PAGE_SIZE >> 2);
-+		int blocks = min_t(s64, n, PAGE_SIZE >> 2);
+ 	if (blist == NULL) {
+@@ -185,7 +186,7 @@ static long long read_indexes(struct sup
+ 		}
  
- 		err = squashfs_read_metadata(sb, blist, start_block,
- 				offset, blocks << 2);
-@@ -216,7 +217,7 @@ failure:
-  */
- static inline int calculate_skip(u64 blocks)
- {
--	u64 skip = blocks / ((SQUASHFS_META_ENTRIES + 1)
-+	u64 skip = div_u64(blocks, (SQUASHFS_META_ENTRIES + 1)
- 		 * SQUASHFS_META_INDEXES);
- 	return min((u64) SQUASHFS_CACHED_BLKS - 1, skip + 1);
- }
-@@ -227,7 +228,7 @@ static inline int calculate_skip(u64 blo
-  * on-disk locations of the datablock and block list metadata block
-  * <index_block, index_offset> for index (scaled to nearest cache index).
-  */
--static int fill_meta_index(struct inode *inode, int index,
-+static s64 fill_meta_index(struct inode *inode, s64 index,
- 		u64 *index_block, int *index_offset, u64 *data_block)
- {
- 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
-@@ -243,7 +244,7 @@ static int fill_meta_index(struct inode
- 	/*
- 	 * Scale index to cache index (cache slot entry)
- 	 */
--	index /= SQUASHFS_META_INDEXES * skip;
-+	index = div_u64(index, SQUASHFS_META_INDEXES * skip);
- 
- 	while (offset < index) {
- 		meta = locate_meta_index(inode, offset + 1, index);
-@@ -315,7 +316,7 @@ all_done:
- 	/*
- 	 * Scale cache index (cache slot entry) to index
- 	 */
--	return offset * SQUASHFS_META_INDEXES * skip;
-+	return (s64)offset * SQUASHFS_META_INDEXES * skip;
- 
- failed:
- 	release_meta_index(inode, meta);
-@@ -327,14 +328,14 @@ failed:
-  * Get the on-disk location and compressed size of the datablock
-  * specified by index.  Fill_meta_index() does most of the work.
-  */
--static int read_blocklist_ptrs(struct inode *inode, int index, u64 *start,
-+static int read_blocklist_ptrs(struct inode *inode, s64 index, u64 *start,
- 	int *offset, u64 *block)
+ 		for (i = 0; i < blocks; i++) {
+-			int size = squashfs_block_size(blist[i]);
++			int size = squashfs_data_size(blist[i], msblk->block_size);
+ 			if (size < 0) {
+ 				err = size;
+ 				goto failure;
+@@ -333,6 +334,7 @@ static int read_blocklist_ptrs(struct in
  {
  	long long blks;
  	__le32 size;
--	int res = fill_meta_index(inode, index, start, offset, block);
-+	s64 res = fill_meta_index(inode, index, start, offset, block);
++	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
+ 	s64 res = fill_meta_index(inode, index, start, offset, block);
  
--	TRACE("read_blocklist: res %d, index %d, start 0x%llx, offset 0x%x, block 0x%llx\n",
-+	TRACE("read_blocklist: res %lld, index %lld, start 0x%llx, offset 0x%x, block 0x%llx\n",
- 				res, index, *start, *offset, block ? *block : 0);
- 
+ 	TRACE("read_blocklist: res %lld, index %lld, start 0x%llx, offset 0x%x, block 0x%llx\n",
+@@ -362,7 +364,7 @@ static int read_blocklist_ptrs(struct in
+ 			sizeof(size));
  	if (res < 0)
-@@ -364,7 +365,7 @@ static int read_blocklist_ptrs(struct in
- 	return squashfs_block_size(size);
+ 		return res;
+-	return squashfs_block_size(size);
++	return squashfs_data_size(size, msblk->block_size);
  }
  
--static inline int read_blocklist(struct inode *inode, int index, u64 *block)
-+static inline int read_blocklist(struct inode *inode, s64 index, u64 *block)
+ static inline int read_blocklist(struct inode *inode, s64 index, u64 *block)
+@@ -722,7 +724,7 @@ static loff_t seek_hole_data(struct file
+ 			goto finished;
+ 
+ 		for (i = 0; i < indexes; i++) {
+-			length = squashfs_block_size(blist[i]);
++			length = squashfs_data_size(blist[i], msblk->block_size);
+ 			if (length < 0) {
+ 				offset = length;
+ 				goto finished;
+--- a/fs/squashfs/fragment.c~squashfs-add-more-sanity-checking-to-squashfs_block_size
++++ a/fs/squashfs/fragment.c
+@@ -54,7 +54,7 @@ int squashfs_frag_lookup(struct super_bl
+ 		return size;
+ 
+ 	*fragment_block = le64_to_cpu(fragment_entry.start_block);
+-	return squashfs_block_size(fragment_entry.size);
++	return squashfs_frag_size(fragment_entry.size, msblk->block_size);
+ }
+ 
+ 
+--- a/fs/squashfs/squashfs_fs.h~squashfs-add-more-sanity-checking-to-squashfs_block_size
++++ a/fs/squashfs/squashfs_fs.h
+@@ -101,12 +101,6 @@
+ #define SQUASHFS_XATTR_VALUE_OOL        256
+ #define SQUASHFS_XATTR_PREFIX_MASK      0xff
+ 
+-static inline int squashfs_block_size(__le32 raw)
+-{
+-	u32 size = le32_to_cpu(raw);
+-	return (size >> 25) ? -EIO : size;
+-}
+-
+ /* cached data constants for filesystem */
+ #define SQUASHFS_CACHED_BLKS		8
+ 
+--- a/fs/squashfs/squashfs_helpers.h~squashfs-add-more-sanity-checking-to-squashfs_block_size
++++ a/fs/squashfs/squashfs_helpers.h
+@@ -203,4 +203,36 @@ static inline s16 squashfs_xattr_offset(
  {
- 	u64 start;
- 	int offset;
-@@ -397,8 +398,8 @@ void squashfs_copy_cache(struct folio *f
- 	struct address_space *mapping = folio->mapping;
- 	struct inode *inode = mapping->host;
- 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
--	int i, mask = (1 << (msblk->block_log - PAGE_SHIFT)) - 1;
--	int start_index = folio->index & ~mask, end_index = start_index | mask;
-+	s64 i, mask = (1 << (msblk->block_log - PAGE_SHIFT)) - 1;
-+	s64 start_index = folio->index & ~mask, end_index = start_index | mask;
- 	size_t avail;
- 
- 	/*
-@@ -414,7 +415,7 @@ void squashfs_copy_cache(struct folio *f
- 
- 		avail = min(bytes, PAGE_SIZE);
- 
--		TRACE("bytes %zu, i %d, available_bytes %zu\n", bytes, i, avail);
-+		TRACE("bytes %zu, i %lld, available_bytes %zu\n", bytes, i, avail);
- 
- 		push_folio = (i == folio->index) ? folio :
- 			__filemap_get_folio(mapping, i,
-@@ -466,8 +467,8 @@ static int squashfs_read_folio(struct fi
- {
- 	struct inode *inode = folio->mapping->host;
- 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
--	int index = folio->index >> (msblk->block_log - PAGE_SHIFT);
--	int file_end = i_size_read(inode) >> msblk->block_log;
-+	s64 index = folio->index >> (msblk->block_log - PAGE_SHIFT);
-+	s64 file_end = i_size_read(inode) >> msblk->block_log;
- 	int expected = index == file_end ?
- 			(i_size_read(inode) & (msblk->block_size - 1)) :
- 			 msblk->block_size;
-@@ -578,15 +579,15 @@ static void squashfs_readahead(struct re
- {
- 	struct inode *inode = ractl->mapping->host;
- 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
--	size_t mask = (1UL << msblk->block_log) - 1;
-+	s64 mask = (1UL << msblk->block_log) - 1;
- 	unsigned short shift = msblk->block_log - PAGE_SHIFT;
- 	loff_t start = readahead_pos(ractl) & ~mask;
--	size_t len = readahead_length(ractl) + readahead_pos(ractl) - start;
-+	s64 len = readahead_length(ractl) + readahead_pos(ractl) - start;
- 	struct squashfs_page_actor *actor;
- 	unsigned int nr_pages = 0;
- 	struct page **pages;
- 	int i;
--	loff_t file_end = i_size_read(inode) >> msblk->block_log;
-+	s64 file_end = i_size_read(inode) >> msblk->block_log;
- 	unsigned int max_pages = 1UL << shift;
- 
- 	readahead_expand(ractl, start, (len | mask) + 1);
+ 	return xattr & 0xffff;
+ }
++
++static inline int squashfs_block_size(u32 size, s32 block_size)
++{
++	/* reject any size with bits set where they should not be */
++	if ((size & ~SQUASHFS_COMPRESSED_BIT_BLOCK) > block_size)
++		return -EIO;
++
++	/* a zero size block will never have SQUASHFS_COMPRESSED_BIT_BLOCK set */
++	if (size == SQUASHFS_COMPRESSED_BIT_BLOCK)
++		return -EIO;
++
++	return size;
++}
++
++static inline int squashfs_data_size(__le32 raw, s32 block_size)
++{
++	return squashfs_block_size(le32_to_cpu(raw), block_size);
++}
++
++static inline int squashfs_frag_size(__le32 raw, s32 block_size)
++{
++	int size = squashfs_block_size(le32_to_cpu(raw), block_size);
++
++	if (size < 0)
++		return size;
++
++	/* a fragment block can't be zero size */
++	if (size == 0)
++		return -EIO;
++
++	return size;
++}
+ #endif
 _
 
 Patches currently in -mm which might be from phillip@squashfs.org.uk are
