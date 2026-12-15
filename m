@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797300433;
-	b=XOsgo4bC+97BoBmh0zOotJHyLFYl2YQBfIPC8MrqPPlG7tMApcENxiAKMhf6sIOYHTCn
-	 qvF7cutATxold2wGMv5VM7i6guCyev+ly58CEfbOJMR/WEjNF4F7BHviupfkTNyEGsRdk
-	 Uc+q4kqi2QN0l5JKc+U49yd+VMzfyaRrjLfqXBS1ZxVyLevakvcZksyXw1ICMIob/NGeV
-	 rHk0yvUXXSY6lnf0/OiVuNjEjokK3esGztYNupjRiz90ucYrcZZqzT+U7UiDj1G2XnoTU
-	 JHai6s7l5KFbRvkhPTBZByD4ZRf9+RjuMG7zPgLdrR2GsGHsEDn1XF6j/Ctd2hMlC+w==
+	t=1797300435;
+	b=e43L+JqYTEBjfp53h1+Uqn8aEvIHFR25XWY1qcxxbYygwat61zz/ounqTNaVjHM8GE6q
+	 AX34F3xf732CLxcMYTOy08OKublkMW7jck8bVm1jzA4ewqHQ9rVOIcngT8uiqxbjR3m9R
+	 hSilc6OiwowtsqD4HfhccN1GsMUM4pVnd2p94XCq1DrjsioB83ertsxkbuMK4Ym4FbOIK
+	 xQ/ZYtPPqlXJQ5zSI+i7kyoGToNU4W6L9FEC8qXhL4v5FzHaInyPU943m/0s8pdtToGV3
+	 J+B6YcuDcMgJIhZs0XEs3OqHhaVPGZWYHz1FWMpfTJZPXK9ylIOYn6HpHkM5D8o0P9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300435;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=1KU/zkRsmDF2sK3k3yUDKr9yZcLInvGhZOdrc9A7ScA=;
-	b=tSF29S/ygyaoKbmYfG7fCn5uv8NJviHfLBo3uWAvz9dBc0FLXlAiXzTzAIX54lCbfWJB
-	 Q6CoxfmTB9xPpuLiHETpsVu/cU++snqz0TYIpZNdsFs2lPgdB9KYmAfmGTWHNYOIAt7RV
-	 gDTLryCVwF2tzvTlLds5yDjgPiQmD57pwqppwRuQi32vEt4caOtA2Gr+ns9sEnLVaoHX2
-	 KsR8ApJcwQMfVrlAmOaT7YnGM7xJkS7QTLnqAWOMU0bsNVkcKzGrN/Os9dU1j/lFo1z4N
-	 J4vHDkeSXQHdLrT36YUujqZII42O70ip/+Hc6mgNIy2WOd2woiMCtuf8xUT/XLiva0g==
+	bh=Rhu+aQ3zNUghFxyxdS0wDXKK3KFVox560kGia6wOxKQ=;
+	b=h3jSp7DJzV77oekIVkh7DB/HOOtnK0fcXBJVM2e4hLG/s9FkajKJkRb8MweXGQ1lK2WD
+	 s5xohat6vvYEESzI1K3Lfo88AfR1us+BvAySelfZLmk9Ewyoj/7uzcJgVvf34OC5+LxgX
+	 ijwaA//m4nYJZ9fJ8MOMqn4DaFpLs0aqp+xoEs6ogccIT+pyMOgDwPooTzIJxEqy+T5iS
+	 VPWsok/B3ucmS8onmWpbNBxPqPtS0bH4+kyfJMIKjhx5TKuXXmywyhEGXromf8qlhwvOi
+	 8PTlWGxOxevDk+Y++CU4GkBIhDW2H1LwpZeRJGFc/lRa3iTMlzyPRbFu/Sc1kKadOnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=usk5AQpc;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zbkektR7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E1F606A324
-	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 02:07:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEEA0606A31F
+	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 02:07:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=usk5AQpc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F29EF1F01565;
-	Tue, 15 Dec 2026 02:07:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zbkektR7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35C9F1F01569;
+	Tue, 15 Dec 2026 02:07:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797300433;
-	bh=1KU/zkRsmDF2sK3k3yUDKr9yZcLInvGhZOdrc9A7ScA=;
+	d=linux-foundation.org; s=korg; t=1797300435;
+	bh=Rhu+aQ3zNUghFxyxdS0wDXKK3KFVox560kGia6wOxKQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=usk5AQpctEooXjN3QaQHAGQ6eHqeX4tcdP/1Kh8rPB7NBDq1SrE61yQTJRrA1R1/O
-	 cPkdY4B6MacKhKjkpXrgdlJPU/NbpklZwnPrE2945D1FFf9K1BGZiWTD7WnTiPV0x5
-	 0pI3I4k+tiS4kkhL/IFxGNCCiN+EyMsIY0FK5W5c=
-Date: Mon, 14 Dec 2026 18:07:12 -0800
+	b=zbkektR7X23wb7CalkCCNXMBrqoAwcuFFc8HV8zi19SQuoMkm2kOWuwGR3wH4BtU/
+	 tHcfHbWu3xFxlgaUFXVscSesSc1pNkvdYI22pzLy76gxAPifiSVfUYMvgUkzL8nXdw
+	 7K0rDMHZJgyQCPdd5vDB9f3BqxlrHcO8g5AlNsLs=
+Date: Mon, 14 Dec 2026 18:07:14 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuanchu@google.com,
 	youngjun.park@lge.com,yosry@kernel.org,ying.huang@linux.alibaba.com,
 	xu.xin@linux.dev,weixugc@google.com,vbabka@kernel.org,usama.arif@linux.dev,
@@ -55,10 +55,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuanchu@google.com,
 	axelrasmussen@google.com,apopple@nvidia.com,ljs@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-2-01225afefe67@kernel.org>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-2-01225afefe67@kernel.org>
-Subject: + maintainers-remove-inactive-memory-failure-reviewer.patch added to mm-unstable branch
-Message-Id: <20261215020712.F29EF1F01565@smtp.kernel.org>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-3-01225afefe67@kernel.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-3-01225afefe67@kernel.org>
+Subject: + maintainers-remove-inactive-gup-reviewers.patch added to mm-unstable branch
+Message-Id: <20261215020715.35C9F1F01569@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -70,12 +70,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: MAINTAINERS: remove inactive memory failure reviewer
+     Subject: MAINTAINERS: remove inactive GUP reviewers
 has been added to the -mm mm-unstable branch.  Its filename is
-     maintainers-remove-inactive-memory-failure-reviewer.patch
+     maintainers-remove-inactive-gup-reviewers.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/maintainers-remove-inactive-memory-failure-reviewer.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/maintainers-remove-inactive-gup-reviewers.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -94,17 +94,18 @@ and is updated there most days
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: MAINTAINERS: remove inactive memory failure reviewer
-Date: Mon, 14 Dec 2026 10:13:10 +0000
+Subject: MAINTAINERS: remove inactive GUP reviewers
+Date: Mon, 14 Dec 2026 10:13:11 +0000
 
-Over the past 12 months 146 series touched the memory failure entry,
-drawing 643 replies.
+Over the past 12 months 133 series touched the GUP entry, drawing 584
+replies.
 
-Naoya Horiguchi - no replies, last tag August 2023.
+Peter Xu - no replies.
+Jason Gunthorpe - 2 replies.
 
-Remove them as a reviewer.
+Remove both as reviewers.
 
-Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-2-01225afefe67@kernel.org
+Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-3-01225afefe67@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Miaohe Lin <linmiaohe@huawei.com>
@@ -162,19 +163,21 @@ Cc: Jann Horn <jannh@google.com>
 Cc: Rik van Riel <riel@surriel.com>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
 
- MAINTAINERS |    1 -
- 1 file changed, 1 deletion(-)
+ MAINTAINERS |    2 --
+ 1 file changed, 2 deletions(-)
 
---- a/MAINTAINERS~maintainers-remove-inactive-memory-failure-reviewer
+--- a/MAINTAINERS~maintainers-remove-inactive-gup-reviewers
 +++ a/MAINTAINERS
-@@ -12388,7 +12388,6 @@ F:	drivers/media/platform/st/sti/hva
+@@ -17566,9 +17566,7 @@ F:	mm/execmem.c
  
- HWPOISON MEMORY FAILURE HANDLING
- M:	Miaohe Lin <linmiaohe@huawei.com>
--R:	Naoya Horiguchi <nao.horiguchi@gmail.com>
+ MEMORY MANAGEMENT - GUP (GET USER PAGES)
+ M:	David Hildenbrand <david@kernel.org>
+-R:	Jason Gunthorpe <jgg@nvidia.com>
+ R:	John Hubbard <jhubbard@nvidia.com>
+-R:	Peter Xu <peterx@redhat.com>
  L:	linux-mm@kvack.org
  S:	Maintained
- F:	Documentation/ABI/testing/sysfs-memory-page-offline
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
