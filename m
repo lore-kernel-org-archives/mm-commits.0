@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313625;
-	b=hmGINjlqJ3yvlM5EOatZJQcVxjEV52060do73jknNvD2MoRk+2zaQVUg6x4RHXOEs4xW
-	 JpP/EwZiynB5sozQg9XCkgKAg3NpP/EQyvCioVf9s5tmd3HovhhGPWtyeDV6W0LhQZJCg
-	 VPzktabr1ytULxsjhXkVcEzaRHYHti/djKHCfkMjFNOuctqHI+ew5W0h4RYcwGufhNSmI
-	 TxILchMiY5vabkZGGs5SywJC/GSJOhWnnHAwQig0Ujk9pbrrXf8oa1DW1+bpXKCzZJ8qS
-	 H0bZ597wbY/J4GBjFy3sOaV/zsKjG98bnw8VNJpaukvuDDjgyXOoA105WBcVoKPQvfg==
+	t=1797313621;
+	b=Fp/gzLbkOkgFnzCYEEoiqKmdx4+mN1rCQOf9Z/J3v8EzjJ1fC8RPNPsAC0WagmzOlC6V
+	 QLT15Ltr9U/OY1qMiE+gXoF5ZPYWPvbAz8VRnIMQQDEIVixPFUws4F8OOwNSrNO3DwzYv
+	 0fG+CIZrS+ThJSotQqA+qEpouWrb+74Owe71dBF1FstuU5nf1qspEWo1UMGtWB2WNnmtt
+	 ln/2/p1eIik6jBbt74+97wlFcbtKlOowcD/KHkwkBmh0urAUf9H3vFolo8A44pNWp8RUJ
+	 RTJryHAsFQbezYIHc9hjBo8lV8cN/V4CLfEJFXH/vx7h2s7rFBvqTIUUJe0kLt2m5tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313621;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=4rQzXQzPDRoeoA8AZd6NfLpoQgBZu9fZdPeQQWgJPHA=;
-	b=x9wRT05mb6t0Eeg67TwZ4PHMRFbDeSm6BcrqRfmZ5L7OyD5Oa9Xx5z8LgoqUeVijnGsn
-	 PH/fY1YgRAiYWBaqgFElx3JWjTURfP9k0v3l7Dcn/opHNXO9bJgY/1Ugw7YKNisHCnHKN
-	 IIS8bq/1LbFqR3VKY79FZ0WAZTl5obNcImpglGvIk2Hp+nz19+/tQvvCOVq7bfssyRmXw
-	 vq+QwkGtzvEZIA3jBULwHP758USME2XxSc+hTGFOqn4wFSh+rBmFURQpaUsJ9xJf4+soO
-	 nIomxPgcOTnn2Jx6wEfe+DpcQZ/3kNApLcAOifn78mOCPaSbvvfJurvfQwi7OFb08FA==
+	bh=eY6Wl+XKV9pbvQC6BFqWTfK67gpzfG+TuFbjx2pgYQ8=;
+	b=T+l65kAVMvzd+z0cor4ygFz5djUlnueSwvJiZJHd3IXxY1tl9bF6A/9R0etRMdpzDjpk
+	 +wc/c6Nlsp29baAWkNBGEPFpLEQZPJn/mcA1lt5M/x6nrCxu7dfVuekCxRV0ucwIXaE9V
+	 JtNy+JgzwXHyER98j03pi59grsaDtchhQhT22lGh9jgbNqqyBHHHW044KZcjV7Dp6YmmP
+	 MCk1gbtOLWHHdJ2e7RlHHZHAsjWy4zEheTkXUHYQRNSb5OFATbGiQRxRExdb6UkrgEDpt
+	 +UwzPpwv7addoPK5Y0NLEtdKHyKAJZVUwenbWPHP6llt8gIwCk4YFYk3LVz4nxTd3YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nqj5Yon4;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dokhcYW0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9492606A322
-	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 05:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1174A606A326;
+	Tue, 15 Dec 2026 05:47:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nqj5Yon4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B216E1F00936;
-	Tue, 15 Dec 2026 05:47:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dokhcYW0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF08F1F01564;
+	Tue, 15 Dec 2026 05:47:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313624;
-	bh=4rQzXQzPDRoeoA8AZd6NfLpoQgBZu9fZdPeQQWgJPHA=;
+	d=linux-foundation.org; s=korg; t=1797313620;
+	bh=eY6Wl+XKV9pbvQC6BFqWTfK67gpzfG+TuFbjx2pgYQ8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=nqj5Yon4dnCp17X01eEjz0WLCPh8n6uzwhG9OtyczZiHOJnAxJ6XA3e79JBTKWZYB
-	 IXDg/vf9DY2rEsLhc/X6soQQKng22iWCfSSLp8WOIUfOsmdIGgEhMg0ZSvTrZS3Na6
-	 upFkVmt/jB90/SNRgnYBI+txslpmECGqcrwmcHak=
-Date: Mon, 14 Dec 2026 21:47:04 -0800
-To: mm-commits@vger.kernel.org,kerneljasonxing@gmail.com,
-	bradley.morgan@linux.dev,axboe@kernel.dk,linuxsatellite@gmail.com,
-	akpm@linux-foundation.org
+	b=dokhcYW0E6FIhyUkKA6j0UvZNggzesYWtog6sQiQRbNQZtY7ClYwWIOy3egvLToNF
+	 T0YlP25wt42pgCw8zHhJy/ypNHN8MBNDbA+1wl/wyhX0HW63b/CyBV7jP4oC6yJukA
+	 YDdiOgOue8MR2ApoWAMiJm1PAngbcMA7nNKiaKBY=
+Date: Mon, 14 Dec 2026 21:47:00 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
+	djwong@kernel.org,anhnh.4work@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209.relay-buf-cpu-v1@kernel-lab>
-References: <20261209.relay-buf-cpu-v1@kernel-lab>
-Subject: [merged mm-nonmm-stable] relay-set-buf-cpu-before-relay_open_buf-can-fail.patch removed from -mm tree
-Message-Id: <20261215054704.B216E1F00936@smtp.kernel.org>
+In-Reply-To: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
+References: <20261206-kbug-l1981-v1-1-88598e038644@gmail.com>
+Subject: [merged mm-nonmm-stable] ocfs2-respect-the-destination-layout-when-remapping-inline-data.patch removed from -mm tree
+Message-Id: <20261215054700.CF08F1F01564@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,89 +56,136 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: relay: set buf->cpu before relay_open_buf() can fail
+     Subject: ocfs2: respect the destination layout when remapping inline data
 has been removed from the -mm tree.  Its filename was
-     relay-set-buf-cpu-before-relay_open_buf-can-fail.patch
+     ocfs2-respect-the-destination-layout-when-remapping-inline-data.patch
 
 This patch was dropped because it was merged into the mm-nonmm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Björn Bärtschi <linuxsatellite@gmail.com>
-Subject: relay: set buf->cpu before relay_open_buf() can fail
-Date: Wed, 09 Dec 2026 21:45:46 +0100
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Subject: ocfs2: respect the destination layout when remapping inline data
+Date: Sun, 06 Dec 2026 21:39:34 -0600
 
-relay_open_buf() only sets buf->cpu once the buffer file has been created.
-If creating the file fails, the error path calls relay_destroy_buf(),
-which clears chan->buf[buf->cpu] - with buf->cpu still 0 from the zeroed
-allocation.  When this happens for CPU 1 or later during relay_open(), it
-wipes the pointer to the CPU 0 buffer that was already set up.  The
-free_bufs loop in relay_open() then skips CPU 0, so that buffer and its
-file are leaked.
+A whole-file remap from an inline-data file calls
+ocfs2_duplicate_inline_data() on the existing destination.  That helper is
+meant for a new reflink target.  It sets id_count to the source's value
+and copies id_count bytes.  If the destination has inline xattrs and the
+source has none, the destination loses them and is left with an id_count
+above its limit.  If the destination has allocated clusters, its extent
+list is overwritten.
 
-For blktrace this leaves debugfs block/<disk>/trace0 behind after a failed
-BLKTRACESETUP, and every later setup on that disk fails with -EIO because
-"trace0" already exists, until reboot.
+On a default mkfs.ocfs2 volume, a plain cp of a 12-byte file into a
+directory with a default ACL succeeds.  After a remount, the copy fails
+validation and the volume goes read-only:
 
-The same error path is reached from relay_prepare_cpu() when a CPU comes
-online.  There it clears the CPU 0 slot of a channel that is in use, and
-the next relay_reserve() on CPU 0 dereferences NULL.  With blktrace set up
-while CPU 1 was offline, a failed allocation while onlining CPU 1 followed
-by BLKTRACESTART crashes in relay_blktrace_event():
+  Invalid dinode #17944: inline data id_count 3896 exceeds max 3640
 
-  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-  RIP: 0010:relay_blktrace_event+0x153/0xc50
-  Call Trace:
-   trace_note
-   blk_trace_startstop
-   blk_trace_ioctl
+Copy only i_size bytes and keep the destination's id_count.  If the
+destination is not inline-data and has no clusters, make it inline first. 
+If the data does not fit or the destination has clusters, return
+-EOPNOTSUPP and do not log it as an error.
 
-Set buf->cpu right after the buffer is allocated, so the error path only
-clears the slot of the CPU being set up, which is still empty.
+Found by a static analysis tool.
 
-Tested in QEMU (2 CPUs, KASAN) with fail-nth fault injection, stepping
-through every allocation: on BLKTRACESETUP, before the change a failed
-kasprintf() for the "trace1" file name leaves trace0 behind and the next
-setup returns -EIO; on onlining CPU 1 with a channel open, the kernel
-crashes as above.  After the change no file is left behind, and all failed
-CPU onlines, including those failing inside relay_open_buf(), followed by
-tracing on CPU 0 complete without a crash.
-
-Triage, the reproducers, the patch and this changelog were done with an AI
-coding assistant (Claude Opus 5.5).  I reviewed the change and re-ran the
-tests above.
-
-Link: https://patch.msgid.link/20261209.relay-buf-cpu-v1@kernel-lab
-Fixes: 20d8b67c06fa ("relay: add buffer-only channels; useful for early logging")
-Signed-off-by: Björn Bärtschi <linuxsatellite@gmail.com>
+Link: https://patch.msgid.link/20261206-kbug-l1981-v1-1-88598e038644@gmail.com
+Fixes: 29ac8e856cb3 ("ocfs2: implement the VFS clone_range, copy_range, and dedupe_range features")
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Jens Axboe <axboe@kernel.dk>
-Cc: Jason Xing <kerneljasonxing@gmail.com>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Darrick J. Wong <djwong@kernel.org>
+Cc: <stable@vger.kernel.org>
 
- kernel/relay.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/ocfs2/file.c         |    3 +-
+ fs/ocfs2/refcounttree.c |   52 ++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 52 insertions(+), 3 deletions(-)
 
---- a/kernel/relay.c~relay-set-buf-cpu-before-relay_open_buf-can-fail
-+++ a/kernel/relay.c
-@@ -388,6 +388,7 @@ static struct rchan_buf *relay_open_buf(
- 	buf = relay_create_buf(chan);
- 	if (!buf)
- 		return NULL;
-+	buf->cpu = cpu;
- 
- 	if (chan->has_base_filename) {
- 		dentry = relay_create_buf_file(chan, buf, cpu);
-@@ -403,7 +404,6 @@ static struct rchan_buf *relay_open_buf(
- 			goto free_buf;
+--- a/fs/ocfs2/file.c~ocfs2-respect-the-destination-layout-when-remapping-inline-data
++++ a/fs/ocfs2/file.c
+@@ -3119,7 +3119,8 @@ static loff_t ocfs2_remap_file_range(str
+ 		up_write(&OCFS2_I(inode_out)->ip_alloc_sem);
+ 	if (remapped < 0) {
+ 		ret = remapped;
+-		mlog_errno(ret);
++		if (ret != -EOPNOTSUPP)
++			mlog_errno(ret);
+ 		goto out_unlock;
  	}
  
-- 	buf->cpu = cpu;
-  	__relay_reset(buf, 1);
+--- a/fs/ocfs2/refcounttree.c~ocfs2-respect-the-destination-layout-when-remapping-inline-data
++++ a/fs/ocfs2/refcounttree.c
+@@ -4656,6 +4656,54 @@ out:
+ 	return remapped_bytes > 0 ? remapped_bytes : ret;
+ }
  
-  	if(chan->is_global) {
++/* Copy inline data to t_inode, which keeps its own layout. */
++static int ocfs2_remap_inline_data(struct buffer_head *s_bh,
++				   struct inode *t_inode,
++				   struct buffer_head *t_bh,
++				   loff_t len)
++{
++	int ret;
++	handle_t *handle;
++	struct ocfs2_super *osb = OCFS2_SB(t_inode->i_sb);
++	struct ocfs2_inode_info *t_oi = OCFS2_I(t_inode);
++	struct ocfs2_dinode *s_di = (struct ocfs2_dinode *)s_bh->b_data;
++	struct ocfs2_dinode *t_di = (struct ocfs2_dinode *)t_bh->b_data;
++	bool t_inline = t_oi->ip_dyn_features & OCFS2_INLINE_DATA_FL;
++
++	if (t_inline) {
++		if (len > le16_to_cpu(t_di->id2.i_data.id_count))
++			return -EOPNOTSUPP;
++	} else if (t_oi->ip_clusters != 0 ||
++		   len > ocfs2_max_inline_data_with_xattr(t_inode->i_sb, t_di)) {
++		return -EOPNOTSUPP;
++	}
++
++	handle = ocfs2_start_trans(osb, OCFS2_INODE_UPDATE_CREDITS);
++	if (IS_ERR(handle)) {
++		ret = PTR_ERR(handle);
++		mlog_errno(ret);
++		goto out;
++	}
++
++	ret = ocfs2_journal_access_di(handle, INODE_CACHE(t_inode), t_bh,
++				      OCFS2_JOURNAL_ACCESS_WRITE);
++	if (ret) {
++		mlog_errno(ret);
++		goto out_commit;
++	}
++
++	if (!t_inline)
++		ocfs2_set_inode_data_inline(t_inode, t_di);
++	memcpy(t_di->id2.i_data.id_data, s_di->id2.i_data.id_data, len);
++
++	ocfs2_journal_dirty(handle, t_bh);
++
++out_commit:
++	ocfs2_commit_trans(osb, handle);
++out:
++	return ret;
++}
++
+ /* Set up refcount tree and remap s_inode to t_inode. */
+ loff_t ocfs2_reflink_remap_blocks(struct inode *s_inode,
+ 				  struct buffer_head *s_bh,
+@@ -4683,8 +4731,8 @@ loff_t ocfs2_reflink_remap_blocks(struct
+ 	if (pos_in == pos_out && pos_in == 0 && len == i_size_read(s_inode) &&
+ 	    i_size_read(t_inode) <= len &&
+ 	    (OCFS2_I(s_inode)->ip_dyn_features & OCFS2_INLINE_DATA_FL)) {
+-		ret = ocfs2_duplicate_inline_data(s_inode, s_bh, t_inode, t_bh);
+-		if (ret)
++		ret = ocfs2_remap_inline_data(s_bh, t_inode, t_bh, len);
++		if (ret && ret != -EOPNOTSUPP)
+ 			mlog_errno(ret);
+ 		goto out;
+ 	}
 _
 
-Patches currently in -mm which might be from linuxsatellite@gmail.com are
+Patches currently in -mm which might be from anhnh.4work@gmail.com are
 
 
