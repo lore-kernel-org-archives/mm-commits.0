@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797296434;
-	b=5szzWY9z+QJKoZvYm0KDKW1/2GMfyf+lA183iXRP2/uUaSZ+taXh5dPdlc9i7QUG/4K+
-	 ZwvJlyoEH6LaAnh7jWaC48kXLq9Vh2nusKLlRntIVUQZnuNNZlf5GUcMvuemx6qcZXY5t
-	 SURfYXcWElfhKO49+OXmDRXl2ir44ly1MDqopvvXTn1mWgqMtOpeC5bDoLjE4nIx0GLxC
-	 3y+G/cEvSgfyYF+xDu/eMh8LggqDH6NeuboIFcu9yoih+SF7xmOpQA9CSn/x0p3eqGivD
-	 dq0WB8BlE+t8NkNEpo3mFK79REJEcQeR9yK0nX5fQB+jrb7gOikq8Ppi6Tr2bloycvg==
+	t=1797297394;
+	b=lxXZvq8RkftJjARaVcKkPAexMkqpiSeLmXg9avf5I0MGcWn8gf2Zmzi/k/YholZFXgpp
+	 CH70Z1KorFFcah4OiMcPGiDXR1MepZahvqGGFnD00baOz87zS8h0hHvk1bcLfehhlF7Cn
+	 Ex1EwRsWfZuQIFJAMb2pKlU+gMSiEZoPB5fYO4XgREc63mQF91tWqAqsWTXrUfF46cvll
+	 cbmHzcurMIchMoV27kf7pMTHw0e0wqhr80qR8nFnJDi/imoWr9ieC3hgTJjPpxftIjWlo
+	 7GENbqgfsZshjdj/iLjaUloehh5uQCZTqZ0WNUjnyi4qQbusvyjxTwbCpwDUZY8IPLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797296434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297394;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Kgm17W/cpcr+dj08oDcUx+yJvLiQzNX4fofP9/NWiVM=;
-	b=zmGrQcx10llkUAm7dTsClYuGOlMXsyhsx2Y8FnYIR9uvvyGxBbzdxNIsOkHB1AKBO2vc
-	 pyLaKPKdYTM95e3+xIsiSi3go/7cUOn06+01avhmHOLEApSZt75x46ohynJj512wGk6OG
-	 utQ+Z5TSE7dmNrBDwk2EHOCcsla724IlqLIGfJaOUlYX4K1uvAtkim94CgwU5x/63s0hg
-	 le3N7MRMHlCV9vTeQAvaA7zl5HW9uizkjmigktKtSypriNv0XNkjplWxIg29bqZUs51oE
-	 Fw5GKAljTX3o4Q9EnSm2AOOQHVpI2HGznxTagj74xhBTvT6QuHA9nGsve1WRoc3iazw==
+	bh=AO3aFosK6mPNVemret1Kcah0e16vLY8zFFUCafLHu2w=;
+	b=uNJ1vSwBghmIveoCcTAF/sdqE8FjFCvPJ5+xJSF0ztDu7Ttu4CVbtNpr9AjtGGbEGtQw
+	 qkdqxPhP5vJMPlVYy3YD+muprH4MmQ9IGeTIM87fUtN9EHVyn1evhyOvvBULoYQdhB37/
+	 I+Qx1uzOQvglrcvV7Vnd1HLPpVZbHz+Ao92+o+81hkLz/4SI6jOJ+tVK8vUxrOPgUIrQH
+	 O9oUHvfIu2guwPcsHPQrtkIDFsiZM1g/uBN6KO4KFxCgfjfRTtP19Lhm/S5Ci8RvotNxW
+	 K9astxqWd4e60x3Ci5udnO1L30x25YDGps6bdqTw31WLgOrNxY+fbISDfljxBLz3QoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r6gY3a7G;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=asiHU2sC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16B1606A31D
-	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 01:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3280C606A31D
+	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 01:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=r6gY3a7G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A16E1F01564;
-	Tue, 15 Dec 2026 01:00:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=asiHU2sC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A077C1F00936;
+	Tue, 15 Dec 2026 01:16:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797296433;
-	bh=Kgm17W/cpcr+dj08oDcUx+yJvLiQzNX4fofP9/NWiVM=;
+	d=linux-foundation.org; s=korg; t=1797297393;
+	bh=AO3aFosK6mPNVemret1Kcah0e16vLY8zFFUCafLHu2w=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=r6gY3a7GN9S/TJdiysMMuc4mRJ7IfNJKIOdTlHyiqC9TBDaHQ2DvLYdJWJMHt66yH
-	 hBbsVHgBJ2yJfi+XEFPKagACD+zKnIBgLpatwLxTsJQMImHg00B3/xlBSsy3iHfVup
-	 tn9Xt6BPCyYCm4iGf3w10Qe7HPPjU7tqy4uKfQFY=
-Date: Mon, 14 Dec 2026 17:00:32 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
-	osalvador@suse.de,osalvador@kernel.org,lance.yang@linux.dev,
-	glider@google.com,elver@google.com,dvyukov@google.com,david@kernel.org,
-	chris@chrisdown.name,songmuchun@bytedance.com,akpm@linux-foundation.org
+	b=asiHU2sCmrq6us1ddlWaPGgFeZJIUdU73wrhu0XfpIqqbIVNseqKBAbM66A4ENWYX
+	 d2ih/0ua9+MjqGj/JjhoeeoqIUSRrEpKuRqwm9bPaGQMshWJxt6G7Qsq/ziu7yepgo
+	 Rw+3Yqj6BQClvJc1WwB4j4i41JbCUs0IBSLCuyGM=
+Date: Mon, 14 Dec 2026 17:16:33 -0800
+To: mm-commits@vger.kernel.org,rientjes@google.com,paulmck@kernel.org,
+	mason@kernel.org,ljs@kernel.org,hannes@cmpxchg.org,david@kernel.org,
+	bgardon@google.com,mhocko@suse.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261213104508.883929-1-songmuchun@bytedance.com>
-References: <20261213104508.883929-1-songmuchun@bytedance.com>
-Subject: + mm-hugetlb_vmemmap-disable-hvo-with-kmsan.patch added to mm-unstable branch
-Message-Id: <20261215010033.4A16E1F01564@smtp.kernel.org>
+In-Reply-To: <20261214134257.37706-1-mhocko@kernel.org>
+References: <20261214134257.37706-1-mhocko@kernel.org>
+Subject: + mm-oom-move-mmf_oom_skip-after-page-table-releasing-in-exit_mmap.patch added to mm-unstable branch
+Message-Id: <20261215011633.A077C1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm/hugetlb_vmemmap: disable HVO with KMSAN
+     Subject: mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
 has been added to the -mm mm-unstable branch.  Its filename is
-     mm-hugetlb_vmemmap-disable-hvo-with-kmsan.patch
+     mm-oom-move-mmf_oom_skip-after-page-table-releasing-in-exit_mmap.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hugetlb_vmemmap-disable-hvo-with-kmsan.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-oom-move-mmf_oom_skip-after-page-table-releasing-in-exit_mmap.patch
 
 This patch will later appear in the mm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,73 +79,91 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/hugetlb_vmemmap: disable HVO with KMSAN
-Date: Sun, 13 Dec 2026 18:45:07 +0800
+From: Michal Hocko <mhocko@suse.com>
+Subject: mm, oom: move MMF_OOM_SKIP after page table releasing in exit_mmap
+Date: Mon, 14 Dec 2026 14:42:57 +0100
 
-KMSAN assumes that every allocation returned by alloc_pages() has
-contiguous shadow and origin metadata: kmsan_alloc_page() looks up the
-metadata of the first page only and then initializes PAGE_SIZE << order
-bytes from it.
+OOM victim could have consumed quite a lot of memory through page tables
+and those are currently released after we set MMF_OOM_SKIP in the
+exit_mmap path.  If the memory consumed through the address space is not
+sufficient to recover from the OOM (e.g.  most of it is shared memory
+etc.) then we could go after another oom victim even though page tables
+could have released enough memory to prevent from that.
 
-HVO frees vmemmap pages backing the tail struct pages of optimized
-HugeTLB folios back to the buddy allocator.  The metadata of vmemmap
-pages allocated from memblock comes from
-kmsan_init_alloc_meta_for_range() and is not contiguous with the
-metadata of neighboring free pages.  If such pages merge with adjacent
-free pages into a higher-order block, a later high-order allocation can
-overwrite memory beyond the shadow and origin of the allocated block.
+Move MMF_OOM_SKIP in exit_mmap path after page tables freeing to capture
+as much memory as possible to be released.  We need to wait for RCU
+callbacks to see that memory freed.
 
-Keep HVO disabled when KMSAN is enabled.
+In order to prevent oom reaper or process_mrelease to stumble over freed
+page tables they are checking MMF_OOM_SKIP under mmap_lock for read which
+is synchronized with MMF_OOM_SKIP set under exclusive lock after page
+tables are freed.
 
-Link: https://patch.msgid.link/20261213104508.883929-1-songmuchun@bytedance.com
-Fixes: 4fae1d21a54a ("kmsan: fix metadata loss during HugeTLB struct page reinitialization")
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+The move is safe from the forward progress POV too because oom_reaper will
+run concurrently in case the exit path gets stuck and also if RCU
+callbacks are not making forward progress for whatever reason and it will
+bail out by setting MMF_OOM_SKIP.  Up until exit_mmap takes the exclusive
+mmap_lock they will cooperate in releasing the address space.  We are
+going to see less memory freed by the oom reaper because it cannot tear
+down page tables directly but that should be acceptable.  Please note that
+the reaper execution is delayed so the freeing should be typically done
+the exit path.
+
+Link: https://patch.msgid.link/20261214134257.37706-1-mhocko@kernel.org
+Signed-off-by: Michal Hocko <mhocko@suse.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Acked-by: Qi Zheng <qi.zheng@linux.dev>
-Cc: Mike Rapoport <rppt@kernel.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Alexander Potapenko <glider@google.com>
-Cc: Marco Elver <elver@google.com>
-Cc: Dmitry Vyukov <dvyukov@google.com>
-Cc: Chris Down <chris@chrisdown.name>
+Cc: David Rientjes <rientjes@google.com>
+Cc: Ben Gardon <bgardon@google.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Paul E. McKenney <paulmck@kernel.org>
 
- fs/Kconfig |    1 +
- 1 file changed, 1 insertion(+)
+ mm/mmap.c |   18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
---- a/fs/Kconfig~mm-hugetlb_vmemmap-disable-hvo-with-kmsan
-+++ a/fs/Kconfig
-@@ -279,6 +279,7 @@ config HUGETLB_PAGE_OPTIMIZE_VMEMMAP
- 	def_bool HUGETLB_PAGE
- 	depends on ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
- 	depends on SPARSEMEM_VMEMMAP
-+	depends on !KMSAN
- 	select VMEMMAP_OPTIMIZATION
+--- a/mm/mmap.c~mm-oom-move-mmf_oom_skip-after-page-table-releasing-in-exit_mmap
++++ a/mm/mmap.c
+@@ -1314,19 +1314,11 @@ void exit_mmap(struct mm_struct *mm)
+ 	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+ 	unmap_vmas(&tlb, &unmap);
  
- config HUGETLB_PMD_PAGE_TABLE_SHARING
+-	/*
+-	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+-	 * killer will only skip this mm if it's already freed all it can.
+-	 */
++	/* Free batched pages during unmap_vmas ASAP for oom victims */
+ 	if (mm_is_oom_victim(mm))
+ 		tlb_flush_mmu(&tlb);
+ 	mmap_read_unlock(mm);
+ 
+-	/*
+-	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
+-	 * because the memory has been already unmapped.
+-	 */
+-	mm_flags_set(MMF_OOM_SKIP, mm);
+ 	mmap_write_lock(mm);
+ 	unmap.mm_wr_locked = true;
+ 	mt_clear_in_rcu(&mm->mm_mt);
+@@ -1335,6 +1327,14 @@ void exit_mmap(struct mm_struct *mm)
+ 	tlb_finish_mmu(&tlb);
+ 
+ 	/*
++	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
++	 * killer will only skip this mm if it's already freed all it can.
++	 */
++	if (mm_is_oom_victim(mm) && !mm_flags_test(MMF_OOM_SKIP, mm))
++		rcu_barrier();
++	mm_flags_set(MMF_OOM_SKIP, mm);
++
++	/*
+ 	 * Walk the list again, actually closing and freeing it, with preemption
+ 	 * enabled, without holding any MM locks besides the unreachable
+ 	 * mmap_write_lock.
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from mhocko@suse.com are
 
-mm-sparse-vmemmap-use-page-table-constructors-for-runtime-tables.patch
-mm-sparse-vmemmap-align-page-table-helpers-with-core-mm.patch
-mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
-mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
-powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
-powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
-powerpc-mm-reuse-generic-hvo-vmemmap-population.patch
-mm-hugetlb_vmemmap-generalize-the-self-hosted-vmemmap-comment.patch
-mm-hugetlb_vmemmap-rename-vmemmap-page-list-helpers.patch
-mm-hugetlb_vmemmap-rename-vmemmap-remap-lock-helpers.patch
-mm-vmemmap-optimization-move-folio-vmemmap-remapping-helpers.patch
-mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
-mm-vmemmap-optimization-make-vmemmap_shared_tail_page-static.patch
-maintainers-add-vmemmap-optimization-reviewers.patch
-mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
-documentation-arch-powerpc-drop-the-vmemmap_deduprst-document.patch
-documentation-mm-generalize-vmemmap-optimization-documentation.patch
-mm-hugetlb_vmemmap-disable-hvo-with-kmsan.patch
+mm-oom-move-mmf_oom_skip-after-page-table-releasing-in-exit_mmap.patch
 
