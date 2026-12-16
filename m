@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381590;
-	b=20luwhnOgocZm4XzMyxkXOUwvlj3MxqCEyHOD0OaHmAuL/O5KNy5qzOvFzHvdVcB0xIB
-	 6PhOd6MS8K4M6Qn1mpjJOZD6ei0N9twmU7w3omBevJlCJUtCDsNjL1CF93rn2UIijFqVQ
-	 D0aEwCW3GxzNM06l9AzF/QZ4/oJBVdWbL8u+SZ+PLAk7Ec9k3i0ZkIRV3AVAv78UehNYI
-	 8BD5+P7WAf1/GcjOVZa4yiOL1CHqGqka6OujVeWABdEUwJzsCbP72Md9bwZJov11+/XRN
-	 2Ank1AgD4alPMlNuyBVFj3+R95fbA9rw6ZpHO6Oq1/G8whF8Sdug2WHa2Qs8yyjfycQ==
+	t=1797381591;
+	b=OrXj7kw4W1pxyoJQyPUJB2BBpu/88LjdlqGUoaQWH2/hJEpMcnuXX1zfzLBoCocJJLSg
+	 1qljw//im+zunvurq5yurAysol4dSDXUP3KPTiHuB/yqo9sJJq7dETbcgyJZL7dGbFsM8
+	 eN8UpUyW5njhBjpUMmuEZ3j1RwNDVKXMkpE9PER9TdiKVnD+XqXc+Pm7NfEz8rni0so1H
+	 iqkDhubA5dVHahOL34CH0xDiVcGCNC2jNjASC8U4nVA6EVtRfkrfmSg3SS/732D0uZ5DT
+	 G4BTe4jVvgBC5nsOVWuco3QliZecpgy+mEI3PXJDQPt1zSzej9x5QJde8DkmbCWTYew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381591;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=2ktXJrpOVmuW86n+C9b+LmYu7V7O5M/lOdWTh4S+JGw=;
-	b=Ny59axTx4FyEAjkDRae05dlOw+IRhcSw9TSHlBkrxy2PNbXDAGjj0FAXjptbj3yjV32F
-	 JhOD6wCn+QBGEOL8AewmDMWBsJM2bM2V35UlIB0n8ogv3b7KFPz84+DvkPe1ul76SbAG5
-	 aUgbo2/W+12f0E3UYVnBT85vnbEpM2RF9NxcUXXLmTbyLXg18ZrCiA/n0TZiRmmUfGgLf
-	 7gEy4mhLa0Ak+2zMuY7V0okKxGn6oX7R9Oa1MaKh5WB9RaoU3kcu8B8b6L8sfOoiNp6DF
-	 xkR9f+9+ivma2wDYyO4A2pTsPS4W0wSps8xtiZy4Y20yzq4MsHf2Z4eP0/2J7qoTP8w==
+	bh=lnB+jixI//FJtvFSHOq0ijvjJFzoXNQzgo8NdpMmeTA=;
+	b=5DsoO7usIu7LVl6fipNRCAeQYafhohSEuc90Cyfw2kj+/ORTpQWSdisCL5m14u7kvJrk
+	 GI01HeH5cW44eDlPIeCfzwQ5aOdfOXAR2jXP9VFtnQL/axWm9/LdrYNvarBH+5MYVTvYq
+	 QTsCjQTt5B5u4UiKsr2VdS7504cwQccAyhthiMEiuOvJzJZZHslPm2RmI1YzKPm6zrwPM
+	 aYN6iH0X+ddShteSN1qCOv+XFrgJ//H0Q9JwP0V2KyFUv6iRr+yeUUqgLsIuy69D+EHwR
+	 3iiLthXLN528epkDHBPYNEUslqZh3lHy6cmj40P1Sw/pMBj9No4MKpkB3OBTLQmideA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ap52xxFc;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2icIPGGj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40652606A321
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62044606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ap52xxFc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EA51F01567;
-	Wed, 16 Dec 2026 00:39:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2icIPGGj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C2D51F01565;
+	Wed, 16 Dec 2026 00:39:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381590;
-	bh=2ktXJrpOVmuW86n+C9b+LmYu7V7O5M/lOdWTh4S+JGw=;
+	d=linux-foundation.org; s=korg; t=1797381591;
+	bh=lnB+jixI//FJtvFSHOq0ijvjJFzoXNQzgo8NdpMmeTA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ap52xxFcKG8akWJ8EZhYEYw3Hy1g9O9naubB4xoJn0/WPU2m/jqzt9qzuaFL4jk+c
-	 HBSdATpJ46AiCdAIKDpPaD1BF9WtOWjBd2XqdE1iX/5KgNuBZAxABUXyrCvtxtASq5
-	 EPCK534Q2tJ+24z+bm9YHZlcp2o5Xs+Pq5O7+2lM=
-Date: Tue, 15 Dec 2026 16:39:49 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,shakeel.butt@linux.dev,
-	roman.gushchin@linux.dev,nphamcs@gmail.com,muchun.song@linux.dev,
-	mhocko@kernel.org,kasong@tencent.com,harry@kernel.org,hannes@cmpxchg.org,
-	chrisl@kernel.org,yosry@kernel.org,akpm@linux-foundation.org
+	b=2icIPGGjZ0Adpg/M7TwzCtP5a1du0fIq2y7+Yfz4FFYrkz29GCys6iK99+JVVcleC
+	 8PXEeke1c++4yBv9AP8L3eEd0qf4j7zgFHfzEPWroz2kgx53JseU14HF1dH+SVCzBw
+	 YfPfBgqnmwGPf7QANe9SYX0IyfXbxXKwzjxVIfAs=
+Date: Tue, 15 Dec 2026 16:39:50 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,osalvador@suse.de,
+	muchun.song@linux.dev,david@kernel.org,lienze@kylinos.cn,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208222554.1468689-2-yosry@kernel.org>
-References: <20261208222554.1468689-2-yosry@kernel.org>
-Subject: [merged mm-stable] mm-zswap-add-folio_memcg_zswap_writeback_enabled.patch removed from -mm tree
-Message-Id: <20261216003950.09EA51F01567@smtp.kernel.org>
+In-Reply-To: <20261128133954.87349-1-enze.li@linux.dev>
+References: <20261128133954.87349-1-enze.li@linux.dev>
+Subject: [merged mm-stable] mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch removed from -mm tree
+Message-Id: <20261216003951.2C2D51F01565@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,109 +56,92 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: zswap: add folio_memcg_zswap_writeback_enabled()
+     Subject: mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
 has been removed from the -mm tree.  Its filename was
-     mm-zswap-add-folio_memcg_zswap_writeback_enabled.patch
+     mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Yosry Ahmed <yosry@kernel.org>
-Subject: mm: zswap: add folio_memcg_zswap_writeback_enabled()
-Date: Tue, 08 Dec 2026 22:25:54 +0000
+From: Enze Li <lienze@kylinos.cn>
+Subject: mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
+Date: Sat, 28 Nov 2026 21:39:54 +0800
 
-A couple of callers of memcg_zswap_writeback_enabled() hold the RCU read
-lock only across the call just to pass in folio_memcg() safely, which
-leads to annoying to read error paths.
-
-Add a folio_*() helper that takes in a folio and takes care of holding
-the RCU read lock.
+Every other place that accounts a new huge page already calls
+account_new_hugetlb_folio(), and add_hugetlb_folio() was the odd one out,
+still open-coding the same two increments.  Swap it over.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261208222554.1468689-2-yosry@kernel.org
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+Link: https://patch.msgid.link/20261128133954.87349-1-enze.li@linux.dev
+Signed-off-by: Enze Li <lienze@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Reviewed-by: Muchun Song <muchun.song@linux.dev>
 Reviewed-by: SJ Park <sj@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
 
- include/linux/memcontrol.h |   11 +++++++++++
- mm/page_io.c               |    5 +----
- mm/zswap.c                 |    7 ++-----
- 3 files changed, 14 insertions(+), 9 deletions(-)
+ mm/hugetlb.c |   32 ++++++++++++++------------------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
 
---- a/include/linux/memcontrol.h~mm-zswap-add-folio_memcg_zswap_writeback_enabled
-+++ a/include/linux/memcontrol.h
-@@ -1953,6 +1953,12 @@ bool obj_cgroup_may_zswap(struct obj_cgr
- void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
- void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
- bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg);
-+
-+static inline bool folio_memcg_zswap_writeback_enabled(const struct folio *folio)
-+{
-+	guard(rcu)();
-+	return memcg_zswap_writeback_enabled(folio_memcg(folio));
-+}
- #else
- static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
- {
-@@ -1971,6 +1977,11 @@ static inline bool memcg_zswap_writeback
- 	/* if zswap is disabled, do not block pages going to the swapping device */
- 	return true;
+--- a/mm/hugetlb.c~mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio
++++ a/mm/hugetlb.c
+@@ -1251,6 +1251,19 @@ bool __vma_private_lock(struct vm_area_s
+ 		is_vma_resv_set(vma, HPAGE_RESV_OWNER);
  }
-+
-+static inline bool folio_memcg_zswap_writeback_enabled(const struct folio *folio)
+ 
++static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio)
 +{
-+	return true;
-+}
- #endif
- 
- 
---- a/mm/page_io.c~mm-zswap-add-folio_memcg_zswap_writeback_enabled
-+++ a/mm/page_io.c
-@@ -251,13 +251,10 @@ int swap_writeout(struct swap_io_ctx *ct
- 		goto out_unlock;
- 	}
- 
--	rcu_read_lock();
--	if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
--		rcu_read_unlock();
-+	if (!folio_memcg_zswap_writeback_enabled(folio)) {
- 		folio_mark_dirty(folio);
- 		return AOP_WRITEPAGE_ACTIVATE;
- 	}
--	rcu_read_unlock();
- 
- 	__swap_writeout(ctx, folio);
- 	return 0;
---- a/mm/zswap.c~mm-zswap-add-folio_memcg_zswap_writeback_enabled
-+++ a/mm/zswap.c
-@@ -937,12 +937,9 @@ static bool zswap_compress(struct folio
- 	 * to the active LRU list in the case.
- 	 */
- 	if (comp_ret) {
--		rcu_read_lock();
--		if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
--			rcu_read_unlock();
-+		if (!folio_memcg_zswap_writeback_enabled(folio))
- 			goto unlock;
--		}
--		rcu_read_unlock();
++	const int nid = folio_nid(folio);
 +
- 		comp_ret = 0;
- 		dlen = PAGE_SIZE;
- 		dst = kmap_local_folio(folio, index * PAGE_SIZE);
++	lockdep_assert_held(&hugetlb_lock);
++	h->nr_huge_pages++;
++	h->nr_huge_pages_node[nid]++;
++	if (folio_test_hugetlb_temporary(folio)) {
++		h->temporary_huge_pages++;
++		h->temporary_huge_pages_node[nid]++;
++	}
++}
++
+ void hugetlb_dup_vma_private(struct vm_area_struct *vma)
+ {
+ 	VM_WARN_ON_ONCE_VMA(!vma_is_hugetlb(vma), vma);
+@@ -1532,8 +1545,7 @@ void add_hugetlb_folio(struct hstate *h,
+ 				BIT(HPG_cma)), folio);
+ 
+ 	INIT_LIST_HEAD(&folio->lru);
+-	h->nr_huge_pages++;
+-	h->nr_huge_pages_node[nid]++;
++	account_new_hugetlb_folio(h, folio);
+ 
+ 	if (adjust_surplus) {
+ 		h->surplus_huge_pages++;
+@@ -1902,22 +1914,6 @@ void free_huge_folio(struct folio *folio
+ 		kfree(spool);
+ }
+ 
+-/*
+- * Must be called with the hugetlb lock held
+- */
+-static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio)
+-{
+-	const int nid = folio_nid(folio);
+-
+-	lockdep_assert_held(&hugetlb_lock);
+-	h->nr_huge_pages++;
+-	h->nr_huge_pages_node[nid]++;
+-	if (folio_test_hugetlb_temporary(folio)) {
+-		h->temporary_huge_pages++;
+-		h->temporary_huge_pages_node[nid]++;
+-	}
+-}
+-
+ void init_new_hugetlb_folio(struct folio *folio)
+ {
+ 	__folio_set_hugetlb(folio);
 _
 
-Patches currently in -mm which might be from yosry@kernel.org are
+Patches currently in -mm which might be from lienze@kylinos.cn are
 
 
