@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381340;
-	b=mTdN1A1+vZun8kKP/QkDZOOYPjoWGQ/7NuQXFAqzbGB6ExEp9azcPUTdntBdDAkbfEcP
-	 sWvjRbkhds8xYpVbIdiht5mQCcUErAW9fMhdW4Nfbs3NryZUGRo7HXpnoSBxx1xDmFbvM
-	 K5m9nW5y8xlOAPQEb4GazofESptaqeSQtK+rCaB4xUZc9uqCZmdzxvVchMDOA9nFy8Gg6
-	 g62qeum6/mpNpp/11rJAjoXupmTvIBNquFPbBq/RxRJCzxsUmq4hPZ/bRW7D8yLm/54ws
-	 xFsy2rhDNI445ojTl7mLQPFhohOldt/GR9gnEIyAHrgmOsMyI4Q4ptZWFocTogj4Nsg==
+	t=1797381343;
+	b=VRj4kEMligoc7S3Aqm2NSHXg8OzuImYfSsieJNrlBOMPgN6tJcyoCgYnnvhDNGgGmqMF
+	 Dm1CIKrDFkO3lqcULrZzF39KKGyoEDk4ScMBCc2tPYTM2EVEcburxEko8jzrkpS96D0Js
+	 6h9mOOoOTdY9CFcnjLpFH8dci8SeI3IXJfG85kAFVjwzcKgu/wenME/VxohnDudslWaR1
+	 hOjSRcQeTFS/q1AtSZ2AfshmiRazzbglp/kzhkg5rWtCiS3yZ767iKOIaUMyTRYb9aQSS
+	 xYu2ywPWZlOAwHnPt25ONL7K9tL0FKoDeOUKeKRYNhAVip8f4fVJLC2g8QP7rZPV7/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381343;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=DIm/VaOa8mhZcgVDU0OD9zngIALrYnBc+j+IiDYlrYk=;
-	b=aq3RGhCvkqC5qTXcsFiAwAVDR3B+1u38Mvnf/s4tdnZz1vxDLwkzdgKMBn1mp025g/mY
-	 aeUp32MQn35HcdRyNJUgnqm4tcbv+xR+nhY+hxN9+m4wPX+Ao1Wjk+Gy2Ddk1dcRrWSlW
-	 nzpxTp+XRiYYbHkQ0N6OkwZAGjQ58oZIpdas4YSY/tdc/GVNxe1dduBBKhhhSj8c8MVZf
-	 dGIuEvyJu5fcMLBdqcADIt9dj5+ysOY3yxHZITkPkLpDrjog+pRzxxf5ul3D+nt7VZMf0
-	 CeTmbPeupdknlU35nEirtfO7iwjTfwQ3dAk8rKHAL5EnPalJ7csZb1pZMZy/nrdmJzw==
+	bh=TA68ar4Jfxm5IzTHJ3yET7WhI1J/237nbaKvOIotgyg=;
+	b=no4r0Mv/zW365dqH+IAVK8qaBsKSqjgllUXiGQHXYy+i9AnTXUBO+mLzkB0fzLzN0Cv3
+	 GLmNh/zDuJ/SA7aAMhVCNAWIpMV9eU4+9ZrZdlyoX4MTNSAhcKJwgyXWfnndvLPo3Fku3
+	 k4bnppbgbm7tcRuWJkvDYowBnf70wO2rYA2Pnu/ihoheyNIjX7PF/fsiKNHusbVVxsNYc
+	 x8ZDd2q++TwRbTN6VjuUehXmyMAusandGoWoGZvIVWlZVYt2oXDSoLUtnHb2QaQa13MM9
+	 YP6p1aMsrS8kkIG662Ce8IlPqaMsAiqWdtBau2N9d+0F8XVUXNn24Mwcv0aGjpuwOnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=l0vro+Yq;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="aF/RbIaO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549EC606A321
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:35:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED3B3606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:35:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=l0vro+Yq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CA9F1F00936;
-	Wed, 16 Dec 2026 00:35:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aF/RbIaO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A8421F00936;
+	Wed, 16 Dec 2026 00:35:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381340;
-	bh=DIm/VaOa8mhZcgVDU0OD9zngIALrYnBc+j+IiDYlrYk=;
+	d=linux-foundation.org; s=korg; t=1797381342;
+	bh=TA68ar4Jfxm5IzTHJ3yET7WhI1J/237nbaKvOIotgyg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=l0vro+YqDe343fKUHmLOh4ncKVHPefQFE/oS0I7qpVZ/OO+TC+gpGk/BvScGmwpri
-	 bn3WdY6t+QODU8GJbbxaVHSoQgE+wdRm7DaIk5w3yPyU7BjF3hIuorBmERTWIatnJa
-	 qzrpg7zHqK01XLM/AorwqfzqtKKQzoevrbqmweDQ=
-Date: Tue, 15 Dec 2026 16:35:39 -0800
+	b=aF/RbIaOpc/BevGvHvX1Cg9B9srzc0Tr0bUffgRCc1Zx3pQGuzTojHs7qCwI4Rifa
+	 TPPLIkpAEULkqA6lvz9425lRRFf2/1ZTH6y4/T4dYDo+aFBKVyvnQjq9aeQmUv9y8s
+	 UOJc13Z665/LLuejx8GlgTOJDiacpw3oKg1sTZUg=
+Date: Tue, 15 Dec 2026 16:35:42 -0800
 To: mm-commits@vger.kernel.org,surenb@google.com,hao.ge@linux.dev,
 	akpm@linux-foundation.org,abhishekbapat@google.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <ba221f76f8bee0ec8ac32e7ffaba35fd78b67a7f.1793818636.git.abhishekbapat@google.com>
-References: <ba221f76f8bee0ec8ac32e7ffaba35fd78b67a7f.1793818636.git.abhishekbapat@google.com>
-Subject: [merged mm-stable] alloc_tag-add-trace-events-for-tracing-allocations.patch removed from -mm tree
-Message-Id: <20261216003540.1CA9F1F00936@smtp.kernel.org>
+In-Reply-To: <37ae7dca766994d3872fcc65b623a80d5d506369.1793818636.git.abhishekbapat@google.com>
+References: <37ae7dca766994d3872fcc65b623a80d5d506369.1793818636.git.abhishekbapat@google.com>
+Subject: [merged mm-stable] alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints.patch removed from -mm tree
+Message-Id: <20261216003542.6A8421F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,543 +55,413 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: alloc_tag: add trace events for tracing allocations
+     Subject: alloc_tag: introduce IOCTLs to toggle allocation tracepoints
 has been removed from the -mm tree.  Its filename was
-     alloc_tag-add-trace-events-for-tracing-allocations.patch
+     alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Abhishek Bapat <abhishekbapat@google.com>
-Subject: alloc_tag: add trace events for tracing allocations
-Date: Wed, 04 Nov 2026 19:03:36 +0000
+Subject: alloc_tag: introduce IOCTLs to toggle allocation tracepoints
+Date: Wed, 04 Nov 2026 19:03:37 +0000
 
-Patch series "alloc_tag: Introduce selective tracing for MAP", v5.
+Introduce a new IOCTL (`ALLOCINFO_IOC_TOGGLE_TRACE`) to selectively
+toggle tracing on allocation call sites. Userspace tools can use the
+existing filtering mechanism to specify the set of tags to toggle
+tracing for.
 
-The existing memory allocation profiling (MAP) tool accurately maintains
-aggregate counters for overall memory accounting. However, relying
-purely on aggregated counters restrics the visibility needed for
-targeted debugging.
+To facilitate low overhead execution for non-targeted call sites, add a
+new `CODETAG_FLAG_TRACE_ON` flag to `struct codetag` to track per-site
+activation. Protect these conditional branch evaluations using the global
+`alloc_tag_trace_key` static branch and an inline static key check
+pattern in the allocator hooks (`alloc_tag_add`, `alloc_tag_sub`, etc).
+This ensures that the trace events are entirely skipped when no
+allocation call sites are being actively traced, leaving only a NOP on
+the allocation fast path.
 
-This patch series integrates three new tracepoints (alloc_tag_hit,
-alloc_tag_mem_alloced and alloc_tag_mem_freed) directly into the
-alloc_hooks_tag fast path.
-
-Enabling trace events globally for all allocations introduces a severe
-baseline overhead. To limit the performance overhead, we let the admin
-select specific allocations to be traced.
-
-A new IOCTL is introduced to allow privileged users to determine which
-allocation tags need tracing enabled. The IOCTL utilizes the
-pre-existing filtering mechanism to specify the allocation tags to
-enable tracing on.
-
-
-This patch (of 5):
-
-The memory allocation profiling framework intercepts allocations across
-the core subsystems, but currently lacks runtime tracing hooks for
-standard observability tools to dynamically track the context (stack
-traces and lifecycles of the individual memory chunks) of the
-allocations made.
-
-Introduce three standard trace events to allow this tracking:
-
-1. `alloc_tag_hit`: Fired at the exact call site. This allows userspace
-   tools to trigger and capture a call stack.
-2. `alloc_tag_mem_alloced`: Fired in alloc_tag_add upon successful
-   allocation. It records the allocated size, the tag, and the uniquely
-   generated `ptr` value which is `codetag_ref` for slab and percpu
-   allocators and the pointer to the head `struct page` for the page
-   allocator.
-3. `alloc_tag_mem_freed`: Fired in alloc_tag_sub right before memory is
-   freed, yielding the same `ptr` value to allow tracing tools to find
-   the corresponding allocation.
-
-Because the introduced trace events occur at different stages in the
-call stack, userspace tracing tools must stitch them together to form a
-complete picture of a buffer's lifetime. Here's an example of how
-userspace correlates these three events:
-
-1. On `alloc_tag_hit`: The tool captures the stack trace and caches it,
-   keyed by the combination of the current thread's PID and the `tag`.
-2. On `alloc_tag_mem_alloced`: The tool extracts the PID and `tag` from
-   the event and looks up the stack trace cached in step 1. It creates a
-   new active allocation record, mapping the new provided `ptr` value
-   to this cached stack trace and the newly returned allocation size.
-3. On `alloc_tag_mem_freed`: When the memory is freed, the event yields
-   the same `ptr` value. The tool uses this reference to look up the
-   original allocation record, correlates the free, and safely retires
-   the tracking entry.
-
-Modify `alloc_tag_add()` and `alloc_tag_sub()` with a `ptr` argument to
-map frees to allocations in the trace events. Slab and percpu pass the
-address of the object's `codetag_ref`. The page allocator passes the
-head `struct page` because its `codetag_ref` is a temporary copy on the
-stack.
-
-Also, introduce `alloc_tag_trace_key` static key to minimize the
-overhead when no tags are being traced (the usual case). Once tracing
-for any tag is requested, the key is set, opening the path to check
-whether tracing is enabled for the current tag.
-Note that the mechanism to enable tag tracing is implemented in the next
-patch, therefore for now, `alloc_tag_trace_key` stays always unset.
-
-Link: https://lore.kernel.org/cover.1793818636.git.abhishekbapat@google.com
-Link: https://patch.msgid.link/ba221f76f8bee0ec8ac32e7ffaba35fd78b67a7f.1793818636.git.abhishekbapat@google.com
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
+[akpm@linux-foundation.org: mark alloc_tag_is_traced __always_inline also, per Hao Ge]
+[akpm@linux-foundation.org: force inline the allocation tracing check]
+  Link: https://lore.kernel.org/oe-kbuild-all/202611052344.mDV2DB89-lkp@intel.com/
+Link: https://patch.msgid.link/37ae7dca766994d3872fcc65b623a80d5d506369.1793818636.git.abhishekbapat@google.com
 Signed-off-by: Abhishek Bapat <abhishekbapat@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
 Acked-by: Hao Ge <hao.ge@linux.dev>
 Acked-by: Suren Baghdasaryan <surenb@google.com>
 
- Documentation/mm/allocation-profiling.rst |   53 ++++++++
- MAINTAINERS                               |    1 
- include/linux/alloc_tag.h                 |   69 ++++++++---
- include/trace/events/alloc_tag.h          |  122 ++++++++++++++++++++
- mm/alloc_tag.c                            |   28 ++++
- mm/page_alloc.c                           |    4 
- mm/percpu.c                               |   13 +-
- mm/slub.c                                 |    6 
- 8 files changed, 270 insertions(+), 26 deletions(-)
+ Documentation/mm/allocation-profiling.rst |   20 +++
+ include/linux/alloc_tag.h                 |   47 +++++--
+ include/linux/codetag.h                   |    5 
+ include/uapi/linux/alloc_tag.h            |   13 ++
+ mm/alloc_tag.c                            |  127 ++++++++++++++++++--
+ 5 files changed, 186 insertions(+), 26 deletions(-)
 
---- a/Documentation/mm/allocation-profiling.rst~alloc_tag-add-trace-events-for-tracing-allocations
+--- a/Documentation/mm/allocation-profiling.rst~alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints
 +++ a/Documentation/mm/allocation-profiling.rst
-@@ -129,6 +129,59 @@ To do so:
- - Then, use the following form for your allocations:
-   alloc_hooks_tag(ht->your_saved_tag, kmalloc_noprof(...))
+@@ -149,6 +149,26 @@ expose the full call stack and the lifet
+ - slab and percpu: the address of the object's `codetag_ref`
+ - page allocator: the `struct page` pointer of the head page
  
-+Tracing
-+=======
++Events are only emitted for tags that have tracing turned on and while profiling
++is enabled. When no tag is traced, the hooks are behind a static branch.
 +
-+Three trace events are available under `/sys/kernel/tracing/events/alloc_tag` to
-+expose the full call stack and the lifetime of individual allocations:
++Enabling Tracing
++----------------
 +
-+- `alloc_tag_hit`: Fired at the exact call site, before the allocation happens.
-+  Can be used to capture the call stack of the caller.
++Tracing is toggled on and off per tag with the `ALLOCINFO_IOC_TOGGLE_TRACE`
++ioctl on `/proc/allocinfo` (requires `CAP_SYS_ADMIN`, returns `-EPERM`
++otherwise). It takes the same filter as used by `ALLOCINFO_IOC_GET_AT`; an
++empty mask selects all tags. Size limits in the filter are checked once,
++against the tag's size at the time of the call. Tags already in the requested
++state are skipped and a -ENOENT is returned if no tag matched.
 +
-+- `alloc_tag_mem_alloced`: Fired once the allocation succeeds. Carries the `ptr`,
-+  `tag` and `bytes` for each allocation.
++Tracing is turned off for a module's tags when the module is unloaded.
 +
-+- `alloc_tag_mem_freed`: Fired before memory is freed. Carries the same
-+  `ptr`, `tag` and `bytes` as the matching alloc event.
++Memory allocated before a tag was enabled has no alloc event but will still
++produce a free event. Likewise, memory alive when tag is disabled will not
++produce a free event. Tools should expect unmatched frees after enabling and
++missing frees after disabling.
 +
-+`ptr` identifies the allocation, and its meaning depends on the allocator:
-+
-+- slab and percpu: the address of the object's `codetag_ref`
-+- page allocator: the `struct page` pointer of the head page
-+
-+Correlating the events
-+----------------------
-+
-+`alloc_tag_hit` and `alloc_tag_mem_alloced` come from different points in the
-+call stack, so they have to be stitched together by the user consuming the
-+events. Here's a typical flow:
-+
-+1. On `alloc_tag_hit`: Capture the stack trace and cache it keyed by `(pid, tag)`.
-+
-+2. On `alloc_tag_mem_alloced`: Look up the cached stack trace by `(pid, tag)`,
-+   then create an active allocation record keyed by `ptr` that holds the stack
-+   trace and `bytes`.
-+
-+3. On `alloc_tag_mem_freed`: Look up the record by `ptr` and retire it.
-+
-+Limitations
-+-----------
-+
-+- For the page allocator, events are generated for the original allocation and
-+  the free only. If the tag reference is split or moved to another folio in
-+  between, no event is generated for that. As a result:
-+
-+  - a free event may carry a `ptr` that never appeared in an alloc event;
-+  - `bytes` in a free event may be smaller than in the matching alloc event.
-+
-+  Tools should correlate on `ptr` but must not assume that freed bytes equal
-+  allocated bytes, or that every free has a matching alloc.
-+
-+- Freeing a non-compound high-order page with `__free_pages()` while another CPU
-+  holds a reference frees the tail pages immediately and the head page later when
-+  the reference is dropped. The free event is emitted at the second point and
-+  reports `PAGE_SIZE` rather than the full size.
-+
- Notes
- =====
+ Correlating the events
+ ----------------------
  
---- a/include/linux/alloc_tag.h~alloc_tag-add-trace-events-for-tracing-allocations
+--- a/include/linux/alloc_tag.h~alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints
 +++ a/include/linux/alloc_tag.h
-@@ -129,12 +129,33 @@ DECLARE_PER_CPU(struct alloc_tag_counter
- DECLARE_STATIC_KEY_MAYBE(CONFIG_MEM_ALLOC_PROFILING_ENABLED_BY_DEFAULT,
- 			mem_alloc_profiling_key);
- 
-+DECLARE_STATIC_KEY_FALSE(alloc_tag_trace_key);
-+
- static inline bool mem_alloc_profiling_enabled(void)
- {
- 	return static_branch_maybe(CONFIG_MEM_ALLOC_PROFILING_ENABLED_BY_DEFAULT,
+@@ -137,9 +137,36 @@ static inline bool mem_alloc_profiling_e
  				   &mem_alloc_profiling_key);
  }
  
-+static inline bool alloc_tag_trace_enabled(void)
-+{
-+	return static_branch_unlikely(&alloc_tag_trace_key);
+-static inline bool alloc_tag_trace_enabled(void)
++static inline void alloc_tag_set_inaccurate(struct alloc_tag *tag)
+ {
+-	return static_branch_unlikely(&alloc_tag_trace_key);
++	atomic_or(CODETAG_FLAG_INACCURATE, &tag->ct.flags);
 +}
 +
-+void alloc_tag_trace_mem_alloc(const void *ptr, struct alloc_tag *tag,
-+			       size_t bytes);
-+
-+void alloc_tag_trace_mem_free(const void *ptr, struct alloc_tag *tag,
-+			      size_t bytes);
-+
-+void __alloc_tag_trace_hit(struct alloc_tag *tag);
-+
-+static __always_inline void alloc_tag_trace_hit(struct alloc_tag *tag)
++static inline bool alloc_tag_is_inaccurate(struct alloc_tag *tag)
 +{
-+	if (alloc_tag_trace_enabled())
-+		__alloc_tag_trace_hit(tag);
++	return !!(atomic_read(&tag->ct.flags) & CODETAG_FLAG_INACCURATE);
 +}
 +
- bool mem_alloc_profiling_permanently_disabled(void);
- 
- static inline struct alloc_tag_counters alloc_tag_read(struct alloc_tag *tag)
-@@ -199,13 +220,19 @@ static inline bool alloc_tag_ref_set(uni
- 	return true;
++static inline void alloc_tag_set_traced(struct alloc_tag *tag)
++{
++	atomic_or(CODETAG_FLAG_TRACE_ON, &tag->ct.flags);
++}
++
++static inline void alloc_tag_clear_traced(struct alloc_tag *tag)
++{
++	atomic_andnot(CODETAG_FLAG_TRACE_ON, &tag->ct.flags);
++}
++
++static __always_inline bool alloc_tag_is_traced(const struct alloc_tag *tag)
++{
++	return !!(atomic_read(&tag->ct.flags) & CODETAG_FLAG_TRACE_ON);
++}
++
++static __always_inline bool alloc_tag_trace_enabled(const struct alloc_tag *tag)
++{
++	if (static_branch_unlikely(&alloc_tag_trace_key))
++		return tag && alloc_tag_is_traced(tag);
++	return false;
  }
  
--static inline void alloc_tag_add(union codetag_ref *ref, struct alloc_tag *tag, size_t bytes)
-+static inline void alloc_tag_add(union codetag_ref *ref, struct alloc_tag *tag, size_t bytes,
-+				 const void *ptr)
+ void alloc_tag_trace_mem_alloc(const void *ptr, struct alloc_tag *tag,
+@@ -152,7 +179,7 @@ void __alloc_tag_trace_hit(struct alloc_
+ 
+ static __always_inline void alloc_tag_trace_hit(struct alloc_tag *tag)
  {
--	if (likely(alloc_tag_ref_set(ref, tag)))
-+	if (likely(alloc_tag_ref_set(ref, tag))) {
+-	if (alloc_tag_trace_enabled())
++	if (alloc_tag_trace_enabled(tag))
+ 		__alloc_tag_trace_hit(tag);
+ }
+ 
+@@ -226,7 +253,7 @@ static inline void alloc_tag_add(union c
+ 	if (likely(alloc_tag_ref_set(ref, tag))) {
  		this_cpu_add(tag->counters->bytes, bytes);
-+
-+		if (alloc_tag_trace_enabled())
-+			/* Trace successful allocs with their unique ptr */
-+			alloc_tag_trace_mem_alloc(ptr, tag, bytes);
-+	}
- }
  
--static inline void alloc_tag_sub(union codetag_ref *ref, size_t bytes)
-+static inline void alloc_tag_sub(union codetag_ref *ref, size_t bytes, const void *ptr)
- {
- 	struct alloc_tag *tag;
- 
-@@ -223,6 +250,10 @@ static inline void alloc_tag_sub(union c
+-		if (alloc_tag_trace_enabled())
++		if (alloc_tag_trace_enabled(tag))
+ 			/* Trace successful allocs with their unique ptr */
+ 			alloc_tag_trace_mem_alloc(ptr, tag, bytes);
+ 	}
+@@ -250,23 +277,13 @@ static inline void alloc_tag_sub(union c
  	this_cpu_sub(tag->counters->bytes, bytes);
  	this_cpu_dec(tag->counters->calls);
  
-+	if (alloc_tag_trace_enabled())
-+		/* Trace frees with their unique ptr */
-+		alloc_tag_trace_mem_free(ptr, tag, bytes);
-+
+-	if (alloc_tag_trace_enabled())
++	if (alloc_tag_trace_enabled(tag))
+ 		/* Trace frees with their unique ptr */
+ 		alloc_tag_trace_mem_free(ptr, tag, bytes);
+ 
  	ref->ct = NULL;
  }
  
-@@ -244,25 +275,29 @@ static inline bool alloc_tag_is_inaccura
- static inline bool mem_alloc_profiling_enabled(void) { return false; }
- static inline bool mem_alloc_profiling_permanently_disabled(void) { return true; }
- static inline void alloc_tag_add(union codetag_ref *ref, struct alloc_tag *tag,
--				 size_t bytes) {}
--static inline void alloc_tag_sub(union codetag_ref *ref, size_t bytes) {}
-+				 size_t bytes, const void *ptr) {}
-+static inline void alloc_tag_sub(union codetag_ref *ref, size_t bytes,
-+				 const void *ptr) {}
- static inline void alloc_tag_set_inaccurate(struct alloc_tag *tag) {}
- static inline bool alloc_tag_is_inaccurate(struct alloc_tag *tag) { return false; }
--#define alloc_tag_record(p)	do {} while (0)
-+#define alloc_tag_trace_hit(_tag)	do {} while (0)
-+#define alloc_tag_record(p)		do {} while (0)
+-static inline void alloc_tag_set_inaccurate(struct alloc_tag *tag)
+-{
+-	tag->ct.flags |= CODETAG_FLAG_INACCURATE;
+-}
+-
+-static inline bool alloc_tag_is_inaccurate(struct alloc_tag *tag)
+-{
+-	return !!(tag->ct.flags & CODETAG_FLAG_INACCURATE);
+-}
+-
+ #define alloc_tag_record(p)	((p) = current->alloc_tag)
  
- #endif /* CONFIG_MEM_ALLOC_PROFILING */
+ #else /* CONFIG_MEM_ALLOC_PROFILING */
+--- a/include/linux/codetag.h~alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints
++++ a/include/linux/codetag.h
+@@ -18,6 +18,7 @@ struct module;
  
--#define alloc_hooks_tag(_tag, _do_alloc)				\
--({									\
--	typeof(_do_alloc) _res;						\
--	if (mem_alloc_profiling_enabled()) {				\
--		struct alloc_tag * __maybe_unused _old;			\
--		_old = alloc_tag_save(_tag);				\
--		_res = _do_alloc;					\
--		alloc_tag_restore(_tag, _old);				\
--	} else								\
--		_res = _do_alloc;					\
--	_res;								\
-+#define alloc_hooks_tag(_tag, _do_alloc)					\
-+({										\
-+	typeof(_do_alloc) _res;							\
-+	if (mem_alloc_profiling_enabled()) {					\
-+		struct alloc_tag * __maybe_unused _old;				\
-+		/* Fired here to capture the caller's stack trace */		\
-+		alloc_tag_trace_hit(_tag);					\
-+		_old = alloc_tag_save(_tag);					\
-+		_res = _do_alloc;						\
-+		alloc_tag_restore(_tag, _old);					\
-+	} else									\
-+		_res = _do_alloc;						\
-+	_res;									\
- })
+ /* codetag flags */
+ #define CODETAG_FLAG_INACCURATE	(1 << 0)
++#define CODETAG_FLAG_TRACE_ON	(1 << 1)
  
- #define alloc_hooks(_do_alloc)						\
-diff --git a/include/trace/events/alloc_tag.h a/include/trace/events/alloc_tag.h
-new file mode 100644
---- /dev/null
-+++ a/include/trace/events/alloc_tag.h
-@@ -0,0 +1,122 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#undef TRACE_SYSTEM
-+#define TRACE_SYSTEM alloc_tag
+ /*
+  * An instance of this structure is created in a special ELF section at every
+@@ -25,7 +26,7 @@ struct module;
+  * an array of these.
+  */
+ struct codetag {
+-	unsigned int flags;
++	atomic_t flags;
+ 	unsigned int lineno;
+ 	const char *modname;
+ 	const char *function;
+@@ -71,7 +72,7 @@ struct codetag_iterator {
+ 	.function	= __func__,			\
+ 	.filename	= __FILE__,			\
+ 	.lineno		= __LINE__,			\
+-	.flags		= 0,				\
++	.flags		= ATOMIC_INIT(0),		\
+ }
+ 
+ void codetag_lock_module_list(struct codetag_type *cttype);
+--- a/include/uapi/linux/alloc_tag.h~alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints
++++ a/include/uapi/linux/alloc_tag.h
+@@ -85,9 +85,20 @@ struct allocinfo_get_at {
+ 	struct allocinfo_tag_data data;
+ };
+ 
++struct allocinfo_toggle_traces {
++	/* inputs */
++	/*
++	 * Tags matching the filter are toggled; an empty mask selects all tags.
++	 * Size criteria are checked once, against the tag's size at call time.
++	 */
++	struct allocinfo_filter filter;
++	__u64 enable;
++};
 +
-+#if !defined(_TRACE_ALLOC_TAG_H) || defined(TRACE_HEADER_MULTI_READ)
-+#define _TRACE_ALLOC_TAG_H
-+
-+#include <linux/tracepoint.h>
-+
-+/*
-+ * alloc_tag_hit is generated at the exact allocation call site and can be
-+ * used to capture a stack trace.
-+ *
-+ * To link this stack trace to the actual allocated memory chunk, tools must
-+ * correlate this event with the resulting alloc_tag_mem_alloced event. Since
-+ * multiple threads can hit the same tag simultaneously, tools must match BOTH
-+ * the `tag` field and the implicitly recorded PID provided by the core
-+ * tracing subsystem.
-+ */
-+TRACE_EVENT(alloc_tag_hit,
-+	TP_PROTO(struct alloc_tag *tag),
-+
-+	TP_ARGS(tag),
-+
-+	TP_STRUCT__entry(__field(struct alloc_tag *, tag)
-+			 __string(modname, tag->ct.modname ? tag->ct.modname : "NONE")
-+			 __string(filename, tag->ct.filename)
-+			 __string(function, tag->ct.function)
-+			 __field(unsigned int, lineno)
-+	),
-+
-+	TP_fast_assign(__entry->tag = tag;
-+		       __assign_str(modname);
-+		       __assign_str(filename);
-+		       __assign_str(function);
-+		       __entry->lineno = tag->ct.lineno;
-+	),
-+
-+	TP_printk("tag %p, module: %s, filename: %s, function %s, lineno %u",
-+		  __entry->tag,
-+		  __get_str(modname),
-+		  __get_str(filename),
-+		  __get_str(function),
-+		  __entry->lineno
-+	)
-+);
-+
-+/*
-+ * alloc_tag_mem_alloced is generated after memory is successfully allocated.
-+ * It captures the exact byte size.
-+ *
-+ * The `ptr` value identifies the memory chunk for tracking its lifecycle
-+ * (e.g., matching it with alloc_tag_mem_freed).
-+ * - slab and percpu allocators: address of the object's codetag_ref
-+ * - page allocator: the head struct page of the allocation
-+ *
-+ * Because the kernel isolates active allocations within the task struct
-+ * (current->alloc_tag), this event will always share the same implicit PID as
-+ * its corresponding alloc_tag_hit event. Tools should use the combination
-+ * PID + `tag` to correlate them.
-+ */
-+TRACE_EVENT(alloc_tag_mem_alloced,
-+	TP_PROTO(const void *ptr, struct alloc_tag *tag, size_t bytes),
-+
-+	TP_ARGS(ptr, tag, bytes),
-+
-+	TP_STRUCT__entry(__field(const void *, ptr)
-+			 __field(struct alloc_tag *, tag)
-+			 __field(size_t, bytes)
-+	),
-+
-+	TP_fast_assign(__entry->ptr = ptr;
-+		       __entry->tag = tag;
-+		       __entry->bytes = bytes;
-+	),
-+
-+	TP_printk("ptr %p, tag %p, bytes %zu",
-+		  __entry->ptr,
-+		  __entry->tag,
-+		  __entry->bytes
-+	)
-+);
-+
-+/*
-+ * alloc_tag_mem_freed event is generated immediately before memory is
-+ * freed. The `ptr` value matches the one emitted during allocation,
-+ * allowing tools to match it to its corresponding allocation and
-+ * call stack.
-+ *
-+ * Page allocator caveat: Pages can be split or moved to another folio
-+ * after the alloc event with no new events generated for that. As a
-+ * result, a free event may carry a `ptr` that never appeared in an
-+ * alloc event, and the `bytes` may be smaller than in the matching
-+ * alloc event. Tools must not assume alloc bytes == free bytes, nor
-+ * that every free has a matching alloc.
-+ */
-+TRACE_EVENT(alloc_tag_mem_freed,
-+	TP_PROTO(const void *ptr, struct alloc_tag *tag, size_t bytes),
-+
-+	TP_ARGS(ptr, tag, bytes),
-+
-+	TP_STRUCT__entry(__field(const void *, ptr)
-+			 __field(struct alloc_tag *, tag)
-+			 __field(size_t, bytes)
-+	),
-+
-+	TP_fast_assign(__entry->ptr = ptr;
-+		       __entry->tag = tag;
-+		       __entry->bytes = bytes;
-+	),
-+
-+	TP_printk("ptr %p, tag %p, bytes %zu",
-+		  __entry->ptr,
-+		  __entry->tag,
-+		  __entry->bytes
-+	)
-+);
-+
-+#endif /* _TRACE_ALLOC_TAG_H */
-+
-+/* This part must be outside protection */
-+#include <trace/define_trace.h>
---- a/MAINTAINERS~alloc_tag-add-trace-events-for-tracing-allocations
-+++ a/MAINTAINERS
-@@ -17467,6 +17467,7 @@ S:	Maintained
- F:	Documentation/mm/allocation-profiling.rst
- F:	include/linux/alloc_tag.h
- F:	include/linux/pgalloc_tag.h
-+F:	include/trace/events/alloc_tag.h
- F:	include/uapi/linux/alloc_tag.h
- F:	mm/alloc_tag.c
- F:	tools/testing/selftests/alloc_tag/
---- a/mm/alloc_tag.c~alloc_tag-add-trace-events-for-tracing-allocations
+ #define _ALLOCINFO_IOC_CONTENT_ID	0
+ #define _ALLOCINFO_IOC_GET_AT		1
+ #define _ALLOCINFO_IOC_GET_NEXT		2
++#define _ALLOCINFO_IOC_TOGGLE_TRACE	3
+ 
+ #define ALLOCINFO_IOC_BASE		0xA6
+ #define ALLOCINFO_IOC_CONTENT_ID	_IOR(ALLOCINFO_IOC_BASE, _ALLOCINFO_IOC_CONTENT_ID,	\
+@@ -96,5 +107,7 @@ struct allocinfo_get_at {
+ 					      struct allocinfo_get_at)
+ #define ALLOCINFO_IOC_GET_NEXT		_IOR(ALLOCINFO_IOC_BASE, _ALLOCINFO_IOC_GET_NEXT,	\
+ 					     struct allocinfo_tag_data)
++#define ALLOCINFO_IOC_TOGGLE_TRACE	_IOW(ALLOCINFO_IOC_BASE, _ALLOCINFO_IOC_TOGGLE_TRACE,	\
++					    struct allocinfo_toggle_traces)
+ 
+ #endif /* _UAPI_ALLOC_TAG_H */
+--- a/mm/alloc_tag.c~alloc_tag-introduce-ioctls-to-toggle-allocation-tracepoints
 +++ a/mm/alloc_tag.c
-@@ -18,6 +18,9 @@
- #include <linux/kmemleak.h>
- #include <uapi/linux/alloc_tag.h>
+@@ -60,6 +60,15 @@ DEFINE_STATIC_KEY_FALSE(mem_profiling_co
+ DEFINE_STATIC_KEY_FALSE(alloc_tag_trace_key);
+ EXPORT_SYMBOL(alloc_tag_trace_key);
  
-+#define CREATE_TRACE_POINTS
-+#include <trace/events/alloc_tag.h>
++static atomic_t alloc_tag_trace_cnt = ATOMIC_INIT(0);
 +
- #include "internal.h"
- #include "page_alloc.h"
- 
-@@ -54,6 +57,9 @@ EXPORT_SYMBOL(mem_alloc_profiling_key);
- 
- DEFINE_STATIC_KEY_FALSE(mem_profiling_compressed);
- 
-+DEFINE_STATIC_KEY_FALSE(alloc_tag_trace_key);
-+EXPORT_SYMBOL(alloc_tag_trace_key);
++/*
++ * As `codetag_lock_module_list` is a read lock, we need an additional mutex
++ * to protect against the race conditions involved in the alloc tag trace
++ * toggle path.
++ */
++static DEFINE_MUTEX(alloc_tag_trace_mutex);
 +
  struct alloc_tag_kernel_section kernel_tags = { NULL, 0 };
  unsigned long alloc_tag_ref_mask;
  int alloc_tag_ref_offs;
-@@ -484,6 +490,28 @@ static const struct proc_ops allocinfo_p
- #endif
- };
+@@ -296,7 +305,7 @@ static bool matches_filter(struct codeta
+ 		return false;
  
-+void __alloc_tag_trace_hit(struct alloc_tag *tag)
-+{
-+	if (unlikely(!tag))
-+		return;
-+	trace_alloc_tag_hit(tag);
-+}
-+EXPORT_SYMBOL(__alloc_tag_trace_hit);
-+
-+void alloc_tag_trace_mem_alloc(const void *ptr, struct alloc_tag *tag,
-+			       size_t bytes)
-+{
-+	trace_alloc_tag_mem_alloced(ptr, tag, bytes);
-+}
-+EXPORT_SYMBOL(alloc_tag_trace_mem_alloc);
-+
-+void alloc_tag_trace_mem_free(const void *ptr, struct alloc_tag *tag,
-+			      size_t bytes)
-+{
-+	trace_alloc_tag_mem_freed(ptr, tag, bytes);
-+}
-+EXPORT_SYMBOL(alloc_tag_trace_mem_free);
-+
- size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep)
- {
- 	struct codetag_iterator iter;
---- a/mm/page_alloc.c~alloc_tag-add-trace-events-for-tracing-allocations
-+++ a/mm/page_alloc.c
-@@ -1252,7 +1252,7 @@ void __pgalloc_tag_add(struct page *page
- 	union codetag_ref ref;
- 
- 	if (likely(get_page_tag_ref(page, &ref, &handle))) {
--		alloc_tag_add(&ref, task->alloc_tag, PAGE_SIZE * nr);
-+		alloc_tag_add(&ref, task->alloc_tag, PAGE_SIZE * nr, page);
- 		update_page_tag_ref(handle, &ref);
- 		put_page_tag_ref(handle);
- 	} else {
-@@ -1281,7 +1281,7 @@ void __pgalloc_tag_sub(struct page *page
- 	union codetag_ref ref;
- 
- 	if (get_page_tag_ref(page, &ref, &handle)) {
--		alloc_tag_sub(&ref, PAGE_SIZE * nr);
-+		alloc_tag_sub(&ref, PAGE_SIZE * nr, page);
- 		update_page_tag_ref(handle, &ref);
- 		put_page_tag_ref(handle);
+ 	if (filter->mask & ALLOCINFO_FILTER_MASK_INACCURATE) {
+-		inaccurate = !!(ct->flags & CODETAG_FLAG_INACCURATE);
++		inaccurate = alloc_tag_is_inaccurate(ct_to_alloc_tag(ct));
+ 		if (inaccurate != !!(filter->inaccurate))
+ 			return false;
  	}
---- a/mm/percpu.c~alloc_tag-add-trace-events-for-tracing-allocations
-+++ a/mm/percpu.c
-@@ -1664,17 +1664,20 @@ static void pcpu_alloc_tag_alloc_hook(st
- 				      size_t full_size)
- {
- 	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts)) {
--		alloc_tag_add(&chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag,
--			      current->alloc_tag, full_size);
-+		union codetag_ref *ref = &chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag;
-+
-+		alloc_tag_add(ref, current->alloc_tag, full_size, ref);
- 	}
+@@ -318,6 +327,23 @@ static bool matches_filter(struct codeta
  }
  
- static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off,
- 				     size_t full_size)
- {
--	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts))
--		alloc_tag_sub(&chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag,
--			      full_size);
-+	if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts)) {
-+		union codetag_ref *ref = &chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].tag;
+ /*
++ * Checks that a user supplied filter only uses known fields and that its size
++ * range, if any, is not inverted.
++ */
++static bool allocinfo_filter_valid(const struct allocinfo_filter *filter)
++{
++	if (filter->mask & ~ALLOCINFO_FILTER_MASKS)
++		return false;
 +
-+		alloc_tag_sub(ref, full_size, ref);
++	if ((filter->mask & ALLOCINFO_FILTER_MASK_MIN_SIZE) &&
++	    (filter->mask & ALLOCINFO_FILTER_MASK_MAX_SIZE) &&
++	    filter->min_size > filter->max_size)
++		return false;
++
++	return true;
++}
++
++/*
+  * Seeks the ioctl iterator to the specified 0-indexed tag position, reads its
+  * profiling data and returns it to userspace.
+  */
+@@ -333,12 +359,7 @@ static int allocinfo_ioctl_get_at(struct
+ 	if (copy_from_user(&params, arg, sizeof(params)))
+ 		return -EFAULT;
+ 
+-	if (params.filter.mask & ~ALLOCINFO_FILTER_MASKS)
+-		return -EINVAL;
+-
+-	if ((params.filter.mask & ALLOCINFO_FILTER_MASK_MIN_SIZE) &&
+-	    (params.filter.mask & ALLOCINFO_FILTER_MASK_MAX_SIZE) &&
+-	    params.filter.min_size > params.filter.max_size)
++	if (!allocinfo_filter_valid(&params.filter))
+ 		return -EINVAL;
+ 
+ 	priv = m->private;
+@@ -443,6 +464,74 @@ static int allocinfo_ioctl_get_next(stru
+ 	return ret;
+ }
+ 
++static void alloc_tag_trace_toggle(struct alloc_tag *tag, bool enable)
++{
++	if (enable) {
++		if (alloc_tag_is_traced(tag))
++			return;
++
++		alloc_tag_set_traced(tag);
++		if (atomic_fetch_inc(&alloc_tag_trace_cnt) == 0)
++			static_branch_enable(&alloc_tag_trace_key);
++	} else {
++		if (!alloc_tag_is_traced(tag))
++			return;
++
++		alloc_tag_clear_traced(tag);
++		if (atomic_dec_and_test(&alloc_tag_trace_cnt))
++			static_branch_disable(&alloc_tag_trace_key);
 +	}
++}
++
++/*
++ * Toggles tracing on every allocation tag that matches the user supplied
++ * filter. An empty filter mask selects all tags, same as for
++ * ALLOCINFO_IOC_GET_AT. Tags already in the requested state are not an error.
++ * Requires CAP_SYS_ADMIN.
++ */
++static int allocinfo_ioctl_toggle_trace(struct seq_file *m, void __user *arg)
++{
++	struct allocinfo_toggle_traces params;
++	struct codetag_iterator iter;
++	struct codetag *ct;
++	struct alloc_tag_counters counters;
++	bool fetched_counters;
++	int ret = 0;
++	int matches = 0;
++
++	if (!capable(CAP_SYS_ADMIN))
++		return -EPERM;
++
++	if (copy_from_user(&params, arg, sizeof(params)))
++		return -EFAULT;
++
++	if (!allocinfo_filter_valid(&params.filter))
++		return -EINVAL;
++
++	codetag_lock_module_list(alloc_tag_cttype);
++
++	iter = codetag_get_ct_iter(alloc_tag_cttype);
++
++	mutex_lock(&alloc_tag_trace_mutex);
++	/* Toggle tracing on all codetags that match */
++	while ((ct = codetag_next_ct(&iter))) {
++		fetched_counters = false;
++		if (matches_filter(ct, &params.filter, &counters, &fetched_counters)) {
++			matches++;
++			alloc_tag_trace_toggle(ct_to_alloc_tag(ct), !!params.enable);
++		}
++	}
++	mutex_unlock(&alloc_tag_trace_mutex);
++
++	if (matches == 0)
++		/* Nothing matched the filter */
++		ret = -ENOENT;
++
++	codetag_unlock_module_list(alloc_tag_cttype);
++
++	return ret;
++}
++
+ /*
+  * Entry point ioctl function for /proc/allocinfo routing requests to fetch the
+  * layout content ID, seek to a specific tag, or read sequential tags.
+@@ -463,6 +552,9 @@ static long allocinfo_ioctl(struct file
+ 	case ALLOCINFO_IOC_GET_NEXT:
+ 		ret = allocinfo_ioctl_get_next(file->private_data, arg);
+ 		break;
++	case ALLOCINFO_IOC_TOGGLE_TRACE:
++		ret = allocinfo_ioctl_toggle_trace(file->private_data, arg);
++		break;
+ 	default:
+ 		ret = -ENOIOCTLCMD;
+ 		break;
+@@ -492,8 +584,6 @@ static const struct proc_ops allocinfo_p
+ 
+ void __alloc_tag_trace_hit(struct alloc_tag *tag)
+ {
+-	if (unlikely(!tag))
+-		return;
+ 	trace_alloc_tag_hit(tag);
  }
- #else
- static void pcpu_alloc_tag_alloc_hook(struct pcpu_chunk *chunk, int off,
---- a/mm/slub.c~alloc_tag-add-trace-events-for-tracing-allocations
-+++ a/mm/slub.c
-@@ -2436,7 +2436,7 @@ __alloc_tagging_slab_alloc_hook(struct k
- 		obj_ext = slab_obj_ext(s, slab, obj_exts, object);
- 		ref = slab_obj_ext_codetag_ref(slab, obj_ext);
- 
--		alloc_tag_add(ref, current->alloc_tag, s->size);
-+		alloc_tag_add(ref, current->alloc_tag, s->size, ref);
- 
- 		put_slab_obj_exts(obj_exts);
- 	} else {
-@@ -2476,9 +2476,11 @@ __alloc_tagging_slab_free_hook(struct km
- 	get_slab_obj_exts(obj_exts);
- 	for (int i = 0; i < objects; i++) {
- 		struct slabobj_ext *ext;
-+		union codetag_ref *ref;
- 
- 		ext = slab_obj_ext(s, slab, obj_exts, p[i]);
--		alloc_tag_sub(slab_obj_ext_codetag_ref(slab, ext), s->size);
-+		ref = slab_obj_ext_codetag_ref(slab, ext);
-+		alloc_tag_sub(ref, s->size, ref);
- 	}
- 	put_slab_obj_exts(obj_exts);
+ EXPORT_SYMBOL(__alloc_tag_trace_hit);
+@@ -1031,6 +1121,24 @@ static int load_module(struct module *mo
+ 	return 0;
  }
+ 
++static void unload_module(struct module *mod, struct codetag *start, struct codetag *stop)
++{
++	struct alloc_tag *start_tag = ct_to_alloc_tag(start);
++	struct alloc_tag *stop_tag = ct_to_alloc_tag(stop);
++	struct alloc_tag *tag;
++
++	/*
++	 * Turn tracing off for the tags of the module being unloaded. Without
++	 * this, `alloc_tag_trace_cnt` would never reach zero and tracing would
++	 * stay enabled forever.
++	 *
++	 * `alloc_tag_trace_mutex` is not needed here as this code path is
++	 * protected by a `down_write(&cttype->mod_lock)`.
++	 */
++	for (tag = start_tag; tag < stop_tag; tag++)
++		alloc_tag_trace_toggle(tag, false);
++}
++
+ static void replace_module(struct module *mod, struct module *new_mod)
+ {
+ 	MA_STATE(mas, &mod_area_mt, 0, module_tags.size);
+@@ -1357,6 +1465,7 @@ static int __init alloc_tag_init(void)
+ 		.alloc_section_mem	= reserve_module_tags,
+ 		.free_section_mem	= release_module_tags,
+ 		.module_load		= load_module,
++		.module_unload		= unload_module,
+ 		.module_replaced	= replace_module,
+ #endif
+ 	};
 _
 
 Patches currently in -mm which might be from abhishekbapat@google.com are
