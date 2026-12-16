@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381640;
-	b=VJtaRVSB2IsJf6I6pT2iZnf1YMPBSiLFTxyaNmYUGfDoNybMeaDZE6i/H0wbLJ02H9iv
-	 NnpVUzI5ZKTwl8yn28Z+LXFbK7mDoB9Hwe9VC3m4UITKtBXAIZhXQBHFYTM/NahpT5/W6
-	 GV+UuTKno64dC8XFuCJTBtiRKMUYfgw8fp6+B3pFycPbRB+fpTW1INdsJ+qjo531ItjC0
-	 76B0TvY9XMV5shURavpgJCAz3rCAsRpjn2Wl9ntKAe7gTpxro30LwaHuo3p7vmpCBscof
-	 q/YV/xABZM6QDwWFFhUqYy2IrbAT5Kywu5+Lc3JqqZSmtDyhd4uD6Q6eOIOzHUmlQTA==
+	t=1797381643;
+	b=16O2JQF63m6KfKMeGNfAFVXIALDC6/yU/ytwiYjvQRG95lRyTd3dPUCCF8u3vwHWkXSG
+	 S6/AWaqZ+d3H3Hp1CsyhwcDZBugp4RgF72V2Vg2d6GVyZxwAXUsiiPLShT7/ruOswuSJo
+	 VaNscUWr71BlyCz2huGrmn/sTq9Crh+SUfKRsqxYWpOqLA15oaYJV5AciFyDDGxzKdaDg
+	 giF32j+xwFSt9sBtIuNQ8luVAUxV8MywutPe+fitBY2/51wJZ+F0U2QZCZvD7AflcPAnU
+	 2XyekfTtbDFN0V4S7jWc47VW3M/yRXLEm2EgCKrk/zRY8+1xL+J+aaiWu3IR/Zje9uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381643;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=BqKUxPQsP/71YIGruT7aBWFpyPM2+ZuNSYsthGmrYZE=;
-	b=v/JxCNc2h0qEFUHAq6W/n9uTcAUHZjrCE6jw35fi0s/2NvPq72T6u64oapG9kFtfuOg6
-	 zsZHIuBNlTDpaKE1ZXLab8FT6Ms890i831Kqf5l3tmgPmAtdKBMyKyjshz1c4hO6Bir+3
-	 YXC5cxeWDLjIMpessERfWFLL3UtdIRds8sHeewNI2jFqqbHlYYtVrsb4SH8GxVR8ccUGR
-	 Zxvuq8L7mR84Huqk/0K74UpCxq+TlhjsPn7v7Np+2nak7i3Sgg46OI5mpRK87ZLqXuzeq
-	 VZ6va0RWT4OeeP5FYDKZYICzOOS3OySSKsuLiF8J31nAqliR5t9oo2SpHYq02BWPt6Q==
+	bh=Ye0begaoav2oscFGV5lAO31VUyMXURYbd395JqHoGsI=;
+	b=PNGXtj7L3NqeBXYwmVm1so4pzWYKkXKIZAGvNiLlVY5K6XvYYo5MoGX4d0M/YtKfL2nz
+	 hJxi6mMkxBrisTWfAZF4HoPVEb/AXNN6zae7QPKyiWKEr160uUM5E3wqoTsQxD5E0JEQ8
+	 w7kl3u5s4ezg8r4FrTqjqIY0UfbiA57KMdQHvDjoyz/F07jyg+kEGtiyXPRqLxb+Y0DGN
+	 BycnnQovM3xkxUgmceBQtR/wkN4LplUMg3VBPHrPMmi+QPxWWCSlkttRK31MxEB8kThib
+	 YILAhQ8mzlYLmcEfsiajRpp2YdCdRXoKoRLMGLevsR4TkeGZSVBSY/VdBdfdn1Om4rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0CAppesO;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=15zU5crN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C96606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F28606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0CAppesO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61A8D1F01562;
-	Wed, 16 Dec 2026 00:40:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=15zU5crN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F8A21F00936;
+	Wed, 16 Dec 2026 00:40:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381640;
-	bh=BqKUxPQsP/71YIGruT7aBWFpyPM2+ZuNSYsthGmrYZE=;
+	d=linux-foundation.org; s=korg; t=1797381643;
+	bh=Ye0begaoav2oscFGV5lAO31VUyMXURYbd395JqHoGsI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=0CAppesOx48WNwrHsX6Ew5cYN6ExOwyAb53153vA9oe2rDmDfexTWJaHD/RdtFItK
-	 IO7Y/EGVbdcBxUocyFFh5NeZutdLpYMikA064Z/HaICA35rJukAflJnpj8lv1odoZM
-	 8e+wr6kdo01VEfPa+PQ3vnctqda9Zr2DDzUqDzqQ=
-Date: Tue, 15 Dec 2026 16:40:40 -0800
+	b=15zU5crNMlrVAkldP26kCdYj1Mkw+5Xc0SpaMNjSOL0fCbFHI7WfgvuugmjUxugzr
+	 lfEYl0D7VTKOI+HG5Jus1xA2FS3dEhGiCVy9+CaPWxyNRqhmyJif7lzXE/WlbptBBh
+	 VtriZrOYDApvap4Po1K7+AUcm4hVvBqrVpwW3Gs8=
+Date: Tue, 15 Dec 2026 16:40:43 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuanchu@google.com,
 	youngjun.park@lge.com,yosry@kernel.org,ying.huang@linux.alibaba.com,
 	xu.xin@linux.dev,weixugc@google.com,vbabka@kernel.org,usama.arif@linux.dev,
@@ -55,10 +55,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuanchu@google.com,
 	axelrasmussen@google.com,apopple@nvidia.com,ljs@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-5-01225afefe67@kernel.org>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-5-01225afefe67@kernel.org>
-Subject: [merged mm-stable] maintainers-remove-inactive-mglru-reviewers.patch removed from -mm tree
-Message-Id: <20261216004040.61A8D1F01562@smtp.kernel.org>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-6-01225afefe67@kernel.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-6-01225afefe67@kernel.org>
+Subject: [merged mm-stable] maintainers-remove-inactive-swap-reviewer.patch removed from -mm tree
+Message-Id: <20261216004043.6F8A21F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -70,31 +70,31 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: MAINTAINERS: remove inactive MGLRU reviewers
+     Subject: MAINTAINERS: remove inactive swap reviewer
 has been removed from the -mm tree.  Its filename was
-     maintainers-remove-inactive-mglru-reviewers.patch
+     maintainers-remove-inactive-swap-reviewer.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: MAINTAINERS: remove inactive MGLRU reviewers
-Date: Mon, 14 Dec 2026 10:13:13 +0000
+Subject: MAINTAINERS: remove inactive swap reviewer
+Date: Mon, 14 Dec 2026 10:13:14 +0000
 
-Over the past 12 months 651 series touched the MGLRU entry, drawing 2,756
+Over the past 12 months 354 series touched the swap entry, drawing 1,568
 replies.
 
-Wei Xu - no replies.
-Yuanchu Xie - 6 replies.
+Kemeng Shi - no replies.
 
-Remove both as reviewers.
+Remove them as a reviewer.
 
-Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-5-01225afefe67@kernel.org
+Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-6-01225afefe67@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Baoquan He <baoquan.he@linux.dev>
 Acked-by: Barry Song <baohua@kernel.org>
+Acked-by: Chris Li <chrisl@kernel.org>
+Acked-by: Baoquan He <baoquan.he@linux.dev>
 Cc: Miaohe Lin <linmiaohe@huawei.com>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
 Cc: Mike Rapoport <rppt@kernel.org>
@@ -127,7 +127,6 @@ Cc: Harry Yoo <harry@kernel.org>
 Cc: Hao Li <hao.li@linux.dev>
 Cc: Christoph Lameter <cl@gentwo.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Christopher Li <chrisl@kernel.org>
 Cc: Nhat Pham <nphamcs@gmail.com>
 Cc: Youngjun Park <youngjun.park@lge.com>
 Cc: Liam R. Howlett <liam@infradead.org>
@@ -148,20 +147,19 @@ Cc: Jann Horn <jannh@google.com>
 Cc: Rik van Riel <riel@surriel.com>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
 
- MAINTAINERS |    2 --
- 1 file changed, 2 deletions(-)
+ MAINTAINERS |    1 -
+ 1 file changed, 1 deletion(-)
 
---- a/MAINTAINERS~maintainers-remove-inactive-mglru-reviewers
+--- a/MAINTAINERS~maintainers-remove-inactive-swap-reviewer
 +++ a/MAINTAINERS
-@@ -17635,8 +17635,6 @@ R:	Barry Song <baohua@kernel.org>
- R:	Qi Zheng <qi.zheng@linux.dev>
- R:	Shakeel Butt <shakeel.butt@linux.dev>
- R:	Axel Rasmussen <axelrasmussen@google.com>
--R:	Yuanchu Xie <yuanchu@google.com>
--R:	Wei Xu <weixugc@google.com>
+@@ -17889,7 +17889,6 @@ MEMORY MANAGEMENT - SWAP
+ M:	Andrew Morton <akpm@linux-foundation.org>
+ M:	Chris Li <chrisl@kernel.org>
+ M:	Kairui Song <kasong@tencent.com>
+-R:	Kemeng Shi <shikemeng@huaweicloud.com>
+ R:	Nhat Pham <nphamcs@gmail.com>
  R:	Baoquan He <baoquan.he@linux.dev>
- R:	Baolin Wang <baolin.wang@linux.alibaba.com>
- L:	linux-mm@kvack.org
+ R:	Barry Song <baohua@kernel.org>
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
