@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381529;
-	b=y2lr644ggNDDDHTBE+H0E8hhTZaQYS+YQ7QBHYtgxkat4V9X+KDAXkjztQu9iusepky1
-	 nqz/kEEqjpO9RRSnQr0zOm2qAS7RGktudOjmXxOBx4ZADpZPo9Vf0M8tqpne8PSQRmXHh
-	 n4ZSRICCPCSw/qqUkNP6lrG2XfUAP7/RccEySbWCshmCcCHOhrFOnmS9T7PP7i/L+Xb11
-	 +//HGRYxwmGo09sDTQu0/w3QM5hAB3UYnHllf9/UOsNhodA3cJaemcSn1zGiacq5EqCaC
-	 OOy+5IVqtzFAlve24DGjnUtnAJl6rE/dDws4tUDTzVyVWn94pYfX9SFKwzgKIUJMmKw==
+	t=1797381531;
+	b=5Ejt0Gxs00PkHX3cQ+2ycY0ia2cP5SSgvt/mtcswf1HgaKQ/CHC8t3ySGHQ3MwMqmxZZ
+	 g7uVUPRz6BwWePGIzpDjjMacUj+P1K5t+dLM+9jjiq4nnyF9dTj+VEOEGoFl1GQp8albA
+	 98z+xHP445g+i3Xyc6mrr3c6VjeW3Pb65BohSC5lg+7jv7PFNgI6/gyW+VrhlwjvRGW7u
+	 PedZBaG9y3LZVAWQ0reURFloekoVLcCX83Ia2+kY6ap6o5SVgdepLaO7KkBQV5dJ2j8MG
+	 t7zGji/O28Z7J3AalkJj5qLTrj2aT6QzzES1TBpfK9QJqsPobupVofpChevztIeP0ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381531;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=4YioFMLG1IAtqRjrr9Ozr0wyLETLVm1FDFrIhLA8v9Q=;
-	b=EUBWKg6TN/lSFDIg7keY1HwC7vj83eMHqIAxBcDpH/jtxZx46cs7VRMmHpGE2xRENKZu
-	 qzzL6I+NixAt8skHU/JApMBPVgfRyt/YuJqFKKzaxeJw0DOykoMgi7v4+eXKlBwy4AGZ+
-	 nTWOXochUWAA0QR/NBKdZmi7P6LfeaPp7bLHyqytPjLLlLpfvP/79pVEyR9R0qWTc9lw5
-	 uhifKqhx/k0YZKCm7Iuw8fpsa0ozjt4d4sc/vnNJxsKGyJYhh4ylOSivM7IOfgJHhC/s7
-	 MxPC/RjgMztyshhm2gq50qo9G9YX+x9IUFGBBXdlYmPfIg+3tRFEk7ee2SqUq2BbDuw==
+	bh=8fjd+rVzaMEDqqiCEceLGSvTGCypM6TMJ9HuQyWC3Sw=;
+	b=AL9+Jts2SNk9ujOWUSwodbU2fQko3gc92XCBNlQNPxxa3KSVGcsY571jaHk2ABngZfpj
+	 ETrEKRWIVrQPkUVTkHkl9AO1Kf4nXsXPCTU4yap0zddA4TE8Bdop2wibrJ7gLO4QhJvTi
+	 COWC3IdafXDXcqRNkWAyTlwo8Zu5XUgq+j0HnLN36a9XW28C1kqWBmSxghG8RnKQ2eXXp
+	 1vWhtdKUbgjoI26DobWXxSUoRHg8Ys3h4ckZ7Tgr6vlFrLVbYvNtTGkxAbGB2tnniomdm
+	 ue59ANKZgN3IG5ODC87XZGAQsOro04ewQ6jtaUK8stp8a6Bio6jNcJ5kvQajZv99qZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W4eqLZ3F;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gjQ02UHo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 384E6606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:38:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F669606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=W4eqLZ3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E7B1F00936;
-	Wed, 16 Dec 2026 00:38:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gjQ02UHo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9871F00936;
+	Wed, 16 Dec 2026 00:38:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381529;
-	bh=4YioFMLG1IAtqRjrr9Ozr0wyLETLVm1FDFrIhLA8v9Q=;
+	d=linux-foundation.org; s=korg; t=1797381530;
+	bh=8fjd+rVzaMEDqqiCEceLGSvTGCypM6TMJ9HuQyWC3Sw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=W4eqLZ3FmuMven4S7HnyU/N2/KWs4MWFMoEVTXWvJ3S+Gc+OwDPsFy3kmuoOJsOBX
-	 UaS8wb1P73UWduVLNTQnZT58NXrWf8LrrE9tX5e/qZYwSVtjvFLIRJdu+TTbpAxxgG
-	 yZS/EQu3DpMl1NMaOj3RR7wacjzo57chBidPxzQQ=
-Date: Tue, 15 Dec 2026 16:38:48 -0800
+	b=gjQ02UHovsFJfkdS/gm1oZ0SFibOrT1ofP2GzpK3OUKXIyJVqcHzUv91O3lrT4vXo
+	 bKL1M9+SHgOfR+vGqW/BB1Y8ugOlKsIhHmUbPgKqG/UR9DQCAL0X1FnK/gVn4VSRxt
+	 EFhJzmI3blMns3pdSOrNr6io8T/e83zhWQaFbcOg=
+Date: Tue, 15 Dec 2026 16:38:50 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,zhaozhengzhuo@uniontech.com,
 	yuzhao@google.com,yuanchu@google.com,youngjun.park@lge.com,
 	ying.huang@linux.alibaba.com,willy@infradead.org,weixugc@google.com,
@@ -52,12 +52,12 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,zhaozhengzhuo@uniontech.com,
 	hannes@cmpxchg.org,gourry@gourry.net,ehab.ababneh@intel.com,dev.jain@arm.com,
 	david@kernel.org,chrisl@kernel.org,baoquan.he@linux.dev,
 	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
-	kasong@tencent.com,akpm@linux-foundation.org
+	akpm@linux-foundation.org,kasong@tencent.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209-mglru-fg-v9-15-9a20fce0c70d@tencent.com>
-References: <20261209-mglru-fg-v9-15-9a20fce0c70d@tencent.com>
-Subject: [merged mm-stable] mm-factor-out-folio_mark_accessed_vma.patch removed from -mm tree
-Message-Id: <20261216003848.E8E7B1F00936@smtp.kernel.org>
+In-Reply-To: <20261209-mglru-fg-v9-16-9a20fce0c70d@tencent.com>
+References: <20261209-mglru-fg-v9-16-9a20fce0c70d@tencent.com>
+Subject: [merged mm-stable] mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split.patch removed from -mm tree
+Message-Id: <20261216003850.9A9871F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -69,33 +69,42 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: factor out folio_mark_accessed_vma()
+     Subject: mm/huge_memory: mark folio as accessed more accurately on split
 has been removed from the -mm tree.  Its filename was
-     mm-factor-out-folio_mark_accessed_vma.patch
+     mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Kairui Song <kasong@tencent.com>
-Subject: mm: factor out folio_mark_accessed_vma()
-Date: Wed, 09 Dec 2026 04:24:45 +0800
+Subject: mm/huge_memory: mark folio as accessed more accurately on split
+Date: Wed, 09 Dec 2026 04:24:46 +0800
 
-The zap paths translate a young page table entry into folio hotness with
-folio_mark_accessed(), but only for a VMA with recency: vma_has_recency()
-is false for VM_SEQ_READ, VM_RAND_READ and FMODE_NOREUSE areas, where an
-access carries no recency info by definition. [1]
+The behavior of updating the folio's access info isn't consistent for
+huge mapping splitting or ordinary unmapping. The page table's young
+flag has to be translated into folio's access info.
 
-Factor that rule out into folio_mark_accessed_vma(), so it lives in one
-place instead of in every page table walk that feeds the LRU, and convert
-the two zap paths. The huge mapping split paths will follow.
+Right now it only checks and sets the folio's referenced flag, which isn't
+enough since folio flag updates on access have their own rules. Ordinary
+unmapping (zapping) calls folio_mark_accessed(), but only for a VMA with
+recency: vma_has_recency() is false for VM_SEQ_READ, VM_RAND_READ and
+FMODE_NOREUSE areas, where an access carries no recency info by
+definition, so a split must not promote such a folio either.
 
-No functional change.
+So use folio_mark_accessed_vma() here too, like the zapping paths. Keep
+accounting the young PTE as a cache access, sticking to the current
+behavior.
 
-Link: https://patch.msgid.link/20261209-mglru-fg-v9-15-9a20fce0c70d@tencent.com
-Link: https://lore.kernel.org/linux-mm/awXABa3dYhEN0YEt@KASONG-MC4/ [1]
+Link: https://patch.msgid.link/20261209-mglru-fg-v9-16-9a20fce0c70d@tencent.com
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+Tested-by: Tianyi Chen <hi@tychen.cc>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Qi Zheng <qi.zheng@linux.dev>
@@ -118,7 +127,6 @@ Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Nhat Pham <nphamcs@gmail.com>
 Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Zi Yan <ziy@nvidia.com>
 Cc: Gregory Price <gourry@gourry.net>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
@@ -135,69 +143,39 @@ Cc: Tal Zussman <tz2294@columbia.edu>
 Cc: Kairui Song <ryncsn@gmail.com>
 Cc: Xiang Liu <liuxiang.277@bytedance.com>
 Cc: Ehab Ababneh <ehab.ababneh@intel.com>
-Cc: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-Cc: wang lian <lianux.mm@gmail.com>
 Cc: Joanne Koong <joannelkoong@gmail.com>
-Cc: Kunwu Chan <kunwu.chan@gmail.com>
 Cc: Hui Zhu <hui.zhu@linux.dev>
 Cc: Maxim Muzafarov <maxmuzaf@gmail.com>
-Cc: Tianyi Chen <hi@tychen.cc>
 Cc: Aveline Noir <jm5905938@gmail.com>
 Cc: Ridong Chen <ridong.chen@linux.dev>
 
- include/linux/mm_inline.h |   12 ++++++++++++
- mm/huge_memory.c          |    5 ++---
- mm/memory.c               |    4 ++--
- 3 files changed, 16 insertions(+), 5 deletions(-)
+ mm/huge_memory.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/include/linux/mm_inline.h~mm-factor-out-folio_mark_accessed_vma
-+++ a/include/linux/mm_inline.h
-@@ -792,6 +792,18 @@ static inline bool vma_has_recency(const
- 
- 	return true;
- }
-+
-+/*
-+ * Mark a folio accessed if the VMA has recency: accesses to a VM_SEQ_READ,
-+ * VM_RAND_READ or FMODE_NOREUSE mapping do not predict reuse, so bumping
-+ * the folio's LRU refs for them may even hurt the performance.
-+ */
-+static inline void folio_mark_accessed_vma(struct folio *folio,
-+					   const struct vm_area_struct *vma)
-+{
-+	if (likely(vma_has_recency(vma)))
-+		folio_mark_accessed(folio);
-+}
- #endif
- 
- /**
---- a/mm/huge_memory.c~mm-factor-out-folio_mark_accessed_vma
+--- a/mm/huge_memory.c~mm-huge_memory-mark-folio-as-accessed-more-accurately-on-split
 +++ a/mm/huge_memory.c
-@@ -2527,9 +2527,8 @@ static void zap_huge_pmd_folio(struct mm
- 			    mapping_can_writeback(vma->vm_file->f_mapping))
- 				delay_rmap = tlb_can_delay_rmap();
- 		}
--		if (is_present && pmd_young(pmdval) &&
--		    likely(vma_has_recency(vma)))
--			folio_mark_accessed(folio);
-+		if (is_present && pmd_young(pmdval))
-+			folio_mark_accessed_vma(folio, vma);
- 	}
+@@ -3110,8 +3110,8 @@ static void __split_huge_pud_locked(stru
  
- 	if (!is_present && !is_device_private)
---- a/mm/memory.c~mm-factor-out-folio_mark_accessed_vma
-+++ a/mm/memory.c
-@@ -1762,8 +1762,8 @@ static __always_inline void zap_present_
- 				*force_flush = true;
- 			}
- 		}
--		if (pte_young(ptent) && likely(vma_has_recency(vma)))
--			folio_mark_accessed(folio);
-+		if (pte_young(ptent))
-+			folio_mark_accessed_vma(folio, vma);
- 		rss[mm_counter(folio)] -= nr;
- 	} else {
- 		/* We don't need up-to-date accessed/dirty bits. */
+ 	if (!folio_test_dirty(folio) && pud_dirty(old_pud))
+ 		folio_mark_dirty(folio);
+-	if (!folio_test_referenced(folio) && pud_young(old_pud))
+-		folio_set_referenced(folio);
++	if (pud_young(old_pud))
++		folio_mark_accessed_vma(folio, vma);
+ 	folio_remove_rmap_pud(folio, page, vma);
+ 	add_mm_counter(vma->vm_mm, mm_counter_file(folio),
+ 		-HPAGE_PUD_NR);
+@@ -3233,8 +3233,8 @@ static void __split_huge_pmd_locked(stru
+ 			folio = page_folio(page);
+ 			if (!folio_test_dirty(folio) && pmd_dirty(old_pmd))
+ 				folio_mark_dirty(folio);
+-			if (!folio_test_referenced(folio) && pmd_young(old_pmd))
+-				folio_set_referenced(folio);
++			if (pmd_young(old_pmd))
++				folio_mark_accessed_vma(folio, vma);
+ 			folio_remove_rmap_pmd(folio, page, vma);
+ 			add_mm_counter(mm, mm_counter_file(folio), -HPAGE_PMD_NR);
+ 			folio_put(folio);
 _
 
 Patches currently in -mm which might be from kasong@tencent.com are
