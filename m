@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381310;
-	b=clrv5bcqYsL3jcRCXgWlLsYpy5aHDLE8dRNpMNIOgtKbgkVoCHL1+8OQZVZVtHcYZQgd
-	 0fMveAabvRyaiu0H7qT3NHYdFOTbp7wvDff89DD/AuxdS2yZjuu8F4FwLQNBaARX4/gpJ
-	 L9JZwDem/UzUwfbBF0SR0VxlA++55WVpjCt3MpOSctuhaljEXqdjf8+gbuQFHoBKOFhYb
-	 NMt3fWAKa5LF1hWqZ9HgSURl6hWZkmqGUccnlX6ykYEWP+JsN4mHeyUTmlLR++kXSMs9G
-	 HmiSgb8B9i0+WgQctSEyiPfBqZcx5aNAo/dpO0gnURBoWy6TERgyTjaTTBkUn2jbb1A==
+	t=1797381311;
+	b=n/a6mgWYWgWTNMnf+veFC7J4X9s02vhA0BMWbuJHwwssdlGV9UDXW8iW0UgVvCwy1laF
+	 4vJgBYXTCzSWJ49GStVp+89y5FqfGE2lrKYVIFYM4emV72pL8xV4U4oV85Dww68hrm6nL
+	 3sxCF05PTv+2IV5FsjLr+aJ/P6BFI3p2ZqeK+rT4KLZcGXdvnpU0hR9s9B8Hw7q/++lya
+	 6xef3cql3pKhiAMN8TWH46fFFKSITjvT11RtVj31HvvuaEKdXsKQu0IhBaT4k26Z+bg3u
+	 d0pRx46i9neUYIhfHF+ETXDBL59/vZgqPXm8d0WDhpUQ7rebbzrg+MNEkPZsnU5bQYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381311;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=C6L+Air4ybxk35xQuHhdxxWM4ooywD7qP+QWSMpdVdc=;
-	b=jTSpk/AbHJlbYnTc2eYOBGMYX0boV/zCca8QoULs6m33LGgSrymQbGChGUouzmFcDiSv
-	 ByLj8wt8jyCaKufNlDP/XPHoemvskyzSDPNfm80S3RlUvqWy1B6smgoKB4W80cbFWqukI
-	 +i2WawJTQWiKMeNV3Pjt5vr0dKt9e8Otik4paNo3F0VxEqhXn0+KvtIHHa4sDpbHhRKyS
-	 dBgsw/lXqxT6HGSxPDACVfNY4JvneVvW2zD03mET0OT3VgUMjcHXgo2nh5pz8eEozWrAg
-	 MdxPx2ZpevgAkGuk9/CKh4CPvIlZ6VXcSCLCFuf2r6mqvURhzj2Wezk12uR9pp+lJIA==
+	bh=yI9u8vbgzaZJ2ctwIXzabQyuM85Ws3kpdbz5lH/PTUE=;
+	b=y/udNpWqllcb4ovw2je2T5Fg9NnV9GtKXF0+fl3NtHa449qPfoOqD/o9FKfwsvzo1FtD
+	 V0jbFtekZTULIENSMXqJ8VQUZiuGi29M7nun9jY+v/Wuhc0k2OlFFEy/TYoxQpvTCtOc2
+	 WNzzmU/7xkw+/E5nJYKj6BUzVDGGigQKeAox7xuYGeXXX+IjpO/FL3GSFwOiyA7d3U2lA
+	 f1VukJqPaI9/IZjpY/nd9KP6Ce/k+f6W3NTeUr+f5Tx2sINnoliJZHXXride/DKLrJX36
+	 PG7EI3kbmNNcN1EvaBYibDksz5v/fdR7Hf5KLBoBAUAtm1ZtoaxMGm29ro/u8WhdPXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UCFLwXzT;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=icwkCxFw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3C2606A32E
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:35:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D838C606A324;
+	Wed, 16 Dec 2026 00:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UCFLwXzT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE921F00936;
-	Wed, 16 Dec 2026 00:35:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=icwkCxFw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E56C1F00936;
+	Wed, 16 Dec 2026 00:35:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381310;
-	bh=C6L+Air4ybxk35xQuHhdxxWM4ooywD7qP+QWSMpdVdc=;
+	d=linux-foundation.org; s=korg; t=1797381311;
+	bh=yI9u8vbgzaZJ2ctwIXzabQyuM85Ws3kpdbz5lH/PTUE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=UCFLwXzTR/iBztRZ61f8FSW6WO4lAPDnn0IBq6WC5JsKUZosqbnikW8FvPBJhr8JA
-	 DWN7Orq5TfvcCjicmk3efotvU282nTyTlGyARMtQexYjvsaejTEsXg9+n+BvisOEys
-	 DwXCfxf9KEjYvEK/nS7xCkIiiLoFaNvlhyShCvok=
-Date: Tue, 15 Dec 2026 16:35:09 -0800
-To: mm-commits@vger.kernel.org,tongweilin@linux.alibaba.com,leitao@debian.org,
-	david@kernel.org,catalin.marinas@arm.com,akpm@linux-foundation.org
+	b=icwkCxFwvVC21GkL7oE9fdZmgoFwVohXTKEC/5YKoIonmQcIjZcIPZpZLs8JYKFmN
+	 wVN8xFHhXOfw78Py/xhaLVy9jpqSTRQ83++mOCga3LzxqZa1Ot1j24znf+twKFfFaI
+	 fmKUR3HDoGB1VcWKCc1ezAMVVqUHYVOrYxQqoHVU=
+Date: Tue, 15 Dec 2026 16:35:11 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
+	harry@kernel.org,hannes@cmpxchg.org,zhuhui@kylinos.cn,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203152515.2270778-4-catalin.marinas@arm.com>
-References: <20261203152515.2270778-4-catalin.marinas@arm.com>
-Subject: [merged mm-stable] mm-kmemleak-annotate-the-lockless-accesses-to-the-enable-flags.patch removed from -mm tree
-Message-Id: <20261216003510.4DE921F00936@smtp.kernel.org>
+In-Reply-To: <20261210083855.482119-1-hui.zhu@linux.dev>
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+Subject: [merged mm-stable] revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch removed from -mm tree
+Message-Id: <20261216003511.8E56C1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,241 +57,101 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: kmemleak: annotate the lockless accesses to the enable flags
+     Subject: Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
 has been removed from the -mm tree.  Its filename was
-     mm-kmemleak-annotate-the-lockless-accesses-to-the-enable-flags.patch
+     revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Catalin Marinas <catalin.marinas@arm.com>
-Subject: mm: kmemleak: annotate the lockless accesses to the enable flags
-Date: Thu, 03 Dec 2026 15:25:14 +0000
+From: Hui Zhu <zhuhui@kylinos.cn>
+Subject: Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
+Date: Thu, 10 Dec 2026 16:38:55 +0800
 
-kmemleak_enabled and kmemleak_free_enabled are read without a lock in
-the kmemleak callbacks while kmemleak_disable() and
-kmemleak_do_cleanup() clear them. Use READ_ONCE() and WRITE_ONCE() for
-these accesses. No functional change.
+This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
 
-Link: https://patch.msgid.link/20261203152515.2270778-4-catalin.marinas@arm.com
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Commit 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is
+not dying") assumed that the RCU read lock is only needed for the walk
+from a dying memcg up to a non-dying ancestor, and skipped the RCU read
+lock when the memcg is not dying.
+
+The commit overlooked that the RCU read lock is required to guarantee
+that non-hierarchical stats are reparented and do not get lost. As a
+result, it broke the ordering between stat updates and reparenting.
+
+The sequence of memcg offlining is as follows:
+
+  1. Set CSS_DYING
+  2. Wait for RCU grace period
+  3. Do reparenting via mem_cgroup_css_offline()
+
+Paired with rcu_read_lock()/rcu_read_unlock() in the stat update path,
+this guarantees that either:
+
+  1) the updater sees CSS_DYING flag and redirects it to the first
+     non-dying ancestor, or
+
+  2) the update is applied to a memcg that may be dying, but if the
+     memcg dies in the meantime, RCU guarantees that the update
+     completes before reparenting, so it is reparented correctly.
+
+Without RCU, reparenting can complete between the dying check and the
+stat update, and the update is then lost in the dying memcg because its
+stats have already been moved to the parent.
+
+Revert the commit to ensure non-hierarchical stats do not get lost.
+
+[harry@kernel.org: redo changelog]
+Link: https://patch.msgid.link/20261210083855.482119-1-hui.zhu@linux.dev
+Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Weilin Tong <tongweilin@linux.alibaba.com>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: David Hildenbrand <david@kernel.org>
+Reported-by: Muchun Song <muchun.song@linux.dev>
+Closes: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: <stable@vger.kernel.org>
 
- mm/kmemleak.c |   46 +++++++++++++++++++++++-----------------------
- 1 file changed, 23 insertions(+), 23 deletions(-)
+ mm/memcontrol.c |   14 --------------
+ 1 file changed, 14 deletions(-)
 
---- a/mm/kmemleak.c~mm-kmemleak-annotate-the-lockless-accesses-to-the-enable-flags
-+++ a/mm/kmemleak.c
-@@ -316,7 +316,7 @@ static void hex_dump_object(struct seq_f
- 	 * Frees are no longer tracked, so the object may have been freed or
- 	 * unmapped. The callers hold scan_mutex, under which the flag is cleared.
- 	 */
--	if (!kmemleak_free_enabled)
-+	if (!READ_ONCE(kmemleak_free_enabled))
- 		return;
- 
- 	if (object->flags & OBJECT_PERCPU)
-@@ -1122,7 +1122,7 @@ void __ref kmemleak_alloc(const void *pt
+--- a/mm/memcontrol.c~revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying
++++ a/mm/memcontrol.c
+@@ -915,17 +915,6 @@ static long memcg_state_val_in_pages(int
+ static inline struct mem_cgroup *
+ get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
  {
- 	pr_debug("%s(0x%px, %zu, %d)\n", __func__, ptr, size, min_count);
+-	/*
+-	 * Fast path: the caller holds a reference to @memcg, so reading
+-	 * its CSS_DYING flag without the RCU lock is safe.  The RCU lock
+-	 * is only needed to walk up to a non-dying ancestor, which
+-	 * happens only while a memcg is actually being offlined.
+-	 */
+-	if (!memcg_is_dying(memcg)) {
+-		*rcu_locked = false;
+-		return memcg;
+-	}
+-
+ 	rcu_read_lock();
+ 	*rcu_locked = true;
  
--	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
-+	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
- 		create_object((unsigned long)ptr, size, min_count, gfp);
+@@ -937,9 +926,6 @@ get_non_dying_memcg_start(struct mem_cgr
+ 
+ static inline void get_non_dying_memcg_end(bool rcu_locked)
+ {
+-	if (!rcu_locked)
+-		return;
+-
+ 	rcu_read_unlock();
  }
- EXPORT_SYMBOL_GPL(kmemleak_alloc);
-@@ -1141,7 +1141,7 @@ void __ref kmemleak_alloc_percpu(const v
- {
- 	pr_debug("%s(0x%px, %zu)\n", __func__, ptr, size);
  
--	if (kmemleak_enabled && ptr && !IS_ERR_PCPU(ptr))
-+	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR_PCPU(ptr))
- 		create_object_percpu((__force unsigned long)ptr, size, 1, gfp);
- }
- EXPORT_SYMBOL_GPL(kmemleak_alloc_percpu);
-@@ -1163,7 +1163,7 @@ void __ref kmemleak_vmalloc(const struct
- 	 * A min_count = 2 is needed because vm_struct contains a reference to
- 	 * the virtual address of the vmalloc'ed block.
- 	 */
--	if (kmemleak_enabled) {
-+	if (READ_ONCE(kmemleak_enabled)) {
- 		create_object((unsigned long)area->addr, size, 2, gfp);
- 		object_set_excess_ref((unsigned long)area,
- 				      (unsigned long)area->addr);
-@@ -1182,7 +1182,7 @@ void __ref kmemleak_free(const void *ptr
- {
- 	pr_debug("%s(0x%px)\n", __func__, ptr);
- 
--	if (kmemleak_free_enabled && ptr && !IS_ERR(ptr))
-+	if (READ_ONCE(kmemleak_free_enabled) && ptr && !IS_ERR(ptr))
- 		delete_object_full((unsigned long)ptr, 0);
- }
- EXPORT_SYMBOL_GPL(kmemleak_free);
-@@ -1200,7 +1200,7 @@ void __ref kmemleak_free_part(const void
- {
- 	pr_debug("%s(0x%px)\n", __func__, ptr);
- 
--	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
-+	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
- 		delete_object_part((unsigned long)ptr, size, 0);
- }
- EXPORT_SYMBOL_GPL(kmemleak_free_part);
-@@ -1216,7 +1216,7 @@ void __ref kmemleak_free_percpu(const vo
- {
- 	pr_debug("%s(0x%px)\n", __func__, ptr);
- 
--	if (kmemleak_free_enabled && ptr && !IS_ERR_PCPU(ptr))
-+	if (READ_ONCE(kmemleak_free_enabled) && ptr && !IS_ERR_PCPU(ptr))
- 		delete_object_full((__force unsigned long)ptr, OBJECT_PERCPU);
- }
- EXPORT_SYMBOL_GPL(kmemleak_free_percpu);
-@@ -1236,7 +1236,7 @@ void __ref kmemleak_update_trace(const v
- 
- 	pr_debug("%s(0x%px)\n", __func__, ptr);
- 
--	if (!kmemleak_enabled || IS_ERR_OR_NULL(ptr))
-+	if (!READ_ONCE(kmemleak_enabled) || IS_ERR_OR_NULL(ptr))
- 		return;
- 
- 	object = find_and_get_object((unsigned long)ptr, 1);
-@@ -1268,7 +1268,7 @@ void __ref kmemleak_not_leak(const void
- {
- 	pr_debug("%s(0x%px)\n", __func__, ptr);
- 
--	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
-+	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
- 		make_gray_object((unsigned long)ptr);
- }
- EXPORT_SYMBOL(kmemleak_not_leak);
-@@ -1285,7 +1285,7 @@ void __ref kmemleak_transient_leak(const
- {
- 	pr_debug("%s(0x%px)\n", __func__, ptr);
- 
--	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
-+	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
- 		reset_checksum((unsigned long)ptr);
- }
- EXPORT_SYMBOL(kmemleak_transient_leak);
-@@ -1299,7 +1299,7 @@ void __ref kmemleak_ignore_percpu(const
- {
- 	pr_debug("%s(0x%px)\n", __func__, ptr);
- 
--	if (kmemleak_enabled && ptr && !IS_ERR_PCPU(ptr))
-+	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR_PCPU(ptr))
- 		make_black_object((unsigned long)ptr, OBJECT_PERCPU);
- }
- EXPORT_SYMBOL_GPL(kmemleak_ignore_percpu);
-@@ -1317,7 +1317,7 @@ void __ref kmemleak_ignore(const void *p
- {
- 	pr_debug("%s(0x%px)\n", __func__, ptr);
- 
--	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
-+	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
- 		make_black_object((unsigned long)ptr, 0);
- }
- EXPORT_SYMBOL(kmemleak_ignore);
-@@ -1337,7 +1337,7 @@ void __ref kmemleak_scan_area(const void
- {
- 	pr_debug("%s(0x%px)\n", __func__, ptr);
- 
--	if (kmemleak_enabled && ptr && size && !IS_ERR(ptr))
-+	if (READ_ONCE(kmemleak_enabled) && ptr && size && !IS_ERR(ptr))
- 		add_scan_area((unsigned long)ptr, size, gfp);
- }
- EXPORT_SYMBOL(kmemleak_scan_area);
-@@ -1355,7 +1355,7 @@ void __ref kmemleak_no_scan(const void *
- {
- 	pr_debug("%s(0x%px)\n", __func__, ptr);
- 
--	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
-+	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
- 		object_no_scan((unsigned long)ptr);
- }
- EXPORT_SYMBOL(kmemleak_no_scan);
-@@ -1371,7 +1371,7 @@ void __ref kmemleak_alloc_phys(phys_addr
- {
- 	pr_debug("%s(0x%px, %zu)\n", __func__, &phys, size);
- 
--	if (kmemleak_enabled)
-+	if (READ_ONCE(kmemleak_enabled))
- 		/*
- 		 * Create object with OBJECT_PHYS flag and
- 		 * assume min_count 0.
-@@ -1391,7 +1391,7 @@ void __ref kmemleak_free_part_phys(phys_
- {
- 	pr_debug("%s(0x%px)\n", __func__, &phys);
- 
--	if (kmemleak_enabled)
-+	if (READ_ONCE(kmemleak_enabled))
- 		delete_object_part((unsigned long)phys, size, OBJECT_PHYS);
- }
- EXPORT_SYMBOL(kmemleak_free_part_phys);
-@@ -1405,7 +1405,7 @@ void __ref kmemleak_ignore_phys(phys_add
- {
- 	pr_debug("%s(0x%px)\n", __func__, &phys);
- 
--	if (kmemleak_enabled)
-+	if (READ_ONCE(kmemleak_enabled))
- 		make_black_object((unsigned long)phys, OBJECT_PHYS);
- }
- EXPORT_SYMBOL(kmemleak_ignore_phys);
-@@ -1534,7 +1534,7 @@ static void pointer_update_refs(struct k
-  */
- static int scan_should_stop(void)
- {
--	if (!kmemleak_enabled)
-+	if (!READ_ONCE(kmemleak_enabled))
- 		return 1;
- 
- 	/*
-@@ -2459,14 +2459,14 @@ static ssize_t kmemleak_write(struct fil
- 		return ret;
- 
- 	if (strncmp(buf, "clear", 5) == 0) {
--		if (kmemleak_enabled)
-+		if (READ_ONCE(kmemleak_enabled))
- 			kmemleak_clear();
- 		else
- 			__kmemleak_do_cleanup();
- 		goto out;
- 	}
- 
--	if (!kmemleak_enabled) {
-+	if (!READ_ONCE(kmemleak_enabled)) {
- 		ret = -EPERM;
- 		goto out;
- 	}
-@@ -2569,7 +2569,7 @@ static void kmemleak_do_cleanup(struct w
- 	 * the memory accesses below is guaranteed by the kthread_stop()
- 	 * function.
- 	 */
--	kmemleak_free_enabled = 0;
-+	WRITE_ONCE(kmemleak_free_enabled, 0);
- 	mutex_unlock(&scan_mutex);
- 
- 	if (!kmemleak_found_leaks)
-@@ -2591,13 +2591,13 @@ static void kmemleak_disable(void)
- 		return;
- 
- 	/* stop any memory operation tracing */
--	kmemleak_enabled = 0;
-+	WRITE_ONCE(kmemleak_enabled, 0);
- 
- 	/* check whether it is too early for a kernel thread */
- 	if (kmemleak_late_initialized)
- 		schedule_work(&cleanup_work);
- 	else
--		kmemleak_free_enabled = 0;
-+		WRITE_ONCE(kmemleak_free_enabled, 0);
- 
- 	pr_info("Kernel memory leak detector disabled\n");
- }
 _
 
-Patches currently in -mm which might be from catalin.marinas@arm.com are
+Patches currently in -mm which might be from zhuhui@kylinos.cn are
 
 
