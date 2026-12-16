@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381469;
-	b=43wivmjsBTnn4s3sAVSnMrN1U35EhnmHkN8PjZiVLHNknOdaECru+bdzXvyQIrhtPOny
-	 hlz8vLfi+whs1f61adF9OiiljZXYM78WNjnfnGhXmTLPYU2v3fvINPjWadPnXwvpt2BJb
-	 4vK+7bncKIaiUqx9jpl05bt/MMDIOVIGv14qpp5C6d4wGR3yIH6tbmkx8w28uKxFwpxLu
-	 AgYQ5oJ7GoIDIZ4rwcRaxy3Db04Qu4/5h+28+8ZPDY4ohEwtoIObLIZgAIXPO+yGjuNiW
-	 ulAscQY0dmoXFHmkPBsrlNBFKQ86sF+fo2Q6TITsTyC6YI1r/Y2L5EpP9+7x6OXFLjg==
+	t=1797381474;
+	b=2XSn0wWsbTu3TfG/UgWIXuQsEsfVWPAixPgL12nz7aHqBOCXt+Q17YSSkEFedprBfOp8
+	 fDz4eGxpUX6wAo2T9+qNF82gue0F1P1wr5iMf3QH2e7rMuXkrbQTjtA+zD75OP/IM80YR
+	 4WPDknmABvINc9SoenJX99DkObxQnZB0msRzKDOZCmJyjCq38z5/BoPHJtVncalVTcQPY
+	 dTJq5Cv0N8bVQN0mWB0AtpQDY2a8d3rnuunYnaAh3WJgOO82cjvEk7BZlGQZTINvp8I8K
+	 wcZKXQksESqfyiSjO89JoMCNedYUoBLbTVAlzwNVPGuTjMkSdLfFVDf0RMYn8a8fHcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381474;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=fOs+IOpCTITbq8g2NQKRy2t2tStM9pHe2ToSt0875OM=;
-	b=e4hGujtlL0QjkpRGlPDq0oqCzmJU/jQg37XpKU35yeUmfFQLQWJ5FPOv2SpV7FbulL4X
-	 ZHMcPjmjJ59bOEMo0oR0V2UZZSh6slZhYr0Sw6TGkp6YzIoxFFGXdeMlLq64W5AHmYbqi
-	 HYAeewCATm/PS1O9z3E501NFVaadXDJnzQ+9tP5i9hNYr51MGQeSpBerfo0LUAwc2Aptu
-	 aQPmvOiQjZuefHQ2df/NDkPr4ttmiFBeTRZle9OXnlOKfayWQQ6aR4j+k9VMwXRL8mCp3
-	 OLDcQDJUwNzY6U4Q1Ek5gmSvFoXSKtdE4b8K29uwVg6+8JunLdLqv2vXlsrY2yUgDeg==
+	bh=t2YQ3wcqLj8QxYZsCV0n0O/vfH0kMXq4UKEOgdlav0A=;
+	b=q+HX84wy0J8iLjPjuE9X/BQU7gU3zw2vI9eam3WQiwDZJkVjHxiP3g+w1jttVrROO9Z7
+	 syAdIiJ76hDEshVZECiyB233jQyU0E8CQxRqan6GjeQNj+Qks50I59u6bnzTmPd+ADfwf
+	 42H6HqzPfG5GRxhqsDq8zOXNHPolT+1WImAv8jXK725TUhsAQnlq6aRDa0HyoZrdXEuN5
+	 vCzQzBhOs40aStPKOg3dgueEJGTpdi7ru1g6wCglZMnAw40TvAzjWOoSO0wu7jHcFrhQm
+	 C+QJWHz71l3rQcVJbqzdSwLMct7NII+4Az388aLgA2GEhOfv+5vufEu5xDDp8fCjDGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=og9nwjHv;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aPhPdHTR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F9C606A31D;
-	Wed, 16 Dec 2026 00:37:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D57606A321
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=og9nwjHv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D850C1F00936;
-	Wed, 16 Dec 2026 00:37:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aPhPdHTR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E439F1F00936;
+	Wed, 16 Dec 2026 00:37:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381469;
-	bh=fOs+IOpCTITbq8g2NQKRy2t2tStM9pHe2ToSt0875OM=;
+	d=linux-foundation.org; s=korg; t=1797381474;
+	bh=t2YQ3wcqLj8QxYZsCV0n0O/vfH0kMXq4UKEOgdlav0A=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=og9nwjHvvDRrpz6obz4lW9Oh+Lu85zP/qUcI4bMQXoMPgL8AA40RY+G5NhZTs/4Q7
-	 3IMo1FL6qnIt4dZKgP9O2y8QTCHtaO4plf46wERRGG3uE1aZD08I8I+xxgI9S0TMwi
-	 KNS/vMlB4dsUDE0jwbkbZMBUg8wbAIS6yfVE4XmI=
-Date: Tue, 15 Dec 2026 16:37:48 -0800
+	b=aPhPdHTRa5KTA7q0rqtY/++sw+sqpJNc3Nw0W0ZplR+q2zhyJ+irFyndSMzCdrLyb
+	 VofugknRdQmQ9nDZUFnB2yrSIQsAU9GgPCccxYJy0Gm3aILVUFAQlECjhka8++2dzU
+	 D6WX0AObQN5sKmLoZMZQM3EQ6XnrFpcufe5PrbDA=
+Date: Tue, 15 Dec 2026 16:37:53 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
-	stable@vger.kernel.org,skhan@linuxfoundation.org,shy828301@gmail.com,
-	shakeel.butt@linux.dev,sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
+	skhan@linuxfoundation.org,shy828301@gmail.com,shakeel.butt@linux.dev,
+	sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
 	roman.gushchin@linux.dev,ritesh.list@gmail.com,rientjes@google.com,
 	riel@surriel.com,rdunlap@infradead.org,rakie.kim@sk.com,pfalcato@suse.de,
 	peterx@redhat.com,osalvador@kernel.org,nao.horiguchi@gmail.com,
@@ -58,10 +58,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
-Subject: [merged mm-stable] hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch removed from -mm tree
-Message-Id: <20261216003748.D850C1F00936@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch removed from -mm tree
+Message-Id: <20261216003753.E439F1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -73,48 +73,45 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: hugetlbfs: don't zero poisoned pages in a hole punch
+     Subject: hugetlbfs: don't overflow the end of the unmap range on 32-bit
 has been removed from the -mm tree.  Its filename was
-     hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
+     hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: hugetlbfs: don't zero poisoned pages in a hole punch
-Date: Tue, 08 Dec 2026 15:50:06 +0100
+Subject: hugetlbfs: don't overflow the end of the unmap range on 32-bit
+Date: Tue, 08 Dec 2026 15:50:09 +0100
 
-Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
-pagecache"), a poisoned hugetlb folio stays in the page cache, and we
-must not access its poisoned pages.
+When truncating a file or punching a hole, hugetlb_vmdelete_list() uses
+vma_offset_end() to translate the end of the range in the file to an
+address in the VMA, limited to the end of the VMA.
 
-However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
-unaligned hole punch without checking for poison, which can cause
-issues like machine-checks.
+However, the end of the range can lie far beyond the end of the VMA, and
+on 32-bit, calculating the address can overflow before we limit it.
 
-Let's fix it by simply not zeroing poisoned folios. We don't really care
-about their content: the folio can no longer be mapped, and read() only
-returns data up to the first poisoned page.
+Consequently, we might unmap only part of the VMA, or nothing at all. For
+example, when punching a hole covering the first 4.5 GiB of a file that
+is mapped by a 1 GiB VMA, we only unmap the first 512 MiB of that VMA.
+hugetlb_unmap_file_folio() later unmaps the page cache folios, but
+anonymous folios in private mappings, and for example poison markers,
+stay in the hole.
 
-Only zeroing the pages that are not poisoned would need more thought, as
-we cannot reliably identify the poisoned pages; that is future work.
+Let's fix it by checking whether the range ends beyond the VMA before
+calculating the address, which also simplifies the code.
 
-Note that a folio that gets poisoned concurrently, after we checked it,
-can still be zeroed, and sync'ing with memory failure handling is also
-left as future work.
+This has low urgency, as it requires 32-bit and punching a hole that
+extends 4 GiB or more past the start of a mapping. No need to CC stable.
 
-This has low urgency, as it requires a hole punch on a poisoned folio.
-
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org
-Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from pagecache")
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-17-c58829b0625c@kernel.org
+Fixes: 1bfad99ab425 ("hugetlbfs: hugetlb_vmtruncate_list() needs to take a range to delete")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Jiaqi Yan <jiaqiyan@google.com>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
 Cc: Mina Almasry <almasrymina@google.com>
@@ -169,24 +166,49 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
+Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Cc: <stable@vger.kernel.org>
 
- fs/hugetlbfs/inode.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/hugetlbfs/inode.c |   17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-overflow-the-end-of-the-unmap-range-on-32-bit
 +++ a/fs/hugetlbfs/inode.c
-@@ -656,7 +656,8 @@ static void hugetlbfs_zero_partial_page(
- 	if (!end)
- 		end = huge_page_size(h);
+@@ -346,10 +346,10 @@ static bool hugetlb_vma_maps_pfn(struct
+ }
  
--	folio_zero_segment(folio, (size_t)start, (size_t)end);
-+	if (!folio_test_hwpoison(folio))
-+		folio_zero_segment(folio, (size_t)start, (size_t)end);
+ /*
+- * Can vma_offset_start/vma_offset_end overflow on 32-bit arches?
+- * No, because the interval tree returns us only those vmas
+- * which overlap the truncated area starting at pgoff,
+- * and no vma on a 32-bit arch can span beyond the 4GB.
++ * The interval tree returns only VMAs that overlap the range starting at
++ * start, so vma_offset_start() stays within the VMA on 32-bit.
++ * The end can lie far beyond the VMA.  vma_offset_end() must check the
++ * page offset before converting it to an address.
+  */
+ static unsigned long vma_offset_start(struct vm_area_struct *vma, pgoff_t start)
+ {
+@@ -363,15 +363,12 @@ static unsigned long vma_offset_start(st
  
- 	folio_unlock(folio);
- 	folio_put(folio);
+ static unsigned long vma_offset_end(struct vm_area_struct *vma, pgoff_t end)
+ {
+-	unsigned long t_end;
++	const pgoff_t nr_pages = end - vma->vm_pgoff;
+ 
+-	if (!end)
++	if (!end || nr_pages >= vma_pages(vma))
+ 		return vma->vm_end;
+ 
+-	t_end = ((end - vma->vm_pgoff) << PAGE_SHIFT) + vma->vm_start;
+-	if (t_end > vma->vm_end)
+-		t_end = vma->vm_end;
+-	return t_end;
++	return vma->vm_start + (nr_pages << PAGE_SHIFT);
+ }
+ 
+ /*
 _
 
 Patches currently in -mm which might be from david@kernel.org are
