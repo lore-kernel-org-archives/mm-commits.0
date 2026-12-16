@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381595;
-	b=bC+QykpKgnUm1R9FRXmy20bhYDSHeJm0SzBpD9S5JcUTWYsyjgda0UnYDTQlWXhWfY5K
-	 14HU4YpV/sp+s6+hu20slpFItl/PvgnPuuQrq7PXoCw+LofqUGV/om1RRzSF5G8U4zkzn
-	 iUZTRG5WOPXbWVdl12Ldvq4XLCzueDe8CHk1urssrydsMm1rYZUVX+fWx/kPM3dRVeFD1
-	 0Q5dzzJhCvCsRKuIQCKLs5Nxc7c/BJTmIbM5eKVkOHXBEaPuQ/y6iMyjahnYT1A97+VCk
-	 O6In7CAg9xJWFrWmDexgTvsx0wSUfhiwLgfRukmi0HVbPw3NF5BkDRB6mWENugDRxXA==
+	t=1797381602;
+	b=KHYCs5n3YeTQSBXHSYBSY31Q2vNNktwmK0N4Eknv5PY7uCfb4erScwL7cW7PIhE1UWL+
+	 4ZXVFffDiP5XmlofDMdOPJEh2lT9D47lyA63tC1upnhqloyU483XEzx0QoETOsfBRaLu9
+	 SoyWpJWkRuSBAnUSaHnD6p5udQVoHyEpcbfoUg91g6ipbSnZvzd26YtONoZpnE5mIq8dA
+	 jsxF1n1fEvI/6I/Dp3Nu2xajHIbEOmTdBWdiVcqxEIfDahrVjVljYfnpKE5S0uD05JFhJ
+	 oUiltnGQBieddgop0F1rXGemBDfYBVRaU8/ruewJmQopUgnuKzG80wJNnZB9ohSOtsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381602;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=oauhh7lm9AcnfNjOOdpv0KMWu/QAboXcZRkHFyhaMIQ=;
-	b=ziBGNgfkVk4CfSp8RseHrvp5lUMuH3CeyCwcGzxO4Oyk6hZDbBsJeu9wHUY8+ItUlNKM
-	 7F4XKnl9mJuJ6KD/TyE0/YkIgXUXWai2btGlCGGpexbqyaTbkT/UbgFAFsCkz7vIf8mpJ
-	 C6VR2CDXYNgaA/A9TAMGjfjdCIpnmDa5tCoo+5uiBo0GKrVeIFSl4nUMxfaUgvjTo0OQB
-	 +YQ4Oo9wcKlpj1SvbUjh+i+ScmuQjgc1FLoLiMUQB3vpSzmc/cKVhGXJSD/8tn0DT+5vL
-	 Lh4Z0ALaHur9OLaOkHPTqhAOSst0WTJ0MZ1JGq2C/kafvpzV7xzpKPIMMXR1zeR8BWg==
+	bh=iDPmbuhloEzk8rgNtTcFVrnRLjOAYoBYz+VNy9/jiM0=;
+	b=gSxJ3EIspoH29jc8RHhSOrUdGhCbrOCGJPRL1qEvlStEDaZoseTa4K7PewhOyK/F+nLs
+	 Vr8O7vfnybG01dZi6AbR8qA3kvsdycCxJ5E7hmYKyHQdu2Wl7Qvs7Lkux9dCtBOvEiodE
+	 yueZJ36Cr7YDWcuNnaienn8NC2BFLsHWpqRCEUB49lvsApNSZuNIv0GrXr4IgCziUf0V4
+	 njSZZw5NC4PCe3cMcfAq11I1VgD/1Tga8ySZUVP13PWn+4F0TMwWCoUtRGvsJfiqY8YNh
+	 HL0aWRQUWXSthArePZ3exUEfKbEnKHcXtzTwRo6fogyP8BjUE+pw+jLXK3lA0G/pUvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bRCXCHbX;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2J9sOO6P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1084606A31D;
-	Wed, 16 Dec 2026 00:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C50606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bRCXCHbX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A866E1F00936;
-	Wed, 16 Dec 2026 00:39:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2J9sOO6P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 821B81F00936;
+	Wed, 16 Dec 2026 00:40:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381594;
-	bh=oauhh7lm9AcnfNjOOdpv0KMWu/QAboXcZRkHFyhaMIQ=;
+	d=linux-foundation.org; s=korg; t=1797381602;
+	bh=iDPmbuhloEzk8rgNtTcFVrnRLjOAYoBYz+VNy9/jiM0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=bRCXCHbXexEYCeesy39VyrjA3fQH1cuxrftEqiu1SgT9mDxY+RhN3BSyvJI/+q3ql
-	 MTJmvglqcpRLGOj/Enbv7xIGNFwDyONIgWrmM3lOnaraFo+Agod9l+Jx2JFP3RWlgE
-	 QVajL8o4np93HL7ky2eXMcZ+oeDhHfLPQeu5kxZ0=
-Date: Tue, 15 Dec 2026 16:39:54 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
-	usamaarif642@gmail.com,stable@vger.kernel.org,rostedt@goodmis.org,
-	pyyjason@gmail.com,pasha.tatashin@soleen.com,liam@infradead.org,
-	hao.ge@linux.dev,hannes@cmpxchg.org,david@kernel.org,clrkwllms@kernel.org,
-	brendan.jackman@linux.dev,bigeasy@linutronix.de,surenb@google.com,
-	akpm@linux-foundation.org
+	b=2J9sOO6PJFnRUAiPHFsDK2goTHs4FeQsYfNtg054hQzafcIo9uA6i4UM2scDyeiqN
+	 d77HMYqTTgB8jChaiCr0G253GPaEtar503vbtyVoheIs2QGDz7BFK6iW36s825reY+
+	 3nAHJncr8AKYNGcHuMv1zBJSOP29Nlt0D46fXmVg=
+Date: Tue, 15 Dec 2026 16:40:02 -0800
+To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
+	osalvador@suse.de,lance.yang@linux.dev,david@kernel.org,
+	songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211030041.2301648-4-surenb@google.com>
-References: <20261211030041.2301648-4-surenb@google.com>
-Subject: [merged mm-stable] mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch removed from -mm tree
-Message-Id: <20261216003954.A866E1F00936@smtp.kernel.org>
+In-Reply-To: <20261211094320.1731184-6-songmuchun@bytedance.com>
+References: <20261211094320.1731184-6-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch removed from -mm tree
+Message-Id: <20261216004002.821B81F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,305 +56,398 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/show_mem: avoid unsafe locking when reporting allocation profiling
+     Subject: mm/vmemmap-optimization: move common helpers out of sparse-vmemmap
 has been removed from the -mm tree.  Its filename was
-     mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch
+     mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Suren Baghdasaryan <surenb@google.com>
-Subject: mm/show_mem: avoid unsafe locking when reporting allocation profiling
-Date: Thu, 10 Dec 2026 19:00:41 -0800
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: mm/vmemmap-optimization: move common helpers out of sparse-vmemmap
+Date: Fri, 11 Dec 2026 17:43:18 +0800
 
-With CONFIG_MEM_ALLOC_PROFILING=y, __show_mem() reports the top memory
-allocation tags.  __show_mem() can be reached from any context, including
-hardirq, NMI and panic, and the locking used for the report is not safe in
-all of them:
+The shared tail page allocation, optimized PTE population and section
+state helpers are common vmemmap optimization mechanics rather than sparse
+vmemmap page-table construction.
 
-1. __show_mem() takes mem_alloc_profiling_spinlock with spin_trylock().
-   On PREEMPT_RT spinlock_t is based on rtmutex and must not be acquired,
-   even with a trylock, from hardirq or NMI context.
+Move them to vmemmap-optimization.c so the common implementation has a
+single home and sparse-vmemmap.c keeps only the integration points.
 
-2. alloc_tag_top_users() takes alloc_tag_cttype->mod_lock with
-   down_read_trylock() and drops it with up_read(). The trylock never
-   blocks, but if a writer (module load/unload) queues up in the
-   meantime, up_read() has to take the rwsem's wait_lock and wake the
-   writer, which takes scheduler locks. From NMI this can deadlock if
-   the NMI interrupted a holder of one of those locks, and during panic
-   such a holder might have been stopped on another CPU. On PREEMPT_RT,
-   __rwbase_read_unlock() additionally uses raw_spin_lock_irq() and
-   raw_spin_unlock_irq(), enabling interrupts for a caller which had
-   them disabled.
+No functional change intended.
 
-3. alloc_tag_top_users() drops alloc_tag_cttype->mod_lock before
-   returning raw struct codetag pointers to __show_mem(). Once the lock
-   is dropped, a concurrent module unload can free and NULL tag->counters
-   (and reuse the vm_module_tags slot) before __show_mem() calls
-   alloc_tag_read().
-
-Replace alloc_tag_top_users() and the printing loop in __show_mem() with
-alloc_tag_show_top_users(), keeping alloc_tag_cttype->mod_lock held across
-both tag collection and printing.  This prevents concurrent module unloads
-until reporting completes.
-
-Replace mem_alloc_profiling_spinlock with an atomic flag, which is safe in
-every context.
-
-Skip the report instead of trylocking the alloc_tag_cttype->mod_lock when
-dropping the lock would not be safe: in NMI, during panic, and on
-PREEMPT_RT in hardirq context or with interrupts disabled.
-
-As a result the "Memory allocations" section is no longer printed by
-__show_mem() calls made from those contexts.  Reports printed on OOM are
-not affected, including with panic_on_oom, since dump_header() runs before
-panic().
-
-Link: https://patch.msgid.link/20261211030041.2301648-4-surenb@google.com
-Fixes: 8147bc15b409 ("mm/show_mem: add trylock while printing alloc info")
-Fixes: 1438d349d16b ("lib: add memory allocations report in show_mem()")
-Signed-off-by: Suren Baghdasaryan <surenb@google.com>
+Link: https://patch.msgid.link/20261211094320.1731184-6-songmuchun@bytedance.com
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-852c758c-0935-4ef7-b76a-6a9c8cd55b2a
-Reviewed-by: Hao Ge <hao.ge@linux.dev>
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: <clrkwllms@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>
-Cc: Yueyang Pan <pyyjason@gmail.com>
-Cc: Usama Arif <usamaarif642@gmail.com>
-Cc: <stable@vger.kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Lance Yang <lance.yang@linux.dev>
 
- include/linux/alloc_tag.h |    8 --
- mm/alloc_tag.c            |   98 +++++++++++++++++++++++++++++++-----
- mm/show_mem.c             |   35 ------------
- 3 files changed, 91 insertions(+), 50 deletions(-)
+ include/linux/vmemmap-optimization.h |    7 +
+ mm/sparse-vmemmap.c                  |  144 ------------------------
+ mm/vmemmap-optimization.c            |  149 +++++++++++++++++++++++++
+ 3 files changed, 156 insertions(+), 144 deletions(-)
 
---- a/include/linux/alloc_tag.h~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
-+++ a/include/linux/alloc_tag.h
-@@ -77,12 +77,7 @@ static inline void set_codetag_empty(uni
- 
- #ifdef CONFIG_MEM_ALLOC_PROFILING
- 
--struct codetag_bytes {
--	struct codetag *ct;
--	s64 bytes;
--};
--
--size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep);
-+void alloc_tag_show_top_users(void);
- 
- static inline struct alloc_tag *ct_to_alloc_tag(struct codetag *ct)
+--- a/include/linux/vmemmap-optimization.h~mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap
++++ a/include/linux/vmemmap-optimization.h
+@@ -84,6 +84,7 @@ int vmemmap_optimize_folio(const struct
+ int vmemmap_restore_folio(const struct folio *folio, unsigned long flags);
+ void vmemmap_free_page_list(struct list_head *list);
+ struct page *vmemmap_shared_tail_page(unsigned int order, struct zone *zone);
++int vmemmap_optimizable_pte_populate(pte_t *pte, unsigned long addr, int node);
+ void section_vmemmap_optimization_disable(unsigned long start, unsigned long end);
+ #else
+ static inline unsigned int section_compound_order(const struct mem_section *section)
+@@ -106,6 +107,12 @@ static inline void section_vmemmap_optim
  {
-@@ -289,6 +284,7 @@ static inline void alloc_tag_sub(union c
- #else /* CONFIG_MEM_ALLOC_PROFILING */
- 
- #define DEFINE_ALLOC_TAG(_alloc_tag)
-+static inline void alloc_tag_show_top_users(void) {}
- static inline bool mem_alloc_profiling_enabled(void) { return false; }
- static inline bool mem_alloc_profiling_permanently_disabled(void) { return true; }
- static inline void alloc_tag_add(union codetag_ref *ref, struct alloc_tag *tag,
---- a/mm/alloc_tag.c~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
-+++ a/mm/alloc_tag.c
-@@ -6,6 +6,8 @@
- #include <linux/kallsyms.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/panic.h>
-+#include <linux/preempt.h>
- #include <linux/compat.h>
- #include <linux/page_ext.h>
- #include <linux/pgalloc_tag.h>
-@@ -14,6 +16,7 @@
- #include <linux/seq_buf.h>
- #include <linux/seq_file.h>
- #include <linux/string_choices.h>
-+#include <linux/string_helpers.h>
- #include <linux/vmalloc.h>
- #include <linux/kmemleak.h>
- #include <uapi/linux/alloc_tag.h>
-@@ -610,27 +613,51 @@ void alloc_tag_trace_mem_free(const void
  }
- EXPORT_SYMBOL(alloc_tag_trace_mem_free);
  
--size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep)
-+/*
-+ * Trylocking the module list never blocks, but unlocking it can: if a writer
-+ * queued up after a successful trylock, up_read() has to take the rwsem's
-+ * wait_lock to wake the writer.
-+ */
-+static bool alloc_tag_can_trylock_module_list(void)
++static inline int vmemmap_optimizable_pte_populate(pte_t *pte, unsigned long addr,
++		int node)
 +{
-+	/*
-+	 * Not safe from NMI (might have interrupted the lock holder).
-+	 * Not safe during panic (the lock holder might have been stopped
-+	 * on another CPU).
-+	 */
-+	if (in_nmi() || panic_in_progress())
-+		return false;
-+
-+	/*
-+	 * On PREEMPT_RT the unlock slow path uses raw_spin_lock_irq() and
-+	 * raw_spin_unlock_irq() which would enable interrupts unconditionally.
-+	 */
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT) && (in_hardirq() || irqs_disabled()))
-+		return false;
-+
-+	return true;
++	return -EOPNOTSUPP;
 +}
 +
-+struct codetag_bytes {
-+	struct codetag *ct;
-+	s64 bytes;
-+	u64 calls;
-+};
-+
-+static size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count)
+ static inline unsigned int pfn_to_section_compound_order(unsigned long pfn)
  {
- 	struct codetag_iterator iter;
- 	struct codetag *ct;
- 	struct codetag_bytes n;
- 	unsigned int i, nr = 0;
- 
--	if (IS_ERR_OR_NULL(alloc_tag_cttype))
--		return 0;
--
--	if (can_sleep)
--		codetag_lock_module_list(alloc_tag_cttype);
--	else if (!codetag_trylock_module_list(alloc_tag_cttype))
--		return 0;
--
- 	iter = codetag_get_ct_iter(alloc_tag_cttype);
- 	while ((ct = codetag_next_ct(&iter))) {
- 		struct alloc_tag_counters counter = alloc_tag_read(ct_to_alloc_tag(ct));
- 
- 		n.ct	= ct;
- 		n.bytes = counter.bytes;
-+		n.calls = counter.calls;
- 
- 		for (i = 0; i < nr; i++)
- 			if (n.bytes > tags[i].bytes)
-@@ -646,11 +673,60 @@ size_t alloc_tag_top_users(struct codeta
- 		}
- 	}
- 
--	codetag_unlock_module_list(alloc_tag_cttype);
--
- 	return nr;
+ 	return 0;
+--- a/mm/sparse-vmemmap.c~mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap
++++ a/mm/sparse-vmemmap.c
+@@ -150,150 +150,6 @@ int __meminit section_nr_vmemmap_pages(u
+ 	return 0;
  }
  
-+void alloc_tag_show_top_users(void)
+-#ifdef CONFIG_VMEMMAP_OPTIMIZATION
+-#define VMEMMAP_OPTIMIZATION_NR_ORDERS	(MAX_FOLIO_ORDER - VMEMMAP_OPTIMIZATION_MIN_ORDER + 1)
+-
+-static __ref struct page **vmemmap_tails(struct zone *zone)
+-{
+-	const size_t size = array_size(VMEMMAP_OPTIMIZATION_NR_ORDERS,
+-				       sizeof(*zone->vmemmap_tails));
+-	struct page **pages = READ_ONCE(zone->vmemmap_tails);
+-
+-	if (pages)
+-		return pages;
+-
+-	pages = slab_is_available() ? kzalloc_objs(*pages, VMEMMAP_OPTIMIZATION_NR_ORDERS) :
+-		memblock_alloc(size, __alignof__(*pages));
+-	if (!pages)
+-		return NULL;
+-
+-	if (cmpxchg(&zone->vmemmap_tails, NULL, pages) != NULL) {
+-		if (slab_is_available())
+-			kfree(pages);
+-		else
+-			memblock_free(pages, size);
+-		pages = READ_ONCE(zone->vmemmap_tails);
+-	}
+-
+-	return pages;
+-}
+-
+-static inline void SetPageVmemmapOptimized(struct page *page)
+-{
+-	set_bit(PG_vmemmap_optimized, &page->flags.f);
+-}
+-
+-struct page __ref *vmemmap_shared_tail_page(unsigned int order, struct zone *zone)
+-{
+-	const unsigned int idx = order - VMEMMAP_OPTIMIZATION_MIN_ORDER;
+-	struct page *page, **pages;
+-	void *addr;
+-
+-	if (WARN_ON_ONCE(idx >= VMEMMAP_OPTIMIZATION_NR_ORDERS))
+-		return NULL;
+-
+-	pages = vmemmap_tails(zone);
+-	if (!pages)
+-		return NULL;
+-
+-	page = READ_ONCE(pages[idx]);
+-	if (page)
+-		return page;
+-
+-	addr = vmemmap_alloc_block(PAGE_SIZE, zone_to_nid(zone));
+-	if (!addr)
+-		return NULL;
+-
+-	for (int i = 0; i < PAGE_SIZE / sizeof(struct page); i++) {
+-		page = (struct page *)addr + i;
+-		memmap_init_page(page, zone_idx(zone), zone_to_nid(zone));
+-		prep_compound_tail(page, NULL, order);
+-	}
+-	SetPageVmemmapOptimized((struct page *)addr);
+-
+-	page = virt_to_page(addr);
+-	if (cmpxchg(&pages[idx], NULL, page) != NULL) {
+-		if (slab_is_available())
+-			__free_page(page);
+-		else
+-			memblock_free(addr, PAGE_SIZE);
+-		page = READ_ONCE(pages[idx]);
+-	}
+-
+-	return page;
+-}
+-
+-void __meminit section_vmemmap_optimization_disable(unsigned long start,
+-		unsigned long end)
+-{
+-	unsigned long pfn = page_to_pfn((struct page *)start);
+-	unsigned long nr_pages = (end - start) / sizeof(struct page);
+-	struct mem_section *section = __pfn_to_section(pfn);
+-
+-	if (nr_pages < PAGES_PER_SECTION) {
+-		VM_WARN_ON_ONCE(section_vmemmap_optimizable(section));
+-		return;
+-	}
+-
+-	VM_WARN_ON_ONCE(!IS_ALIGNED(pfn, PAGES_PER_SECTION));
+-	VM_WARN_ON_ONCE(nr_pages != PAGES_PER_SECTION);
+-	section_set_compound_order(section, 0);
+-}
+-#endif
+-
+-static int __meminit vmemmap_optimizable_pte_populate(pte_t *pte,
+-		unsigned long addr, int node)
+-{
+-	const unsigned long pfn = page_to_pfn((struct page *)addr);
+-	const unsigned int order = pfn_to_section_compound_order(pfn);
+-	pte_t entry = ptep_get(pte);
+-	struct zone *zone;
+-	struct page *page;
+-
+-	/*
+-	 * Before slab is available, vmemmap optimization is used for early
+-	 * system RAM, whose zone can be determined from the PFN.
+-	 *
+-	 * Once slab is available, only ZONE_DEVICE memory reaches this
+-	 * optimized population path. Its zone span has not been initialized
+-	 * while its vmemmap is being populated, so pfn_to_zone() cannot be
+-	 * used. Obtain ZONE_DEVICE directly from the node instead.
+-	 */
+-	zone = slab_is_available() ? device_zone(node) : pfn_to_zone(pfn, node);
+-	page = vmemmap_shared_tail_page(order, zone);
+-	if (!page)
+-		return -ENOMEM;
+-
+-	if (!pte_none(entry))
+-		return WARN_ON_ONCE(pte_page(entry) != page) ? -EOPNOTSUPP : 0;
+-
+-	/*
+-	 * During early vmemmap population, the shared tail vmemmap backing
+-	 * page is allocated from memblock before its struct page can safely
+-	 * participate in page refcounting. Therefore, no reference can be
+-	 * held for each shared PTE mapping, and the mappings must be unshared
+-	 * before the vmemmap is depopulated.
+-	 *
+-	 * Once slab is available, the shared backing page is allocated from
+-	 * the buddy allocator and can be refcounted. Hold one reference for
+-	 * each shared PTE mapping. The architecture vmemmap teardown drops
+-	 * the reference through __free_pages() when removing the mapping,
+-	 * preventing the backing page from being freed while it is shared.
+-	 *
+-	 * The backing page may be shared by enough PTE mappings to exhaust
+-	 * the positive range of its reference count. Stop populating the
+-	 * vmemmap if another reference cannot be acquired.
+-	 */
+-	if (slab_is_available() && !try_get_page(page))
+-		return -EOVERFLOW;
+-
+-	/* Map the shared tail page as read-only to catch illegal writes. */
+-	entry = pfn_pte(page_to_pfn(page), PAGE_KERNEL_RO);
+-	set_pte_at(&init_mm, addr, pte, entry);
+-
+-	return 0;
+-}
+-
+ static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
+ 		int node, struct vmem_altmap *altmap)
+ {
+--- a/mm/vmemmap-optimization.c~mm-vmemmap-optimization-move-common-helpers-out-of-sparse-vmemmap
++++ a/mm/vmemmap-optimization.c
+@@ -6,15 +6,22 @@
+  *
+  * See Documentation/mm/vmemmap_dedup.rst
+  */
++#include <linux/memblock.h>
+ #include <linux/mmdebug.h>
++#include <linux/mmzone.h>
+ #include <linux/pagewalk.h>
+ #include <linux/pgalloc.h>
+ #include <linux/rwsem.h>
++#include <linux/slab.h>
+ #include <linux/vmemmap-optimization.h>
+ #include <linux/vmstat.h>
+ 
+ #include <asm/tlbflush.h>
+ 
++#include "internal.h"
++#include "mm_init.h"
++#include "sparse.h"
++
+ /**
+  * struct vmemmap_remap_walk - walk vmemmap page table
+  *
+@@ -33,8 +40,150 @@ struct vmemmap_remap_walk {
+ 	unsigned long		flags;
+ };
+ 
++#define VMEMMAP_OPTIMIZATION_NR_ORDERS	(MAX_FOLIO_ORDER - VMEMMAP_OPTIMIZATION_MIN_ORDER + 1)
++
+ DECLARE_RWSEM(vmemmap_remap_rwsem);
+ 
++static __ref struct page **vmemmap_tails(struct zone *zone)
 +{
-+	/*
-+	 * Prevents concurrent reports from interleaving. Use an atomic instead
-+	 * of a lock to keep it valid in any context, including hardirq, NMI,
-+	 * and on PREEMPT_RT.
-+	 */
-+	static atomic_t mem_alloc_profiling_busy;
-+	struct codetag_bytes tags[10];
-+	size_t i, nr;
++	const size_t size = array_size(VMEMMAP_OPTIMIZATION_NR_ORDERS,
++				       sizeof(*zone->vmemmap_tails));
++	struct page **pages = READ_ONCE(zone->vmemmap_tails);
 +
-+	if (IS_ERR_OR_NULL(alloc_tag_cttype))
-+		return;
++	if (pages)
++		return pages;
 +
-+	if (!alloc_tag_can_trylock_module_list())
-+		return;
++	pages = slab_is_available() ? kzalloc_objs(*pages, VMEMMAP_OPTIMIZATION_NR_ORDERS) :
++		memblock_alloc(size, __alignof__(*pages));
++	if (!pages)
++		return NULL;
 +
-+	if (atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1))
-+		return;
-+
-+	if (!codetag_trylock_module_list(alloc_tag_cttype))
-+		goto out;
-+
-+	nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags));
-+	if (nr) {
-+		pr_notice("Memory allocations (profiling is currently turned %s):\n",
-+			  mem_alloc_profiling_enabled() ? "on" : "off");
-+		for (i = 0; i < nr; i++) {
-+			struct codetag *ct = tags[i].ct;
-+			char bytes[10];
-+
-+			string_get_size(tags[i].bytes, 1, STRING_UNITS_2,
-+					bytes, sizeof(bytes));
-+
-+			/* Same as alloc_tag_to_text() but w/o intermediate buffer */
-+			if (ct->modname)
-+				pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
-+					  bytes, tags[i].calls, ct->filename,
-+					  ct->lineno, ct->modname, ct->function);
-+			else
-+				pr_notice("%12s %8llu %s:%u func:%s\n",
-+					  bytes, tags[i].calls, ct->filename,
-+					  ct->lineno, ct->function);
-+		}
++	if (cmpxchg(&zone->vmemmap_tails, NULL, pages) != NULL) {
++		if (slab_is_available())
++			kfree(pages);
++		else
++			memblock_free(pages, size);
++		pages = READ_ONCE(zone->vmemmap_tails);
 +	}
 +
-+	codetag_unlock_module_list(alloc_tag_cttype);
-+out:
-+	atomic_set_release(&mem_alloc_profiling_busy, 0);
++	return pages;
 +}
 +
- void pgalloc_tag_split(struct folio *folio, int old_order, int new_order)
++static inline void SetPageVmemmapOptimized(struct page *page)
++{
++	set_bit(PG_vmemmap_optimized, &page->flags.f);
++}
++
++struct page __ref *vmemmap_shared_tail_page(unsigned int order, struct zone *zone)
++{
++	const unsigned int idx = order - VMEMMAP_OPTIMIZATION_MIN_ORDER;
++	struct page *page, **pages;
++	void *addr;
++
++	if (WARN_ON_ONCE(idx >= VMEMMAP_OPTIMIZATION_NR_ORDERS))
++		return NULL;
++
++	pages = vmemmap_tails(zone);
++	if (!pages)
++		return NULL;
++
++	page = READ_ONCE(pages[idx]);
++	if (page)
++		return page;
++
++	addr = vmemmap_alloc_block(PAGE_SIZE, zone_to_nid(zone));
++	if (!addr)
++		return NULL;
++
++	for (int i = 0; i < PAGE_SIZE / sizeof(struct page); i++) {
++		page = (struct page *)addr + i;
++		memmap_init_page(page, zone_idx(zone), zone_to_nid(zone));
++		prep_compound_tail(page, NULL, order);
++	}
++	SetPageVmemmapOptimized((struct page *)addr);
++
++	page = virt_to_page(addr);
++	if (cmpxchg(&pages[idx], NULL, page) != NULL) {
++		if (slab_is_available())
++			__free_page(page);
++		else
++			memblock_free(addr, PAGE_SIZE);
++		page = READ_ONCE(pages[idx]);
++	}
++
++	return page;
++}
++
++void __meminit section_vmemmap_optimization_disable(unsigned long start,
++		unsigned long end)
++{
++	unsigned long pfn = page_to_pfn((struct page *)start);
++	unsigned long nr_pages = (end - start) / sizeof(struct page);
++	struct mem_section *section = __pfn_to_section(pfn);
++
++	if (nr_pages < PAGES_PER_SECTION) {
++		VM_WARN_ON_ONCE(section_vmemmap_optimizable(section));
++		return;
++	}
++
++	VM_WARN_ON_ONCE(!IS_ALIGNED(pfn, PAGES_PER_SECTION));
++	VM_WARN_ON_ONCE(nr_pages != PAGES_PER_SECTION);
++	section_set_compound_order(section, 0);
++}
++
++int __meminit vmemmap_optimizable_pte_populate(pte_t *pte, unsigned long addr,
++		int node)
++{
++	const unsigned long pfn = page_to_pfn((struct page *)addr);
++	const unsigned int order = pfn_to_section_compound_order(pfn);
++	pte_t entry = ptep_get(pte);
++	struct zone *zone;
++	struct page *page;
++
++	/*
++	 * Before slab is available, vmemmap optimization is used for early
++	 * system RAM, whose zone can be determined from the PFN.
++	 *
++	 * Once slab is available, only ZONE_DEVICE memory reaches this
++	 * optimized population path. Its zone span has not been initialized
++	 * while its vmemmap is being populated, so pfn_to_zone() cannot be
++	 * used. Obtain ZONE_DEVICE directly from the node instead.
++	 */
++	zone = slab_is_available() ? device_zone(node) : pfn_to_zone(pfn, node);
++	page = vmemmap_shared_tail_page(order, zone);
++	if (!page)
++		return -ENOMEM;
++
++	if (!pte_none(entry))
++		return WARN_ON_ONCE(pte_page(entry) != page) ? -EOPNOTSUPP : 0;
++
++	/*
++	 * During early vmemmap population, the shared tail vmemmap backing
++	 * page is allocated from memblock before its struct page can safely
++	 * participate in page refcounting. Therefore, no reference can be
++	 * held for each shared PTE mapping, and the mappings must be unshared
++	 * before the vmemmap is depopulated.
++	 *
++	 * Once slab is available, the shared backing page is allocated from
++	 * the buddy allocator and can be refcounted. Hold one reference for
++	 * each shared PTE mapping. The architecture vmemmap teardown drops
++	 * the reference through __free_pages() when removing the mapping,
++	 * preventing the backing page from being freed while it is shared.
++	 *
++	 * The backing page may be shared by enough PTE mappings to exhaust
++	 * the positive range of its reference count. Stop populating the
++	 * vmemmap if another reference cannot be acquired.
++	 */
++	if (slab_is_available() && !try_get_page(page))
++		return -EOVERFLOW;
++
++	/* Map the shared tail page as read-only to catch illegal writes. */
++	entry = pfn_pte(page_to_pfn(page), PAGE_KERNEL_RO);
++	set_pte_at(&init_mm, addr, pte, entry);
++
++	return 0;
++}
++
+ static int vmemmap_split_pmd(pmd_t *pmd, struct page *head, unsigned long start,
+ 			     struct vmemmap_remap_walk *walk)
  {
- 	int i;
---- a/mm/show_mem.c~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
-+++ a/mm/show_mem.c
-@@ -5,6 +5,7 @@
-  * Copyright (C) 2008 Johannes Weiner <hannes@saeurebad.de>
-  */
- 
-+#include <linux/alloc_tag.h>
- #include <linux/blkdev.h>
- #include <linux/cma.h>
- #include <linux/cpuset.h>
-@@ -432,37 +433,5 @@ void __show_mem(unsigned int filter, con
- #ifdef CONFIG_MEMORY_FAILURE
- 	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
- #endif
--#ifdef CONFIG_MEM_ALLOC_PROFILING
--	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
--
--	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
--		struct codetag_bytes tags[10];
--		size_t i, nr;
--
--		nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags), false);
--		if (nr) {
--			pr_notice("Memory allocations (profiling is currently turned %s):\n",
--				mem_alloc_profiling_enabled() ? "on" : "off");
--			for (i = 0; i < nr; i++) {
--				struct codetag *ct = tags[i].ct;
--				struct alloc_tag *tag = ct_to_alloc_tag(ct);
--				struct alloc_tag_counters counter = alloc_tag_read(tag);
--				char bytes[10];
--
--				string_get_size(counter.bytes, 1, STRING_UNITS_2, bytes, sizeof(bytes));
--
--				/* Same as alloc_tag_to_text() but w/o intermediate buffer */
--				if (ct->modname)
--					pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
--						  bytes, counter.calls, ct->filename,
--						  ct->lineno, ct->modname, ct->function);
--				else
--					pr_notice("%12s %8llu %s:%u func:%s\n",
--						  bytes, counter.calls, ct->filename,
--						  ct->lineno, ct->function);
--			}
--		}
--		spin_unlock(&mem_alloc_profiling_spinlock);
--	}
--#endif
-+	alloc_tag_show_top_users();
- }
 _
 
-Patches currently in -mm which might be from surenb@google.com are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
+mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
+documentation-arch-powerpc-drop-the-vmemmap_deduprst-document.patch
+documentation-mm-generalize-vmemmap-optimization-documentation.patch
 
