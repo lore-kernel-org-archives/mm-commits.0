@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381564;
-	b=vWbkK0nXQOEFilII+Ls4VGML32nvWlt3jfX6Slv5ZZuU6xt+ICWayG5bxHfJ4/S6KKuE
-	 lD+J6+Y+eJiv6587eC1CTQRraKd30ui0ht+i/yR2TAR8kUrQtndZQ1XnFPViRXsQEevIj
-	 Qog+oVautP+X0LeM99iyZJhcj/9x1AzQkrMIYvVCBRoWQLYzzJPtlYzjBVXbP1CrzjJKl
-	 fA46w2KsV0qkQa1Q7pWtNKF2LGZtem+4aNEZV4/E7w6ZatcgEjzOKrb1oFplJSIsPjAYv
-	 szfY+qFon9u3TkD1K6a/2rQy9kJa5yFFCxqjHWNQtoSdMXfUfQ3L2Ldn8wv/RyjKXOw==
+	t=1797381569;
+	b=f5HtDImB6NoLy3Nakw4/Yvl6dVH7BSzB+BvHJQj3QmSqKvBulSuvW3oLdrsMcaItJ4UN
+	 TdmJUfjaptjymjPHNrJ5KQKk4iBoWbwri8Bnek94Ixjr6v/Jzlxh5MWNXTJTusvHBUyLb
+	 TxN6lCB7MuroYBINMyzAw+Opo5+fd/VbGIg/x4y9eyv6b9OMciJy4xF19+Cr+eDEYhNsX
+	 n4wZe3DqQAIDgFACiduxZa+ByfP/WFKDuRPF6tSzUGZaZhVZV+FMxDExtJ79OxAF7at5U
+	 EN4VmgdmOnyxmCybQLdzvaA0JUJC+QGLFOj/lRKhYnQ8q0Ixw3VmR9NXUlOW5a1pKhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381569;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/8DMaqw6mUqfcyGPmU3WKM17jIEKR4j0wZcAbO7c/kM=;
-	b=XQRiaXmmR7JwRWe9VY1USC3Uhao6ewl/G+YBzFNUr7h2IHKeryu3FrlI6/wvkd70MtWy
-	 a2FX8kV1ftOnJWrwtvAuZWOhJ2CNJwiSsUXHyumTswoZ1EfI1Qgp+xcsUhvhHQ5dXeRts
-	 k4j5vA2ENnMQMoQRQT1npr1Zo9i87TYT8JGw1a8hF9SwAfvOwtJujPrKyO29R6O4w/Hfy
-	 +Nazmb22r5yR5h2YI5TuxP2AA8vtjNJTQihqFZ1Pyg6YeiYXzqqh/Y9IPQMGrEMDjETJ1
-	 Fp7YNRYNI8Zyo8tFyVkJshbL/o7IgvJkqp7sCx2bUDwnuCpZeBoDTvEDRonBr9/WroA==
+	bh=Ij10uBM5UQdJjZK4bdcqM/9oiPBix4E6a9BGKQlnvlM=;
+	b=YHiXdhkATChUsWA+R/mHSOn5MgNnnr5wpyFYA+h0wu5s6GvWeEpkUPoYIJTQxbupeCew
+	 igGXf7/nBfXgLU4/GsOzznDQhkQkI0/mTvnTy9+nvx6pBoqgRAtGeDYVp68c6NqL3331b
+	 f5YhxzOFay+Lqo7PduHuU9kuB3J9PxMk430zFDxaVrno3WXtzyKSQH+cQeHgb5IKUeKvX
+	 sElhV6qF8wuJnquK9GBFvEEKQUQgve76rItrpBGZhbQMKea/7lC4NoBxiicHNAlLqBtDS
+	 VNZA1eROto9wTigRSDZ/vHJhOAlMoJ8diJJmXuXhtw8t9cYtq8dJlQEuuZDnm5fzI1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vbfJ+Bpj;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0k0QMYPf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52EF606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCC6606A31D;
+	Wed, 16 Dec 2026 00:39:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vbfJ+Bpj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921491F01562;
-	Wed, 16 Dec 2026 00:39:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0k0QMYPf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 263E71F00936;
+	Wed, 16 Dec 2026 00:39:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381564;
-	bh=/8DMaqw6mUqfcyGPmU3WKM17jIEKR4j0wZcAbO7c/kM=;
+	d=linux-foundation.org; s=korg; t=1797381569;
+	bh=Ij10uBM5UQdJjZK4bdcqM/9oiPBix4E6a9BGKQlnvlM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=vbfJ+BpjTfwHN/QCX3k4aFUeW/sfTmwOuTIL0SO/KEdCMhSIBkINXmp34xmU72jN+
-	 J4xXu0+TwcoPOVmQdWROT0nXPfSszVsOLifsBSPzpXH/zUvDTTf920Mvhvs4SB4Vxo
-	 hSBKeJ6FoPioBusTqpByE9iCJPX8GUjx/+FMGyZw=
-Date: Tue, 15 Dec 2026 16:39:24 -0800
-To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
-	vbabka@kernel.org,skhan@linuxfoundation.org,shakeel.butt@linux.dev,
-	rppt@kernel.org,rdunlap@infradead.org,qi.zheng@linux.dev,mhocko@suse.com,
-	liam@infradead.org,kasong@tencent.com,david@kernel.org,corbet@lwn.net,
-	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	axelrasmussen@google.com,hanchuanhua@xiaomi.com,akpm@linux-foundation.org
+	b=0k0QMYPfD+PVyTDLNOQGP2w+dwl5iSE5Sy1Xoo5TZY/DIRVDYqJz/tgcSy+A3XaUJ
+	 DmlOEVLlhZNYMHCCvSpX78VyTAnXADZTuMHbu4EJJVx9BvHL8cHCKFoS+vaFJcEkpc
+	 fsNbZYItjdeAL/dFqv28vgcLXz8+SWDnRCmXdBok=
+Date: Tue, 15 Dec 2026 16:39:28 -0800
+To: mm-commits@vger.kernel.org,yangge1116@126.com,stable@vger.kernel.org,
+	rppt@kernel.org,osalvador@suse.de,muchun.song@linux.dev,david@kernel.org,
+	lihongfu@kylinos.cn,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203040003.16978-1-hanchuanhua802@gmail.com>
-References: <20261203040003.16978-1-hanchuanhua802@gmail.com>
-Subject: [merged mm-stable] mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command.patch removed from -mm tree
-Message-Id: <20261216003924.921491F01562@smtp.kernel.org>
+In-Reply-To: <20261208-for-hugetlb-patch2-v1-1-0ef4fe6c7bed@kylinos.cn>
+References: <20261208-for-hugetlb-patch2-v1-1-0ef4fe6c7bed@kylinos.cn>
+Subject: [merged mm-stable] mm-hugetlb-always-wait-for-free_hpage_work-in-test_pages_isolated.patch removed from -mm tree
+Message-Id: <20261216003929.263E71F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,92 +56,62 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mglru: fix the outdated can_swap field of the aging command
+     Subject: mm/hugetlb: always wait for free_hpage_work in test_pages_isolated()
 has been removed from the -mm tree.  Its filename was
-     mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command.patch
+     mm-hugetlb-always-wait-for-free_hpage_work-in-test_pages_isolated.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chuanhua Han <hanchuanhua@xiaomi.com>
-Subject: mm/mglru: fix the outdated can_swap field of the aging command
-Date: Thu, 03 Dec 2026 12:00:03 +0800
+From: Hongfu Li <lihongfu@kylinos.cn>
+Subject: mm/hugetlb: always wait for free_hpage_work in test_pages_isolated()
+Date: Tue, 08 Dec 2026 21:15:18 +0800
 
-The fourth field of the aging command in /sys/kernel/debug/lru_gen is
-documented as can_swap, but lru_gen_seq_write() parses it as a swappiness
-value, the same as for the eviction command.  Commit b40599930f00 ("mm:
-add max swappiness arg to lru_gen for anonymous memory only") added "max"
-to this field, but documented it only for eviction.
+wait_for_freed_hugetlb_folios() skips flush_work(&free_hpage_work) when
+hpage_freelist is empty, but free_hpage_workfn() calls llist_del_all()
+first, which leaves hpage_freelist empty, and only then walks the detached
+chain, restoring the vmemmap and freeing each folio with cond_resched() in
+between.  The list gives no indication that the work is still in progress:
+while the worker is walking the detached chain, hpage_freelist stays empty
+and the folios are neither in the hugetlb pool nor in the buddy allocator.
 
-For aging, the value decides which VMAs the page table walk scans: 0 skips
-anon and shmem VMAs, "max" skips file VMAs other than shmem, and any value
-in [1, 200] scans both.  Document the field as swappiness.
+test_pages_isolated() can therefore run in that window, find
+PageBuddy(page) == false for the folios that are still being freed, and
+fail with a spurious -EBUSY.  cma_alloc() then returns NULL although the
+memory is already free.
 
-[baohua@kernel.org: update swappiness override for cgroup v1]
-  Link: https://patch.msgid.link/20261203084013.13396-1-baohua@kernel.org
-Link: https://patch.msgid.link/20261203040003.16978-1-hanchuanhua802@gmail.com
-Signed-off-by: Chuanhua Han <hanchuanhua@xiaomi.com>
+Flush unconditionally; flush_work() returns immediately when the work is
+not queued or running.
+
+Link: https://patch.msgid.link/20261208-for-hugetlb-patch2-v1-1-0ef4fe6c7bed@kylinos.cn
+Fixes: 67bab13307c8 ("mm/hugetlb: wait for hugetlb folios to be freed")
+Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Michal Hocko <mhocko@suse.com>
 Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Ge Yang <yangge1116@126.com>
+Cc: <stable@vger.kernel.org>
 
- Documentation/admin-guide/mm/multigen_lru.rst |   19 ++++++++++------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ mm/hugetlb.c |    3 ---
+ 1 file changed, 3 deletions(-)
 
---- a/Documentation/admin-guide/mm/multigen_lru.rst~mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command
-+++ a/Documentation/admin-guide/mm/multigen_lru.rst
-@@ -122,10 +122,14 @@ the former is the largest and that of th
- Users can write the following command to ``lru_gen`` to create a new
- generation ``max_gen_nr+1``:
+--- a/mm/hugetlb.c~mm-hugetlb-always-wait-for-free_hpage_work-in-test_pages_isolated
++++ a/mm/hugetlb.c
+@@ -3062,9 +3062,6 @@ int replace_free_hugepage_folios(unsigne
  
--    ``+ memcg_id node_id max_gen_nr [can_swap [force_scan]]``
-+    ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
+ void wait_for_freed_hugetlb_folios(void)
+ {
+-	if (llist_empty(&hpage_freelist))
+-		return;
+-
+ 	flush_work(&free_hpage_work);
+ }
  
--``can_swap`` defaults to the swap setting and, if it is set to ``1``,
--it forces the scan of anon pages when swap is off, and vice versa.
-+``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
-+or ``memory.swappiness`` in cgroup v1. The valid range is [0-200, max].
-+If it is set to ``0``, the page table walk skips anon and shmem VMAs;
-+if it is set to ``max``, it skips file VMAs other than shmem; otherwise,
-+it scans both. For any nonzero value, anon and shmem VMAs are scanned
-+even when swap is off.
- ``force_scan`` defaults to ``1`` and, if it is set to ``0``, it
- employs heuristics to reduce the overhead, which is likely to reduce
- the coverage as well.
-@@ -150,10 +154,11 @@ generations less than or equal to ``min_
- 
- ``min_gen_nr`` should be less than ``max_gen_nr-1``, since
- ``max_gen_nr`` and ``max_gen_nr-1`` are not fully aged and therefore
--cannot be evicted. ``swappiness``
--overrides the default value in ``/proc/sys/vm/swappiness`` and the valid
--range is [0-200, max], with max being exclusively used for the reclamation
--of anonymous memory. ``nr_to_reclaim`` limits the number of pages to evict.
-+cannot be evicted. ``swappiness`` overrides the default value in
-+``/proc/sys/vm/swappiness`` or ``memory.swappiness`` in cgroup v1.
-+The valid range is [0-200, max], with ``max`` being used exclusively
-+for the reclamation of anonymous memory. ``nr_to_reclaim`` limits
-+the number of pages to evict.
- 
- A typical use case is that a job scheduler runs this command before it
- tries to land a new job on a server. If it fails to materialize enough
 _
 
-Patches currently in -mm which might be from hanchuanhua@xiaomi.com are
+Patches currently in -mm which might be from lihongfu@kylinos.cn are
 
 
