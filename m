@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381625;
-	b=ZWMYCw0f9XcCcWKyhOT1Bc+u3C7TgDfI6uzJop+auhdy6cauQjzf64tXpiErzbWrp7Jk
-	 uZPa5/Pd+UXu+LAZDCihjvJ2QbPjNtZEhYy6CelQjqL/a5efuqbTPahZUGgKN/CD9TFK+
-	 UbFdfdjoSrdgRhlKw7tvMeeO/hAmON0CmWyz88nQUr4PGwogGZNNCH8K8aTc3l7b97Vve
-	 17UWrJ0F/rxg1eKaO/VJNCrNSOo436FUfzLKhKcJuQdd/lSf0Yxvq2SZAzqSXIWDuSuFJ
-	 CmU8b5ef9oj/pnIoXbVHLv6PwiW1oJXaH0iDB0sm+xYfYgwLITM4p1VZXSxt/NXKaPA==
+	t=1797381622;
+	b=R3k2BZb8CJuK2fnFd2q04McEDxsbmDeuz5ml0DcvfpCsq85fopbGzSJc22d5SpWZ21Q/
+	 RX+N1a5AKGSDUuo5h/3jSgDAfm6ckkYv6EKMhjdxIw31ghCVdAzmR7WqrHjIB6PB1p2EL
+	 A7Cttmyi6UqmHAjSjARXlQHovimdkeZwPaipDoIvAvt95XwnqTjPwciUds7jaKcSk8wrc
+	 y4QJLy4LrYEuSeJZCZe8qpfIlfNC3xulA94uo6vd+TN0z+0WNxgkWFPVdetFjkdpF35Zk
+	 linKx9ob+WBo7Cj7m6fWQyM8z8R6FuRzVTNjos2HjggPEQeZCuJxLJDJ5Iuy/wkTVAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381625;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381622;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=AbkWCrk7g8b5DGqtE/hfNyKQN7zltGYDew9VnGNDleU=;
-	b=xyZooYYZVUZTWyCC0htz7PUvgW1+KUC2cJWAZ9ysfXAAW4kutpo7FHhJ9iOGqenlMsSV
-	 3JhCWMBjjQFtX3QwL4Eo2QnPTnYUACBDXb2cYKAXCgZjoYabbcs0GUcddN6AKAukJkPo8
-	 4f2lPJvQlScxHbQ4IOD7kI7hg0ZW8KQRdlQVE2A0PsIZI2Y0shbH/URl3v4HobddgHPZp
-	 Hu+Rrs4wMfHlhhTnD1zOOIbBuJ7zmQRfS6Aj60dmuCthp4oZ62JedNQv2hQqKxYudOQho
-	 RP/iyiZq2Nd961SoVbc2c3mTI+i7ssgD/hVrGNPiJca6OS7eOd0yqTSlkyJMYsG5v3Q==
+	bh=U4xx82Xa0bg4l/u8ajQ1r2x9FVswpROP2gM+QcwGBVQ=;
+	b=OlQfWK2OmrwZCB+2iBWBkrxTjFm7aMUiF2QaXo6pNeW8mXByaiTy/ztMXRJpfbGtaoFI
+	 XOghrKss/oYTN7SxpLklQh/mjFUSXngPPmAVmnhs2/TiKpc80CiIr+5JCtnM6fOC/41jP
+	 c3DY1+ZqbtahFNGVdj5aBCjiam9HLIIL+JXvQtqVcBCDPNUzlLlrM6z1pjqxWt2T2rwNu
+	 uuDb1VLWkM7uYdLYQCwosI9batdPRUWyWDmZG/gSSszkHSH3iLm6nQh088L/Mn7CebwbU
+	 hpoBJMb6S8wL6WB9wdXNPJefTLykufg1o2bwj41CINvHShxXkm7ymKc2oQV+sFIjpdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LX91aMnw;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="Mxuo/ekV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D0B9606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C7D2606A31F
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LX91aMnw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CFEE1F01565;
-	Wed, 16 Dec 2026 00:40:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Mxuo/ekV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 269DC1F01562;
+	Wed, 16 Dec 2026 00:40:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381625;
-	bh=AbkWCrk7g8b5DGqtE/hfNyKQN7zltGYDew9VnGNDleU=;
+	d=linux-foundation.org; s=korg; t=1797381622;
+	bh=U4xx82Xa0bg4l/u8ajQ1r2x9FVswpROP2gM+QcwGBVQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=LX91aMnwS2hZ1MZjvAFqsty18EgIpLo/KpPvCnCwWIHCP3TnynMJGUi53WLgfnGTL
-	 uZT5+bdlKk0sHo07cOuu5RcgJdCEXONH6pWS/btNajU66cDG2ld7STkzFW9XkDqWOU
-	 Oo5Q1GDc5YjL2OuiMsecxVr31DXD8xZMiixGFZHU=
-Date: Tue, 15 Dec 2026 16:40:24 -0800
-To: mm-commits@vger.kernel.org,peterx@redhat.com,david@kernel.org,
-	chris@chrisdown.name,rppt@kernel.org,akpm@linux-foundation.org
+	b=Mxuo/ekVjieY0Qd6GBzfA8eNz4zSE52V8DeANTcZ6nIoJ1DHVmoNUyUxOwAVp7l55
+	 a2yo9mA8Hja6re41cycMmn0JcJzjcHNgH/zSW/x6MUmLp+Jqhvh6rMXdVmdEUZQzLu
+	 jw/1pSbtIS5vcEkJOGmm3Tuep68V3YTVS1jLBZ/A=
+Date: Tue, 15 Dec 2026 16:40:21 -0800
+To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
+	osalvador@suse.de,osalvador@kernel.org,lance.yang@linux.dev,
+	glider@google.com,elver@google.com,dvyukov@google.com,david@kernel.org,
+	chris@chrisdown.name,songmuchun@bytedance.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214-weirdos-v1-1-699b26b65b3f@kernel.org>
-References: <20261214-weirdos-v1-1-699b26b65b3f@kernel.org>
-Subject: [merged mm-stable] maintainers-add-tree-for-execmem-secretmem-and-userfaultfd.patch removed from -mm tree
-Message-Id: <20261216004025.2CFEE1F01565@smtp.kernel.org>
+In-Reply-To: <20261213104508.883929-1-songmuchun@bytedance.com>
+References: <20261213104508.883929-1-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-hugetlb_vmemmap-disable-hvo-with-kmsan.patch removed from -mm tree
+Message-Id: <20261216004022.269DC1F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,63 +57,66 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: MAINTAINERS: add tree for execmem, secretmem and userfaultfd
+     Subject: mm/hugetlb_vmemmap: disable HVO with KMSAN
 has been removed from the -mm tree.  Its filename was
-     maintainers-add-tree-for-execmem-secretmem-and-userfaultfd.patch
+     mm-hugetlb_vmemmap-disable-hvo-with-kmsan.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: MAINTAINERS: add tree for execmem, secretmem and userfaultfd
-Date: Mon, 14 Dec 2026 14:27:25 +0200
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: mm/hugetlb_vmemmap: disable HVO with KMSAN
+Date: Sun, 13 Dec 2026 18:45:07 +0800
 
-I'm going to start picking patches for these components.  They really
-don't belong to memblock or anywhere else for that matter, but having a
-separate tree per each is too much.
+KMSAN assumes that every allocation returned by alloc_pages() has
+contiguous shadow and origin metadata: kmsan_alloc_page() looks up the
+metadata of the first page only and then initializes PAGE_SIZE << order
+bytes from it.
 
-Let's put them all in a special tree in the mm/ namespace.
+HVO frees vmemmap pages backing the tail struct pages of optimized
+HugeTLB folios back to the buddy allocator.  The metadata of vmemmap
+pages allocated from memblock comes from
+kmsan_init_alloc_meta_for_range() and is not contiguous with the
+metadata of neighboring free pages.  If such pages merge with adjacent
+free pages into a higher-order block, a later high-order allocation can
+overwrite memory beyond the shadow and origin of the allocated block.
 
-Link: https://patch.msgid.link/20261214-weirdos-v1-1-699b26b65b3f@kernel.org
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Keep HVO disabled when KMSAN is enabled.
+
+Link: https://patch.msgid.link/20261213104508.883929-1-songmuchun@bytedance.com
+Fixes: 4fae1d21a54a ("kmsan: fix metadata loss during HugeTLB struct page reinitialization")
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: David Hildenbrand <david@kernel.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Cc: Peter Xu <peterx@redhat.com>
+Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
+Acked-by: Qi Zheng <qi.zheng@linux.dev>
+Reviewed-by: Alexander Potapenko <glider@google.com>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: Lance Yang <lance.yang@linux.dev>
+Cc: Marco Elver <elver@google.com>
+Cc: Dmitry Vyukov <dvyukov@google.com>
+Cc: Chris Down <chris@chrisdown.name>
 
- MAINTAINERS |    3 +++
- 1 file changed, 3 insertions(+)
+ fs/Kconfig |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/MAINTAINERS~maintainers-add-tree-for-execmem-secretmem-and-userfaultfd
-+++ a/MAINTAINERS
-@@ -17559,6 +17559,7 @@ M:	Andrew Morton <akpm@linux-foundation.
- M:	Mike Rapoport <rppt@kernel.org>
- L:	linux-mm@kvack.org
- S:	Maintained
-+T:	git https://git.kernel.org/pub/scm/linux/kernel/git/mm/weirdos.git
- F:	include/linux/execmem.h
- F:	mm/execmem.c
+--- a/fs/Kconfig~mm-hugetlb_vmemmap-disable-hvo-with-kmsan
++++ a/fs/Kconfig
+@@ -278,6 +278,7 @@ config HUGETLB_PAGE_OPTIMIZE_VMEMMAP
+ 	def_bool HUGETLB_PAGE
+ 	depends on ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
+ 	depends on SPARSEMEM_VMEMMAP
++	depends on !KMSAN
+ 	select VMEMMAP_OPTIMIZATION
  
-@@ -17839,6 +17840,7 @@ M:	Andrew Morton <akpm@linux-foundation.
- M:	Mike Rapoport <rppt@kernel.org>
- L:	linux-mm@kvack.org
- S:	Maintained
-+T:	git https://git.kernel.org/pub/scm/linux/kernel/git/mm/weirdos.git
- F:	include/linux/secretmem.h
- F:	mm/secretmem.c
- 
-@@ -17949,6 +17951,7 @@ M:	Mike Rapoport <rppt@kernel.org>
- R:	Peter Xu <peterx@redhat.com>
- L:	linux-mm@kvack.org
- S:	Maintained
-+T:	git https://git.kernel.org/pub/scm/linux/kernel/git/mm/weirdos.git
- F:	Documentation/admin-guide/mm/userfaultfd.rst
- F:	include/asm-generic/pgtable_uffd.h
- F:	include/linux/userfaultfd_k.h
+ config HUGETLB_PMD_PAGE_TABLE_SHARING
 _
 
-Patches currently in -mm which might be from rppt@kernel.org are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
+mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
+documentation-arch-powerpc-drop-the-vmemmap_deduprst-document.patch
+documentation-mm-generalize-vmemmap-optimization-documentation.patch
 
