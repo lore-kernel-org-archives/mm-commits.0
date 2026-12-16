@@ -1,64 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381665;
-	b=DOL3kOxHIF453GQPmVWNZzab409bqSHIVRsrOXQvbn5ncIXmU+6Q4erkWe41rAdMkGa0
-	 8WeMlCGppMjXs92n53b8cPu48I2/dS3o6a7JqtD7EAeAfCzrm872B+0Y8QtTQugPjOpEy
-	 iBywI9AuShN9SVhD2Gkkqstbl+SvHTGTkEHlIb69XCW45PBzeUKaHv+MK6D4wPOJY5d4x
-	 iIiHyIHMJAuBOS8CnWAG3Ba+lJO5SCLlrKo5cwxrRJdu1tONOTsCh0VsAEfyAfYAf1H3u
-	 IMxNyLk+fTVkU7wnZ9ZlgjG65mbMg30+jb3RoYrdITjmOp94VCRD/hz0zCAt45ZiM/g==
+	t=1797381668;
+	b=t4rIsxg7D4StadmxkswXCzlevDtKzZWFIKqlBisNtTde8WQG2tNhmjKo0X9lficdhy80
+	 kyWfx87E9tsF2JJMuk4HC1E9K1PCWcVA7BvblCrT/5kXOwwCe/i12ll1PnatHAJnY755L
+	 NbbpKB6yvrlUXzi/bN4MCxzfQYVU4gNeDaEftLG3jjXT8Iombd5kbNxIBq+0iNnHHNEEU
+	 +X+6AnMp3FfqLh2+KXgnfzZHXYfkBKEHAQ7KCysMYmTB5Wf/us5Fx4spJIB9sH1qRvish
+	 kkzQsLxf7oSe95zkKM80I7p60AgHXn6BoPAxWUbXiWtn5+gerOUQdbNUbFVXbH5EJUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381668;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=6Vduy+xtL4bYG7fVbbd2Dx10KJOlD/Vjc3rf7uc6VEA=;
-	b=tb62z+KHFCgg/TGLWvFpIOZIxubyR/ixE4Ts9spIlY2oz1QAy30C32V6PFRTvjEPdDnr
-	 ZQtTuSphsZQ8jVFJIlMtLiAOnr80rjD40bzoUk1k3/PIZAPfoZ1aYsTTYe/K/BdSMvhfT
-	 zlyEcchbovXSZ5YW3jNiqTpvx052uDuy49zkF0/JT1tMk89+3Q63qF9QJWr9H4lS/pgju
-	 Ok3JJQcEg1JhEJLjehk1ot6bSIf+wZzwKfOa6H6P20C/qpDrLyVAvL+Bqba52JDOTUzpV
-	 Gbkg6T5sjWLvW7xBzfRNF0BvhFWYIfbJQJG5AQUnkfzhLBrVrRCf4iKbdb/qQOsSNvA==
+	bh=A9YWTjI4aAv85duM6ijanwcU6Xh+cNkHMDTmi7Pm51Q=;
+	b=tBJF25VjHJct5MBwWWjTlfowV2mj3uow+VAOSmdGTLcrpjmO+HeRezR52jT3OlCL6xBu
+	 x/ZWZnPPirmozXLEt19RzwY6XNwEpJOovUQcTQ4E1wcKf5jwEtgmKDaSVPEH+FTiTXLZp
+	 UtwKinJn+C1xiIom1DaV7vYser3vj3hi+yi3KVTZMCz71Qwqj1soVUDrSzXky7yd8HhKL
+	 XNqJDAhRJ/wxJgRwaI37Wa2VQx9F/p6OAN6UjlVh6hfbKOq6r0EyxPNLvaDLiJci7GU6v
+	 RjskxCMVBgV7nMub40tXnn0bIFtrq2TAWNHUnQF/N665F0Z1NfMdKC2gaWEFGra+x7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="HBG4T/It";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="DEThV4N/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5BB606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA3B9606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:41:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HBG4T/It
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7E3D1F01565;
-	Wed, 16 Dec 2026 00:41:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DEThV4N/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B41F91F01562;
+	Wed, 16 Dec 2026 00:41:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381664;
-	bh=6Vduy+xtL4bYG7fVbbd2Dx10KJOlD/Vjc3rf7uc6VEA=;
+	d=linux-foundation.org; s=korg; t=1797381667;
+	bh=A9YWTjI4aAv85duM6ijanwcU6Xh+cNkHMDTmi7Pm51Q=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=HBG4T/Itw7vOBSkrDGPYc5C30JwzcJkQNVhiv0nQWd8qkzPVeHl9ZEmqemi48fIZ5
-	 w5/5uOzopjpIG1k+HKmjY+YnspjVNTsCCGmGHMOf7elplqJHIsE2b0Z4NbK4AjrTYM
-	 fEJaRPGL+djTrXX+eV4BhZTZflMh7A5BLBVkG8h8=
-Date: Tue, 15 Dec 2026 16:41:04 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuanchu@google.com,
-	youngjun.park@lge.com,yosry@kernel.org,ying.huang@linux.alibaba.com,
-	xu.xin@linux.dev,weixugc@google.com,vbabka@kernel.org,usama.arif@linux.dev,
-	tj@kernel.org,surenb@google.com,shakeel.butt@linux.dev,ryan.roberts@arm.com,
-	rppt@kernel.org,roman.gushchin@linux.dev,rientjes@google.com,
-	riel@surriel.com,qi.zheng@linux.dev,pratyush@kernel.org,pfalcato@suse.de,
-	peterx@redhat.com,pasha.tatashin@soleen.com,nphamcs@gmail.com,
-	nico.pache@linux.dev,nao.horiguchi@gmail.com,muchun.song@linux.dev,
-	mhocko@kernel.org,matthew.brost@intel.com,linmiaohe@huawei.com,
-	liam@infradead.org,lance.yang@linux.dev,kasong@tencent.com,kas@kernel.org,
-	joshua.hahnjy@gmail.com,jhubbard@nvidia.com,jgg@ziepe.ca,jannh@google.com,
-	harry@kernel.org,hao.li@linux.dev,hannes@cmpxchg.org,graf@amazon.com,
-	gourry@gourry.net,dev.jain@arm.com,dennis@kernel.org,david@kernel.org,
-	cl@gentwo.org,chrisl@kernel.org,chengming.zhou@linux.dev,byungchul@sk.com,
-	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	axelrasmussen@google.com,apopple@nvidia.com,ljs@kernel.org,
+	b=DEThV4N/mmDXJo5hh9SW8emSCtcLPWVuA+fpJrD1tYPbMdnQh6yiN1afTiw6264ib
+	 DS7bQ22NdDr6mjlW0cvL99ke3Qar9zaTYFMeuHwYPAu0ZJOTLQ3dunh4HR+c9sv60S
+	 nzyS+CegKghEmR8AozIBmlQOLgBhe6p3Tm40QaTw=
+Date: Tue, 15 Dec 2026 16:41:07 -0800
+To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
+	lance.yang@linux.dev,david@kernel.org,songmuchun@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-13-01225afefe67@kernel.org>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-13-01225afefe67@kernel.org>
-Subject: [merged mm-stable] maintainers-remove-inactive-rmap-reviewer.patch removed from -mm tree
-Message-Id: <20261216004104.A7E3D1F01565@smtp.kernel.org>
+In-Reply-To: <20261214095354.4174174-1-songmuchun@bytedance.com>
+References: <20261214095354.4174174-1-songmuchun@bytedance.com>
+Subject: [merged mm-stable] mm-vmemmap-optimization-remove-the-single-replacement-page-assumption.patch removed from -mm tree
+Message-Id: <20261216004107.B41F91F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -70,101 +56,131 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: MAINTAINERS: remove inactive rmap reviewer
+     Subject: mm/vmemmap-optimization: remove the single replacement page assumption
 has been removed from the -mm tree.  Its filename was
-     maintainers-remove-inactive-rmap-reviewer.patch
+     mm-vmemmap-optimization-remove-the-single-replacement-page-assumption.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: MAINTAINERS: remove inactive rmap reviewer
-Date: Mon, 14 Dec 2026 10:13:21 +0000
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: mm/vmemmap-optimization: remove the single replacement page assumption
+Date: Mon, 14 Dec 2026 17:53:54 +0800
 
-Over the past 12 months 224 series touched the rmap entry, drawing 1,106
-replies.
+vmemmap_optimize_folio() uses the caller-provided list for both
+replacement pages and displaced vmemmap backing pages.  This works only
+while VMEMMAP_OPTIMIZATION_PAGES is one: with multiple replacements, a
+displaced page can be consumed before the remaining replacements.
 
-Jann Horn - 3 replies.
+Keep each folio's optimization state on a private list and queue displaced
+pages after unused replacements.  Rollback can then restore every walked
+entry in address order.  This ordering also keeps each backing page
+populated with metadata for the address that stale TLB entries may still
+reach until the rollback flush completes.
 
-Remove them as a reviewer.
+Removing this implicit dependency makes the list handling more robust.
 
-Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-13-01225afefe67@kernel.org
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Link: https://patch.msgid.link/20261214095354.4174174-1-songmuchun@bytedance.com
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
 Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>
-Cc: Pratyush Yadav <pratyush@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: John Hubbard <jhubbard@nvidia.com>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Xu Xin <xu.xin@linux.dev>
-Cc: Chengming Zhou <chengming.zhou@linux.dev>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: David Rientjes <rientjes@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>
-Cc: Christoph Lameter <cl@gentwo.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
 Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Dennis Zhou <dennis@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Yosry Ahmed <yosry@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Jann Horn <jannh@google.com>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Qi Zheng <qi.zheng@linux.dev>
 
- MAINTAINERS |    1 -
- 1 file changed, 1 deletion(-)
+ mm/vmemmap-optimization.c |   36 ++++++++++++++++++++++--------------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
 
---- a/MAINTAINERS~maintainers-remove-inactive-rmap-reviewer
-+++ a/MAINTAINERS
-@@ -17815,7 +17815,6 @@ R:	Rik van Riel <riel@surriel.com>
- R:	Liam R. Howlett <liam@infradead.org>
- R:	Vlastimil Babka <vbabka@kernel.org>
- R:	Harry Yoo <harry@kernel.org>
--R:	Jann Horn <jannh@google.com>
- R:	Lance Yang <lance.yang@linux.dev>
- L:	linux-mm@kvack.org
- S:	Maintained
+--- a/mm/vmemmap-optimization.c~mm-vmemmap-optimization-remove-the-single-replacement-page-assumption
++++ a/mm/vmemmap-optimization.c
+@@ -393,7 +393,12 @@ static int vmemmap_optimize_pte(pte_t *p
+ 		dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
+ 	}
+ 
+-	list_add(&src->lru, walk->vmemmap_pages);
++	/*
++	 * Keep unused replacement pages at the front for later non-optimizable
++	 * PTEs, and displaced backing pages in address order for rollback.
++	 */
++	list_add_tail(&src->lru, walk->vmemmap_pages);
++
+ 	/*
+ 	 * Map the shared tail page writable intentionally. A lockless get that
+ 	 * read a non-zero refcount before the remap can still do its cmpxchg
+@@ -412,10 +417,10 @@ static int vmemmap_restore_pte(pte_t *pt
+ 	const struct folio *folio = page_folio(page);
+ 	struct page *src = pte_page(ptep_get(pte)), *dst;
+ 
+-	if (unlikely(!vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio))))
+-		return 0;
+-
+-	VM_WARN_ON_ONCE(folio_vmemmap_shared_tail_page(folio) != src);
++	if (likely(vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio))))
++		VM_WARN_ON_ONCE(folio_vmemmap_shared_tail_page(folio) != src);
++	else
++		list_add_tail(&src->lru, walk->vmemmap_pages);
+ 	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
+ 	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
+ 
+@@ -464,8 +469,8 @@ int vmemmap_pteify_folio(const struct fo
+ /**
+  * vmemmap_optimize_folio - optimize the vmemmap backing of a folio
+  * @folio:	folio whose vmemmap pages should be optimized.
+- * @vmemmap_pages: list holding replacement pages for the remap and displaced
+- *		backing pages for the caller to free.
++ * @vmemmap_pages: list accumulating unused replacement pages and displaced
++ *                 backing pages for the caller to free.
+  * @flags:	vmemmap remap control flags passed to vmemmap_remap_walk.
+  *
+  * Remap @folio's vmemmap so optimizable entries point at the shared tail page
+@@ -482,13 +487,15 @@ int vmemmap_pteify_folio(const struct fo
+ int vmemmap_optimize_folio(const struct folio *folio,
+ 		struct list_head *vmemmap_pages, unsigned long flags)
+ {
++	/* Stage this folio's vmemmap pages separately for rollback. */
++	LIST_HEAD(folio_vmemmap_pages);
+ 	unsigned long start = (unsigned long)folio_page(folio, 0);
+ 	unsigned long end = start + folio_vmemmap_size(folio);
+ 	gfp_t gfp_mask = GFP_KERNEL | __GFP_NOWARN;
+ 	int ret, nid = folio_nid(folio);
+ 	struct vmemmap_remap_walk walk = {
+ 		.remap_pte	= vmemmap_optimize_pte,
+-		.vmemmap_pages	= vmemmap_pages,
++		.vmemmap_pages	= &folio_vmemmap_pages,
+ 		.flags		= flags,
+ 	};
+ 
+@@ -504,17 +511,18 @@ int vmemmap_optimize_folio(const struct
+ 	if (!vmemmap_optimizable_order(folio_order(folio)))
+ 		return -EOPNOTSUPP;
+ 
+-	ret = vmemmap_alloc_page_list(vmemmap_pages, VMEMMAP_OPTIMIZATION_PAGES,
++	ret = vmemmap_alloc_page_list(&folio_vmemmap_pages, VMEMMAP_OPTIMIZATION_PAGES,
+ 				      nid, gfp_mask);
+ 	if (ret)
+ 		return ret;
+ 
+ 	ret = vmemmap_remap_range(start, end, &walk);
+-	if (!ret || !walk.nr_walked)
+-		return ret;
+-
+-	end = start + walk.nr_walked * PAGE_SIZE;
+-	vmemmap_restore_range(start, end, vmemmap_pages, 0);
++	if (ret && walk.nr_walked) {
++		end = start + walk.nr_walked * PAGE_SIZE;
++		vmemmap_restore_range(start, end, &folio_vmemmap_pages, 0);
++	}
++	/* Return pages left on @folio_vmemmap_pages for the caller to free. */
++	list_splice(&folio_vmemmap_pages, vmemmap_pages);
+ 
+ 	return ret;
+ }
 _
 
-Patches currently in -mm which might be from ljs@kernel.org are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
-mm-mlock-cap-mlock_count-at-1-for-batched-mlocks.patch
-mm-madvise-dont-hold-zapped-pages-over-a-uffd-wait.patch
-mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios.patch
+mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
+documentation-arch-powerpc-drop-the-vmemmap_deduprst-document.patch
+documentation-mm-generalize-vmemmap-optimization-documentation.patch
 
