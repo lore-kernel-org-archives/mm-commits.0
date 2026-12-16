@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381420;
-	b=sjmeM9Q/APFE6k8kHm9KNep8+yxPvHn98sSyuBYVqiR3Ib17PLLeQp3ucwRKtOzOpw1o
-	 zX/gCeQkoXa0RJVwEX/ji8wrnus9dmWSaU+IRrxY+sJL48WKgzbfJqRVVONB951+Qu3Zd
-	 gKig8MKmli/nSS09wmjElGCOsXUHPMKew3A56JTvMxvmE1FILgyqKMOBMQ345PUbcaBnK
-	 WxMmJTOm0Zu1DtxoIL8WjJD7iaFxMpWa3sasDONzV4CHpFNSdOO8F4k0DKs4xKzNMFz3T
-	 9Mwx8mfRra6yg/GvdCji0uAHuLEBQzEoV4gGs0hS7ts5xZDzHl2AN+z8UFfz1Z6o/bg==
+	t=1797381421;
+	b=XWGRwXnWvxzHjY2MY8I/4Jz/B6xBoOVckEh+mvhPSxRfoCmzmxgEpwARwm+3JswJgeIU
+	 cT8wi2bQsGQoDU9lTBriP72ukxu6pYQhBHge9vYkSvg57fW84sWTCSBbyFHbkXNq6HO2x
+	 dRbmkmRX0O+GiSpygljVOhZe3YHazs74jOr7o7tEXFKlFKIqgZYJtnU440SqjESghjFtg
+	 MrOd0m/JqSPnzTIlVxvD/1wLZEImsoTms8cybgIQGewa6eTRsWr62JfvrDMBJhsVc77bN
+	 Q/hDKqyNt5CRPFhGUHvo0n5IIR+jmeXnzzLmQNA25AVSQXvvEPzoM6mSv9mjbtrOwgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381421;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=hMNem6+3w8ulXIOI+Q3tVe25hRD2sFJDxTTcpAxzVT4=;
-	b=AxfH1btEiC7dRpHV8j0pdL1WCoXUZ2YEr9JFsnvh9YHg7ci6HLlj316F90jNjtLvjuxl
-	 X7UXj66uXmTfHj1zDZJuT9EZjvgT8CyShWvmDC5/MORHhy8UIT+4849dgN197SDWCrT+3
-	 lfU0F+fOj6H1p+505qNHcssPl97KGTLXlYywVKxcukgif5sE7gAOxoGyQCITZ6L6RA28A
-	 9E0QJCIL42CeLrQILO6wlK694/VRCI8T2jD93vNEIZqbsBq/s7q2grJqk6G7SDSMI74/6
-	 z9ul5ucaU9+vkxTIGynqLKoYmq+vLzNdwrQfEAkXYcXb7A2tRyEYHpJAZaz8Mt1NJCQ==
+	bh=p7QsWSMrLqMB8sGiWGIbyoZPAKAxPV+pVcCciublbiU=;
+	b=iGqoE3Vuc5Vzp/5ZOF72SpBDJnkNc+80W7+nt1DrEBhZIcHSEFFJHDQb4Nm//xilAmfc
+	 faX8Wn5ZNaTPHbimV2tZEoI0771VhuOPaUmKWGBrMOejoDgBb3Bbxiy+VYplBi3323Clr
+	 n/DnXFktcGkCgUrlQ6moBAFJ0kTLTzAHgFeT8JujapR3kIZeoOtUuxkkzBIUXgP+bh+RG
+	 40j009QrBeoJgELSPcq6SWpL71wI63F5CvbeKtmYnuJmVn0WP1c1tPyWvwgwgnFfLFZ7w
+	 m53gBGDuC28qo4MFZMg9lheEodW2tXMlHhV4rqwvDb1+9lD9PXjlJK275K4pDkMElpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EUX5Y1WM;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Le3Q82NR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B41606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:36:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F98B606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EUX5Y1WM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C7601F00936;
-	Wed, 16 Dec 2026 00:36:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Le3Q82NR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F09A01F00936;
+	Wed, 16 Dec 2026 00:37:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381419;
-	bh=hMNem6+3w8ulXIOI+Q3tVe25hRD2sFJDxTTcpAxzVT4=;
+	d=linux-foundation.org; s=korg; t=1797381421;
+	bh=p7QsWSMrLqMB8sGiWGIbyoZPAKAxPV+pVcCciublbiU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=EUX5Y1WM0vkohUct5EjJBAv5hGbS+k5+nnndLbOY+9lzaE6MokccDVwehFa28tDjt
-	 KfncwvGoWVcODBDt6BwpxsrosZeXjhF4WPmGh7LbK+2LweBLURQfaswRAZD+K9mNs0
-	 qZszoLQUhNbScTjdg8/QVU4uqYSgOokPcga6iiqk=
-Date: Tue, 15 Dec 2026 16:36:58 -0800
+	b=Le3Q82NRc317wApBBScIu3ttlZXX1xLX/ir2klHuqHSY4tlkz2nml+hY06HsPkkoN
+	 1wbgFYPjzQbD6Rwi+yjY6MktICoyO7yq3zXLGjECNjk/clG5sS+vnqbrrCtjUUSXdW
+	 DfeqePl9Z7L9+ifuCqzGGYGiJfCu8Cka8A1J5Ckw=
+Date: Tue, 15 Dec 2026 16:37:00 -0800
 To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
 	yuanchu@google.com,ying.huang@linux.alibaba.com,xu.xin@linux.dev,
 	wufan@kernel.org,willy@infradead.org,weixugc@google.com,
@@ -62,10 +62,10 @@ To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
 	alexander.shishkin@linux.intel.com,adrian.hunter@intel.com,acme@kernel.org,
 	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-6-bf3fade93064@kernel.org>
-References: <20261124-late-2026-vma-flags-v2-6-bf3fade93064@kernel.org>
-Subject: [merged mm-stable] uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch removed from -mm tree
-Message-Id: <20261216003659.3C7601F00936@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-vma-flags-v2-7-bf3fade93064@kernel.org>
+References: <20261124-late-2026-vma-flags-v2-7-bf3fade93064@kernel.org>
+Subject: [merged mm-stable] perf-convert-vma-flag-tests-to-use-vma_flags_t.patch removed from -mm tree
+Message-Id: <20261216003700.F09A01F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -77,24 +77,24 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: uprobes: convert VMA flag tests to use vma_flags_t
+     Subject: perf: convert VMA flag tests to use vma_flags_t
 has been removed from the -mm tree.  Its filename was
-     uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
+     perf-convert-vma-flag-tests-to-use-vma_flags_t.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: uprobes: convert VMA flag tests to use vma_flags_t
-Date: Tue, 24 Nov 2026 17:07:58 +0000
+Subject: perf: convert VMA flag tests to use vma_flags_t
+Date: Tue, 24 Nov 2026 17:07:59 +0000
 
 Replace use of the legacy vm_flags_t flags with vma_flags_t values in the
-uprobes VMA validity checks.
+perf mmap and mmap event logic.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-6-bf3fade93064@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-7-bf3fade93064@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
@@ -173,47 +173,109 @@ Cc: Fan Wu <wufan@kernel.org>
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
 Cc: Ondrej Mosnáček <omosnacek@gmail.com>
 
- kernel/events/uprobes.c |   12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ kernel/events/core.c |   26 ++++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
---- a/kernel/events/uprobes.c~uprobes-convert-vma-flag-tests-to-use-vma_flags_t
-+++ a/kernel/events/uprobes.c
-@@ -134,12 +134,14 @@ static void uprobe_warn(struct task_stru
-  */
- static bool valid_vma(struct vm_area_struct *vma, bool is_register)
+--- a/kernel/events/core.c~perf-convert-vma-flag-tests-to-use-vma_flags_t
++++ a/kernel/events/core.c
+@@ -7242,6 +7242,7 @@ static int map_range(struct perf_buffer
+ 		unsigned long va = vma->vm_start + PAGE_SIZE * pagenum;
+ 		struct page *page = perf_mmap_to_page(rb,
+ 				vma_start_pgoff(vma) + pagenum);
++		vma_flags_t vma_flags = vma->flags;
+ 
+ 		if (page == NULL) {
+ 			err = -EINVAL;
+@@ -7249,8 +7250,9 @@ static int map_range(struct perf_buffer
+ 		}
+ 
+ 		/* Map readonly, perf_mmap_pfn_mkwrite() called on write fault. */
++		vma_flags_clear(&vma_flags, VMA_SHARED_BIT);
+ 		err = remap_pfn_range(vma, va, page_to_pfn(page), PAGE_SIZE,
+-				      vm_get_page_prot(vma->vm_flags & ~VM_SHARED));
++				      vma_flags_to_page_prot(vma_flags));
+ 		if (err)
+ 			break;
+ 	}
+@@ -7368,7 +7370,7 @@ static int perf_mmap_rb(struct vm_area_s
+ 	if (!perf_mmap_calc_limits(vma, &user_extra, &extra))
+ 		return -EPERM;
+ 
+-	if (vma->vm_flags & VM_WRITE)
++	if (vma_test(vma, VMA_WRITE_BIT))
+ 		rb_flags |= RING_BUFFER_WRITABLE;
+ 
+ 	rb = rb_alloc(nr_pages,
+@@ -7449,7 +7451,7 @@ static int perf_mmap_aux(struct vm_area_
+ 
+ 		WARN_ON(!rb && event->rb);
+ 
+-		if (vma->vm_flags & VM_WRITE)
++		if (vma_test(vma, VMA_WRITE_BIT))
+ 			rb_flags |= RING_BUFFER_WRITABLE;
+ 
+ 		ret = rb_alloc_aux(rb, event, pgoff_start, nr_pages,
+@@ -7484,7 +7486,7 @@ static int perf_mmap(struct file *file,
+ 	if (event->cpu == -1 && event->attr.inherit)
+ 		return -EINVAL;
+ 
+-	if (!(vma->vm_flags & VM_SHARED))
++	if (!vma_test(vma, VMA_SHARED_BIT))
+ 		return -EINVAL;
+ 
+ 	ret = security_perf_event_read(event);
+@@ -9862,7 +9864,7 @@ static int perf_event_mmap_match(struct
  {
--	vm_flags_t flags = VM_HUGETLB | VM_MAYEXEC | VM_MAYSHARE;
-+	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-+					     VMA_MAYSHARE_BIT);
+ 	struct perf_mmap_event *mmap_event = data;
+ 	struct vm_area_struct *vma = mmap_event->vma;
+-	int executable = vma->vm_flags & VM_EXEC;
++	bool executable = vma_test(vma, VMA_EXEC_BIT);
  
- 	if (is_register)
--		flags |= VM_WRITE;
-+		vma_flags_set(&forbidden, VMA_WRITE_BIT);
+ 	return (!executable && event->attr.mmap_data) ||
+ 	       (executable && (event->attr.mmap || event->attr.mmap2));
+@@ -9895,7 +9897,7 @@ static void perf_event_mmap_output(struc
+ 		if (use_build_id)
+ 			misc |= PERF_RECORD_MISC_MMAP_BUILD_ID;
+ 	}
+-	if (!(mmap_event->vma->vm_flags & VM_EXEC))
++	if (!vma_test(mmap_event->vma, VMA_EXEC_BIT))
+ 		misc |= PERF_RECORD_MISC_MMAP_DATA;
  
--	return vma->vm_file && (vma->vm_flags & flags) == VM_MAYEXEC;
-+	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
-+		!vma_test_any_mask(vma, forbidden);
- }
+ 	perf_event_header__init(&mmap_event->event_id.header, &sample,
+@@ -9946,19 +9948,19 @@ static void perf_event_mmap_event(struct
+ 	char *buf = NULL;
+ 	char *name = NULL;
  
- static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
-@@ -286,7 +288,7 @@ static bool valid_ref_ctr_vma(struct upr
- 	return uprobe->ref_ctr_offset &&
- 		vma->vm_file &&
- 		file_inode(vma->vm_file) == uprobe->inode &&
--		(vma->vm_flags & (VM_WRITE|VM_SHARED)) == VM_WRITE &&
-+		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
- 		vma->vm_start <= vaddr &&
- 		vma->vm_end > vaddr;
- }
-@@ -1607,7 +1609,7 @@ int uprobe_mmap(struct vm_area_struct *v
- 		return 0;
+-	if (vma->vm_flags & VM_READ)
++	if (vma_test(vma, VMA_READ_BIT))
+ 		prot |= PROT_READ;
+-	if (vma->vm_flags & VM_WRITE)
++	if (vma_test(vma, VMA_WRITE_BIT))
+ 		prot |= PROT_WRITE;
+-	if (vma->vm_flags & VM_EXEC)
++	if (vma_test(vma, VMA_EXEC_BIT))
+ 		prot |= PROT_EXEC;
  
- 	if (vma->vm_file &&
--	    (vma->vm_flags & (VM_WRITE|VM_SHARED)) == VM_WRITE &&
-+	    vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
- 	    mm_flags_test(MMF_HAS_UPROBES, vma->vm_mm))
- 		delayed_ref_ctr_inc(vma);
+-	if (vma->vm_flags & VM_MAYSHARE)
++	if (vma_test(vma, VMA_MAYSHARE_BIT))
+ 		flags = MAP_SHARED;
+ 	else
+ 		flags = MAP_PRIVATE;
  
+-	if (vma->vm_flags & VM_LOCKED)
++	if (vma_test(vma, VMA_LOCKED_BIT))
+ 		flags |= MAP_LOCKED;
+ 	if (vma_is_hugetlb(vma))
+ 		flags |= MAP_HUGETLB;
+@@ -10124,7 +10126,7 @@ static void perf_addr_filters_adjust(str
+ 	 * Data tracing isn't supported yet and as such there is no need
+ 	 * to keep track of anything that isn't related to executable code:
+ 	 */
+-	if (!(vma->vm_flags & VM_EXEC))
++	if (!vma_test(vma, VMA_EXEC_BIT))
+ 		return;
+ 
+ 	rcu_read_lock();
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
