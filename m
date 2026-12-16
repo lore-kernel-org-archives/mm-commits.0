@@ -1,67 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381462;
-	b=UsMXJgJ0RpXnrwo7pabiTEyj2CMtF+yzyiBpvTnfN4vz4IGKKCR6uXyQ3Rc1zSq/QM9v
-	 9bWvcbNqmqN1kUBsuOkhyzWoUKps1xNajfAerqwHfBMMx6dSif4tQlOKymtg5AchtUP5U
-	 +snH765TeETPl3L9r/37qSys71/rJS9oSI5uufLKuSXLO60JnW06oSWeA09tl8w7FcR3a
-	 pgQMYeEyDrbQ2uIy6NEg4hVgzb/WYzlBZI5IKyqIOXIIXhIaLPgwCUHE9/qhOkUzMDGUp
-	 yJmH1OvfNPpI4J8Gz2PD6ozMxi2K3GGoAF85zCfNpq5/mUQOKyP23deXz98AvIEUWgg==
+	t=1797381464;
+	b=t7RKWjRvKjnJahj2pxnTLxE4y4HXo60G3bIowOuueFUBy0/PzQqsgbXBNL18K0GJXBB7
+	 XyT8Wqm892hXgKZK6TyhNx2tvfwnwX7To5KM+h6fMWwQY3abcXNRSQueGxZbTsibUvpDf
+	 qycs7oW7RdbzRHN8gyQlYPPoD8WBQVJpBg8yfbGIwLmd2T+XVgFE74ovkkgenxQks6+mL
+	 rRvIAvTDhTU2Ot0QYsuSKLC8vAxJq4bg9LVH8xdbtKbJlLmVZuS6Dkyfmxts93dqSi6rV
+	 n+6ZqJDPUaf12b6Pw7EdV0ltFdseCq8MP3DkF4mphTJHnl31e7jfI+6pm1/kMKSzSuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381464;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=hIUu+/V8y7o6W0nkQ5Tqc+1VYzZ2EmK49mnOiAfzFRY=;
-	b=CLV5hLqVk2ovK1rGkteeSm341SMXGYvgB9KckOklD2PfZVjJbpho3+UvFCk7SKElLuZS
-	 gJo04H4qe3g0UkwPCcih3Uds2KsBnqmnMR670wAsUdyMRGFYq5q1haalPyOUqOaJhXd8q
-	 /sqUZwZPBv3bg0F2K/miP5LUoeklYUxdjVhmAF57cPXaDUeQg9FVKZWy7zGuvpKJeaojS
-	 8qzd5s7sLK62fWBjBeb/ZHGzSYGIvLqSrSMv0oxlzZLIjBYq9jsw1C7J8JTTi8ThE9g2e
-	 hRese4ELZiB+9AFo96L5EPjUoSNR0Ag8YZyE8rny08VxEuWYwwHQgI11JbOnoPRe4Vg==
+	bh=yAKmsIbFBPNznv27+MFHdJM/gpISYiogVCv0nl7tRpA=;
+	b=1IXnIsFMRKYI7KJJoG2/bspbIe7QjIn5oqa9gKqeM6wzqp9b3dLamAIF6NtI1vt1NvXN
+	 GqTXKUDUoHSYxGlSJ/t5NzEBVWKpYwbuEDMLHbys93+MoXYziSsuDzfe07mBw43SHduGq
+	 VIvmsfj02Fg0XDf3PlUErGGZlyH+hJcncS25ogQydiqjsAcKbG5HJzq72OukqZwEBbzxD
+	 YcWIGN9+axxQcVA6aZRo9FtnaTZzpsRycM0wDbARo+YsgsIXtd/LJvNTot9ymYKhkT4Ap
+	 SeZ7q+O5QkMws/LiwnbomVaLd7CzEECh3eZmy1yaI8+9KHRdBWXveFTOexNbVqAEW8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IKIE9GdH;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=F6D1yPhJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F6FA606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179E0606A31D;
+	Wed, 16 Dec 2026 00:37:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=IKIE9GdH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C3BF1F00936;
-	Wed, 16 Dec 2026 00:37:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=F6D1yPhJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8F161F00936;
+	Wed, 16 Dec 2026 00:37:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381462;
-	bh=hIUu+/V8y7o6W0nkQ5Tqc+1VYzZ2EmK49mnOiAfzFRY=;
+	d=linux-foundation.org; s=korg; t=1797381463;
+	bh=yAKmsIbFBPNznv27+MFHdJM/gpISYiogVCv0nl7tRpA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=IKIE9GdHoCHZOYy+ozjCM5v6dvB6evG/jIT3fqshPPQpoTN7pXar02VX+okDp0aIQ
-	 Xth5WAr6v0aCE4y4czZIZhBeaH7Ls/c8h6AsU788bjswE3mLHPJFDlX9o97v4KwShS
-	 QJgJble0g1iexB6UNOXcRyn9kgGbWqYJG+Mw4+cI=
-Date: Tue, 15 Dec 2026 16:37:41 -0800
+	b=F6D1yPhJZ6HslpYqT7ChMQp6vM89Qy1rxR5GlwItCMNUvstKR9vSmA9tlq9b3EbjX
+	 XWmunocBBr8QL/U67MXVwRFFAaLtAvYtTSobguDVO/ByG3ckoxqlgcSbGp+PMwRlcX
+	 +3iIxNv/WsBlpdVxqZTaBK+AT6jW+5+L31bgoN+Y=
+Date: Tue, 15 Dec 2026 16:37:43 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
-	skhan@linuxfoundation.org,shy828301@gmail.com,shakeel.butt@linux.dev,
-	sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
+	stable@vger.kernel.org,skhan@linuxfoundation.org,shy828301@gmail.com,
+	shakeel.butt@linux.dev,sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
 	roman.gushchin@linux.dev,ritesh.list@gmail.com,rientjes@google.com,
 	riel@surriel.com,rdunlap@infradead.org,rakie.kim@sk.com,pfalcato@suse.de,
 	peterx@redhat.com,osalvador@kernel.org,nao.horiguchi@gmail.com,
 	muchun.song@linux.dev,mhocko@suse.com,mgorman@suse.de,
-	matthew.brost@intel.com,mason@kernel.org,ljs@kernel.org,lihongfu@kylinos.cn,
+	matthew.brost@intel.com,ljs@kernel.org,lihongfu@kylinos.cn,
 	lihongbo22@huawei.com,liam@infradead.org,lance.yang@linux.dev,
 	kraxel@redhat.com,kas@kernel.org,jthoughton@google.com,
 	joshua.hahnjy@gmail.com,joern@lazybastard.org,jinmengzhou22@gmail.com,
 	jiaqiyan@google.com,jgg@ziepe.ca,jannh@google.com,hughd@google.com,
 	harry@kernel.org,hannes@cmpxchg.org,guillaume@morinfr.org,gourry@gourry.net,
-	dave@stgolabs.net,corbet@lwn.net,byungchul@sk.com,brauner@kernel.org,
-	baolin.wang@linux.alibaba.com,baohua@kernel.org,azpijr@gmail.com,
-	axelrasmussen@google.com,apw@canonical.com,apopple@nvidia.com,
-	aneesh.kumar@kernel.org,almasrymina@google.com,ak@linux.intel.com,
-	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
+	david@kernel.org,dave@stgolabs.net,corbet@lwn.net,byungchul@sk.com,
+	brauner@kernel.org,baolin.wang@linux.alibaba.com,baohua@kernel.org,
+	azpijr@gmail.com,axelrasmussen@google.com,apw@canonical.com,
+	apopple@nvidia.com,aneesh.kumar@kernel.org,almasrymina@google.com,
+	ak@linux.intel.com,airlied@redhat.com,aarcange@redhat.com,mason@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-10-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-10-c58829b0625c@kernel.org>
-Subject: [merged mm-stable] mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch removed from -mm tree
-Message-Id: <20261216003742.1C3BF1F00936@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-11-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-11-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch removed from -mm tree
+Message-Id: <20261216003743.C8F161F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -73,54 +73,44 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
+     Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it.patch
+     mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb_cma: reset hugetlb_cma_size if the arch doesn't support it
-Date: Tue, 08 Dec 2026 15:50:02 +0100
+From: Chris Mason <mason@kernel.org>
+Subject: mm/hugetlb: fix truncated copy result in UFFDIO_COPY
+Date: Tue, 08 Dec 2026 15:50:03 +0100
 
-With hugetlb_cma=, hugetlb_cma_reserve() reserves CMA areas for gigantic
-huge pages. If it ends up not reserving anything, it sets
-hugetlb_cma_size to 0, as it is the signal to the rest of hugetlb that
-the hugetlb CMA area exists.
+Folios that span more bytes than can fit into an unsigned integer (e.g.,
+16 GiB folios on arm64) are problematic with UFFDIO_COPY: the result
+from copy_folio_from_user() can be truncated, possibly indicating
+success instead of an error.
 
-However, if the architecture does not support hugetlb CMA,
-hugetlb_cma_reserve() only warns and returns, but leaves
-hugetlb_cma_size as set by the command line.
+We will then continue with the folio that has stale data, and make it
+accessible to user space.
 
-Consequently, we skip the boot-time allocation of gigantic huge pages,
-which matters on architectures where gigantic huge pages are allocated at
-boot, like powerpc with the hash MMU in an LPAR, where the firmware
-provides 16G pages. Further, we disable demotion of small huge pages and
-don't clear hugetlb_cma_only, so gigantic huge pages cannot be allocated
-at all.
+For example, if copy_folio_from_user() fails such that the number of
+bytes not copied is a multiple of 4 GiB, we'll get an effective ret ==
+0.
 
-This only affects architectures with gigantic huge pages but without
-hugetlb CMA support, such as sparc64, sh, or powerpc with the hash MMU in
-an LPAR.
+Let's fix it by simply testing the return value directly.
 
-The fix is trivial, so let's just reset hugetlb_cma_size like we do on
-the other paths that don't reserve anything.
+This has medium urgency, as it's an information leak.
 
-This has low urgency, as it requires passing hugetlb_cma= on one of these
-architectures. No need to CC stable.
-
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-10-c58829b0625c@kernel.org
-Fixes: dbda8feadfa4 ("mm/hugetlb: avoid hardcoding while checking if cma is enabled")
+[david@kernel.org: cleanup code and description]
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-11-c58829b0625c@kernel.org
+Fixes: 8fb5debc5fcd ("userfaultfd: hugetlbfs: add hugetlb_mcopy_atomic_pte for userfaultfd support")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Hongfu Li <lihongfu@kylinos.cn>
+Reviewed-by: Hongfu Li <lihongfu@kylinos.cn>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
 Cc: Mina Almasry <almasrymina@google.com>
 Cc: Davidlohr Bueso <dave@stgolabs.net>
@@ -174,24 +164,33 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: <stable@vger.kernel.org>
 
- mm/hugetlb_cma.c |    1 +
- 1 file changed, 1 insertion(+)
+ mm/hugetlb.c |    5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
---- a/mm/hugetlb_cma.c~mm-hugetlb_cma-reset-hugetlb_cma_size-if-the-arch-doesnt-support-it
-+++ a/mm/hugetlb_cma.c
-@@ -249,6 +249,7 @@ void __init hugetlb_cma_reserve(void)
- 	order = arch_hugetlb_cma_order();
- 	if (!order) {
- 		pr_warn("hugetlb_cma: the option isn't supported by current arch\n");
-+		hugetlb_cma_size = 0;
- 		return;
- 	}
+--- a/mm/hugetlb.c~mm-hugetlb-fix-truncated-copy-result-in-uffdio_copy
++++ a/mm/hugetlb.c
+@@ -6575,11 +6575,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+ 			goto out;
+ 		}
  
+-		ret = copy_folio_from_user(folio, (const void __user *) src_addr,
+-					   false);
+-
+ 		/* fallback to copy_from_user outside mmap_lock */
+-		if (unlikely(ret)) {
++		if (unlikely(copy_folio_from_user(folio, (const void __user *)src_addr, false))) {
+ 			ret = -ENOENT;
+ 			/* Free the allocated folio which may have
+ 			 * consumed a reservation.
 _
 
-Patches currently in -mm which might be from david@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
+mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+mm-mlock-dont-mlock-zone_device-folios.patch
+mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
 
