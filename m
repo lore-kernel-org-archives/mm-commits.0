@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381482;
-	b=IXyUy4FPhgH6kQLDt3GYwjPAyeJJRa3xy68cFXcA5lnIxaloSPeAcSMMhBKMYo16qWA6
-	 7B1+bkBwNdu95dh/AIuLMT5BseftGhV9lL8RETkZmUl6AOyLU4fDc2uwypFoc2/Hi8D2S
-	 RIux7g0FGnO4b2hntREm5GdFrDhWeR0kfCiQLw7OPyv6bueLm8ffEid7Zql1yRcjb6q+M
-	 xB/6+N6taKPiPPdlJezeWCoadlqOEzziKlxy5IgFrp+k+H1YjQe6xqyRL/8rtb7lO+R1n
-	 qVXCn03tWiD5/zPVQRq16RgIawgvshgtvTpSRdcWfkos9rsj5LeX6/F8D/HpwFBNokQ==
+	t=1797381484;
+	b=TseLynFq+xgujLNoR+rXQt7jxeJP/Or+rb+VjXbhkpRle8WuO0Qfr4a9+TBgOJP3rbXD
+	 srxPPz6FV+1hYPty+HgaF+eiZ9K/9Cwg8n7900d/eCsusPc3f3mxkaGxAY3BIaJemXtlP
+	 UAVSuSu9YBN1OhYsc9g1H1MWVlE94k2O01fdoPQGtWaDIzOqn1XNiIl6aj17VK425/nBr
+	 rqgYDh19cZ2zuky+1yQAQJndd3Mt1aECiTRTDmnhusU68N0Nu45WhYNsTlW6Z/SdV49c2
+	 BrUHoJJX5/dCgBp1L+YXdwp7qCWv58XXjgbmvaf10ltb5o1FwFOJxvNpOdfN+NnDlNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381484;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=QUWjO/oC4LkEksMZoWjCgvtv5eChUvsoMFk6cFX7XEU=;
-	b=1tSYSyiE1Fdsg6/0aGeQ8UEl/SLydP+QWDvB/idx5N8mL27KfZ9g0pwiIGGWR1pDMxty
-	 CQBd5EOQed5s++8+0Q8Ikt3Gvdi7PuQ4JWqFrOW/hpi59DtRacknXTWxpVW58mguM/Mv6
-	 PCot8RSXjxGXQIvvZ1sqT6X/4qjny5grwNBy+nqFxkExhW6biR0kQ9SO9PZxnEcRM1+dV
-	 t6DW5pcoS/9bbZpZpj/pxDGr7u4QVoG5x8AqvDXiCU+u8sK+LL14K3qU7LOvHFvWHHuna
-	 A/x/K4Thzpy4F9qWWizngzk7y+BW56L89BgFwyq/I74cOdNsL6dkp2AduyqPOjuRBig==
+	bh=2EjcaH4Tn7Vkmua9FZy45OCzmVgUuZRSUIoxv7yPv/E=;
+	b=MkK3IQXkDginoaPBmEl15A34r3DLJ5aaQAGX+axib0X3Hg+svRtB7KxmMYllOq5amZeY
+	 Wg218FDmTu/+Bo4wXqyxQuVMI34B/OziPnFln1SHrPi0vLbe59TsdUIslkazsFHdQD/rS
+	 ke8Uk4m0rVRbRk1CAmreduf9XaljYH5QUPKFszEMVYrsYD6O9jGzjVtx+7E7K9z+9O8P5
+	 KNWQ/8+WdUi5PVgsDAoIduXr2doZ+pj6lhi4ds49NBNutOr+fpLprOQgAOP0cfJ0nDBC2
+	 bXgJoPb3ES+0IGm6m6p+MuzyJgzHeW1NV6BRx3IkaUUNmimksuocl7Hm4VuushUGTOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2LCi1sHg;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1cwoVu3h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B933B606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:38:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8D3606A329;
+	Wed, 16 Dec 2026 00:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2LCi1sHg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EA751F00936;
-	Wed, 16 Dec 2026 00:38:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1cwoVu3h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297FB1F01565;
+	Wed, 16 Dec 2026 00:38:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381482;
-	bh=QUWjO/oC4LkEksMZoWjCgvtv5eChUvsoMFk6cFX7XEU=;
+	d=linux-foundation.org; s=korg; t=1797381484;
+	bh=2EjcaH4Tn7Vkmua9FZy45OCzmVgUuZRSUIoxv7yPv/E=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2LCi1sHgFmNQx6A4lKN/Ery+8kEnQ2wCAULFMdubv6B8tNj5Pm+ntTQc4KaJzbHpS
-	 bdkTcAVcLtxn8sAGbTyyah3ZIqAqSIsneWdl3gzXuJYkoAaOmC+37sDBgDtSk9XkPO
-	 hXBYf5yiNo0C0Muv3jFJ3AnFlYkaJe3b8dMqXU+w=
-Date: Tue, 15 Dec 2026 16:38:02 -0800
+	b=1cwoVu3haCP7oGm4zKBCOQ8ucRqJh5tbcyD8F3yByv21qggGcmjc6eeqtRV09G83E
+	 XAPpaYGHx3L3Xvko/ej6ygue9pLNOB6Lko8UIVw3JLuICNBEMVu+QAAYgCvrq02VBC
+	 4EW1EsFiF9etpZhaPqw4TPmPq1/c/bUOUdPKPz0U=
+Date: Tue, 15 Dec 2026 16:38:03 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
-	skhan@linuxfoundation.org,shy828301@gmail.com,shakeel.butt@linux.dev,
-	sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
+	stable@vger.kernel.org,skhan@linuxfoundation.org,shy828301@gmail.com,
+	shakeel.butt@linux.dev,sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
 	roman.gushchin@linux.dev,ritesh.list@gmail.com,rientjes@google.com,
 	riel@surriel.com,rdunlap@infradead.org,rakie.kim@sk.com,pfalcato@suse.de,
 	peterx@redhat.com,osalvador@kernel.org,nao.horiguchi@gmail.com,
@@ -58,10 +58,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-22-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-22-c58829b0625c@kernel.org>
-Subject: [merged mm-stable] hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch removed from -mm tree
-Message-Id: <20261216003802.6EA751F00936@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-23-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-23-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch removed from -mm tree
+Message-Id: <20261216003804.297FB1F01565@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -73,50 +73,43 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: hugetlbfs: zero all hugetlbfs-specific fields of new inodes
+     Subject: mm/rmap: don't fail unmapping hugetlb folios from private VMAs
 has been removed from the -mm tree.  Its filename was
-     hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes.patch
+     mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: hugetlbfs: zero all hugetlbfs-specific fields of new inodes
-Date: Tue, 08 Dec 2026 15:50:14 +0100
+Subject: mm/rmap: don't fail unmapping hugetlb folios from private VMAs
+Date: Tue, 08 Dec 2026 15:50:15 +0100
 
-hugetlbfs_get_inode() initializes the seals of new hugetlbfs inodes, and
-the hugetlbfs inode tracepoints record them.
+Before unmapping a hugetlb page cache folio, try_to_migrate_one() and
+try_to_unmap_poisoned_hugetlb_one() try to unshare the PMD table, which
+requires the hugetlb VMA lock in write mode.
 
-However, we don't initialize the seals in two cases:
+As we already hold the i_mmap_rwsem, we can only trylock it, and give up
+if that fails.
 
- (1) For the root inode through hugetlbfs_get_root()
+Since private hugetlb VMAs have a VMA lock as well, the trylock can also
+fail on private VMAs, for example while another thread is faulting in
+that VMA. PMD table sharing does not apply in private VMAs, so there is
+nothing to unshare and we fail for no reason: migration fails more
+often, and memory failure might leave a poisoned folio mapped.
 
- (2) For an inode that alloc_inode() destroys right away because
-     inode_init_always() failed.
+Let's fix it by only taking the VMA lock and trying to unshare if PMD
+tables can be shared.
 
-Consequently, when such an inode is evicted or destroyed with the
-tracepoints enabled, we record stale seals, and KMSAN reports an
-uninit-value.
+Fortunately, we can drop the anon folio checks now.
 
-Reproduced by closing a hugetlb memfd with seals, and mounting and
-unmounting hugetlbfs with the hugetlbfs_evict_inode tracepoint enabled:
-the root inode reports the seals of the memfd.
+This has low urgency, as it requires racing with, for example, a page
+fault in the private VMA, and migration is usually retried.
 
-Let's fix it by zeroing all hugetlbfs-specific inode fields when
-allocating the inode in hugetlbfs_alloc_inode().
-
-We can now drop the manual initialization of resv_map in
-hugetlbfs_get_root().
-
-This has low urgency, as it only affects the tracepoints. No need to CC
-stable.
-
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-22-c58829b0625c@kernel.org
-Fixes: 318580ad7f28 ("hugetlbfs: support tracepoint")
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-23-c58829b0625c@kernel.org
+Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
 Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Oscar Salvador <osalvador@kernel.org>
@@ -177,28 +170,40 @@ Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: <stable@vger.kernel.org>
 
- fs/hugetlbfs/inode.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/rmap.c |    6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-zero-all-hugetlbfs-specific-fields-of-new-inodes
-+++ a/fs/hugetlbfs/inode.c
-@@ -903,7 +903,6 @@ static struct inode *hugetlbfs_get_root(
- 		simple_inode_init_ts(inode);
- 		inode->i_op = &hugetlbfs_dir_inode_operations;
- 		inode->i_fop = &simple_dir_operations;
--		HUGETLBFS_I(inode)->resv_map = NULL;
- 		/* directory inodes start off with i_nlink == 2 (for "." entry) */
- 		inc_nlink(inode);
- 		lockdep_annotate_inode_mutex_key(inode);
-@@ -1210,6 +1209,7 @@ static struct inode *hugetlbfs_alloc_ino
- 		return NULL;
- 	}
- 	p->vfs_inode.i_mode = 0;
-+	memset_after(p, 0, vfs_inode);
- 	return &p->vfs_inode;
- }
+--- a/mm/rmap.c~mm-rmap-dont-fail-unmapping-hugetlb-folios-from-private-vmas
++++ a/mm/rmap.c
+@@ -2049,7 +2049,7 @@ static bool try_to_unmap_poisoned_hugetl
+ 	 * acquiring vma_lock BEFORE i_mmap_rwsem. We can only try lock here and
+ 	 * fail if unsuccessful.
+ 	 */
+-	if (!folio_test_anon(folio)) {
++	if (__vma_shareable_lock(vma)) {
+ 		struct mmu_gather tlb;
  
+ 		VM_WARN_ON_ONCE(!(flags & TTU_RMAP_LOCKED));
+@@ -2580,8 +2580,6 @@ static bool try_to_migrate_one(struct fo
+ 				 PageAnonExclusive(subpage);
+ 
+ 		if (folio_test_hugetlb(folio)) {
+-			bool anon = folio_test_anon(folio);
+-
+ 			/*
+ 			 * huge_pmd_unshare may unmap an entire PMD page.
+ 			 * There is no way of knowing exactly which PMDs may
+@@ -2601,7 +2599,7 @@ static bool try_to_migrate_one(struct fo
+ 			 * i_mmap_rwsem.  We can only try lock here and
+ 			 * fail if unsuccessful.
+ 			 */
+-			if (!anon) {
++			if (__vma_shareable_lock(vma)) {
+ 				struct mmu_gather tlb;
+ 
+ 				VM_BUG_ON(!(flags & TTU_RMAP_LOCKED));
 _
 
 Patches currently in -mm which might be from david@kernel.org are
