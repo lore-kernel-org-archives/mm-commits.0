@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381489;
-	b=qY8loXaiTD3N1YJR8dTMMkW2b+PrmCu534P2I1MBw9pDQlJ9Yj9x0bNpLlIYRdHKx+S4
-	 wbveE8wxbsMFeFfyXM+AaR4B/rdaHJRkeWt0AUj7IEpOM85JutqzOypvWZHkRES09MUVO
-	 D3o/vGTSur/aqyTFoFwInh/Af4OIZu/hNfxWWNEyPYRbCmVvho/HuKzLi01XyygFngJl8
-	 CjLwNhsEbZYXEz5zfKNzDQsbNIVUdbatKv86oyT3+dYI6tkYd73y/8yMYiZ7tQ9EwI5bi
-	 q+Zm48I9tyiG8yfRC00+XEeal5udv6ygWu00xIiQCPsH1mi1cMIbwtE7Zjc8iymKPng==
+	t=1797381491;
+	b=wgvigJkeqb3jmwIjDDJyTMbYTq/htxx7RGr8MsmM9ONI8GGe7FNwR7ow6Aywg+xQPXam
+	 kdqenH3xBgzXEu57Ovc3NWGUeCgi2YDY7JkJeDAR08qF7tZ/UDpHCywD4+sVuGP2RP0aK
+	 24dS/Oba1xqHwK9gT/myawBbEOzLIKxfQ80FriUUhXzyQuTKJ6bxigKKuQYuc77Vs5ZgQ
+	 UDlirpJwA2/51uFXYVplZdiChdkGdIjNHWz3eKEv9MvYVEAjT6K3zMIR0+5jXJbPRfplD
+	 gwNzbhHsllr8Jygt4Y/IGq8BlxGnHFbB+gFbZw9kBFcM1TVPZGHOmjMHqT/2CdfRuRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381491;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=+V7sHLzpiyH+yLJmP4Dzg/R1qowjRDGldTCOduZqlnY=;
-	b=Vhbfba2G+L+ZQSIFQGoGysIJCEIHNOwXadVjtqSL44+lTMxI4eqsRD7kfdsk2Ma2iiL6
-	 Lz/oMAqJyF70/B1MGS3Et3rOQSdtM+LwoMEPX4l66xofEQrEcEaGmMsgJhFN2x0Y5wsjH
-	 Low+4cP4IADS5Flrw5vlpmmAD3gJatcNSrS3L4COMiq72do6Iq7B/slffwtsKeDUpJmD0
-	 po+4rugex+fGW2YMXbuVL5LVHsIWVaf66Mp7x//7DDmarYEquMB37jvXMTo16/Cb46ZjG
-	 vbt2ozne507H2Vs5rtkboSeUxcXcdylejK8T1iCVhfNXLeUYnHyNQpr/Q97xLmQUVYg==
+	bh=p6Q6bXnbK+peh+fih9ADDychUNZ94H4P66fAEPR1KKQ=;
+	b=1FbQzS1IY1pw6ei+qk3832UGAHeecwPQKbGntlQiZVOIhfhodKRQIUC01BZ0TdPn3HVd
+	 /KHarvjkSJDOqhPkAZQ8FmUDW8KIiXAQVVcrkDgjzur7qWycIpNk+Xknocf0ZKnZmsZk4
+	 4xNFDfU7fGSn/pw+ehVyD7FWEjDKLo0Ev9ghnOg+tbWz183JZfxsbD8Y3FpEMGBanptlf
+	 NwwOd82qh2tea5tHOw7QcEy03RGMYbJDhHHmiMU9+BXDv1xQfLaxKXWwqbrIHfI5vJYp+
+	 TTF68VL7BwjYVRoYqtp1qo5bSHw82SepumAAiQIzYnBIZ7qdJVUhTo0JDM8ImBuy8sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="EzmXq/tN";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yVsEBx91;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BC7606A31D;
-	Wed, 16 Dec 2026 00:38:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E6F606A324;
+	Wed, 16 Dec 2026 00:38:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EzmXq/tN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282C91F00936;
-	Wed, 16 Dec 2026 00:38:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yVsEBx91
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97A41F00936;
+	Wed, 16 Dec 2026 00:38:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381489;
-	bh=+V7sHLzpiyH+yLJmP4Dzg/R1qowjRDGldTCOduZqlnY=;
+	d=linux-foundation.org; s=korg; t=1797381491;
+	bh=p6Q6bXnbK+peh+fih9ADDychUNZ94H4P66fAEPR1KKQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=EzmXq/tNhAZwu8A1d5uDC/OdhuCg6BQ3L74ddQrQEYfnNihghO/wQR0H9IhqaKFl/
-	 pZimrTvrI/P7WNZ9Xe0zAcP305O/s5RnAhz+WWWFQqZPuqSdIVxL1btNFpMW6LXaQs
-	 TPJmqGVK/3oPjJV1yKE9sUGQOGvDB/lsp3ruHDyA=
-Date: Tue, 15 Dec 2026 16:38:08 -0800
+	b=yVsEBx91PTLphFM9HWD78br82bvFo5iOzrfn9R1AOCcaf09bgUBAqOUvLFs2+2VNs
+	 yefnKQb+lwNpw39d0p4ITdud/IxtTafk0MudYnr0cYeviyD6BOAQu+2T0hSp93thfs
+	 JsnHKG2FvGUsgZWw4wm04Pos07sMqphIxgWkxVpQ=
+Date: Tue, 15 Dec 2026 16:38:10 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
 	stable@vger.kernel.org,skhan@linuxfoundation.org,shy828301@gmail.com,
@@ -58,10 +58,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-26-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-26-c58829b0625c@kernel.org>
-Subject: [merged mm-stable] mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch removed from -mm tree
-Message-Id: <20261216003809.282C91F00936@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] mm-hugetlb-dont-unshare-pmds-without-pmd-table-sharing.patch removed from -mm tree
+Message-Id: <20261216003810.D97A41F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -73,71 +73,52 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: don't share page tables of a VMA during mprotect()
+     Subject: mm/hugetlb: don't unshare PMDs without PMD table sharing
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
+     mm-hugetlb-dont-unshare-pmds-without-pmd-table-sharing.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: don't share page tables of a VMA during mprotect()
-Date: Tue, 08 Dec 2026 15:50:18 +0100
+Subject: mm/hugetlb: don't unshare PMDs without PMD table sharing
+Date: Tue, 08 Dec 2026 15:50:19 +0100
 
-When mprotect() of a shared hugetlb mapping races with a hugetlb fault
-in another process that can share the same PMD table, we can end up with
-page table entries that don't match the VMA flags, such as writable ones
-in a PROT_READ mapping or PROT_NONE ones in accessible VMAs.
+When we split a hugetlb VMA, __split_vma() calls hugetlb_split()
+between vma_prepare() and vma_complete(), and hugetlb_split() unshares
+PMD tables in the PUD_SIZE interval surrounding the split address. When
+we register a hugetlb VMA with userfaultfd, hugetlb_unshare_all_pmds()
+unshares PMD tables in all PUD_SIZE intervals that the VMA fully covers.
 
-huge_pmd_share() takes i_mmap_rwsem and shares a PMD table if the flags
-of the two VMAs match, so while that lock is held the entries in a
-table have to match the flags of its VMA.
+However, on ARM and PA-RISC, vma_prepare() takes flush_dcache_mmap_lock(),
+which is xa_lock_irq(), and hugetlb_unshare_pmds() calls
+mmu_notifier_invalidate_range_start(), which might sleep. On s390, user
+space can make ALIGN(vma->vm_start, PUD_SIZE) in hugetlb_unshare_all_pmds()
+overflow to 0.
 
-However, mprotect_fixup() stores the new flags without i_mmap_rwsem, and
-only hugetlb_change_protection() takes it. A fault in between shares a
-table that still has the old entries, and the walk then unshares the
-table instead of changing them:
+None of these architectures supports PMD table sharing, so there is
+nothing to unshare in the first place.
 
-    process A                        process C
-    VMA is RW, entries are RW        VMA is R, PUD is empty
-    =========================        ======================
-    mprotect_fixup()
-      VMA flags = R
-                                     huge_pmd_share()
-                                       i_mmap_lock_read()
-                                       flags match, take A's table
-                                       i_mmap_unlock_read()
-      hugetlb_change_protection()
-        i_mmap_lock_write()
-        huge_pmd_unshare()
-          clear A's PUD, return 1
-        skip the entries
-                                     VMA is R, entries are RW
+Consequently, splitting a large shared hugetlb VMA on ARM or PA-RISC
+might sleep in atomic context, and registering a hugetlb VMA in the
+topmost PUD_SIZE interval with userfaultfd on s390x stalls for a long
+time with locks held. It doesn't make any sense to try unsharing.
 
-mprotect() changes both the flags and the entries while holding the
-mmap lock in write mode.
+Let's fix it by returning early from hugetlb_unshare_pmds() if PMD table
+sharing is not supported.
 
-Let's fix it by only sharing the page tables of another VMA if we can
-try-read-lock the mmap lock of its mm. If the trylock fails, we simply
-try the next VMA, or allocate our own page table.
+This has medium urgency, as unprivileged user space can stall the system
+for a long time on s390x.
 
-A trylock is fine, as we hold i_mmap_rwsem, which is usually taken under
-the mmap lock.
-
-This has medium urgency, as it can result in endless page fault loops if
-mprotect() races with PMD table sharing and we end up with PROT_NONE
-entries in accessible VMAs. If the kernel accesses such memory, for
-example in copy_to_user(), the loop happens in the kernel and the task
-cannot be killed.
-
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-26-c58829b0625c@kernel.org
-Fixes: 39dde65c9940 ("[PATCH] shared page table for hugetlb page")
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-27-c58829b0625c@kernel.org
+Fixes: 081056dc00a2 ("mm/hugetlb: unshare page tables during VMA split, not before")
+Fixes: 809cbe72ace8 ("mm/hugetlb: disable PMD sharing for UFFD missing mode")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Muchun Song <muchun.song@linux.dev>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -193,42 +174,26 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ mm/hugetlb.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect
+--- a/mm/hugetlb.c~mm-hugetlb-dont-unshare-pmds-without-pmd-table-sharing
 +++ a/mm/hugetlb.c
-@@ -7261,15 +7261,23 @@ pte_t *huge_pmd_share(struct mm_struct *
- 		if (svma == vma)
- 			continue;
+@@ -7680,6 +7680,9 @@ static void hugetlb_unshare_pmds(struct
+ 	spinlock_t *ptl;
+ 	pte_t *ptep;
  
-+		/*
-+		 * Stabilize the svma flags, as mprotect() changes flags
-+		 * before adjusting page tables.
-+		 */
-+		if (!mmap_read_trylock(svma->vm_mm))
-+			continue;
++	if (!IS_ENABLED(CONFIG_HUGETLB_PMD_PAGE_TABLE_SHARING))
++		return;
 +
- 		saddr = page_table_shareable(svma, vma, addr, idx);
- 		if (saddr) {
- 			spte = hugetlb_walk(svma, saddr,
- 					    vma_mmu_pagesize(svma));
--			if (spte) {
-+			if (spte)
- 				ptdesc_pmd_pts_inc(virt_to_ptdesc(spte));
--				break;
--			}
- 		}
-+		mmap_read_unlock(svma->vm_mm);
-+		if (spte)
-+			break;
- 	}
+ 	if (!(vma->vm_flags & VM_MAYSHARE))
+ 		return;
  
- 	if (!spte)
 _
 
 Patches currently in -mm which might be from david@kernel.org are
