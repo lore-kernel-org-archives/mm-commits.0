@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381404;
-	b=2QSPiRzcHzkioVXPNfuwS7WJjLeDwCp306M76tjPYpx46EDhUI12M/2gDTAdfi/01VjH
-	 /Af2twTT3aFTXr7b+osDCbZPWREXYHXL78SB45O4Aj/Sy1mGeqFfs610naHzY7Zr75JKu
-	 ktvd4l/5g2/t1YZQJ+B+4jE7EYl2OASdPCnlQYKlqIT8MPGAkIo9oRMydXM8H8ApEbRfR
-	 KKTd4SsniiQGYNZs6Ie9+P5TOh2rVHbbSlnxShTmta75tWD4PNEfeLlyLyGve/rEDe4JZ
-	 y1ypLhWS3xKgpwKIHZvc1lPsMHVzBqtFUmAcK5oyN2Q+ngYQgylwnwAaZuICsFAXJuw==
+	t=1797381409;
+	b=AGsr2ZkVQBXOprn4u5jWs9uxHcRxq+oJLlGRUKmYuQ3MaszUOaCCw9l3aIXLiA2G34E0
+	 NnoVhjEkHKX1GkTfN/FGMtLXY5R8iWOrdW63i7k5mSdHtUQmaCRmAlhRr66H5jmOgV108
+	 X1Xx1Dt1lPieYOPJGLYoRtNErLbFKsZKT+8JTSbgm9TP5695tOKMu6G8U89M7FkUU1ezv
+	 qLadu+DICfB9PMAwCg5EjrZWT+h2ZF0hWyNi0LKsSFelcTCOapYZS1dRiIsPTQ6CakKBl
+	 Jro1XUNfAPAUB9Yrg5vvNEmLMePWS6JNBeMtZbCKMyGyRpTFfcIGhwMI53tG7DUQZLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381409;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=BNvtMsg4+TJq3xQJsbEzrTAqMun4Rlk1XJGwvGaFixQ=;
-	b=HZlaAdy8cLomI+q5zcqBxO+9FGoH9cx7+pAY10PiOCp2VbeizYNtgXYoOCkcgL+iRLWZ
-	 vgOr4/EmyIJClwzuRRymrQ4KLGJXLieq574nlgXM9nxJxkYzLDhPjMzm3Kyu/M3LT4YPX
-	 dmQOv+R4dEEBA7sxQX7XYjTQQrfQADZ+FU7NJ3vh40ER/zNawrFNMVRN0bzpEAnKrzhQQ
-	 B4hzGNccplD8xfc6cIzTHGKc0SI+tH/b0ilYJpUCWAaRIG1HZ6QMKm0urTQBFsasw5PHl
-	 Pp8VgNWjRpOJ4X3T7HcE4Mi+9eBZTyW7ik0pTApE3V1fHuTTWeBXUnntfVnDpieXKug==
+	bh=dfyAOEvS4194AzLOqJQQwcyIYqbYbl/ruWX37Igin0c=;
+	b=ykRhrT997QaCb4VY0qb6SxaVY2M3RSdh+cHlq9CWg61K3dVOzL2qC4YCB6ldELB0aKnD
+	 FMRco9FjZYXwAjukpOCnU24ONO2kmHXDKZyGWmD4vsNNpu+c9WjdOWW3Ah8pqt5HIWioH
+	 NsE6RgYDvAI+0RyRHbgn3Ub2yUvUTr7G/kvwkdi1hBoObL91e7Bn/Z1IanFg+rsEKX810
+	 rypKWNOH/krZJwVXeEQ/u7/MFi/fxxGZ3m+SSuccxkm+HP5RkhcAxJzJDFAmVluNbUY/k
+	 RiI8rQYHdxh1rpdREIKmvc+cA+6PvMFjxFYj1B0xrTWrmvB1vgb0ynEzqUfnK9+4GRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jkmW5m1D;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=d+xNu0W0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0484D606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:36:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B51F606A334
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:36:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jkmW5m1D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA58C1F00936;
-	Wed, 16 Dec 2026 00:36:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=d+xNu0W0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC99D1F01569;
+	Wed, 16 Dec 2026 00:36:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381403;
-	bh=BNvtMsg4+TJq3xQJsbEzrTAqMun4Rlk1XJGwvGaFixQ=;
+	d=linux-foundation.org; s=korg; t=1797381409;
+	bh=dfyAOEvS4194AzLOqJQQwcyIYqbYbl/ruWX37Igin0c=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=jkmW5m1DRgDxvcAFn2JD9Da8WWsVNtWefdldREMqiqepOze/MaL7bEY0GNQBTfrtp
-	 UFWkzOQ/f+7jcLMytPKmTvaGb0spxomLtl1dnKekdwF/i4ZKH2d5UPsS7l1D22p8BH
-	 vmx+cWbhtbWuTmxOGeM/Ur8+FDbEJZbLZQ7aCr0c=
-Date: Tue, 15 Dec 2026 16:36:43 -0800
+	b=d+xNu0W0JNK9AtabSA0oYBLTihxrltQuaBVzlxzhN+V2nQ27tiBvrvmQzrRKTyb3Q
+	 0eZk0iKqX5YMALbMFl2p8TnC9mqejZ3uYnYIPZ8nUeN9nFcUaG9FEocr6L9rjMyrVL
+	 x/caW1aTvFDYcoZVInsxoQqf1yUX2Aj7g958DuiM=
+Date: Tue, 15 Dec 2026 16:36:48 -0800
 To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
 	yuanchu@google.com,ying.huang@linux.alibaba.com,xu.xin@linux.dev,
 	wufan@kernel.org,willy@infradead.org,weixugc@google.com,
@@ -62,10 +62,10 @@ To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
 	alexander.shishkin@linux.intel.com,adrian.hunter@intel.com,acme@kernel.org,
 	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-1-bf3fade93064@kernel.org>
-References: <20261124-late-2026-vma-flags-v2-1-bf3fade93064@kernel.org>
-Subject: [merged mm-stable] mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch removed from -mm tree
-Message-Id: <20261216003643.BA58C1F00936@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-vma-flags-v2-2-bf3fade93064@kernel.org>
+References: <20261124-late-2026-vma-flags-v2-2-bf3fade93064@kernel.org>
+Subject: [merged mm-stable] mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch removed from -mm tree
+Message-Id: <20261216003648.EC99D1F01569@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -77,58 +77,47 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/filemap: convert fault and readahead logic to use vma_flags_t
+     Subject: mm/madvise: convert madvise_vma_behavior() to use vma_flags_t
 has been removed from the -mm tree.  Its filename was
-     mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t.patch
+     mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: mm/filemap: convert fault and readahead logic to use vma_flags_t
-Date: Tue, 24 Nov 2026 17:07:53 +0000
+Subject: mm/madvise: convert madvise_vma_behavior() to use vma_flags_t
+Date: Tue, 24 Nov 2026 17:07:54 +0000
 
-Patch series "mm: continue vma_flags_t conversion", v2.
+Replace use of the legacy vm_flags_t flags with vma_flags_t values
+throughout the madvise logic.
 
-Continue the conversion of legacy vm_flags_t flags to the new vma_flags_t
-bitmap type.
+In order to do so, update ksm_madvise() and hugepage_madvise() to take a
+vma_flags_t pointer, and update their other callers in mremap and the
+powerpc KVM ultravisor code accordingly.
 
-Do some more core mm conversion (we really should be the first to
-completely move to the new scheme :), but also update some mm-adjacent and
-otherwise straightforward cases - /proc/$pid/maps and friends, the
-coredump VMA dump size logic, uprobes, perf and LSM mmap/mprotect hooks.
-
-This series only makes strictly mechanical changes to keep things gentle
-during this very busy cycle.
-
-No functional change intended.
-
-
-This patch (of 11):
-
-Replace use of the legacy vm_flags_t flags with vma_flags_t values in the
-file fault and mmap readahead logic.
+In the latter case we replace vm_flags_reset() with vma_overwrite_flags().
+The VMA is write locked at this point, so the atomic flags preserved by
+vma_overwrite_flags() cannot differ from those copied, and the behaviour
+is unchanged.
 
 No functional change intended.
 
-Link: https://lore.kernel.org/20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org
-Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-1-bf3fade93064@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-2-bf3fade93064@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: David Hildenbrand <david@kernel.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
 Cc: John Hubbard <jhubbard@nvidia.com>
 Cc: Peter Xu <peterx@redhat.com>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Jan Kara <jack@suse.cz>
 Cc: Rik van Riel <riel@surriel.com>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Harry Yoo <harry@kernel.org>
 Cc: Jann Horn <jannh@google.com>
-Cc: Lance Yang <lance.yang@linux.dev>
 Cc: Zi Yan <ziy@nvidia.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
@@ -140,6 +129,7 @@ Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Nico Pache <nico.pache@linux.dev>
 Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
 Cc: Usama Arif <usama.arif@linux.dev>
 Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: Xu Xin <xu.xin@linux.dev>
@@ -192,123 +182,294 @@ Cc: Fan Wu <wufan@kernel.org>
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
 Cc: Ondrej Mosnáček <omosnacek@gmail.com>
 
- mm/filemap.c |   26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ arch/powerpc/kvm/book3s_hv_uvmem.c |   10 ++---
+ include/linux/huge_mm.h            |    4 +-
+ include/linux/ksm.h                |    4 +-
+ mm/khugepaged.c                    |   10 ++---
+ mm/ksm.c                           |    8 ++--
+ mm/madvise.c                       |   49 ++++++++++++++-------------
+ mm/mremap.c                        |    2 -
+ 7 files changed, 45 insertions(+), 42 deletions(-)
 
---- a/mm/filemap.c~mm-filemap-convert-fault-and-readahead-logic-to-use-vma_flags_t
-+++ a/mm/filemap.c
-@@ -3358,13 +3358,14 @@ static struct file *do_sync_mmap_readahe
- 	struct address_space *mapping = file->f_mapping;
- 	DEFINE_READAHEAD(ractl, file, ra, mapping, vmf->pgoff);
- 	struct file *fpin = NULL;
--	vm_flags_t vm_flags = vmf->vma->vm_flags;
-+	struct vm_area_struct *vma = vmf->vma;
- 	bool force_thp_readahead = false;
- 	unsigned int thp_order = 0;
- 	unsigned short mmap_miss;
- 
- 	/* Use the readahead code, even if readahead is disabled */
--	if (IS_ENABLED(CONFIG_TRANSPARENT_HUGEPAGE) && (vm_flags & VM_HUGEPAGE)) {
-+	if (IS_ENABLED(CONFIG_TRANSPARENT_HUGEPAGE) &&
-+	    vma_test(vma, VMA_HUGEPAGE_BIT)) {
- 		/*
- 		 * Cap max THP order at 2MB: this is the common PMD-sized
- 		 * hugepage size, and it avoids memory pressure from very
-@@ -3384,20 +3385,21 @@ static struct file *do_sync_mmap_readahe
- 		 * If we don't want any read-ahead, don't bother.
- 		 * VM_EXEC case below is already intended for random access.
- 		 */
--		if ((vm_flags & (VM_RAND_READ | VM_EXEC)) == VM_RAND_READ)
-+		if (vma_test(vma, VMA_RAND_READ_BIT) &&
-+		    !vma_test(vma, VMA_EXEC_BIT))
- 			return fpin;
- 
- 		if (!ra->ra_pages)
- 			return fpin;
- 
--		if (vm_flags & VM_SEQ_READ) {
-+		if (vma_test(vma, VMA_SEQ_READ_BIT)) {
- 			fpin = maybe_unlock_mmap_for_io(vmf, fpin);
- 			page_cache_sync_ra(&ractl, ra->ra_pages);
- 			return fpin;
+--- a/arch/powerpc/kvm/book3s_hv_uvmem.c~mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t
++++ a/arch/powerpc/kvm/book3s_hv_uvmem.c
+@@ -393,7 +393,7 @@ static int kvmppc_memslot_page_merge(str
+ {
+ 	unsigned long gfn = memslot->base_gfn;
+ 	unsigned long end, start = gfn_to_hva(kvm, gfn);
+-	vm_flags_t vm_flags;
++	vma_flags_t vma_flags;
+ 	int ret = 0;
+ 	struct vm_area_struct *vma;
+ 	int merge_flag = (merge) ? MADV_MERGEABLE : MADV_UNMERGEABLE;
+@@ -411,15 +411,15 @@ static int kvmppc_memslot_page_merge(str
+ 			break;
  		}
- 	}
+ 		vma_start_write(vma);
+-		/* Copy vm_flags to avoid partial modifications in ksm_madvise */
+-		vm_flags = vma->vm_flags;
++		/* Copy flags to avoid partial modifications in ksm_madvise */
++		vma_flags = vma->flags;
+ 		ret = ksm_madvise(vma, vma->vm_start, vma->vm_end,
+-			  merge_flag, &vm_flags);
++				merge_flag, &vma_flags);
+ 		if (ret) {
+ 			ret = H_STATE;
+ 			break;
+ 		}
+-		vm_flags_reset(vma, vm_flags);
++		vma_overwrite_flags(vma, vma_flags);
+ 		start = vma->vm_end;
+ 	} while (end > vma->vm_end);
  
--	if (!(vm_flags & (VM_SEQ_READ | VM_EXEC))) {
-+	if (!vma_test_any(vma, VMA_SEQ_READ_BIT, VMA_EXEC_BIT)) {
- 		/* Avoid banging the cache line if not needed */
- 		mmap_miss = READ_ONCE(ra->mmap_miss);
- 		if (mmap_miss < MMAP_LOTSAMISS * 10)
-@@ -3413,6 +3415,7 @@ static struct file *do_sync_mmap_readahe
+--- a/include/linux/huge_mm.h~mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t
++++ a/include/linux/huge_mm.h
+@@ -507,7 +507,7 @@ change_huge_pud(struct mmu_gather *tlb,
+ 			__split_huge_pud(__vma, __pud, __address);	\
+ 	}  while (0)
  
- 	if (force_thp_readahead) {
- 		unsigned long folio_nr_pages = 1UL << thp_order;
-+		const bool random_read = vma_test(vma, VMA_RAND_READ_BIT);
+-int hugepage_madvise(struct vm_area_struct *vma, vm_flags_t *vm_flags,
++int hugepage_madvise(struct vm_area_struct *vma, vma_flags_t *vma_flags,
+ 		     int advice);
+ int madvise_collapse(struct vm_area_struct *vma, unsigned long start,
+ 		     unsigned long end, bool *lock_dropped);
+@@ -709,7 +709,7 @@ static inline bool unmap_huge_pmd_locked
+ 	do { } while (0)
  
- 		fpin = maybe_unlock_mmap_for_io(vmf, fpin);
- 		ractl._index &= ~(folio_nr_pages - 1);
-@@ -3421,7 +3424,7 @@ static struct file *do_sync_mmap_readahe
- 		 * Fetch two folios so we get the chance to actually
- 		 * readahead, unless we've been told not to.
- 		 */
--		if (!(vm_flags & VM_RAND_READ))
-+		if (!random_read)
- 			ra->size *= 2;
- 		ra->async_size = folio_nr_pages;
- 		ra->order = thp_order;
-@@ -3429,7 +3432,7 @@ static struct file *do_sync_mmap_readahe
- 		return fpin;
- 	}
+ static inline int hugepage_madvise(struct vm_area_struct *vma,
+-				   vm_flags_t *vm_flags, int advice)
++		vma_flags_t *vma_flags, int advice)
+ {
+ 	return -EINVAL;
+ }
+--- a/include/linux/ksm.h~mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t
++++ a/include/linux/ksm.h
+@@ -16,7 +16,7 @@
  
--	if (vm_flags & VM_EXEC) {
-+	if (vma_test(vma, VMA_EXEC_BIT)) {
+ #ifdef CONFIG_KSM
+ int ksm_madvise(struct vm_area_struct *vma, unsigned long start,
+-		unsigned long end, int advice, vm_flags_t *vm_flags);
++		unsigned long end, int advice, vma_flags_t *vma_flags);
+ vma_flags_t ksm_vma_flags(struct mm_struct *mm, const struct file *file,
+ 			  vma_flags_t vma_flags);
+ int ksm_enable_merge_any(struct mm_struct *mm);
+@@ -139,7 +139,7 @@ static inline void collect_procs_ksm(con
+ 
+ #ifdef CONFIG_MMU
+ static inline int ksm_madvise(struct vm_area_struct *vma, unsigned long start,
+-		unsigned long end, int advice, vm_flags_t *vm_flags)
++		unsigned long end, int advice, vma_flags_t *vma_flags)
+ {
+ 	return 0;
+ }
+--- a/mm/khugepaged.c~mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t
++++ a/mm/khugepaged.c
+@@ -363,16 +363,16 @@ static unsigned int collapse_max_ptes_sw
+ }
+ 
+ int hugepage_madvise(struct vm_area_struct *vma,
+-		     vm_flags_t *vm_flags, int advice)
++		     vma_flags_t *vma_flags, int advice)
+ {
+ 	switch (advice) {
+ 	case MADV_HUGEPAGE:
+-		*vm_flags &= ~VM_NOHUGEPAGE;
+-		*vm_flags |= VM_HUGEPAGE;
++		vma_flags_clear(vma_flags, VMA_NOHUGEPAGE_BIT);
++		vma_flags_set(vma_flags, VMA_HUGEPAGE_BIT);
+ 		break;
+ 	case MADV_NOHUGEPAGE:
+-		*vm_flags &= ~VM_HUGEPAGE;
+-		*vm_flags |= VM_NOHUGEPAGE;
++		vma_flags_clear(vma_flags, VMA_HUGEPAGE_BIT);
++		vma_flags_set(vma_flags, VMA_NOHUGEPAGE_BIT);
  		/*
- 		 * Allow arch to request a preferred minimum folio order for
- 		 * executable memory. This can often be beneficial to
-@@ -3441,7 +3444,6 @@ static struct file *do_sync_mmap_readahe
- 		 * pad that might exist between sections, which would be a waste
- 		 * of memory.
- 		 */
--		struct vm_area_struct *vma = vmf->vma;
- 		const unsigned long start = vma_start_pgoff(vma);
- 		const unsigned long end = vma_end_pgoff(vma);
- 		unsigned long ra_end;
-@@ -3484,7 +3486,7 @@ static struct file *do_async_mmap_readah
- 	unsigned short mmap_miss;
+ 		 * Setting VM_NOHUGEPAGE will prevent khugepaged from scanning
+ 		 * this vma even if we leave the mm registered in khugepaged if
+--- a/mm/ksm.c~mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t
++++ a/mm/ksm.c
+@@ -3022,7 +3022,7 @@ int ksm_disable(struct mm_struct *mm)
+ }
  
- 	/* If we don't want any read-ahead, don't bother */
--	if (vmf->vma->vm_flags & VM_RAND_READ || !ra->ra_pages)
-+	if (vma_test(vmf->vma, VMA_RAND_READ_BIT) || !ra->ra_pages)
- 		return fpin;
+ int ksm_madvise(struct vm_area_struct *vma, unsigned long start,
+-		unsigned long end, int advice, vm_flags_t *vm_flags)
++		unsigned long end, int advice, vma_flags_t *vma_flags)
+ {
+ 	struct mm_struct *mm = vma->vm_mm;
+ 	int err;
+@@ -3040,11 +3040,11 @@ int ksm_madvise(struct vm_area_struct *v
+ 				return err;
+ 		}
  
- 	/*
-@@ -3498,7 +3500,7 @@ static struct file *do_async_mmap_readah
- 	 * keep the counter symmetric.
+-		*vm_flags |= VM_MERGEABLE;
++		vma_flags_set(vma_flags, VMA_MERGEABLE_BIT);
+ 		break;
+ 
+ 	case MADV_UNMERGEABLE:
+-		if (!(*vm_flags & VM_MERGEABLE))
++		if (!vma_flags_test(vma_flags, VMA_MERGEABLE_BIT))
+ 			return 0;		/* just ignore the advice */
+ 
+ 		if (vma_has_anon_rmap(vma)) {
+@@ -3053,7 +3053,7 @@ int ksm_madvise(struct vm_area_struct *v
+ 				return err;
+ 		}
+ 
+-		*vm_flags &= ~VM_MERGEABLE;
++		vma_flags_clear(vma_flags, VMA_MERGEABLE_BIT);
+ 		break;
+ 	}
+ 
+--- a/mm/madvise.c~mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t
++++ a/mm/madvise.c
+@@ -148,11 +148,10 @@ static int replace_anon_vma_name(struct
+  * Update the vm_flags or anon_name on region of a vma, splitting it or merging
+  * it as necessary. Must be called with mmap_lock held for writing.
+  */
+-static int madvise_update_vma(vm_flags_t new_flags,
++static int madvise_update_vma(vma_flags_t new_vma_flags,
+ 		struct madvise_behavior *madv_behavior)
+ {
+ 	struct vm_area_struct *vma = madv_behavior->vma;
+-	vma_flags_t new_vma_flags = legacy_to_vma_flags(new_flags);
+ 	struct madvise_behavior_range *range = &madv_behavior->range;
+ 	struct anon_vma_name *anon_name = madv_behavior->anon_name;
+ 	bool set_new_anon_name = madv_behavior->behavior == __MADV_SET_ANON_VMA_NAME;
+@@ -610,7 +609,8 @@ static void madvise_cold_page_range(stru
+ 
+ static inline bool can_madv_lru_vma(struct vm_area_struct *vma)
+ {
+-	return !(vma->vm_flags & (VM_LOCKED|VM_PFNMAP|VM_HUGETLB));
++	return !vma_test_any(vma, VMA_LOCKED_BIT, VMA_PFNMAP_BIT,
++			     VMA_HUGETLB_BIT);
+ }
+ 
+ static long madvise_cold(struct madvise_behavior *madv_behavior)
+@@ -658,8 +658,8 @@ static long madvise_pageout(struct madvi
+ 	 * owner nor write capable of the file. We allow private file mappings
+ 	 * further to pageout dirty anon pages.
  	 */
- 	if (likely(!folio_test_locked(folio)) &&
--	    !(vmf->vma->vm_flags & (VM_SEQ_READ | VM_EXEC))) {
-+	    !vma_test_any(vmf->vma, VMA_SEQ_READ_BIT, VMA_EXEC_BIT)) {
- 		mmap_miss = READ_ONCE(ra->mmap_miss);
- 		if (mmap_miss)
- 			WRITE_ONCE(ra->mmap_miss, --mmap_miss);
-@@ -3531,7 +3533,7 @@ static vm_fault_t filemap_fault_recheck_
- 	 * scenarios. Recheck the PTE without PT lock firstly, thereby reducing
- 	 * the number of times we hold PT lock.
- 	 */
--	if (!(vma->vm_flags & VM_LOCKED))
-+	if (!vma_test(vma, VMA_LOCKED_BIT))
+-	if (!vma_is_anonymous(vma) && (!can_do_file_pageout(vma) &&
+-				(vma->vm_flags & VM_MAYSHARE)))
++	if (!vma_is_anonymous(vma) && !can_do_file_pageout(vma) &&
++	    vma_test(vma, VMA_MAYSHARE_BIT))
  		return 0;
  
- 	if (!(vmf->flags & FAULT_FLAG_ORIG_PTE_VALID))
-@@ -4017,7 +4019,7 @@ vm_fault_t filemap_map_pages(struct vm_f
- 		if ((map_ret & VM_FAULT_NOPAGE) &&
- 		    !(vmf->flags & FAULT_FLAG_TRIED) &&
- 		    !folio_test_workingset(folio) &&
--		    !(vma->vm_flags & (VM_SEQ_READ | VM_EXEC))) {
-+		    !vma_test_any(vma, VMA_SEQ_READ_BIT, VMA_EXEC_BIT)) {
- 			unsigned short mmap_miss;
+ 	lru_add_drain();
+@@ -909,12 +909,12 @@ bool madvise_dontneed_free_valid_vma(str
+ 	struct madvise_behavior_range *range = &madv_behavior->range;
  
- 			mmap_miss = READ_ONCE(file->f_ra.mmap_miss);
+ 	if (!vma_is_hugetlb(vma)) {
+-		unsigned int forbidden = VM_PFNMAP;
++		vma_flags_t forbidden = mk_vma_flags(VMA_PFNMAP_BIT);
+ 
+ 		if (behavior != MADV_DONTNEED_LOCKED)
+-			forbidden |= VM_LOCKED;
++			vma_flags_set(&forbidden, VMA_LOCKED_BIT);
+ 
+-		return !(vma->vm_flags & forbidden);
++		return !vma_test_any_mask(vma, forbidden);
+ 	}
+ 
+ 	if (behavior != MADV_DONTNEED && behavior != MADV_DONTNEED_LOCKED)
+@@ -1049,7 +1049,7 @@ static long madvise_remove(struct madvis
+ 
+ 	mark_mmap_lock_dropped(madv_behavior);
+ 
+-	if (vma->vm_flags & VM_LOCKED)
++	if (vma_test(vma, VMA_LOCKED_BIT))
+ 		return -EINVAL;
+ 
+ 	f = vma->vm_file;
+@@ -1363,7 +1363,7 @@ static bool can_madvise_modify(struct ma
+ 		return true;
+ 
+ 	/* If the user could write to the mapping anyway, then this is fine. */
+-	if ((vma->vm_flags & VM_WRITE) &&
++	if (vma_test(vma, VMA_WRITE_BIT) &&
+ 	    arch_vma_access_permitted(vma, /* write= */ true,
+ 			/* execute= */ false, /* foreign= */ false))
+ 		return true;
+@@ -1387,7 +1387,7 @@ static int madvise_vma_behavior(struct m
+ {
+ 	int behavior = madv_behavior->behavior;
+ 	struct vm_area_struct *vma = madv_behavior->vma;
+-	vm_flags_t new_flags = vma->vm_flags;
++	vma_flags_t new_flags = vma->flags;
+ 	struct madvise_behavior_range *range = &madv_behavior->range;
+ 	int error;
+ 
+@@ -1418,44 +1418,47 @@ static int madvise_vma_behavior(struct m
+ 	/* The below behaviours update VMAs via madvise_update_vma(). */
+ 
+ 	case MADV_NORMAL:
+-		new_flags = new_flags & ~VM_RAND_READ & ~VM_SEQ_READ;
++		vma_flags_clear(&new_flags, VMA_RAND_READ_BIT,
++				VMA_SEQ_READ_BIT);
+ 		break;
+ 	case MADV_SEQUENTIAL:
+-		new_flags = (new_flags & ~VM_RAND_READ) | VM_SEQ_READ;
++		vma_flags_clear(&new_flags, VMA_RAND_READ_BIT);
++		vma_flags_set(&new_flags, VMA_SEQ_READ_BIT);
+ 		break;
+ 	case MADV_RANDOM:
+-		new_flags = (new_flags & ~VM_SEQ_READ) | VM_RAND_READ;
++		vma_flags_clear(&new_flags, VMA_SEQ_READ_BIT);
++		vma_flags_set(&new_flags, VMA_RAND_READ_BIT);
+ 		break;
+ 	case MADV_DONTFORK:
+-		new_flags |= VM_DONTCOPY;
++		vma_flags_set(&new_flags, VMA_DONTCOPY_BIT);
+ 		break;
+ 	case MADV_DOFORK:
+ 		if (!vma_is_mm_backed(vma) || vma_is_hugetlb(vma))
+ 			return -EINVAL;
+-		new_flags &= ~VM_DONTCOPY;
++		vma_flags_clear(&new_flags, VMA_DONTCOPY_BIT);
+ 		break;
+ 	case MADV_WIPEONFORK:
+ 		/* MADV_WIPEONFORK is only supported on anonymous memory. */
+-		if (vma->vm_file || new_flags & VM_SHARED)
++		if (vma->vm_file || vma_flags_test(&new_flags, VMA_SHARED_BIT))
+ 			return -EINVAL;
+-		new_flags |= VM_WIPEONFORK;
++		vma_flags_set(&new_flags, VMA_WIPEONFORK_BIT);
+ 		break;
+ 	case MADV_KEEPONFORK:
+-		if (new_flags & VM_DROPPABLE)
++		if (vma_flags_test_single_mask(&new_flags, VMA_DROPPABLE))
+ 			return -EINVAL;
+-		new_flags &= ~VM_WIPEONFORK;
++		vma_flags_clear(&new_flags, VMA_WIPEONFORK_BIT);
+ 		break;
+ 	case MADV_DONTDUMP:
+-		new_flags |= VM_DONTDUMP;
++		vma_flags_set(&new_flags, VMA_DONTDUMP_BIT);
+ 		break;
+ 	case MADV_DODUMP:
+ 		/* Only mm-backed memory can be meaningfully dumped. */
+ 		if (!vma_is_mm_backed(vma))
+ 			return -EINVAL;
+ 		/* Core mm may discard droppable memory at any time. */
+-		if (new_flags & VM_DROPPABLE)
++		if (vma_flags_test_single_mask(&new_flags, VMA_DROPPABLE))
+ 			return -EINVAL;
+-		new_flags &= ~VM_DONTDUMP;
++		vma_flags_clear(&new_flags, VMA_DONTDUMP_BIT);
+ 		break;
+ 	case MADV_MERGEABLE:
+ 	case MADV_UNMERGEABLE:
+--- a/mm/mremap.c~mm-madvise-convert-madvise_vma_behavior-to-use-vma_flags_t
++++ a/mm/mremap.c
+@@ -1086,7 +1086,7 @@ static unsigned long prep_move_vma(struc
+ 	struct vm_area_struct *vma = vrm->vma;
+ 	unsigned long old_addr = vrm->addr;
+ 	unsigned long old_len = vrm->old_len;
+-	vm_flags_t dummy = vma->vm_flags;
++	vma_flags_t dummy = vma->flags;
+ 	const bool split_before = vma->vm_start != old_addr;
+ 	const bool split_after = vma->vm_end != old_addr + old_len;
+ 
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
