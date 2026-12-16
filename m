@@ -1,57 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381586;
-	b=ZRNN7yReUyONFB1Pcm5c3l3NhbQlaWKPdyXlFbEB7jQrwZL0jCJOUzGqDuxN0Y1nkPP1
-	 IGgzdQzx+ktr0598F7/tUb4XuW5vSs3iJfIH3dQVC2YenIg3KUqkPYGI8d1r4Bj7OzjYM
-	 wMcoyhY6u+jOwB6Eg0DSJyfEIM7/edfCbpzh0iEmBraKBy5LX2QQuohtXovktRpP0Fwqd
-	 bQWtuW3oES6hOy0f8NtpQd6BN7q96tE4eyO11SN3Sq9DD6YvWRprmi2JQpU1nffcfaPYr
-	 6NybjjUXxqxA+I3iGBm9k3cxgT/bdRstDg9EXZJO/KvHDNlVz1TxGUjWwZZzd94tWwQ==
+	t=1797381588;
+	b=v4N2qn2ltX9ZoOEn1teSW9ZwXKLgsc/acTb3HRr5vo5/hYMh1mAUDTKm6Yt1c8PICGHm
+	 sERQX9Q1TlPLTLKvy0sx3fpFmrFrc2i9jg+PE0j9Ex1c9EwGo92tgRl8Aou4i5hgbbnYP
+	 cshVhxDc8somUpqKxGa6q8cCkNTq0W6BwPNx9Qy09OVjSMpNoXAXryrpNSqA3Hb9BgVMW
+	 raAL4mQPMlXIK1ncvyTlIlydlnxn2CorOankmNwZmBMRzsVh7MSH5Gud2DODAM65l9pw3
+	 7eGbVooXh2gztGugz9Z4CHCJznsZXRPMLBdFl4IPGu6k7HoiJIhpcSrrYrarlSmD4oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381588;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=GIMdelNAWS3R+JkOXsYiuIpfO3KBo9kTADw/vSU3vEw=;
-	b=YWhMlpE6N9dz2Eag3E7SnojEisBGnZHScmq6ruUjaMLPS9an8kdlt6QUmnad8RKL3b36
-	 0PkwLp5y4fbYfGFLHS3zXOOeSFGMSE5OzZ+DWQyyJNiJUDLof9IU1jHQNXhEWuCezFusa
-	 hnJXfM0oyafqF0fYu5wU5VOOyF0QRX/D4mQ5nd6zAUvufGubkoNeRfXjdaE7VqMXaFK7w
-	 McG9RypaeCE3Tv+WS5NH5W02zv2yMESSQQOPWpNR9nxtYJM2YoQuClgBvQacnXT89B8Lo
-	 DmH40zg7K3/j0yl929busNF3ntTIeTV1pNdstPJVwp52FCidAPrae4GouEKhb5kp3Ig==
+	bh=B/lHwAH+U6GrPem5HM5Ie0vs7b/VQSat+trCUqjsXSg=;
+	b=yX/hfo84rbMzzLWfmfVedajxiOYc8n1hiyTuLwwKfHm8tEiLjTNf/Wnw56iEZ1XNSjK/
+	 pDR7yowXyQQ7dYMepL9oxIitfG4/qFVX05CVZv3WeWCOKG5DNcPyKcKzM/shLjFYur9HC
+	 YOaxFX6bHhrF7W475G+Gn+dMX7SgAMxa5LD37LNF7tzQAWz/MaV/u/Ev4YIAReu/431x4
+	 c7AuNZLTn+hIhMVEWEBqkrfsS85lo/Ae5XDbUDB6qBn+ilxn27ylWaP6O98iucHNkPOZn
+	 rwrmv7HSaToVR+prxa0j8RW8oFzeG5MM+xc+ZNCFdOhznybJ4DFhXdvLr7rleuFS/LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j8WMau7S;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=svuOcJae;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EAF606A32D;
-	Wed, 16 Dec 2026 00:39:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDB0606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j8WMau7S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ECEC1F00936;
-	Wed, 16 Dec 2026 00:39:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=svuOcJae
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7911F00936;
+	Wed, 16 Dec 2026 00:39:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381586;
-	bh=GIMdelNAWS3R+JkOXsYiuIpfO3KBo9kTADw/vSU3vEw=;
+	d=linux-foundation.org; s=korg; t=1797381587;
+	bh=B/lHwAH+U6GrPem5HM5Ie0vs7b/VQSat+trCUqjsXSg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=j8WMau7SpKdqmGzH9F9BtLBm7bsqpSoxMUSG9sshx5GgvO2JNyUBHi9GuadfCQccn
-	 M9q4LlD9Sd/YPQjPNseGI7K9PdyHQ12vRWvMokezgFU4CvCUJ3EQltE7l5F4SidP7H
-	 6V7akppmJz7wPkcUhnLFG5z5z+PMELvFPJTiETiU=
-Date: Tue, 15 Dec 2026 16:39:46 -0800
-To: mm-commits@vger.kernel.org,vschneid@redhat.com,vincent.guittot@linaro.org,
-	vbabka@kernel.org,tglx@kernel.org,surenb@google.com,stable@vger.kernel.org,
-	shakeel.butt@linux.dev,rppt@kernel.org,rostedt@goodmis.org,pfalcato@suse.de,
-	peterz@infradead.org,oleg@redhat.com,ning.sun@intel.com,mingo@redhat.com,
-	mhocko@suse.com,mgorman@suse.de,ljs@kernel.org,liam@infradead.org,
-	kprateek.nayak@amd.com,kees@kernel.org,juri.lelli@redhat.com,
-	jannh@google.com,ilias.apalodimas@linaro.org,hpa@zytor.com,
-	dietmar.eggemann@arm.com,david@kernel.org,dave.hansen@linux.intel.com,
-	bsegall@google.com,bp@alien8.de,ardb@kernel.org,mason@kernel.org,
-	akpm@linux-foundation.org
+	b=svuOcJaeC8kUTokIzEI1cjCP0cMjaSQvP+Z2z0LL3iB68hlJNLFoGRYMHO7o5l/cl
+	 c1l5I/eowIHE7WIxKryNtH6Kw7DFzsnjmsW+El6dDi/YY1VV9Mwinw2wu/7yRoY1sw
+	 SZJTXNLUmlTfLbKVTHVTOENeTI3WjMTWrOCBu/UI=
+Date: Tue, 15 Dec 2026 16:39:47 -0800
+To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
+	shakeel.butt@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,ljs@kernel.org,
+	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
+	chenridong@xiaomi.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
-References: <20261209214808.21440-1-mason@kernel.org>
-Subject: [merged mm-stable] mm-make-mm_count-an-atomic_long_t.patch removed from -mm tree
-Message-Id: <20261216003946.7ECEC1F00936@smtp.kernel.org>
+In-Reply-To: <20261207071321.3788560-1-ridong.chen@linux.dev>
+References: <20261207071321.3788560-1-ridong.chen@linux.dev>
+Subject: [merged mm-stable] mm-mglru-prefetch-the-previous-folio-in-scan_folios.patch removed from -mm tree
+Message-Id: <20261216003947.AB7911F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -63,250 +58,113 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: make mm_count an atomic_long_t
+     Subject: mm/mglru: prefetch the previous folio in scan_folios()
 has been removed from the -mm tree.  Its filename was
-     mm-make-mm_count-an-atomic_long_t.patch
+     mm-mglru-prefetch-the-previous-folio-in-scan_folios.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm: make mm_count an atomic_long_t
-Date: Wed, 09 Dec 2026 17:00:14 -0500
+From: Ridong Chen <chenridong@xiaomi.com>
+Subject: mm/mglru: prefetch the previous folio in scan_folios()
+Date: Mon, 07 Dec 2026 15:13:21 +0800
 
-Once an mm_struct has more than 2^32 references, mmdrop() frees it while
-it's still in use.
+isolate_lru_folios() and inc_min_seq() prefetch the next folio on the list
+while walking it, but scan_folios() does not.  scan_folios() runs under
+the lruvec lock, so the cache miss on each folio's flags and lru fields is
+paid while the lock is held.
 
-mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow. 
-Files like /proc/<pid>/mem hold a reference to the mm while open:
+Prefetch the next folio, like isolate_lru_folios() does.  scan_folios()
+takes folios from the tail, so the next one is the previous entry on the
+list.
 
-    open 2^32 such files
-      proc_mem_open()
-        mmgrab()               /* mm_count wraps back to 1 */
-    close one of them
-      mem_release()
-        mmdrop()               /* mm_count drops to 0 */
-          __mmdrop()           /* frees the mm while it's in use */
+When many tasks reclaim from the same memcg, they serialize on the lruvec
+lock, so shortening the critical section also shortens the wait of the
+other reclaimers.  That is why the gain grows with the number of threads.
 
-The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
+Test: random 4K pread() on files 3x the memcg limit, one thread per CPU,
+all threads in one memcg, base and patched interleaved in one boot.
 
-Link: https://patch.msgid.link/20261209214808.21440-1-mason@kernel.org
-Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
-Signed-off-by: Chris Mason <mason@kernel.org>
+On an arm64 tablet with 8 CPUs, reads per second per thread (5 rounds):
+
+  threads    base     prefetch
+     1     180688      +1.5%
+     2     189663      +2.0%
+     4     181787      +3.2%
+     6     168018      +3.8%
+     8     146523      +6.1%
+
+On x86 (i7-13700HX), 3 rounds:
+
+1. Single thread, toplev:
+
+                  base    prefetch
+  Memory_Bound    37.0%   35.8%
+    DRAM_Bound    14.1%   13.6%
+
+The difference is within noise. perf stat shows the prefetch does cut
+misses, per 1000 reads:
+
+                      base      prefetch
+  L2 miss loads        9621       9151    -4.9%
+  L3 miss loads        3512       3201    -8.8%
+  stalls_l2_miss    1005849     949796    -5.6%
+  stalls_l3_miss     721517     671991    -6.9%
+  cycles            5171345    5155932    -0.3%
+
+The saved cycles are only about 1% of the total, so single-thread
+throughput doesn't change.
+
+2. Multiple threads, perf lock contention on the lruvec lock:
+
+  threads   avg wait            max wait
+     8      17.7 -> 15.7us      76 ->  68us
+    16      52.0 -> 39.5us     200 -> 163us
+    24     116.4 -> 87.9us     332 -> 252us
+
+The number of contentions stays about the same, but each wait gets
+shorter, so the gain comes from the lock being held for less time.
+
+3. Throughput:
+
+  threads     1      8      16      24
+            +0.6%  +1.9%  +8.4%  +15.5%
+
+Link: https://patch.msgid.link/20261207071321.3788560-1-ridong.chen@linux.dev
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Michal Hocko <mhocko@suse.com>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Benjamin Segall <bsegall@google.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Valentin Schneider <vschneid@redhat.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: H. Peter Anvin <hpa@zytor.com>
-Cc: Ning Sun <ning.sun@intel.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Cc: <stable@vger.kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
 
- arch/x86/kernel/tboot.c    |    2 +-
- drivers/firmware/efi/efi.c |    2 +-
- fs/proc/task_nommu.c       |    4 ++--
- include/linux/mm_types.h   |    5 ++++-
- include/linux/sched/mm.h   |    8 ++++----
- kernel/fork.c              |    2 +-
- mm/debug.c                 |    4 ++--
- mm/init-mm.c               |    2 +-
- mm/mmap_lock.c             |    2 +-
- mm/mmu_notifier.c          |    4 ++--
- 10 files changed, 19 insertions(+), 16 deletions(-)
+ mm/vmscan.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/arch/x86/kernel/tboot.c~mm-make-mm_count-an-atomic_long_t
-+++ a/arch/x86/kernel/tboot.c
-@@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
- 	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
- 	.pgd            = swapper_pg_dir,
- 	.mm_users       = ATOMIC_INIT(2),
--	.mm_count       = ATOMIC_INIT(1),
-+	.mm_count       = ATOMIC_LONG_INIT(1),
- 	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(init_mm)
- 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
---- a/drivers/firmware/efi/efi.c~mm-make-mm_count-an-atomic_long_t
-+++ a/drivers/firmware/efi/efi.c
-@@ -62,7 +62,7 @@ extern unsigned long primary_display_tab
- struct mm_struct efi_mm = {
- 	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
- 	.mm_users		= ATOMIC_INIT(2),
--	.mm_count		= ATOMIC_INIT(1),
-+	.mm_count		= ATOMIC_LONG_INIT(1),
- 	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(efi_mm)
- 	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
---- a/fs/proc/task_nommu.c~mm-make-mm_count-an-atomic_long_t
-+++ a/fs/proc/task_nommu.c
-@@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct
- 			size = vma->vm_end - vma->vm_start;
- 		}
+--- a/mm/vmscan.c~mm-mglru-prefetch-the-previous-folio-in-scan_folios
++++ a/mm/vmscan.c
+@@ -5146,6 +5146,8 @@ static int scan_folios(unsigned long nr_
+ 			struct folio *folio = lru_to_folio(head);
+ 			int delta = folio_nr_pages(folio);
  
--		if (atomic_read(&mm->mm_count) > 1 ||
-+		if (atomic_long_read(&mm->mm_count) > 1 ||
- 		    is_nommu_shared_mapping(vma->vm_flags)) {
- 			sbytes += size;
- 		} else {
-@@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct
- 		}
- 	}
- 
--	if (atomic_read(&mm->mm_count) > 1)
-+	if (atomic_long_read(&mm->mm_count) > 1)
- 		sbytes += kobjsize(mm);
- 	else
- 		bytes += kobjsize(mm);
---- a/include/linux/mm_types.h~mm-make-mm_count-an-atomic_long_t
-+++ a/include/linux/mm_types.h
-@@ -1223,8 +1223,11 @@ struct mm_struct {
- 			 *
- 			 * Use mmgrab()/mmdrop() to modify. When this drops to
- 			 * 0, the &struct mm_struct is freed.
-+			 *
-+			 * User space can take more references than fit in an
-+			 * int, for example by opening files in /proc/<pid>/.
- 			 */
--			atomic_t mm_count;
-+			atomic_long_t mm_count;
- 		} ____cacheline_aligned_in_smp;
- 
- 		struct maple_tree mm_mt;
---- a/include/linux/sched/mm.h~mm-make-mm_count-an-atomic_long_t
-+++ a/include/linux/sched/mm.h
-@@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
-  */
- static inline void mmgrab(struct mm_struct *mm)
- {
--	atomic_inc(&mm->mm_count);
-+	atomic_long_inc(&mm->mm_count);
- }
- 
- static inline void smp_mb__after_mmgrab(void)
-@@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *m
- static inline void mmdrop(struct mm_struct *mm)
- {
- 	/*
--	 * The implicit full barrier implied by atomic_dec_and_test() is
-+	 * The implicit full barrier implied by atomic_long_dec_and_test() is
- 	 * required by the membarrier system call before returning to
- 	 * user-space, after storing to rq->curr.
- 	 */
--	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
-+	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
- 		__mmdrop(mm);
- }
- 
-@@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(stru
- static inline void mmdrop_sched(struct mm_struct *mm)
- {
- 	/* Provides a full memory barrier. See mmdrop() */
--	if (atomic_dec_and_test(&mm->mm_count))
-+	if (atomic_long_dec_and_test(&mm->mm_count))
- 		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
- }
- #else
---- a/kernel/fork.c~mm-make-mm_count-an-atomic_long_t
-+++ a/kernel/fork.c
-@@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct
- 	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
- 	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
- 	atomic_set(&mm->mm_users, 1);
--	atomic_set(&mm->mm_count, 1);
-+	atomic_long_set(&mm->mm_count, 1);
- 	seqcount_init(&mm->write_protect_seq);
- 	mmap_init_lock(mm);
- 	INIT_LIST_HEAD(&mm->mmlist);
---- a/mm/debug.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/debug.c
-@@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
- {
- 	pr_emerg("mm %px task_size %lu\n"
- 		"mmap_base %lu mmap_legacy_base %lu\n"
--		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
-+		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
- 		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
- 		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
- 		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
-@@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
- 		mm, mm->task_size,
- 		mm->mmap_base, mm->mmap_legacy_base,
- 		mm->pgd, atomic_read(&mm->mm_users),
--		atomic_read(&mm->mm_count),
-+		atomic_long_read(&mm->mm_count),
- 		mm_pgtables_bytes(mm),
- 		mm->map_count,
- 		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
---- a/mm/init-mm.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/init-mm.c
-@@ -33,7 +33,7 @@ struct mm_struct init_mm = {
- 	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
- 	.pgd		= swapper_pg_dir,
- 	.mm_users	= ATOMIC_INIT(2),
--	.mm_count	= ATOMIC_INIT(1),
-+	.mm_count	= ATOMIC_LONG_INIT(1),
- 	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(init_mm)
- 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
---- a/mm/mmap_lock.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/mmap_lock.c
-@@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_
- 
- void mmdrop_async(struct mm_struct *mm)
- {
--	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
-+	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
- 		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
- 		schedule_work(&mm->async_put_work);
- 	}
---- a/mm/mmu_notifier.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/mmu_notifier.c
-@@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destro
- void mmu_notifier_unregister(struct mmu_notifier *subscription,
- 			     struct mm_struct *mm)
- {
--	BUG_ON(atomic_read(&mm->mm_count) <= 0);
-+	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
- 
- 	if (!hlist_unhashed(&subscription->hlist)) {
- 		/*
-@@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_
- 	 */
- 	synchronize_srcu(&srcu);
- 
--	BUG_ON(atomic_read(&mm->mm_count) <= 0);
-+	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
- 
- 	mmdrop(mm);
- }
++			prefetchw_prev_lru_folio(folio, head);
++
+ 			VM_WARN_ON_ONCE_FOLIO(folio_test_unevictable(folio), folio);
+ 			VM_WARN_ON_ONCE_FOLIO(folio_test_active(folio), folio);
+ 			VM_WARN_ON_ONCE_FOLIO(folio_is_file_lru(folio) != type, folio);
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from chenridong@xiaomi.com are
 
-mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
-mm-mlock-dont-mlock-zone_device-folios.patch
-mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
+mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch
 
