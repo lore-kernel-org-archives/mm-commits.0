@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381477;
-	b=4j4WG0+wl6af+hnqBQZBzgPOInbk32krWEV6UHgT53bRuOnXT/UjO5KDYM0dLOGK21+2
-	 WhSxuIsvnVMTkaUeiWrUIYRNlnWF4MF5aL8RwcVJXr6B26I84IqX9JzWezUrgyo608HFk
-	 sKRpS7DB8vRVQGrkvV3VlOEQz0y3wTEcraLc4cZuhhEvcnbh0sT2JCfw574Oznws3vClF
-	 w2MJWruI4w/hYK9Tgs/VHKVjScafsTnyNmFaKENq9GQnZzvKJZkY0JL4d1nZEiHR1xgwP
-	 bMKUWuWMlFAHa8oB4tFRwlaKMIl0pLZCEmU9KRqVIQL3l2R0auV0NQMFPfyyxN6atZA==
+	t=1797381479;
+	b=CFvrWnW4wfmhmdMxU97zhrXMGTmDvQhlbLzPy1is6O988867KEf16v6jVpEXtKvOsqfU
+	 DN7Ak3tZng2PRyrrSeXBCiEsEC6NGmMUhLpA02IHJw2CcwQyk6Yiavr6IZ6BSppQw013Y
+	 Q9XKrKrxLf2fpK6fmC3I7UjL7JJr0dFO2KOFjJMzJEZgkFxbleVLCWnqP/MBJErmfH/JG
+	 0XoM5/7AJMII55Yv245qMMQqX8ihA9M3gk5Ghy5+cOksHnV1ztGGLTbC85MRDtkOhvULM
+	 ryd70vicPI/GPC0SPp66eXQX6z3ZCet4pzSEOI7OLG+MAW/TWyGQAqFEBGTkH5DSAVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381479;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=4UF9dc0Qsa/Q0Uson+WRMzdQkDs/GRxd5cnQGCRP9D4=;
-	b=1YEA+06Q55jwVIVi2fTN9xGKwFxzeki0ARTb4oG7gqBoQ3w/krCwuh1wP5b9W+0VzQCy
-	 F2Wtr7atfOOvczhz9IzhHyggoYFcv2mU1b9YDd9Ol5DLw581EeVwJi0KAk2GwNlJ9MkS8
-	 xE5QyLRV/zJSh3J3XfAhdEwxS5OP6ojlZN+ydzYsrQiO7DDuniMv5mbuE45aSKTrL16C9
-	 c4lGtRGJ17Y9z6/xP6Ag5kireRDsR2V+aN5DX+W19f832naKP4+a2as6vXfOBobux0FOj
-	 0ViXryfTCG8NEl5kd1EWf4H0f2unw0jggdN2qUj6SkNnRFCAq6U1wm08kjYKkZGL9Wg==
+	bh=5wGxml6R+tMXz0EneWtOZXFXGbSboF4ya/17BuOaSo8=;
+	b=whPMItpUmdQHv6hWU2NxlVEQtZV0SG4/u0bq40Y5rWEUQTWaDf7JosdIE70JnFstjj4P
+	 vOmUuiJnJVLtVp0QYfggSzoD/YGQRyeh/cJKit2zK4j0IBRWyDiFOMyb5IEmXacFFz+Eq
+	 CKPyAoRJl4sNFpMsdcfVahlfw0ZCylqWCLF5zNwEFeG7OfxuTLqhDA+UWAirbK4RGdha+
+	 XwO++BpUu7iuoR8J/WyBsH6weE8VqpP6giCevWmfSlMCtkr1qKyQ3n3AVBWvpLXGRlgbw
+	 lrRioHYgCzd9jg6Dy7u5Q8RRndPfxPNWMsjDpZHDWvqVK8P4FrukE+UT/Pfbl0FHMfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xwdpnodP;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ambVuf7O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9165F606A321
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4878D606A32C
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xwdpnodP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50BE71F00936;
-	Wed, 16 Dec 2026 00:37:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ambVuf7O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F42191F01562;
+	Wed, 16 Dec 2026 00:37:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381477;
-	bh=4UF9dc0Qsa/Q0Uson+WRMzdQkDs/GRxd5cnQGCRP9D4=;
+	d=linux-foundation.org; s=korg; t=1797381479;
+	bh=5wGxml6R+tMXz0EneWtOZXFXGbSboF4ya/17BuOaSo8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=xwdpnodPrM9e4HQWhHuWR98r7kesqXQwlMf18spE3kMu6gf8HrWoZ9wDRxRA/jeEH
-	 Czz/DEz/TsMkZU51FZVrXewJSjqImrwxb0xoAAbTFltXwxrJG5WhwF5E/RkRV44eWQ
-	 G5rD8/dKtzayhrnJA3Rm/y7bdZMgzmjGjfC7iT8Y=
-Date: Tue, 15 Dec 2026 16:37:56 -0800
+	b=ambVuf7ONYVU/ulvFOj0L3YLGHMeF1oVepIVOGTZknaxhA9HeuRqrl5YxySuYuBXa
+	 nH+aw6Pgzz9ShAc0yOin3m2JWisLJPSoiBl0oh8xqeQqpFwgnwjqXw6tLCAkx1vmNc
+	 HyP2GZq3LxNXCiuxhoMjEdSM+0SB1Yl/FthN3vb0=
+Date: Tue, 15 Dec 2026 16:37:58 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
 	skhan@linuxfoundation.org,shy828301@gmail.com,shakeel.butt@linux.dev,
@@ -45,23 +45,23 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	riel@surriel.com,rdunlap@infradead.org,rakie.kim@sk.com,pfalcato@suse.de,
 	peterx@redhat.com,osalvador@kernel.org,nao.horiguchi@gmail.com,
 	muchun.song@linux.dev,mhocko@suse.com,mgorman@suse.de,
-	matthew.brost@intel.com,ljs@kernel.org,lihongfu@kylinos.cn,
+	matthew.brost@intel.com,mason@kernel.org,ljs@kernel.org,lihongfu@kylinos.cn,
 	lihongbo22@huawei.com,liam@infradead.org,lance.yang@linux.dev,
 	kraxel@redhat.com,kas@kernel.org,jthoughton@google.com,
 	joshua.hahnjy@gmail.com,joern@lazybastard.org,jinmengzhou22@gmail.com,
 	jiaqiyan@google.com,jgg@ziepe.ca,jannh@google.com,hughd@google.com,
 	harry@kernel.org,hannes@cmpxchg.org,guillaume@morinfr.org,gourry@gourry.net,
-	david@kernel.org,dave@stgolabs.net,corbet@lwn.net,byungchul@sk.com,
-	brauner@kernel.org,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	azpijr@gmail.com,axelrasmussen@google.com,apw@canonical.com,
-	apopple@nvidia.com,aneesh.kumar@kernel.org,almasrymina@google.com,
-	ak@linux.intel.com,airlied@redhat.com,aarcange@redhat.com,mason@kernel.org,
+	dave@stgolabs.net,corbet@lwn.net,byungchul@sk.com,brauner@kernel.org,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,azpijr@gmail.com,
+	axelrasmussen@google.com,apw@canonical.com,apopple@nvidia.com,
+	aneesh.kumar@kernel.org,almasrymina@google.com,ak@linux.intel.com,
+	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org>
-Subject: [merged mm-stable] mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch removed from -mm tree
-Message-Id: <20261216003757.50BE71F00936@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-20-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-20-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch removed from -mm tree
+Message-Id: <20261216003758.F42191F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -73,45 +73,57 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: don't zap non-present entries when unmapping a folio
+     Subject: mm/hugetlb: check EOF for UFFDIO_COPY and UFFDIO_POISON
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio.patch
+     mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/hugetlb: don't zap non-present entries when unmapping a folio
-Date: Tue, 08 Dec 2026 15:50:11 +0100
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: mm/hugetlb: check EOF for UFFDIO_COPY and UFFDIO_POISON
+Date: Tue, 08 Dec 2026 15:50:12 +0100
 
-When the owner of a private hugetlb mapping fails to allocate a folio
-for COW, unmap_ref_private() unmaps the old folio from the forked
-children, and marks them with HPAGE_RESV_UNMAPPED, so they get a SIGBUS
-on their next access.
+When UFFDIO_COPY places a new folio into a MAP_SHARED hugetlb mapping,
+hugetlb_mfill_atomic_pte() checks EOF under
+filemap_invalidate_lock_shared() and holds it until the folio is mapped,
+such that a concurrent truncation either unmaps the new folio, or we see
+the new i_size. For other file-backed mappings, mfill_file_over_size()
+checks EOF for all userfaultfd operations.
 
-hugetlb_unmap_range() is supposed to only unmap that folio, but it
-clears non-present page table entries unconditionally.
+However, we don't check EOF for UFFDIO_COPY into MAP_PRIVATE mappings,
+where the new folio does not go into the page cache, and we don't check
+it for UFFDIO_POISON at all.
 
-A child can silently lose its COWed folio while it is getting migrated,
-or a hwpoison entry or uffd poison marker, without HPAGE_RESV_UNMAPPED
-getting set. Consequently, it would not SIGBUS on the next access.
+Consequently, both can install an anonymous folio or a poison marker
+beyond EOF, even without racing with truncation. Accessing that range
+then maps the stale folio or reports memory poison instead of raising
+SIGBUS, and once the file is extended again, the stale folio or poison
+marker remains instead of a fresh folio getting faulted in.
 
-Let's fix it by ignoring non-present entries when unmapping a folio. As
-the folio is locked, migration entries of that folio do not apply.
+Reproduced by truncating a file and using UFFDIO_COPY in a private
+mapping or UFFDIO_POISON on the truncated range: both succeed, and after
+extending the file again, accessing the page returns the copied data or
+raises SIGBUS. Further, artificially delaying hugetlb_mfill_atomic_pte()
+before allocating the folio, while another thread truncates the file,
+leaves the page beyond EOF mapped.
 
-This has low urgency, as it requires a failing COW allocation in the
-owner racing with migration or memory failure in the child. Let's not CC
-stable.
+Let's fix it by checking EOF under the invalidate lock for all
+UFFDIO_COPY and UFFDIO_POISON, and holding it until we installed the PTE.
+UFFDIO_CONTINUE maps an existing page cache folio under the fault
+mutex, which serializes against its removal on truncation.
 
-[david@kernel.org: adjust comment and description]
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-19-c58829b0625c@kernel.org
-Fixes: 8c4894c6bc79 ("hwpoison, hugetlbfs: fix "bad pmd" warning in unmapping hwpoisoned hugepage")
-Signed-off-by: Chris Mason <mason@kernel.org>
+This has low urgency, as it requires UFFDIO_COPY into a private mapping
+or UFFDIO_POISON beyond EOF. No need to CC stable.
+
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-20-c58829b0625c@kernel.org
+Fixes: fa27759af4a6 ("hugetlb: clean up code checking for fault/truncation races")
+Fixes: 8a13897fb0da ("mm: userfaultfd: support UFFDIO_POISON for hugetlbfs")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
@@ -167,34 +179,81 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 
- mm/hugetlb.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ mm/hugetlb.c |   37 ++++++++++++++++++++++---------------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-dont-zap-non-present-entries-when-unmapping-a-folio
+--- a/mm/hugetlb.c~mm-hugetlb-check-eof-for-uffdio_copy-and-uffdio_poison
 +++ a/mm/hugetlb.c
-@@ -5454,6 +5454,14 @@ static void hugetlb_unmap_range(struct m
- 		 */
- 		if (unlikely(!pte_present(pte))) {
- 			/*
-+			 * If we have a folio provided, we only care about
-+			 * present page table entries (folio is locked).
-+			 */
-+			if (folio_provided) {
-+				spin_unlock(ptl);
-+				continue;
+@@ -6523,13 +6523,31 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+ 	bool folio_in_pagecache = false;
+ 	pte_t dst_ptep;
+ 
++	/*
++	 * Check EOF and keep truncation out until we mapped the new folio or
++	 * installed the poison marker: truncation unmaps or removes it
++	 * afterwards.
++	 */
++	if (!is_continue) {
++		filemap_invalidate_lock_shared(mapping);
++		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
++			if (*foliop) {
++				folio_put(*foliop);
++				*foliop = NULL;
 +			}
-+			/*
- 			 * If the pte was wr-protected by uffd-wp in any of the
- 			 * swap forms, meanwhile the caller does not want to
- 			 * drop the uffd-wp bit in this zap, then replace the
++			ret = -EFAULT;
++			goto out;
++		}
++	}
++
+ 	if (uffd_flags_mode_is(flags, MFILL_ATOMIC_POISON)) {
+ 		ptl = huge_pte_lock(h, dst_mm, dst_pte);
+ 
+ 		/* Don't overwrite any existing PTEs (even markers) */
+ 		if (!huge_pte_none(huge_ptep_get(dst_mm, dst_addr, dst_pte))) {
+ 			spin_unlock(ptl);
+-			return -EEXIST;
++			ret = -EEXIST;
++			goto out;
+ 		}
+ 
+ 		VM_WARN_ON_ONCE(size == PMD_SIZE && hugetlb_pmd_shared(dst_pte));
+@@ -6540,19 +6558,8 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+ 		update_mmu_cache(dst_vma, dst_addr, dst_pte);
+ 
+ 		spin_unlock(ptl);
+-		return 0;
+-	}
+-
+-	if (alloc_pagecache_folio) {
+-		filemap_invalidate_lock_shared(mapping);
+-		if (!hugetlb_pgoff_valid(mapping, idx, /* partial= */ false)) {
+-			if (*foliop) {
+-				folio_put(*foliop);
+-				*foliop = NULL;
+-			}
+-			ret = -EFAULT;
+-			goto out;
+-		}
++		ret = 0;
++		goto out;
+ 	}
+ 
+ 	if (is_continue) {
+@@ -6721,7 +6728,7 @@ int hugetlb_mfill_atomic_pte(pte_t *dst_
+ 	spin_unlock(ptl);
+ 	ret = 0;
+ out:
+-	if (alloc_pagecache_folio)
++	if (!is_continue)
+ 		filemap_invalidate_unlock_shared(mapping);
+ 	return ret;
+ out_release_unlock:
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from david@kernel.org are
 
-mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
-mm-mlock-dont-mlock-zone_device-folios.patch
-mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
 
