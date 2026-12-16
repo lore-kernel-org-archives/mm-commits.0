@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379544;
-	b=ea2HNOu9ruYnazj50/S5OlkoqBdy8oxqCz60CnH6Y4RPhP5dhlvZREaUcylCSObn+MYI
-	 r3JycfPtPwcRHewQjJ34Lg3q2tNlDgzAKLME4Aoukc5nieTI3VgbTQ8LpsOJcqASzMXKX
-	 SMxy6VoVcl3d1NonAXZWKv8i/UuF54hSDXJyfhNcXFn8Z/KEUwFsGyqi6CGebGpQfTEgI
-	 AK8Phq5SjI8PXZRGr0urbzf01WlavN+TVcirRYkFmW6Vyk7EAySfFQU1uDNU3M5Fg2n6J
-	 g/dMyV6TWr9tfheRMLfxFnbW5l0Cz2YhmWz2/rlcpszBMZgnuKJWtWNZsC/e7U0ZbDw==
+	t=1797379829;
+	b=fFzS/6Om9QiR3nTcq++u+qizTzn1xDg2Pr1ns5BPtTRVnuxcvPWIB/5wbiS2dbmBKoK8
+	 Hrv9mzb+wIjj4pi+z6U5F8S5zoNb1HGuxwErY9fV1XdKFEAdfHX1MttGiptfQY8eI/Eun
+	 DhHBhxgtDXN+by4NZXgXeY7r11ge9wF63Y40tYfWmJjrGwLg5J/y/wilgdXsGkuZuLlFM
+	 lDRhMacTcwhJ0h46OzbUvJFi0IokE5pYxFbgprWQOuStjU0XrSclUx4a965SQqyTXG1Gf
+	 zNhquENZ0PNbWhbblhEAxu4SHjtlWDg+m1zE7c5eTIsRoMLf7DRmrMthyT0qhNDpUqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379829;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=FfTHDAL7a/7RW73r7Js1ora3+HAaf9P5vq7p135u0BQ=;
-	b=UOxVOiIjoQHv9WxHnltOxP/cxEXPHZ67aSQLl4DDwYlLipG5kLJfulwM8TS4UPo6nBnb
-	 SsnRRk093/AU8MHajfMkJqrJ6KaODrAM5//vx7ILtnd/On6R4cTDrWKNTEgsGRCvoTtSR
-	 kKIPA0zgimvJkt8jHH8cmO1scXlSF0FGEyd2vw6MqOl76QGJZ7XffcnYdorUGEKOcStXc
-	 mydxS7pCb4S+w3ARJxXwhbnClzShJ1mxZQ+ToZfrRrOHwjqGo36TGTg7McG3hhXk7kbs5
-	 6WGQH5+P3ZI6wl1TPvzyuyNklFFwd1oso7pvEnhBpetLZsPF5jgY9IWXI8AotFN2QLA==
+	bh=VHuFPKrS7MCh5CYhdNuoMS2+FRDhWan9DJjBp9NovY0=;
+	b=Zz+dq5t6rZ08jsZq4D27aGv1cenbx91VhoWrWEeuBLM4jlD3tfwjdScQ7Iz9phscHlm4
+	 3iJ6Ez2CGyCIC28STGu40PCP2kKrlEYIWPIMwmRYgFJZHlaKYseVYGaSukwjdC50+LQLE
+	 Fu3UbJJn3MofzLUuLRtPqVeUEfQXCwb3DvmQlaC+Oycury8mqAzt+7qR/vvGwLXTauT7x
+	 KUyRViY4WPv9pBQTsMzkS9vF5llFAE1o+YeRLzE9G2TVuqgHF+icfpODnmCiL0Zv+xjJq
+	 ZzP+FK+B8sZbFu34F9l2u5LE87kxk6J0Ca2n75y6uNCWZy1LrXVsAWafvzanBQi1uFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="dR/H2SmQ";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="QMWHIjZ/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D91E606A322
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66332606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:10:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dR/H2SmQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA3821F00936;
-	Wed, 16 Dec 2026 00:05:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QMWHIjZ/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A5561F00936;
+	Wed, 16 Dec 2026 00:10:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797379544;
-	bh=FfTHDAL7a/7RW73r7Js1ora3+HAaf9P5vq7p135u0BQ=;
+	d=linux-foundation.org; s=korg; t=1797379829;
+	bh=VHuFPKrS7MCh5CYhdNuoMS2+FRDhWan9DJjBp9NovY0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=dR/H2SmQ+uyyz5TDTHMyn/3yobht654Na28FnZ3nV0dzFyR3hEvf9mVgGPJ6g8HA/
-	 8KKnEb02BOpv/S05Jvj1mS6UCehxFW6xKfKHYKxBaw5Gqy2+XMB/BQ8WyLYl+tV4Dx
-	 TnBRpVo85DZbxH7cGCl3//81ftDTfnwHl6/5oTH0=
-Date: Tue, 15 Dec 2026 16:05:43 -0800
-To: mm-commits@vger.kernel.org,zhuhui@kylinos.cn,zhangbo56@xiaomi.com,
-	yuanchu@google.com,weixugc@google.com,wangzicheng@honor.com,
-	surenb@google.com,sidchintamaneni@gmail.com,shakeel.butt@linux.dev,
-	rppt@kernel.org,ridong.chen@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,
-	lyugaofei@xiaomi.com,liuxiang.277@bytedance.com,lianux.mm@gmail.com,
-	liam@infradead.org,kunwu.chan@gmail.com,kasong@tencent.com,hui.zhu@linux.dev,
-	hannes@cmpxchg.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
-	axelrasmussen@google.com,baohua@kernel.org,akpm@linux-foundation.org
+	b=QMWHIjZ/matQxiKPWbyhD9DoZ+GgmRR+sKFTS5LzUSV0s6E9HJe6frj+uuBy2XG2B
+	 d4h5qCmoVMOZiLyWvC3ZO6VGwG3wW6q+mmPnRyMl3m3bBKk0CqBjAWh4nfWC9QFOr6
+	 spZxGasviezRTdlkekgeQT5tGjSnpbyNtTBILZYQ=
+Date: Tue, 15 Dec 2026 16:10:28 -0800
+To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
+	vbabka@kernel.org,skhan@linuxfoundation.org,shakeel.butt@linux.dev,
+	rppt@kernel.org,rdunlap@infradead.org,qi.zheng@linux.dev,mhocko@suse.com,
+	liam@infradead.org,kasong@tencent.com,hanchuanhua@xiaomi.com,
+	hanchuanhua802@gmail.com,david@kernel.org,corbet@lwn.net,
+	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,axelrasmussen@google.com,
+	baohua@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261114214438.70148-1-baohua@kernel.org>
-References: <20261114214438.70148-1-baohua@kernel.org>
-Subject: [folded-merged] mm-mglru-run-aging-when-one-type-is-drained-fix.patch removed from -mm tree
-Message-Id: <20261216000543.EA3821F00936@smtp.kernel.org>
+In-Reply-To: <20261203084013.13396-1-baohua@kernel.org>
+References: <20261203084013.13396-1-baohua@kernel.org>
+Subject: [folded-merged] mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command-fix.patch removed from -mm tree
+Message-Id: <20261216001029.1A5561F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,72 +60,79 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: fix-mm-mglru-Run-aging-when-one-type-is-drained.patch
+     Subject: fix-mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command.patch
 has been removed from the -mm tree.  Its filename was
-     mm-mglru-run-aging-when-one-type-is-drained-fix.patch
+     mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command-fix.patch
 
-This patch was dropped because it was folded into mm-mglru-run-aging-when-one-type-is-drained.patch
+This patch was dropped because it was folded into mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command.patch
 
 ------------------------------------------------------
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-Subject: fix-mm-mglru-Run-aging-when-one-type-is-drained.patch
-Date: Sun, 15 Nov 2026 10:24:32 +1300
+From: Barry Song <baohua@kernel.org>
+Subject: fix-mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command.patch
+Date: Thu, 3 Dec 2026 16:33:50 +0800
 
-address Sashiko issues
+Also mention that the swappiness override can override the memcg's
+swappiness in cgroup v1.
 
-Link: https://patch.msgid.link/20261114214438.70148-1-baohua@kernel.org
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Link: https://patch.msgid.link/20261203084013.13396-1-baohua@kernel.org
+Signed-off-by: Barry Song <baohua@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/sashiko-outbox-215014@kernel.org
+Suggested-by: Qi Zheng <qi.zheng@linux.dev>
 Cc: Axel Rasmussen <axelrasmussen@google.com>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: <hui.zhu@linux.dev>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: <hanchuanhua802@gmail.com>
+Cc: <hanchuanhua@xiaomi.com>
 Cc: Kairui Song <kasong@tencent.com>
-Cc: Kunwu Chan <kunwu.chan@gmail.com>
 Cc: Liam R. Howlett <liam@infradead.org>
-Cc: wang lian <lianux.mm@gmail.com>
-Cc: <liuxiang.277@bytedance.com>
-Cc: <lyugaofei@xiaomi.com>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Ridong Chen <ridong.chen@linux.dev>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Randy Dunlap <rdunlap@infradead.org>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: wangzicheng <wangzicheng@honor.com>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Wei Xu <weixugc@google.com>
 Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Bo Zhang <zhangbo56@xiaomi.com>
-Cc: Hui Zhu <zhuhui@kylinos.cn>
 
- mm/vmscan.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ Documentation/admin-guide/mm/multigen_lru.rst |   18 ++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
---- a/mm/vmscan.c~mm-mglru-run-aging-when-one-type-is-drained-fix
-+++ a/mm/vmscan.c
-@@ -4790,6 +4790,9 @@ static int scan_folios(unsigned long nr_
- 		seq = lrugen->max_seq;
+--- a/Documentation/admin-guide/mm/multigen_lru.rst~mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command-fix
++++ a/Documentation/admin-guide/mm/multigen_lru.rst
+@@ -125,10 +125,11 @@ generation ``max_gen_nr+1``:
+     ``+ memcg_id node_id max_gen_nr [swappiness [force_scan]]``
  
- 	seq = lruvec_populated_min_seq(lruvec, type, sc->reclaim_idx + 1, seq);
-+	if (seq < lrugen->min_seq[type])
-+		return 0;
-+
- 	*scanned_seq = seq;
- 	gen = lru_gen_from_seq(seq);
- 	max_gen = lru_gen_from_seq(max_seq);
-@@ -5274,7 +5277,7 @@ static bool try_to_shrink_lruvec(struct
+ ``swappiness`` overrides the default value in ``/proc/sys/vm/swappiness``
+-and the valid range is [0-200, max]. If it is set to ``0``, the page
+-table walk skips anon and shmem VMAs; if it is set to ``max``, it skips
+-file VMAs other than shmem; otherwise, it scans both. For any nonzero
+-value, anon and shmem VMAs are scanned even when swap is off.
++or ``memory.swappiness`` in cgroup v1. The valid range is [0-200, max].
++If it is set to ``0``, the page table walk skips anon and shmem VMAs;
++if it is set to ``max``, it skips file VMAs other than shmem; otherwise,
++it scans both. For any nonzero value, anon and shmem VMAs are scanned
++even when swap is off.
+ ``force_scan`` defaults to ``1`` and, if it is set to ``0``, it
+ employs heuristics to reduce the overhead, which is likely to reduce
+ the coverage as well.
+@@ -153,10 +154,11 @@ generations less than or equal to ``min_
  
- 		if (!scanned) {
- 			/* Retry once if aging advanced max_seq */
--			if (retried || new_seq == READ_ONCE(lruvec->lrugen.max_seq))
-+			if (retried || max_seq == READ_ONCE(lruvec->lrugen.max_seq))
- 				break;
- 			retried = true;
- 		}
+ ``min_gen_nr`` should be less than ``max_gen_nr-1``, since
+ ``max_gen_nr`` and ``max_gen_nr-1`` are not fully aged and therefore
+-cannot be evicted. ``swappiness``
+-overrides the default value in ``/proc/sys/vm/swappiness`` and the valid
+-range is [0-200, max], with max being exclusively used for the reclamation
+-of anonymous memory. ``nr_to_reclaim`` limits the number of pages to evict.
++cannot be evicted. ``swappiness`` overrides the default value in
++``/proc/sys/vm/swappiness`` or ``memory.swappiness`` in cgroup v1.
++The valid range is [0-200, max], with ``max`` being used exclusively
++for the reclamation of anonymous memory. ``nr_to_reclaim`` limits
++the number of pages to evict.
+ 
+ A typical use case is that a job scheduler runs this command before it
+ tries to land a new job on a server. If it fails to materialize enough
 _
 
 Patches currently in -mm which might be from baohua@kernel.org are
@@ -136,7 +142,7 @@ mm-mglru-run-aging-when-one-type-is-drained.patch
 mm-mglru-restrict-eviction-accounting-to-eligible-zones.patch
 mm-mglru-reduce-lru-lock-contention-by-shrinking-folio-batches-in-inc_min_seq.patch
 mm-mglru-make-swappiness=1-file-reclaim-more-aggressive.patch
-mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command-fix.patch
+mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command.patch
 mm-swap-remove-unused-swap_entry_order.patch
 mm-mglru-reparent-without-aging-the-parent-memcg-fix.patch
 mm-swap-update-stale-comments-in-get_swap_device.patch
