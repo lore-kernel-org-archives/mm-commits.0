@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381417;
-	b=v+1eDkb7SQMv85Au6SYxE3amInqCKrLFuOZ0pbypCnODJOWQ3pG31w5FqqTpoUw91/0/
-	 f+wGpZq370awGSEE2CH874G3PMd+jsbUua0MfCL5TWD844GIX6GnnZhopzdYcGQDpx5ps
-	 m+UuwcPTcTutRqn/HAYlELZAuNumONwXhVfY8XOU3klkX9HQ/FmuN7t/G+ZWH/G8S22uW
-	 IDfrI/T3NnfAzrLqgs1UP9HtAJ081TAXkYWW3rIWeXhhL3Wi2ca6Tj+ECQbmUqYwh4hfB
-	 qi9jeHnUe8iuPW2suCf5NIltYmfdIjg6rSKyqSOJ2HN6vznV1HNCMLLKq5fis/FLc7w==
+	t=1797381420;
+	b=sjmeM9Q/APFE6k8kHm9KNep8+yxPvHn98sSyuBYVqiR3Ib17PLLeQp3ucwRKtOzOpw1o
+	 zX/gCeQkoXa0RJVwEX/ji8wrnus9dmWSaU+IRrxY+sJL48WKgzbfJqRVVONB951+Qu3Zd
+	 gKig8MKmli/nSS09wmjElGCOsXUHPMKew3A56JTvMxvmE1FILgyqKMOBMQ345PUbcaBnK
+	 WxMmJTOm0Zu1DtxoIL8WjJD7iaFxMpWa3sasDONzV4CHpFNSdOO8F4k0DKs4xKzNMFz3T
+	 9Mwx8mfRra6yg/GvdCji0uAHuLEBQzEoV4gGs0hS7ts5xZDzHl2AN+z8UFfz1Z6o/bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381420;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=1oPXp9N5zCnxpq0+DMtdiqFIDgAn6FUg9sNvtmTGNlI=;
-	b=MMrg3ei/ba/DDa5NrJ2VPQ/V+hYZ4zuiAUrCbaVjwD7BnpPF5I6FkJ5TqqgDk6JuxfA3
-	 FzinHFJdt3Rc9hinDko/lkVt5f+/6P6Y3/+IAu684qO2bcZNzPF+d1KaqkeCSOUGFToht
-	 HdxRypHUnB6ozhRqjqRn0HQbOZi1MEjcIl1AL6A04eUyJGYJ+2NnsUloTYdtbdeKRFZ06
-	 zvZ/8QooBrJL5tjOqbOGlblr/OysDMqxBSuDN6Gy4+AYCASUDv8Ty7sMVP2bLsv/IUAIC
-	 DzJyAm81hQtz6ID946ihuVNI5NWke/a39CqkVXPrz+MubBWKORIoOFlQlt/EeBe+nbQ==
+	bh=hMNem6+3w8ulXIOI+Q3tVe25hRD2sFJDxTTcpAxzVT4=;
+	b=AxfH1btEiC7dRpHV8j0pdL1WCoXUZ2YEr9JFsnvh9YHg7ci6HLlj316F90jNjtLvjuxl
+	 X7UXj66uXmTfHj1zDZJuT9EZjvgT8CyShWvmDC5/MORHhy8UIT+4849dgN197SDWCrT+3
+	 lfU0F+fOj6H1p+505qNHcssPl97KGTLXlYywVKxcukgif5sE7gAOxoGyQCITZ6L6RA28A
+	 9E0QJCIL42CeLrQILO6wlK694/VRCI8T2jD93vNEIZqbsBq/s7q2grJqk6G7SDSMI74/6
+	 z9ul5ucaU9+vkxTIGynqLKoYmq+vLzNdwrQfEAkXYcXb7A2tRyEYHpJAZaz8Mt1NJCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tvExKO8O;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EUX5Y1WM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B7F606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:36:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B41606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:36:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tvExKO8O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82D141F01562;
-	Wed, 16 Dec 2026 00:36:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EUX5Y1WM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C7601F00936;
+	Wed, 16 Dec 2026 00:36:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381417;
-	bh=1oPXp9N5zCnxpq0+DMtdiqFIDgAn6FUg9sNvtmTGNlI=;
+	d=linux-foundation.org; s=korg; t=1797381419;
+	bh=hMNem6+3w8ulXIOI+Q3tVe25hRD2sFJDxTTcpAxzVT4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=tvExKO8O4eQ1dDh18kI2NcJIpVMYPO9EfMJX11QZh4EYSmEXM1bNqG9grBKn2fhSa
-	 fCJdMAyQ1BOvw8p/x3n/GG9TBJUY40tARqBxpjbLCa2lBUcK9eaxMnb26vuQAm33BX
-	 HQZ3l3B/GQkT0Ebh0SuO8DXxa2oMLZZzXieVu0jQ=
-Date: Tue, 15 Dec 2026 16:36:57 -0800
+	b=EUX5Y1WM0vkohUct5EjJBAv5hGbS+k5+nnndLbOY+9lzaE6MokccDVwehFa28tDjt
+	 KfncwvGoWVcODBDt6BwpxsrosZeXjhF4WPmGh7LbK+2LweBLURQfaswRAZD+K9mNs0
+	 qZszoLQUhNbScTjdg8/QVU4uqYSgOokPcga6iiqk=
+Date: Tue, 15 Dec 2026 16:36:58 -0800
 To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
 	yuanchu@google.com,ying.huang@linux.alibaba.com,xu.xin@linux.dev,
 	wufan@kernel.org,willy@infradead.org,weixugc@google.com,
@@ -62,10 +62,10 @@ To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
 	alexander.shishkin@linux.intel.com,adrian.hunter@intel.com,acme@kernel.org,
 	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
-References: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
-Subject: [merged mm-stable] fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch removed from -mm tree
-Message-Id: <20261216003657.82D141F01562@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-vma-flags-v2-6-bf3fade93064@kernel.org>
+References: <20261124-late-2026-vma-flags-v2-6-bf3fade93064@kernel.org>
+Subject: [merged mm-stable] uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch removed from -mm tree
+Message-Id: <20261216003659.3C7601F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -77,32 +77,27 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: fs/coredump: convert vma_dump_size() to use vma_flags_t
+     Subject: uprobes: convert VMA flag tests to use vma_flags_t
 has been removed from the -mm tree.  Its filename was
-     fs-coredump-convert-vma_dump_size-to-use-vma_flags_t.patch
+     uprobes-convert-vma-flag-tests-to-use-vma_flags_t.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: fs/coredump: convert vma_dump_size() to use vma_flags_t
-Date: Tue, 24 Nov 2026 17:07:57 +0000
+Subject: uprobes: convert VMA flag tests to use vma_flags_t
+Date: Tue, 24 Nov 2026 17:07:58 +0000
 
-Replace use of the legacy vm_flags_t flags with vma_flags_t values when
-determining how much of a VMA to dump.
-
-The flags copied into struct core_vma_metadata remain legacy flags as they
-are consumed by the binfmt handlers.
+Replace use of the legacy vm_flags_t flags with vma_flags_t values in the
+uprobes VMA validity checks.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-6-bf3fade93064@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Christian Brauner <brauner@kernel.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
 Cc: John Hubbard <jhubbard@nvidia.com>
@@ -125,6 +120,7 @@ Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
 Cc: Nico Pache <nico.pache@linux.dev>
 Cc: Ryan Roberts <ryan.roberts@arm.com>
 Cc: Dev Jain <dev.jain@arm.com>
+Cc: Barry Song <baohua@kernel.org>
 Cc: Usama Arif <usama.arif@linux.dev>
 Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: Xu Xin <xu.xin@linux.dev>
@@ -151,6 +147,7 @@ Cc: SJ Park <sj@kernel.org>
 Cc: Rakie Kim <rakie.kim@sk.com>
 Cc: David Rientjes <rientjes@google.com>
 Cc: Al Viro <viro@zeniv.linux.org.uk>
+Cc: Christian Brauner <brauner@kernel.org>
 Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Ingo Molnar <mingo@redhat.com>
 Cc: Arnaldo Carvalho de Melo <acme@kernel.org>
@@ -176,64 +173,46 @@ Cc: Fan Wu <wufan@kernel.org>
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
 Cc: Ondrej Mosnáček <omosnacek@gmail.com>
 
- fs/coredump.c |   16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ kernel/events/uprobes.c |   12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
---- a/fs/coredump.c~fs-coredump-convert-vma_dump_size-to-use-vma_flags_t
-+++ a/fs/coredump.c
-@@ -1837,15 +1837,15 @@ static unsigned long vma_dump_size(struc
- 	if (always_dump_vma(vma))
- 		goto whole;
+--- a/kernel/events/uprobes.c~uprobes-convert-vma-flag-tests-to-use-vma_flags_t
++++ a/kernel/events/uprobes.c
+@@ -134,12 +134,14 @@ static void uprobe_warn(struct task_stru
+  */
+ static bool valid_vma(struct vm_area_struct *vma, bool is_register)
+ {
+-	vm_flags_t flags = VM_HUGETLB | VM_MAYEXEC | VM_MAYSHARE;
++	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
++					     VMA_MAYSHARE_BIT);
  
--	if (vma->vm_flags & VM_DONTDUMP)
-+	if (vma_test(vma, VMA_DONTDUMP_BIT))
+ 	if (is_register)
+-		flags |= VM_WRITE;
++		vma_flags_set(&forbidden, VMA_WRITE_BIT);
+ 
+-	return vma->vm_file && (vma->vm_flags & flags) == VM_MAYEXEC;
++	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
++		!vma_test_any_mask(vma, forbidden);
+ }
+ 
+ static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
+@@ -286,7 +288,7 @@ static bool valid_ref_ctr_vma(struct upr
+ 	return uprobe->ref_ctr_offset &&
+ 		vma->vm_file &&
+ 		file_inode(vma->vm_file) == uprobe->inode &&
+-		(vma->vm_flags & (VM_WRITE|VM_SHARED)) == VM_WRITE &&
++		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
+ 		vma->vm_start <= vaddr &&
+ 		vma->vm_end > vaddr;
+ }
+@@ -1607,7 +1609,7 @@ int uprobe_mmap(struct vm_area_struct *v
  		return 0;
  
- 	/* support for DAX */
- 	if (vma_is_dax(vma)) {
--		if ((vma->vm_flags & VM_SHARED) &&
-+		if (vma_test(vma, VMA_SHARED_BIT) &&
- 		    COREDUMP_MEMORY_TYPE_INCLUDE(memory_types, DAX_SHARED))
- 			goto whole;
--		if (!(vma->vm_flags & VM_SHARED) &&
-+		if (!vma_test(vma, VMA_SHARED_BIT) &&
- 		    COREDUMP_MEMORY_TYPE_INCLUDE(memory_types, DAX_PRIVATE))
- 			goto whole;
- 		return 0;
-@@ -1853,21 +1853,21 @@ static unsigned long vma_dump_size(struc
- 
- 	/* Hugetlb memory check */
- 	if (vma_is_hugetlb(vma)) {
--		if ((vma->vm_flags & VM_SHARED) &&
-+		if (vma_test(vma, VMA_SHARED_BIT) &&
- 		    COREDUMP_MEMORY_TYPE_INCLUDE(memory_types, HUGETLB_SHARED))
- 			goto whole;
--		if (!(vma->vm_flags & VM_SHARED) &&
-+		if (!vma_test(vma, VMA_SHARED_BIT) &&
- 		    COREDUMP_MEMORY_TYPE_INCLUDE(memory_types, HUGETLB_PRIVATE))
- 			goto whole;
- 		return 0;
- 	}
- 
- 	/* Do not dump I/O mapped devices or special mappings */
--	if (vma->vm_flags & VM_IO)
-+	if (vma_test(vma, VMA_IO_BIT))
- 		return 0;
- 
- 	/* By default, dump shared memory if mapped from an anonymous file. */
--	if (vma->vm_flags & VM_SHARED) {
-+	if (vma_test(vma, VMA_SHARED_BIT)) {
- 		if (file_inode(vma->vm_file)->i_nlink == 0 ?
- 			    COREDUMP_MEMORY_TYPE_INCLUDE(memory_types, ANON_SHARED) :
- 			    COREDUMP_MEMORY_TYPE_INCLUDE(memory_types, FILE_SHARED))
-@@ -1890,7 +1890,7 @@ static unsigned long vma_dump_size(struc
- 	 * dump the first page to aid in determining what was mapped here.
- 	 */
- 	if (COREDUMP_MEMORY_TYPE_INCLUDE(memory_types, ELF_HEADERS) &&
--	    vma->vm_pgoff == 0 && (vma->vm_flags & VM_READ)) {
-+	    vma->vm_pgoff == 0 && vma_test(vma, VMA_READ_BIT)) {
- 		if ((READ_ONCE(file_inode(vma->vm_file)->i_mode) & 0111) != 0)
- 			return PAGE_SIZE;
+ 	if (vma->vm_file &&
+-	    (vma->vm_flags & (VM_WRITE|VM_SHARED)) == VM_WRITE &&
++	    vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
+ 	    mm_flags_test(MMF_HAS_UPROBES, vma->vm_mm))
+ 		delayed_ref_ctr_inc(vma);
  
 _
 
