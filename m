@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381487;
-	b=4TGhnd7nAVInE9EHMT4Yo0TWuFGgON6RcIu3Fw7uZB885MNzj8sNlyFjLqNaSv4Dm+SA
-	 wROCFKhbxNX0Q+DSPHZByjniGdKhGIoyubNNzMIZ+FOVUW0FhC/eg2bzyhYz683burqJp
-	 1ZhvrwCtDLYgAxE+Xi4k5vt76rKol1WIEszJQxCTEbvGospz3O9I1CwZjYduGOeODzwDS
-	 ywDKIWihUIjRQevIgG5XSC3h6OigiP2IPhD3BWZNpZjJr8sBjmuNpEmn4O/gXuSqt9C73
-	 tgYONK3/tnanMdZkZUDweUW8HaNVx3XkNp4tvtqBoNu0+SA82NGvIR1NND6Oh4BOs7Q==
+	t=1797381489;
+	b=qY8loXaiTD3N1YJR8dTMMkW2b+PrmCu534P2I1MBw9pDQlJ9Yj9x0bNpLlIYRdHKx+S4
+	 wbveE8wxbsMFeFfyXM+AaR4B/rdaHJRkeWt0AUj7IEpOM85JutqzOypvWZHkRES09MUVO
+	 D3o/vGTSur/aqyTFoFwInh/Af4OIZu/hNfxWWNEyPYRbCmVvho/HuKzLi01XyygFngJl8
+	 CjLwNhsEbZYXEz5zfKNzDQsbNIVUdbatKv86oyT3+dYI6tkYd73y/8yMYiZ7tQ9EwI5bi
+	 q+Zm48I9tyiG8yfRC00+XEeal5udv6ygWu00xIiQCPsH1mi1cMIbwtE7Zjc8iymKPng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381489;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=BKmgAitVP7WLuoaFdsJ7aRy1CHJxuSIoQOzU//WeiJ4=;
-	b=NlAmJR1SVxNzF7espqrfrY6vwCykVM5eHLHUarN0nyc4q8zgHrI9eap28gZ7G9bv9i+T
-	 tUcfavlC5tLKqefdSn25C1jKI3VYyXtJTY52/As8jdlCzEdIQy92nfIv7fgMk9XbDYZNV
-	 GR9O6zfGnilr2ay7lFjP33jovzug2nZZi6WL9rahIv5WGuYJVF3eghjXFpKAqZqmILly4
-	 fHDlSFFG2b0KG0m1RTREs7LI8yPrPShpcqVu00Pdms8dHAgQOMuRXz4ziddrkgK9vc84f
-	 6Pm4hj3K4rcnmzR1FcmlVl6UV8KThHJdPdZ6RN2l1Ob7vCWlb1Fb7f9TWMdqwsguluA==
+	bh=+V7sHLzpiyH+yLJmP4Dzg/R1qowjRDGldTCOduZqlnY=;
+	b=Vhbfba2G+L+ZQSIFQGoGysIJCEIHNOwXadVjtqSL44+lTMxI4eqsRD7kfdsk2Ma2iiL6
+	 Lz/oMAqJyF70/B1MGS3Et3rOQSdtM+LwoMEPX4l66xofEQrEcEaGmMsgJhFN2x0Y5wsjH
+	 Low+4cP4IADS5Flrw5vlpmmAD3gJatcNSrS3L4COMiq72do6Iq7B/slffwtsKeDUpJmD0
+	 po+4rugex+fGW2YMXbuVL5LVHsIWVaf66Mp7x//7DDmarYEquMB37jvXMTo16/Cb46ZjG
+	 vbt2ozne507H2Vs5rtkboSeUxcXcdylejK8T1iCVhfNXLeUYnHyNQpr/Q97xLmQUVYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eGitVxeX;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="EzmXq/tN";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D89606A31D;
-	Wed, 16 Dec 2026 00:38:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BC7606A31D;
+	Wed, 16 Dec 2026 00:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=eGitVxeX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 789BE1F00936;
-	Wed, 16 Dec 2026 00:38:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EzmXq/tN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282C91F00936;
+	Wed, 16 Dec 2026 00:38:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381487;
-	bh=BKmgAitVP7WLuoaFdsJ7aRy1CHJxuSIoQOzU//WeiJ4=;
+	d=linux-foundation.org; s=korg; t=1797381489;
+	bh=+V7sHLzpiyH+yLJmP4Dzg/R1qowjRDGldTCOduZqlnY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=eGitVxeX3k0UkooDuaeA/A2TOaYjKjJbvf7x8WxKuT8K7nU9hu2DbTUrPbC98Mjea
-	 481jRuCBGy3z2QB17tJSqW3aN1xoeHZq38c3yyyEjCDswkCvtFOAbnd0irzz7284mc
-	 Dk1dXrPL74AAz9084vbsbEU3bSLD++0M1VuojjHw=
-Date: Tue, 15 Dec 2026 16:38:07 -0800
+	b=EzmXq/tNhAZwu8A1d5uDC/OdhuCg6BQ3L74ddQrQEYfnNihghO/wQR0H9IhqaKFl/
+	 pZimrTvrI/P7WNZ9Xe0zAcP305O/s5RnAhz+WWWFQqZPuqSdIVxL1btNFpMW6LXaQs
+	 TPJmqGVK/3oPjJV1yKE9sUGQOGvDB/lsp3ruHDyA=
+Date: Tue, 15 Dec 2026 16:38:08 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
 	stable@vger.kernel.org,skhan@linuxfoundation.org,shy828301@gmail.com,
@@ -58,10 +58,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-25-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-25-c58829b0625c@kernel.org>
-Subject: [merged mm-stable] mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch removed from -mm tree
-Message-Id: <20261216003807.789BE1F00936@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-26-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-26-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch removed from -mm tree
+Message-Id: <20261216003809.282C91F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -73,39 +73,66 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/migrate: check hugetlb PMD sharing in move_pages()
+     Subject: mm/hugetlb: don't share page tables of a VMA during mprotect()
 has been removed from the -mm tree.  Its filename was
-     mm-migrate-check-hugetlb-pmd-sharing-in-move_pages.patch
+     mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/migrate: check hugetlb PMD sharing in move_pages()
-Date: Tue, 08 Dec 2026 15:50:17 +0100
+Subject: mm/hugetlb: don't share page tables of a VMA during mprotect()
+Date: Tue, 08 Dec 2026 15:50:18 +0100
 
-Without MPOL_MF_MOVE_ALL, which requires CAP_SYS_NICE, move_pages(2)
-refuses to migrate folios that might be mapped by other processes.
+When mprotect() of a shared hugetlb mapping races with a hugetlb fault
+in another process that can share the same PMD table, we can end up with
+page table entries that don't match the VMA flags, such as writable ones
+in a PROT_READ mapping or PROT_NONE ones in accessible VMAs.
 
-However, folio_maybe_mapped_shared() does not check for page table
-sharing. So move_pages(2) with MPOL_MF_MOVE can migrate hugetlb
-folios that other processes map.
+huge_pmd_share() takes i_mmap_rwsem and shares a PMD table if the flags
+of the two VMAs match, so while that lock is held the entries in a
+table have to match the flags of its VMA.
 
-mbind(2) and migrate_pages(2) already handle PMD table sharing since
-commit 73bdf65ea748 ("migrate: hugetlb: check for hugetlb shared PMD in
-node migration"), but we missed move_pages(2).
+However, mprotect_fixup() stores the new flags without i_mmap_rwsem, and
+only hugetlb_change_protection() takes it. A fault in between shares a
+table that still has the old entries, and the walk then unshares the
+table instead of changing them:
 
-Let's fix it by using hugetlb_folio_maybe_mapped_shared() for hugetlb
-folios in move_pages(2). Such folios are now reported with -EACCES in
-the status array.
+    process A                        process C
+    VMA is RW, entries are RW        VMA is R, PUD is empty
+    =========================        ======================
+    mprotect_fixup()
+      VMA flags = R
+                                     huge_pmd_share()
+                                       i_mmap_lock_read()
+                                       flags match, take A's table
+                                       i_mmap_unlock_read()
+      hugetlb_change_protection()
+        i_mmap_lock_write()
+        huge_pmd_unshare()
+          clear A's PUD, return 1
+        skip the entries
+                                     VMA is R, entries are RW
 
-Rework the code to have separate checks for hugetlb vs. !hugetlb.
+mprotect() changes both the flags and the entries while holding the
+mmap lock in write mode.
 
-This has low urgency.
+Let's fix it by only sharing the page tables of another VMA if we can
+try-read-lock the mmap lock of its mm. If the trylock fails, we simply
+try the next VMA, or allocate our own page table.
 
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-25-c58829b0625c@kernel.org
-Fixes: e632a938d914 ("mm: migrate: add hugepage migration code to move_pages()")
+A trylock is fine, as we hold i_mmap_rwsem, which is usually taken under
+the mmap lock.
+
+This has medium urgency, as it can result in endless page fault loops if
+mprotect() races with PMD table sharing and we end up with PROT_NONE
+entries in accessible VMAs. If the kernel accesses such memory, for
+example in copy_to_user(), the loop happens in the kernel and the task
+cannot be killed.
+
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-26-c58829b0625c@kernel.org
+Fixes: 39dde65c9940 ("[PATCH] shared page table for hugetlb page")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Chris Mason <mason@kernel.org>
@@ -170,58 +197,38 @@ Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/migrate.c |   23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ mm/hugetlb.c |   14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
---- a/mm/migrate.c~mm-migrate-check-hugetlb-pmd-sharing-in-move_pages
-+++ a/mm/migrate.c
-@@ -2340,8 +2340,9 @@ static int do_move_pages_to_node(struct
- 	return err;
- }
+--- a/mm/hugetlb.c~mm-hugetlb-dont-share-page-tables-of-a-vma-during-mprotect
++++ a/mm/hugetlb.c
+@@ -7261,15 +7261,23 @@ pte_t *huge_pmd_share(struct mm_struct *
+ 		if (svma == vma)
+ 			continue;
  
--static int __add_folio_for_migration(struct folio *folio, int node,
--		struct list_head *pagelist, bool migrate_all)
-+static int __add_folio_for_migration(struct folio *folio,
-+		struct folio_walk *fw, int node, struct list_head *pagelist,
-+		bool migrate_all)
- {
- 	if (is_zero_folio(folio) || is_huge_zero_folio(folio))
- 		return -EFAULT;
-@@ -2352,13 +2353,19 @@ static int __add_folio_for_migration(str
- 	if (folio_nid(folio) == node)
- 		return 0;
++		/*
++		 * Stabilize the svma flags, as mprotect() changes flags
++		 * before adjusting page tables.
++		 */
++		if (!mmap_read_trylock(svma->vm_mm))
++			continue;
++
+ 		saddr = page_table_shareable(svma, vma, addr, idx);
+ 		if (saddr) {
+ 			spte = hugetlb_walk(svma, saddr,
+ 					    vma_mmu_pagesize(svma));
+-			if (spte) {
++			if (spte)
+ 				ptdesc_pmd_pts_inc(virt_to_ptdesc(spte));
+-				break;
+-			}
+ 		}
++		mmap_read_unlock(svma->vm_mm);
++		if (spte)
++			break;
+ 	}
  
--	if (folio_maybe_mapped_shared(folio) && !migrate_all)
--		return -EACCES;
--
- 	if (folio_test_hugetlb(folio)) {
-+		/* fw->ptep aliases fw->pmdp and fw->pudp. */
-+		if (!migrate_all && hugetlb_folio_maybe_mapped_shared(folio, fw->ptep))
-+			return -EACCES;
- 		if (folio_isolate_hugetlb(folio, pagelist))
- 			return 1;
--	} else if (folio_isolate_lru(folio)) {
-+		return -EBUSY;
-+	}
-+
-+	if (!migrate_all && folio_maybe_mapped_shared(folio))
-+		return -EACCES;
-+
-+	if (folio_isolate_lru(folio)) {
- 		list_add_tail(&folio->lru, pagelist);
- 		node_stat_mod_folio(folio,
- 			NR_ISOLATED_ANON + folio_is_file_lru(folio),
-@@ -2393,8 +2400,8 @@ static int add_folio_for_migration(struc
- 	if (vma && vma_migratable(vma)) {
- 		folio = folio_walk_start(&fw, vma, addr, FW_ZEROPAGE);
- 		if (folio) {
--			err = __add_folio_for_migration(folio, node, pagelist,
--							migrate_all);
-+			err = __add_folio_for_migration(folio, &fw, node,
-+							pagelist, migrate_all);
- 			folio_walk_end(&fw, vma);
- 		} else {
- 			err = -ENOENT;
+ 	if (!spte)
 _
 
 Patches currently in -mm which might be from david@kernel.org are
