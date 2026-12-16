@@ -1,71 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381425;
-	b=5KUcuu4y4JhaR/jQBkSYRexCYtSfGr0BpmvzvYjk7sPMliJDQTcCSxJf7Kk8gBlE7nSq
-	 eh/IqZIkSH6SZQtZi2mod7t96LRb7fHLJQlLkGvqx1omWfX1qf2z2dT92DMeaFQ5FSdwZ
-	 n58o9zmJfany4864n+FtiYHpc21ZqF4emlH47BZMuavzvEM13VYMifDI7rQr2o4asBBU+
-	 loMeffvQu/AqWczN6FFNG3Nk4Dny7CHtCvxDqNxgDnlydo+VW1aSjjDJrzsPi2imniEaK
-	 Rh0I8/SVbmOInjVgvpdrKju68u/xTN0AtQSPzftwB7HQu0+5RTuob2FGGfiWOUY0mxQ==
+	t=1797381426;
+	b=o4oq+WjRFlSh2Y+GUqJfs0qq0bPPxNiie58c3zT8U9RYQQ8xqbDqdmOpbHLa/W4mKpeY
+	 i7NIK47pq0aSPXMnuZvi3RJf50/B6DqMY+otdo8zeJvyT9v0P65VG2bMyevzkobBVl+RG
+	 XjV1fMD4Sc0xlKnzH+0oiG069Hap1IrLRJw8k+TUdaYqVFVOXcth8OZLLqzqWILGSV5UF
+	 hrOZnTABwVyaETI4K4uVQNkVQti4e88amz6Q8hFZEMqsh5Qqkh/dS8eGJ4ZP7UsoPyJVH
+	 YhnMo2xGbPY4/WYwp28RO+YY/AUlo0i/F93Uvk31NgIr6crzmClFkTUl97MFf59zOnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381426;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=huUrlHHxfhgeYovb+5THUjQe5ENuReAoK7CWYAXVzN8=;
-	b=ub50Ug63nS5k1ujEkuuDfkD3fksmh+16cEzcapz6zp+jsCZw22ruJV2eEP+q029P/0TD
-	 9w1HUdbfuEJV2KiofYZsLfD5NqlzaqW4QtYPiy41AS/Bof+vh5r2JehLbVhT86Bmij7Qy
-	 3bimvOCzV+JowkCB2b/RDQmMIVxCo936kBv3yFZgnzIzIokf0Xcq5a8Q6z+cjVo2X2Dqj
-	 r7LiPbjfKoC+4Nq0qfbtIbK+gRzZFFBvDG0yP+lafwoRxf5w+gZNGAxQmrBW7oEkuKkt1
-	 KuGv/aKhYNvV0hs0XPEI7XNX+1cHVKsaPLAoIpe6WBHC/r55XqyJEztzHHIAgkXvHzw==
+	bh=u0JrmDal6rjGKu2YO6/k6pBWzqjdsWF1n8QWSz4Mg6c=;
+	b=FTSOTG50+DLqRZhMcxRM4JLir5A9Fa82sdDpaKvJ2w8DyFtbJ/ZjJFqePgcTEGIXYu6z
+	 uMnjITSL1ZzfsLSsf/PnsiUpQ1VV33Z7DncLizwiVb0kJdhGAZGUwBQ/SrIjs2MRr7OsD
+	 GlqlnXS2FHKT3DS/6+jNOQ2XcC6BNJMJjGulOKhkZzblmktyna2XTGii9KTKAxNR80ELU
+	 UgT1L3Kwj6povHPAwush601pYWwi58sieibCMRkfZ98GbzlJ3eFRp96EKbOayid7CjiPQ
+	 nofYfhPUiT+D1ox9LJs5xkIH1IZG2Z4/vaiswFf3x0zgAXN7vgcqk/zFUcT/aLGO63w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mSmTW6lF;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=loMNWfN4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D416606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BF1606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mSmTW6lF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 296971F00936;
-	Wed, 16 Dec 2026 00:37:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=loMNWfN4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 594D71F00936;
+	Wed, 16 Dec 2026 00:37:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381425;
-	bh=huUrlHHxfhgeYovb+5THUjQe5ENuReAoK7CWYAXVzN8=;
+	d=linux-foundation.org; s=korg; t=1797381426;
+	bh=u0JrmDal6rjGKu2YO6/k6pBWzqjdsWF1n8QWSz4Mg6c=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=mSmTW6lF1gcVuNnCVJNNHNSrzGeNH3JFBJvUGPUyAA8V/M/2KiEhSAfxrz7yWZ31s
-	 POAVBiYUqwBmJM6c70bScW4hixAyt76e9SyqZDFBheXKAGRhcbVeowgLelyYJaZA2t
-	 hEnJunSXPKE06R+nquKY5/hYxJv/i7pc7HZZRX3E=
-Date: Tue, 15 Dec 2026 16:37:04 -0800
-To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
-	yuanchu@google.com,ying.huang@linux.alibaba.com,xu.xin@linux.dev,
-	wufan@kernel.org,willy@infradead.org,weixugc@google.com,
-	viro@zeniv.linux.org.uk,vbabka@kernel.org,usama.arif@linux.dev,
-	surenb@google.com,stephen.smalley.work@gmail.com,sshegde@linux.ibm.com,
-	sj@kernel.org,shakeel.butt@linux.dev,serge@hallyn.com,ryan.roberts@arm.com,
-	rppt@kernel.org,roberto.sassu@huawei.com,ritesh.list@gmail.com,
-	rientjes@google.com,riel@surriel.com,rakie.kim@sk.com,qi.zheng@linux.dev,
-	pfalcato@suse.de,peterz@infradead.org,peterx@redhat.com,paul@paul-moore.com,
-	omosnacek@gmail.com,oleg@redhat.com,npiggin@gmail.com,nico.pache@linux.dev,
-	namhyung@kernel.org,mpe@ellerman.id.au,mingo@redhat.com,mhocko@suse.com,
-	mhiramat@kernel.org,matthew.brost@intel.com,mark.rutland@arm.com,
-	maddy@linux.ibm.com,liam@infradead.org,leon@kernel.org,lance.yang@linux.dev,
-	kasong@tencent.com,kas@kernel.org,joshua.hahnjy@gmail.com,jolsa@kernel.org,
-	john.johansen@canonical.com,jmorris@namei.org,jhubbard@nvidia.com,
-	jgg@ziepe.ca,jannh@google.com,james.clark@linaro.org,jack@suse.cz,
-	irogers@google.com,harry@kernel.org,gourry@gourry.net,
-	georgia.garcia@canonical.com,eric.snowberg@oracle.com,
-	dmitry.kasatkin@gmail.com,dev.jain@arm.com,david@kernel.org,
-	chleroy@kernel.org,chengming.zhou@linux.dev,byungchul@sk.com,
-	brauner@kernel.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
-	baohua@kernel.org,axelrasmussen@google.com,apopple@nvidia.com,
-	alexander.shishkin@linux.intel.com,adrian.hunter@intel.com,acme@kernel.org,
-	ljs@kernel.org,akpm@linux-foundation.org
+	b=loMNWfN40podbjwAKdylAZuTNZ1R6PNbqVOo14jtNYoowXw2WddnbkF9HxnMemg2s
+	 q9Bjsqp+asVC/kkZL6S5wiV5h+SUG/XAU4m5v8fPJDX6hhNgio1Gv9LcvZK4u+g/PR
+	 cwgIJDrLEFmvDciF04tEnh8X5gKDMmVmibc8JLSs=
+Date: Tue, 15 Dec 2026 16:37:05 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,viro@zeniv.linux.org.uk,
+	tom.leiming@gmail.com,shakeel.butt@linux.dev,roman.gushchin@linux.dev,
+	qi.zheng@linux.dev,muchun.song@linux.dev,mhocko@suse.com,mhocko@kernel.org,
+	ljs@kernel.org,jack@suse.cz,hch@lst.de,hannes@cmpxchg.org,gthelen@google.com,
+	greg@kroah.com,david@kernel.org,chris@chrisdown.name,brauner@kernel.org,
+	axboe@kernel.dk,tj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-11-bf3fade93064@kernel.org>
-References: <20261124-late-2026-vma-flags-v2-11-bf3fade93064@kernel.org>
-Subject: [merged mm-stable] ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch removed from -mm tree
-Message-Id: <20261216003705.296971F00936@smtp.kernel.org>
+In-Reply-To: <17d0d1395c0237d201a1abb2473d51f5@kernel.org>
+References: <17d0d1395c0237d201a1abb2473d51f5@kernel.org>
+Subject: [merged mm-stable] mm-vmscan-fix-legacy-memcg-reclaim-deadlock-against-filesystem-freeze.patch removed from -mm tree
+Message-Id: <20261216003706.594D71F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -77,121 +59,293 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: ipe: convert VMA flag tests to use vma_flags_t
+     Subject: mm/vmscan: fix legacy memcg reclaim deadlock against filesystem freeze
 has been removed from the -mm tree.  Its filename was
-     ipe-convert-vma-flag-tests-to-use-vma_flags_t.patch
+     mm-vmscan-fix-legacy-memcg-reclaim-deadlock-against-filesystem-freeze.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: ipe: convert VMA flag tests to use vma_flags_t
-Date: Tue, 24 Nov 2026 17:08:03 +0000
+From: Tejun Heo <tj@kernel.org>
+Subject: mm/vmscan: fix legacy memcg reclaim deadlock against filesystem freeze
+Date: Thu, 26 Nov 2026 02:08:56 -1000
 
-Replace use of the legacy vm_flags_t flags with vma_flags_t values in the
-IPE mprotect LSM hook.
+Legacy memcg reclaim has no dirty throttling, and shrink_folio_list()
+waits for a folio that is under writeback and already marked for reclaim
+(case 3 in its comment).  That wait can deadlock against a filesystem
+freeze:
 
-No functional change intended.
+1. A task in write() to filesystem B holds freeze protection on B, enters
+   memcg reclaim and waits for writeback of a folio of a filesystem on a
+   loop device backed by a file on B.
 
-Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-11-bf3fade93064@kernel.org
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+2. A freeze of B waits for the task to drop its freeze protection.
+
+3. The loop worker has to take freeze protection on B to write the folio out
+   and blocks behind the freeze.
+
+The same applies to any driver that writes to a file on a local filesystem
+to serve block I/O and takes freeze protection for it.
+
+Reclaim can't tell which filesystem a writeback depends on.  Count the
+superblocks that are being frozen and make the wait time out after 15
+seconds.  If one is being frozen at that point, warn and give up.  Until
+none is, treat such folios like case 2 and skip the legacy writeback
+throttle, so that the task a freeze may be waiting for isn't held up.
+
+This trades the deadlock for premature memcg OOM kills during such a
+freeze.  The wait also no longer hits the folio_wait_writeback tracepoint,
+and the hung task detector no longer reports a task stuck in it for
+another reason as the task wakes up every 15 seconds.
+
+Link: https://patch.msgid.link/17d0d1395c0237d201a1abb2473d51f5@kernel.org
+Fixes: e62e384e9da8 ("memcg: prevent OOM with too many dirty pages")
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Fan Wu <wufan@kernel.org>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reported-by: Christian Brauner <brauner@kernel.org>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Reviewed-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Acked-by: Michal Hocko <mhocko@suse.com>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Tested-by: Chris Down <chris@chrisdown.name>
+  Link: https://lore.kernel.org/awom5tLa6tNWPZYK@chrisdown.name
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: John Hubbard <jhubbard@nvidia.com>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Harry Yoo <harry@kernel.org>
-Cc: Jann Horn <jannh@google.com>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Xu Xin <xu.xin@linux.dev>
-Cc: Chengming Zhou <chengming.zhou@linux.dev>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Christophe Leroy <chleroy@kernel.org>
-Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Kairui Song <kasong@tencent.com>
 Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: SJ Park <sj@kernel.org>
-Cc: Rakie Kim <rakie.kim@sk.com>
-Cc: David Rientjes <rientjes@google.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 Cc: Al Viro <viro@zeniv.linux.org.uk>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: Ian Rogers <irogers@google.com>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: James Clark <james.clark@linaro.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: John Johansen <john.johansen@canonical.com>
-Cc: Georgia Garcia <georgia.garcia@canonical.com>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: Serge E. Hallyn <serge@hallyn.com>
-Cc: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Roberto Sassu <roberto.sassu@huawei.com>
-Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Cc: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: Ondrej Mosnáček <omosnacek@gmail.com>
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: Greg Thelen <gthelen@google.com>
+Cc: Greg Kroah-Hartman <greg@kroah.com>
+Cc: Ming Lei <tom.leiming@gmail.com>
 
- security/ipe/hooks.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/super.c               |    7 ++++
+ include/linux/fs/super.h |    1 
+ mm/filemap.c             |   22 ++++++++++++--
+ mm/internal.h            |    1 
+ mm/vmscan.c              |   58 +++++++++++++++++++++++++++++++++++--
+ 5 files changed, 83 insertions(+), 6 deletions(-)
 
---- a/security/ipe/hooks.c~ipe-convert-vma-flag-tests-to-use-vma_flags_t
-+++ a/security/ipe/hooks.c
-@@ -112,7 +112,7 @@ int ipe_file_mprotect(struct vm_area_str
- 	struct ipe_eval_ctx ctx = IPE_EVAL_CTX_INIT;
+--- a/fs/super.c~mm-vmscan-fix-legacy-memcg-reclaim-deadlock-against-filesystem-freeze
++++ a/fs/super.c
+@@ -48,6 +48,9 @@ static int thaw_super_locked(struct supe
+ static LIST_HEAD(super_blocks);
+ static DEFINE_SPINLOCK(sb_lock);
  
- 	/* Already Executable */
--	if (vma->vm_flags & VM_EXEC)
-+	if (vma_test(vma, VMA_EXEC_BIT))
++/* nr of superblocks that freeze_super() is in the middle of freezing */
++atomic_t sb_nr_freezing;
++
+ static char *sb_writers_name[SB_FREEZE_LEVELS] = {
+ 	"sb_writers",
+ 	"sb_pagefaults",
+@@ -2235,6 +2238,7 @@ retry:
  		return 0;
+ 	}
  
- 	if (prot & PROT_EXEC) {
++	atomic_inc(&sb_nr_freezing);
+ 	sb->s_writers.frozen = SB_FREEZE_WRITE;
+ 	/* Release s_umount to preserve sb_start_write -> s_umount ordering */
+ 	super_unlock_excl(sb);
+@@ -2249,6 +2253,7 @@ retry:
+ 	ret = sync_filesystem(sb);
+ 	if (ret) {
+ 		sb->s_writers.frozen = SB_UNFROZEN;
++		atomic_dec(&sb_nr_freezing);
+ 		sb_freeze_unlock(sb, SB_FREEZE_PAGEFAULT);
+ 		wake_up_var(&sb->s_writers.frozen);
+ 		deactivate_locked_super(sb);
+@@ -2265,6 +2270,7 @@ retry:
+ 			printk(KERN_ERR
+ 				"VFS:Filesystem freeze failed\n");
+ 			sb->s_writers.frozen = SB_UNFROZEN;
++			atomic_dec(&sb_nr_freezing);
+ 			sb_freeze_unlock(sb, SB_FREEZE_FS);
+ 			wake_up_var(&sb->s_writers.frozen);
+ 			deactivate_locked_super(sb);
+@@ -2278,6 +2284,7 @@ retry:
+ 	WARN_ON_ONCE(freeze_inc(sb, who) > 1);
+ 	sb->s_writers.freeze_owner = freeze_owner;
+ 	sb->s_writers.frozen = SB_FREEZE_COMPLETE;
++	atomic_dec(&sb_nr_freezing);
+ 	wake_up_var(&sb->s_writers.frozen);
+ 	lockdep_sb_freeze_release(sb);
+ 	super_unlock_excl(sb);
+--- a/include/linux/fs/super.h~mm-vmscan-fix-legacy-memcg-reclaim-deadlock-against-filesystem-freeze
++++ a/include/linux/fs/super.h
+@@ -234,6 +234,7 @@ int freeze_super(struct super_block *sup
+ 		 const void *freeze_owner);
+ int thaw_super(struct super_block *super, enum freeze_holder who,
+ 	       const void *freeze_owner);
++extern atomic_t sb_nr_freezing;
+ 
+ int sb_init_dio_done_wq(struct super_block *sb);
+ 
+--- a/mm/filemap.c~mm-vmscan-fix-legacy-memcg-reclaim-deadlock-against-filesystem-freeze
++++ a/mm/filemap.c
+@@ -1247,8 +1247,8 @@ static inline bool folio_trylock_flag(st
+ 	return true;
+ }
+ 
+-static inline int folio_wait_bit_common(struct folio *folio, int bit_nr,
+-		int state, enum behavior behavior)
++static inline int folio_wait_bit_common_timeout(struct folio *folio, int bit_nr, int state,
++		enum behavior behavior, long timeout)
+ {
+ 	wait_queue_head_t *q = folio_waitqueue(folio);
+ 	int unfairness = sysctl_page_lock_unfairness;
+@@ -1326,7 +1326,9 @@ repeat:
+ 			if (signal_pending_state(state, current))
+ 				break;
+ 
+-			io_schedule();
++			timeout = io_schedule_timeout(timeout);
++			if (!timeout)
++				break;
+ 			continue;
+ 		}
+ 
+@@ -1395,6 +1397,13 @@ repeat:
+ 	return wait->flags & WQ_FLAG_WOKEN ? 0 : -EINTR;
+ }
+ 
++static inline int folio_wait_bit_common(struct folio *folio, int bit_nr, int state,
++		enum behavior behavior)
++{
++	return folio_wait_bit_common_timeout(folio, bit_nr, state, behavior,
++					     MAX_SCHEDULE_TIMEOUT);
++}
++
+ #ifdef CONFIG_MIGRATION
+ /**
+  * softleaf_entry_wait_on_locked - Wait for a migration entry or
+@@ -1492,6 +1501,13 @@ int folio_wait_bit_killable(struct folio
+ }
+ EXPORT_SYMBOL(folio_wait_bit_killable);
+ 
++/* wait up to @timeout jiffies for @bit_nr to clear, true if it cleared */
++bool folio_wait_bit_timeout(struct folio *folio, int bit_nr, long timeout)
++{
++	return !folio_wait_bit_common_timeout(folio, bit_nr, TASK_UNINTERRUPTIBLE, SHARED,
++					      timeout);
++}
++
+ /**
+  * folio_put_wait_locked - Drop a reference and wait for it to be unlocked
+  * @folio: The folio to wait for.
+--- a/mm/internal.h~mm-vmscan-fix-legacy-memcg-reclaim-deadlock-against-filesystem-freeze
++++ a/mm/internal.h
+@@ -1259,6 +1259,7 @@ struct migration_target_control {
+  */
+ ssize_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
+ 			       struct folio *folio, loff_t fpos, size_t size);
++bool folio_wait_bit_timeout(struct folio *folio, int bit_nr, long timeout);
+ 
+ static inline bool vma_is_single_threaded_private(struct vm_area_struct *vma)
+ {
+--- a/mm/vmscan.c~mm-vmscan-fix-legacy-memcg-reclaim-deadlock-against-filesystem-freeze
++++ a/mm/vmscan.c
+@@ -1043,6 +1043,55 @@ static bool may_enter_fs(struct folio *f
+ }
+ 
+ /*
++ * Legacy memcg reclaim has no dirty throttling and waits for writeback in
++ * shrink_folio_list() instead. That wait can deadlock against a filesystem
++ * freeze:
++ *
++ * 1. A task holds freeze protection on filesystem B, e.g. in write(), enters
++ *    reclaim and waits for writeback of a folio whose I/O ends up as a write to
++ *    B, e.g. through a loop device backed by a file on B.
++ *
++ * 2. A freeze of B waits for the task to drop its freeze protection.
++ *
++ * 3. The write to B waits for the freeze.
++ *
++ * Reclaim can't tell which filesystem a writeback depends on. As a crude
++ * workaround, memcg_wait_writeback() times out and, if any filesystem is being
++ * frozen at that point, sets memcg_wb_wait_skip. While it is set, legacy memcg
++ * reclaim neither waits for nor throttles on writeback, so that the task a
++ * freeze may be waiting for isn't held up in reclaim and can drop its freeze
++ * protection. This can cause premature memcg OOM kills.
++ */
++static bool memcg_wb_wait_skip;
++
++/*
++ * Test memcg_wb_wait_skip. It takes effect only while a filesystem is being
++ * frozen and is cleared here once none is. A freeze that starts before it is
++ * cleared inherits the skip.
++ */
++static bool memcg_skip_wb_wait(void)
++{
++	if (!READ_ONCE(memcg_wb_wait_skip))
++		return false;
++	if (atomic_read(&sb_nr_freezing))
++		return true;
++	WRITE_ONCE(memcg_wb_wait_skip, false);
++	return false;
++}
++
++/* wait for writeback of @folio, see memcg_wb_wait_skip for the timeout */
++static void memcg_wait_writeback(struct folio *folio)
++{
++	while (!folio_wait_bit_timeout(folio, PG_writeback, 15 * HZ)) {
++		if (atomic_read(&sb_nr_freezing)) {
++			WRITE_ONCE(memcg_wb_wait_skip, true);
++			pr_warn("memcg1 writeback wait timed out during fs freeze, skipping waits, may OOM early\n");
++			return;
++		}
++	}
++}
++
++/*
+  * shrink_folio_list() returns the number of reclaimed pages
+  */
+ static unsigned int shrink_folio_list(struct list_head *folio_list,
+@@ -1163,7 +1212,9 @@ retry:
+ 		 *    reclaim flag set. memcg does not have any dirty folio
+ 		 *    throttling so we could easily OOM just because too many
+ 		 *    folios are in writeback and there is nothing else to
+-		 *    reclaim. Wait for the writeback to complete.
++		 *    reclaim. Wait for the writeback to complete. If
++		 *    memcg_wait_writeback() gives up, such folios are treated
++		 *    as in case 2 until no filesystem is being frozen.
+ 		 *
+ 		 * In cases 1) and 2) we activate the folios to get them out of
+ 		 * the way while we continue scanning for clean folios on the
+@@ -1186,6 +1237,7 @@ retry:
+ 
+ 			/* Case 2 above */
+ 			} else if (writeback_throttling_sane(sc) ||
++			    memcg_skip_wb_wait() ||
+ 			    !folio_test_reclaim(folio) ||
+ 			    !may_enter_fs(folio, sc->gfp_mask) ||
+ 			    (mapping &&
+@@ -1211,7 +1263,7 @@ retry:
+ 			/* Case 3 above */
+ 			} else {
+ 				folio_unlock(folio);
+-				folio_wait_writeback(folio);
++				memcg_wait_writeback(folio);
+ 				/* then go back and try same folio again */
+ 				list_add_tail(&folio->lru, folio_list);
+ 				continue;
+@@ -1973,7 +2025,7 @@ static void handle_reclaim_writeback(uns
+ 		 * enough for cgroupv1 writeback throttling to work
+ 		 * on a large system.
+ 		 */
+-		if (!writeback_throttling_sane(sc))
++		if (!writeback_throttling_sane(sc) && !memcg_skip_wb_wait())
+ 			reclaim_throttle(pgdat, VMSCAN_THROTTLE_WRITEBACK);
+ 	}
+ 
 _
 
-Patches currently in -mm which might be from ljs@kernel.org are
+Patches currently in -mm which might be from tj@kernel.org are
 
-mm-mlock-cap-mlock_count-at-1-for-batched-mlocks.patch
-mm-madvise-dont-hold-zapped-pages-over-a-uffd-wait.patch
-mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios.patch
 
