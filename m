@@ -1,49 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381608;
-	b=yDRBxqKHDRg8wV81pRy1Txy204PIAK3b8eDeZsr51FjN7mO76fKJdP/OiUuS7eA3O+Fa
-	 b2xgYYB1NZijKT04/2h5oB884H+HkmavhAMxHiB8lCJ2OdsDbcp6FDGLKRp1xWwgotEMe
-	 uCjQhQKMEtjDqcS/Hp1MlvgfBhO6UFlO7HBQyKj+maUaSg5A+221gcopvBPooF30whPD/
-	 pozEg2vRNPM8QSPsm+QI+DBG2fvgP4Kd+m6hTzoDbaKZ+P74xM5b2JeAHi+QUiDBhyHw6
-	 uas/HKyJrvQIn5XPMItCbI5qGFrY0buMy90BWn3625CUqLO73fTnF3bIzjdqz//WDjQ==
+	t=1797381611;
+	b=oBSRxlmwmiPg4cnLxjOF7gQcCrLm25c6YUZ6doNkwgZGvKVOMh53IXXa69iSD+N707ba
+	 kF3HkuLrx7cJ93r0ybIGS+mWj6Gv8kInCRnZWUfZJTcH5P3wCTfr0KzZ5LLo0XrtEN9Vz
+	 DtdclOyydxE0nY0JHuH1a9F6ZEoZamGTeg+a7drA9+3ESrndUS+WSsEkUnrRCoBHQGy71
+	 dUgXFw+3ldo4fgEcyHxaK5kqX5OKjsF8X7R1p17eAbvz0tA40gxCJEV4NCYM91WH/kfTA
+	 INPWKvo3om+/JBtcjnwRypzAy+tCa53XAgY+PyKOptCV8WQwSxfLGCWlUEZhMzV71rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381611;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=wKDmxgVoV5GD0uQ7z2u7lNBCXpAG7tlxdQTmaUtUPSQ=;
-	b=Nm9iuIEnb2etLRD0UZDNd3AWfGpVar4Q4Ag7MLa89JaFm9CaTLuX+2iyazIvUUTtRlHv
-	 HR9dsVpQQCQUkGBSt7pWX4c3kSnjotVdKGYuHLDwHZO9Xyc1sqsOq+4afMTjnXRQW08dP
-	 byYFdLdG4nqNBM5VNgPj156yUHmZ0Yyb0lPhK/znwYcvFPFYJB00gxm+Nra2FP51oaOPK
-	 XRQIJAtAiXT5hSqlj7msGxMStKrWuSbiZ/BuBB85d/X+4tNDmzN9+oyC9gSdiry4MithZ
-	 NdMRgjyOqD5i+022pUz6UgJq6C3+QCTsFpqmkK9XOagPMu5BKLA06KA9O0J72veUokQ==
+	bh=xY1nkDg2IpwVFir+kRbFBsCckD3WuLTYkTrLbROaLBo=;
+	b=Zv2Z8BOvuq6kTRAarb5LqaW0m+54ckK5n/QQsaVZ1yV3MbQrsWAejCcRZjaYcSVyVEeF
+	 WDyNWxooboT+SeQgLoR6nxMJvnQ/eDfJkV87fy+CpE0z26SmoKOSJKfiChYEJI64FIB6d
+	 Mq+/TdkaeYcvg2QoX8x2bOx506jWeDS9JoLqCZAzDEbRxkGLU+dry2pLCHH/qDrRyWpjH
+	 O/B71bZDkKIFLadJO1WIHYIoY14vmN5E51EbwYpqFyML7fuT7GRAAyx1Jj7ce79w5RYS0
+	 DT6v4NBlsLHXjRNcDkTVrMSG/HaZ5WhChe6t2mJPGe5H/Z6/oEGpaonF82Wz1QcYvYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1FWbi8GS;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HesLf6bS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DBD1606A321
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B019606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1FWbi8GS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBE9B1F00936;
-	Wed, 16 Dec 2026 00:40:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HesLf6bS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8DD31F00936;
+	Wed, 16 Dec 2026 00:40:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381607;
-	bh=wKDmxgVoV5GD0uQ7z2u7lNBCXpAG7tlxdQTmaUtUPSQ=;
+	d=linux-foundation.org; s=korg; t=1797381610;
+	bh=xY1nkDg2IpwVFir+kRbFBsCckD3WuLTYkTrLbROaLBo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1FWbi8GS7S+BmZ4spYLgb/ApvO+0HqdDuj3a9GW1X6UlBWH3VvhLZHY0Dge2mWobg
-	 7531MKEAmn2vKxMsYWlb/XqGLW3e+WVvPuWFUIJZD27zZ8JRUNfA7oZahZ8B0ttS1p
-	 r8nh3dmTTarXZuWh+ba3Xsw3kuVaswTXipyzy12Y=
-Date: Tue, 15 Dec 2026 16:40:07 -0800
-To: mm-commits@vger.kernel.org,hao.ge@linux.dev,david@kernel.org,
-	baoquan.he@linux.dev,urezki@gmail.com,akpm@linux-foundation.org
+	b=HesLf6bSI+o/zpygYwiBOfhY0eOYvrFqFCOQ9U8fhH13vO85DqL+Mzsj7D9lUvPrH
+	 fFUIup3jPoumXCHcrwmdq1e3/xOPg1CZUMQhM1wFMFAkl128IHGQbjmKLZ/qxrEUEu
+	 yp2HC0sfAxtRHu4CcCK3JEE437aBE4Txg5unBtiA=
+Date: Tue, 15 Dec 2026 16:40:10 -0800
+To: mm-commits@vger.kernel.org,youngjun.park@lge.com,
+	shikemeng@huaweicloud.com,nphamcs@gmail.com,kasong@tencent.com,
+	chrisl@kernel.org,baoquan.he@linux.dev,baohua@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261213181635.2596444-1-urezki@gmail.com>
-References: <20261213181635.2596444-1-urezki@gmail.com>
-Subject: [merged mm-stable] mm-vmalloc-fix-__gfp_nofail-retry-after-mapping-failure.patch removed from -mm tree
-Message-Id: <20261216004007.CBE9B1F00936@smtp.kernel.org>
+In-Reply-To: <20261213102944.90268-1-baohua@kernel.org>
+References: <20261213102944.90268-1-baohua@kernel.org>
+Subject: [merged mm-stable] mm-swap-remove-unused-swap_entry_order.patch removed from -mm tree
+Message-Id: <20261216004010.C8DD31F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,67 +57,52 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmalloc: fix __GFP_NOFAIL retry after mapping failure
+     Subject: mm/swap: remove unused swap_entry_order()
 has been removed from the -mm tree.  Its filename was
-     mm-vmalloc-fix-__gfp_nofail-retry-after-mapping-failure.patch
+     mm-swap-remove-unused-swap_entry_order.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
-Subject: mm/vmalloc: fix __GFP_NOFAIL retry after mapping failure
-Date: Sun, 13 Dec 2026 19:16:35 +0100
+From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+Subject: mm/swap: remove unused swap_entry_order()
+Date: Sun, 13 Dec 2026 18:29:44 +0800
 
-__vmap_pages_range() may fail during installing PTEs.  When __GFP_NOFAIL
-is specified, the attempt is retried without clearing the PTEs left in the
-previous attempt.
+Commit 270f095179ff ("mm, swap: add folio to swap cache directly on
+allocation") removed put_swap_folio(), the last user of
+swap_entry_order().  Drop the unused macro.
 
-The problem is that the next attempt will trigger a kernel splat if PTEs
-have been partially installed within the mapping range, the
-__vmap_pages_range() fails and the retry loop never makes progress.
-
-This can be reproduced with a map fault injection:
-
-<snip>
-...
-WARNING: mm/vmalloc.c:586 at vmap_pages_range_noflush_walk
-CPU: 33 PID: 2091 Comm: vmalloc_test/36
-...
-<snip>
-
-Fix this by calling vunmap_range() to clear the mapping, flush the caches
-and TLB before retrying.
-
-Link: https://patch.msgid.link/20261213181635.2596444-1-urezki@gmail.com
-Fixes: 9376130c390a ("mm/vmalloc: add support for __GFP_NOFAIL")
-Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Link: https://patch.msgid.link/20261213102944.90268-1-baohua@kernel.org
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-a99dfd25-ba6c-40a4-94db-2046a2d97d70
-Reviewed-by: Baoquan He <baoquan.he@linux.dev>
-Reviewed-by: Hao Ge <hao.ge@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Youngjun Park <youngjun.park@lge.com>
 
- mm/vmalloc.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ mm/swap.h |    2 --
+ 1 file changed, 2 deletions(-)
 
---- a/mm/vmalloc.c~mm-vmalloc-fix-__gfp_nofail-retry-after-mapping-failure
-+++ a/mm/vmalloc.c
-@@ -4148,8 +4148,11 @@ static void *__vmalloc_area_node(struct
- 	do {
- 		ret = __vmap_pages_range(addr, addr + size, prot, area->pages,
- 				page_shift, nested_gfp);
--		if (nofail && (ret < 0))
-+		if (nofail && (ret < 0)) {
-+			/* Remove PTEs before next repeat. */
-+			vunmap_range(addr, addr + size);
- 			schedule_timeout_uninterruptible(1);
-+		}
- 	} while (nofail && (ret < 0));
- 	memalloc_restore_scope(flags);
+--- a/mm/swap.h~mm-swap-remove-unused-swap_entry_order
++++ a/mm/swap.h
+@@ -30,10 +30,8 @@ struct swap_io_ctx;
  
+ #ifdef CONFIG_THP_SWAP
+ #define SWAPFILE_CLUSTER	HPAGE_PMD_NR
+-#define swap_entry_order(order)	(order)
+ #else
+ #define SWAPFILE_CLUSTER	256
+-#define swap_entry_order(order)	0
+ #endif
+ 
+ extern struct swap_info_struct *swap_info[];
 _
 
-Patches currently in -mm which might be from urezki@gmail.com are
+Patches currently in -mm which might be from baohua@kernel.org are
 
+mm-swap-update-stale-comments-in-get_swap_device.patch
+tools-mm-thp_swap_allocator_test-also-print-swapin-counters.patch
 
