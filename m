@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381349;
-	b=CQXTFiyZ5cMI4oxsNy92SmnIOE93RwTocAEixUPmAkAexiTdsF4lTPyzzvvYwGjClgMr
-	 kzjnxJXkDhr4orWM8kJDyu67IFrLsOz/ORj6IoonueCaHwFuEifrRNYM5Q6w7mDS3RO71
-	 V3iBg6fcMbohBRQNsywjJfnek6oCnjXp4/Fw9cWEehPyhP0loTpIvAgUoV4xXnlMZvJ/E
-	 Z7Oy2tvHZ41Y1epCiy/1mjb1tCM34xv9GAvPO/h5Mjiq1t4AsMwLh101uvs6iejGVYlDl
-	 ic8hnFgD/cBzREQAJU7MVMyb/7RBR7s1fvVBf+/FFKbSvnFQNQICkuRBuCwOkv72HPw==
+	t=1797381350;
+	b=TfN5zcDDsI8DPBe6INVVDOVryQKRGk17Kg4+ucftVNqEK8iwPCYVmNvMcixnMV6RxmtH
+	 O+usRXhGmHXLhQ2MBRY7J9wLd4DXpbpFRZgNM1f+Qn+Nwc20XshlEPoIi8lH7vEErWiJk
+	 /W5iqCXB7X1UqeweBnHYs6qbXu25UCWpN7ja8d3p9MFMSsM6WzHuYVmYtjL801jwpri0e
+	 5QzyMQuX9CG1gEhRsgYiKlAGY8ceR4uVxc7pqGNskcoDWVnS0X21p7lNEdcwyPOK8IPY3
+	 cFCZncCrWCW3z4PglXDW0GMlpWvCQvucQu5lnwUTS5Uoz06OGygq+4btfkiRexGQn4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381350;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=hoBXnyb0Nn35nYBgP2m7stDWEYb4XFqb3d1x3fH9IDY=;
-	b=F4ePbbNz0ZgGETF4MytguatZEX5uK843/YhGksHXmmiiOXcNuGdHPd5Wqa9CZexjgSJI
-	 yZhO9oseOjHbnKM7NmRf3CITFct+BRdgtL7CB5dgy7LN/O+6tw9ykng/pjb6ITq3hXcqb
-	 YN8SODpXJzjpZWmdIHR6B7mgNWU0dDe2W+4g8AmRhDVtnAMZXNzDqkYxY3cjgwISyg9iF
-	 pmXF3RQow4mOj5IjhvDzuIfVcV4C7qPfz7kj3qbz6lrsSmlewzpBzKQ9oEZfoFYz6DJX6
-	 paviHjQBhPMVhFyOX5BtFdce3tgeDR/ZafSwYB/zH/qL2Fdnc0DCkkbQ3PL8GIZI8Xg==
+	bh=ZoM70KnSOZpb2CcqchNhWxhgUu/LckiPUHoWfmzxado=;
+	b=TmJhbHh6ARfEqtT3L5suIgEtCGcXsO3rVdkQALM2w8DJh/2jCpGct86EAkA2TQoGNggi
+	 3ZuRdknGiZIcqPkrt0VAf+LfjWjio2TViCjR0r4bcz/STA1hEimhf97YeThX2KaR+vDtW
+	 VDuvuiHXMRxy2JxgyOdh4IrYJ1BF25M64ZI//dA4W9JrNST20XrV2BZ4Wg0m8+wnR9QVp
+	 /HP1/Uas/WvvJhuUtJZ0WRn1PwJcNxI37LI9GAuy0CPVhWZDBg4AxXDLB2hegSSWEfu6R
+	 URwwVz7zrz/MZKPXeqIwnjLKLcsMf4peVpM29joUqCk+VzeUroxzke7Aloay81SvgpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jZTzfe7S;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gz9v2OpT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3A7606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:35:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D84D606A322
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:35:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jZTzfe7S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47D11F00936;
-	Wed, 16 Dec 2026 00:35:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=gz9v2OpT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6568F1F00936;
+	Wed, 16 Dec 2026 00:35:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381348;
-	bh=hoBXnyb0Nn35nYBgP2m7stDWEYb4XFqb3d1x3fH9IDY=;
+	d=linux-foundation.org; s=korg; t=1797381350;
+	bh=ZoM70KnSOZpb2CcqchNhWxhgUu/LckiPUHoWfmzxado=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=jZTzfe7SV65C7vEeT2qwbYQYP3w9+Yhx9u1MicX7UeIsQrJsC03DU1fyXs67tSKmW
-	 3a5Cb80vCv2s85cz4lI/9yY6ph0zbMFEObzdvlnJvrZdayOTUHWylc1S9S7sZYKgoe
-	 vsbqlfk0MgyE7ef0ta+BRDfnQWPA3XqmT3xX4QZI=
-Date: Tue, 15 Dec 2026 16:35:48 -0800
+	b=gz9v2OpTybdbqGeVLOhulE10/xUBw1HCOkpSK38btoJ7eWaSs074FZn1rbzAb8Db0
+	 ux+Btx42w85p8R5ySRq2CxuJa7om8VQBf/S5L6ZL/Z/8o+4ZhthdJvm9LuwH9SC7Cb
+	 ibXVuNhGhbqota3Qit5GAxy+Pc14XIL2TvEyPnck=
+Date: Tue, 15 Dec 2026 16:35:50 -0800
 To: mm-commits@vger.kernel.org,zhuhui@kylinos.cn,zhangbo56@xiaomi.com,
 	yuanchu@google.com,weixugc@google.com,wangzicheng@honor.com,
 	surenb@google.com,sidchintamaneni@gmail.com,shakeel.butt@linux.dev,
@@ -47,10 +47,10 @@ To: mm-commits@vger.kernel.org,zhuhui@kylinos.cn,zhangbo56@xiaomi.com,
 	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
 	kasong@tencent.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261114200803.23129-3-baohua@kernel.org>
-References: <20261114200803.23129-3-baohua@kernel.org>
-Subject: [merged mm-stable] mm-mglru-extract-lruvec_populated_min_seq-helper.patch removed from -mm tree
-Message-Id: <20261216003548.C47D11F00936@smtp.kernel.org>
+In-Reply-To: <20261114200803.23129-4-baohua@kernel.org>
+References: <20261114200803.23129-4-baohua@kernel.org>
+Subject: [merged mm-stable] mm-mglru-reclaim-from-the-oldest-populated-gen.patch removed from -mm tree
+Message-Id: <20261216003550.6568F1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -62,29 +62,58 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mglru: extract lruvec_populated_min_seq() helper
+     Subject: mm/mglru: reclaim from the oldest populated gen
 has been removed from the -mm tree.  Its filename was
-     mm-mglru-extract-lruvec_populated_min_seq-helper.patch
+     mm-mglru-reclaim-from-the-oldest-populated-gen.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Kairui Song <kasong@tencent.com>
-Subject: mm/mglru: extract lruvec_populated_min_seq() helper
-Date: Sun, 15 Nov 2026 04:07:49 +0800
+Subject: mm/mglru: reclaim from the oldest populated gen
+Date: Sun, 15 Nov 2026 04:07:50 +0800
 
-The search for the oldest populated generation of a type, previously
-embedded in try_to_inc_min_seq(), is extracted into the new
-lruvec_populated_min_seq() helper. It returns the oldest populated seq
-of a given type, bounded by the given max_seq so the search never goes
-beyond it.
+Currently MGLRU tries to keep the gen numbers of the two types in sync,
+avoiding reducing the gen number of one type when the other type has
+more gens, as described in the comment in try_to_inc_min_seq().
 
-No functional change.
+This makes scan_folios() stuck reclaiming the type with fewer gens: it
+always scanned the oldest gen of the type, even when that gen was
+empty, so reclaim made no progress on that type unless forced aging
+created a new gen and eliminated the dead empty gen.
 
-Link: https://patch.msgid.link/20261114200803.23129-3-baohua@kernel.org
+There are other approaches, like lifting the gen number
+synchronization [1]. However, that would break the gen layout used by
+lru_gen_folio_seq(): newly added folios would no longer have a
+well-defined hotness according to their gen number, which reduces
+accuracy. It is also not pressure-aware, since with gentle reclaim we
+still want to respect the gen layout (hotness).
+
+Instead, reclaim from whichever populated oldest gen is left, but only
+when the default reclaim priority can't satisfy the reclaimer's
+requirement. This is typical for swappiness limitations: e.g., low
+swappiness asks the reclaimer to reclaim from file, but file gens are
+drained, so the reclaim cycle fails and priority is raised.
+
+At the default priority the scan quota is 1/4096 of the evictable
+size, and the old behavior is kept there to respect the hotness
+distribution. Once priority is raised, the quota is at least 1/2048,
+so the hotness bias introduced by reclaiming from a younger gen is
+bounded by that quota, which seems fair. Global reclaim for MGLRU may
+start with DEF_PRIORITY / 2 (1/64); the ratio is still reasonable at
+that point, and when global pressure is more critical, we should
+reclaim harder.
+
+Note that scan_folios() still refuses to reclaim a type left with only
+MIN_NR_GENS gens, so a completely drained type still requires aging.
+This change only avoids scanning empty gens when populated reclaimable
+gens remain.
+
+Link: https://patch.msgid.link/20261114200803.23129-4-baohua@kernel.org
+Link: https://lore.kernel.org/linux-mm/20260726122123.7614-4-baohua@kernel.org/ [1]
 Signed-off-by: Kairui Song <kasong@tencent.com>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+Signed-off-by: Barry Song <baohua@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
@@ -111,80 +140,99 @@ Cc: Hui Zhu <zhuhui@kylinos.cn>
 Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 Cc: Kunwu Chan <chentao@kylinos.cn>
 
- mm/vmscan.c |   45 +++++++++++++++++++++++++++++----------------
- 1 file changed, 29 insertions(+), 16 deletions(-)
+ mm/vmscan.c |   30 +++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
---- a/mm/vmscan.c~mm-mglru-extract-lruvec_populated_min_seq-helper
+--- a/mm/vmscan.c~mm-mglru-reclaim-from-the-oldest-populated-gen
 +++ a/mm/vmscan.c
-@@ -3992,30 +3992,45 @@ done:
- 	return true;
+@@ -3312,11 +3312,9 @@ static int __folio_inc_gen(struct folio
  }
  
-+/* Similar to lruvec_evictable_size, return the oldest populated seq of the type */
-+static unsigned long lruvec_populated_min_seq(struct lruvec *lruvec, int type,
-+					      unsigned long max_seq)
-+{
-+	int gen, zone;
-+	unsigned long min_seq;
-+	struct lru_gen_folio *lrugen = &lruvec->lrugen;
-+
-+	lockdep_assert_held(&lruvec->lru_lock);
-+
-+	min_seq = READ_ONCE(lrugen->min_seq[type]);
-+	while (min_seq < max_seq) {
-+		gen = lru_gen_from_seq(min_seq);
-+		for (zone = 0; zone < MAX_NR_ZONES; zone++) {
-+			if (!list_empty(&lrugen->folios[gen][type][zone]))
-+				return min_seq;
-+		}
-+		min_seq++;
-+	}
-+
-+	return max_seq;
-+}
-+
- static void try_to_inc_min_seq(struct lruvec *lruvec, int swappiness)
+ /* protect pages accessed multiple times through file descriptors */
+-static int folio_inc_gen(struct lruvec *lruvec, struct folio *folio)
++static int folio_inc_gen(struct lruvec *lruvec, struct folio *folio, int old_gen)
  {
--	int gen, type, zone;
-+	int type;
- 	bool seq_inc_flag = false;
- 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
- 	DEFINE_MIN_SEQ(lruvec);
-+	unsigned long seq;
+-	int type = folio_is_file_lru(folio);
+-	struct lru_gen_folio *lrugen = &lruvec->lrugen;
+-	int new_gen, old_gen = lru_gen_from_seq(lrugen->min_seq[type]);
++	int new_gen;
+ 	bool gen_increased;
  
- 	VM_WARN_ON_ONCE(!seq_is_valid(lruvec));
+ 	new_gen = __folio_inc_gen(folio, old_gen, &gen_increased);
+@@ -4681,7 +4679,7 @@ void lru_gen_reparent_memcg(struct mem_c
+  ******************************************************************************/
  
--	/* find the oldest populated generation */
-+	/* Requires at least MIN_NR_GENS gens for basic functionality */
-+	seq = lrugen->max_seq - MIN_NR_GENS;
- 	for_each_evictable_type(type, swappiness) {
--		while (min_seq[type] + MIN_NR_GENS <= lrugen->max_seq) {
--			gen = lru_gen_from_seq(min_seq[type]);
--
--			for (zone = 0; zone < MAX_NR_ZONES; zone++) {
--				if (!list_empty(&lrugen->folios[gen][type][zone]))
--					goto next;
--			}
--
--			min_seq[type]++;
-+		min_seq[type] = lruvec_populated_min_seq(lruvec, type, seq + 1);
-+		if (min_seq[type] > lrugen->min_seq[type])
- 			seq_inc_flag = true;
--		}
--next:
--		;
+ static bool sort_folio(struct lruvec *lruvec, struct folio *folio, struct scan_control *sc,
+-		       int tier_idx)
++		       int min_gen, int tier_idx)
+ {
+ 	int gen = folio_lru_gen(folio);
+ 	int type = folio_is_file_lru(folio);
+@@ -4699,14 +4697,14 @@ static bool sort_folio(struct lruvec *lr
+ 		return false;
+ 
+ 	/* promoted */
+-	if (gen != lru_gen_from_seq(lrugen->min_seq[type])) {
++	if (gen != min_gen) {
+ 		list_move(&folio->lru, &lrugen->folios[gen][type][zone]);
+ 		return true;
  	}
  
- 	/*
-@@ -4027,8 +4042,6 @@ next:
+ 	/* protected */
+ 	if (tier > tier_idx || refs + workingset == BIT(LRU_REFS_WIDTH) + 1) {
+-		gen = folio_inc_gen(lruvec, folio);
++		gen = folio_inc_gen(lruvec, folio, min_gen);
+ 		list_move(&folio->lru, &lrugen->folios[gen][type][zone]);
  
- 	/* see the comment on lru_gen_folio */
- 	if (swappiness && swappiness <= MAX_SWAPPINESS) {
--		unsigned long seq = lrugen->max_seq - MIN_NR_GENS;
+ 		/* don't count the workingset being lazily promoted */
+@@ -4721,7 +4719,7 @@ static bool sort_folio(struct lruvec *lr
+ 
+ 	/* ineligible */
+ 	if (zone > sc->reclaim_idx) {
+-		gen = folio_inc_gen(lruvec, folio);
++		gen = folio_inc_gen(lruvec, folio, min_gen);
+ 		list_move_tail(&folio->lru, &lrugen->folios[gen][type][zone]);
+ 		return true;
+ 	}
+@@ -4764,17 +4762,27 @@ static int scan_folios(unsigned long nr_
+ 	int scanned = 0;
+ 	int isolated = 0;
+ 	int skipped = 0;
++	unsigned long min_seq;
+ 	unsigned long remaining = nr_to_scan;
+ 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
+ 
+ 	VM_WARN_ON_ONCE(nr_to_scan > MAX_LRU_BATCH);
+ 	VM_WARN_ON_ONCE(!list_empty(list));
+ 
++	/*
++	 * Respect the gen hotness distribution at low priority to avoid
++	 * aging and scan cost, but prefer to satisfy the reclaimers request
++	 * when under pressure to respect swappiness more and reduce IO cost.
++	 */
++	if (sc->priority == DEF_PRIORITY)
++		min_seq = lrugen->min_seq[type];
++	else
++		min_seq = lruvec_populated_min_seq(lruvec, type, lrugen->max_seq - MIN_NR_GENS + 1);
++
+ 	if (get_nr_gens(lruvec, type) == MIN_NR_GENS)
+ 		return 0;
+ 
+-	gen = lru_gen_from_seq(lrugen->min_seq[type]);
 -
- 		if (min_seq[LRU_GEN_ANON] > seq && min_seq[LRU_GEN_FILE] < seq)
- 			min_seq[LRU_GEN_ANON] = seq;
- 		else if (min_seq[LRU_GEN_FILE] > seq && min_seq[LRU_GEN_ANON] < seq)
++	gen = lru_gen_from_seq(min_seq);
+ 	for (i = MAX_NR_ZONES; i > 0; i--) {
+ 		LIST_HEAD(moved);
+ 		int skipped_zone = 0;
+@@ -4792,7 +4800,7 @@ static int scan_folios(unsigned long nr_
+ 
+ 			scanned += delta;
+ 
+-			if (sort_folio(lruvec, folio, sc, tier))
++			if (sort_folio(lruvec, folio, sc, gen, tier))
+ 				sorted += delta;
+ 			else if (isolate_folio(lruvec, folio)) {
+ 				list_add(&folio->lru, list);
 _
 
 Patches currently in -mm which might be from kasong@tencent.com are
