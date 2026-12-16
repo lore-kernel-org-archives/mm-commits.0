@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381571;
-	b=RRL1Ss/jCWZd6ADbeUUDvT43rODmcWzOgAlxQEsA0ZbccyhRewk3QmPxAQgT939hqRSo
-	 BRExvEIsdF5YzEBwY+uiLfWHE/eSEeZDFgV4wasak+RSQ8pyq1XCj2zRA378hGm4cBG62
-	 JLxn+Stany7YkZ4R5ej4er+2mSxYzosYye/nI77ffsXoxcrCvjKPWsRSk/RrgxN8e38oI
-	 sNaAuy198ZHp43VJWTym4f+mnWDdINLUBszH5mqAtlDZBlEEvO1afKsk4fS809sFCnogg
-	 qix6e2vIGKwmCl28bp2Uu/jvLkRSbbofZ1Wqcg4sephD4benw+vAr0Rxg+MbHuYYDpA==
+	t=1797381574;
+	b=N0thRABS93yxk3V+VgGr1sOvGiX1hiiuQbBaVtt/tsz8FV5oIHr3wkiGnnByW6i8eFnX
+	 Fpyjqea8UNfyhXuUtIzv8YVkS8SsS1l7LEe8lxZknoPCvf+FLS+oeHhF4UwOH4FPYvWFP
+	 nNTbSgD2HPI39Nj7wNVvw5p05wzRmhZ+iuM6/yHukY++sIRz45+tyrpR65YuSYEW92R1l
+	 MeJ+11VpY/0NzQ9KrkFCMidL2jbSJJgTIu0x8hCH6pc/U+43pHAvFCYfMgwDPbWNa76mj
+	 VQLDzqpNVPf5UxZ5cPqq2iURCEXL5jJF+HQE2rEmB1iM1uNS3P3eawtvYd3+GhaWUAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381574;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=DPSHoTVjYu8CB9dSsQUqlXJexnfxXjO+ZobSyC3EbFE=;
-	b=FfOGjGtymtAQ5LL+Mi+Yov2rR85Dn9MtoO50ryqKFvYrJA6IShSVQMmRt2fX3ShIp2+3
-	 vaGJi20fS64J/Y26w5eNeUqZfFboTqb9UKG3Ch+7cAPAuqDLaxJ2Xwcu96nPDkwjh/neK
-	 cn5q59x+Hd/pe+WlQ3zyWDazb6kqughE+g+exO8aDvVBZTVPQP+DXJw4UfaKYwMzjT2ic
-	 AndPMfCijeYkhn41ncXpovANFhRAitW5Sn/d73VLP/7KimKK+AHGiclCAHhQBimR8U4GK
-	 1SMFU4cNS/VRI8xRfIHy6VEXKyLeiy/m/8buNlvCkQRL3cHin4WqrKAgBbJeKFCx1XA==
+	bh=HT/NbI5tiCHfE5WH9q90DGUuD5VQWHDeuSRJLBZRcQ4=;
+	b=FMf+8GVep+HPqAp6zR8L38X0tA0T/60tGQZV6yYagA7wgFbwGPKat6a3CpxYKNo1o3B7
+	 5Y3x+f05etQCdktRVLXLO9bjfYSQAucjxQxnt6rhp3QhdtuG3nDPjo1q2jJ6AO7eNWqfM
+	 ehzz7Hrvo8HENEUp3aQ7nUkJibcK6hU7bBB4GWaq5xK+3phE57ygngingUqrh5jC8C05r
+	 qffwKI/QYttYLKz4VtqcOafzpYVR4IwS0YsNQ/XmGSP1R5JBtNHDopnIDIEFcUi0FL5Ri
+	 NzpDqurFr8lx/kk9PYdNkgmjsARCNnIq/FCQNDWP3ZelGGc57RqTy6sRC06ZWnQtHOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aTtoai7I;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=krbKXzkt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0DD606A329
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE4E606A31F
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=aTtoai7I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77BA41F01562;
-	Wed, 16 Dec 2026 00:39:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=krbKXzkt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787781F01565;
+	Wed, 16 Dec 2026 00:39:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381571;
-	bh=DPSHoTVjYu8CB9dSsQUqlXJexnfxXjO+ZobSyC3EbFE=;
+	d=linux-foundation.org; s=korg; t=1797381574;
+	bh=HT/NbI5tiCHfE5WH9q90DGUuD5VQWHDeuSRJLBZRcQ4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=aTtoai7IItjCxPjWY0FaCONTkJJxMM6gedNaMPDThuWvd4bFSqJCeU5HmFE7D+Zi3
-	 GOAo/GNYujfWnhviwF0tLtL6xG7Q1gl0WjX+TJcAGl1S+YmV0mJVZl4mLDahYIXKuv
-	 ZYKhxtFsA1vC7DCjk1UnlK3uRy9zs5MJukSnyQpU=
-Date: Tue, 15 Dec 2026 16:39:31 -0800
-To: mm-commits@vger.kernel.org,urezki@gmail.com,wangxuewen@kylinos.cn,
-	akpm@linux-foundation.org
+	b=krbKXzktI8syxQQWHz8yrNO7oW0KiBU06+M19UWnHdV/yGYN8HrH8zwWirDAw42Ts
+	 PNBezZrO1yAa6I7mVtf1G7s9cUXma1Zwx3fZLO5XZMxIBW7qFlum1YHRYLNgCMdFnx
+	 j9DDC0S+1SX9MSJVw4cGZAxWgesUJ1qb8yKgBdkk=
+Date: Tue, 15 Dec 2026 16:39:34 -0800
+To: mm-commits@vger.kernel.org,rppt@kernel.org,david@kernel.org,
+	mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261128063608.3434982-1-wangxuewen_ky@163.com>
-References: <20261128063608.3434982-1-wangxuewen_ky@163.com>
-Subject: [merged mm-stable] lib-test_vmalloc-check-vrealloc-page-counts-and-data-ranges.patch removed from -mm tree
-Message-Id: <20261216003931.77BA41F01562@smtp.kernel.org>
+In-Reply-To: <20261129-fixes-execmem-cache-free-v1-1-66a4c9c99272@kernel.org>
+References: <20261129-fixes-execmem-cache-free-v1-1-66a4c9c99272@kernel.org>
+Subject: [merged mm-stable] mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch removed from -mm tree
+Message-Id: <20261216003934.787781F01565@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,201 +55,120 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: lib/test_vmalloc: check vrealloc page counts and data ranges
+     Subject: mm/execmem: make sure freed memory is removed from busy_areas
 has been removed from the -mm tree.  Its filename was
-     lib-test_vmalloc-check-vrealloc-page-counts-and-data-ranges.patch
+     mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Xuewen Wang <wangxuewen@kylinos.cn>
-Subject: lib/test_vmalloc: check vrealloc page counts and data ranges
-Date: Sat, 28 Nov 2026 14:36:08 +0800
+From: Chris Mason <mason@kernel.org>
+Subject: mm/execmem: make sure freed memory is removed from busy_areas
+Date: Sun, 29 Nov 2026 17:16:40 +0200
 
-The vrealloc test currently checks only the first byte after each resize. 
-It can pass even if shrinking retains all tail pages or a later byte in
-the preserved prefix is corrupted.
+When memory is freed to the ROX cache, __execmem_cache_free() adds it to
+free_areas and then removes it from busy_areas by storing NULL over its
+entry.
 
-Check the backing page count for the ordinary order-0 allocation path and
-validate the entire preserved prefix with an offset-dependent pattern. 
-Add a non-page-aligned shrink and a grow beyond the pages retained after
-shrink.
+Even though this replaces a single existing entry, the maple tree may need
+to allocate new nodes, e.g.  when the entry is the last one in its leaf. 
+If that allocation fails, the error is ignored and the memory ends up in
+both trees.
 
-Run the sequence both with GFP_KERNEL and with __GFP_ZERO used
-consistently from the initial allocation.  In the latter case, also check
-that each newly exposed range is zero, including when growing within a
-retained page.
+When the entire chunk is free, execmem_cache_clean() vfree()s it, but the
+stale entry remains in busy_areas.  If an allocation outside the cache
+later gets an address in that range, execmem_free() mistakes it for cache
+memory.  Usually this leaks the allocation and causes endless CPA warnings
+because the delayed work keeps trying to free it.
 
-Export find_vm_area() under the existing CONFIG_TEST_VMALLOC_MODULE guard
-so the test can inspect backing page counts in modular builds as well.
+It is worse if new text was allocated at the start of the stale range. 
+What is left of the stale entry still points there, so the new text
+becomes non-executable.
 
-The additional resize operations and full-range data checks increase the
-work per iteration, so timings are not directly comparable with those from
-the original test.  When running vrealloc_test alone, use a smaller
-test_loop_count, such as 32, to keep correctness runs short instead of
-using the default million iterations.
+For example:
 
-Link: https://patch.msgid.link/20261128063608.3434982-1-wangxuewen_ky@163.com
-Signed-off-by: Xuewen Wang <wangxuewen@kylinos.cn>
+	p0 = execmem_alloc(EXECMEM_BPF, SZ_4M);
+
+	/*
+	 * p0 is in both free_areas and busy_areas,
+	 * execmem_cache_clean() frees the chunk
+	 */
+	execmem_free(p0);
+
+	/* new 2M chunk at the same address, p1 == p0 */
+	p1 = execmem_alloc(EXECMEM_MODULE_TEXT, SZ_64K);
+
+	/* plain vmalloc() between p0 + 2M and p0 + 4M */
+	p2 = execmem_alloc(EXECMEM_MODULE_DATA, SZ_64K);
+
+	/*
+	 * finds the stale entry at [p0 + 64K, p0 + 4M) that still points
+	 * to p0, makes p1 non-executable and leaks p2
+	 */
+	execmem_free(p2);
+
+The allocation can only fail when the system is nearly out of memory, so
+this is unlikely to happen in practice.
+
+Preallocate the maple tree nodes before adding the memory to free_areas. 
+If this fails, let the delayed work free the memory later, just like for
+any other error.
+
+[rppt@kernel.org: rewrote the changelog and the comment, used goto for error handling]
+Link: https://patch.msgid.link/20261129-fixes-execmem-cache-free-v1-1-66a4c9c99272@kernel.org
+Fixes: 2e45474ab14f ("execmem: add support for cache of large ROX pages")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
 
- lib/test_vmalloc.c |  106 +++++++++++++++++++++++++++----------------
- mm/vmalloc.c       |    1 
- 2 files changed, 68 insertions(+), 39 deletions(-)
+ mm/execmem.c |   18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
---- a/lib/test_vmalloc.c~lib-test_vmalloc-check-vrealloc-page-counts-and-data-ranges
-+++ a/lib/test_vmalloc.c
-@@ -17,6 +17,7 @@
- #include <linux/rcupdate.h>
- #include <linux/srcu.h>
- #include <linux/slab.h>
-+#include <linux/string.h>
+--- a/mm/execmem.c~mm-execmem-make-sure-freed-memory-is-removed-from-busy_areas
++++ a/mm/execmem.c
+@@ -343,6 +343,11 @@ static inline void *pending_free_clear(v
  
- #define __param(type, name, init, msg)		\
- 	static type name = init;				\
-@@ -422,55 +423,71 @@ cleanup:
- 	return nr_allocated != map_nr_pages;
- }
- 
--static int vrealloc_test(void)
-+static void vrealloc_fill(u8 *ptr, size_t size)
+ static int __execmem_cache_free(struct ma_state *mas, void *ptr, gfp_t gfp_mask)
  {
--	void *ptr, *tmp;
--	int i;
--
--	for (i = 0; i < test_loop_count; i++) {
--		int err = -1;
--
--		ptr = vrealloc(NULL, PAGE_SIZE, GFP_KERNEL);
--		if (!ptr)
--			return -1;
-+	for (size_t i = 0; i < size; i++)
-+		ptr[i] = i % 251 + 1;
-+}
++	/*
++	 * Use a separate maple state because mas_preallocate() may modify it
++	 * and the callers need mas intact if freeing fails.
++	 */
++	MA_STATE(mas_busy, mas->tree, mas->index, mas->last);
+ 	size_t size = mas_range_len(mas);
+ 	int err;
  
--		*((__u8 *)ptr) = 'a';
-+static int vrealloc_check(const u8 *ptr, size_t size, size_t preserved,
-+			  gfp_t flags)
-+{
-+	struct vm_struct *vm = find_vm_area(ptr);
+@@ -353,12 +358,21 @@ static int __execmem_cache_free(struct m
+ 	execmem_fill_trapping_insns(ptr, size);
+ 	execmem_restore_rox(ptr, size);
  
--		/* Grow: beyond allocated pages, triggers full realloc. */
--		tmp = vrealloc(ptr, 4 * PAGE_SIZE, GFP_KERNEL);
--		if (!tmp)
--			goto error;
--		ptr = tmp;
-+	/* vrealloc() allocates order-0 pages, allowing tail pages to be freed. */
-+	if (!vm || vm->nr_pages != DIV_ROUND_UP(size, PAGE_SIZE)) {
-+		pr_err("vrealloc: unexpected page count for size %zu\n", size);
-+		return -1;
-+	}
+-	err = execmem_cache_add_locked(ptr, size, gfp_mask);
++	err = mas_preallocate(&mas_busy, NULL, gfp_mask);
+ 	if (err)
+ 		return err;
  
--		if (*((__u8 *)ptr) != 'a')
--			goto error;
-+	for (size_t i = 0; i < preserved; i++) {
-+		if (ptr[i] != i % 251 + 1) {
-+			pr_err("vrealloc: data mismatch at offset %zu\n", i);
-+			return -1;
-+		}
-+	}
- 
--		/* Shrink: crosses page boundary, frees tail pages. */
--		tmp = vrealloc(ptr, PAGE_SIZE, GFP_KERNEL);
--		if (!tmp)
--			goto error;
--		ptr = tmp;
-+	if ((flags & __GFP_ZERO) &&
-+	    memchr_inv(ptr + preserved, 0, size - preserved)) {
-+		pr_err("vrealloc: nonzero bytes in newly exposed range\n");
-+		return -1;
-+	}
- 
--		if (*((__u8 *)ptr) != 'a')
--			goto error;
-+	return 0;
-+}
- 
--		/* Shrink: within same page, no page freeing. */
--		tmp = vrealloc(ptr, PAGE_SIZE / 2, GFP_KERNEL);
--		if (!tmp)
--			goto error;
--		ptr = tmp;
-+static int vrealloc_test_flags(gfp_t flags)
-+{
-+	static const size_t sizes[] = {
-+		PAGE_SIZE,
-+		4 * PAGE_SIZE, /* Grow beyond allocated pages. */
-+		PAGE_SIZE + 17, /* Shrink to a partial final page. */
-+		PAGE_SIZE, /* Free the remaining tail page. */
-+		PAGE_SIZE / 2, /* Shrink within the same page. */
-+		PAGE_SIZE, /* Grow within the allocated page. */
-+		4 * PAGE_SIZE, /* Grow beyond pages retained after shrink. */
-+	};
-+	int i;
- 
--		if (*((__u8 *)ptr) != 'a')
--			goto error;
-+	for (i = 0; i < test_loop_count; i++) {
-+		void *ptr = NULL, *tmp;
-+		size_t old_size = 0;
-+		int err = -1;
- 
--		/* Grow: within allocated page, in-place, no realloc. */
--		tmp = vrealloc(ptr, PAGE_SIZE, GFP_KERNEL);
--		if (!tmp)
--			goto error;
--		ptr = tmp;
-+		for (size_t j = 0; j < ARRAY_SIZE(sizes); j++) {
-+			/* __GFP_ZERO must be used consistently, including at allocation. */
-+			tmp = vrealloc(ptr, sizes[j], flags);
-+			if (!tmp)
-+				goto error;
-+			ptr = tmp;
+-	mas_store_gfp(mas, NULL, gfp_mask);
++	err = execmem_cache_add_locked(ptr, size, gfp_mask);
++	if (err)
++		goto err_destroy_mas_busy;
 +
-+			if (vrealloc_check(ptr, sizes[j], min(old_size, sizes[j]),
-+					   flags))
-+				goto error;
- 
--		if (*((__u8 *)ptr) != 'a')
--			goto error;
-+			vrealloc_fill(ptr, sizes[j]);
-+			old_size = sizes[j];
-+		}
- 
- 		err = 0;
- error:
-@@ -482,6 +499,17 @@ error:
++	mas_store_prealloc(&mas_busy, NULL);
++	mas_pause(mas);
  	return 0;
++
++err_destroy_mas_busy:
++	mas_destroy(&mas_busy);
++	return err;
  }
  
-+static int vrealloc_test(void)
-+{
-+	int ret;
-+
-+	ret = vrealloc_test_flags(GFP_KERNEL);
-+	if (ret)
-+		return ret;
-+
-+	return vrealloc_test_flags(GFP_KERNEL | __GFP_ZERO);
-+}
-+
- struct test_case_desc {
- 	const char *test_name;
- 	int (*test_func)(void);
---- a/mm/vmalloc.c~lib-test_vmalloc-check-vrealloc-page-counts-and-data-ranges
-+++ a/mm/vmalloc.c
-@@ -4385,6 +4385,7 @@ void *__vmalloc_node_noprof(unsigned lon
-  */
- #ifdef CONFIG_TEST_VMALLOC_MODULE
- EXPORT_SYMBOL_GPL(__vmalloc_node_noprof);
-+EXPORT_SYMBOL_GPL(find_vm_area);
- #endif
- 
- void *__vmalloc_noprof(unsigned long size, gfp_t gfp_mask)
+ static void execmem_cache_free_slow(struct work_struct *work);
 _
 
-Patches currently in -mm which might be from wangxuewen@kylinos.cn are
+Patches currently in -mm which might be from mason@kernel.org are
 
+mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+mm-mlock-dont-mlock-zone_device-folios.patch
+mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
 
