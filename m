@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381581;
-	b=MEcQIRj+IH+yth/P3MV8TmmcjnF8ddBu9+gYLXY5W7SPBZ4xsBMirx4NVSqXDHDdHp/2
-	 2zq3dYi0nbbT5BP0RccQUGV5wxINUQ91xeo736VpgAf85JNsMjUuC5QiwNan0vf4CiOhB
-	 j3TXSarSxTn72IT0S0crUo2Z44UWeuq7u0xYRTVreRlTY1ZhmkwcUhd8r25Sm7x7V1g8Z
-	 QxY07pfwMARPHuAM+yZzyklLlunXWC83dhqpKkeCNnIxZQc1Lw3bVYtyUfMni+ShrLIGF
-	 m0Kd6oIB4Tt1Fjl5qgzUhcvG7NbV+EhO7lXTW8WbB9PJu3WTWE477pydLgLN3p8zrmw==
+	t=1797381577;
+	b=MGg+LNYvmbIeFGyiPjQvCFeGBhS1L62S69hgwtPz8pVl2gtWMnBwq+DKRTiIS9S9Igje
+	 5OcMHH/g1E+VdcU2ZbFz1a58Xjj4ZtEkg9zQQLxwns18R6odS7yX4nV6+/oOHL1QmxfmO
+	 PEVCW90HDVXnFnda6RQWnOwsR+qX100y9K7njb4J9AHQ92PIcJ5N1IzFTPUMvzlbrhRQt
+	 Kmhm/tW8unEWoy+6jmW5BKkOpbScT8f6qgj4e8o6vwlkMvL20kyJxdj1ZG6NqlIGA49dw
+	 1johBf4nfGhO4F+ykPm6S7KxY4QRuNYGb1yvi7xFFdpiG7howV6YWB8hWMAE8PZ4VLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381577;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=uaocmeydGQY6onTLaITrs3DquPTMYGnmPjocqh6vp8c=;
-	b=XuceZEVpp0T0bZggConSEuL5jme7UfM+ziZ1MFy6LQWy8XwdHHn1wTuA44A7Mcji7jsA
-	 ZgXch/zJsi01O9RMNPxLgFYdof1KmDCbIlktmq6g2JZ5zQofNsPyFqY1WsKVlY2fMaHca
-	 6dXExB6k9YCPBGSaokQncrLqFrj2yGhOa5TYPxZa6WmIr6BGTWdYWQnJkoX6d2P3b4YVi
-	 10fKtCnorIrzbyQFrH2V73fW4wOtt9m98NV7PQjdcPTICY2+qiJnlNtk5cmUdxnNJhQvN
-	 bbw9S5fltHxMj+PcLPFMQOQYVo63fI/tEbZj4z0eHzSTQVPYsVVQf6G/0kLLG/xcESQ==
+	bh=FbMDnWoZ49+qq9CtIxBwmRTi0GfccgcjHO5PVXqEX0w=;
+	b=PWEaBKBk1ZznOXblOeiHi7A5d2koPpw0V8Zyc6erLFIl0NCiydKXYX7N89bjicbxyoSb
+	 +cUeWvQV8lHZyJoVNG1TC8tbLJ9KhLCq8HXNaK+mlNrtELostpkL0h7pD+qh1NQGHzUEv
+	 xa1+maXR5HYrZBFyDZqOUPD+n3Xz1KXhjJIy/NuVffKsRdfXmGoMP4gSbf+rccDGHfli5
+	 bO6HgEMgkmnWcnGnO3QX0g4HsHVMNjP15ypF0WRreeIZlFJN58cgV2wFLZRxEmKpDxTbu
+	 s0ceDMYWnUZDCZeEDdZLSsZLwzfNyPE1DlRnUSfKpDgcPRPQJXGgnYKifnSUDAIhPsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iHO1Q8ND;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iAkYOBxS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EF6606A31F
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0712D606A31D;
+	Wed, 16 Dec 2026 00:39:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iHO1Q8ND
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB10A1F00936;
-	Wed, 16 Dec 2026 00:39:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iAkYOBxS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4FA51F01565;
+	Wed, 16 Dec 2026 00:39:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381580;
-	bh=uaocmeydGQY6onTLaITrs3DquPTMYGnmPjocqh6vp8c=;
+	d=linux-foundation.org; s=korg; t=1797381576;
+	bh=FbMDnWoZ49+qq9CtIxBwmRTi0GfccgcjHO5PVXqEX0w=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=iHO1Q8NDHCX5GunHcDtdlfWb0VfrIs/DkrOfre28IJgylh4gTk4z9h5qmWpbdK44+
-	 qBBN80rniA1LSrXWDRS1N/ay2mb85p5ASP7WqRjG1/eG8tb3lM+TCMMEtEUFqItkQF
-	 RCO30CnvhKMJxu3j1uWmJqSZE9zGXXU7xjRfZKcs=
-Date: Tue, 15 Dec 2026 16:39:40 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,ritesh.list@gmail.com,
-	qi.zheng@linux.dev,pavrampu@linux.ibm.com,mpe@ellerman.id.au,
-	maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
-	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
+	b=iAkYOBxSTd1TeBKDSwiL+7AqAGRMKNJN/BgZApCfR9ecF6aKPo0mcSGDhfm5nznB4
+	 BMX67irJ1ZSxSji+riGFWp2n3SeJGDmQNhZtbFKa4eTOamgfafWw2pR/SjnsuPS1fy
+	 +bOgotaL2RH0Em3f+k04nPQA34a2NK3KFdltidNg=
+Date: Tue, 15 Dec 2026 16:39:36 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
+	muchun.song@linux.dev,david@kernel.org,wujianyue000@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205032627.4745-4-songmuchun@bytedance.com>
-References: <20261205032627.4745-4-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch removed from -mm tree
-Message-Id: <20261216003940.AB10A1F00936@smtp.kernel.org>
+In-Reply-To: <20261210130607.149402-1-wujianyue000@gmail.com>
+References: <20261210130607.149402-1-wujianyue000@gmail.com>
+Subject: [merged mm-stable] mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch removed from -mm tree
+Message-Id: <20261216003936.C4FA51F01565@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,142 +56,96 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/sparse-vmemmap: introduce vmemmap_optimizable_pte_populate
+     Subject: mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
 has been removed from the -mm tree.  Its filename was
-     mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate.patch
+     mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/sparse-vmemmap: introduce vmemmap_optimizable_pte_populate
-Date: Sat, 05 Dec 2026 11:26:23 +0800
+From: Jianyue Wu <wujianyue000@gmail.com>
+Subject: mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
+Date: Thu, 10 Dec 2026 21:06:07 +0800
 
-Generic vmemmap population rejects existing PTEs in optimized tail
-ranges, even when they already map the expected shared tail page.
-On PowerPC with 64 KiB pages, multiple sparsemem sections can share
-one vmemmap PTE, so successive section population may encounter an
-existing shared tail mapping.
+When the reservation owner cannot allocate a HugeTLB CoW folio, it unmaps
+that folio from other private VMAs.  It sets HPAGE_RESV_UNMAPPED on those
+VMAs so later faults fail with SIGBUS instead of silently replacing their
+data.
 
-Allow an existing optimized PTE to be reused only when it maps the
-expected shared tail page, without acquiring another reference.
-This is needed before PowerPC radix can switch to the generic HVO
-vmemmap population path.
+A VMA split copies vm_private_data before it takes the file rmap lock.  If
+the owner unmaps a folio in that interval, it marks only the source VMA. 
+The new VMA can cover the unmapped address without the flag.
 
-Factor this handling into a separate helper to ease a later move of
-the generic vmemmap optimization code into a dedicated source file.
+The same problem occurs when mremap() copies a VMA.  The owner can unmap
+the source after the VMA copy but before the page-table move.  The move
+then skips the empty source PTE and leaves the destination without the
+flag.
 
-Link: https://patch.msgid.link/20261205032627.4745-4-songmuchun@bytedance.com
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Both races can cause silent data loss in userspace: the affected address
+remains in a VMA without HPAGE_RESV_UNMAPPED, so a later fault supplies a
+zeroed folio instead of failing with SIGBUS.
+
+Copy HPAGE_RESV_UNMAPPED from the source VMA in hugetlb_split() and
+move_hugetlb_page_tables().  Both helpers hold the file rmap write lock,
+which also protects unmap_ref_private().  Copy the flag before completing
+the split or moving the PTEs.  If the owner unmaps the folio later, it can
+find the destination mapping.
+
+With a widened race, both VMA split and mremap reproduced the bug: after
+the owner's failed CoW allocation, the copied VMA lost HPAGE_RESV_UNMAPPED
+and a later fault returned zeroes.  With the patch, the same interleavings
+retained the flag and the fault delivered SIGBUS.  Successful-CoW controls
+preserved the original data on both kernels.
+
+Link: https://patch.msgid.link/20261210130607.149402-1-wujianyue000@gmail.com
+Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
+Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Tested-by: Chris Down <chris@chrisdown.name>
-Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/bug/linux-b89ccaf3-004c-438f-993c-41b1dce2da11
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
-Cc: Pavithra <pavrampu@linux.ibm.com>
+Cc: <stable@vger.kernel.org>
 
- mm/sparse-vmemmap.c |   52 +++++++++++++++++++++++-------------------
- 1 file changed, 29 insertions(+), 23 deletions(-)
+ mm/hugetlb.c |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
---- a/mm/sparse-vmemmap.c~mm-sparse-vmemmap-introduce-vmemmap_optimizable_pte_populate
-+++ a/mm/sparse-vmemmap.c
-@@ -241,15 +241,14 @@ void __meminit section_vmemmap_optimizat
- }
- #endif
+--- a/mm/hugetlb.c~mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap
++++ a/mm/hugetlb.c
+@@ -4978,6 +4978,14 @@ void hugetlb_split(struct vm_area_struct
+ 	vma_assert_write_locked(new);
+ 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
  
--static __meminit void *vmemmap_alloc_pte(unsigned long pfn, int node,
--		struct vmem_altmap *altmap)
-+static int __meminit vmemmap_optimizable_pte_populate(pte_t *pte,
-+		unsigned long addr, int node)
- {
-+	const unsigned long pfn = page_to_pfn((struct page *)addr);
-+	const unsigned int order = pfn_to_section_compound_order(pfn);
-+	pte_t entry = ptep_get(pte);
- 	struct zone *zone;
- 	struct page *page;
--	const unsigned int order = pfn_to_section_compound_order(pfn);
--
--	if (!vmemmap_optimizable_pfn(pfn, order))
--		return vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
- 
- 	/*
- 	 * Before slab is available, vmemmap optimization is used for early
-@@ -263,7 +262,10 @@ static __meminit void *vmemmap_alloc_pte
- 	zone = slab_is_available() ? device_zone(node) : pfn_to_zone(pfn, node);
- 	page = vmemmap_shared_tail_page(order, zone);
- 	if (!page)
--		return NULL;
-+		return -ENOMEM;
++	/*
++	 * The reservation owner can unmap a folio after vm_area_dup(),
++	 * leaving the new VMA without the flag that makes faults fail.
++	 */
++	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
++	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
++		set_vma_resv_flags(new, HPAGE_RESV_UNMAPPED);
 +
-+	if (!pte_none(entry))
-+		return WARN_ON_ONCE(pte_page(entry) != page) ? -EOPNOTSUPP : 0;
- 
- 	/*
- 	 * During early vmemmap population, the shared tail vmemmap backing
-@@ -283,31 +285,35 @@ static __meminit void *vmemmap_alloc_pte
- 	 * vmemmap if another reference cannot be acquired.
- 	 */
- 	if (slab_is_available() && !try_get_page(page))
--		return NULL;
-+		return -EOVERFLOW;
- 
--	return page_address(page);
-+	/* Map the shared tail page as read-only to catch illegal writes. */
-+	entry = pfn_pte(page_to_pfn(page), PAGE_KERNEL_RO);
-+	set_pte_at(&init_mm, addr, pte, entry);
-+
-+	return 0;
- }
- 
- static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
- 		int node, struct vmem_altmap *altmap)
- {
--	unsigned long pfn = page_to_pfn((struct page *)addr);
-+	const unsigned long pfn = page_to_pfn((struct page *)addr);
- 	const unsigned int order = pfn_to_section_compound_order(pfn);
-+	pte_t entry;
-+	void *vaddr;
-+
-+	if (vmemmap_optimizable_pfn(pfn, order))
-+		return vmemmap_optimizable_pte_populate(pte, addr, node);
- 
--	if (pte_none(ptep_get(pte))) {
--		pte_t entry;
--		void *p = vmemmap_alloc_pte(pfn, node, altmap);
--
--		if (!p)
--			return -ENOMEM;
--
--		entry = pfn_pte(PHYS_PFN(__pa(p)), PAGE_KERNEL);
--		/* Map the shared tail page as read-only to catch illegal writes. */
--		if (vmemmap_optimizable_pfn(pfn, order))
--			entry = pte_wrprotect(entry);
--		set_pte_at(&init_mm, addr, pte, entry);
--	} else if (WARN_ON_ONCE(vmemmap_optimizable_pfn(pfn, order)))
-+	if (!pte_none(ptep_get(pte)))
-+		return 0;
-+
-+	vaddr = vmemmap_alloc_block_buf(PAGE_SIZE, node, altmap);
-+	if (!vaddr)
- 		return -ENOMEM;
-+	entry = pfn_pte(PHYS_PFN(__pa(vaddr)), PAGE_KERNEL);
-+	set_pte_at(&init_mm, addr, pte, entry);
-+
- 	return 0;
- }
- 
+ 	/* Shared PMDs require a hugetlb VMA lock. */
+ 	if (!__vma_shareable_lock(vma))
+ 		return;
+@@ -5360,6 +5368,14 @@ unsigned long move_hugetlb_page_tables(s
+ 	/* Prevent race with file truncation */
+ 	hugetlb_vma_lock_write(vma);
+ 	i_mmap_lock_write(mapping);
++	/*
++	 * The reservation owner can unmap the source folio before the
++	 * move, leaving the destination VMA without the flag that makes
++	 * faults fail.
++	 */
++	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
++	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
++		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
+ 	if (anon_vma)
+ 		anon_vma_lock_write(anon_vma);
+ 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from wujianyue000@gmail.com are
 
-mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
-documentation-arch-powerpc-drop-the-vmemmap_deduprst-document.patch
-documentation-mm-generalize-vmemmap-optimization-documentation.patch
 
