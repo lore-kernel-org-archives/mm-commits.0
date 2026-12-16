@@ -1,49 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381346;
-	b=FNMiIx8c3f4gBNy7Qvp+r7dV/7ftEhYh+yEz5ktm0ifhGqPSLoPXJuDC3Hxdzc7byRza
-	 1yBkeregCB4T9FxsPz08IvzNqMv5sHNq3CgQ9kdXme3w4N5FN1cDHKeSJBM4Lka92pc1T
-	 t55kSEw3AJ4HsyyOa38KM7sDBWKCbbkXDxNtx8h1I+/abdxyRY3lyM+sgWCB5On+r45sP
-	 PTL9cdheUDsUyQ3TaHRewrOCdGChIVub9+qSIWZs1TqL2lc8F8Xy1KdUMvcoScc/vJbwp
-	 uuqTxSJj/OipEQNFGNUKl9Mgx4xupqrJpMIlvMk9LHHJdDao84ksbJzokbMQlBftHsw==
+	t=1797381347;
+	b=q25f7A2mZNPJMJkkDPXvJzYoxLE1s4lSrvBYet0kr0nnvsYldbRL3fxq9LAor6x7tzJy
+	 YfYBv3NdBvP1VEuENUeQhODHH76WeVlZLBhm9v1+oYf9wSHZ2sM6FyWu+ftxfoKsZv7Cp
+	 7xMy/cs4yManySZKh/z3bHTp6a3hU24usHLEC50LMB78b+YF2FzHPWrZVTmiSdPA290sK
+	 L+Av7fkGaaJmJKWzuhkbQ+s3/5SBh05EhXE1eewVLkHtjmv8efNOIQLHSbVKTrJ74nnIU
+	 YAD1NpXjsg4pYURkr62dJs0sRrN6Hl/vmMM5BXHJupfeq8EOB7Dw6HFWhX1tPKNDzvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381347;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=CQavm0eNM9FhQy+U59bbhPDwbHaZ6ywbbayK3VP4pNQ=;
-	b=D6UfAFgXAYzyqfF48LVDH0JqlZTr5SjouENz7U0lGIIczBTSPkQnZ3oLmyYer+B2NSSr
-	 GYBBWfFFzIjGvGdGkq8hZgtilb59ZJ5BSlul/R9Oc89kJ4WuOwPAtJe0evb4U2/hoBsOM
-	 BZ4ybikEMe5ODxPc76DcUl7hWZqql+P/9/BuEDAxtZrAz0yx4PFYhFT0C3m1zQHYfbaJr
-	 bBAV0I/xOamsTnG5Mm2fzjdRhXf6doP0SR9vlzSUm1PA+MAmoMolJ0JxT0vUBeYN8qNPX
-	 Cn4vTrscdvKBsnrQQ3w3xmq9+JIPok6+EAsdcJddS8gPXC8yR+GGYXNmbRO2EUJdQ+g==
+	bh=kVrXul36O62i5YRKfvCvSI68wrFtVz+IM2VrSVXihuM=;
+	b=T8F1/PWpSHysKUo2zS8uDwpca6Anl7ZrKp855cg9vvRWbxy6F1iCZXu3X3O9q70zhjJI
+	 5/QAyKixZUsow20rnxqfmN00ewHDQYJXuuCuvp9EENurq4axHz17wm19VDBDAPEBUA4Mk
+	 JL6hgO3PtmDD0viH+NRnR9AG4biyv1WLvWRJlMY+QlR+/AxvO6cXEUm0vr5brN8rYvqtB
+	 ikhlD1ymuCTCqDHL+lUK0AXfFwDSOExv72RWcV8oReCRo7agUC81jDjXaZDnP2M3N+Z96
+	 lmoauRdm2h91ucCzLPmK/h8L9f1FBdaVE0SnUEd8q2tNhHkAcsom8rhy7MCEwiVSn2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tBAzg9GU;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=arP+0Iqw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B2C3606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:35:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608F2606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:35:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tBAzg9GU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F024C1F00936;
-	Wed, 16 Dec 2026 00:35:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=arP+0Iqw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2678D1F00936;
+	Wed, 16 Dec 2026 00:35:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381346;
-	bh=CQavm0eNM9FhQy+U59bbhPDwbHaZ6ywbbayK3VP4pNQ=;
+	d=linux-foundation.org; s=korg; t=1797381347;
+	bh=kVrXul36O62i5YRKfvCvSI68wrFtVz+IM2VrSVXihuM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=tBAzg9GUFx231wDWfQR3wgPnF6hacYyGHJiradeF6OUDlD+3cMO9gAiSpdaq0/WbR
-	 e4YdqySQqgO6Bf+fvEgD3rrcVvo1+gzMiqhmLsbqmDmY1zpG2nDsMbi0S/d0hBdBjG
-	 aw3S7M4vKsg+JwPPQUp0PVkBDHafMMHikbX5m70Q=
-Date: Tue, 15 Dec 2026 16:35:45 -0800
-To: mm-commits@vger.kernel.org,surenb@google.com,hao.ge@linux.dev,
-	akpm@linux-foundation.org,abhishekbapat@google.com
+	b=arP+0IqwGtN0UGj2MZQ0+nKCmkrKEGb2fG/CZ9GeXSt8PudYiHEzEuw1ao55Pryf3
+	 TY6khOfVsTmIrMQXmqHnHaqVwVBanlV12hbE1JDffE1mTfdJWTqPo/5Ks7YW7yMRz9
+	 4v22/JtMufVaNRmNbm7I65XO7Uddr53GhRyXhIng=
+Date: Tue, 15 Dec 2026 16:35:46 -0800
+To: mm-commits@vger.kernel.org,zhuhui@kylinos.cn,zhangbo56@xiaomi.com,
+	yuanchu@google.com,weixugc@google.com,wangzicheng@honor.com,
+	surenb@google.com,sidchintamaneni@gmail.com,shakeel.butt@linux.dev,
+	ryncsn@gmail.com,rppt@kernel.org,ridong.chen@linux.dev,qi.zheng@linux.dev,
+	mhocko@kernel.org,lyugaofei@xiaomi.com,liuxiang.277@bytedance.com,
+	lianux.mm@gmail.com,liam@infradead.org,kunwu.chan@gmail.com,
+	hui.zhu@linux.dev,hannes@cmpxchg.org,chentao@kylinos.cn,baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
+	kasong@tencent.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <14ace814ca8c05196ebecb150cf710399a040b59.1793818636.git.abhishekbapat@google.com>
-References: <14ace814ca8c05196ebecb150cf710399a040b59.1793818636.git.abhishekbapat@google.com>
-Subject: [merged mm-stable] alloc_tag-add-a-test-for-trace-state-toggle-and-filtering.patch removed from -mm tree
-Message-Id: <20261216003545.F024C1F00936@smtp.kernel.org>
+In-Reply-To: <20261114200803.23129-2-baohua@kernel.org>
+References: <20261114200803.23129-2-baohua@kernel.org>
+Subject: [merged mm-stable] mm-mglru-report-evictable-sizes-per-type.patch removed from -mm tree
+Message-Id: <20261216003547.2678D1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,204 +62,246 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: alloc_tag: add a test for trace state toggle and filtering
+     Subject: mm/mglru: report evictable sizes per type
 has been removed from the -mm tree.  Its filename was
-     alloc_tag-add-a-test-for-trace-state-toggle-and-filtering.patch
+     mm-mglru-report-evictable-sizes-per-type.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Abhishek Bapat <abhishekbapat@google.com>
-Subject: alloc_tag: add a test for trace state toggle and filtering
-Date: Wed, 04 Nov 2026 19:03:40 +0000
+From: Kairui Song <kasong@tencent.com>
+Subject: mm/mglru: report evictable sizes per type
+Date: Sun, 15 Nov 2026 04:07:48 +0800
 
-Following the introduction of the ALLOCINFO_IOC_TOGGLE_TRACE IOCTL and
-ALLOCINFO_FILTER_MASK_TRACE_ON filters for selective memory allocation
-tracing, update the kselftests to validate this behaviour.
+Patch series "mm: mglru: fix swappiness behavior", v9.
 
-Introduce `test_tracing_toggle_and_filter`, which validates the
-architecture by:
-1. Dynamically flipping trace execution state for a designated allocation.
-2. Query the same tag again, and check that the returned tag reports the
-   new state in its `trace_on` field.
-3. Restore the tag's original trace state, also on failure, so the test
-   does not leave tracing changed on the system.
+Classic LRU respects swappiness, while MGLRU only weakly honors it when
+selecting the scan type.  The fallback logic can easily override the bias
+established by get_type_to_scan().  As a result, swappiness has a much
+smaller overall impact when changing from 1 to 200, as shown by the data
+presented later in this cover letter.
 
-The test uses `dup_mm()` function name with the function filter in the
-IOCTL to run the above steps.  If the `dup_mm()` tag is not found, the
-test is skipped.
+In this patchset, patches 1-8 from Kairui introduce a model that uses
+refaults to determine nr_to_scan[] for both file and anon in MGLRU.  For
+each reclaim operation, we calculate how many file and anon folios to
+scan, similar to CLRU, rather than relying on get_type_to_scan() and
+fallback mechanisms to decide what to reclaim, which have proven rather
+unreliable in honoring swappiness.  This model also allows scanning and
+reclaiming from the two youngest generations, including the youngest
+generation itself.  This can help resolve OOM situations[1] and reduce the
+need for aging.
 
-Link: https://patch.msgid.link/14ace814ca8c05196ebecb150cf710399a040b59.1793818636.git.abhishekbapat@google.com
-Signed-off-by: Abhishek Bapat <abhishekbapat@google.com>
+As Kairui mentioned, the OOM reproducer was demonstrated previously [2],
+and that series was merged in v7 [3].  The problem was largely alleviated
+as described, but not completely fixed.  Under higher memory pressure, the
+system could still hit OOM.  Before this series, Kairui could still
+reproduce OOM after hundreds of iterations.  With the fixing patch in this
+series applied, the problem no longer occurs.
+
+Patch 9 from Barry fixes a cold/hot inversion exacerbated by patches 1–8
+(which also exists in mainline) and improves reclaim efficiency.
+
+Patches 10-15 from Gaofei and Barry optimize aging based on folio
+distribution imbalance and improve reclaim behavior at extreme swappiness
+values such as 1 and 200.
+
+Patch 16 from Bo Zhang addresses the GFP_NOIO issue in MGLRU.
+
+After the patchset, the results track CLRU across the full swappiness
+range (see table below), with more file scanning at low swappiness and
+more anon scanning at high swappiness.
+
+pgsteal_file
+
+swappiness   CLRU          MGLRU         MGLRU+patches
+1            6,620,680     745,968       6,197,601
+36           807,807       508,974       564,256
+71           553,144       417,700       420,008
+106          402,880       402,474       363,635
+141          240,293       337,797       312,624
+176          187,682       330,045       238,722
+200          0             343,949       0
+
+
+pgsteal_anon
+
+swappiness   CLRU          MGLRU         MGLRU+patches
+1            4,436,199     2,671,934     5,011,932
+36           2,858,117     3,032,747     3,039,483
+71           3,042,392     2,827,735     3,132,431
+106          3,292,622     3,184,314     3,238,658
+141          3,612,869     2,999,000     3,306,901
+176          3,827,154     3,134,127     3,714,411
+200          13,825,283    3,269,753     14,481,445
+
+
+pgscan_file
+
+swappiness   CLRU          MGLRU         MGLRU+patches
+1            11,853,625    877,311       13,108,154
+36           1,016,826     582,783       657,973
+71           662,823       474,772       457,686
+106          496,374       451,285       390,056
+141          277,109       382,604       329,819
+176          206,261       372,059       246,141
+200          0             393,608       0
+
+
+pgscan_anon
+
+swappiness   CLRU          MGLRU         MGLRU+patches
+1            20,804,386    5,847,747     6,936,021
+36           17,830,330    6,740,075     5,975,744
+71           18,357,293    6,126,194     6,797,243
+106          19,938,920    6,431,355     7,602,990
+141          19,609,579    5,997,762     8,540,965
+176          21,612,749    6,071,032     10,532,510
+200          44,776,474    6,544,125     30,296,434
+
+
+refault_file
+
+swappiness   CLRU          MGLRU         MGLRU+patches
+1            6,523,070     667,302       6,118,731
+36           722,110       431,585       486,604
+71           477,062       340,241       342,746
+106          327,610       324,747       286,465
+141          161,827       265,959       233,860
+176          115,551       258,515       171,174
+200          0             268,049       0
+
+
+refault_anon
+
+swappiness   CLRU          MGLRU         MGLRU+patches
+1            867,728       552,829       1,368,563
+36           419,635       657,745       636,567
+71           536,299       611,345       689,528
+106          580,742       693,689       707,227
+141          706,151       639,850       753,779
+176          706,499       685,086       934,553
+200          4,693,850     733,273       5,491,234
+
+With a normal swappiness setting (without extreme bias), I see almost no
+noticeable performance difference between the two versions.
+
+For example, with `swappiness=60`, the average results
+over 5 rounds are:
+
+metric          W/o patch     W/ patch
+real            1m49.273s     1m48.836s
+user            25m33.186s    25m33.368s
+sys             3m41.851s     3m38.388s
+
+
+This patch (of 16):
+
+Change lruvec_evictable_size() to return the number of evictable anonymous
+and file pages separately instead of a single total, so that callers can
+weigh the two types independently.
+
+Update lruvec_is_sizable() and get_nr_to_scan() accordingly; the summed
+totals are unchanged, so there is no functional change.
+
+Link: https://lore.kernel.org/20261114200803.23129-1-baohua@kernel.org
+Link: https://patch.msgid.link/20261114200803.23129-2-baohua@kernel.org
+Link: https://github.com/ryncsn/emm-test-project/tree/master/file-anon-mix-pressure [1]
+Link: https://lore.kernel.org/all/20260318-mglru-reclaim-v1-0-2c46f9eb0508@tencent.com/ [2]
+Link: https://lore.kernel.org/linux-mm/20260428-mglru-reclaim-v7-0-02fabb92dc43@tencent.com/ [3]
+Signed-off-by: Kairui Song <kasong@tencent.com>
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Suren Baghdasaryan <surenb@google.com>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Hao Ge <hao.ge@linux.dev>
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: <hui.zhu@linux.dev>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: wang lian <lianux.mm@gmail.com>
+Cc: <liuxiang.277@bytedance.com>
+Cc: <lyugaofei@xiaomi.com>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Kairui Song <ryncsn@gmail.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: wangzicheng <wangzicheng@honor.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Bo Zhang <zhangbo56@xiaomi.com>
+Cc: Hui Zhu <zhuhui@kylinos.cn>
+Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Cc: Kunwu Chan <chentao@kylinos.cn>
 
- tools/testing/selftests/alloc_tag/allocinfo_ioctl_test.c |  114 +++++++++-
- 1 file changed, 111 insertions(+), 3 deletions(-)
+ mm/vmscan.c |   22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
---- a/tools/testing/selftests/alloc_tag/allocinfo_ioctl_test.c~alloc_tag-add-a-test-for-trace-state-toggle-and-filtering
-+++ a/tools/testing/selftests/alloc_tag/allocinfo_ioctl_test.c
-@@ -49,6 +49,11 @@ static inline int __allocinfo_get_next(i
- 	return ioctl(dev_fd, ALLOCINFO_IOC_GET_NEXT, params);
+--- a/mm/vmscan.c~mm-mglru-report-evictable-sizes-per-type
++++ a/mm/vmscan.c
+@@ -4193,28 +4193,31 @@ static void set_initial_priority(struct
+ 	sc->priority = clamp(priority, DEF_PRIORITY / 2, DEF_PRIORITY);
  }
  
-+static inline int __allocinfo_toggle_trace(int dev_fd, struct allocinfo_toggle_traces *params)
-+{
-+	return ioctl(dev_fd, ALLOCINFO_IOC_TOGGLE_TRACE, params);
-+}
-+
- static bool match_entry(const struct allocinfo_tag_data *procfs_entry,
- 			const struct allocinfo_tag_data *tag_data,
- 			bool match_bytes, bool match_calls, bool match_lineno,
-@@ -290,6 +295,8 @@ exit:
- 	return ret;
- }
- 
-+static const char *target_test_function = "dup_mm";
-+
- static int test_filename_filter(void)
+-static unsigned long lruvec_evictable_size(struct lruvec *lruvec, int swappiness)
++static void lruvec_evictable_size(struct lruvec *lruvec, int swappiness,
++				  unsigned long nr[])
  {
- 	struct allocinfo_filter filter;
-@@ -305,11 +312,10 @@ static int test_filename_filter(void)
- static int test_function_filter(void)
- {
- 	struct allocinfo_filter filter;
--	const char *target_function = "dup_mm";
+ 	int type;
+-	unsigned long seq, total = 0;
++	unsigned long seq;
+ 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
+ 	DEFINE_MAX_SEQ(lruvec);
+ 	DEFINE_MIN_SEQ(lruvec);
  
- 	memset(&filter, 0, sizeof(filter));
- 	filter.mask |= ALLOCINFO_FILTER_MASK_FUNCTION;
--	strncpy(filter.fields.function, target_function, ALLOCINFO_STR_SIZE);
-+	strncpy(filter.fields.function, target_test_function, ALLOCINFO_STR_SIZE);
- 
- 	return run_filter_test(&filter);
++	nr[LRU_GEN_ANON] = 0;
++	nr[LRU_GEN_FILE] = 0;
++
+ 	for_each_evictable_type(type, swappiness) {
+ 		for (seq = min_seq[type]; seq <= max_seq; seq++)
+-			total += lruvec_gen_size(lrugen, type, seq);
++			nr[type] += lruvec_gen_size(lrugen, type, seq);
+ 	}
+-
+-	return total;
  }
-@@ -515,11 +521,107 @@ exit:
- 	return ret;
- }
  
-+static enum ioctl_ret toggle_trace(struct allocinfo_tag *target_tag,
-+				   bool enable)
-+{
-+	int fd;
-+	struct allocinfo_toggle_traces toggle_params;
-+
-+	fd = open(ALLOCINFO_PROC, O_RDONLY);
-+	if (fd < 0) {
-+		ksft_print_msg("Failed to open " ALLOCINFO_PROC ": %s\n", strerror(errno));
-+		return IOCTL_FAILURE;
-+	}
-+
-+	memset(&toggle_params, 0, sizeof(toggle_params));
-+	toggle_params.filter.mask = ALLOCINFO_FILTER_MASK_MODNAME | ALLOCINFO_FILTER_MASK_FUNCTION |
-+				    ALLOCINFO_FILTER_MASK_FILENAME | ALLOCINFO_FILTER_MASK_LINENO;
-+	toggle_params.filter.fields = *target_tag;
-+	toggle_params.enable = enable;
-+
-+	if (__allocinfo_toggle_trace(fd, &toggle_params)) {
-+		close(fd);
-+		return IOCTL_FAILURE;
-+	}
-+
-+	close(fd);
-+	return IOCTL_SUCCESS;
-+}
-+
-+static int test_tracing_toggle_and_filter(void)
-+{
-+	struct allocinfo_filter filter = { 0 };
-+	enum ioctl_ret ioctl_status;
-+	int ret = KSFT_PASS;
-+	bool initial_state, target_state;
-+	struct allocinfo_tag target_tag;
-+	struct allocinfo_tag_data_vec *tags = calloc(1, sizeof(*tags));
-+
-+	if (!tags) {
-+		ksft_print_msg("Memory allocation failed.\n");
-+		return KSFT_FAIL;
-+	}
-+
-+	filter.mask |= ALLOCINFO_FILTER_MASK_FUNCTION;
-+	strncpy(filter.fields.function, target_test_function, ALLOCINFO_STR_SIZE);
-+
-+	ioctl_status = get_filtered_ioctl_entries(tags, &filter, 0);
-+	if (ioctl_status != IOCTL_SUCCESS || tags->count == 0) {
-+		ksft_print_msg("Could not retrieve IOCTL entries for %s\n", target_test_function);
-+		ret = KSFT_SKIP;
-+		goto exit;
-+	}
-+
-+	target_tag = tags->tag[0].tag;
-+	initial_state = tags->tag[0].counter.trace_on;
-+	target_state = !initial_state;
-+
-+	ioctl_status = toggle_trace(&target_tag, target_state);
-+	if (ioctl_status != IOCTL_SUCCESS) {
-+		ksft_print_msg("Failed to toggle tracing\n");
-+		ret = KSFT_FAIL;
-+		goto exit;
-+	}
-+
-+	filter.mask |= ALLOCINFO_FILTER_MASK_TRACE_ON;
-+	if (target_state)
-+		filter.flags |= ALLOCINFO_FILTER_FLAG_TRACE_ON;
-+
-+	ioctl_status = get_filtered_ioctl_entries(tags, &filter, 0);
-+	if (ioctl_status != IOCTL_SUCCESS) {
-+		ksft_print_msg("Error retrieving IOCTL entries with trace filter.\n");
-+		ret = KSFT_FAIL;
-+		goto exit_revert;
-+	}
-+
-+	if (tags->count != 1) {
-+		ksft_print_msg("Expected exactly 1 entry, but got %llu\n", tags->count);
-+		ret = KSFT_FAIL;
-+		goto exit_revert;
-+	}
-+
-+	if (tags->tag[0].counter.trace_on != target_state) {
-+		ksft_print_msg("Entry returned by trace filter does not match target state\n");
-+		ret = KSFT_FAIL;
-+	}
-+
-+exit_revert:
-+	ioctl_status = toggle_trace(&target_tag, initial_state);
-+	if (ioctl_status != IOCTL_SUCCESS) {
-+		ksft_print_msg("Failed to revert tracing to initial state\n");
-+		ret = KSFT_FAIL;
-+	}
-+
-+exit:
-+	free(tags);
-+	return ret;
-+}
-+
- int main(int argc, char *argv[])
+ static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc)
  {
- 	int ret;
+-	unsigned long total;
++	unsigned long total, sizes[ANON_AND_FILE];
+ 	int swappiness = get_swappiness(lruvec, sc);
  
--	ksft_set_plan(4);
-+	ksft_set_plan(5);
+-	total = lruvec_evictable_size(lruvec, swappiness);
++	lruvec_evictable_size(lruvec, swappiness, sizes);
++	total = sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
  
- 	ret = test_filename_filter();
- 	if (ret == KSFT_SKIP)
-@@ -527,6 +629,12 @@ int main(int argc, char *argv[])
- 	else
- 		ksft_test_result(ret == KSFT_PASS, "test_filename_filter\n");
+ 	/* whether the size is big enough to be helpful */
+ 	return total >> sc->priority;
+@@ -5030,7 +5033,7 @@ static bool should_run_aging(struct lruv
+ static long get_nr_to_scan(struct lruvec *lruvec, struct scan_control *sc,
+ 			   struct mem_cgroup *memcg, int swappiness)
+ {
+-	unsigned long nr_to_scan, evictable;
++	unsigned long nr_to_scan, evictable, sizes[ANON_AND_FILE];
+ 	struct pglist_data *pgdat = lruvec_pgdat(lruvec);
  
-+	ret = test_tracing_toggle_and_filter();
-+	if (ret == KSFT_SKIP)
-+		ksft_test_result_skip("Skipping test_tracing_toggle_and_filter\n");
-+	else
-+		ksft_test_result(ret == KSFT_PASS, "test_tracing_toggle_and_filter\n");
-+
- 	ret = test_function_filter();
- 	if (ret == KSFT_SKIP)
- 		ksft_test_result_skip("Skipping test_function_filter\n");
+ 	/*
+@@ -5046,7 +5049,8 @@ static long get_nr_to_scan(struct lruvec
+ 			return 0;
+ 	}
+ 
+-	evictable = lruvec_evictable_size(lruvec, swappiness);
++	lruvec_evictable_size(lruvec, swappiness, sizes);
++	evictable = sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
+ 
+ 	nr_to_scan = apply_proportional_protection(memcg, sc, evictable);
+ 	nr_to_scan >>= sc->priority;
 _
 
-Patches currently in -mm which might be from abhishekbapat@google.com are
+Patches currently in -mm which might be from kasong@tencent.com are
 
 
