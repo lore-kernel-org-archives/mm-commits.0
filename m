@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381591;
-	b=OrXj7kw4W1pxyoJQyPUJB2BBpu/88LjdlqGUoaQWH2/hJEpMcnuXX1zfzLBoCocJJLSg
-	 1qljw//im+zunvurq5yurAysol4dSDXUP3KPTiHuB/yqo9sJJq7dETbcgyJZL7dGbFsM8
-	 eN8UpUyW5njhBjpUMmuEZ3j1RwNDVKXMkpE9PER9TdiKVnD+XqXc+Pm7NfEz8rni0so1H
-	 iqkDhubA5dVHahOL34CH0xDiVcGCNC2jNjASC8U4nVA6EVtRfkrfmSg3SS/732D0uZ5DT
-	 G4BTe4jVvgBC5nsOVWuco3QliZecpgy+mEI3PXJDQPt1zSzej9x5QJde8DkmbCWTYew==
+	t=1797381592;
+	b=OBBaJReT3v/P9DlnfkAaTnGBwRK7jzLAUYetlEUqdXf3PWgtTBNiLN6l9zE4bx9miG6e
+	 CDSVfnQ3t4tsfQuD8YiLVxWuuT5sf5/AqJidWuh2lCSjqqxPMDA2nohMYR/0pk35ULVyP
+	 Ifkagr8VJOeEkw4ih/9+X31iv9S3BOqhQxNcXu7OP3Rt6hN0oIeKKG6choreMSNfjEzFQ
+	 Cj1WT3EXgdVJevs+zyuyWYd4JaYqqt5jlXl53HHWRRzK9aykfFhsDY77Tc5u2uIuNb41j
+	 uEGK9/ESqki4fHihMJ4KL9RvQEReqipoBoTkaUqF1ETKIp5yZon/yj/4Dku5tZxrJzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381592;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=lnB+jixI//FJtvFSHOq0ijvjJFzoXNQzgo8NdpMmeTA=;
-	b=5DsoO7usIu7LVl6fipNRCAeQYafhohSEuc90Cyfw2kj+/ORTpQWSdisCL5m14u7kvJrk
-	 GI01HeH5cW44eDlPIeCfzwQ5aOdfOXAR2jXP9VFtnQL/axWm9/LdrYNvarBH+5MYVTvYq
-	 QTsCjQTt5B5u4UiKsr2VdS7504cwQccAyhthiMEiuOvJzJZZHslPm2RmI1YzKPm6zrwPM
-	 aYN6iH0X+ddShteSN1qCOv+XFrgJ//H0Q9JwP0V2KyFUv6iRr+yeUUqgLsIuy69D+EHwR
-	 3iiLthXLN528epkDHBPYNEUslqZh3lHy6cmj40P1Sw/pMBj9No4MKpkB3OBTLQmideA==
+	bh=FRvjJwsCQ9gSkte11UuuKPZv8SieuEf8odYr24B5DrQ=;
+	b=f3zZMi1ftXkAnzrGPcuRySprsJ17+4QMFHOtUlftEmpRlFagEVil2DLUI/RSqaDXIN5B
+	 eJra96ISDkDHWtobOx5TpUV3SKrKzPFPmluxoBvVwtVULtn+ImFOs5peflEwQTn1aRN01
+	 ycgklEZqh2+bD7SLikpt+vjpJy+dP+6fgMddGynCjtxjF9bDNqTY5j0Rvwlx97HWX+aRL
+	 Wr47TtcXGcL1NKnDlsO4GgDgk1clmFyp0AcG12V0hrBo/cgPPDe2Us2VEZN4hogzY6xx1
+	 BZZ4MMORCzQfIjc5mAdhG+Kv68NrBCkyqnrjCpnzCBVlwGm5LP4nbx4+9/+rGqfLf/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2icIPGGj;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iJpxGxJL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62044606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D553606A31D;
+	Wed, 16 Dec 2026 00:39:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2icIPGGj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C2D51F01565;
-	Wed, 16 Dec 2026 00:39:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iJpxGxJL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FBA1F01565;
+	Wed, 16 Dec 2026 00:39:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381591;
-	bh=lnB+jixI//FJtvFSHOq0ijvjJFzoXNQzgo8NdpMmeTA=;
+	d=linux-foundation.org; s=korg; t=1797381592;
+	bh=FRvjJwsCQ9gSkte11UuuKPZv8SieuEf8odYr24B5DrQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=2icIPGGjZ0Adpg/M7TwzCtP5a1du0fIq2y7+Yfz4FFYrkz29GCys6iK99+JVVcleC
-	 8PXEeke1c++4yBv9AP8L3eEd0qf4j7zgFHfzEPWroz2kgx53JseU14HF1dH+SVCzBw
-	 YfPfBgqnmwGPf7QANe9SYX0IyfXbxXKwzjxVIfAs=
-Date: Tue, 15 Dec 2026 16:39:50 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,osalvador@suse.de,
-	muchun.song@linux.dev,david@kernel.org,lienze@kylinos.cn,
+	b=iJpxGxJL37+3dXXZ0nyqTNRrUZLLiARXlMTMm58l8JReA3Kf96UczI2svyUogrsLo
+	 DH5gBIgZ1jXLTsfiFQjt6AFQ+uCcZAKdg47NJ4KzxHg3M8NZ0ZhTbTb4XkKKCaj95P
+	 dXvp+54FrhTw281g4eYINiiN2j1QS/CPwORoZdRw=
+Date: Tue, 15 Dec 2026 16:39:51 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
+	usamaarif642@gmail.com,stable@vger.kernel.org,rostedt@goodmis.org,
+	pyyjason@gmail.com,pasha.tatashin@soleen.com,liam@infradead.org,
+	hao.ge@linux.dev,hannes@cmpxchg.org,david@kernel.org,clrkwllms@kernel.org,
+	brendan.jackman@linux.dev,bigeasy@linutronix.de,surenb@google.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261128133954.87349-1-enze.li@linux.dev>
-References: <20261128133954.87349-1-enze.li@linux.dev>
-Subject: [merged mm-stable] mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch removed from -mm tree
-Message-Id: <20261216003951.2C2D51F01565@smtp.kernel.org>
+In-Reply-To: <20261211030041.2301648-2-surenb@google.com>
+References: <20261211030041.2301648-2-surenb@google.com>
+Subject: [merged mm-stable] alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails.patch removed from -mm tree
+Message-Id: <20261216003952.56FBA1F01565@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,92 +59,85 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
+     Subject: alloc_tag: preserve the error when reserving a module tag area fails
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio.patch
+     alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Enze Li <lienze@kylinos.cn>
-Subject: mm/hugetlb: use account_new_hugetlb_folio() in add_hugetlb_folio()
-Date: Sat, 28 Nov 2026 21:39:54 +0800
+From: Suren Baghdasaryan <surenb@google.com>
+Subject: alloc_tag: preserve the error when reserving a module tag area fails
+Date: Thu, 10 Dec 2026 19:00:39 -0800
 
-Every other place that accounts a new huge page already calls
-account_new_hugetlb_folio(), and add_hugetlb_folio() was the odd one out,
-still open-coding the same two increments.  Swap it over.
+Patch series "alloc_tag: fixes for module tag area handling and the
+show_mem() report", v3.
 
-No functional change intended.
+This series fixes three issues in memory allocation profiling which were
+reported by Sashiko.
 
-Link: https://patch.msgid.link/20261128133954.87349-1-enze.li@linux.dev
-Signed-off-by: Enze Li <lienze@kylinos.cn>
+Patches 1 and 2 fix the error handling while operating on the maple tree
+which tracks the areas reserved for module allocation tags.  Patch 3 fixes
+the locking used by the "Memory allocations" report in __show_mem(), which
+can be called from any context, including hardirq or NMI as well as on
+PREEMPT_RT.  It also moves top allocation reporting code from __show_mem()
+into separate alloc_tag_show_top_users() function.
+
+
+This patch (of 3):
+
+When storing the module area fails after the padding in front of it was
+stored, reserve_module_tags() removes the padding with mas_erase() and
+only then reads the error from the maple state. mas_erase() walks the
+tree and overrides the error stored in mas.node, therefore the correct
+error code gets cleared and later treated as area reservation success.
+This leaves the same memory area available for allocation to subsequent
+modules, causing silent memory corruption of allocation tags.
+
+Store the error before removing the padding.
+
+Link: https://lore.kernel.org/20261211030041.2301648-1-surenb@google.com
+Link: https://patch.msgid.link/20261211030041.2301648-2-surenb@google.com
+Link: https://lore.kernel.org/all/20261209020219.509452-1-surenb@google.com/ [1]
+Fixes: 0db6f8d7820a ("alloc_tag: load module tags into separate contiguous memory")
+Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Muchun Song <muchun.song@linux.dev>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
+Closes: https://sashiko.dev/#/bug/linux-64e7eab3-9791-43b6-a55e-fc05f931983c
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Reviewed-by: Hao Ge <hao.ge@linux.dev>
 Cc: David Hildenbrand <david@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Brendan Jackman <brendan.jackman@linux.dev>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: <clrkwllms@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>
+Cc: Yueyang Pan <pyyjason@gmail.com>
+Cc: Usama Arif <usamaarif642@gmail.com>
+Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   32 ++++++++++++++------------------
- 1 file changed, 14 insertions(+), 18 deletions(-)
+ mm/alloc_tag.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-use-account_new_hugetlb_folio-in-add_hugetlb_folio
-+++ a/mm/hugetlb.c
-@@ -1251,6 +1251,19 @@ bool __vma_private_lock(struct vm_area_s
- 		is_vma_resv_set(vma, HPAGE_RESV_OWNER);
- }
- 
-+static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio)
-+{
-+	const int nid = folio_nid(folio);
-+
-+	lockdep_assert_held(&hugetlb_lock);
-+	h->nr_huge_pages++;
-+	h->nr_huge_pages_node[nid]++;
-+	if (folio_test_hugetlb_temporary(folio)) {
-+		h->temporary_huge_pages++;
-+		h->temporary_huge_pages_node[nid]++;
-+	}
-+}
-+
- void hugetlb_dup_vma_private(struct vm_area_struct *vma)
- {
- 	VM_WARN_ON_ONCE_VMA(!vma_is_hugetlb(vma), vma);
-@@ -1532,8 +1545,7 @@ void add_hugetlb_folio(struct hstate *h,
- 				BIT(HPG_cma)), folio);
- 
- 	INIT_LIST_HEAD(&folio->lru);
--	h->nr_huge_pages++;
--	h->nr_huge_pages_node[nid]++;
-+	account_new_hugetlb_folio(h, folio);
- 
- 	if (adjust_surplus) {
- 		h->surplus_huge_pages++;
-@@ -1902,22 +1914,6 @@ void free_huge_folio(struct folio *folio
- 		kfree(spool);
- }
- 
--/*
-- * Must be called with the hugetlb lock held
-- */
--static void account_new_hugetlb_folio(struct hstate *h, struct folio *folio)
--{
--	const int nid = folio_nid(folio);
--
--	lockdep_assert_held(&hugetlb_lock);
--	h->nr_huge_pages++;
--	h->nr_huge_pages_node[nid]++;
--	if (folio_test_hugetlb_temporary(folio)) {
--		h->temporary_huge_pages++;
--		h->temporary_huge_pages_node[nid]++;
--	}
--}
--
- void init_new_hugetlb_folio(struct folio *folio)
- {
- 	__folio_set_hugetlb(folio);
+--- a/mm/alloc_tag.c~alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails
++++ a/mm/alloc_tag.c
+@@ -1010,9 +1010,10 @@ static void *reserve_module_tags(struct
+ 		mas.last = offset + size - 1;
+ 		mas_store(&mas, mod);
+ 		if (mas_is_err(&mas)) {
++			/* mas_erase() resets the error in the maple state */
++			ret = ERR_PTR(xa_err(mas.node));
+ 			mas.index = pad_start;
+ 			mas_erase(&mas);
+-			ret = ERR_PTR(xa_err(mas.node));
+ 		}
+ 	} else {
+ 		mas.last = offset + size - 1;
 _
 
-Patches currently in -mm which might be from lienze@kylinos.cn are
+Patches currently in -mm which might be from surenb@google.com are
 
 
