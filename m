@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381631;
-	b=IT+FOAdw8r3QE5dvaK5rVwe7A5iwEgYeH6BnVVS6cmvmHnPrWLW1e7t35F8pxsw93mOH
-	 s0TswxOdB7qHLRBI6NRPobzU+17m1vRiD1QnJzEGw/X6F81nxiNM7kIL+vS3+hG9yLW3t
-	 r1WT4Q2rhx+UzmgtkksLMpbmX8ATsywgVHVZzJCjtjxvnTzRW6F0Q2mS2xDFgfpNzR5/S
-	 wW+z7K4h/dV28ixJPIYNEFY+Y1AnvfKbPDZ/WdwmDRY+6PxuLBlZBwKQRFALYhGpE461X
-	 A7ERwANr7olshNxqoPKdrqjTRMoDyb9bzhTPKNEw98ac8Ugil/fyYHNNmajQTb1W79Q==
+	t=1797381634;
+	b=YB3Aoar3xkRHNkKZlvRdXKFj5zcKmUm+ragIWs43k5DlJbKms7RmsP55GYdR40W+lhFZ
+	 s6zrQ6ROAzOkA7RQzMimRQGJsXRd5F4OGZxAqZ4R+Nlgg2eAhavb61pkptzE1apyxiJjX
+	 GqQ6NSgGI34M2A0kAG188TzXlCeTTOEV2irXhzQi8/xIhWjuHamoFN+Q7H4eBGZB66Wfu
+	 F8xBmpdAbYvWlwj9yF1OrQ1CPynz7MlG41g9NQZGgzZjExHdn0lUzh21xrEvZSzD6LR5L
+	 EnfnSrjd+37mOlhmSVWhhzkLUSXKB9hc7Fvngr0Pl/usconts7Zx3y8vyj5vxeJZVSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381634;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=2skvHjOruuIFMRCV6YMjrNapxsdamKYWmu/R0g+LOvU=;
-	b=VckWq0Tm6MTCoD8pjDZnCVOPSe3/s1Z+FA25JpskgNMKTVp0kxts9Jo8clsQdJk8DFxM
-	 VnvaxhYGaFMVPYXw6D1Ntf4mGG8p5n6gDYji8INKJAdgE0dxaE2yqvr6PLX058ZR8Ndsk
-	 BcFqQgniT0Clk3dMChcAK3MebicNZzLfujh1yHVp48G0VUuP71MrfK7pbkLc55EB5meLX
-	 +u9pjzHlE4pMz8lFyDGFdzM4nIs6d0FwlVyjVAog6kcywkcXUknwTGUezjlw6uAlT5PCN
-	 2iz7GcjNga+u2RdZGsmG8b8Gbh6xjILqXmdyE/Y6EwZGb8cXiG0WltPXjfjyOR+jtHA==
+	bh=6y15az4ebikroR/e1C/kwx0vgJ8sW9H153RzTwX0c+g=;
+	b=QhEiFPeZmLiGWYeF9gOq2LZXwR1L6T7KKJHHVnaZS1wWSiKdQSLsMi2AQs/vqTTAS2ZN
+	 kl1cnjk6SQzOPOjljYun0xT/nIbSrTypERU7a0XMJ6bEqG1tNElvDbePWFsoeLtVoIdAG
+	 0jM8+NcL5xMxyuBYskTqVcKgilipJjyOFr0d4nUqPJvHR07Z4jMOmIRHNezxIrl4KbXWQ
+	 52G1NUFZb+phXuC/TMfeYO6w/7S63wfS/V3uhuykisJM3h9KjMoVh1D9QDHOKafbKnPaZ
+	 QIZLzTz+RubKmN2RgqP2xORxTglVo6VMah5QDxEqIT377isdh4A1a/8PORS/Xn89mlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="PWJJ+/zH";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EIlrQiuA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B83B606A321
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94823606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PWJJ+/zH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 324101F01562;
-	Wed, 16 Dec 2026 00:40:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EIlrQiuA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FE9E1F00936;
+	Wed, 16 Dec 2026 00:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381631;
-	bh=2skvHjOruuIFMRCV6YMjrNapxsdamKYWmu/R0g+LOvU=;
+	d=linux-foundation.org; s=korg; t=1797381634;
+	bh=6y15az4ebikroR/e1C/kwx0vgJ8sW9H153RzTwX0c+g=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=PWJJ+/zH5TzJcSSOc30gOWH/HViWpXFIFMRz42qyRJ5j61sqFMKQuD1ev3Ti3Z3rS
-	 ZCiNc4ieOx9VW+7GiOQUOo+P5OrSraUsu9GO/R+JgcYdvuyMd6O2ePFFubpEr+uGVt
-	 +jr81/Sw6k39sprV2RiRkdHN/SXEnA9+KF4GhMZA=
-Date: Tue, 15 Dec 2026 16:40:30 -0800
+	b=EIlrQiuAODljDB4+VKKgtK54dlBTPfBN8JxPFlIEWPTYhf2bh6n3FmhWd8WdD6b4b
+	 ALTpvIWij7mnK/TDI3iZqf9n0Q/5itjcMrJcJdD0p7TQi0mxZUI6WGBYp/2uEDtOw5
+	 D9oIMQJF8GNios0O8PQPtta/ZKlCLNdzLWJONLt8=
+Date: Tue, 15 Dec 2026 16:40:33 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuanchu@google.com,
 	youngjun.park@lge.com,yosry@kernel.org,ying.huang@linux.alibaba.com,
 	xu.xin@linux.dev,weixugc@google.com,vbabka@kernel.org,usama.arif@linux.dev,
@@ -55,10 +55,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuanchu@google.com,
 	axelrasmussen@google.com,apopple@nvidia.com,ljs@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-2-01225afefe67@kernel.org>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-2-01225afefe67@kernel.org>
-Subject: [merged mm-stable] maintainers-remove-inactive-memory-failure-reviewer.patch removed from -mm tree
-Message-Id: <20261216004031.324101F01562@smtp.kernel.org>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-3-01225afefe67@kernel.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-3-01225afefe67@kernel.org>
+Subject: [merged mm-stable] maintainers-remove-inactive-gup-reviewers.patch removed from -mm tree
+Message-Id: <20261216004034.4FE9E1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -70,26 +70,27 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: MAINTAINERS: remove inactive memory failure reviewer
+     Subject: MAINTAINERS: remove inactive GUP reviewers
 has been removed from the -mm tree.  Its filename was
-     maintainers-remove-inactive-memory-failure-reviewer.patch
+     maintainers-remove-inactive-gup-reviewers.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: MAINTAINERS: remove inactive memory failure reviewer
-Date: Mon, 14 Dec 2026 10:13:10 +0000
+Subject: MAINTAINERS: remove inactive GUP reviewers
+Date: Mon, 14 Dec 2026 10:13:11 +0000
 
-Over the past 12 months 146 series touched the memory failure entry,
-drawing 643 replies.
+Over the past 12 months 133 series touched the GUP entry, drawing 584
+replies.
 
-Naoya Horiguchi - no replies, last tag August 2023.
+Peter Xu - no replies.
+Jason Gunthorpe - 2 replies.
 
-Remove them as a reviewer.
+Remove both as reviewers.
 
-Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-2-01225afefe67@kernel.org
+Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-3-01225afefe67@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Miaohe Lin <linmiaohe@huawei.com>
@@ -147,19 +148,21 @@ Cc: Jann Horn <jannh@google.com>
 Cc: Rik van Riel <riel@surriel.com>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
 
- MAINTAINERS |    1 -
- 1 file changed, 1 deletion(-)
+ MAINTAINERS |    2 --
+ 1 file changed, 2 deletions(-)
 
---- a/MAINTAINERS~maintainers-remove-inactive-memory-failure-reviewer
+--- a/MAINTAINERS~maintainers-remove-inactive-gup-reviewers
 +++ a/MAINTAINERS
-@@ -12386,7 +12386,6 @@ F:	drivers/media/platform/st/sti/hva
+@@ -17564,9 +17564,7 @@ F:	mm/execmem.c
  
- HWPOISON MEMORY FAILURE HANDLING
- M:	Miaohe Lin <linmiaohe@huawei.com>
--R:	Naoya Horiguchi <nao.horiguchi@gmail.com>
+ MEMORY MANAGEMENT - GUP (GET USER PAGES)
+ M:	David Hildenbrand <david@kernel.org>
+-R:	Jason Gunthorpe <jgg@nvidia.com>
+ R:	John Hubbard <jhubbard@nvidia.com>
+-R:	Peter Xu <peterx@redhat.com>
  L:	linux-mm@kvack.org
  S:	Maintained
- F:	Documentation/ABI/testing/sysfs-memory-page-offline
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
