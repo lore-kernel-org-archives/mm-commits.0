@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381411;
-	b=Af+ZVK9bm7vUlgAXjwuqQV7Ay627GNTYFdQhRX4faaB/4QWNEu6muWcBggqDtQk+rLwF
-	 R5hp2nB3apqowRoSEBUg9aszmdDIXmXHazDcb+jd9tfIDazsJbpSVHqZqNSIdA/1/pqRp
-	 iDeX+kNlYCleyzMaEW0UkxbrV9cZnr3YROxvB3bbWgqIh5eJ/kwYLVJeN7npFj4GGdsey
-	 +C7FAB5mzFWjYC05HKETDBwXYuQSZEjogQPdpE/H9JAWP9eNZa1Q8mfW6Ks+NH2kuiuB6
-	 DLHXulAQdmPHtSWxWWYBYsrK+jPXDo8Dh+8IZdPwQylXV0K7UeUKwc7dDZ+2aVkQQzQ==
+	t=1797381412;
+	b=SL+KBHB49KpOcBSalMq/33sdJiPbmdPCLBWjvZA+jHKEr9DGMjl24B0S11dX2xHTknkG
+	 7oBVpM1tMkYvzzGC7B70kTvrP0f418YIfC4GeAhT1Eas5WS2hW0HDDlKtFRH1imM5LqAh
+	 4rLCcbhvUxscQgChEnM14xPaIBAnNKKtfzQZ2JLINDgH+JU0c393HEJWRIZ69ug7z7zhW
+	 FFatV/FyYupxoieMzMnzTk+Oel0F6fOYUNcJmOKzDYZrono7NbxcvNyslKBjC8IQ5aUNE
+	 90vkjDHeIniG4Z6RYe1Qkobqk19GcpDYXzlbFKGrXIu3aFaL2ZTH4Nz3FH/fFF5m9GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381412;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Bdaf93CPjCJHAZ4S3d6mMPjf2DtG36SCmp0wzKlWedY=;
-	b=ykwVMBBPznoK3ymb7x8tW3wtptlYZ2ahb2aRnMgKuH8uQWDLOB6ODy7L6qntXRvB9lf0
-	 M6004a19lBwxdGtEIg4GnsiAMrI6G8LTVn9Ro5fAc3WQf8XWL7V0Ivbj/FsrL1famn0Ub
-	 mrS78w097WCQB0C+6NasvsSJbe8iukPIGUby3u0NCzU+N0f6DghTNuIjpKa0sIQ0W1FU5
-	 mcf/6BIDNYXIAzMaiqn6gVb3Zx2bxeEEhKMKSwXNyXAUl1ho5sXbKqOp/f8YxkKwsqhol
-	 VPSHF/044DnylCNtMxaRjqowa+O5v9s4tmcfHvPxGaX8CaxhsC/g276MkAxqLhI8zeQ==
+	bh=0dIWYxriPy60dUlej21GC7xjSQgZHNfBvuy0e099pBM=;
+	b=HUc8KaSCqLRXKgDixFs74QBywIOnPnPaAbeP9YlOpmpWhhMzE6/lUpymJOo69phWvoeb
+	 GJuTpEWLbg0oN0UsGfBBXPFu2QEbSlMvUiGO6SlO95OX4knwmIGGA7aeH5Mv1yWGrdS02
+	 DvmFNTmesFHHCklv/2JYG0rVQXmjpDLw2GWshljhbfP68mOZzofDj/W94gjXd1bO+Wmcp
+	 TEVa3q0JlCg3lTtk/gu1qurfQiuTTiuC5gp2zEH5be/mmUrTmtGgDsGOd8ttEv2QEEsbj
+	 0NyTN1xOBicmm5ErSnAdiJvaIvrBZF7j/vsNnmoPIuCXeKljoRiRu1Ov+fYwM/4e/Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CLYG9Tbd;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hNCrhWTG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CA5D606A336
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:36:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9594C606A31F
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CLYG9Tbd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A963A1F0156D;
-	Wed, 16 Dec 2026 00:36:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hNCrhWTG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59E4B1F01566;
+	Wed, 16 Dec 2026 00:36:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381410;
-	bh=Bdaf93CPjCJHAZ4S3d6mMPjf2DtG36SCmp0wzKlWedY=;
+	d=linux-foundation.org; s=korg; t=1797381412;
+	bh=0dIWYxriPy60dUlej21GC7xjSQgZHNfBvuy0e099pBM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=CLYG9TbdSX1MBG/yEV+ULi0gZywHpfFu4qWUTEZO97Tqyr2FCqeaPUOVygEGHWPgQ
-	 W6P6saHmCvRwehOASApeDWjHBy1kmm6MHY4uJl2MxteOXep8DtfAqzVuVHL+8Q0mpK
-	 RBjQatbzInNrf0ZQVaeyE2jXNbexCqfzyOWIH1w4=
-Date: Tue, 15 Dec 2026 16:36:50 -0800
+	b=hNCrhWTGRfCZzUjfC3aigkZ4mD1c5eS897VCCf4/ad963t7hXRuKO7rAyVKVM/NWd
+	 qkFJkBAf+Bn1U2wEmHTQymV2I9awC2Q6DFHEn8/WV1vt0KW2fjNToRRBP/U9VmVWEh
+	 QLfiVZ7vsmWYBDANauV4P+tW57ctCGa7nMGE9bO8=
+Date: Tue, 15 Dec 2026 16:36:51 -0800
 To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
 	yuanchu@google.com,ying.huang@linux.alibaba.com,xu.xin@linux.dev,
 	wufan@kernel.org,willy@infradead.org,weixugc@google.com,
@@ -62,10 +62,10 @@ To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
 	alexander.shishkin@linux.intel.com,adrian.hunter@intel.com,acme@kernel.org,
 	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-3-bf3fade93064@kernel.org>
-References: <20261124-late-2026-vma-flags-v2-3-bf3fade93064@kernel.org>
-Subject: [merged mm-stable] mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch removed from -mm tree
-Message-Id: <20261216003650.A963A1F0156D@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-vma-flags-v2-4-bf3fade93064@kernel.org>
+References: <20261124-late-2026-vma-flags-v2-4-bf3fade93064@kernel.org>
+Subject: [merged mm-stable] fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch removed from -mm tree
+Message-Id: <20261216003652.59E4B1F01566@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -77,31 +77,41 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: convert miscellaneous VMA flag tests to use vma_flags_t
+     Subject: fs/proc/task_mmu: convert VMA flag tests to use vma_flags_t
 has been removed from the -mm tree.  Its filename was
-     mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t.patch
+     fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: mm: convert miscellaneous VMA flag tests to use vma_flags_t
-Date: Tue, 24 Nov 2026 17:07:55 +0000
+Subject: fs/proc/task_mmu: convert VMA flag tests to use vma_flags_t
+Date: Tue, 24 Nov 2026 17:07:56 +0000
 
-Replace use of the legacy vm_flags_t flags with vma_flags_t values in the
-remaining straightforward VMA flag tests scattered throughout core mm, HMM
-(and its test module), DAMON and the OOM reaper.
+Replace use of the legacy vm_flags_t flags with vma_flags_t values where
+VMA flags are tested directly in /proc/$pid/[s]maps, pagemap, clear_refs
+and PROCMAP_QUERY.
+
+In replacing vm_flags_clear() (which takes the VMA write lock) with
+vma_clear_flags() (which does not) in clear_refs_write(), we explicitly
+write lock the VMA.  The mmap write lock is already held at this point.
+
+Note that vm_flags_clear() asserts that the page tables support soft-dirty
+when clearing VM_SOFTDIRTY, whereas vma_clear_flags() does not.  No other
+VMA flag is checked this way, so this assert is intentionally dropped.
+
+The show_vma_header_prefix() and show_smap_vma_flags() output functions
+and the thp_vma_allowable_orders() call continue to use legacy flags for
+the time being.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-3-bf3fade93064@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-4-bf3fade93064@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: SJ Park <sj@kernel.org> # DAMON
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
 Cc: John Hubbard <jhubbard@nvidia.com>
 Cc: Peter Xu <peterx@redhat.com>
@@ -116,6 +126,7 @@ Cc: Zi Yan <ziy@nvidia.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
 Cc: Byungchul Park <byungchul@sk.com>
+Cc: Gregory Price <gourry@gourry.net>
 Cc: Ying Huang <ying.huang@linux.alibaba.com>
 Cc: Alistair Popple <apopple@nvidia.com>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
@@ -145,6 +156,7 @@ Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Michal Hocko <mhocko@suse.com>
 Cc: Leon Romanovsky <leon@kernel.org>
+Cc: SJ Park <sj@kernel.org>
 Cc: Rakie Kim <rakie.kim@sk.com>
 Cc: David Rientjes <rientjes@google.com>
 Cc: Al Viro <viro@zeniv.linux.org.uk>
@@ -174,200 +186,146 @@ Cc: Fan Wu <wufan@kernel.org>
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
 Cc: Ondrej Mosnáček <omosnacek@gmail.com>
 
- include/linux/mm_inline.h |    2 +-
- lib/test_hmm.c            |    4 ++--
- mm/damon/vaddr.c          |    2 +-
- mm/hmm.c                  |    6 +++---
- mm/internal.h             |    2 +-
- mm/mempolicy.c            |    4 ++--
- mm/mmap_lock.c            |    4 ++--
- mm/msync.c                |    4 ++--
- mm/oom_kill.c             |    4 ++--
- mm/pagewalk.c             |    2 +-
- mm/vma.h                  |    4 ++--
- 11 files changed, 19 insertions(+), 19 deletions(-)
+ fs/proc/task_mmu.c |   43 ++++++++++++++++++++++---------------------
+ 1 file changed, 22 insertions(+), 21 deletions(-)
 
---- a/include/linux/mm_inline.h~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/include/linux/mm_inline.h
-@@ -677,7 +677,7 @@ static inline pte_marker copy_pte_marker
+--- a/fs/proc/task_mmu.c~fs-proc-task_mmu-convert-vma-flag-tests-to-use-vma_flags_t
++++ a/fs/proc/task_mmu.c
+@@ -570,18 +570,18 @@ next_vma:
  
- static inline bool vma_has_recency(const struct vm_area_struct *vma)
+ 	/* VMA permissions should satisfy query flags */
+ 	if (flags & PROCMAP_QUERY_VMA_FLAGS) {
+-		u32 perm = 0;
++		vma_flags_t perm = EMPTY_VMA_FLAGS;
+ 
+ 		if (flags & PROCMAP_QUERY_VMA_READABLE)
+-			perm |= VM_READ;
++			vma_flags_set(&perm, VMA_READ_BIT);
+ 		if (flags & PROCMAP_QUERY_VMA_WRITABLE)
+-			perm |= VM_WRITE;
++			vma_flags_set(&perm, VMA_WRITE_BIT);
+ 		if (flags & PROCMAP_QUERY_VMA_EXECUTABLE)
+-			perm |= VM_EXEC;
++			vma_flags_set(&perm, VMA_EXEC_BIT);
+ 		if (flags & PROCMAP_QUERY_VMA_SHARED)
+-			perm |= VM_MAYSHARE;
++			vma_flags_set(&perm, VMA_MAYSHARE_BIT);
+ 
+-		if ((vma->vm_flags & perm) != perm)
++		if (!vma_test_all_mask(vma, perm))
+ 			goto skip_vma;
+ 	}
+ 
+@@ -648,13 +648,13 @@ static int do_procmap_query(struct mm_st
+ 	karg.vma_end = vma->vm_end;
+ 
+ 	karg.vma_flags = 0;
+-	if (vma->vm_flags & VM_READ)
++	if (vma_test(vma, VMA_READ_BIT))
+ 		karg.vma_flags |= PROCMAP_QUERY_VMA_READABLE;
+-	if (vma->vm_flags & VM_WRITE)
++	if (vma_test(vma, VMA_WRITE_BIT))
+ 		karg.vma_flags |= PROCMAP_QUERY_VMA_WRITABLE;
+-	if (vma->vm_flags & VM_EXEC)
++	if (vma_test(vma, VMA_EXEC_BIT))
+ 		karg.vma_flags |= PROCMAP_QUERY_VMA_EXECUTABLE;
+-	if (vma->vm_flags & VM_MAYSHARE)
++	if (vma_test(vma, VMA_MAYSHARE_BIT))
+ 		karg.vma_flags |= PROCMAP_QUERY_VMA_SHARED;
+ 
+ 	karg.vma_page_size = vma_kernel_pagesize(vma);
+@@ -971,7 +971,7 @@ static void smaps_pte_entry(pte_t *pte,
  {
--	if (vma->vm_flags & (VM_SEQ_READ | VM_RAND_READ))
-+	if (vma_test_any(vma, VMA_SEQ_READ_BIT, VMA_RAND_READ_BIT))
- 		return false;
- 
- 	if (vma->vm_file && (vma->vm_file->f_mode & FMODE_NOREUSE))
---- a/lib/test_hmm.c~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/lib/test_hmm.c
-@@ -1257,7 +1257,7 @@ static int dmirror_migrate_to_system(str
- 	mmap_read_lock(mm);
- 	for (addr = start; addr < end; addr = next) {
- 		vma = vma_lookup(mm, addr);
--		if (!vma || !(vma->vm_flags & VM_READ)) {
-+		if (!vma || !vma_test(vma, VMA_READ_BIT)) {
- 			ret = -EINVAL;
- 			goto out;
- 		}
-@@ -1329,7 +1329,7 @@ static int dmirror_migrate_to_device(str
- 	mmap_read_lock(mm);
- 	for (addr = start; addr < end; addr = next) {
- 		vma = vma_lookup(mm, addr);
--		if (!vma || !(vma->vm_flags & VM_READ)) {
-+		if (!vma || !vma_test(vma, VMA_READ_BIT)) {
- 			ret = -EINVAL;
- 			goto out;
- 		}
---- a/mm/damon/vaddr.c~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/mm/damon/vaddr.c
-@@ -240,7 +240,7 @@ static void damon_va_walk_page_range(str
- 		goto lock_mmap;
- 	}
- 
--	if (!(vma->vm_flags & VM_PFNMAP)) {
-+	if (!vma_test(vma, VMA_PFNMAP_BIT)) {
- 		ops->walk_lock = PGWALK_VMA_RDLOCK_VERIFY;
- 		walk_page_range_vma(vma, start, end, ops, private);
- 	}
---- a/mm/hmm.c~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/mm/hmm.c
-@@ -596,9 +596,9 @@ static int hmm_vma_walk_test(unsigned lo
- 	struct hmm_range *range = hmm_vma_walk->range;
+ 	struct mem_size_stats *mss = walk->private;
+ 	struct vm_area_struct *vma = walk->vma;
+-	bool locked = !!(vma->vm_flags & VM_LOCKED);
++	bool locked = vma_test(vma, VMA_LOCKED_BIT);
+ 	struct page *page = NULL;
+ 	bool present = false, young = false, dirty = false;
+ 	pte_t ptent = ptep_get(pte);
+@@ -1018,7 +1018,7 @@ static void smaps_pmd_entry(pmd_t *pmd,
+ {
+ 	struct mem_size_stats *mss = walk->private;
+ 	struct vm_area_struct *vma = walk->vma;
+-	bool locked = !!(vma->vm_flags & VM_LOCKED);
++	bool locked = vma_test(vma, VMA_LOCKED_BIT);
+ 	struct page *page = NULL;
+ 	bool present = false, young = false, dirty = false;
+ 	struct folio *folio;
+@@ -1737,7 +1737,7 @@ static int clear_refs_test_walk(unsigned
+ 	struct clear_refs_private *cp = walk->private;
  	struct vm_area_struct *vma = walk->vma;
  
--	if (!(vma->vm_flags & (VM_IO | VM_PFNMAP)) &&
-+	if (!vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT) &&
- 	    !vma_test_single_mask(vma, VMA_SHADOW_STACK) &&
--	    vma->vm_flags & VM_READ)
-+	    vma_test(vma, VMA_READ_BIT))
- 		return 0;
+-	if (vma->vm_flags & VM_PFNMAP)
++	if (vma_test(vma, VMA_PFNMAP_BIT))
+ 		return 1;
  
  	/*
-@@ -663,7 +663,7 @@ static int hmm_do_fault(struct mm_struct
- 		return -EFAULT;
+@@ -1807,9 +1807,10 @@ static ssize_t clear_refs_write(struct f
  
- 	if (required_fault & HMM_NEED_WRITE_FAULT) {
--		if (!(vma->vm_flags & VM_WRITE))
-+		if (!vma_test(vma, VMA_WRITE_BIT))
- 			return -EPERM;
- 		fault_flags |= FAULT_FLAG_WRITE;
- 	}
---- a/mm/internal.h~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/mm/internal.h
-@@ -1262,7 +1262,7 @@ ssize_t splice_folio_into_pipe(struct pi
+ 		if (type == CLEAR_REFS_SOFT_DIRTY) {
+ 			for_each_vma(vmi, vma) {
+-				if (!(vma->vm_flags & VM_SOFTDIRTY))
++				if (!vma_test(vma, VMA_SOFTDIRTY_BIT))
+ 					continue;
+-				vm_flags_clear(vma, VM_SOFTDIRTY);
++				vma_start_write(vma);
++				vma_clear_flags(vma, VMA_SOFTDIRTY_BIT);
+ 				vma_set_page_prot(vma);
+ 			}
  
- static inline bool vma_is_single_threaded_private(struct vm_area_struct *vma)
- {
--	if (vma->vm_flags & VM_SHARED)
-+	if (vma_test(vma, VMA_SHARED_BIT))
- 		return false;
+@@ -1913,7 +1914,7 @@ static int pagemap_pte_hole(unsigned lon
+ 			break;
  
- 	return atomic_read(&vma->vm_mm->mm_users) == 1;
---- a/mm/mempolicy.c~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/mm/mempolicy.c
-@@ -2015,7 +2015,7 @@ SYSCALL_DEFINE5(get_mempolicy, int __use
- 
- bool vma_migratable(struct vm_area_struct *vma)
- {
--	if (vma->vm_flags & (VM_IO | VM_PFNMAP))
-+	if (vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT))
- 		return false;
- 
- 	/*
-@@ -2567,7 +2567,7 @@ struct folio *vma_alloc_folio_noprof(gfp
- 	pgoff_t ilx;
- 	struct folio *folio;
- 
--	if (vma->vm_flags & VM_DROPPABLE)
-+	if (vma_test_single_mask(vma, VMA_DROPPABLE))
- 		gfp |= __GFP_NOWARN;
- 
- 	pol = get_vma_policy(vma, addr, order, &ilx);
---- a/mm/mmap_lock.c~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/mm/mmap_lock.c
-@@ -651,7 +651,7 @@ struct vm_area_struct *lock_mm_and_find_
- 	 * Well, dang. We might still be successful, but only
- 	 * if we can extend a vma to do so.
- 	 */
--	if (!vma || !(vma->vm_flags & VM_GROWSDOWN)) {
-+	if (!vma || !vma_test(vma, VMA_GROWSDOWN_BIT)) {
- 		mmap_read_unlock(mm);
- 		return NULL;
- 	}
-@@ -674,7 +674,7 @@ struct vm_area_struct *lock_mm_and_find_
- 			goto fail;
- 		if (vma->vm_start <= addr)
- 			goto success;
--		if (!(vma->vm_flags & VM_GROWSDOWN))
-+		if (!vma_test(vma, VMA_GROWSDOWN_BIT))
- 			goto fail;
+ 		/* Addresses in the VMA. */
+-		if (vma->vm_flags & VM_SOFTDIRTY)
++		if (vma_test(vma, VMA_SOFTDIRTY_BIT))
+ 			pme = make_pme(0, PM_SOFT_DIRTY);
+ 		for (; addr < min(end, vma->vm_end); addr += PAGE_SIZE) {
+ 			err = add_to_pagemap(&pme, pm);
+@@ -1985,7 +1986,7 @@ static pagemap_entry_t pte_to_pagemap_en
  	}
  
---- a/mm/msync.c~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/mm/msync.c
-@@ -79,7 +79,7 @@ SYSCALL_DEFINE3(msync, unsigned long, st
- 		}
- 		/* Here vma->vm_start <= start < vma->vm_end. */
- 		if ((flags & MS_INVALIDATE) &&
--				(vma->vm_flags & VM_LOCKED)) {
-+				vma_test(vma, VMA_LOCKED_BIT)) {
- 			error = -EBUSY;
- 			goto out_unlock;
- 		}
-@@ -88,7 +88,7 @@ SYSCALL_DEFINE3(msync, unsigned long, st
- 		fend = fstart + (min(end, vma->vm_end) - start) - 1;
- 		start = vma->vm_end;
- 		if ((flags & MS_SYNC) && file &&
--				(vma->vm_flags & VM_SHARED)) {
-+				vma_test(vma, VMA_SHARED_BIT)) {
- 			get_file(file);
- 			mmap_read_unlock(mm);
- 			error = vfs_fsync_range(file, fstart, fend, 1);
---- a/mm/oom_kill.c~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/mm/oom_kill.c
-@@ -524,7 +524,7 @@ static bool __oom_reap_task_mm(struct mm
- 	 * of the address space.
- 	 */
- 	mas_for_each_rev(&mas, vma, 0) {
--		if (vma->vm_flags & (VM_HUGETLB|VM_PFNMAP))
-+		if (vma_test_any(vma, VMA_HUGETLB_BIT, VMA_PFNMAP_BIT))
- 			continue;
+ out:
+-	if (vma->vm_flags & VM_SOFTDIRTY)
++	if (vma_test(vma, VMA_SOFTDIRTY_BIT))
+ 		flags |= PM_SOFT_DIRTY;
  
- 		/*
-@@ -537,7 +537,7 @@ static bool __oom_reap_task_mm(struct mm
- 		 * we do not want to block exit_mmap by keeping mm ref
- 		 * count elevated without a good reason.
+ 	return make_pme(frame, flags);
+@@ -2003,7 +2004,7 @@ static int pagemap_pmd_range_thp(pmd_t *
+ 	struct folio *folio = NULL;
+ 	int err = 0;
+ 
+-	if (vma->vm_flags & VM_SOFTDIRTY)
++	if (vma_test(vma, VMA_SOFTDIRTY_BIT))
+ 		flags |= PM_SOFT_DIRTY;
+ 
+ 	if (pmd_none(pmd))
+@@ -2125,7 +2126,7 @@ static int pagemap_hugetlb_range(pte_t *
+ 	int err = 0;
+ 	pte_t pte;
+ 
+-	if (vma->vm_flags & VM_SOFTDIRTY)
++	if (vma_test(vma, VMA_SOFTDIRTY_BIT))
+ 		flags |= PM_SOFT_DIRTY;
+ 
+ 	ptl = huge_pte_lock(hstate_vma(vma), walk->mm, ptep);
+@@ -2668,13 +2669,13 @@ static int pagemap_scan_test_walk(unsign
  		 */
--		if (vma_is_anonymous(vma) || !(vma->vm_flags & VM_SHARED)) {
-+		if (vma_is_anonymous(vma) || !vma_test(vma, VMA_SHARED_BIT)) {
- 			if (zap_vma_for_reaping(vma))
- 				ret = false;
- 		}
---- a/mm/pagewalk.c~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/mm/pagewalk.c
-@@ -393,7 +393,7 @@ static int walk_page_test(unsigned long
- 	 * define their ->pte_hole() callbacks, so let's delegate them to handle
- 	 * vma(VM_PFNMAP).
- 	 */
--	if (vma->vm_flags & VM_PFNMAP) {
-+	if (vma_test(vma, VMA_PFNMAP_BIT)) {
- 		int err = 1;
- 		if (ops->pte_hole)
- 			err = ops->pte_hole(start, end, -1, walk);
---- a/mm/vma.h~mm-convert-miscellaneous-vma-flag-tests-to-use-vma_flags_t
-+++ a/mm/vma.h
-@@ -596,9 +596,9 @@ static inline bool vma_wants_manual_pte_
- 	 * private mappings, that's always the case when we have write
- 	 * permissions as we properly have to handle COW.
- 	 */
--	if (vma->vm_flags & VM_SHARED)
-+	if (vma_test(vma, VMA_SHARED_BIT))
- 		return vma_wants_writenotify(vma, vma->vm_page_prot);
--	return !!(vma->vm_flags & VM_WRITE);
-+	return vma_test(vma, VMA_WRITE_BIT);
- }
+ 	}
  
- #ifdef CONFIG_MMU
+-	if (vma->vm_flags & VM_PFNMAP)
++	if (vma_test(vma, VMA_PFNMAP_BIT))
+ 		return 1;
+ 
+ 	if (wp_allowed)
+ 		vma_category |= PAGE_IS_WPALLOWED;
+ 
+-	if (vma->vm_flags & VM_SOFTDIRTY)
++	if (vma_test(vma, VMA_SOFTDIRTY_BIT))
+ 		vma_category |= PAGE_IS_SOFT_DIRTY;
+ 
+ 	if (!pagemap_scan_is_interesting_vma(vma_category, p))
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
