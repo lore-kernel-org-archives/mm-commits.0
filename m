@@ -1,54 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381315;
-	b=C+Tj3wy2H59sfNX/4M/umEm3/NU3wvLUO7RfbmoIweM4uFwsc6Atv8Rpl57XLhIHCobC
-	 93eIjdMlRpwkGBNkrkPn/pp6K7layG1QIHqmHZZ8A7C061Nf394LIx5rJi2+b51ZNydiC
-	 EJZhxdLNj7WTwkqU0LwcJFlBJsbrrHy/BFcTwhjJmAEGr7CTvf+laAqQiODGiO4Y00B46
-	 r9z1RVkMI/a6TD8E9kYw/SjGDqYfFzRydHT3ZwbDvG/8rOKDFcFpnvTgrdWFx3bm4gQxj
-	 EBHWeYlKkxUaWXiCxeq2fbfgkY3t/Rq2WFB/8ssJ+ZPA4quCi/yKvtiyDrNnMavsCcg==
+	t=1797381317;
+	b=m5Pgo/yak/7EXaE9gEnkC+MEKNzgtHVyUCghVTgZjY3EhTcLQk7x3O9luCE7IOZ8gDz7
+	 Ao4TaS0djBCAUQOy3E5x6vxfkyVF7yDywURVzziJFxPf+dA+U7u/zNsfv9sIxG4I9sgJP
+	 HvZwoNfJjgEQNWM08OoHXVC82YsHovnx9U4Xo7L26/a+NCyWDg50p6A7OXR819WJcdmQY
+	 dgenghi8h++sS7fQRyI8wf0L91OSWiH7mDBjVEXOhaelhCMEjR3y3MKNhw6L/FYnf0auu
+	 CLYUNLnu5BmZ8jffWtWquYW4Qhx4ATLOu5xHXthUox6lh0j4ZdPJrGRg3MgTfzoJA0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381317;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=9vkVStAkOT6kJ7ayOr/xCuzIymggLUQI81VmqB/m0GY=;
-	b=MAHI+eEUKYnQ0or9OXEbvVvQRo3dKCxsS5EAbdDdeyPFc7/LIEw13/e9X04kPjzP6PX+
-	 Uh6pSQSXpyWZcyxqLeAOrSLE69qd8XBm6CN2VrnTS0AG21Ti7v1QJPrZ1AQiSuIokhz4w
-	 S/AjuiYA72fqLejI++/J+/D3Eu5GS2/5b+WQ2YfiJQR1qmNaQuyKa/FDmLkX9OHBopO2i
-	 nt9INXT1eemLt2u+tJn64hH5Ld6UUg/ufvcLbEW64zaFJ+Xjlc5ubvgavObb/eQI2Olqj
-	 R1xD3etMA9tOLFQSM2pEy1vesHFcsXmdtyfIs1Px3gQRzjCcNkRJnI7+F0B7g0+ZDow==
+	bh=6ItP56NfNjrXb4EAR9o7NbZGgsqMHJ5u75hRvNfny1s=;
+	b=BTA7QL0Wi/dOAx/L3HZR0FMl4rQXvt5Q3RBMke657320Kq6lMBGAM45y4Ne7it1+bTK7
+	 L5ZigdKaiJOxfllWAQNWT7HQFyEmpHVNmRvoN5wHxUzWd41mVM/fu8iO6ZjkSb3AOf1gO
+	 AuiKh8K4D8qgebF3DVmaVdCFSS0KfTqXku3kptZZoqjrLLHYevBox7gaImzdwfy2AI5sG
+	 PEAX1K7Kt9DZn4ZTYvgpIq9Lc2qk0LC+O3aqB98GDvwOf+GDjtZ/38fiMJ1sXEkS+U/px
+	 4zMDZ/rfKzuCjNA0wFk6uwhAE+oM3F9MOZqFShG1bD1V6H9DcABBXuMLfBS/RJ8Ei6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=k8xjwG8a;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=l9wFDEOb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2C6606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E48F6606A321;
+	Wed, 16 Dec 2026 00:35:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=k8xjwG8a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BDF1F00936;
-	Wed, 16 Dec 2026 00:35:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=l9wFDEOb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF1541F00936;
+	Wed, 16 Dec 2026 00:35:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381315;
-	bh=9vkVStAkOT6kJ7ayOr/xCuzIymggLUQI81VmqB/m0GY=;
+	d=linux-foundation.org; s=korg; t=1797381316;
+	bh=6ItP56NfNjrXb4EAR9o7NbZGgsqMHJ5u75hRvNfny1s=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=k8xjwG8aIJk9sDTl9twL3Avxwl85BEPFypRYTQlY4nACYUs1RPkWheL7nKmgaB44j
-	 ZrjAi27VokR9J1HCEjALnnw8WdrPJjH1MMrw3947xy5fpONwOiQsdI1pwESRaIq0Th
-	 40ZpTc8qDL1psOBDx+CWeCl/lK7y2JmKG84Nxdgk=
-Date: Tue, 15 Dec 2026 16:35:15 -0800
-To: mm-commits@vger.kernel.org,vbabka@kernel.org,surenb@google.com,
-	shakeel.butt@linux.dev,rppt@kernel.org,pjw@kernel.org,pfalcato@suse.de,
-	peterx@redhat.com,palmer@dabbelt.com,ndesaulniers@google.com,
-	nathan@kernel.org,morbo@google.com,mhocko@suse.com,liam@infradead.org,
-	justinstitt@google.com,jannh@google.com,david@kernel.org,
-	aou@eecs.berkeley.edu,andrii.nakryiko@gmail.com,alex@ghiti.fr,ljs@kernel.org,
-	akpm@linux-foundation.org
+	b=l9wFDEObiuVu4xbbZAmjoOcyYC8QrlpnpmLdvdudnhDvXS7ZlBXOteU/UTkMDaRRU
+	 SBIuHCO8ntE3pwGiyRyNszJldp4iNLaQ/WAblt0JTl9Xyqg5w8Gt53t9Z2UDca5xzy
+	 Pj6QBb5CgU5ebQFLI0uXnFw8e2l32Esr+Y8WyQUo=
+Date: Tue, 15 Dec 2026 16:35:16 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,ravis.opensrc@gmail.com,
+	jm5905938@gmail.com,sj@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261207-fix-gcc-vma-flags-folding-v1-2-fe21254695c2@kernel.org>
-References: <20261207-fix-gcc-vma-flags-folding-v1-2-fe21254695c2@kernel.org>
-Subject: [merged mm-stable] mm-vma-ensure-constant-folding-of-vma-flag-operations.patch removed from -mm tree
-Message-Id: <20261216003515.65BDF1F00936@smtp.kernel.org>
+In-Reply-To: <20261209142639.87202-2-sj@kernel.org>
+References: <20261209142639.87202-2-sj@kernel.org>
+Subject: [merged mm-stable] mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp.patch removed from -mm tree
+Message-Id: <20261216003516.AF1541F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -60,821 +55,109 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vma: ensure constant-folding of VMA flag operations
+     Subject: mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
 has been removed from the -mm tree.  Its filename was
-     mm-vma-ensure-constant-folding-of-vma-flag-operations.patch
+     mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: mm/vma: ensure constant-folding of VMA flag operations
-Date: Mon, 07 Dec 2026 20:13:34 +0000
+From: SJ Park <sj@kernel.org>
+Subject: mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
+Date: Wed, 09 Dec 2026 06:26:37 -0800
 
-The intent of the new vma_flags_t API is to try to perform constant-folding
-where vm_flags_t also would have done so.
+Patch series "mm/damon: fix infinite folio walk loops from PHYS_PFN() info
+loss".
 
-That is, if the aggregate result of VMA flags API operations ultimately
-result in a compile-time available constant value, the compiler should
-generate code against that constant with no runtime impact.
+The DAMON physical address space operation set and the core layer could
+have infinite loops under certain theoretical setups.  It requires the
+system to have different types for physical addresses and pfns.  For
+example, Physical Address Extension enabled 32-bit systems.  Users should
+also use DAMON with regions that have very high addresses that cannot be
+covered by pfns.
 
-However it turns out that GCC has issues with doing this in many cases,
-and clang in some.
+The issue should be only rare as sane users ain't set such DAMON
+regions.  But the consequences, infinite loops, are bad.  Fix the
+problem by limiting DAMON code to use only pfns-covered addresses.
 
-So introduce a helper to perform unroll-hinted iteration of VMA flag system
-words, for_each_vma_flag_word(), and utilise this in every helper that
-compilation tests have demonstrated issues with.
+Fix the issue in the core layer and the physical address space operation
+set, via patches 1 and 2, respectively.
 
-Additionally, ensure inlining on helpers which are sensitive to this with
-__always_inline.
 
-Extensive testing was done, ensuring both correctness and constant-folding
-behaviour:
+This patch (of 2):
 
-            | Folds, 1 word | Folds, 2 words | Full build  |      | Boot +
-            | -O2  -Os  DBG | -O2  -Os  DBG  | def  allmod | Size | tests
-============+===============+================+=============+======+========
-x86-64      |  Y    Y    Y  |  Y    Y    Y   |  Y     Y    |  Y   |    Y
-arm64       |  Y    Y    Y  |  Y    Y    Y   |  Y     d    |  Y   |    -
-riscv64     |  Y    Y    Y  |  b    b    b   |  e     -    |  -   |    -
-ppc64le     |  Y    Y    Y  |  Y    Y    Y   |  -     -    |  -   |    -
-s390x       |  Y    Y    Y  |  c    c    c   |  -     -    |  -   |    -
-loongarch64 |  a    Y    a  |  b    b    b   |  -     -    |  -   |    -
-i386        |  Y    -    -  |  Y    -    -   |  Y     -    |  -   |    -
+For DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP, damos_calc_eligible_bytes() walks
+folios of each region.  The walk start and end addresses are calculated
+entirely in the phys_addr_t.  To retrieve the folio in the loop, it
+converts the current walking address to pfn.  To advance to the next
+folio, the pfn is again converted to the physical address.
 
-Y = folds / builds clean / tests pass with every compiler tested
-    (GCC >= 11 and clang 23)
-- = not tested
-a = folds, but GCC 15.3 keeps one dead stack store when returning
-    __VMA_UFFD_FLAGS from a function. Other compilers fold cleanly.
-b = folds when inlined into the user, but GCC adds a stack frame and
-    canary to any function returning a 2 word struct by value, and
-    vma_flags_clear_all()/vma_overwrite_flags() become memset()
-c = folds, but GCC 13.5 leaves an unused stack frame in functions
-    returning a mk_vma_flags_from_masks() result; other compilers fold
-    cleanly
-d = build error in myri10ge only (GCC 16.2, the only compiler tried),
-    the same build error occurs without this patch
-e = builds clean, but the only config built was nommu_virt_defconfig
+In some systems, phys_addr_t and pfn may have different types.  For
+example, in 32bit systems having Physical Address Extension, phys_addr_t
+is 64 bits while pfns use 32bits (unsigned long).  In such systems,
+converting a high physical address to pfn may lose some information. The
+physical address that is converted back from the information-loss pfn
+could be lower than the original address.
 
-bloat-o-meter on vmlinux, this patch against the previous one in the
-series:
+As a result, the walk loop can continue infinitely.  The user impact is
+bad.  From the user's perspective, DAMON stops doing the expected work.
+The kdamond fully consumes the assigned CPU.  The kdamond does not
+respond to any user request.  Users cannot stop the infinite loop, until
+the system is rebooted.  The issue is not likely to happen on real
+usages. The real users would not set such extremely high address
+regions, and test their setup before deploying to the production.
 
-  x86-64 defconfig, GCC 16.2           +72 bytes
-  x86-64 defconfig, GCC 11.5            -3 bytes
-  x86-64 defconfig, clang 23            -4 bytes
-  arm64 defconfig, GCC 16.2            +37 bytes
-  arm64 defconfig, clang 23             +7 bytes
-  x86-64 debug, GCC 16.2               +66 bytes
-  x86-64 debug, GCC 16.2, two words -25011 bytes
+Fix the issue by setting an upper limit of the physical addresses.  The
+limit is set to the highest address that pfn-based conversion can be
+done without the information loss.
 
-Going from one word to two costs 36,874 bytes without this patch and 11,863
-bytes with it (x86-64 debug, GCC 16.2).
-
-Also update the userland VMA tests to reflect the change.
-
-Link: https://patch.msgid.link/20261207-fix-gcc-vma-flags-folding-v1-2-fe21254695c2@kernel.org
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Link: https://lore.kernel.org/20261209142639.87202-1-sj@kernel.org
+Link: https://patch.msgid.link/20261209142639.87202-2-sj@kernel.org
+Fixes: 9138e27a3bc3 ("mm/damon: add node_eligible_mem_bp goal metric")
+Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Jann Horn <jannh@google.com>
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>
-Cc: Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Nathan Chancellor <nathan@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Bill Wendling <morbo@google.com>
-Cc: Justin Stitt <justinstitt@google.com>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
+Reviewed-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+Cc: <stable@vger.kernel.org> # 7.2.x
 
- include/linux/mm.h              |  101 ++++++++++++++++++++----------
- include/linux/mm_types.h        |   13 +++
- include/linux/userfaultfd_k.h   |   24 +++----
- mm/vma.h                        |    2 
- tools/testing/vma/include/dup.h |   93 +++++++++++++++++++--------
- 5 files changed, 161 insertions(+), 72 deletions(-)
+ mm/damon/core.c |   15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
---- a/include/linux/mm.h~mm-vma-ensure-constant-folding-of-vma-flag-operations
-+++ a/include/linux/mm.h
-@@ -971,8 +971,8 @@ static inline void vma_init(struct vm_ar
+--- a/mm/damon/core.c~mm-damon-core-use-pfns-covered-physical-addresses-for-eligible_mem_bp
++++ a/mm/damon/core.c
+@@ -3200,6 +3200,17 @@ static unsigned long damos_get_node_memc
  }
  
- /* Use when VMA is not part of the VMA tree and needs no locking */
--static inline void vm_flags_init(struct vm_area_struct *vma,
--				 vm_flags_t flags)
-+static __always_inline void vm_flags_init(struct vm_area_struct *vma,
-+		vm_flags_t flags)
- {
- 	VM_WARN_ON_ONCE(!pgtable_supports_soft_dirty() && (flags & VM_SOFTDIRTY));
- 	vma_flags_clear_all(&vma->flags);
-@@ -1011,8 +1011,8 @@ static inline void vm_flags_clear(struct
-  * Use only if VMA is not part of the VMA tree or has no other users and
-  * therefore needs no locking.
-  */
--static inline void __vm_flags_mod(struct vm_area_struct *vma,
--				  vm_flags_t set, vm_flags_t clear)
-+static __always_inline void __vm_flags_mod(struct vm_area_struct *vma,
-+		vm_flags_t set, vm_flags_t clear)
- {
- 	vm_flags_init(vma, (vma->vm_flags | set) & ~clear);
- }
-@@ -1078,7 +1078,11 @@ static __always_inline int vma_flags_cou
- {
- 	const unsigned long *bitmap = flags->__vma_flags;
- 
--	return bitmap_weight(bitmap, NUM_VMA_FLAG_BITS);
-+	int i, count = 0;
+ #ifdef CONFIG_DAMON_PADDR
 +
-+	for_each_vma_flag_word(i)
-+		count += hweight_long(bitmap[i]);
-+	return count;
- }
- 
++static phys_addr_t damon_phys_addr(unsigned long addr, unsigned long addr_unit)
++{
++	phys_addr_t pa;
++
++	pa = (phys_addr_t)addr * addr_unit;
++	if (sizeof(phys_addr_t) != sizeof(unsigned long))
++		pa = min(pa, PFN_PHYS(ULONG_MAX) - 1 + PAGE_SIZE);
++	return pa;
++}
++
  /*
-@@ -1106,7 +1110,10 @@ static __always_inline vma_flags_t vma_f
- 	const unsigned long *bitmap = flags->__vma_flags;
- 	const unsigned long *bitmap_to_and = to_and.__vma_flags;
- 
--	bitmap_and(bitmap_dst, bitmap, bitmap_to_and, NUM_VMA_FLAG_BITS);
-+	int i;
-+
-+	for_each_vma_flag_word(i)
-+		bitmap_dst[i] = bitmap[i] & bitmap_to_and[i];
- 	return dst;
- }
- 
-@@ -1127,7 +1134,12 @@ static __always_inline bool vma_flags_te
- 	const unsigned long *bitmap = flags->__vma_flags;
- 	const unsigned long *bitmap_to_test = to_test.__vma_flags;
- 
--	return bitmap_intersects(bitmap_to_test, bitmap, NUM_VMA_FLAG_BITS);
-+	unsigned long acc = 0;
-+	int i;
-+
-+	for_each_vma_flag_word(i)
-+		acc |= bitmap[i] & bitmap_to_test[i];
-+	return acc;
- }
- 
- /*
-@@ -1145,7 +1157,12 @@ static __always_inline bool vma_flags_te
- 	const unsigned long *bitmap = flags->__vma_flags;
- 	const unsigned long *bitmap_to_test = to_test.__vma_flags;
- 
--	return bitmap_subset(bitmap_to_test, bitmap, NUM_VMA_FLAG_BITS);
-+	unsigned long acc = 0;
-+	int i;
-+
-+	for_each_vma_flag_word(i)
-+		acc |= bitmap_to_test[i] & ~bitmap[i];
-+	return !acc;
- }
- 
- /*
-@@ -1171,7 +1188,17 @@ static __always_inline bool vma_flags_te
- static __always_inline bool vma_flags_test_single_mask(const vma_flags_t *flags,
- 		vma_flags_t flagmask)
- {
--	VM_WARN_ON_ONCE(vma_flags_count(&flagmask) > 1);
-+	unsigned long seen = 0;
-+	bool many = false;
-+	int i;
-+
-+	for_each_vma_flag_word(i) {
-+		const unsigned long w = flagmask.__vma_flags[i];
-+
-+		many |= (w & (w - 1)) || (w && seen);
-+		seen |= w;
-+	}
-+	VM_WARN_ON_ONCE(many);
- 
- 	return vma_flags_test_any_mask(flags, flagmask);
- }
-@@ -1183,7 +1210,10 @@ static __always_inline void vma_flags_se
- 	unsigned long *bitmap = flags->__vma_flags;
- 	const unsigned long *bitmap_to_set = to_set.__vma_flags;
- 
--	bitmap_or(bitmap, bitmap, bitmap_to_set, NUM_VMA_FLAG_BITS);
-+	int i;
-+
-+	for_each_vma_flag_word(i)
-+		bitmap[i] |= bitmap_to_set[i];
- }
- 
- /*
-@@ -1200,6 +1230,7 @@ static __always_inline vma_flags_t __mk_
- 	vma_flags_t flags = EMPTY_VMA_FLAGS;
- 	size_t i;
- 
-+	unrolled_full
- 	for (i = 0; i < count; i++)
- 		vma_flags_set_mask(&flags, masks[i]);
- 	return flags;
-@@ -1225,7 +1256,10 @@ static __always_inline void vma_flags_cl
- 	unsigned long *bitmap = flags->__vma_flags;
- 	const unsigned long *bitmap_to_clear = to_clear.__vma_flags;
- 
--	bitmap_andnot(bitmap, bitmap, bitmap_to_clear, NUM_VMA_FLAG_BITS);
-+	int i;
-+
-+	for_each_vma_flag_word(i)
-+		bitmap[i] &= ~bitmap_to_clear[i];
- }
- 
- /*
-@@ -1248,7 +1282,10 @@ static __always_inline vma_flags_t vma_f
- 	const unsigned long *bitmap = flags->__vma_flags;
- 	unsigned long *bitmap_dst = dst.__vma_flags;
- 
--	bitmap_xor(bitmap_dst, bitmap, bitmap_other, NUM_VMA_FLAG_BITS);
-+	int i;
-+
-+	for_each_vma_flag_word(i)
-+		bitmap_dst[i] = bitmap[i] ^ bitmap_other[i];
- 	return dst;
- }
- 
-@@ -1422,7 +1459,7 @@ static __always_inline bool vma_test_ato
-  * Overwrite the VMA's flags with new ones, preserving atomic VMA flags in the
-  * process. The write is done once and once only.
-  */
--static inline void vma_overwrite_flags(struct vm_area_struct *vma,
-+static __always_inline void vma_overwrite_flags(struct vm_area_struct *vma,
- 		vma_flags_t new_flags)
- {
- 	vma_flags_t atomic;
-@@ -1561,7 +1598,7 @@ static inline bool vma_is_initial_stack(
- 		vma->vm_end >= vma->vm_mm->start_stack;
- }
- 
--static inline bool vma_flags_can_grow(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_can_grow(const vma_flags_t *flags)
- {
- 	if (vma_flags_test_single_mask(flags, VMA_GROWSUP))
- 		return true;
-@@ -1571,12 +1608,12 @@ static inline bool vma_flags_can_grow(co
- 	return false;
- }
- 
--static inline bool vma_can_grow(const struct vm_area_struct *vma)
-+static __always_inline bool vma_can_grow(const struct vm_area_struct *vma)
- {
- 	return vma_flags_can_grow(&vma->flags);
- }
- 
--static inline bool vma_is_temporary_stack(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_temporary_stack(const struct vm_area_struct *vma)
- {
- 	if (!vma_can_grow(vma))
- 		return false;
-@@ -1604,12 +1641,12 @@ static inline bool vma_is_accessible(con
- 	return vma->vm_flags & VM_ACCESS_FLAGS;
- }
- 
--static inline bool is_shared_maywrite(const vma_flags_t *flags)
-+static __always_inline bool is_shared_maywrite(const vma_flags_t *flags)
- {
- 	return vma_flags_test_all(flags, VMA_SHARED_BIT, VMA_MAYWRITE_BIT);
- }
- 
--static inline bool vma_is_shared_maywrite(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_shared_maywrite(const struct vm_area_struct *vma)
- {
- 	return is_shared_maywrite(&vma->flags);
- }
-@@ -1621,7 +1658,7 @@ static inline bool vma_is_shared_maywrit
-  *
-  * Returns: true if the flags indicate a hugetlb mapping, false otherwise.
-  */
--static inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
- {
- 	return IS_ENABLED(CONFIG_HUGETLB_PAGE) &&
- 	       vma_flags_test(flags, VMA_HUGETLB_BIT);
-@@ -1633,7 +1670,7 @@ static inline bool vma_flags_is_hugetlb(
-  *
-  * Returns: true if @vma is a hugetlb mapping, false otherwise.
-  */
--static inline bool vma_is_hugetlb(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_hugetlb(const struct vm_area_struct *vma)
- {
- 	return vma_flags_is_hugetlb(&vma->flags);
- }
-@@ -1654,7 +1691,7 @@ static inline bool vma_is_hugetlb(const
-  *
-  * Returns: true if the flags indicate an mm-managed mapping.
-  */
--static inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
- {
- 	return !vma_flags_test_any(flags, VMA_PFNMAP_BIT, VMA_MIXEDMAP_BIT);
- }
-@@ -1667,7 +1704,7 @@ static inline bool vma_flags_is_mm_manag
-  *
-  * Returns: true if the VMA is mm-managed.
-  */
--static inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
- {
- 	return vma_flags_is_mm_managed(&vma->flags);
- }
-@@ -1683,7 +1720,7 @@ static inline bool vma_is_mm_managed(con
-  *
-  * Returns: true if the flags indicate a fixed mapping.
-  */
--static inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags)
- {
- 	/*
- 	 * VMA_PFNMAP_BIT should imply VMA_DONTEXPAND_BIT, but some callers set
-@@ -1701,7 +1738,7 @@ static inline bool vma_flags_is_fixed_ma
-  *
-  * Returns: true if the VMA maps a fixed mapping.
-  */
--static inline bool vma_is_fixed_mapping(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_fixed_mapping(const struct vm_area_struct *vma)
- {
- 	return vma_flags_is_fixed_mapping(&vma->flags);
- }
-@@ -1726,7 +1763,7 @@ static inline bool vma_is_fixed_mapping(
-  *
-  * Returns: true if the flags imply an mm-backed mapping, otherwise false.
-  */
--static inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
- {
- 	/* hugetlb is a fixed mapping, but core mm owns it entirely. */
- 	if (vma_flags_is_hugetlb(flags))
-@@ -1749,7 +1786,7 @@ static inline bool vma_flags_is_mm_backe
-  *
-  * Returns: true if the VMA is mm-backed, otherwise false.
-  */
--static inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
- {
- 	return vma_flags_is_mm_backed(&vma->flags);
- }
-@@ -1760,7 +1797,7 @@ static inline bool vma_is_mm_backed(cons
-  * @flags: The VMA flags to test.
-  * Returns: true if the flags permit merging, false otherwise.
-  */
--static inline bool vma_flags_can_merge(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_can_merge(const vma_flags_t *flags)
- {
- 	/*
- 	 * VMA merging assumes that a VMA's flags and fields completely describe
-@@ -1786,7 +1823,7 @@ static inline bool vma_flags_can_merge(c
-  * @vma: The VMA to test.
-  * Returns: true if the flags permit merging, otherwise false.
-  */
--static inline bool vma_can_merge(const struct vm_area_struct *vma)
-+static __always_inline bool vma_can_merge(const struct vm_area_struct *vma)
- {
- 	return vma_flags_can_merge(&vma->flags);
- }
-@@ -2528,7 +2565,7 @@ void unpin_folios(struct folio **folios,
-  *
-  * Returns: true if the flags indicate a CoW mapping, otherwise false.
-  */
--static inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
- {
- 	return vma_flags_test(flags, VMA_MAYWRITE_BIT) &&
- 		!vma_flags_test(flags, VMA_SHARED_BIT);
-@@ -2542,7 +2579,7 @@ static inline bool vma_flags_is_cow_mapp
-  *
-  * Returns: true if the VMA is a CoW mapping, otherwise false.
-  */
--static inline bool vma_is_cow_mapping(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_cow_mapping(const struct vm_area_struct *vma)
- {
- 	return vma_flags_is_cow_mapping(&vma->flags);
- }
-@@ -2556,7 +2593,7 @@ static inline bool vma_is_cow_mapping(co
-  * Returns: true if the VMA descriptor describes a CoW mapping, otherwise
-  * false.
-  */
--static inline bool vma_desc_is_cow_mapping(struct vm_area_desc *desc)
-+static __always_inline bool vma_desc_is_cow_mapping(struct vm_area_desc *desc)
- {
- 	return vma_flags_is_cow_mapping(&desc->vma_flags);
- }
-@@ -2575,7 +2612,7 @@ static inline bool is_nommu_shared_mappi
- 	return flags & (VM_MAYSHARE | VM_MAYOVERLAY);
- }
- 
--static inline bool is_nommu_shared_vma_flags(const vma_flags_t *flags)
-+static __always_inline bool is_nommu_shared_vma_flags(const vma_flags_t *flags)
- {
- 	return vma_flags_test_any(flags, VMA_MAYSHARE_BIT, VMA_MAYOVERLAY_BIT);
- }
---- a/include/linux/mm_types.h~mm-vma-ensure-constant-folding-of-vma-flag-operations
-+++ a/include/linux/mm_types.h
-@@ -20,6 +20,7 @@
- #include <linux/seqlock.h>
- #include <linux/percpu_counter.h>
- #include <linux/types.h>
-+#include <linux/unroll.h>
- #include <linux/futex_types.h>
- #include <linux/rseq_types.h>
- #include <linux/bitmap.h>
-@@ -892,6 +893,11 @@ struct mmap_action {
-  * accessed via vma_flags_xxx() helper functions.
-  */
- #define NUM_VMA_FLAG_BITS BITS_PER_LONG
-+#define NUM_VMA_FLAG_WORDS BITS_TO_LONGS(NUM_VMA_FLAG_BITS)
-+/* Iterate over VMA flag system words, unrolled to permit constant-folding. */
-+#define for_each_vma_flag_word(i) \
-+	unrolled_full \
-+	for (i = 0; i < NUM_VMA_FLAG_WORDS; i++)
- typedef struct {
- 	DECLARE_BITMAP(__vma_flags, NUM_VMA_FLAG_BITS);
- } vma_flags_t;
-@@ -903,7 +909,12 @@ static __always_inline bool vma_flags_em
- {
- 	const unsigned long *bitmap = flags->__vma_flags;
- 
--	return bitmap_empty(bitmap, NUM_VMA_FLAG_BITS);
-+	unsigned long acc = 0;
-+	int i;
-+
-+	for_each_vma_flag_word(i)
-+		acc |= bitmap[i];
-+	return !acc;
- }
- 
- /*
---- a/include/linux/userfaultfd_k.h~mm-vma-ensure-constant-folding-of-vma-flag-operations
-+++ a/include/linux/userfaultfd_k.h
-@@ -187,29 +187,29 @@ static inline bool uffd_disable_huge_pmd
-  * and pollute the tracked working set, so each page must be populated by its
-  * own fault.
-  */
--static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
-+static __always_inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
- {
- 	return vma_test_any_mask(vma,
- 		mk_vma_flags_from_masks(VMA_UFFD_WP, VMA_UFFD_RWP,
- 					VMA_UFFD_MINOR));
- }
- 
--static inline bool userfaultfd_missing(struct vm_area_struct *vma)
-+static __always_inline bool userfaultfd_missing(struct vm_area_struct *vma)
- {
- 	return vma_test_any_mask(vma, VMA_UFFD_MISSING);
- }
- 
--static inline bool userfaultfd_wp(struct vm_area_struct *vma)
-+static __always_inline bool userfaultfd_wp(struct vm_area_struct *vma)
- {
- 	return vma_test_single_mask(vma, VMA_UFFD_WP);
- }
- 
--static inline bool userfaultfd_minor(struct vm_area_struct *vma)
-+static __always_inline bool userfaultfd_minor(struct vm_area_struct *vma)
- {
- 	return vma_test_any_mask(vma, VMA_UFFD_MINOR);
- }
- 
--static inline bool userfaultfd_rwp(struct vm_area_struct *vma)
-+static __always_inline bool userfaultfd_rwp(struct vm_area_struct *vma)
- {
- 	/*
- 	 * Callers gate PAGE_NONE usage on this; PAGE_NONE is a BUILD_BUG()
-@@ -249,7 +249,7 @@ static inline bool userfaultfd_huge_pmd_
- 	return userfaultfd_rwp(vma) && pmd_uffd(pmd);
- }
- 
--static inline bool userfaultfd_armed(struct vm_area_struct *vma)
-+static __always_inline bool userfaultfd_armed(struct vm_area_struct *vma)
- {
- 	return vma_test_any_mask(vma, __VMA_UFFD_FLAGS);
- }
-@@ -344,22 +344,22 @@ static inline bool is_mergeable_vm_userf
- 	return true;
- }
- 
--static inline bool userfaultfd_missing(struct vm_area_struct *vma)
-+static __always_inline bool userfaultfd_missing(struct vm_area_struct *vma)
- {
- 	return false;
- }
- 
--static inline bool userfaultfd_wp(struct vm_area_struct *vma)
-+static __always_inline bool userfaultfd_wp(struct vm_area_struct *vma)
- {
- 	return false;
- }
- 
--static inline bool userfaultfd_minor(struct vm_area_struct *vma)
-+static __always_inline bool userfaultfd_minor(struct vm_area_struct *vma)
- {
- 	return false;
- }
- 
--static inline bool userfaultfd_rwp(struct vm_area_struct *vma)
-+static __always_inline bool userfaultfd_rwp(struct vm_area_struct *vma)
- {
- 	return false;
- }
-@@ -393,7 +393,7 @@ static inline bool userfaultfd_huge_pmd_
- 	return false;
- }
- 
--static inline bool userfaultfd_armed(struct vm_area_struct *vma)
-+static __always_inline bool userfaultfd_armed(struct vm_area_struct *vma)
- {
- 	return false;
- }
-@@ -451,7 +451,7 @@ static inline void userfaultfd_unmap_abo
- {
- }
- 
--static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
-+static __always_inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
- {
- 	return false;
- }
---- a/mm/vma.h~mm-vma-ensure-constant-folding-of-vma-flag-operations
-+++ a/mm/vma.h
-@@ -647,7 +647,7 @@ static inline bool is_data_mapping(vm_fl
- 	return (flags & (VM_WRITE | VM_SHARED | VM_STACK)) == VM_WRITE;
- }
- 
--static inline bool is_data_mapping_vma_flags(const vma_flags_t *vma_flags)
-+static __always_inline bool is_data_mapping_vma_flags(const vma_flags_t *vma_flags)
- {
- 	return vma_flags_test(vma_flags, VMA_WRITE_BIT) &&
- 		!vma_flags_test_any(vma_flags, VMA_SHARED_BIT, VMA_STACK_BIT);
---- a/tools/testing/vma/include/dup.h~mm-vma-ensure-constant-folding-of-vma-flag-operations
-+++ a/tools/testing/vma/include/dup.h
-@@ -445,6 +445,12 @@ struct vma_iterator {
- #define DECLARE_BITMAP(name, bits) \
- 	unsigned long name[BITS_TO_LONGS(bits)]
- 
-+#define NUM_VMA_FLAG_WORDS BITS_TO_LONGS(NUM_VMA_FLAG_BITS)
-+/* Iterate over VMA flag system words, unrolled to permit constant-folding. */
-+#define for_each_vma_flag_word(i) \
-+	unrolled_full \
-+	for (i = 0; i < NUM_VMA_FLAG_WORDS; i++)
-+
- #define EMPTY_VMA_FLAGS ((vma_flags_t){ })
- 
- #define MAPCOUNT_ELF_CORE_MARGIN	(5)
-@@ -454,7 +460,12 @@ static __always_inline bool vma_flags_em
- {
- 	const unsigned long *bitmap = flags->__vma_flags;
- 
--	return bitmap_empty(bitmap, NUM_VMA_FLAG_BITS);
-+	unsigned long acc = 0;
-+	int i;
-+
-+	for_each_vma_flag_word(i)
-+		acc |= bitmap[i];
-+	return !acc;
- }
- 
- /* What action should be taken after an .mmap_prepare call is complete? */
-@@ -890,8 +901,8 @@ static __always_inline void vma_flags_se
- }
- 
- /* Use when VMA is not part of the VMA tree and needs no locking */
--static inline void vm_flags_init(struct vm_area_struct *vma,
--				 vm_flags_t flags)
-+static __always_inline void vm_flags_init(struct vm_area_struct *vma,
-+		vm_flags_t flags)
- {
- 	vma_flags_clear_all(&vma->flags);
- 	vma_flags_overwrite_word(&vma->flags, flags);
-@@ -945,7 +956,11 @@ static __always_inline int vma_flags_cou
- {
- 	const unsigned long *bitmap = flags->__vma_flags;
- 
--	return bitmap_weight(bitmap, NUM_VMA_FLAG_BITS);
-+	int i, count = 0;
-+
-+	for_each_vma_flag_word(i)
-+		count += hweight_long(bitmap[i]);
-+	return count;
- }
- 
- static __always_inline bool vma_flags_test(const vma_flags_t *flags,
-@@ -963,8 +978,10 @@ static __always_inline vma_flags_t vma_f
- 	unsigned long *bitmap_dst = dst.__vma_flags;
- 	const unsigned long *bitmap = flags->__vma_flags;
- 	const unsigned long *bitmap_to_and = to_and.__vma_flags;
-+	int i;
- 
--	bitmap_and(bitmap_dst, bitmap, bitmap_to_and, NUM_VMA_FLAG_BITS);
-+	for_each_vma_flag_word(i)
-+		bitmap_dst[i] = bitmap[i] & bitmap_to_and[i];
- 	return dst;
- }
- 
-@@ -976,8 +993,12 @@ static __always_inline bool vma_flags_te
- {
- 	const unsigned long *bitmap = flags->__vma_flags;
- 	const unsigned long *bitmap_to_test = to_test.__vma_flags;
-+	unsigned long acc = 0;
-+	int i;
- 
--	return bitmap_intersects(bitmap_to_test, bitmap, NUM_VMA_FLAG_BITS);
-+	for_each_vma_flag_word(i)
-+		acc |= bitmap[i] & bitmap_to_test[i];
-+	return acc;
- }
- 
- #define vma_flags_test_any(flags, ...) \
-@@ -988,8 +1009,12 @@ static __always_inline bool vma_flags_te
- {
- 	const unsigned long *bitmap = flags->__vma_flags;
- 	const unsigned long *bitmap_to_test = to_test.__vma_flags;
-+	unsigned long acc = 0;
-+	int i;
- 
--	return bitmap_subset(bitmap_to_test, bitmap, NUM_VMA_FLAG_BITS);
-+	for_each_vma_flag_word(i)
-+		acc |= bitmap_to_test[i] & ~bitmap[i];
-+	return !acc;
- }
- 
- #define vma_flags_test_all(flags, ...) \
-@@ -998,7 +1023,17 @@ static __always_inline bool vma_flags_te
- static __always_inline bool vma_flags_test_single_mask(const vma_flags_t *flags,
- 						vma_flags_t flagmask)
- {
--	VM_WARN_ON_ONCE(vma_flags_count(&flagmask) > 1);
-+	unsigned long seen = 0;
-+	bool many = false;
-+	int i;
-+
-+	for_each_vma_flag_word(i) {
-+		const unsigned long w = flagmask.__vma_flags[i];
-+
-+		many |= (w & (w - 1)) || (w && seen);
-+		seen |= w;
-+	}
-+	VM_WARN_ON_ONCE(many);
- 
- 	return vma_flags_test_any_mask(flags, flagmask);
- }
-@@ -1007,8 +1042,10 @@ static __always_inline void vma_flags_se
- {
- 	unsigned long *bitmap = flags->__vma_flags;
- 	const unsigned long *bitmap_to_set = to_set.__vma_flags;
-+	int i;
- 
--	bitmap_or(bitmap, bitmap, bitmap_to_set, NUM_VMA_FLAG_BITS);
-+	for_each_vma_flag_word(i)
-+		bitmap[i] |= bitmap_to_set[i];
- }
- 
- #define vma_flags_set(flags, ...) \
-@@ -1018,8 +1055,10 @@ static __always_inline void vma_flags_cl
- {
- 	unsigned long *bitmap = flags->__vma_flags;
- 	const unsigned long *bitmap_to_clear = to_clear.__vma_flags;
-+	int i;
- 
--	bitmap_andnot(bitmap, bitmap, bitmap_to_clear, NUM_VMA_FLAG_BITS);
-+	for_each_vma_flag_word(i)
-+		bitmap[i] &= ~bitmap_to_clear[i];
- }
- 
- #define vma_flags_clear(flags, ...) \
-@@ -1032,8 +1071,10 @@ static __always_inline vma_flags_t vma_f
- 	const unsigned long *bitmap_other = flags_other->__vma_flags;
- 	const unsigned long *bitmap = flags->__vma_flags;
- 	unsigned long *bitmap_dst = dst.__vma_flags;
-+	int i;
- 
--	bitmap_xor(bitmap_dst, bitmap, bitmap_other, NUM_VMA_FLAG_BITS);
-+	for_each_vma_flag_word(i)
-+		bitmap_dst[i] = bitmap[i] ^ bitmap_other[i];
- 	return dst;
- }
- 
-@@ -1107,8 +1148,8 @@ static __always_inline void vma_clear_fl
-  * Overwrite the VMA's flags with new ones, preserving atomic VMA flags in the
-  * process. The write is done once and once only.
-  */
--static inline void vma_overwrite_flags(struct vm_area_struct *vma,
--				       vma_flags_t new_flags)
-+static __always_inline void vma_overwrite_flags(struct vm_area_struct *vma,
-+		vma_flags_t new_flags)
- {
- 	vma_flags_t atomic;
- 
-@@ -1175,23 +1216,23 @@ static __always_inline void vma_desc_cle
- #define vma_desc_clear_flags(desc, ...) \
- 	vma_desc_clear_flags_mask(desc, mk_vma_flags(__VA_ARGS__))
- 
--static inline bool is_shared_maywrite(const vma_flags_t *flags)
-+static __always_inline bool is_shared_maywrite(const vma_flags_t *flags)
- {
- 	return vma_flags_test_all(flags, VMA_SHARED_BIT, VMA_MAYWRITE_BIT);
- }
- 
--static inline bool vma_is_shared_maywrite(struct vm_area_struct *vma)
-+static __always_inline bool vma_is_shared_maywrite(struct vm_area_struct *vma)
- {
- 	return is_shared_maywrite(&vma->flags);
- }
- 
--static inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_is_cow_mapping(const vma_flags_t *flags)
- {
- 	return vma_flags_test(flags, VMA_MAYWRITE_BIT) &&
- 		!vma_flags_test(flags, VMA_SHARED_BIT);
- }
- 
--static inline bool vma_is_cow_mapping(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_cow_mapping(const struct vm_area_struct *vma)
- {
- 	return vma_flags_is_cow_mapping(&vma->flags);
- }
-@@ -1684,17 +1725,17 @@ static inline bool file_is_dev_zero(cons
- 	return file && file->f_op == &zero_fops;
- }
- 
--static inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_is_mm_managed(const vma_flags_t *flags)
- {
- 	return !vma_flags_test_any(flags, VMA_PFNMAP_BIT, VMA_MIXEDMAP_BIT);
- }
- 
--static inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_mm_managed(const struct vm_area_struct *vma)
- {
- 	return vma_flags_is_mm_managed(&vma->flags);
- }
- 
--static inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_is_fixed_mapping(const vma_flags_t *flags)
- {
- 	/*
- 	 * VMA_PFNMAP_BIT should imply VMA_DONTEXPAND_BIT, but some callers set
-@@ -1703,18 +1744,18 @@ static inline bool vma_flags_is_fixed_ma
- 	return vma_flags_test_any(flags, VMA_PFNMAP_BIT, VMA_DONTEXPAND_BIT);
- }
- 
--static inline bool vma_is_fixed_mapping(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_fixed_mapping(const struct vm_area_struct *vma)
- {
- 	return vma_flags_is_fixed_mapping(&vma->flags);
- }
- 
--static inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_is_hugetlb(const vma_flags_t *flags)
- {
- 	return IS_ENABLED(CONFIG_HUGETLB_PAGE) &&
- 	       vma_flags_test(flags, VMA_HUGETLB_BIT);
- }
- 
--static inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_is_mm_backed(const vma_flags_t *flags)
- {
- 	/* hugetlb is a fixed mapping, but core mm owns it entirely. */
- 	if (vma_flags_is_hugetlb(flags))
-@@ -1729,12 +1770,12 @@ static inline bool vma_flags_is_mm_backe
- 	return vma_flags_is_mm_managed(flags) && !vma_flags_is_fixed_mapping(flags);
- }
- 
--static inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
-+static __always_inline bool vma_is_mm_backed(const struct vm_area_struct *vma)
- {
- 	return vma_flags_is_mm_backed(&vma->flags);
- }
- 
--static inline bool vma_flags_can_merge(const vma_flags_t *flags)
-+static __always_inline bool vma_flags_can_merge(const vma_flags_t *flags)
- {
- 	/*
- 	 * VMA merging assumes that a VMA's flags and fields completely describe
-@@ -1755,7 +1796,7 @@ static inline bool vma_flags_can_merge(c
- 	return !vma_flags_is_hugetlb(flags);
- }
- 
--static inline bool vma_can_merge(const struct vm_area_struct *vma)
-+static __always_inline bool vma_can_merge(const struct vm_area_struct *vma)
- {
- 	return vma_flags_can_merge(&vma->flags);
- }
+  * damos_calc_eligible_bytes() - Calculate raw eligible bytes per node.
+  * @c:		The DAMON context.
+@@ -3231,8 +3242,8 @@ static phys_addr_t damos_calc_eligible_b
+ 				continue;
+ 
+ 			/* Convert from core address units to physical bytes */
+-			addr = (phys_addr_t)r->ar.start * c->addr_unit;
+-			end_addr = (phys_addr_t)r->ar.end * c->addr_unit;
++			addr = damon_phys_addr(r->ar.start, c->addr_unit);
++			end_addr = damon_phys_addr(r->ar.end, c->addr_unit);
+ 			while (addr < end_addr) {
+ 				struct folio *folio;
+ 				phys_addr_t folio_start, folio_end;
 _
 
-Patches currently in -mm which might be from ljs@kernel.org are
+Patches currently in -mm which might be from sj@kernel.org are
 
-mm-mlock-cap-mlock_count-at-1-for-batched-mlocks.patch
-mm-madvise-dont-hold-zapped-pages-over-a-uffd-wait.patch
-mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios.patch
 
