@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381472;
-	b=GUaP9/Z/uaD8PRxEWFtVmwkhgjCy6IpEUm4vpfpiW4IAlrXqkDS1rk+bzyExuYa36gE5
-	 RjwOJkW8i5j/RgAekV/31P1ZjGTOXT8/ftxy6STBBCVfC1d7KjTSmJYPTDIgXAHgekGyS
-	 mEP5jgzeXr4weOKOZT0y/F+oatT8XoaNdoJS/kfZEKd3E9iUZUjZ9KM1jc86k1rRDG00X
-	 i+BxoEjx+8Kaxjkt4C+wX8AKWKE+0wYuPg2eIMdAFcs2ome7RJitjyoxTkRGzjrwP0N8A
-	 DZxjGD8+OtyCtBlPmk8trfkv1qrP9Aa982GhrYx95mAd1jyr3oRSkpBIMPCmn2RM5jA==
+	t=1797381469;
+	b=43wivmjsBTnn4s3sAVSnMrN1U35EhnmHkN8PjZiVLHNknOdaECru+bdzXvyQIrhtPOny
+	 hlz8vLfi+whs1f61adF9OiiljZXYM78WNjnfnGhXmTLPYU2v3fvINPjWadPnXwvpt2BJb
+	 4vK+7bncKIaiUqx9jpl05bt/MMDIOVIGv14qpp5C6d4wGR3yIH6tbmkx8w28uKxFwpxLu
+	 AgYQ5oJ7GoIDIZ4rwcRaxy3Db04Qu4/5h+28+8ZPDY4ohEwtoIObLIZgAIXPO+yGjuNiW
+	 ulAscQY0dmoXFHmkPBsrlNBFKQ86sF+fo2Q6TITsTyC6YI1r/Y2L5EpP9+7x6OXFLjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381469;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/NuNLTC7TBcVuS2keFJXW7urWQJNQwwk674nAisB4+8=;
-	b=c4d87fpdu4n9SA0MGvM2kSct/ee32CYksL3ZCe0WLCNKiqDbMLUb0P7EAIGWL26US+oi
-	 /njSoL1N9wQX2riOhChD3blipZX1X7XlO1hUUgh1anmzbtA2Ne2IKIYYu8PvrcQF9v6n/
-	 PYBxQ/hYUPiENpCuTX/welD8iPT/LsUlQFcJfq9ZcXvqPstV9eqydv57IIYHLdd912JnN
-	 2hLVTMLtT7bqWw1kAlgOlz4KecZtX2piDSD4i3jruO2NbRG+wH6vGitBQhf1eID7WsEPy
-	 rBiRIoKqdZy2fOTmrFI7tIdx0io5sFS+5OfJaX/vthOU6rSz+KPUSLYZZ/cTsRuymKg==
+	bh=fOs+IOpCTITbq8g2NQKRy2t2tStM9pHe2ToSt0875OM=;
+	b=e4hGujtlL0QjkpRGlPDq0oqCzmJU/jQg37XpKU35yeUmfFQLQWJ5FPOv2SpV7FbulL4X
+	 ZHMcPjmjJ59bOEMo0oR0V2UZZSh6slZhYr0Sw6TGkp6YzIoxFFGXdeMlLq64W5AHmYbqi
+	 HYAeewCATm/PS1O9z3E501NFVaadXDJnzQ+9tP5i9hNYr51MGQeSpBerfo0LUAwc2Aptu
+	 aQPmvOiQjZuefHQ2df/NDkPr4ttmiFBeTRZle9OXnlOKfayWQQ6aR4j+k9VMwXRL8mCp3
+	 OLDcQDJUwNzY6U4Q1Ek5gmSvFoXSKtdE4b8K29uwVg6+8JunLdLqv2vXlsrY2yUgDeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yvVRooTm;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=og9nwjHv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FD3606A327
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F9C606A31D;
+	Wed, 16 Dec 2026 00:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=yvVRooTm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A86E1F01562;
-	Wed, 16 Dec 2026 00:37:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=og9nwjHv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D850C1F00936;
+	Wed, 16 Dec 2026 00:37:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381472;
-	bh=/NuNLTC7TBcVuS2keFJXW7urWQJNQwwk674nAisB4+8=;
+	d=linux-foundation.org; s=korg; t=1797381469;
+	bh=fOs+IOpCTITbq8g2NQKRy2t2tStM9pHe2ToSt0875OM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=yvVRooTm5erHBxkaB0UaLC158qj6JoTmscXmDM8+skEwDujI9uQzUTrKwYzEJDQGM
-	 O2VIa34v3t5wPfdCZe6bwCrnlrbLbBPn4GDk/L7W75VL7f2JqY9xn7SH2ivy9mLZq3
-	 53UWRn62vB60GnyW5Z6Z4FTL2fsXkj/BQfs3tC8Y=
-Date: Tue, 15 Dec 2026 16:37:51 -0800
+	b=og9nwjHvvDRrpz6obz4lW9Oh+Lu85zP/qUcI4bMQXoMPgL8AA40RY+G5NhZTs/4Q7
+	 3IMo1FL6qnIt4dZKgP9O2y8QTCHtaO4plf46wERRGG3uE1aZD08I8I+xxgI9S0TMwi
+	 KNS/vMlB4dsUDE0jwbkbZMBUg8wbAIS6yfVE4XmI=
+Date: Tue, 15 Dec 2026 16:37:48 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
-	skhan@linuxfoundation.org,shy828301@gmail.com,shakeel.butt@linux.dev,
-	sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
+	stable@vger.kernel.org,skhan@linuxfoundation.org,shy828301@gmail.com,
+	shakeel.butt@linux.dev,sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
 	roman.gushchin@linux.dev,ritesh.list@gmail.com,rientjes@google.com,
 	riel@surriel.com,rdunlap@infradead.org,rakie.kim@sk.com,pfalcato@suse.de,
 	peterx@redhat.com,osalvador@kernel.org,nao.horiguchi@gmail.com,
@@ -58,10 +58,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-16-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-16-c58829b0625c@kernel.org>
-Subject: [merged mm-stable] hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch removed from -mm tree
-Message-Id: <20261216003752.3A86E1F01562@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch removed from -mm tree
+Message-Id: <20261216003748.D850C1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -73,44 +73,48 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: hugetlbfs: don't overflow the pseudo VMA address in fallocate()
+     Subject: hugetlbfs: don't zero poisoned pages in a hole punch
 has been removed from the -mm tree.  Its filename was
-     hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate.patch
+     hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: hugetlbfs: don't overflow the pseudo VMA address in fallocate()
-Date: Tue, 08 Dec 2026 15:50:08 +0100
+Subject: hugetlbfs: don't zero poisoned pages in a hole punch
+Date: Tue, 08 Dec 2026 15:50:06 +0100
 
-hugetlbfs_fallocate() allocates folios through a pseudo VMA that starts
-at address 0 and file offset 0. It passes the file offset of the folio
-as the address. The reservation code then derives the reserve map index
-of the folio from that address. Confusing.
+Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
+pagecache"), a poisoned hugetlb folio stays in the page cache, and we
+must not access its poisoned pages.
 
-However, on 32-bit, that address overflows for file offsets at or above
-4 GiB, while we still add the folio to the page cache at the real index.
+However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
+unaligned hole punch without checking for poison, which can cause
+issues like machine-checks.
 
-Consequently, fallocate() of a single hugetlb folio at offset 4 GiB
-consumes or restores the reservation at index 0, messing up the reservation
-accounting on truncation and eviction.
+Let's fix it by simply not zeroing poisoned folios. We don't really care
+about their content: the folio can no longer be mapped, and read() only
+returns data up to the first poisoned page.
 
-Let's fix it by setting the file offset of the folio in the pseudo VMA
-instead, and passing address 0.
+Only zeroing the pages that are not poisoned would need more thought, as
+we cannot reliably identify the poisoned pages; that is future work.
 
-This has low urgency, as it only affects 32-bit kernels with hugetlb.
-No need to CC stable.
+Note that a folio that gets poisoned concurrently, after we checked it,
+can still be zeroed, and sync'ing with memory failure handling is also
+left as future work.
 
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-16-c58829b0625c@kernel.org
-Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
+This has low urgency, as it requires a hole punch on a poisoned folio.
+
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org
+Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from pagecache")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Jiaqi Yan <jiaqiyan@google.com>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Oscar Salvador <osalvador@kernel.org>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
 Cc: Mina Almasry <almasrymina@google.com>
@@ -165,47 +169,24 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Chris Mason <mason@kernel.org>
-Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: <stable@vger.kernel.org>
 
- fs/hugetlbfs/inode.c |    9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ fs/hugetlbfs/inode.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-overflow-the-pseudo-vma-address-in-fallocate
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch
 +++ a/fs/hugetlbfs/inode.c
-@@ -727,7 +727,6 @@ static long hugetlbfs_fallocate(struct f
- 	struct hstate *h = hstate_inode(inode);
- 	struct vm_area_struct pseudo_vma;
- 	struct mm_struct *mm = current->mm;
--	loff_t hpage_size = huge_page_size(h);
- 	unsigned long hpage_shift = huge_page_shift(h);
- 	pgoff_t start, index, end;
- 	int error;
-@@ -774,10 +773,11 @@ static long hugetlbfs_fallocate(struct f
- 	for (index = start; index < end; index++) {
- 		/*
- 		 * This is supposed to be the vaddr where the page is being
--		 * faulted in, but we have no vaddr here.
-+		 * faulted in, but we have no vaddr here. Let the pseudo VMA
-+		 * map the folio at address 0 to avoid overflows.
- 		 */
-+		const unsigned long addr = 0;
- 		struct folio *folio;
--		unsigned long addr;
+@@ -656,7 +656,8 @@ static void hugetlbfs_zero_partial_page(
+ 	if (!end)
+ 		end = huge_page_size(h);
  
- 		cond_resched();
+-	folio_zero_segment(folio, (size_t)start, (size_t)end);
++	if (!folio_test_hwpoison(folio))
++		folio_zero_segment(folio, (size_t)start, (size_t)end);
  
-@@ -790,8 +790,7 @@ static long hugetlbfs_fallocate(struct f
- 			goto out;
- 		}
- 
--		/* addr is the offset within the file (zero based) */
--		addr = index * hpage_size;
-+		pseudo_vma.vm_pgoff = index << huge_page_order(h);
- 
- 		/* mutex taken here, fault path and hole punch */
- 		hash = hugetlb_fault_mutex_hash(mapping, index);
+ 	folio_unlock(folio);
+ 	folio_put(folio);
 _
 
 Patches currently in -mm which might be from david@kernel.org are
