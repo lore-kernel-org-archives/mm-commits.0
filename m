@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381308;
-	b=NgrbsMJfloFGai0rBFvtMuZY3e5aJmppbtu9MF/hJ+5jm9Ctnre4x7FQJFCPbKUXspmr
-	 nl7hMxJxPqvbp60gpe8RmPdaM9MaUkoYAhteAntx+kNd5ylQOrWXdYfny42cNQ4oq17x9
-	 RwDkOWNop3azdu5eawVrYu+GrtliP+T/yBWOgbmgPElfWE6SKayqHRHFHKO9tTPi0M9fs
-	 k3KRts+jUjIYudXuBk/Udi/lZyJRj7W5O3+xvtIujwJv/Tzh9YNj+8REhDMClFywTn3x5
-	 11j2Oe86ptmrzF85hjix4e7rBH8HZ0zYyr0TMkX/0UhgRv9wYKeQ/zUaAPCQXtacpmA==
+	t=1797381310;
+	b=clrv5bcqYsL3jcRCXgWlLsYpy5aHDLE8dRNpMNIOgtKbgkVoCHL1+8OQZVZVtHcYZQgd
+	 0fMveAabvRyaiu0H7qT3NHYdFOTbp7wvDff89DD/AuxdS2yZjuu8F4FwLQNBaARX4/gpJ
+	 L9JZwDem/UzUwfbBF0SR0VxlA++55WVpjCt3MpOSctuhaljEXqdjf8+gbuQFHoBKOFhYb
+	 NMt3fWAKa5LF1hWqZ9HgSURl6hWZkmqGUccnlX6ykYEWP+JsN4mHeyUTmlLR++kXSMs9G
+	 HmiSgb8B9i0+WgQctSEyiPfBqZcx5aNAo/dpO0gnURBoWy6TERgyTjaTTBkUn2jbb1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381310;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=7ZwDAGASeQ3mweKAWmilotxXPyZCKYgIps/Ffa8L/vc=;
-	b=WqQBjrX74Os/ybxqUBX3BR/kIsBeuzmcEFfoElrAii1kdDEKfiklAuvYNROX+x2MosgA
-	 QbvnPk3b5SnVmAgjANpaa/wEt5qchzK5EPGvP0KChCnkMEMmK28F8l+Fz8yaJ5Wdj3pTg
-	 LKPwwTJV6EbGvgO9KvkvtKCywPWlgXNBCWi3QuR+dsR23pulCDYebFQe93G/AjLvZbhxP
-	 jrZZZ7oe2mK+SsP6/WHYwlPF1Fj4PZovpAtyXqwaa3+KqK83lwANsZxp4M+KSVEjRP+os
-	 t4efibyTWf04XLLCuDnWjloxlURALoN+2KtH15O4R1033AW92L6Y5zVjF7r9Q9PGhkg==
+	bh=C6L+Air4ybxk35xQuHhdxxWM4ooywD7qP+QWSMpdVdc=;
+	b=jTSpk/AbHJlbYnTc2eYOBGMYX0boV/zCca8QoULs6m33LGgSrymQbGChGUouzmFcDiSv
+	 ByLj8wt8jyCaKufNlDP/XPHoemvskyzSDPNfm80S3RlUvqWy1B6smgoKB4W80cbFWqukI
+	 +i2WawJTQWiKMeNV3Pjt5vr0dKt9e8Otik4paNo3F0VxEqhXn0+KvtIHHa4sDpbHhRKyS
+	 dBgsw/lXqxT6HGSxPDACVfNY4JvneVvW2zD03mET0OT3VgUMjcHXgo2nh5pz8eEozWrAg
+	 MdxPx2ZpevgAkGuk9/CKh4CPvIlZ6VXcSCLCFuf2r6mqvURhzj2Wezk12uR9pp+lJIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ufMWWsjN;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UCFLwXzT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CC6606A31D;
-	Wed, 16 Dec 2026 00:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3C2606A32E
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:35:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ufMWWsjN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1C551F00936;
-	Wed, 16 Dec 2026 00:35:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UCFLwXzT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE921F00936;
+	Wed, 16 Dec 2026 00:35:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381307;
-	bh=7ZwDAGASeQ3mweKAWmilotxXPyZCKYgIps/Ffa8L/vc=;
+	d=linux-foundation.org; s=korg; t=1797381310;
+	bh=C6L+Air4ybxk35xQuHhdxxWM4ooywD7qP+QWSMpdVdc=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ufMWWsjN4t/SGpgP98ghlph76QY24I3c6YO3cwDLOHIQFVfc85EnFi2D3cEvO971O
-	 kugmrndzdFkmVNZYcvDG6z3DFc8QHMDJmIvxQasnAcHe7zBaIWNB68cUaCKUjThPjC
-	 mRgrTkSSNBasRha8l4oXJxHuwJWM50xsO4bdyHgg=
-Date: Tue, 15 Dec 2026 16:35:07 -0800
-To: mm-commits@vger.kernel.org,tongweilin@linux.alibaba.com,
-	stable@vger.kernel.org,leitao@debian.org,david@kernel.org,
-	catalin.marinas@arm.com,akpm@linux-foundation.org
+	b=UCFLwXzTR/iBztRZ61f8FSW6WO4lAPDnn0IBq6WC5JsKUZosqbnikW8FvPBJhr8JA
+	 DWN7Orq5TfvcCjicmk3efotvU282nTyTlGyARMtQexYjvsaejTEsXg9+n+BvisOEys
+	 DwXCfxf9KEjYvEK/nS7xCkIiiLoFaNvlhyShCvok=
+Date: Tue, 15 Dec 2026 16:35:09 -0800
+To: mm-commits@vger.kernel.org,tongweilin@linux.alibaba.com,leitao@debian.org,
+	david@kernel.org,catalin.marinas@arm.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261203152515.2270778-2-catalin.marinas@arm.com>
-References: <20261203152515.2270778-2-catalin.marinas@arm.com>
-Subject: [merged mm-stable] mm-kmemleak-take-kmemleak_lock-in-the-disable-time-object-cleanup.patch removed from -mm tree
-Message-Id: <20261216003507.C1C551F00936@smtp.kernel.org>
+In-Reply-To: <20261203152515.2270778-4-catalin.marinas@arm.com>
+References: <20261203152515.2270778-4-catalin.marinas@arm.com>
+Subject: [merged mm-stable] mm-kmemleak-annotate-the-lockless-accesses-to-the-enable-flags.patch removed from -mm tree
+Message-Id: <20261216003510.4DE921F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,123 +55,239 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: kmemleak: take kmemleak_lock in the disable-time object cleanup
+     Subject: mm: kmemleak: annotate the lockless accesses to the enable flags
 has been removed from the -mm tree.  Its filename was
-     mm-kmemleak-take-kmemleak_lock-in-the-disable-time-object-cleanup.patch
+     mm-kmemleak-annotate-the-lockless-accesses-to-the-enable-flags.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Catalin Marinas <catalin.marinas@arm.com>
-Subject: mm: kmemleak: take kmemleak_lock in the disable-time object cleanup
-Date: Thu, 03 Dec 2026 15:25:12 +0000
+Subject: mm: kmemleak: annotate the lockless accesses to the enable flags
+Date: Thu, 03 Dec 2026 15:25:14 +0000
 
-Patch series "mm: kmemleak: fix the disable-time cleanup races".
+kmemleak_enabled and kmemleak_free_enabled are read without a lock in
+the kmemleak callbacks while kmemleak_disable() and
+kmemleak_do_cleanup() clear them. Use READ_ONCE() and WRITE_ONCE() for
+these accesses. No functional change.
 
-When kmemleak is disabled at runtime, __kmemleak_do_cleanup() removes
-the objects without kmemleak_lock. A "clear" written to debugfs can run
-a second cleanup concurrently with cleanup_work's (reported by Weilin
-[1]) and callbacks such as kmemleak_free() that passed their enabled
-checks before the disable can still update the object tree and list
-(reported by Sashiko [2]). Both corrupt the tree and list.
-
-Patch 1 takes kmemleak_lock when removing each object in the cleanup,
-covering both cases. Patch 2 skips the hex dump in the report once frees
-are no longer tracked since the reported objects may have been freed.
-Patch 3 annotates the lockless accesses to the enable flags for
-completeness. I couldn't get KCSAN to trigger a warning.
-
-Tested on arm64 under Qemu with KASAN. On v7.4-rc1, writing "off" and
-then "clear" crashes reliably and patch 1 fixes it. The concurrent
-callback race needed some delays inserted to trigger a KASAN
-use-after-free in rb_erase() (also fixed by patch 1).
-
-LLM help (Claude): race analysis, testing, code and commit log
-checks/suggestions, identifying the hex dump problem fixed by patch 2.
-
-
-This patch (of 3):
-
-__kmemleak_do_cleanup() removes objects from object_list and the object
-tree without kmemleak_lock, assuming nothing else changes them once
-kmemleak is disabled. This is not the case:
-
-- a "clear" written to the debugfs file before cleanup_work has cleared
-  kmemleak_free_enabled runs the cleanup while frees are still tracked;
-
-- a "clear" written while cleanup_work's own cleanup is still running
-  starts a second, concurrent cleanup;
-
-- when kmemleak disables itself, e.g. on an __alloc_object() failure, a
-  kmemleak_free() or kmemleak_alloc() that passed its enabled check
-  before the flag was cleared can still update the tree and list.
-
-The concurrent updates corrupt the tree and list and lead to a
-use-after-free in rb_erase().
-
-Take kmemleak_lock when removing each object in the cleanup.
-
-Link: https://lore.kernel.org/20261203152515.2270778-1-catalin.marinas@arm.com
-Link: https://patch.msgid.link/20261203152515.2270778-2-catalin.marinas@arm.com
-Link: https://lore.kernel.org/r/149d93f2cfe20d355f4d9882ce2bf99030217772.1793871596.git.tongweilin@linux.alibaba.com [1]
-Link: https://sashiko.dev/#/bug/linux-d5496447-37ff-43f3-81ed-e1a5616df463 [2]
-Fixes: 2abd839aa7e6 ("kmemleak: Do not corrupt the object_list during clean-up")
+Link: https://patch.msgid.link/20261203152515.2270778-4-catalin.marinas@arm.com
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Weilin Tong <tongweilin@linux.alibaba.com>
-Closes: https://lore.kernel.org/r/149d93f2cfe20d355f4d9882ce2bf99030217772.1793871596.git.tongweilin@linux.alibaba.com
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-d5496447-37ff-43f3-81ed-e1a5616df463
+Cc: Weilin Tong <tongweilin@linux.alibaba.com>
 Cc: Breno Leitao <leitao@debian.org>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: <stable@vger.kernel.org>
 
- mm/kmemleak.c |   22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ mm/kmemleak.c |   46 +++++++++++++++++++++++-----------------------
+ 1 file changed, 23 insertions(+), 23 deletions(-)
 
---- a/mm/kmemleak.c~mm-kmemleak-take-kmemleak_lock-in-the-disable-time-object-cleanup
+--- a/mm/kmemleak.c~mm-kmemleak-annotate-the-lockless-accesses-to-the-enable-flags
 +++ a/mm/kmemleak.c
-@@ -620,7 +620,7 @@ static struct kmemleak_object *find_and_
+@@ -316,7 +316,7 @@ static void hex_dump_object(struct seq_f
+ 	 * Frees are no longer tracked, so the object may have been freed or
+ 	 * unmapped. The callers hold scan_mutex, under which the flag is cleared.
+ 	 */
+-	if (!kmemleak_free_enabled)
++	if (!READ_ONCE(kmemleak_free_enabled))
+ 		return;
  
- /*
-  * Remove an object from its object tree and object_list. Must be called with
-- * the kmemleak_lock held _if_ kmemleak is still enabled.
-+ * the kmemleak_lock held.
+ 	if (object->flags & OBJECT_PERCPU)
+@@ -1122,7 +1122,7 @@ void __ref kmemleak_alloc(const void *pt
+ {
+ 	pr_debug("%s(0x%px, %zu, %d)\n", __func__, ptr, size, min_count);
+ 
+-	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
++	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
+ 		create_object((unsigned long)ptr, size, min_count, gfp);
+ }
+ EXPORT_SYMBOL_GPL(kmemleak_alloc);
+@@ -1141,7 +1141,7 @@ void __ref kmemleak_alloc_percpu(const v
+ {
+ 	pr_debug("%s(0x%px, %zu)\n", __func__, ptr, size);
+ 
+-	if (kmemleak_enabled && ptr && !IS_ERR_PCPU(ptr))
++	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR_PCPU(ptr))
+ 		create_object_percpu((__force unsigned long)ptr, size, 1, gfp);
+ }
+ EXPORT_SYMBOL_GPL(kmemleak_alloc_percpu);
+@@ -1163,7 +1163,7 @@ void __ref kmemleak_vmalloc(const struct
+ 	 * A min_count = 2 is needed because vm_struct contains a reference to
+ 	 * the virtual address of the vmalloc'ed block.
+ 	 */
+-	if (kmemleak_enabled) {
++	if (READ_ONCE(kmemleak_enabled)) {
+ 		create_object((unsigned long)area->addr, size, 2, gfp);
+ 		object_set_excess_ref((unsigned long)area,
+ 				      (unsigned long)area->addr);
+@@ -1182,7 +1182,7 @@ void __ref kmemleak_free(const void *ptr
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (kmemleak_free_enabled && ptr && !IS_ERR(ptr))
++	if (READ_ONCE(kmemleak_free_enabled) && ptr && !IS_ERR(ptr))
+ 		delete_object_full((unsigned long)ptr, 0);
+ }
+ EXPORT_SYMBOL_GPL(kmemleak_free);
+@@ -1200,7 +1200,7 @@ void __ref kmemleak_free_part(const void
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
++	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
+ 		delete_object_part((unsigned long)ptr, size, 0);
+ }
+ EXPORT_SYMBOL_GPL(kmemleak_free_part);
+@@ -1216,7 +1216,7 @@ void __ref kmemleak_free_percpu(const vo
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (kmemleak_free_enabled && ptr && !IS_ERR_PCPU(ptr))
++	if (READ_ONCE(kmemleak_free_enabled) && ptr && !IS_ERR_PCPU(ptr))
+ 		delete_object_full((__force unsigned long)ptr, OBJECT_PERCPU);
+ }
+ EXPORT_SYMBOL_GPL(kmemleak_free_percpu);
+@@ -1236,7 +1236,7 @@ void __ref kmemleak_update_trace(const v
+ 
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (!kmemleak_enabled || IS_ERR_OR_NULL(ptr))
++	if (!READ_ONCE(kmemleak_enabled) || IS_ERR_OR_NULL(ptr))
+ 		return;
+ 
+ 	object = find_and_get_object((unsigned long)ptr, 1);
+@@ -1268,7 +1268,7 @@ void __ref kmemleak_not_leak(const void
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
++	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
+ 		make_gray_object((unsigned long)ptr);
+ }
+ EXPORT_SYMBOL(kmemleak_not_leak);
+@@ -1285,7 +1285,7 @@ void __ref kmemleak_transient_leak(const
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
++	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
+ 		reset_checksum((unsigned long)ptr);
+ }
+ EXPORT_SYMBOL(kmemleak_transient_leak);
+@@ -1299,7 +1299,7 @@ void __ref kmemleak_ignore_percpu(const
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (kmemleak_enabled && ptr && !IS_ERR_PCPU(ptr))
++	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR_PCPU(ptr))
+ 		make_black_object((unsigned long)ptr, OBJECT_PERCPU);
+ }
+ EXPORT_SYMBOL_GPL(kmemleak_ignore_percpu);
+@@ -1317,7 +1317,7 @@ void __ref kmemleak_ignore(const void *p
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
++	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
+ 		make_black_object((unsigned long)ptr, 0);
+ }
+ EXPORT_SYMBOL(kmemleak_ignore);
+@@ -1337,7 +1337,7 @@ void __ref kmemleak_scan_area(const void
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (kmemleak_enabled && ptr && size && !IS_ERR(ptr))
++	if (READ_ONCE(kmemleak_enabled) && ptr && size && !IS_ERR(ptr))
+ 		add_scan_area((unsigned long)ptr, size, gfp);
+ }
+ EXPORT_SYMBOL(kmemleak_scan_area);
+@@ -1355,7 +1355,7 @@ void __ref kmemleak_no_scan(const void *
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, ptr);
+ 
+-	if (kmemleak_enabled && ptr && !IS_ERR(ptr))
++	if (READ_ONCE(kmemleak_enabled) && ptr && !IS_ERR(ptr))
+ 		object_no_scan((unsigned long)ptr);
+ }
+ EXPORT_SYMBOL(kmemleak_no_scan);
+@@ -1371,7 +1371,7 @@ void __ref kmemleak_alloc_phys(phys_addr
+ {
+ 	pr_debug("%s(0x%px, %zu)\n", __func__, &phys, size);
+ 
+-	if (kmemleak_enabled)
++	if (READ_ONCE(kmemleak_enabled))
+ 		/*
+ 		 * Create object with OBJECT_PHYS flag and
+ 		 * assume min_count 0.
+@@ -1391,7 +1391,7 @@ void __ref kmemleak_free_part_phys(phys_
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, &phys);
+ 
+-	if (kmemleak_enabled)
++	if (READ_ONCE(kmemleak_enabled))
+ 		delete_object_part((unsigned long)phys, size, OBJECT_PHYS);
+ }
+ EXPORT_SYMBOL(kmemleak_free_part_phys);
+@@ -1405,7 +1405,7 @@ void __ref kmemleak_ignore_phys(phys_add
+ {
+ 	pr_debug("%s(0x%px)\n", __func__, &phys);
+ 
+-	if (kmemleak_enabled)
++	if (READ_ONCE(kmemleak_enabled))
+ 		make_black_object((unsigned long)phys, OBJECT_PHYS);
+ }
+ EXPORT_SYMBOL(kmemleak_ignore_phys);
+@@ -1534,7 +1534,7 @@ static void pointer_update_refs(struct k
   */
- static void __remove_object(struct kmemleak_object *object)
+ static int scan_should_stop(void)
  {
-@@ -2519,15 +2519,25 @@ static const struct file_operations kmem
- 
- static void __kmemleak_do_cleanup(void)
- {
--	struct kmemleak_object *object, *tmp;
-+	struct kmemleak_object *object;
-+	unsigned long flags;
- 	unsigned int cnt = 0;
+-	if (!kmemleak_enabled)
++	if (!READ_ONCE(kmemleak_enabled))
+ 		return 1;
  
  	/*
--	 * Kmemleak has already been disabled, no need for RCU list traversal
--	 * or kmemleak_lock held.
-+	 * Callbacks that passed their enabled checks before kmemleak was
-+	 * disabled may still be adding or removing objects.
- 	 */
--	list_for_each_entry_safe(object, tmp, &object_list, object_list) {
--		__remove_object(object);
-+	while (true) {
-+		raw_spin_lock_irqsave(&kmemleak_lock, flags);
-+		object = list_first_entry_or_null(&object_list,
-+						  struct kmemleak_object,
-+						  object_list);
-+		if (object)
-+			__remove_object(object);
-+		raw_spin_unlock_irqrestore(&kmemleak_lock, flags);
-+
-+		if (!object)
-+			break;
- 		__delete_object(object);
+@@ -2459,14 +2459,14 @@ static ssize_t kmemleak_write(struct fil
+ 		return ret;
  
- 		/* Call cond_resched() once per 64 iterations to avoid soft lockup */
+ 	if (strncmp(buf, "clear", 5) == 0) {
+-		if (kmemleak_enabled)
++		if (READ_ONCE(kmemleak_enabled))
+ 			kmemleak_clear();
+ 		else
+ 			__kmemleak_do_cleanup();
+ 		goto out;
+ 	}
+ 
+-	if (!kmemleak_enabled) {
++	if (!READ_ONCE(kmemleak_enabled)) {
+ 		ret = -EPERM;
+ 		goto out;
+ 	}
+@@ -2569,7 +2569,7 @@ static void kmemleak_do_cleanup(struct w
+ 	 * the memory accesses below is guaranteed by the kthread_stop()
+ 	 * function.
+ 	 */
+-	kmemleak_free_enabled = 0;
++	WRITE_ONCE(kmemleak_free_enabled, 0);
+ 	mutex_unlock(&scan_mutex);
+ 
+ 	if (!kmemleak_found_leaks)
+@@ -2591,13 +2591,13 @@ static void kmemleak_disable(void)
+ 		return;
+ 
+ 	/* stop any memory operation tracing */
+-	kmemleak_enabled = 0;
++	WRITE_ONCE(kmemleak_enabled, 0);
+ 
+ 	/* check whether it is too early for a kernel thread */
+ 	if (kmemleak_late_initialized)
+ 		schedule_work(&cleanup_work);
+ 	else
+-		kmemleak_free_enabled = 0;
++		WRITE_ONCE(kmemleak_free_enabled, 0);
+ 
+ 	pr_info("Kernel memory leak detector disabled\n");
+ }
 _
 
 Patches currently in -mm which might be from catalin.marinas@arm.com are
