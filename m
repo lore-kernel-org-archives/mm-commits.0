@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381588;
-	b=v4N2qn2ltX9ZoOEn1teSW9ZwXKLgsc/acTb3HRr5vo5/hYMh1mAUDTKm6Yt1c8PICGHm
-	 sERQX9Q1TlPLTLKvy0sx3fpFmrFrc2i9jg+PE0j9Ex1c9EwGo92tgRl8Aou4i5hgbbnYP
-	 cshVhxDc8somUpqKxGa6q8cCkNTq0W6BwPNx9Qy09OVjSMpNoXAXryrpNSqA3Hb9BgVMW
-	 raAL4mQPMlXIK1ncvyTlIlydlnxn2CorOankmNwZmBMRzsVh7MSH5Gud2DODAM65l9pw3
-	 7eGbVooXh2gztGugz9Z4CHCJznsZXRPMLBdFl4IPGu6k7HoiJIhpcSrrYrarlSmD4oA==
+	t=1797381589;
+	b=0R7LKVBXUtiI9JShHbIocy3q9DcDLtIX56/RLj59UpsSS3Fpx3XJGFuf7tfTUDmjTcs/
+	 DUMc6Ski4zDMi/pf8VAy2+dh08ItKCSmi8as9Zt3YxqCyEYATq9Nbeepk4REwXP6TM3BT
+	 88eplNo75cBjUDvX6dNYzCSKDkpKAhtn1N5dD3wK2QDV8Fa62Eqg5G1PjqPqhrRwuUJtV
+	 GMgzko7LHkRZ1PXU9HfD2UtacPzBRn0zjslmZY8oL/HT7miGkHA1Rw2yb2HgcEF8nvf/p
+	 YcOAjMt5loZ+CNdpnTN7omfYN3Yj9Oh+8/W4cXec8bZPf8LasDg/kjyIPjIuwEzKB6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381589;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=B/lHwAH+U6GrPem5HM5Ie0vs7b/VQSat+trCUqjsXSg=;
-	b=yX/hfo84rbMzzLWfmfVedajxiOYc8n1hiyTuLwwKfHm8tEiLjTNf/Wnw56iEZ1XNSjK/
-	 pDR7yowXyQQ7dYMepL9oxIitfG4/qFVX05CVZv3WeWCOKG5DNcPyKcKzM/shLjFYur9HC
-	 YOaxFX6bHhrF7W475G+Gn+dMX7SgAMxa5LD37LNF7tzQAWz/MaV/u/Ev4YIAReu/431x4
-	 c7AuNZLTn+hIhMVEWEBqkrfsS85lo/Ae5XDbUDB6qBn+ilxn27ylWaP6O98iucHNkPOZn
-	 rwrmv7HSaToVR+prxa0j8RW8oFzeG5MM+xc+ZNCFdOhznybJ4DFhXdvLr7rleuFS/LQ==
+	bh=4+sqIj6hv/WwDPnvge6x52YtCXUwS/b7R7v6VRUuQF8=;
+	b=R+rKkIJ2fzzPhS7GamGZxLuMWD+/JdUDXH32XpwEIWPEFtUSr9I5Q4zQlwXbyZc6T0a5
+	 PnYbvRHfQ1rKuKg1FG7oFpMu3vGFewsIXa3RdzeGc34SVLW3RDDwYSdDCFI36jae1eBsY
+	 OtoY9rzTPpUed4TkIgAx/1uwpElyz/VPHRpLcL6y5avUWeVlB3nG/zVnB+vNwKnOE733d
+	 YDmsuSzaw6PeEsYNWkslJeXUTl/iSEesGGltALhcRYS6If4jeC2CBk4uQbK7Q7BfnGsuu
+	 jWp68A9OPhfw/xj/LD/ZeGu8oWJOLeiGaonchbI9+znda0fTpixcbB2ral81IcRV7gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=svuOcJae;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AcXOTA+X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDB0606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18581606A31F
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=svuOcJae
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB7911F00936;
-	Wed, 16 Dec 2026 00:39:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=AcXOTA+X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DB91F01562;
+	Wed, 16 Dec 2026 00:39:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381587;
-	bh=B/lHwAH+U6GrPem5HM5Ie0vs7b/VQSat+trCUqjsXSg=;
+	d=linux-foundation.org; s=korg; t=1797381588;
+	bh=4+sqIj6hv/WwDPnvge6x52YtCXUwS/b7R7v6VRUuQF8=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=svuOcJaeC8kUTokIzEI1cjCP0cMjaSQvP+Z2z0LL3iB68hlJNLFoGRYMHO7o5l/cl
-	 c1l5I/eowIHE7WIxKryNtH6Kw7DFzsnjmsW+El6dDi/YY1VV9Mwinw2wu/7yRoY1sw
-	 SZJTXNLUmlTfLbKVTHVTOENeTI3WjMTWrOCBu/UI=
-Date: Tue, 15 Dec 2026 16:39:47 -0800
-To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
-	shakeel.butt@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,ljs@kernel.org,
-	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
-	chenridong@xiaomi.com,akpm@linux-foundation.org
+	b=AcXOTA+XhqwyOiElQjNNkUukhy04ejDyvIX8t9JZFBzZpQ9dIMRrygmvDlLtL4LAl
+	 VU4rcZGi5erQR/zQCSVXTAWW947LDMt0OwOu1Qs7Duv16lLigM8+B+0rMZa987z4KV
+	 kdMu/6EViu6VqKauq7OLeqswTuQWSrPEVgRCoPEE=
+Date: Tue, 15 Dec 2026 16:39:48 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,nphamcs@gmail.com,muchun.song@linux.dev,
+	mhocko@kernel.org,kasong@tencent.com,harry@kernel.org,hannes@cmpxchg.org,
+	chrisl@kernel.org,yosry@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261207071321.3788560-1-ridong.chen@linux.dev>
-References: <20261207071321.3788560-1-ridong.chen@linux.dev>
-Subject: [merged mm-stable] mm-mglru-prefetch-the-previous-folio-in-scan_folios.patch removed from -mm tree
-Message-Id: <20261216003947.AB7911F00936@smtp.kernel.org>
+In-Reply-To: <20261208222554.1468689-1-yosry@kernel.org>
+References: <20261208222554.1468689-1-yosry@kernel.org>
+Subject: [merged mm-stable] mm-zswap-rename-mem_cgroup_zswap_writeback_enabled.patch removed from -mm tree
+Message-Id: <20261216003948.D4DB91F01562@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,113 +57,125 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mglru: prefetch the previous folio in scan_folios()
+     Subject: mm: zswap: rename mem_cgroup_zswap_writeback_enabled()
 has been removed from the -mm tree.  Its filename was
-     mm-mglru-prefetch-the-previous-folio-in-scan_folios.patch
+     mm-zswap-rename-mem_cgroup_zswap_writeback_enabled.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Ridong Chen <chenridong@xiaomi.com>
-Subject: mm/mglru: prefetch the previous folio in scan_folios()
-Date: Mon, 07 Dec 2026 15:13:21 +0800
+From: Yosry Ahmed <yosry@kernel.org>
+Subject: mm: zswap: rename mem_cgroup_zswap_writeback_enabled()
+Date: Tue, 08 Dec 2026 22:25:53 +0000
 
-isolate_lru_folios() and inc_min_seq() prefetch the next folio on the list
-while walking it, but scan_folios() does not.  scan_folios() runs under
-the lruvec lock, so the cache miss on each folio's flags and lru fields is
-paid while the lock is held.
+In preparation for adding a folio_*() variant, shorten the already long
+name by replacing the mem_cgroup_*() prefix with memcg_*().
 
-Prefetch the next folio, like isolate_lru_folios() does.  scan_folios()
-takes folios from the tail, so the next one is the previous entry on the
-list.
+No functional change intended.
 
-When many tasks reclaim from the same memcg, they serialize on the lruvec
-lock, so shortening the critical section also shortens the wait of the
-other reclaimers.  That is why the gain grows with the number of threads.
-
-Test: random 4K pread() on files 3x the memcg limit, one thread per CPU,
-all threads in one memcg, base and patched interleaved in one boot.
-
-On an arm64 tablet with 8 CPUs, reads per second per thread (5 rounds):
-
-  threads    base     prefetch
-     1     180688      +1.5%
-     2     189663      +2.0%
-     4     181787      +3.2%
-     6     168018      +3.8%
-     8     146523      +6.1%
-
-On x86 (i7-13700HX), 3 rounds:
-
-1. Single thread, toplev:
-
-                  base    prefetch
-  Memory_Bound    37.0%   35.8%
-    DRAM_Bound    14.1%   13.6%
-
-The difference is within noise. perf stat shows the prefetch does cut
-misses, per 1000 reads:
-
-                      base      prefetch
-  L2 miss loads        9621       9151    -4.9%
-  L3 miss loads        3512       3201    -8.8%
-  stalls_l2_miss    1005849     949796    -5.6%
-  stalls_l3_miss     721517     671991    -6.9%
-  cycles            5171345    5155932    -0.3%
-
-The saved cycles are only about 1% of the total, so single-thread
-throughput doesn't change.
-
-2. Multiple threads, perf lock contention on the lruvec lock:
-
-  threads   avg wait            max wait
-     8      17.7 -> 15.7us      76 ->  68us
-    16      52.0 -> 39.5us     200 -> 163us
-    24     116.4 -> 87.9us     332 -> 252us
-
-The number of contentions stays about the same, but each wait gets
-shorter, so the gain comes from the lock being held for less time.
-
-3. Throughput:
-
-  threads     1      8      16      24
-            +0.6%  +1.9%  +8.4%  +15.5%
-
-Link: https://patch.msgid.link/20261207071321.3788560-1-ridong.chen@linux.dev
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+Link: https://patch.msgid.link/20261208222554.1468689-1-yosry@kernel.org
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Baoquan He <baoquan.he@linux.dev>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: SJ Park <sj@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: David Hildenbrand <david@kernel.org>
 Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Christopher Li <chrisl@kernel.org>
 Cc: Kairui Song <kasong@tencent.com>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
 
- mm/vmscan.c |    2 ++
- 1 file changed, 2 insertions(+)
+ include/linux/memcontrol.h |    4 ++--
+ mm/memcontrol.c            |    2 +-
+ mm/page_io.c               |    2 +-
+ mm/zswap.c                 |    8 ++++----
+ 4 files changed, 8 insertions(+), 8 deletions(-)
 
---- a/mm/vmscan.c~mm-mglru-prefetch-the-previous-folio-in-scan_folios
-+++ a/mm/vmscan.c
-@@ -5146,6 +5146,8 @@ static int scan_folios(unsigned long nr_
- 			struct folio *folio = lru_to_folio(head);
- 			int delta = folio_nr_pages(folio);
+--- a/include/linux/memcontrol.h~mm-zswap-rename-mem_cgroup_zswap_writeback_enabled
++++ a/include/linux/memcontrol.h
+@@ -1952,7 +1952,7 @@ static inline void mem_cgroup_calculate_
+ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
+ void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
+ void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
+-bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg);
++bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg);
+ #else
+ static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
+ {
+@@ -1966,7 +1966,7 @@ static inline void obj_cgroup_uncharge_z
+ 					     size_t size)
+ {
+ }
+-static inline bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
++static inline bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
+ {
+ 	/* if zswap is disabled, do not block pages going to the swapping device */
+ 	return true;
+--- a/mm/memcontrol.c~mm-zswap-rename-mem_cgroup_zswap_writeback_enabled
++++ a/mm/memcontrol.c
+@@ -6417,7 +6417,7 @@ void obj_cgroup_uncharge_zswap(struct ob
+ 	rcu_read_unlock();
+ }
  
-+			prefetchw_prev_lru_folio(folio, head);
-+
- 			VM_WARN_ON_ONCE_FOLIO(folio_test_unevictable(folio), folio);
- 			VM_WARN_ON_ONCE_FOLIO(folio_test_active(folio), folio);
- 			VM_WARN_ON_ONCE_FOLIO(folio_is_file_lru(folio) != type, folio);
+-bool mem_cgroup_zswap_writeback_enabled(const struct mem_cgroup *memcg)
++bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg)
+ {
+ 	/* if zswap is disabled, do not block pages going to the swapping device */
+ 	if (!zswap_is_enabled())
+--- a/mm/page_io.c~mm-zswap-rename-mem_cgroup_zswap_writeback_enabled
++++ a/mm/page_io.c
+@@ -252,7 +252,7 @@ int swap_writeout(struct swap_io_ctx *ct
+ 	}
+ 
+ 	rcu_read_lock();
+-	if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
++	if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
+ 		rcu_read_unlock();
+ 		folio_mark_dirty(folio);
+ 		return AOP_WRITEPAGE_ACTIVATE;
+--- a/mm/zswap.c~mm-zswap-rename-mem_cgroup_zswap_writeback_enabled
++++ a/mm/zswap.c
+@@ -938,7 +938,7 @@ static bool zswap_compress(struct folio
+ 	 */
+ 	if (comp_ret) {
+ 		rcu_read_lock();
+-		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
++		if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
+ 			rcu_read_unlock();
+ 			goto unlock;
+ 		}
+@@ -1285,7 +1285,7 @@ static unsigned long zswap_shrinker_scan
+ 	struct blk_plug plug;
+ 
+ 	if (!zswap_shrinker_enabled ||
+-			!mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
++			!memcg_zswap_writeback_enabled(sc->memcg)) {
+ 		sc->nr_scanned = 0;
+ 		return SHRINK_STOP;
+ 	}
+@@ -1313,7 +1313,7 @@ static unsigned long zswap_shrinker_coun
+ 	unsigned long nr_backing, nr_stored, nr_freeable, nr_disk_swapins_cur,
+ 		nr_remain;
+ 
+-	if (!zswap_shrinker_enabled || !mem_cgroup_zswap_writeback_enabled(memcg))
++	if (!zswap_shrinker_enabled || !memcg_zswap_writeback_enabled(memcg))
+ 		return 0;
+ 
+ 	/*
+@@ -1405,7 +1405,7 @@ static int shrink_memcg(struct mem_cgrou
+ 	int nid, shrunk = 0, scanned = 0;
+ 	struct blk_plug plug;
+ 
+-	if (!mem_cgroup_zswap_writeback_enabled(memcg))
++	if (!memcg_zswap_writeback_enabled(memcg))
+ 		return -ENOENT;
+ 
+ 	/*
 _
 
-Patches currently in -mm which might be from chenridong@xiaomi.com are
+Patches currently in -mm which might be from yosry@kernel.org are
 
-mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch
 
