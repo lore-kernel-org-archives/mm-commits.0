@@ -1,65 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381649;
-	b=FC9b0YsQWLkKMgxCpiKS7ADVQi9Z5CGRAhpIFiwHu+tqwZWDXjnwJvfLZCs93WU8TllU
-	 Owr8Q7HlOEvHX06IQPlhwaUi2dEKb9rUyRiHG8XJumRgwvBeLrjsEJxQ56FEz+5dljfXH
-	 JNmz75j4VTw1D1JxuC6YgFhqm22zPt2MaSdQnalBxSl1Z+tAmtQMUB5TUdClg3HC5s411
-	 5xcA56RfsIicTSjuZHAT3vm4QRb93glrqmKOC6EpFq7KILW+ag3vIVaU+7ru14Db/0qD2
-	 vNKSsFSjp/p6MJPItRrtmiPK0BBHSqYXbu2qEntTTOZym1Jvv0ZLciJyeK4IB9/bGWQ==
+	t=1797381652;
+	b=mIq2SJnI0dXnZSrdUcFj7FzVEswGgdizgutiEhwncvPrOEAwVsglUcZPbqgr824Dh5tt
+	 6+l8ibQLFTTdrQ/fWFj1f+s7Gh2fduu6m0RPAAhzOylzYX46YODpSojrH6ITzT9AhNpRY
+	 O/Kly0haT3Ah4Uvqe0rIeeWGZGqBmBhUcTqsWuDZQ3ubQtxUAGr/PynTPYQ+zBHhJatY8
+	 DFdTPm5XHY1NnYQYDtLOS8baa2R9LyqpXbguPYVYhg0oqq6U7kkcmEfP/zTDhuRbf92nk
+	 gBmTsnJ/mzugqPVWoK9CPRwyU4ZgsFm09XX7BBz36tRrebSujdc0ZRYnmgAoruHlXNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381652;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=MrGukzl+0SukMZgpFwZ4yXNEbDZX8h8x9M4SHbYUong=;
-	b=R+BrJ+ku9nKqIwo+YFy2hESJHkRXeN94vY+soMo6Q6fBpy8u62h60hz9XLI4tFWczQJK
-	 WLrKuVIFFh+497FwJdiYyD4xzR+pmrpKbX3VoA9F0yUiLa+MQfdp2RgTsrQUw75GT2zpY
-	 h/T8Jc0eEi7fuebdeFa4+tzVQOSsKfjdMuPC8/yYZjrzQctBSGdZtJ+qXlZGZ/nLd+Kex
-	 fL+FALqox2HlFgwdZoInOJrij4i/ze9H/OBM7JitllvOnMk6fG5I5mQ8MEc1opvB+4LXe
-	 udOLepAl9rN+tTy9+mFRsdOcXLlDpx6ZhZHErfvwy1f4/U1TxMQp0kYvvl7dhzlc8Vw==
+	bh=vRxgpdF3/EA3Dx017gpNS88qU9RaxM5+QKmRud+d2io=;
+	b=NW5iMu0I3L1NoDCGyrrzdorvL/lKTdao6wfNQMxG36MGf8LTkcZVf4Vnx9VT2fvFtLYl
+	 1MmL2HMFhFqhodGhROHT+CoefZh9zYnYR1kTbUqViRLkSdLAj2IyIve7HCdX7XuiXBlrO
+	 x+ztZlapI1HK/6oWdIWoZC9klH6IW/Li3QO1oC7jnU+o0nr6DzajYq/LYtHpZdjWTc8Yl
+	 yBC8VbyWnfbu0R6tUDNJVC3c6k6FwCoP/4Bs3g464n04C927frOBCm628gP7/vyjTFynn
+	 8STNn2SoixwPNYoZ5iCG+cC9qBZk80sQypBD6zjij2CxQnnb4Jeb01T8I6FjCP2tzoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BYGOTa6Z;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y+Tn7vGs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD243606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8F9606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BYGOTa6Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78B731F00936;
-	Wed, 16 Dec 2026 00:40:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y+Tn7vGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C171F00936;
+	Wed, 16 Dec 2026 00:40:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381649;
-	bh=MrGukzl+0SukMZgpFwZ4yXNEbDZX8h8x9M4SHbYUong=;
+	d=linux-foundation.org; s=korg; t=1797381652;
+	bh=vRxgpdF3/EA3Dx017gpNS88qU9RaxM5+QKmRud+d2io=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=BYGOTa6Z1iO77m7/kqIBjgxnRY0vew4euNKdVDI+C4wZUEWoaRhqtvhPICrvbtn+a
-	 /6N+ZzcfrIJtez3Qf8FJ5hsnyXiRs4T+Ug7waw4rOCtv2ZjOFVidQExAlv0F7K5w5c
-	 VSX2lwZF49v/VMy7QlCjBXLMqC4wyaavwZyw8NGU=
-Date: Tue, 15 Dec 2026 16:40:49 -0800
+	b=y+Tn7vGstfI1/bSItSD3N+ehosuoHboNkp2OyNqf1UnOBKOOj5ZfZjZyvxWDCscRn
+	 OVzhT/4CL1vKIoCLqVmwPU8eBBOiHCI9/9DBHi6NXBGco9wu48JbVNTDsKCHLj8KRN
+	 pzk+xa5OuewMKiei7Z9W8rwp6HWWvaRJvC2Qj6bk=
+Date: Tue, 15 Dec 2026 16:40:52 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuanchu@google.com,
 	youngjun.park@lge.com,yosry@kernel.org,ying.huang@linux.alibaba.com,
 	xu.xin@linux.dev,weixugc@google.com,vbabka@kernel.org,usama.arif@linux.dev,
 	tj@kernel.org,surenb@google.com,shakeel.butt@linux.dev,ryan.roberts@arm.com,
-	rppt@kernel.org,roman@kernel.org,roman.gushchin@linux.dev,
-	rientjes@google.com,riel@surriel.com,qi.zheng@linux.dev,pratyush@kernel.org,
-	pfalcato@suse.de,peterx@redhat.com,pasha.tatashin@soleen.com,
-	nphamcs@gmail.com,nico.pache@linux.dev,nao.horiguchi@gmail.com,
-	muchun.song@linux.dev,mhocko@kernel.org,matthew.brost@intel.com,
-	linmiaohe@huawei.com,liam@infradead.org,lance.yang@linux.dev,
-	kasong@tencent.com,kas@kernel.org,joshua.hahnjy@gmail.com,
-	jhubbard@nvidia.com,jgg@ziepe.ca,jannh@google.com,harry@kernel.org,
-	hao.li@linux.dev,hannes@cmpxchg.org,graf@amazon.com,gourry@gourry.net,
-	dev.jain@arm.com,dennis@kernel.org,david@kernel.org,cl@gentwo.org,
-	chrisl@kernel.org,chengming.zhou@linux.dev,byungchul@sk.com,
+	rppt@kernel.org,roman.gushchin@linux.dev,rientjes@google.com,
+	riel@surriel.com,qi.zheng@linux.dev,pratyush@kernel.org,pfalcato@suse.de,
+	peterx@redhat.com,pasha.tatashin@soleen.com,nphamcs@gmail.com,
+	nico.pache@linux.dev,nao.horiguchi@gmail.com,muchun.song@linux.dev,
+	mhocko@kernel.org,matthew.brost@intel.com,linmiaohe@huawei.com,
+	liam@infradead.org,lance.yang@linux.dev,kasong@tencent.com,kas@kernel.org,
+	joshua.hahnjy@gmail.com,jhubbard@nvidia.com,jgg@ziepe.ca,jannh@google.com,
+	harry@kernel.org,hao.li@linux.dev,hannes@cmpxchg.org,graf@amazon.com,
+	gourry@gourry.net,dev.jain@arm.com,dennis@kernel.org,david@kernel.org,
+	cl@gentwo.org,chrisl@kernel.org,chengming.zhou@linux.dev,byungchul@sk.com,
 	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
 	axelrasmussen@google.com,apopple@nvidia.com,ljs@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-8-01225afefe67@kernel.org>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-8-01225afefe67@kernel.org>
-Subject: [merged mm-stable] maintainers-remove-inactive-slab-reviewers.patch removed from -mm tree
-Message-Id: <20261216004049.78B731F00936@smtp.kernel.org>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
+Subject: [merged mm-stable] maintainers-remove-inactive-zswap-reviewer.patch removed from -mm tree
+Message-Id: <20261216004052.86C171F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -71,34 +70,28 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: MAINTAINERS: remove inactive slab reviewers
+     Subject: MAINTAINERS: remove inactive zswap reviewer
 has been removed from the -mm tree.  Its filename was
-     maintainers-remove-inactive-slab-reviewers.patch
+     maintainers-remove-inactive-zswap-reviewer.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: MAINTAINERS: remove inactive slab reviewers
-Date: Mon, 14 Dec 2026 10:13:16 +0000
+Subject: MAINTAINERS: remove inactive zswap reviewer
+Date: Mon, 14 Dec 2026 10:13:17 +0000
 
-Over the past 12 months 333 series touched the slab entry, drawing 1,487
+Over the past 12 months 189 series touched the zswap entry, drawing 893
 replies.
 
-Roman Gushchin - 2 replies.
-Christoph Lameter - 7 replies.
-David Rientjes - 5 replies.
+Chengming Zhou - 2 replies.
 
-Remove all three as reviewers.
+Remove them as a reviewer.
 
-Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-8-01225afefe67@kernel.org
+Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Harry Yoo (Meta) <harry@kernel.org>
-Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Acked-by: Roman Gushchin <roman@kernel.org>
-Acked-by: David Rientjes <rientjes@google.com>
 Cc: Miaohe Lin <linmiaohe@huawei.com>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
 Cc: Mike Rapoport <rppt@kernel.org>
@@ -127,6 +120,9 @@ Cc: Gregory Price <gourry@gourry.net>
 Cc: Ying Huang <ying.huang@linux.alibaba.com>
 Cc: Alistair Popple <apopple@nvidia.com>
 Cc: Michal Hocko <mhocko@kernel.org>
+Cc: David Rientjes <rientjes@google.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>
 Cc: Hao Li <hao.li@linux.dev>
 Cc: Christoph Lameter <cl@gentwo.org>
 Cc: Roman Gushchin <roman.gushchin@linux.dev>
@@ -151,21 +147,19 @@ Cc: Jann Horn <jannh@google.com>
 Cc: Rik van Riel <riel@surriel.com>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
 
- MAINTAINERS |    3 ---
- 1 file changed, 3 deletions(-)
+ MAINTAINERS |    1 -
+ 1 file changed, 1 deletion(-)
 
---- a/MAINTAINERS~maintainers-remove-inactive-slab-reviewers
+--- a/MAINTAINERS~maintainers-remove-inactive-zswap-reviewer
 +++ a/MAINTAINERS
-@@ -17859,9 +17859,6 @@ MEMORY MANAGEMENT - SLAB ALLOCATOR
- M:	Vlastimil Babka <vbabka@kernel.org>
- M:	Harry Yoo <harry@kernel.org>
- R:	Hao Li <hao.li@linux.dev>
--R:	Christoph Lameter <cl@gentwo.org>
--R:	David Rientjes <rientjes@google.com>
--R:	Roman Gushchin <roman.gushchin@linux.dev>
+@@ -30976,7 +30976,6 @@ ZSWAP COMPRESSED SWAP CACHING
+ M:	Johannes Weiner <hannes@cmpxchg.org>
+ M:	Yosry Ahmed <yosry@kernel.org>
+ M:	Nhat Pham <nphamcs@gmail.com>
+-R:	Chengming Zhou <chengming.zhou@linux.dev>
  L:	linux-mm@kvack.org
  S:	Maintained
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/slab.git slab/for-next
+ F:	Documentation/admin-guide/mm/zswap.rst
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
