@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381582;
-	b=JCnWVP3riNvyFjAlMbv4MxHcG03wehHzdlJpVnqWE64+IEKmkx/dSJxPQZzjvFsfh57D
-	 pyaY/R2s5psfBDHgUg4bXhhNKoNGBkVO1jz6AZjN1n3bMHwy2DT3LoIplPRWI3q8c8PnA
-	 bvKuJXDhOVDY3yKHDEKV+JkJZ3w3QQhFpuYpQ2HN5QpozHBcgxQZzp9/vjoTdZ7ulF1gx
-	 zNoKufEAUg/pB7P970lOrnOSmwarUqxrt/EJRneNS8aWTKU+b+BUe2v/FMWzAkNdF/0Jn
-	 hoeFtIobqWz/leZ+15lN3QHZLtn9rmEB4yJQVc/6gUQMgXJQB3+eUaMtP4A2020vOPg==
+	t=1797381583;
+	b=MYqMElwDk6cCyegaoFSJxkXTsp5Il4Wly4FpQWZr6BHgYLjcSdX3RZNXiLjLJb2GK+fE
+	 HMtFO8RC/4IHnDksiQQBNQPCoMrOxNY6yR5I++Ot2IpWsHMZJ0pWty5zAnkGI2rhq0GLH
+	 6cK3UB4QvACN9rggnudndPW2C0N3yVVrwY1aeweK8fnlKE6W6FhX2JLkuIkpTL0L5IMOp
+	 SjgrP5pfAVN8nhsxsFb7ubqMt6jp6mkJi3Dsm3mR2sDc/Xs3rawV68Mdoh4zgu+gjbe9k
+	 5mtbd77wU21ytojSxmdrKKnlTJTQFy92zYOTHg4lVckmIGz2ShKZCz0uU0YL55X3AjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381583;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=DpBSbwYO+cdKpLrKIKAL/9tq0cjP/WSKavedtR/996I=;
-	b=bbdQEZSaCYrN1rvRXEbrTo+b+9q7Mi6NxLJvI1NIIdca7x9DjqJAB2zVPa4NEJJe/l1Z
-	 8owpsmKKPa27mWmMSUyG1zVU1qSeobZ5Z5rOvvZm+8H+8glX7GfPNSuV21RqoN29KqxsK
-	 kgFghcT/+ZmaOOl/iAilXhx+5o86KGozqkhH3P9qEM11JLJDu0CzNrqEKhTV6t5Fcp3ip
-	 kCKMcePgNC2yTI4KrQUjlG+VSoMAwyVZeKPjYApdlLetE6joWtoW2KswoaELRqxwUscx0
-	 V7GW7LjRp2A6Q+NLsE0j+yKtmj0zTzsjpXwlmvOPh3eQS9I8FH3PudWVTtywA5i73LQ==
+	bh=hFdnnNs6s6pTCfTMkM3ICTMeF9zdxmMeJ9naeL3dmkw=;
+	b=GpWCuzGUiY/FIZqdznJDryfUBToZ0rlCHUCCXWdFaHR2m/vtRM2NvvQpPtwveuFY0aFt
+	 EG4e1tYYuov+sk6f73p9wZBzh5/HYYo5hhrnJdCpvhvtAmB86z1f5hwffC/ZJyEFXTh8T
+	 k0lIoAw1CYFbTo6t6vwXsy+0WoXwJHGPfJvqDtx/0RKyr1EFf9sYSjSTVF/FRNKUqZdcc
+	 sywe7McL/Pp4VHWfODwyGwssBxuWx+zT4Q4+Gal6aWWA0EfujMsDC/i6+2dhaKCDvQcK+
+	 wfVD9qI0r2Qhot8sSsSvSMiTBJSyN7yKVJpnNH+lOYSa8pO3DXraOdTkJ60Wnbs/65Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1u2JUKBr;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="jK1Ceh/A";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15557606A31F
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E6AE606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1u2JUKBr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2CBF1F00936;
-	Wed, 16 Dec 2026 00:39:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=jK1Ceh/A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07FD21F00936;
+	Wed, 16 Dec 2026 00:39:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381581;
-	bh=DpBSbwYO+cdKpLrKIKAL/9tq0cjP/WSKavedtR/996I=;
+	d=linux-foundation.org; s=korg; t=1797381583;
+	bh=hFdnnNs6s6pTCfTMkM3ICTMeF9zdxmMeJ9naeL3dmkw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1u2JUKBrW18cGLkSPYsSaqDx3uNb9/fE4j83csd8aMyN1FU6obh39iPSpYNwHa8a3
-	 9NdQSkZAaBaqtI7tbcHNGVo/U7yX8pNnfPstjxOW6o5FZ+7ip46hS2XsgzDh4Ue0SD
-	 c63Tgb46CohA/o3A5X94wl5IVogB0n9Rsrtdp25Q=
-Date: Tue, 15 Dec 2026 16:39:41 -0800
+	b=jK1Ceh/AlqgBSXm2BezDNA1KAIGwOCPrrq58XDvThgLqXNFbjuM13JbQBSB9mvZfT
+	 UjUqex0jQdGYW75BA1/9TyEFruGU4haqZXkvtZbkq/k9Ob/pRed/X3I5ElUNeTuDNf
+	 +gKuSVHcJmDGkDdqejOl/YBBDSucIl85OFZl7d9U=
+Date: Tue, 15 Dec 2026 16:39:42 -0800
 To: mm-commits@vger.kernel.org,rppt@kernel.org,ritesh.list@gmail.com,
 	qi.zheng@linux.dev,pavrampu@linux.ibm.com,mpe@ellerman.id.au,
 	maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
 	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205032627.4745-5-songmuchun@bytedance.com>
-References: <20261205032627.4745-5-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch removed from -mm tree
-Message-Id: <20261216003941.D2CBF1F00936@smtp.kernel.org>
+In-Reply-To: <20261205032627.4745-6-songmuchun@bytedance.com>
+References: <20261205032627.4745-6-songmuchun@bytedance.com>
+Subject: [merged mm-stable] powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch removed from -mm tree
+Message-Id: <20261216003943.07FD21F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -58,38 +58,36 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/sparse-vmemmap: support PMD mappings spanning sections
+     Subject: powerpc/mm: remove radix-specific vmemmap PMD overrides
 has been removed from the -mm tree.  Its filename was
-     mm-sparse-vmemmap-support-pmd-mappings-spanning-sections.patch
+     powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/sparse-vmemmap: support PMD mappings spanning sections
-Date: Sat, 05 Dec 2026 11:26:24 +0800
+Subject: powerpc/mm: remove radix-specific vmemmap PMD overrides
+Date: Sat, 05 Dec 2026 11:26:25 +0800
 
-Some architectures can use a PMD-sized vmemmap mapping that covers the
-vmemmap space for more than one sparsemem section.  When such a mapping
-is created for one section, a later HVO-capable section covered by the
-same PMD can find the PMD mapping already populated.
+PowerPC radix vmemmap population has private implementations of
+vmemmap_set_pmd() and vmemmap_check_pmd() that duplicate the generic
+helpers in mm/sparse-vmemmap.c.
 
-That PMD entry is ordinary vmemmap backing, not an HVO-specific mapping
-for this section.  So mark the section as not HVO-enabled.
+Remove the radix-specific overrides so the common helpers are used
+instead, along with the per-PTE ptesync in
+radix__vmemmap_pte_populate(). Since commit 4edd70ee6a7d
+("mm/sparse-vmemmap: flush_cache_vmap() after hotplugging vmemmap"),
+the generic sparse vmemmap code calls flush_cache_vmap() after vmemmap
+population. On PowerPC, that provides the necessary ptesync.
 
-An existing PMD mapping can be reused only if it came from ordinary
-vmemmap population for a neighboring section in the same PMD-sized
-vmemmap range.  If the naturally aligned HVO-capable compound page spans
-that whole range, the mapping must have been left behind by an earlier
-removal path, so warn and fail instead.
-
-Link: https://patch.msgid.link/20261205032627.4745-5-songmuchun@bytedance.com
+[songmuchun@bytedance.com: fix powerpc by using __pa()]
+  Link: https://patch.msgid.link/20261205050238.35554-1-songmuchun@bytedance.com
+Link: https://patch.msgid.link/20261205032627.4745-6-songmuchun@bytedance.com
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Chris Down <chris@chrisdown.name>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
 Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
@@ -97,46 +95,65 @@ Cc: David Hildenbrand <david@kernel.org>
 Cc: Michael Ellerman <mpe@ellerman.id.au>
 Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
 Cc: Pavithra <pavrampu@linux.ibm.com>
+Cc: Qi Zheng <qi.zheng@linux.dev>
 
- mm/sparse-vmemmap.c |   19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ arch/powerpc/mm/book3s64/radix_pgtable.c |   26 ---------------------
+ mm/sparse-vmemmap.c                      |    2 -
+ 2 files changed, 1 insertion(+), 27 deletions(-)
 
---- a/mm/sparse-vmemmap.c~mm-sparse-vmemmap-support-pmd-mappings-spanning-sections
+--- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides
++++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
+@@ -978,31 +978,6 @@ int __meminit radix__vmemmap_create_mapp
+ 	return 0;
+ }
+ 
+-int __meminit vmemmap_check_pmd(pmd_t *pmdp, int node,
+-				unsigned long addr, unsigned long next)
+-{
+-	int large = pmd_leaf(*pmdp);
+-
+-	if (large)
+-		vmemmap_verify(pmdp_ptep(pmdp), node, addr, next);
+-
+-	return large;
+-}
+-
+-void __meminit vmemmap_set_pmd(pmd_t *pmdp, void *p, int node,
+-			       unsigned long addr, unsigned long next)
+-{
+-	pte_t entry;
+-	pte_t *ptep = pmdp_ptep(pmdp);
+-
+-	VM_BUG_ON(!IS_ALIGNED(addr, PMD_SIZE));
+-	entry = pfn_pte(__pa(p) >> PAGE_SHIFT, PAGE_KERNEL);
+-	set_pte_at(&init_mm, addr, ptep, entry);
+-	asm volatile("ptesync": : :"memory");
+-
+-	vmemmap_verify(ptep, node, addr, next);
+-}
+-
+ static pte_t * __meminit radix__vmemmap_pte_populate(pmd_t *pmdp, unsigned long addr,
+ 						     int node,
+ 						     struct vmem_altmap *altmap,
+@@ -1053,7 +1028,6 @@ static pte_t * __meminit radix__vmemmap_
+ 		if (reuse)
+ 			entry = pte_wrprotect(entry);
+ 		set_pte_at(&init_mm, addr, pte, entry);
+-		asm volatile("ptesync": : :"memory");
+ 	}
+ 	return pte;
+ }
+--- a/mm/sparse-vmemmap.c~powerpc-mm-remove-radix-specific-vmemmap-pmd-overrides
 +++ a/mm/sparse-vmemmap.c
-@@ -465,7 +465,7 @@ int __meminit vmemmap_populate_hugepages
+@@ -440,7 +440,7 @@ int __meminit vmemmap_populate_basepages
+ void __weak __meminit vmemmap_set_pmd(pmd_t *pmd, void *p, int node,
+ 				      unsigned long addr, unsigned long next)
+ {
+-	WARN_ON_ONCE(!pmd_set_huge(pmd, virt_to_phys(p), PAGE_KERNEL));
++	WARN_ON_ONCE(!pmd_set_huge(pmd, __pa(p), PAGE_KERNEL));
+ }
  
- 	for (addr = start; addr < end; addr = next) {
- 		unsigned long pfn = page_to_pfn((struct page *)addr);
--		const struct mem_section *ms = __pfn_to_section(pfn);
-+		struct mem_section *ms = __pfn_to_section(pfn);
- 
- 		pgd = pgd_offset_k(addr);
- 		p4d = vmemmap_pgd_populate(pgd, addr, node);
-@@ -498,8 +498,23 @@ int __meminit vmemmap_populate_hugepages
- 				return -ENOMEM;
- 			}
- 		} else if (vmemmap_check_pmd(pmd, node, addr, next)) {
--			if (WARN_ON_ONCE(section_vmemmap_optimizable(ms)))
-+			unsigned long nr_pages = 1UL << section_compound_order(ms);
-+
-+			/*
-+			 * A naturally aligned HVO compound page covering a full
-+			 * PMD-sized vmemmap range cannot share that range with
-+			 * a neighboring section. An existing PMD mapping is
-+			 * therefore unexpected.
-+			 */
-+			if (WARN_ON_ONCE(nr_pages >= PMD_SIZE / sizeof(struct page)))
- 				return -EOPNOTSUPP;
-+
-+			/*
-+			 * A PMD mapping from a neighboring section may also cover
-+			 * this section. Reuse its ordinary vmemmap backing and
-+			 * disable HVO.
-+			 */
-+			section_set_compound_order(ms, 0);
- 			continue;
- 		}
- 		if (vmemmap_populate_basepages(addr, next, node, altmap))
+ int __weak __meminit vmemmap_check_pmd(pmd_t *pmd, int node,
 _
 
 Patches currently in -mm which might be from songmuchun@bytedance.com are
