@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386054;
-	b=na3pH2EuBUmdx8NfELYgXPh1At+g2m3PdB3csTXIo6tVAxo0UjfGqDy0oZ9uEAwtXkkZ
-	 9Ve9RwmaijuDkjePjPgSs4fj+eJK4aGSTIVDLexLaJX9wh6qWBsc+WUaJI5ngFLtCl8zk
-	 qTZ7oxn70hZGU/vwexdpdDELuu5oz2rrXny/u3+NArkoDJbN8AM8O/WiTVG6vFzceXIUL
-	 A43WNcQNmpquxxWKp3qZ83TYwN/e2wIEIvooTy4BXxfUAdCoCtIt3SHZoWV5s31DyhHyX
-	 YXdX/ZNXLyNzB5d/JQDuodbw2KXPR7FVR6LndvXo3oOr6f5ywX0kTR8SBkiL9V8xTYQ==
+	t=1797396513;
+	b=YvB9KZuPqb6IVRkc3THQjImvdBXCHamp8+eymzaEmi7NETJbcpMwxb+9jWaNQ+ltL8nv
+	 yGVvCPiaSsPmm5JUCvqeEzBiR/H57zeWlTmPJS2q4BKRrbdJaF61WD5xGhpCGtNMlw4o9
+	 ma1uHN6p9yVfnivzvJNtmBHXiDuWwRl67dVf1A94b+bWdX0SNOzHnZAcVZXU/gVybYxYj
+	 +IWzK9YcSKlK/loKYX4KdprjTkOXrRlBNR+xkr34CGFwJ9kO0E2iNPHU4rBybrLvtDoyk
+	 tsRigjqiYMit+kGCN5JguYCLPyN5IIHMfC/iwDjrMg6Q2TWk0Za2f4LcluZ0s+W511g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386054;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1IUiVj67VSJrDuOlhB9+6Z/DX3LV+aFJB1J1yzu2eJA=;
-	b=V4XFl73y1ltBA5CSCpT/9XcVzbS1MtPHd0FGFb8dke1xl6Pkj9n7UwVk+ZjeEUhmcbCi
-	 hLfbtcrL4ysAJfgoo6XGtcRsHXC0qZ9iqC1N/O55k+lNlVZoQXPplnGqByYXI2dillhxq
-	 pTjLAFPQJwB/7OT0EwTgdPtk3kbmso2YTUknf+R7WsgnPRG6F6LfK5BW2EAY5gq1GplSV
-	 XN/9FK9CWj/Ow9Bs5nRTSZ2EFZArywKCn6sQRL8cPbzSLR61Rax8kNTnUdITL5mqL0gMv
-	 7uIGpjiPqw52LEeK9FfPOJ3Q9vXt1/Qsu1xCClvxghiD295LKj8f4Ls482PifEhgmhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797396513;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=SpeR5TEjWJJ8CwHmd4TDLYhZUPjhSvRn0Q6p517GPtg=;
+	b=4rWLGpVIqqA8q54CkaIMeJJ0RniXlAiVefujIaiUVH8MfeZ2x3ccGvqCyq0gj1F2RlQa
+	 TLwjPZRq1SqAWW9FjZvjcWEzv684sKx58lpz9jwxOQbVkRrIKnlznZSiGvDHg2O5FHLuk
+	 fRLBFplvriE0wwiNA5RT8qrrOKVYj/waR9rIyW5m4iO3bFwlhjAp/v/+OlxQliPH1O+8X
+	 PIg8nrm9tPqCfj6dHLrNMiZ1iUqr4uvCbdQsAnHB87mUHfj8QJ+wvBYEhjnrjTdSiNYCr
+	 bYMR9YyeSm3cB7RuahU/j0mlto3RUImHh9IKbUI3UK0gy7YkkHX/HKWIrxX5bnxaJAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rj1NXysc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nWP82GsN;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6E1606A329;
-	Wed, 16 Dec 2026 01:54:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFA8606A321
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 04:48:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EFA8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Rj1NXysc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FFE1F01565;
-	Wed, 16 Dec 2026 01:54:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nWP82GsN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797386054;
-	bh=1IUiVj67VSJrDuOlhB9+6Z/DX3LV+aFJB1J1yzu2eJA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Rj1NXyscj2YuXfU2NyJb0IVLBfbNDrSXDvIN3+yR4UUH6teUFfrKygoTF3jjsnJ9g
-	 xR3M+fABQKABljOoMjpF9NYZI4oYxxfFASTcloCU669fLdr99YOCv7E5FlN5FGj50m
-	 Ey4YWqN1Ff49DMXDYUL8IEyaiaKPAXFiV0tiRXWo=
-Date: Tue, 15 Dec 2026 17:54:13 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: kernel test robot <lkp@intel.com>
-Cc: Heiko Carstens <hca@linux.ibm.com>, oe-kbuild-all@lists.linux.dev, David
- Hildenbrand <david@kernel.org>, Linux Memory Management List
- <linux-mm@kvack.org>, mm-commits@vger.kernel.org,
- "Mike Rapoport (Microsoft)" <rppt@kernel.org>, binutils@sourceware.org,
- Chenghua Xu <xuchenghua@loongson.cn>, Zhensong Liu
- <liuzhensong@loongson.cn>
-Subject: Re: [akpm-mm:mm-unstable 174/211] WARNING: modpost: vmlinux:
- section mismatch in reference: tc_cls_act_func_proto+0x3c (section: .text)
- -> hung_task_init (section: .init.text)
-Message-Id: <20261215175413.ae14a4603e9e36f62eae2265@linux-foundation.org>
-In-Reply-To: <20261215194853.JJ9WajCp-lkp@intel.com>
-References: <20261215194853.JJ9WajCp-lkp@intel.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797396513; x=1828932513;
+  h=date:from:to:cc:subject:message-id;
+  bh=SpeR5TEjWJJ8CwHmd4TDLYhZUPjhSvRn0Q6p517GPtg=;
+  b=nWP82GsNSsKpVhdenstbtWe203JJHDc2ma0vLIdltQU+kKyiIz0JQyNQ
+   PFjOvkXOokTZUbQd0+NCRlwndQpewy0RzNaGc5PYBAzazDrePoBCa7Nr+
+   zhwnWele4L35GAtIDIE1Bfoetb3nbSHWGZMMNOtsy9TqHj/uCDreuh/jX
+   5vRVPWrF3u3jWWms/rZSS1jaPqIIJfp1u4m48HMXw8/krIt/RTKvtMeyi
+   bu2WzgSUZG89Ok1dN8CefxE1sFT0BAyW68HkvqUhu8ob7Y6IDSg5+/NFl
+   22qoN+qcLSJgpWL8iUme3uBNe7jlAQ116Fo4OTu6v5WZVM/caCdQT6eZ9
+   A==;
+X-CSE-ConnectionGUID: 6rq+Nff4Qgu3rc1DoLUsfg==
+X-CSE-MsgGUID: BlvCSK2rTJCy/WPbmjfa0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6600330"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6600330"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 20:48:32 -0800
+X-CSE-ConnectionGUID: UWxF4QosSfO2fuTo9YHqPA==
+X-CSE-MsgGUID: wpXVVVGAToGGPqogjXJhyA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19222136"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 15 Dec 2026 20:48:29 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdgwF-000000003Wf-31o4;
+	Wed, 16 Dec 2026 04:48:27 +0000
+Date: Wed, 16 Dec 2026 05:47:54 +0100
+From: kernel test robot <lkp@intel.com>
+To: Stefan Wiehler <stefan.wiehler@nokia.com>
+Cc: oe-kbuild-all@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Memory Management List <linux-mm@kvack.org>,
+ mm-commits@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>
+Subject: [akpm-mm:mm-unstable 38/39] mm/kmemleak.c:2430
+ dump_str_object_info() warn: always true condition '(addr <= (~0)) =>
+ (0-u64max <= u64max)'
+Message-ID: <20261216054002.mzY1dJ1Z-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -61,149 +83,50 @@ List-Subscribe: <mailto:mm-commits+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Tue, 15 Dec 2026 19:50:05 +0100 kernel test robot <lkp@intel.com> wrote:
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
+head:   dc65416022d6df8ee393b8a190ac35a56a2bfd03
+commit: d6bcdc38a1252cdee6dc81d46a908b31d36f42c7 [38/39] mm: kmemleak: keep full physical address for OBJECT_PHYS objects
+config: arm64-randconfig-2200-20261216 (https://download.01.org/0day-ci/archive/20261216/20261216054002.mzY1dJ1Z-lkp@intel.com/config)
+compiler: aarch64-linux-gcc (GCC) 13.5.0
+smatch: v0.5.0-9187-g5189e3fb
 
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm.git mm-unstable
-> head:   975abc6aeb25995e4f55de6872f055e66734b2c6
-> commit: 187ac67229d69ddb39d773c66a7f36d86d31ec86 [174/211] mm/vmalloc: acquire init_mm write lock in vread_iter()
-> config: loongarch-randconfig-2002-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215194853.JJ9WajCp-lkp@intel.com/config)
-> compiler: loongarch64-linux-gcc (GCC) 16.2.0
-> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215194853.JJ9WajCp-lkp@intel.com/reproduce)
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: https://lore.kernel.org/oe-kbuild-all/20261215194853.JJ9WajCp-lkp@intel.com/
-> 
-> All warnings (new ones prefixed by >>, old ones prefixed by <<):
-> 
-> WARNING: modpost: vmlinux: section mismatch in reference: rtnl_stats_get_parse+0x108 (section: .text) -> .LBI3713 (section: .init.text)
->
-> [200 more warnings]
->
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261216054002.mzY1dJ1Z-lkp@intel.com/
 
-Hoo boy. loongarch again.  LLM tells me
+smatch warnings:
+mm/kmemleak.c:2430 dump_str_object_info() warn: always true condition '(addr <= (~0)) => (0-u64max <= u64max)'
 
-: LoongArch's assembler retains millions of unnecessary local symbols
-: for DWARF debugging information.
-: 
-: This causes vmlinux.o to exceed ELF32's 24-bit relocation symbol
-: index limit.  The linker silently truncates those indices, causing
-: relocations to reference unrelated symbols.
-: 
-: Consequently modpost reports nonsense.  Even an unrelated kernel
-: change alters the symbol numbering and hence which warnings appear,
-: confusing the kernel test robot's bisection.
+vim +2430 mm/kmemleak.c
 
-and it suggested a patch for loongarch gas, appended.
+  2421	
+  2422	static int dump_str_object_info(const char *str)
+  2423	{
+  2424		bool found = false;
+  2425		u64 addr;
+  2426	
+  2427		if (kstrtou64(str, 0, &addr))
+  2428			return -EINVAL;
+  2429	
+> 2430		if (addr <= ULONG_MAX) {
+  2431			found |= __dump_str_object_info(addr, 0);
+  2432			found |= __dump_str_object_info(addr, OBJECT_PERCPU);
+  2433		}
+  2434		if (addr <= PHYS_ADDR_MAX)
+  2435			found |= __dump_str_object_info(addr, OBJECT_PHYS);
+  2436	
+  2437		if (!found) {
+  2438			pr_info("Unknown object at 0x%08llx\n",
+  2439				(unsigned long long)addr);
+  2440			return -EINVAL;
+  2441		}
+  2442	
+  2443		return 0;
+  2444	}
+  2445	
 
-For a shorter-term kernel workaround it suggested this:
-
---- a/arch/loongarch/Makefile~loongarch-avoid-elf32-relocation-overflow-in-debug-builds
-+++ a/arch/loongarch/Makefile
-@@ -76,6 +76,11 @@ else  # CONFIG_32BIT_REDUCED
- ld-emul			= $(32bit-emul)
- cflags-y		+= -march=la32rv1.0 -mabi=ilp32s -mcmodel=normal
- endif
-+
-+# Keep .debug_str labels from exhausting the 24-bit ELF32 relocation index.
-+ifdef CONFIG_DEBUG_INFO
-+KBUILD_CFLAGS			+= $(call cc-option,-fno-merge-debug-strings)
-+endif
- endif
- 
- ifdef CONFIG_64BIT
-_
-
-which I'll toss onto the pile for bugging the loongarch maintainers
-with.
-
-
-
-
-
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: gas: LoongArch: use section-relative relocations for DWARF strings
-Date: Tue, 15 Dec 2026 17:20:18 -0800
-
-LoongArch GAS keeps a local symbol for each referenced DWARF string.
-A relocatable link of a 32-bit Linux kernel with debug information can
-then require more than 24 bits for the symbol index in r_info.  If the
-linker truncates the index, even relocations in .text can end up
-referring to unrelated symbols.
-
-With relaxation disabled, let GAS resolve simple 32-bit references to
-local labels in .debug_str to the section symbol plus an offset.  The
-generic adjustment code already excludes references with a nonzero
-addend in mergeable sections.  Leave references to code and unwind
-data alone.
-
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261216011337.EDzg1tQT-lkp@intel.com/
-Cc: Chenghua Xu <xuchenghua@loongson.cn>
-Cc: Zhensong Liu <liuzhensong@loongson.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-
- gas/config/tc-loongarch.c               |   13 +++++++++++++
- gas/config/tc-loongarch.h               |    3 ++-
- gas/testsuite/gas/loongarch/debug-str.d |    5 +++++
- gas/testsuite/gas/loongarch/debug-str.s |    7 +++++++
- 4 files changed, 27 insertions(+), 1 deletion(-)
-
---- a/gas/config/tc-loongarch.c
-+++ b/gas/config/tc-loongarch.c
-@@ -1565,5 +1565,18 @@
- }
- 
-+/* Use section-relative offsets for references to DWARF strings.
-+   Keeping every such label can exhaust the 24-bit ELF32 relocation
-+   symbol index.  Do not adjust references to code or unwind data.  */
-+bool
-+loongarch_fix_adjustable (fixS *fixp)
-+{
-+  return (!LARCH_opts.relax
-+	  && fixp->fx_r_type == BFD_RELOC_32
-+	  && !fixp->fx_subsy
-+	  && strcmp (segment_name (S_GET_SEGMENT (fixp->fx_addsy)),
-+		     ".debug_str") == 0);
-+}
-+
- /* Return 1 if the relocation must be forced, and 0 if the relocation
-    should never be forced.  */
- int
---- a/gas/config/tc-loongarch.h
-+++ b/gas/config/tc-loongarch.h
-@@ -66,7 +66,8 @@
- 
-    If relax and norelax have different value may cause ld ".eh_frame_hdr
-    refers to overlapping FDEs" error when link relax .o and norelax .o.  */
--#define tc_fix_adjustable(fixp) 0
-+#define tc_fix_adjustable(fixp) loongarch_fix_adjustable (fixp)
-+extern bool loongarch_fix_adjustable (struct fix *);
- 
- /* Tne difference between same-section symbols may be affected by linker
-    relaxation, so do not resolve such expressions in the assembler.  */
---- /dev/null
-+++ b/gas/testsuite/gas/loongarch/debug-str.d
-@@ -0,0 +1,5 @@
-+#as: -mno-relax -mabi=ilp32s
-+#readelf: -rW
-+
-+#...
-+0+ +[0-9a-f]+ +R_LARCH_32 +0+ +\.debug_str \+ 7
---- /dev/null
-+++ b/gas/testsuite/gas/loongarch/debug-str.s
-@@ -0,0 +1,7 @@
-+	.section .debug_str,"MS",@progbits,1
-+	.asciz "abcdef"
-+.Lstring:
-+	.asciz "xyz"
-+
-+	.section .debug_info,"",@progbits
-+	.4byte .Lstring
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
