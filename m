@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797381433;
-	b=pjXqFT2tHmQdR8VyrVRaQ01NgXuCbfa0pqAVxgo9CBPcK1tRVcscujYbVTDiDkICuwi6
-	 uN3FeGVDuJ2HuFGy/h47mz2X+xK87WdRP79b8ia/l1FDCNDRq4ndFLa6VSgO8kS6giSpW
-	 hTwzQsPROddHWdriEOBMnSYp8PIwx15GttVg0dsV8vWXs3oH+lcthQ/NteuPbzFff8U7o
-	 iapR0192Z1sip3VwI0eIXTTTvEXctwUGVfc0MSXubuIvID2eS2tN3X8f/YOyAWR8/Zs3b
-	 /HhGyar0tAi4hWp/2HHTM8yH3GN3nD3wcB79A7I4AFGeYmHKDMuVpz3L9hBBER8uuZA==
+	b=1/GzalHFgLtE/Uu6BEul8iKl8VIwWmjCDX3KiDssmXWv+PJd9hN7KDa/GA6fC8fJm17B
+	 hjNpeHn8af23Avw2N/IrHSpBWTGOnIfThV/fa3QXo6cEBl3AkB8MenaILOXgFXtTRZktg
+	 Z519vSQF9TapzDzSMUA7D00tov0Gt8KHzzSDkhXFTatm3n5TAdv1CHddsgkoOhkxl7/VC
+	 Co1LQeM+ZQgreqL6w2I4GzJv4ltea6vToElMgEDWz6DO811ojl9GPiLR42mSW53XlHxEJ
+	 D2BVgxZrEFXeYpzGOtknEoNMJtPBf9VLdRfvQO2Oko2Xu8UdmXsfsv0nTqvktM0UxMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797381433;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=jh0yaxvyBbHw/eIMgoAFK//sUub+IoDR4BZY2jqVI4A=;
-	b=vAjWj/RXn1qi7QLHs+NdQHZWcVI/EdTPuCRbRPrDeHk04EG3M8TdDVsSQwoGLUaCsVs6
-	 0jy7z+MCMt1OmKsN30c8eWmmPApCz/RkDrLvKEHZm5ki57SzFr0LnOgJavBj1bIJie2k9
-	 W9odR1k/dfm/MWPlyRe8QmGzBC/5dp5ex65DowlU/4KJZ7RW3qlKTyrzE2fGoGyx3Zk0U
-	 vx0baw5uZejtpWO8fLLVkydpSsPw9u2Bi7gJK35TMJXzLsg5/cwryPZd8/+iVp8WZd6Vi
-	 IAcAQj6gJp2a8IsjZDqHmvARTwQXYyB9ReyzyaLLqbxJAjjYfL8nQpF7Uw07/znt7jw==
+	bh=gEStpDTIQFiwOHqfB01koH4RLeFajTBjx2+u7nqLVvU=;
+	b=2BOtvCpptBQAnKjRqJhBo9PixDYmhtCZjbjODpoVFsrakBSGBlmcYVj7umQIfWoyxwWm
+	 0pJP2laQQqLZzViJbyUe/f4gFStO6EUGtMiAe5L+CHN4RfFfwfmvV/E+RrQV5OmizZ0xZ
+	 VfJR9EXx8TgBl0oRnfJFw75ZtMpjwF16Cd84y+7iDyzzLoc5/jvpYEBynwc6a10O8ecz/
+	 DZ6r0AQI30yS9WCfniYe7zwX7JbhmAJGDrP5yTrPJxC8HEo6uBUQ3V8jcnoNIIU8vWJxh
+	 WfQw1oyjkjSjyN4ua4draHwneY23MMZO9KPYYJuyisZ6XQ5EvIGbbkV02xvt+FRafKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uRJwynvA;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="n/BfAfsX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A6B606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E09606A324;
+	Wed, 16 Dec 2026 00:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uRJwynvA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3889E1F00936;
-	Wed, 16 Dec 2026 00:37:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=n/BfAfsX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61F661F00936;
+	Wed, 16 Dec 2026 00:37:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381432;
-	bh=jh0yaxvyBbHw/eIMgoAFK//sUub+IoDR4BZY2jqVI4A=;
+	d=linux-foundation.org; s=korg; t=1797381433;
+	bh=gEStpDTIQFiwOHqfB01koH4RLeFajTBjx2+u7nqLVvU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=uRJwynvAJLcs+1+z08zshfhmn8YB9SRKJ1s0U7yUHx/fr+WOo11GPLCQmf3EmgtLp
-	 Wkzz4WMJ8ENZIUTtPRg0Ua3tAdkPX5vnMTzkuWkFHmQ15KRyQloXrkbXDABP+iG73s
-	 lUDgFAGksbwWgLBbPuUsplWUmf60BtxExdoc/AgU=
-Date: Tue, 15 Dec 2026 16:37:11 -0800
-To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,wangzicheng@honor.com,vbabka@kernel.org,
-	shakeel.butt@linux.dev,rppt@kernel.org,qi.zheng@linux.dev,mhocko@suse.com,
-	liam@infradead.org,kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,
-	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	axelrasmussen@google.com,chenridong@xiaomi.com,akpm@linux-foundation.org
+	b=n/BfAfsX8t6MxF2djKGgsuafHYDdQc+uc7OWAYd7XxsUHShvt+fouRclPIlyfL2gn
+	 pVVwV4BAI46pmMQ0IUIp0x6Kf1qcDwTeBJeK45Y1lG8AFtq0wrXQJpxlpWo+xtU1oZ
+	 uqEwgP29Ude0gb10SgfEI+pN68d6S+KrEXIJ/a7Y=
+Date: Tue, 15 Dec 2026 16:37:12 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
+	leon@kernel.org,jgg@nvidia.com,james.bottomley@hansenpartnership.com,
+	hagen@jauu.net,david@kernel.org,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261127031110.1034854-3-ridong.chen@linux.dev>
-References: <20261127031110.1034854-3-ridong.chen@linux.dev>
-Subject: [merged mm-stable] mm-mglru-deactivate-anon-folios-into-the-oldest-generation.patch removed from -mm tree
-Message-Id: <20261216003712.3889E1F00936@smtp.kernel.org>
+In-Reply-To: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
+References: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
+Subject: [merged mm-stable] mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch removed from -mm tree
+Message-Id: <20261216003713.61F661F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -59,124 +56,84 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mglru: deactivate anon folios into the oldest generation
+     Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
 has been removed from the -mm tree.  Its filename was
-     mm-mglru-deactivate-anon-folios-into-the-oldest-generation.patch
+     mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Ridong Chen <chenridong@xiaomi.com>
-Subject: mm/mglru: deactivate anon folios into the oldest generation
-Date: Fri, 27 Nov 2026 11:11:10 +0800
+From: Chris Mason <mason@kernel.org>
+Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+Date: Sun, 29 Nov 2026 09:47:02 +0100
 
-folio_deactivate() is used by MADV_COLD and DAMOS_LRU_DEPRIO to move a
-folio towards eviction.  lru_deactivate() does that by deleting the folio
-from its LRU list, clearing PG_active and PG_referenced, and adding it
-back with lruvec_add_folio().
+secretmem folios are removed from the directmap.  GUP refuses secretmem
+VMAs for that reason, but hmm_range_fault() hands out secretmem folios to
+drivers.
 
-With MGLRU, lru_gen_folio_seq() places a swap-backed folio that is not in
-the swap cache, i.e.  an anon or shmem folio, into max_seq - 1, regardless
-of its refs.  So a folio that has aged into an older generation, e.g. 
-min_seq + 1, is moved to a younger generation instead, while PGDEACTIVATE
-is still counted.  Other folios go to an older generation with their refs
-cleared: the oldest one, or the second oldest if PG_workingset is set. 
-The ones that have PG_reclaim set and are dirty or under writeback also go
-to max_seq - 1.
+Consequently, drivers that are not aware of this might access these folios
+through the direct map, resulting in a kernel page fault.  For example,
+the rxe ODP code accesses the folios through kmap_local_page() when
+copying data or performing atomic operations on a memory region.
 
-As a result, MADV_COLD can make anon memory less likely to be reclaimed. 
-It can be reproduced with a single process in a memcg with swap enabled:
+Let's fix it by refusing secretmem VMAs in hmm_range_fault(), just like
+GUP does.
 
-  1) map two 64MB anon regions A and B, and fault in A;
-  2) age the memcg once through /sys/kernel/debug/lru_gen, then fault
-     in B, so that B is one generation younger than A;
-  3) apply MADV_COLD to B only, A is the control;
-  4) reclaim the size of one region from anon only:
-     echo "64M swappiness=max" > memory.reclaim;
-  5) count the swapped out pages of A and B from /proc/self/pagemap.
+This has low urgency, as it requires registering secretmem with a driver
+that uses hmm_range_fault(), such as rxe ODP.
 
-B is expected to be swapped out instead of A.  Before this patch, B stays
-in its generation after MADV_COLD, so A is swapped out instead.  After it,
-B is moved to min_seq.  Three runs on mm-new with this patch:
-
-  A swapped out        B (MADV_COLD) swapped out
-  0 ~ 190 pages        16384 pages
-
-Cap the generation to min_seq[type] for MGLRU, so that the folio is added
-to the head of the oldest generation.  This matches the classic LRU, which
-adds a deactivated folio to the head of the inactive list, and is where
-most file folios already go.  Folios that have PG_reclaim set and are
-dirty or under writeback are now placed there too, as the classic LRU puts
-them on the inactive list.  min_seq only advances under the LRU lock,
-which is held here.
-
-Link: https://patch.msgid.link/20261127031110.1034854-3-ridong.chen@linux.dev
-Fixes: 081488051d28 ("mm/mglru: fix underprotected page cache")
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+[akpm@linux-foundation.org: s/directmap/direct map/, per Mike]
+[david@kernel.org: adjust description and comment]
+Link: https://patch.msgid.link/20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org
+Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Barry Song <baohua@kernel.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Yu Zhao <yuzhao@google.com>
-Cc: Zicheng Wang <wangzicheng@honor.com>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: James Bottomley <james.bottomley@hansenpartnership.com>
+Cc: Hagen Paul Pfeifer <hagen@jauu.net>
+Cc: <stable@vger.kernel.org>
 
- mm/folio.c |   21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ mm/hmm.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/mm/folio.c~mm-mglru-deactivate-anon-folios-into-the-oldest-generation
-+++ a/mm/folio.c
-@@ -599,6 +599,25 @@ static void lru_deactivate_file(struct l
- 	}
- }
+--- a/mm/hmm.c~mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault
++++ a/mm/hmm.c
+@@ -28,6 +28,7 @@
+ #include <linux/pci-p2pdma.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/memory_hotplug.h>
++#include <linux/secretmem.h>
  
-+#ifdef CONFIG_LRU_GEN
-+/* with MGLRU, add the folio to the head of the oldest generation */
-+static inline void lruvec_add_deactivated_folio(struct lruvec *lruvec,
-+						struct folio *folio)
-+{
-+	int type = folio_is_file_lru(folio);
-+	unsigned long seq = lruvec->lrugen.min_seq[type];
-+
-+	if (!lru_gen_add_folio(lruvec, folio, MIN_SEQ_UNBOUNDED, seq, false))
-+		lruvec_add_folio(lruvec, folio);
-+}
-+#else
-+static inline void lruvec_add_deactivated_folio(struct lruvec *lruvec,
-+						struct folio *folio)
-+{
-+	lruvec_add_folio(lruvec, folio);
-+}
-+#endif
-+
- static void lru_deactivate(struct lruvec *lruvec, struct folio *folio)
- {
- 	long nr_pages = folio_nr_pages(folio);
-@@ -609,7 +628,7 @@ static void lru_deactivate(struct lruvec
- 	lruvec_del_folio(lruvec, folio);
- 	folio_clear_active(folio);
- 	folio_clear_referenced(folio);
--	lruvec_add_folio(lruvec, folio);
-+	lruvec_add_deactivated_folio(lruvec, folio);
+ #include "internal.h"
  
- 	__count_vm_events(PGDEACTIVATE, nr_pages);
- 	count_memcg_events(lruvec_memcg(lruvec), PGDEACTIVATE, nr_pages);
+@@ -598,7 +599,7 @@ static int hmm_vma_walk_test(unsigned lo
+ 
+ 	if (!vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT) &&
+ 	    !vma_test_single_mask(vma, VMA_SHADOW_STACK) &&
+-	    vma_test(vma, VMA_READ_BIT))
++	    !vma_is_secretmem(vma) && vma_test(vma, VMA_READ_BIT))
+ 		return 0;
+ 
+ 	/*
+@@ -611,6 +612,9 @@ static int hmm_vma_walk_test(unsigned lo
+ 	 *
+ 	 * Devices must not gain ordinary write access to shadow stacks.
+ 	 *
++	 * secretmem folios have no direct map and drivers are not aware of
++	 * that; refuse such mappings, just like GUP does.
++	 *
+ 	 * If a fault is requested for an unsupported range then it is a hard
+ 	 * failure.
+ 	 */
 _
 
-Patches currently in -mm which might be from chenridong@xiaomi.com are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-mglru-account-refaults-regardless-of-the-evicting-memcg.patch
+mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+mm-mlock-dont-mlock-zone_device-folios.patch
+mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
 
