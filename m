@@ -1,47 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376400;
-	b=cXMQk2O+Vj9f9WlqCGwiLqw/4lgpEgmkVUACVF+gEGHjT0QqPjrxk1IA7QCHPAG4njyn
-	 h2hmYpXyd7ad0nvfwG1jF1WFUR7elacpra+KFKAvyVlXYj7E9HoDwSb9NbZ6ujsqf3EPy
-	 r1xK2lFV5OPSzQWgZH6Iqa4PTK/DOP66dJLWi0T0bv+H2MyVVBhhB8onCbROfTjOeSPjb
-	 O4yNYUJr++Y6DN/WhnHhsQAxchQial3xstr/je/iiQVnNbhK8rt0fHdOkvPNyLKF9MSOJ
-	 mIJy1taMsRRlExlNCsw/Qg2g5USjHv1+mUnv3PUb07wY1XPE16dt+onVTMcUDAIvnUQ==
+	t=1797379544;
+	b=ea2HNOu9ruYnazj50/S5OlkoqBdy8oxqCz60CnH6Y4RPhP5dhlvZREaUcylCSObn+MYI
+	 r3JycfPtPwcRHewQjJ34Lg3q2tNlDgzAKLME4Aoukc5nieTI3VgbTQ8LpsOJcqASzMXKX
+	 SMxy6VoVcl3d1NonAXZWKv8i/UuF54hSDXJyfhNcXFn8Z/KEUwFsGyqi6CGebGpQfTEgI
+	 AK8Phq5SjI8PXZRGr0urbzf01WlavN+TVcirRYkFmW6Vyk7EAySfFQU1uDNU3M5Fg2n6J
+	 g/dMyV6TWr9tfheRMLfxFnbW5l0Cz2YhmWz2/rlcpszBMZgnuKJWtWNZsC/e7U0ZbDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376400;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=6IGhzk7TyV8gWBhbMgRNO5tLTUEP9UXMemgL1NDP+cI=;
-	b=ON+sCxqg6TIqA0QprvL90Nd0nFyGShzQK4lCMuEeZCUN0EO5/DR0hw+xVfleS6R13ERA
-	 QONK3Iy0ePaNvVGTa3BQaiv8pwGMBbw+DRj7r6bJQnU7UhEIQfxfeaSxKri7JHEe5FdzU
-	 CQ49BEoUvjfAMwm5i8ejXBZlq49htb+TtvnQIQDz4PeSS4rrS+KsMPfUrRT8lwmyoaZfq
-	 oXLr5eWjHWMJZCL/xcQU2GRgiakfmX9S9HfsCUtLQkS4U5uBCQ2orvo3UiOJXWKsPa9fI
-	 5Nh2SifBp0gCZ81ouLU/UFpdeH4fikJj9QIDr695ykcPdWEbdF60v2XluhxUYieRR/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379544;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=FfTHDAL7a/7RW73r7Js1ora3+HAaf9P5vq7p135u0BQ=;
+	b=UOxVOiIjoQHv9WxHnltOxP/cxEXPHZ67aSQLl4DDwYlLipG5kLJfulwM8TS4UPo6nBnb
+	 SsnRRk093/AU8MHajfMkJqrJ6KaODrAM5//vx7ILtnd/On6R4cTDrWKNTEgsGRCvoTtSR
+	 kKIPA0zgimvJkt8jHH8cmO1scXlSF0FGEyd2vw6MqOl76QGJZ7XffcnYdorUGEKOcStXc
+	 mydxS7pCb4S+w3ARJxXwhbnClzShJ1mxZQ+ToZfrRrOHwjqGo36TGTg7McG3hhXk7kbs5
+	 6WGQH5+P3ZI6wl1TPvzyuyNklFFwd1oso7pvEnhBpetLZsPF5jgY9IWXI8AotFN2QLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=V8ek2UUI;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="dR/H2SmQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0756606A338
-	for <mm-commits@vger.kernel.org>; Tue, 15 Dec 2026 23:13:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D91E606A322
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=V8ek2UUI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4961F01568;
-	Tue, 15 Dec 2026 23:13:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dR/H2SmQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA3821F00936;
+	Wed, 16 Dec 2026 00:05:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797376400;
-	bh=6IGhzk7TyV8gWBhbMgRNO5tLTUEP9UXMemgL1NDP+cI=;
-	h=Date:To:From:Subject;
-	b=V8ek2UUIlt+mWQ1lXaxZWTFBd5HWNf7b0KvpTWVqEemjAyTZK9Rg5ZqPu0luJrnMM
-	 r8UBiMIpJgNwM87n/Dx019K5R8RWrlqa7CP4Ci2GHGvBRTKxazjWkrNuGdmcis78iG
-	 0vxyTzXMsUo1iQiUHqSCNtdbl3TDgLC8HPHV99Qs=
-Date: Tue, 15 Dec 2026 15:13:19 -0800
-To: mm-commits@vger.kernel.org,tj@kernel.org,shakeel.butt@linux.dev,
-	gregkh@linuxfoundation.org,brauner@kernel.org,alex@amutable.com,
-	akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1797379544;
+	bh=FfTHDAL7a/7RW73r7Js1ora3+HAaf9P5vq7p135u0BQ=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=dR/H2SmQ+uyyz5TDTHMyn/3yobht654Na28FnZ3nV0dzFyR3hEvf9mVgGPJ6g8HA/
+	 8KKnEb02BOpv/S05Jvj1mS6UCehxFW6xKfKHYKxBaw5Gqy2+XMB/BQ8WyLYl+tV4Dx
+	 TnBRpVo85DZbxH7cGCl3//81ftDTfnwHl6/5oTH0=
+Date: Tue, 15 Dec 2026 16:05:43 -0800
+To: mm-commits@vger.kernel.org,zhuhui@kylinos.cn,zhangbo56@xiaomi.com,
+	yuanchu@google.com,weixugc@google.com,wangzicheng@honor.com,
+	surenb@google.com,sidchintamaneni@gmail.com,shakeel.butt@linux.dev,
+	rppt@kernel.org,ridong.chen@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,
+	lyugaofei@xiaomi.com,liuxiang.277@bytedance.com,lianux.mm@gmail.com,
+	liam@infradead.org,kunwu.chan@gmail.com,kasong@tencent.com,hui.zhu@linux.dev,
+	hannes@cmpxchg.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
+	axelrasmussen@google.com,baohua@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: [merged vfs.fixes] kernfs-fix-a-race-on-the-count-of-mmapped-files.patch removed from -mm tree
-Message-Id: <20261215231320.2E4961F01568@smtp.kernel.org>
+In-Reply-To: <20261114214438.70148-1-baohua@kernel.org>
+References: <20261114214438.70148-1-baohua@kernel.org>
+Subject: [folded-merged] mm-mglru-run-aging-when-one-type-is-drained-fix.patch removed from -mm tree
+Message-Id: <20261216000543.EA3821F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,122 +61,84 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: kernfs: fix a race on the count of mmapped files
+     Subject: fix-mm-mglru-Run-aging-when-one-type-is-drained.patch
 has been removed from the -mm tree.  Its filename was
-     kernfs-fix-a-race-on-the-count-of-mmapped-files.patch
+     mm-mglru-run-aging-when-one-type-is-drained-fix.patch
 
-This patch was dropped because it was merged into vfs.fixes
+This patch was dropped because it was folded into mm-mglru-run-aging-when-one-type-is-drained.patch
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: kernfs: fix a race on the count of mmapped files
-Date: Sun, 29 Nov 2026 12:50:00 -0800
+From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+Subject: fix-mm-mglru-Run-aging-when-one-type-is-drained.patch
+Date: Sun, 15 Nov 2026 10:24:32 +1300
 
-kernfs can leave a file mapped after the file has been removed.  A
-process which has mmapped a sysfs binary attribute keeps access to the
-memory behind it after the driver has removed the attribute, where it
-should get SIGBUS.  The same race can also fire the WARN_ON_ONCE() at
-the end of kernfs_drain_open_files().
+address Sashiko issues
 
-It is unlikely to be hit: two processes have to mmap or close the same
-file at the same moment, and the window is a few instructions wide.  I
-know of no report from the field.  KCSAN reports the race.  With a delay
-added in the window, the mapping stayed readable after removal in 20
-attempts out of 20, and the other ordering fired the WARN_ON_ONCE().
-With this patch the same tests get SIGBUS and no warning.
-
-The cause: kernfs_open_node->nr_mmapped counts the mmapped open files of
-a node, and kernfs_should_drain_open_files() uses it to decide whether a
-node which is being removed has anything to unmap.  kernfs_fop_mmap()
-increments it holding only that file's of->mutex, while close and drain
-decrement it under the hashed open file mutex.  These are plain
-increments and decrements under different locks, so an update can be
-lost.  A lost increment leaves the count at zero with a file still
-mapped, and removal skips the unmap.  A lost decrement leaves it above
-zero forever, and the drain finds nothing to do and warns.
-
-Make the count atomic.  Taking the open file mutex in kernfs_fop_mmap()
-would also do, but that nests it inside of->mutex and mmap_lock, which
-nothing does today.
-
-Fixes: bdb2fd7fc56e ("kernfs: Skip kernfs_drain_open_files() more aggressively")
+Link: https://patch.msgid.link/20261114214438.70148-1-baohua@kernel.org
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Reviewed-by: Shakeel Butt <shakeel.butt@linux.dev>
-Acked-by: Tejun Heo <tj@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>
+Reported-by: <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/sashiko-outbox-215014@kernel.org
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: <hui.zhu@linux.dev>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Kunwu Chan <kunwu.chan@gmail.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: wang lian <lianux.mm@gmail.com>
+Cc: <liuxiang.277@bytedance.com>
+Cc: <lyugaofei@xiaomi.com>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Ridong Chen <ridong.chen@linux.dev>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: wangzicheng <wangzicheng@honor.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Bo Zhang <zhangbo56@xiaomi.com>
+Cc: Hui Zhu <zhuhui@kylinos.cn>
 
- fs/kernfs/file.c |   13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ mm/vmscan.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/fs/kernfs/file.c~kernfs-fix-a-race-on-the-count-of-mmapped-files
-+++ a/fs/kernfs/file.c
-@@ -23,7 +23,8 @@ struct kernfs_open_node {
- 	atomic_t		event;
- 	wait_queue_head_t	poll;
- 	struct list_head	files; /* goes through kernfs_open_file.list */
--	unsigned int		nr_mmapped;
-+	/* incremented by mmap, which does not hold the open file mutex */
-+	atomic_t		nr_mmapped;
- 	unsigned int		nr_to_release;
- };
+--- a/mm/vmscan.c~mm-mglru-run-aging-when-one-type-is-drained-fix
++++ a/mm/vmscan.c
+@@ -4790,6 +4790,9 @@ static int scan_folios(unsigned long nr_
+ 		seq = lrugen->max_seq;
  
-@@ -502,7 +503,7 @@ static int kernfs_fop_mmap(struct file *
- 	rc = 0;
- 	if (!of->mmapped) {
- 		of->mmapped = true;
--		of_on(of)->nr_mmapped++;
-+		atomic_inc(&of_on(of)->nr_mmapped);
- 		of->vm_ops = vma->vm_ops;
- 	}
- 	vma->vm_ops = &kernfs_vm_ops;
-@@ -608,7 +609,7 @@ static void kernfs_unlink_open_file(stru
- 				on->nr_to_release--;
+ 	seq = lruvec_populated_min_seq(lruvec, type, sc->reclaim_idx + 1, seq);
++	if (seq < lrugen->min_seq[type])
++		return 0;
++
+ 	*scanned_seq = seq;
+ 	gen = lru_gen_from_seq(seq);
+ 	max_gen = lru_gen_from_seq(max_seq);
+@@ -5274,7 +5277,7 @@ static bool try_to_shrink_lruvec(struct
+ 
+ 		if (!scanned) {
+ 			/* Retry once if aging advanced max_seq */
+-			if (retried || new_seq == READ_ONCE(lruvec->lrugen.max_seq))
++			if (retried || max_seq == READ_ONCE(lruvec->lrugen.max_seq))
+ 				break;
+ 			retried = true;
  		}
- 		if (of->mmapped)
--			on->nr_mmapped--;
-+			atomic_dec(&on->nr_mmapped);
- 		list_del(&of->list);
- 	}
- 
-@@ -815,7 +816,7 @@ bool kernfs_should_drain_open_files(stru
- 
- 	rcu_read_lock();
- 	on = rcu_dereference(kn->attr.open);
--	ret = on && (on->nr_mmapped || on->nr_to_release);
-+	ret = on && (atomic_read(&on->nr_mmapped) || on->nr_to_release);
- 	rcu_read_unlock();
- 
- 	return ret;
-@@ -840,14 +841,14 @@ void kernfs_drain_open_files(struct kern
- 		if (of->mmapped) {
- 			unmap_mapping_range(inode->i_mapping, 0, 0, 1);
- 			of->mmapped = false;
--			on->nr_mmapped--;
-+			atomic_dec(&on->nr_mmapped);
- 		}
- 
- 		if (kn->flags & KERNFS_HAS_RELEASE)
- 			kernfs_release_file(kn, of);
- 	}
- 
--	WARN_ON_ONCE(on->nr_mmapped || on->nr_to_release);
-+	WARN_ON_ONCE(atomic_read(&on->nr_mmapped) || on->nr_to_release);
- 	mutex_unlock(mutex);
- }
- 
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from baohua@kernel.org are
 
-mips-rename-unroll-to-avoid-clang-pragma-collision.patch
-userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
-userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
-selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
-lib-test_xarray-fix-lockdep-splat-in-check_xa_root_offset.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+mm-mglru-avoid-placing-rejected-folios-below-populated-gen.patch
+mm-mglru-run-aging-when-one-type-is-drained.patch
+mm-mglru-restrict-eviction-accounting-to-eligible-zones.patch
+mm-mglru-reduce-lru-lock-contention-by-shrinking-folio-batches-in-inc_min_seq.patch
+mm-mglru-make-swappiness=1-file-reclaim-more-aggressive.patch
+mm-mglru-fix-the-outdated-can_swap-field-of-the-aging-command-fix.patch
+mm-swap-remove-unused-swap_entry_order.patch
+mm-mglru-reparent-without-aging-the-parent-memcg-fix.patch
+mm-swap-update-stale-comments-in-get_swap_device.patch
+tools-mm-thp_swap_allocator_test-also-print-swapin-counters.patch
 
