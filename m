@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381320;
-	b=G8o/k30j+6FqeXEHZHcDvy+SC/6sfXXQGNBiaOmLZTYmuBkJUszgSbp3w1suZn3f4NjZ
-	 DCbYiZkh8dmZVG/jJV0pnpB+KAU4bN/sqkw6Yz7m4yghFmJBBvD6qdAdeYNdQ/diqGd0/
-	 SYXm+kv2ITdE7mh9qZxADWUWi5feF2IbC0NCQE32E5Tfp1XD5Vam0Xu0/2q5DssCJrw+B
-	 EVytjCQf2QFKU0AW1y4iXmkaiwwl2DBTR14K4tz7iynOQPCWhin22UWNxQj1K7lc7X4UK
-	 6XqS3RAXCIWqZ60CpH+7aIHXT8Eu2qGOPEPCUaH84CdlpXt85M/bYPnB05zICSwpGfQ==
+	t=1797381321;
+	b=2ye2xp+o33pdhAoKPw4myo2E0h+SUIcy3Aiq0ocl4Bt7ADtHwctGNd34FAfFZ7Xm+J20
+	 /33cjyfl1SWmd5739JW4cqYJdW534Qa8bzMSvHyLkEAW/NXb4tbG0q7Hx7teE+g5ANndc
+	 PDo3z8vaYJRluVTHzvr5qhWfZhYkiZ1TgGhjUIRwOAUtxydYwjL+qGHte5EMpcON9gOom
+	 I9Q98f8YNCdy1ZYsp0BSM7cMh20PqyzKizMzoaoIuWmKORHn7YekpKT9tv9Q+FO9v4naI
+	 3/tFVpnpxKealej+/WAibT3w6JIJoHbPtAOgHSpKX3MP9Etj1otZzc/4p5+kluGCdvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381321;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=BQPnIp16WfOvwshtt9nrF5P9BODPK9wiYSIxMbMnXVs=;
-	b=ZW3ZoR8B72dWVS5t7DFNWpJLhRr/cxPzmZ1Jm04trOE8dCNVkW07ck9NWQJ4WeKbbyFr
-	 2Rjfp1se1DaoOSWDRWQv95gyKxFf5tmgSkixDLDru4qMKiiSsSRcgoL0PTsDdeDcvexrM
-	 xoQVqD62RoHBJyWwoPosBsOMZ/f4YaHV3MeSS23zscSMQyfgL8gYXNPcPgV5m2gvkpm8/
-	 dBZ5supKgYotxrQMi55KfIKw6ZOsdtZbWXr/WjlIZ7Cad0U+XrMkig9Aqttm1S4zcNR/6
-	 CaiqhKkgGKguHxKrRSNWt9/3Z7l1v4ncy/Ex8F4QKRE+ASSUBXU0HT0yBUMjDWDKMnQ==
+	bh=iKKTvSlSSRiQmz4XqxBxsIzG8uEMwJg4XUV0VvyRh9c=;
+	b=VKrmDIzrNpcSSrwuRi18goYQgd/Dl1KsCk0dMsAuR8FZUPze3rqj2GUn83i5DvZ4ZvKG
+	 DTOkVLqGlmLRpHBZKT3a/hDO9WkAiaS2Q+BASzT4+g2Pl7N81xS1LF3OJ3revLEiYD/mf
+	 D6cIh6rzrfeeDPp8eFSkL4EmYw76hkr2Magi7pgdnBX7fGr8TROhVPRvn5m1K0vPQnxg9
+	 o+D65+ZTi4z+3PEGbLB7XCjqYSqXypSkgz+7tWRlzhJoG8KHzNCxAQldU34L79Kog5tob
+	 DA+hS/tIBKW9mOv2U+Bp0t9+PB7JswIZQEOHuoySCLFzCiQBWu1yQRumEum12Xwjmvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mqqoeKTf;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="lfguk/9Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80113606A338;
-	Wed, 16 Dec 2026 00:35:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC6F606A32C;
+	Wed, 16 Dec 2026 00:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mqqoeKTf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4097E1F01566;
-	Wed, 16 Dec 2026 00:35:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lfguk/9Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78F6B1F0156A;
+	Wed, 16 Dec 2026 00:35:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381320;
-	bh=BQPnIp16WfOvwshtt9nrF5P9BODPK9wiYSIxMbMnXVs=;
+	d=linux-foundation.org; s=korg; t=1797381321;
+	bh=iKKTvSlSSRiQmz4XqxBxsIzG8uEMwJg4XUV0VvyRh9c=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=mqqoeKTfxTFVohxCEzz+qrsn6u2qfpZEUYFx0YMYSyBWj8zmCw/LBMqjq/lNNj82u
-	 Uo4iR8pRSqvupvC5gtLoNDTsGwhx0WTAZmi2Q18oYVMwxfJsmlrOvXqwkfD+urqegA
-	 PvKvS5766Mrpdh9/v5sBJzQqFVPs5rY53/T/NJws=
-Date: Tue, 15 Dec 2026 16:35:19 -0800
+	b=lfguk/9QRzyaFfqjj7TMadM2KqzpQlvDIxYQzycMXI+wP2TzDTxFh1HKYlPpe2C3w
+	 oWN4071hCTLT9tDMoEIYDEFvY6k7nUkda4qFRXEoJhuo6+Fm+CmsxlSETRXY5ENg10
+	 ft9b0NfWj9cdI3V6ZWkMiyooA8HA6n4yl1LPz13E=
+Date: Tue, 15 Dec 2026 16:35:21 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,yu-cheng.yu@intel.com,
 	ying.huang@linux.alibaba.com,willy@infradead.org,vbabka@kernel.org,
 	usama.arif@linux.dev,tj@kernel.org,surenb@google.com,stable@vger.kernel.org,
 	shakeel.butt@linux.dev,rppt@kernel.org,rientjes@google.com,
 	rick.p.edgecombe@intel.com,pfalcato@suse.de,peng.fan@nxp.com,
-	nphamcs@gmail.com,mhocko@suse.com,matthew.brost@intel.com,mason@kernel.org,
+	nphamcs@gmail.com,mhocko@suse.com,matthew.brost@intel.com,ljs@kernel.org,
 	liam@infradead.org,kasong@tencent.com,kas@kernel.org,joshua.hahnjy@gmail.com,
 	jglisse@redhat.com,jbacik@fb.com,jannh@google.com,jack@suse.cz,
 	hannes@cmpxchg.org,gourry@gourry.net,dennis@kernel.org,david@kernel.org,
 	dave.hansen@linux.intel.com,cl@gentwo.org,chris@chrisdown.name,
 	byungchul@sk.com,broonie@kernel.org,bp@alien8.de,balbirs@nvidia.com,
-	apopple@nvidia.com,ljs@kernel.org,akpm@linux-foundation.org
+	apopple@nvidia.com,mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261113-mason-migrate-et-al-fixes-v2-1-50a2ed382b61@kernel.org>
-References: <20261113-mason-migrate-et-al-fixes-v2-1-50a2ed382b61@kernel.org>
-Subject: [merged mm-stable] mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch removed from -mm tree
-Message-Id: <20261216003520.4097E1F01566@smtp.kernel.org>
+In-Reply-To: <20261113-mason-migrate-et-al-fixes-v2-2-50a2ed382b61@kernel.org>
+References: <20261113-mason-migrate-et-al-fixes-v2-2-50a2ed382b61@kernel.org>
+Subject: [merged mm-stable] mm-cachestat-count-each-page-only-once.patch removed from -mm tree
+Message-Id: <20261216003521.78F6B1F0156A@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -65,85 +65,74 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mmap: free gathered pages before MMF_OOM_SKIP
+     Subject: mm: cachestat: count each page only once
 has been removed from the -mm tree.  Its filename was
-     mm-mmap-free-gathered-pages-before-mmf_oom_skip.patch
+     mm-cachestat-count-each-page-only-once.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: mm/mmap: free gathered pages before MMF_OOM_SKIP
-Date: Fri, 13 Nov 2026 21:45:19 +0000
+From: Chris Mason <mason@kernel.org>
+Subject: mm: cachestat: count each page only once
+Date: Fri, 13 Nov 2026 21:45:20 +0000
 
-Patch series "mm: batch of (urgentish?) fixes in oomk, cachestat,
-dev-migrate, percpu", v2.
+It turns out that filemap_cachestat() can unwittingly return incorrect
+page counts, if large folios are present.
 
-A bunch of fixes for oomk, cachestat, device migration and the per-CPU
-allocator.
+This can occur due to underflow - nr_cache is nearly 2^64 on a 64-bit
+kernel if the input range starts more than 64 pages into a folio that is
+split during the call.
 
-These patches were originally AI-generated, tamed into upstreamable state.
+It can also occur due to pages after a large folio being skipped if the
+range starts in its second or later XArray slot and the call reschedules at
+that folio.
 
-Some are more reworked than others. Those which needed a significant
-rethink are submitted as mine and marked as Reported-by the relevant
-original author, others are smaller edits which are annotated as such in
-the usual fashion.
+Finally it can be caused by pages being counted twice due to folios in the
+range being split or collapsed during the call.
 
+filemap_cachestat() walks the page cache under the RCU read lock only,
+and for each entry it counts the pages that lie in the range. It does
+not track how far it has counted, so the counts are only right if the
+walk returns each index once.
 
-This patch (of 6):
+But a large folio can be split during the walk, or small folios can be
+collapsed into a large one, and the next entries then cover indices that
+were already counted.
 
-The OOM killer can quickly trigger again after having selected a
-victim. That victim might not have freed its memory yet, but its mm will
-be marked MMF_OOM_SKIP by this point, so the OOM killer will ignore it.
+Resolve the issue by tracking the current index as one past the last index
+in the folio, and explicitly using xas_set() to set the current position in
+the XArray.
 
-This can cause the OOM killer to kill an innocent process when the first
-might have freed enough memory to relieve the memory pressure.
+Additionally, add a check for folio_last_index reaching or exceeding
+last_index and break out of the loop if so.
 
-exit_mmap() marks the mm MMF_OOM_SKIP once unmap_vmas() returns.
-However unmap_vmas() does not free the last batch of pages it
-gathered. That is left to tlb_finish_mmu(), which runs after
-MMF_OOM_SKIP is set, and the batch can be large.
-
-Fix the issue by freeing the gathered pages of an OOM victim before
-marking the mm MMF_OOM_SKIP.
-
-Note that the task which calls mmput() might not be the victim - if it
-took a reference on the mm (e.g. ptrace), it may hold the last reference
-and release it when it calls mmput().
-
-Therefore we cannot rely on current to tell whether the mm belongs to an
-OOM victim. Instead, partially revert commit b3541d912a84 ("mm: delete
-unused MMF_OOM_VICTIM flag") to reinstate MMF_OOM_VICTIM, which
-mark_oom_victim() sets on the victim's mm, and check that.
-
-Link: https://lore.kernel.org/20261113-mason-migrate-et-al-fixes-v2-0-50a2ed382b61@kernel.org
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-1-50a2ed382b61@kernel.org
-Fixes: bf3980c85212 ("mm: drop oom code from exit_mmap")
+[ljs@kernel.org: updated to use curr_index, fixed comments, updated commit message]
+Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-2-50a2ed382b61@kernel.org
+Fixes: cf264e1329fb ("cachestat: implement cachestat syscall")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Michal Hocko <mhocko@suse.com>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Acked-by: Nhat Pham <nphamcs@gmail.com>
 Reviewed-by: Pedro Falcato <pfalcato@suse.de>
 Acked-by: Usama Arif <usama.arif@linux.dev>
 Reviewed-by: Chris Down <chris@chrisdown.name>
 Tested-by: Chris Down <chris@chrisdown.name>
-  Link: https://lore.kernel.org/20261114115630.0b75d0b49869d4fa@chrisdown.name
-Acked-by: Balbir Singh <balbirs@nvidia.com>
+  Link: https://lore.kernel.org/20261114115635.8346206195d50372@chrisdown.name
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
 Cc: David Rientjes <rientjes@google.com>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Jann Horn <jannh@google.com>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 Cc: Jan Kara <jack@suse.cz>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Zi Yan <ziy@nvidia.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
@@ -151,6 +140,7 @@ Cc: Byungchul Park <byungchul@sk.com>
 Cc: Ying Huang <ying.huang@linux.alibaba.com>
 Cc: Alistair Popple <apopple@nvidia.com>
 Cc: Kairui Song <kasong@tencent.com>
+Cc: Balbir Singh <balbirs@nvidia.com>
 Cc: Jérôme Glisse <jglisse@redhat.com>
 Cc: Kiryl Shutsemau <kas@kernel.org>
 Cc: Yu, Yu-cheng <yu-cheng.yu@intel.com>
@@ -165,82 +155,59 @@ Cc: Mark Brown <broonie@kernel.org>
 Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
 Cc: <stable@vger.kernel.org>
 
- include/linux/mm_types.h |    2 ++
- include/linux/oom.h      |    9 +++++++++
- mm/mmap.c                |    9 ++++++++-
- mm/oom_kill.c            |    4 +++-
- 4 files changed, 22 insertions(+), 2 deletions(-)
+ mm/filemap.c |   16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
---- a/include/linux/mm_types.h~mm-mmap-free-gathered-pages-before-mmf_oom_skip
-+++ a/include/linux/mm_types.h
-@@ -2029,6 +2029,8 @@ enum {
- #define MMF_TOPDOWN		31	/* mm searches top down by default */
- #define MMF_TOPDOWN_MASK	BIT(MMF_TOPDOWN)
+--- a/mm/filemap.c~mm-cachestat-count-each-page-only-once
++++ a/mm/filemap.c
+@@ -4665,6 +4665,7 @@ static void filemap_cachestat(struct add
+ {
+ 	XA_STATE(xas, &mapping->i_pages, first_index);
+ 	struct folio *folio;
++	pgoff_t curr_index = first_index;
  
-+#define MMF_OOM_VICTIM		32	/* mm is the oom victim */
+ 	/* Flush stats (and potentially sleep) outside the RCU read section. */
+ 	mem_cgroup_flush_stats_ratelimited(NULL);
+@@ -4694,13 +4695,19 @@ static void filemap_cachestat(struct add
+ 		folio_first_index = round_down(xas.xa_index, 1 << order);
+ 		folio_last_index = folio_first_index + nr_pages - 1;
+ 
++		/* Skip already counted entries, e.g. after a split/collapse. */
++		if (folio_last_index < curr_index)
++			goto resched;
 +
- #define MMF_INIT_LEGACY_MASK	(MMF_DUMP_FILTER_MASK |\
- 				 MMF_DISABLE_THP_MASK | MMF_HAS_MDWE_MASK |\
- 				 MMF_VM_MERGE_ANY_MASK | MMF_TOPDOWN_MASK)
---- a/include/linux/oom.h~mm-mmap-free-gathered-pages-before-mmf_oom_skip
-+++ a/include/linux/oom.h
-@@ -77,6 +77,15 @@ static inline bool tsk_is_oom_victim(str
- }
+ 		/* Folios might straddle the range boundaries, only count covered pages */
+-		if (folio_first_index < first_index)
+-			nr_pages -= first_index - folio_first_index;
++		if (folio_first_index < curr_index)
++			nr_pages -= curr_index - folio_first_index;
  
- /*
-+ * Use this helper if tsk->mm != mm and the victim mm needs a special
-+ * handling. This is guaranteed to stay true after once set.
-+ */
-+static inline bool mm_is_oom_victim(struct mm_struct *mm)
-+{
-+	return mm_flags_test(MMF_OOM_VICTIM, mm);
-+}
+ 		if (folio_last_index > last_index)
+ 			nr_pages -= folio_last_index - last_index;
+ 
++		curr_index = folio_last_index + 1;
 +
-+/*
-  * Checks whether a page fault on the given mm is still reliable.
-  * This is no longer true if the oom reaper started to reap the
-  * address space which is reflected by MMF_UNSTABLE flag set in
---- a/mm/mmap.c~mm-mmap-free-gathered-pages-before-mmf_oom_skip
-+++ a/mm/mmap.c
-@@ -1313,11 +1313,18 @@ void exit_mmap(struct mm_struct *mm)
- 	/* update_hiwater_rss(mm) here? but nobody should be looking */
- 	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
- 	unmap_vmas(&tlb, &unmap);
+ 		if (xa_is_value(folio)) {
+ 			/* page is evicted */
+ 			void *shadow = (void *)folio;
+@@ -4748,8 +4755,11 @@ static void filemap_cachestat(struct add
+ 			cs->nr_writeback += nr_pages;
+ 
+ resched:
++		if (folio_last_index >= last_index)
++			break;
 +
-+	/*
-+	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
-+	 * killer will only skip this mm if it's already freed all it can.
-+	 */
-+	if (mm_is_oom_victim(mm))
-+		tlb_flush_mmu(&tlb);
- 	mmap_read_unlock(mm);
- 
- 	/*
- 	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
--	 * because the memory has been already freed.
-+	 * because the memory has been already unmapped.
- 	 */
- 	mm_flags_set(MMF_OOM_SKIP, mm);
- 	mmap_write_lock(mm);
---- a/mm/oom_kill.c~mm-mmap-free-gathered-pages-before-mmf_oom_skip
-+++ a/mm/oom_kill.c
-@@ -752,8 +752,10 @@ static void mark_oom_victim(struct task_
- 		return;
- 
- 	/* oom_mm is bound to the signal struct life time. */
--	if (!cmpxchg(&tsk->signal->oom_mm, NULL, mm))
-+	if (!cmpxchg(&tsk->signal->oom_mm, NULL, mm)) {
- 		mmgrab(tsk->signal->oom_mm);
-+		mm_flags_set(MMF_OOM_VICTIM, mm);
-+	}
- 
- 	/*
- 	 * Make sure that the process is woken up from uninterruptible sleep
+ 		if (need_resched()) {
+-			xas_pause(&xas);
++			xas_set(&xas, curr_index);
+ 			cond_resched_rcu();
+ 		}
+ 	}
 _
 
-Patches currently in -mm which might be from ljs@kernel.org are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-mlock-cap-mlock_count-at-1-for-batched-mlocks.patch
-mm-madvise-dont-hold-zapped-pages-over-a-uffd-wait.patch
-mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios.patch
+mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+mm-mlock-dont-mlock-zone_device-folios.patch
+mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
 
