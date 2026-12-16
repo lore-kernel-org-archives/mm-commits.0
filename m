@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381652;
-	b=mIq2SJnI0dXnZSrdUcFj7FzVEswGgdizgutiEhwncvPrOEAwVsglUcZPbqgr824Dh5tt
-	 6+l8ibQLFTTdrQ/fWFj1f+s7Gh2fduu6m0RPAAhzOylzYX46YODpSojrH6ITzT9AhNpRY
-	 O/Kly0haT3Ah4Uvqe0rIeeWGZGqBmBhUcTqsWuDZQ3ubQtxUAGr/PynTPYQ+zBHhJatY8
-	 DFdTPm5XHY1NnYQYDtLOS8baa2R9LyqpXbguPYVYhg0oqq6U7kkcmEfP/zTDhuRbf92nk
-	 gBmTsnJ/mzugqPVWoK9CPRwyU4ZgsFm09XX7BBz36tRrebSujdc0ZRYnmgAoruHlXNA==
+	t=1797381655;
+	b=Ugs2zFg+4d6UBZQhqu1EGfTCm7YuD+eOGnPJACX8j+Y/3pqlYHkBey1n7DIYxi36DXoV
+	 mXWpTlOxE+PBgfK6x9UNz2yJPyZ9yh+1v5CzNcadCA+VMMiZ5eE85/KqPFqzbRWq8fmNw
+	 VaKUpM5SkgDN6wUOl4QrISPsECbP590Q2Ly7xzmMdGAc3vmj/ZuaKAC1JpCDAkZ7FbKvJ
+	 c7dRPXjAZ7F4FFbFynyi0tn1l003HQ5s+74o3LRR2QdPNfvSf1rGUei3N2IzjgL/59AoL
+	 XZqfuyxQmgwjUy/UAXiLqMp0aNpRL3NsyHZyTQKT+x+Da6Sujz7e6OhDjhimjwlg24Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381655;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=vRxgpdF3/EA3Dx017gpNS88qU9RaxM5+QKmRud+d2io=;
-	b=NW5iMu0I3L1NoDCGyrrzdorvL/lKTdao6wfNQMxG36MGf8LTkcZVf4Vnx9VT2fvFtLYl
-	 1MmL2HMFhFqhodGhROHT+CoefZh9zYnYR1kTbUqViRLkSdLAj2IyIve7HCdX7XuiXBlrO
-	 x+ztZlapI1HK/6oWdIWoZC9klH6IW/Li3QO1oC7jnU+o0nr6DzajYq/LYtHpZdjWTc8Yl
-	 yBC8VbyWnfbu0R6tUDNJVC3c6k6FwCoP/4Bs3g464n04C927frOBCm628gP7/vyjTFynn
-	 8STNn2SoixwPNYoZ5iCG+cC9qBZk80sQypBD6zjij2CxQnnb4Jeb01T8I6FjCP2tzoA==
+	bh=w8HDqaW6DzTTM2QG6ltPCPG1pO3sdixD94NXU1u+jEk=;
+	b=IRKw6t3LDGPppeKsv1AlZ5zIb0DRIA3+htuoFPYNdUtJifuT+qV/w7fs4I7jjGj8no+k
+	 ZPrKL+i8SD52wG0tzLN9W99nhYsXn/OCPqnr1955/oqc28etMOyrNwbMYLOs5H0CvknOh
+	 cIfVD8J4gaG34/0Tf2GqxCHw7TZgjsyfOUD5reVMhTsdEt5S+NyW4zgLqA0Ke9KmuL6Yt
+	 yD1twbl4q65Eq6+R8sDmeOU1VT+70TvHGXpY04EUs1riP32aVJHVkYR3FLeF4npwcwZ8q
+	 DYn7qO5ZkY3ggw4FQlioTXrkd7eFeYv+2yvC+UAVQcbP+W0+q8BzAT8YrLqZ73OBjWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y+Tn7vGs;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=as8ocDXM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA8F9606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB497606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=y+Tn7vGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C171F00936;
-	Wed, 16 Dec 2026 00:40:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=as8ocDXM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 889661F00936;
+	Wed, 16 Dec 2026 00:40:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381652;
-	bh=vRxgpdF3/EA3Dx017gpNS88qU9RaxM5+QKmRud+d2io=;
+	d=linux-foundation.org; s=korg; t=1797381655;
+	bh=w8HDqaW6DzTTM2QG6ltPCPG1pO3sdixD94NXU1u+jEk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=y+Tn7vGstfI1/bSItSD3N+ehosuoHboNkp2OyNqf1UnOBKOOj5ZfZjZyvxWDCscRn
-	 OVzhT/4CL1vKIoCLqVmwPU8eBBOiHCI9/9DBHi6NXBGco9wu48JbVNTDsKCHLj8KRN
-	 pzk+xa5OuewMKiei7Z9W8rwp6HWWvaRJvC2Qj6bk=
-Date: Tue, 15 Dec 2026 16:40:52 -0800
+	b=as8ocDXMxr+oPgT7ISyZiFq9WYTbPA1+iHdvIi84IytwghQetudHOiTYFj3n8FIDc
+	 oj0jgfI14BnZL3iW1E6sHebbWWa0PcVNzW/pEby2kNooHIPRvtfXUpT4YWddsVCQ8w
+	 Iln5+OEVs/BNVvvXxduEnGqGNTEYQqcuN5QT8mv4=
+Date: Tue, 15 Dec 2026 16:40:55 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuanchu@google.com,
 	youngjun.park@lge.com,yosry@kernel.org,ying.huang@linux.alibaba.com,
 	xu.xin@linux.dev,weixugc@google.com,vbabka@kernel.org,usama.arif@linux.dev,
@@ -55,10 +55,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,yuanchu@google.com,
 	axelrasmussen@google.com,apopple@nvidia.com,ljs@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
-References: <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
-Subject: [merged mm-stable] maintainers-remove-inactive-zswap-reviewer.patch removed from -mm tree
-Message-Id: <20261216004052.86C171F00936@smtp.kernel.org>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-10-01225afefe67@kernel.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-10-01225afefe67@kernel.org>
+Subject: [merged mm-stable] maintainers-remove-inactive-kho-reviewer.patch removed from -mm tree
+Message-Id: <20261216004055.889661F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -70,34 +70,34 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: MAINTAINERS: remove inactive zswap reviewer
+     Subject: MAINTAINERS: remove inactive KHO reviewer
 has been removed from the -mm tree.  Its filename was
-     maintainers-remove-inactive-zswap-reviewer.patch
+     maintainers-remove-inactive-kho-reviewer.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: MAINTAINERS: remove inactive zswap reviewer
-Date: Mon, 14 Dec 2026 10:13:17 +0000
+Subject: MAINTAINERS: remove inactive KHO reviewer
+Date: Mon, 14 Dec 2026 10:13:18 +0000
 
-Over the past 12 months 189 series touched the zswap entry, drawing 893
+Over the past 12 months 193 series touched the KHO entry, drawing 906
 replies.
 
-Chengming Zhou - 2 replies.
+Alexander Graf - 2 replies.
 
 Remove them as a reviewer.
 
-Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org
+Link: https://patch.msgid.link/20261214-cleanup-inactive-mm-maintainers-v2-10-01225afefe67@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Alexander Graf <graf@amazon.com>
 Cc: Miaohe Lin <linmiaohe@huawei.com>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
 Cc: Mike Rapoport <rppt@kernel.org>
 Cc: Pasha Tatashin <pasha.tatashin@soleen.com>
 Cc: Pratyush Yadav <pratyush@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: John Hubbard <jhubbard@nvidia.com>
 Cc: Peter Xu <peterx@redhat.com>
@@ -150,16 +150,16 @@ Cc: Jason Gunthorpe <jgg@ziepe.ca>
  MAINTAINERS |    1 -
  1 file changed, 1 deletion(-)
 
---- a/MAINTAINERS~maintainers-remove-inactive-zswap-reviewer
+--- a/MAINTAINERS~maintainers-remove-inactive-kho-reviewer
 +++ a/MAINTAINERS
-@@ -30976,7 +30976,6 @@ ZSWAP COMPRESSED SWAP CACHING
- M:	Johannes Weiner <hannes@cmpxchg.org>
- M:	Yosry Ahmed <yosry@kernel.org>
- M:	Nhat Pham <nphamcs@gmail.com>
--R:	Chengming Zhou <chengming.zhou@linux.dev>
+@@ -14767,7 +14767,6 @@ KEXEC HANDOVER (KHO)
+ M:	Mike Rapoport <rppt@kernel.org>
+ M:	Pasha Tatashin <pasha.tatashin@soleen.com>
+ M:	Pratyush Yadav <pratyush@kernel.org>
+-R:	Alexander Graf <graf@amazon.com>
+ L:	kexec@lists.infradead.org
  L:	linux-mm@kvack.org
  S:	Maintained
- F:	Documentation/admin-guide/mm/zswap.rst
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
