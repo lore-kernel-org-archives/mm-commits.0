@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381668;
-	b=t4rIsxg7D4StadmxkswXCzlevDtKzZWFIKqlBisNtTde8WQG2tNhmjKo0X9lficdhy80
-	 kyWfx87E9tsF2JJMuk4HC1E9K1PCWcVA7BvblCrT/5kXOwwCe/i12ll1PnatHAJnY755L
-	 NbbpKB6yvrlUXzi/bN4MCxzfQYVU4gNeDaEftLG3jjXT8Iombd5kbNxIBq+0iNnHHNEEU
-	 +X+6AnMp3FfqLh2+KXgnfzZHXYfkBKEHAQ7KCysMYmTB5Wf/us5Fx4spJIB9sH1qRvish
-	 kkzQsLxf7oSe95zkKM80I7p60AgHXn6BoPAxWUbXiWtn5+gerOUQdbNUbFVXbH5EJUQ==
+	t=1797381672;
+	b=r5XYsklNSnKMZHCmR6CEWyMp//+8lUqZaRkvWx28jAKN52ykj5SAU3u56XErGJyMII1H
+	 ztnxsaAP/SLXzSmSjVC0t+1Qx1PiJm8w3Og+z0Bd7nfIushd+mEAs4kTCJOrbQ2Xnu2UQ
+	 7W2EDIQM1SumTnOdj41ybV6LyM6HB0TrpbmCUgVQUjLgUkeL2sosiphuYLTimfKCPPTf4
+	 lXKyyGh0VUJVTOf107jUEny2KS48ZqBBPUedrnpL9KAQ0HV2wDdiQt6CE+BhTfISfaRCQ
+	 /uvjm2Qppq5ege8YPWutyOEcByvyzgecS2LESH27KS6eyXoAV1ULTzVUrDflGmrlDiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381672;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=A9YWTjI4aAv85duM6ijanwcU6Xh+cNkHMDTmi7Pm51Q=;
-	b=tBJF25VjHJct5MBwWWjTlfowV2mj3uow+VAOSmdGTLcrpjmO+HeRezR52jT3OlCL6xBu
-	 x/ZWZnPPirmozXLEt19RzwY6XNwEpJOovUQcTQ4E1wcKf5jwEtgmKDaSVPEH+FTiTXLZp
-	 UtwKinJn+C1xiIom1DaV7vYser3vj3hi+yi3KVTZMCz71Qwqj1soVUDrSzXky7yd8HhKL
-	 XNqJDAhRJ/wxJgRwaI37Wa2VQx9F/p6OAN6UjlVh6hfbKOq6r0EyxPNLvaDLiJci7GU6v
-	 RjskxCMVBgV7nMub40tXnn0bIFtrq2TAWNHUnQF/N665F0Z1NfMdKC2gaWEFGra+x7g==
+	bh=FhWlGOSbWPQYV0KQQ7dnLOKaz2t3l+kbUtjNQoBpt0s=;
+	b=Q12veqAkKDFTq3rGMWRluclwtYWKbsmNs1b0ScVRI/TlxZ6RaacxynHZuwb7nsD6wk1P
+	 lC26GjHRU/urSNLtkuSjzI0Di0Igm/gW8IuEgVzfnNSGT9oAVhp65BTTLatdA2kq639pX
+	 3YZMnTa2iTiFzQr32ctGLshbDze/Yo7nmXsLY9Ao1ZZPy1F0HgfXCSTNRajyaj03P/OgV
+	 gHUY0987DXweXhK4d8Lg+c5HresYfqTnBq8K7htEYBbv1c9el6Vpaz9ERr27w7SIZJiG+
+	 tkJtzxeRVnIppk4ok+uYg3iGuR85NyNHGr+NB9nXqe77tM5spJkW9gYdN1LbktGZv7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="DEThV4N/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=U0a4A9CT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA3B9606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F35606A31F;
+	Wed, 16 Dec 2026 00:41:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DEThV4N/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B41F91F01562;
-	Wed, 16 Dec 2026 00:41:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=U0a4A9CT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8E961F00936;
+	Wed, 16 Dec 2026 00:41:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381667;
-	bh=A9YWTjI4aAv85duM6ijanwcU6Xh+cNkHMDTmi7Pm51Q=;
+	d=linux-foundation.org; s=korg; t=1797381672;
+	bh=FhWlGOSbWPQYV0KQQ7dnLOKaz2t3l+kbUtjNQoBpt0s=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=DEThV4N/mmDXJo5hh9SW8emSCtcLPWVuA+fpJrD1tYPbMdnQh6yiN1afTiw6264ib
-	 DS7bQ22NdDr6mjlW0cvL99ke3Qar9zaTYFMeuHwYPAu0ZJOTLQ3dunh4HR+c9sv60S
-	 nzyS+CegKghEmR8AozIBmlQOLgBhe6p3Tm40QaTw=
-Date: Tue, 15 Dec 2026 16:41:07 -0800
-To: mm-commits@vger.kernel.org,rppt@kernel.org,qi.zheng@linux.dev,
-	lance.yang@linux.dev,david@kernel.org,songmuchun@bytedance.com,
+	b=U0a4A9CTMqPjgJU+oqa/RowY9Y8VDO5BRkO5Ew6JBB7apR+7D7jghxeyUTFGcl4T5
+	 N5/ArxeskyL0JD1mIwNKR3X0NggGsw2aws1VVHYt2E7h+cTbaN7xJd2fbZVO3u+x3e
+	 /64OmrfYM2cav35Elehu1jBDmcqJocfgp9hBYvkA=
+Date: Tue, 15 Dec 2026 16:41:11 -0800
+To: mm-commits@vger.kernel.org,tj@kernel.org,stable@vger.kernel.org,
+	shuah@kernel.org,shakeel.butt@linux.dev,rppt@kernel.org,
+	roman.gushchin@linux.dev,muchun.song@linux.dev,mkoutny@suse.com,
+	mhocko@kernel.org,hannes@cmpxchg.org,studyjinhuang@gmail.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261214095354.4174174-1-songmuchun@bytedance.com>
-References: <20261214095354.4174174-1-songmuchun@bytedance.com>
-Subject: [merged mm-stable] mm-vmemmap-optimization-remove-the-single-replacement-page-assumption.patch removed from -mm tree
-Message-Id: <20261216004107.B41F91F01562@smtp.kernel.org>
+In-Reply-To: <20261210010125.723547-1-studyjinhuang@gmail.com>
+References: <20261210010125.723547-1-studyjinhuang@gmail.com>
+Subject: [merged mm-stable] selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock.patch removed from -mm tree
+Message-Id: <20261216004111.D8E961F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,131 +58,74 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmemmap-optimization: remove the single replacement page assumption
+     Subject: selftests: cgroup: fix pipe fd leak in test_memcg_sock()
 has been removed from the -mm tree.  Its filename was
-     mm-vmemmap-optimization-remove-the-single-replacement-page-assumption.patch
+     selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: mm/vmemmap-optimization: remove the single replacement page assumption
-Date: Mon, 14 Dec 2026 17:53:54 +0800
+From: Jin Huang <studyjinhuang@gmail.com>
+Subject: selftests: cgroup: fix pipe fd leak in test_memcg_sock()
+Date: Wed,  9 Dec 2026 18:01:25 -0700
 
-vmemmap_optimize_folio() uses the caller-provided list for both
-replacement pages and displaced vmemmap backing pages.  This works only
-while VMEMMAP_OPTIMIZATION_PAGES is one: with multiple replacements, a
-displaced page can be consumed before the remaining replacements.
+test_memcg_sock() creates a pipe for each tcp_server child it starts,
+through which the child reports whether it could set up its listening
+socket.  Two error paths jump to cleanup without closing that pipe:
 
-Keep each folio's optimization state on a private list and queue displaced
-pages after unused replacements.  Rollback can then restore every walked
-entry in address order.  This ordering also keeps each backing page
-populated with metadata for the address that stale TLB entries may still
-reach until the rollback flush completes.
+- if cg_run_nowait() fails, both ends of the pipe are leaked;
+- if the report cannot be read, e.g. because the child exited or was
+  killed before writing it, the read end is leaked.
 
-Removing this implicit dependency makes the list handling more robust.
+The leaked fds stay open until test_memcontrol exits.
 
-Link: https://patch.msgid.link/20261214095354.4174174-1-songmuchun@bytedance.com
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Close the remaining pipe ends on both error paths.
+
+Link: https://patch.msgid.link/20261210010125.723547-1-studyjinhuang@gmail.com
+Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
+Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-fe34da2e-65ed-4efa-8c39-30afefad3e4b
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Michal Koutný <mkoutny@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
 Cc: Mike Rapoport <rppt@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: <stable@vger.kernel.org>
 
- mm/vmemmap-optimization.c |   36 ++++++++++++++++++++++--------------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+ tools/testing/selftests/cgroup/test_memcontrol.c |    9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
---- a/mm/vmemmap-optimization.c~mm-vmemmap-optimization-remove-the-single-replacement-page-assumption
-+++ a/mm/vmemmap-optimization.c
-@@ -393,7 +393,12 @@ static int vmemmap_optimize_pte(pte_t *p
- 		dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
- 	}
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c~selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock
++++ a/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -1449,12 +1449,17 @@ static int test_memcg_sock(const char *r
+ 		port = args.port = 1000 + rand() % 60000;
  
--	list_add(&src->lru, walk->vmemmap_pages);
-+	/*
-+	 * Keep unused replacement pages at the front for later non-optimizable
-+	 * PTEs, and displaced backing pages in address order for rollback.
-+	 */
-+	list_add_tail(&src->lru, walk->vmemmap_pages);
-+
- 	/*
- 	 * Map the shared tail page writable intentionally. A lockless get that
- 	 * read a non-zero refcount before the remap can still do its cmpxchg
-@@ -412,10 +417,10 @@ static int vmemmap_restore_pte(pte_t *pt
- 	const struct folio *folio = page_folio(page);
- 	struct page *src = pte_page(ptep_get(pte)), *dst;
+ 		pid = cg_run_nowait(memcg, tcp_server, &args);
+-		if (pid < 0)
++		if (pid < 0) {
++			close(args.ctl[0]);
++			close(args.ctl[1]);
+ 			goto cleanup;
++		}
  
--	if (unlikely(!vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio))))
--		return 0;
--
--	VM_WARN_ON_ONCE(folio_vmemmap_shared_tail_page(folio) != src);
-+	if (likely(vmemmap_optimizable_pfn(page_to_pfn(page), folio_order(folio))))
-+		VM_WARN_ON_ONCE(folio_vmemmap_shared_tail_page(folio) != src);
-+	else
-+		list_add_tail(&src->lru, walk->vmemmap_pages);
- 	dst = vmemmap_dup_page_from_list(src, walk->vmemmap_pages);
- 	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
+ 		close(args.ctl[1]);
+-		if (read(args.ctl[0], &err, sizeof(err)) != sizeof(err))
++		if (read(args.ctl[0], &err, sizeof(err)) != sizeof(err)) {
++			close(args.ctl[0]);
+ 			goto cleanup;
++		}
+ 		close(args.ctl[0]);
  
-@@ -464,8 +469,8 @@ int vmemmap_pteify_folio(const struct fo
- /**
-  * vmemmap_optimize_folio - optimize the vmemmap backing of a folio
-  * @folio:	folio whose vmemmap pages should be optimized.
-- * @vmemmap_pages: list holding replacement pages for the remap and displaced
-- *		backing pages for the caller to free.
-+ * @vmemmap_pages: list accumulating unused replacement pages and displaced
-+ *                 backing pages for the caller to free.
-  * @flags:	vmemmap remap control flags passed to vmemmap_remap_walk.
-  *
-  * Remap @folio's vmemmap so optimizable entries point at the shared tail page
-@@ -482,13 +487,15 @@ int vmemmap_pteify_folio(const struct fo
- int vmemmap_optimize_folio(const struct folio *folio,
- 		struct list_head *vmemmap_pages, unsigned long flags)
- {
-+	/* Stage this folio's vmemmap pages separately for rollback. */
-+	LIST_HEAD(folio_vmemmap_pages);
- 	unsigned long start = (unsigned long)folio_page(folio, 0);
- 	unsigned long end = start + folio_vmemmap_size(folio);
- 	gfp_t gfp_mask = GFP_KERNEL | __GFP_NOWARN;
- 	int ret, nid = folio_nid(folio);
- 	struct vmemmap_remap_walk walk = {
- 		.remap_pte	= vmemmap_optimize_pte,
--		.vmemmap_pages	= vmemmap_pages,
-+		.vmemmap_pages	= &folio_vmemmap_pages,
- 		.flags		= flags,
- 	};
- 
-@@ -504,17 +511,18 @@ int vmemmap_optimize_folio(const struct
- 	if (!vmemmap_optimizable_order(folio_order(folio)))
- 		return -EOPNOTSUPP;
- 
--	ret = vmemmap_alloc_page_list(vmemmap_pages, VMEMMAP_OPTIMIZATION_PAGES,
-+	ret = vmemmap_alloc_page_list(&folio_vmemmap_pages, VMEMMAP_OPTIMIZATION_PAGES,
- 				      nid, gfp_mask);
- 	if (ret)
- 		return ret;
- 
- 	ret = vmemmap_remap_range(start, end, &walk);
--	if (!ret || !walk.nr_walked)
--		return ret;
--
--	end = start + walk.nr_walked * PAGE_SIZE;
--	vmemmap_restore_range(start, end, vmemmap_pages, 0);
-+	if (ret && walk.nr_walked) {
-+		end = start + walk.nr_walked * PAGE_SIZE;
-+		vmemmap_restore_range(start, end, &folio_vmemmap_pages, 0);
-+	}
-+	/* Return pages left on @folio_vmemmap_pages for the caller to free. */
-+	list_splice(&folio_vmemmap_pages, vmemmap_pages);
- 
- 	return ret;
- }
+ 		/* Skip if address family not supported by protocol */
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from studyjinhuang@gmail.com are
 
-mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
-documentation-arch-powerpc-drop-the-vmemmap_deduprst-document.patch
-documentation-mm-generalize-vmemmap-optimization-documentation.patch
 
