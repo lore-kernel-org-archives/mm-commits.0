@@ -1,67 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381492;
-	b=kHJShZSQay9nNPzxi7gEI7LKlyh16MzAJHUo0rp2jMTBf/88aBv1Fk/uFwyfQR0kB6X0
-	 CD66f3nVqUoGM+3XKkp36ROXwGgb51mRcRwAZ5f7b8jfUpvrtw0d9IQWsB2+F9qk1Fz67
-	 CpJh1WYEPCmshMtxmHoPs2G/lNyYlWPg10PFUw4dKv4fWMsohWz5Lw5seezJjYnZucsA7
-	 EfFmJhPPLiVoqySLF0t0SaY960Hi4S/YeSvevCn8ipeo52taEcDl74USzPELHQKizicgw
-	 61SHrJiqAAvRjaBxclQT03dE9jXXUVdfS8YRvAKR14O4+ba9zGbKzQDpaMNmGAut0Qg==
+	t=1797381494;
+	b=uQ2EtU21YhOAhBGncghtjd2HljLUzHfKpCsItGD9j+iv9nUaX7LDSRR23rvchHIOXgyX
+	 oR53S7F1Iu4KdgVNNSpPhDoZVeJ3u2Mej1C5qzF+siUgo6uDjyy8UL5txlW4Izp/m+YqD
+	 npDG7PfOi/m8Kp5S4PdnRTIokupYNIskX2ot+I6tdUqOixZmTZrb7QX1DOaffxwYr3yAg
+	 yMaefmKtEyc9mxmA8RWe7jFRsW0J6cwCO6alx/R5URCqTb6c6LuMDtOEeOLcoObB4u2Di
+	 gAB5FQvZc3bOQobql+woeAsvuDucDmt1wH2jGrFEnVUPhORaknRh0prWZ9ssLCPi2+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381494;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=256qHBJ4eA2SxchHv8TO4hGRUESDPemhFDvsmTCiosE=;
-	b=omx3VD4avN5JuXOLTHFHooUzIbCfDLZgRGW9TuXl/H4WfuDZF6TKhAsz9U0ucJzIsh1k
-	 vSccnvexx/ggvA8TZlm/HQzPVMjuisqDQLGR+4Q2vqMeZxzbQYCrbtusnWHTqPHFANDia
-	 qreZhhqbD/aqele8gW6pYoWE490z8U2SshKY1T3+YheBMvb0KlW4df2eegnsJglUUCcuz
-	 K3kIL6wdgNG3/kfB/RHZXI+VR8Z1uBUbByNnrv/sSEobxyy4F+lgzvH49MfYOiDiDPdMZ
-	 RZesctTjN+wNOZQWTYEVFSYYVABX+mBfoVzVERbrhwvQkI53/uqz1EHojtXiGCsWw8A==
+	bh=DNuvVM31HqZm/q2Tlni+7s3X0lopW3WSUdLQ3K7wU+A=;
+	b=U+xFpVbqGoS9PNQ1MTdlzhnHrcLxEboo7Nz7mydU4LYOGMsqGIGLZ+3B6Vb1kdASjBUU
+	 eM9kcEzdoktxsrEB8i53H+AmBXgBTNLhzzMzu33xRzugw98YYRaHO0ZqQDB0gYMidVMG9
+	 ut2BARMYGpIgRdTJdI+BgTKv6H9iXVD5gosOoWGfIR14i0lNPBoGtIjylTS2enJPdLXwb
+	 0UXdAZxWSt1hSqtvCf+xFYwROJzLgoFwJeU8SCLbeI+eINAxC2HwkAVPj6IogDaGo7eOy
+	 pCc9TfVOWyxpvTKLip+VzBQA9lK1jtH/y6lpL9XKKy/fJHJy5AH4avQlBIYGZPL/gbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y5lNtzRx;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tlGjq4dU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E64606A31F;
-	Wed, 16 Dec 2026 00:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497DA606A32E
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y5lNtzRx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 205DE1F00936;
-	Wed, 16 Dec 2026 00:38:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=tlGjq4dU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4D351F01566;
+	Wed, 16 Dec 2026 00:38:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381492;
-	bh=256qHBJ4eA2SxchHv8TO4hGRUESDPemhFDvsmTCiosE=;
+	d=linux-foundation.org; s=korg; t=1797381493;
+	bh=DNuvVM31HqZm/q2Tlni+7s3X0lopW3WSUdLQ3K7wU+A=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Y5lNtzRxdiX+V47VI3ONuGUo9YjZ+hpv7Oqs3CYAbwe7FnNmstZzBYDY+ZD0Xzjrx
-	 phReaGxpkHhzpOqihdStMLAv0I8YHrILXEbASUPqxyqIMOwPv6wL/GNHgHOlaQaRCH
-	 tfk2Nka+9C+1isP/RKAC+tdmP+8W9sgwu8bE4+PM=
-Date: Tue, 15 Dec 2026 16:38:11 -0800
+	b=tlGjq4dU4NqKwI9A2GHDTMsKUjIlULEA3rlGzqY4mebVqmJbevTU6wUIswF/tgsGu
+	 happ9DoA2fECYCBvKFeiwFXcLdaERiQVng2KFodDmfshEaohH3uBYkN51Z6LgM3SH7
+	 J54Hm8y19C2A8eYx0FhfImhXzBsvJRREtlx/TzAQ=
+Date: Tue, 15 Dec 2026 16:38:13 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
-	stable@vger.kernel.org,skhan@linuxfoundation.org,shy828301@gmail.com,
-	shakeel.butt@linux.dev,sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
+	skhan@linuxfoundation.org,shy828301@gmail.com,shakeel.butt@linux.dev,
+	sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
 	roman.gushchin@linux.dev,ritesh.list@gmail.com,rientjes@google.com,
 	riel@surriel.com,rdunlap@infradead.org,rakie.kim@sk.com,pfalcato@suse.de,
 	peterx@redhat.com,osalvador@kernel.org,nao.horiguchi@gmail.com,
 	muchun.song@linux.dev,mhocko@suse.com,mgorman@suse.de,
-	matthew.brost@intel.com,ljs@kernel.org,lihongfu@kylinos.cn,
+	matthew.brost@intel.com,mason@kernel.org,ljs@kernel.org,lihongfu@kylinos.cn,
 	lihongbo22@huawei.com,liam@infradead.org,lance.yang@linux.dev,
 	kraxel@redhat.com,kas@kernel.org,jthoughton@google.com,
 	joshua.hahnjy@gmail.com,joern@lazybastard.org,jinmengzhou22@gmail.com,
 	jiaqiyan@google.com,jgg@ziepe.ca,jannh@google.com,hughd@google.com,
 	harry@kernel.org,hannes@cmpxchg.org,guillaume@morinfr.org,gourry@gourry.net,
-	david@kernel.org,dave@stgolabs.net,corbet@lwn.net,byungchul@sk.com,
-	brauner@kernel.org,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	azpijr@gmail.com,axelrasmussen@google.com,apw@canonical.com,
-	apopple@nvidia.com,aneesh.kumar@kernel.org,almasrymina@google.com,
-	ak@linux.intel.com,airlied@redhat.com,aarcange@redhat.com,mason@kernel.org,
+	dave@stgolabs.net,corbet@lwn.net,byungchul@sk.com,brauner@kernel.org,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,azpijr@gmail.com,
+	axelrasmussen@google.com,apw@canonical.com,apopple@nvidia.com,
+	aneesh.kumar@kernel.org,almasrymina@google.com,ak@linux.intel.com,
+	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-28-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-28-c58829b0625c@kernel.org>
-Subject: [merged mm-stable] mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch removed from -mm tree
-Message-Id: <20261216003812.205DE1F00936@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-29-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-29-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch removed from -mm tree
+Message-Id: <20261216003813.C4D351F01566@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -73,69 +73,39 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: unshare PMDs of a split VMA if allocating its lock fails
+     Subject: mm/hugetlb: count migration entries at fork and unmap
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails.patch
+     mm-hugetlb-count-migration-entries-at-fork-and-unmap.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/hugetlb: unshare PMDs of a split VMA if allocating its lock fails
-Date: Tue, 08 Dec 2026 15:50:20 +0100
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: mm/hugetlb: count migration entries at fork and unmap
+Date: Tue, 08 Dec 2026 15:50:21 +0100
 
-If we split a VMA that has shared PMD page tables mapped, and allocating
-the hugetlb VMA lock for the new VMA fails, a fault in the new VMA can
-race with a hole punch and access page tables that were already freed.
+HugetlbPages in /proc/<pid>/status can be wrong, and even drop below
+zero, if we fork() or unmap while mapped hugetlb folios are being
+migrated.
 
-__split_vma() calls hugetlb_vm_op_open() for the new VMA, which
-allocates its hugetlb VMA lock in hugetlb_vma_lock_alloc(). If that
-allocation fails, the new VMA is left without a lock.
+There is an inconsistency: when installing migration entries we don't
+adjust the counter, treating them as if they were present. However, when
+copying or unmapping a migration entry, we don't adjust the counter like
+we would for a present entry.
 
-A VMA that has shared PMD page tables needs the hugetlb VMA lock, since
-the lock synchronizes huge_pmd_unshare() with concurrent page table
-walks, including faults.
+Let's fix it by adjusting the counter also for migration entries in
+these cases. Add pte_is_migration_entry() like we did for other softleaf
+types already.
 
-want_pmd_share() and page_table_shareable() prevent new sharing without
-the lock, but a split leaves previously shared page tables in place for
-the new VMA, and hugetlb_vm_op_open() can't currently return an error if
-the allocation fails.
+This has low urgency and given that this has been around forever and
+likely nobody cares, let's not CC stable.
 
-This can, for example, happen for an OOM victim. Then, nothing prevents
-a hole punch from unsharing the page table of the new VMA while a fault
-in the new VMA is still using it, and the last other sharer from freeing
-it:
-
-    fault in the new VMA             hole punch, then munmap()
-    ====================             =========================
-    hugetlb_vma_lock_read()
-      no lock, does nothing
-    huge_pte_alloc()
-      pointer into shared table
-    folio_zero_user()
-                                     hugetlb_vma_trylock_write()
-                                       no lock, returns 1
-                                     huge_pmd_unshare(new VMA)
-                                       pud_clear()
-                                     last sharer frees the table
-    huge_pte_lock()
-    set_huge_pte_at()
-
-Let's fix it by unsharing the PMD page tables of a new VMA that has no
-lock. Also, exit hugetlb_split() early if the original VMA has no lock,
-as it cannot have shared PMD page tables then.
-
-This has low urgency, as it requires allocating the hugetlb VMA lock to
-fail during a split, which is practically only possible for OOM victims,
-and a race with a hole punch.
-
-[david@kernel.org: return early if the original VMA has no lock, adjust comment and description]
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-28-c58829b0625c@kernel.org
-Fixes: 131a79b474e9 ("hugetlb: fix vma lock handling during split vma and range unmapping")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-29-c58829b0625c@kernel.org
+Fixes: 5d317b2b6536 ("mm: hugetlb: proc: add HugetlbPages field to /proc/PID/status")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Cc: Muchun Song <muchun.song@linux.dev>
 Cc: Oscar Salvador <osalvador@kernel.org>
@@ -195,106 +165,52 @@ Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Cc: <stable@vger.kernel.org>
 
- include/linux/hugetlb.h           |    6 ++++--
- mm/hugetlb.c                      |   17 ++++++++++++++++-
- mm/vma.c                          |    2 +-
- tools/testing/vma/include/stubs.h |    3 ++-
- 4 files changed, 23 insertions(+), 5 deletions(-)
+ include/linux/leafops.h |   11 +++++++++++
+ mm/hugetlb.c            |    3 +++
+ 2 files changed, 14 insertions(+)
 
---- a/include/linux/hugetlb.h~mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails
-+++ a/include/linux/hugetlb.h
-@@ -274,7 +274,8 @@ long hugetlb_change_protection(struct vm
- 		unsigned long cp_flags);
- void hugetlb_unshare_all_pmds(struct vm_area_struct *vma);
- void fixup_hugetlb_reservations(struct vm_area_struct *vma);
--void hugetlb_split(struct vm_area_struct *vma, unsigned long addr);
-+void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
-+		unsigned long addr);
- 
- unsigned int arch_hugetlb_cma_order(void);
- 
-@@ -457,7 +458,8 @@ static inline void fixup_hugetlb_reserva
- {
+--- a/include/linux/leafops.h~mm-hugetlb-count-migration-entries-at-fork-and-unmap
++++ a/include/linux/leafops.h
+@@ -638,6 +638,17 @@ static inline bool pte_is_uffd_marker(pt
+ 	return false;
  }
  
--static inline void hugetlb_split(struct vm_area_struct *vma, unsigned long addr) {}
-+static inline void hugetlb_split(struct vm_area_struct *vma,
-+		struct vm_area_struct *new, unsigned long addr) {}
++/**
++ * pte_is_migration_entry() - Does this PTE entry encode a migration entry?
++ * @pte: PTE entry.
++ *
++ * Returns: true if the PTE encodes a migration entry, otherwise false.
++ */
++static inline bool pte_is_migration_entry(pte_t pte)
++{
++	return softleaf_is_migration(softleaf_from_pte(pte));
++}
++
+ #if defined(CONFIG_ZONE_DEVICE) && defined(CONFIG_ARCH_HAS_PMD_SOFTLEAVES)
  
- #endif /* !CONFIG_HUGETLB_PAGE */
- 
---- a/mm/hugetlb.c~mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails
+ /**
+--- a/mm/hugetlb.c~mm-hugetlb-count-migration-entries-at-fork-and-unmap
 +++ a/mm/hugetlb.c
-@@ -4908,7 +4908,8 @@ static int hugetlb_vm_op_split(struct vm
- 	return 0;
- }
+@@ -5152,6 +5152,7 @@ again:
+ 			if (!userfaultfd_protected(dst_vma))
+ 				entry = pte_swp_clear_uffd(entry);
+ 			set_huge_pte_at(dst, addr, dst_pte, entry, sz);
++			hugetlb_count_add(npages, dst);
+ 		} else if (unlikely(pte_is_marker(entry))) {
+ 			const pte_marker marker = copy_pte_marker(softleaf, dst_vma);
  
--void hugetlb_split(struct vm_area_struct *vma, unsigned long addr)
-+void hugetlb_split(struct vm_area_struct *vma, struct vm_area_struct *new,
-+		unsigned long addr)
- {
- 	/*
- 	 * PMD sharing is only possible for PUD_SIZE-aligned address ranges
-@@ -4919,8 +4920,13 @@ void hugetlb_split(struct vm_area_struct
- 	 * walks (except hardware and gup_fast()).
- 	 */
- 	vma_assert_write_locked(vma);
-+	vma_assert_write_locked(new);
- 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
- 
-+	/* Shared PMDs require a hugetlb VMA lock. */
-+	if (!__vma_shareable_lock(vma))
-+		return;
-+
- 	if (addr & ~PUD_MASK) {
- 		unsigned long floor = addr & PUD_MASK;
- 		unsigned long ceil = floor + PUD_SIZE;
-@@ -4939,6 +4945,15 @@ void hugetlb_split(struct vm_area_struct
- 			hugetlb_unshare_pmds(vma, floor, ceil, /* take_locks = */ false);
- 		}
- 	}
-+
-+	/*
-+	 * If we failed to allocate the hugetlb VMA lock, unshare everything
-+	 * that the new VMA covers.
-+	 */
-+	if (!__vma_shareable_lock(new))
-+		hugetlb_unshare_pmds(new, ALIGN(new->vm_start, PUD_SIZE),
-+				     ALIGN_DOWN(new->vm_end, PUD_SIZE),
-+				     /* take_locks = */ false);
- }
- 
- static unsigned long hugetlb_vm_op_pagesize(struct vm_area_struct *vma)
---- a/mm/vma.c~mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails
-+++ a/mm/vma.c
-@@ -590,7 +590,7 @@ __split_vma(struct vma_iterator *vmi, st
- 	 */
- 	vma_adjust_trans_huge(vma, vma->vm_start, addr, NULL);
- 	if (vma_is_hugetlb(vma))
--		hugetlb_split(vma, addr);
-+		hugetlb_split(vma, new, addr);
- 
- 	if (new_below) {
- 		vma->vm_start = addr;
---- a/tools/testing/vma/include/stubs.h~mm-hugetlb-unshare-pmds-of-a-split-vma-if-allocating-its-lock-fails
-+++ a/tools/testing/vma/include/stubs.h
-@@ -469,7 +469,8 @@ static inline void vma_adjust_trans_huge
- {
- }
- 
--static inline void hugetlb_split(struct vm_area_struct *, unsigned long) {}
-+static inline void hugetlb_split(struct vm_area_struct *,
-+		struct vm_area_struct *, unsigned long) {}
- 
- static inline bool vma_supports_mlock(const struct vm_area_struct *vma)
- {
+@@ -5476,6 +5477,8 @@ static void hugetlb_unmap_range(struct m
+ 				spin_unlock(ptl);
+ 				continue;
+ 			}
++			if (pte_is_migration_entry(pte))
++				hugetlb_count_sub(pages_per_huge_page(h), mm);
+ 			/*
+ 			 * If the pte was wr-protected by uffd-wp in any of the
+ 			 * swap forms, meanwhile the caller does not want to
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from david@kernel.org are
 
-mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
-mm-mlock-dont-mlock-zone_device-folios.patch
-mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
 
