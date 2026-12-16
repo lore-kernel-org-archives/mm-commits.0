@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381433;
-	b=1/GzalHFgLtE/Uu6BEul8iKl8VIwWmjCDX3KiDssmXWv+PJd9hN7KDa/GA6fC8fJm17B
-	 hjNpeHn8af23Avw2N/IrHSpBWTGOnIfThV/fa3QXo6cEBl3AkB8MenaILOXgFXtTRZktg
-	 Z519vSQF9TapzDzSMUA7D00tov0Gt8KHzzSDkhXFTatm3n5TAdv1CHddsgkoOhkxl7/VC
-	 Co1LQeM+ZQgreqL6w2I4GzJv4ltea6vToElMgEDWz6DO811ojl9GPiLR42mSW53XlHxEJ
-	 D2BVgxZrEFXeYpzGOtknEoNMJtPBf9VLdRfvQO2Oko2Xu8UdmXsfsv0nTqvktM0UxMw==
+	t=1797381435;
+	b=qW8tujR9ab82EFZ8mIV2ijH6bMS3nN6xpKxDuy+W0ccHlFWGGe6T+QjuOCQV2FIhIF+b
+	 tsZgATIBUyjNdTk0xOchYWT5+IldgcKxExiIcPyGukY9TZXDgzCLGmte99RO5xjc1F7fh
+	 oVErT66WEDlMst+ZvHmzOcThAZ+1pqFRK+8WRVMzSV9IyjhTBGRBHAcpyt5BgKha+XAMy
+	 ElmorG+EWcrLomVRrtE43pUQR7nXVZM7f6CMaVgS/GCQJhPvtAwDqjq9H4xmEM8URSaU2
+	 CrYiO/urRWqNnrTSoiRpcscuuLJ+uI5yeCQ4Pgcn+uQF3pMF9+MqCItIC/qey/MsW3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381435;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=gEStpDTIQFiwOHqfB01koH4RLeFajTBjx2+u7nqLVvU=;
-	b=2BOtvCpptBQAnKjRqJhBo9PixDYmhtCZjbjODpoVFsrakBSGBlmcYVj7umQIfWoyxwWm
-	 0pJP2laQQqLZzViJbyUe/f4gFStO6EUGtMiAe5L+CHN4RfFfwfmvV/E+RrQV5OmizZ0xZ
-	 VfJR9EXx8TgBl0oRnfJFw75ZtMpjwF16Cd84y+7iDyzzLoc5/jvpYEBynwc6a10O8ecz/
-	 DZ6r0AQI30yS9WCfniYe7zwX7JbhmAJGDrP5yTrPJxC8HEo6uBUQ3V8jcnoNIIU8vWJxh
-	 WfQw1oyjkjSjyN4ua4draHwneY23MMZO9KPYYJuyisZ6XQ5EvIGbbkV02xvt+FRafKQ==
+	bh=VJsfP0YIaX0zgx7F9BYUB8HVj7wn/8xB2t//UtcuGAk=;
+	b=vOfPmepstb90X14RUKNOg7VpncCS9/JUUd+KIIwBa9hC79Dy14X/EMuKaayCIZpQBMRG
+	 6oVXTqhY8ABcBZqc8St4boq+yiPwUJH/GHGqW74SEC7CLQW23L69yxhJmFlCufkiK8qOS
+	 xbMASspGCIB/nV/8atQxET/AWCNSeLUewkQH93JRm/8F9pNgPMlxIbVHjHSVKXnxQAoFi
+	 xHM1pfKII2c37ifzBJOEAjz9vSba3Vv2lKVrL/rge5iwSWhU/aptsV2re5GUyLevc3yQE
+	 7zWr5RIH+sMyxj1Wn8CisgNBpKoD8A0RHl+u8xlYhcryiAC1c31APASr4qie+k7IE6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="n/BfAfsX";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qiRoaOVY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E09606A324;
-	Wed, 16 Dec 2026 00:37:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17B82606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=n/BfAfsX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61F661F00936;
-	Wed, 16 Dec 2026 00:37:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=qiRoaOVY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E5481F00936;
+	Wed, 16 Dec 2026 00:37:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381433;
-	bh=gEStpDTIQFiwOHqfB01koH4RLeFajTBjx2+u7nqLVvU=;
+	d=linux-foundation.org; s=korg; t=1797381434;
+	bh=VJsfP0YIaX0zgx7F9BYUB8HVj7wn/8xB2t//UtcuGAk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=n/BfAfsX8t6MxF2djKGgsuafHYDdQc+uc7OWAYd7XxsUHShvt+fouRclPIlyfL2gn
-	 pVVwV4BAI46pmMQ0IUIp0x6Kf1qcDwTeBJeK45Y1lG8AFtq0wrXQJpxlpWo+xtU1oZ
-	 uqEwgP29Ude0gb10SgfEI+pN68d6S+KrEXIJ/a7Y=
-Date: Tue, 15 Dec 2026 16:37:12 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
-	leon@kernel.org,jgg@nvidia.com,james.bottomley@hansenpartnership.com,
-	hagen@jauu.net,david@kernel.org,mason@kernel.org,akpm@linux-foundation.org
+	b=qiRoaOVYCijKqGJOY2AD+ZoKCfroGNYyIEfvAujGOEK68fu7DdSlEnxgXy32RJN6j
+	 +Pbmy7KO3RrM6gOjoXcoUr/f2xcUXAjCI7FgwN3s9eXeDJP30YXZsqOQrCmqN6UMCs
+	 kGpuDx9Le3snszEQowXJWvY2OEw8ARbb6CZN8BxY=
+Date: Tue, 15 Dec 2026 16:37:14 -0800
+To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
+	weixugc@google.com,shakeel.butt@linux.dev,ridong.chen@linux.dev,
+	qi.zheng@linux.dev,mhocko@kernel.org,kasong@tencent.com,hannes@cmpxchg.org,
+	david@kernel.org,baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,
+	baohua@kernel.org,axelrasmussen@google.com,mason@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
-References: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
-Subject: [merged mm-stable] mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch removed from -mm tree
-Message-Id: <20261216003713.61F661F00936@smtp.kernel.org>
+In-Reply-To: <20261129143759.96221-2-baohua@kernel.org>
+References: <20261129143759.96221-2-baohua@kernel.org>
+Subject: [merged mm-stable] mm-mglru-count-all-generations-as-evictable.patch removed from -mm tree
+Message-Id: <20261216003714.8E5481F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,79 +59,117 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+     Subject: mm/mglru: count all generations as evictable
 has been removed from the -mm tree.  Its filename was
-     mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+     mm-mglru-count-all-generations-as-evictable.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
-Date: Sun, 29 Nov 2026 09:47:02 +0100
+Subject: mm/mglru: count all generations as evictable
+Date: Sun, 29 Nov 2026 22:37:57 +0800
 
-secretmem folios are removed from the directmap.  GUP refuses secretmem
-VMAs for that reason, but hmm_range_fault() hands out secretmem folios to
-drivers.
+Patch series "mm/mglru: fix a few reclaim issues".
 
-Consequently, drivers that are not aware of this might access these folios
-through the direct map, resulting in a kernel page fault.  For example,
-the rxe ODP code accesses the folios through kmap_local_page() when
-copying data or performing atomic operations on a memory region.
+This series contains three MGLRU fixes originally proposed by Chris
+Mason and passed on to us by David Hildenbrand.
 
-Let's fix it by refusing secretmem VMAs in hmm_range_fault(), just like
-GUP does.
+The issues addressed are:
 
-This has low urgency, as it requires registering secretmem with a driver
-that uses hmm_range_fault(), such as rxe ODP.
+1. Reparented folios becoming unreclaimable due to generation accounting
+   falling outside the parent's [min_seq, max_seq] range.
+2. A potential deadlock between reclaim and compaction when isolating
+   folios.
+3. Missing vmpressure notifications for global reclaim on cgroup v1.
 
-[akpm@linux-foundation.org: s/directmap/direct map/, per Mike]
-[david@kernel.org: adjust description and comment]
-Link: https://patch.msgid.link/20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org
-Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+Kairui and I have reviewed the fixes and made minor adjustments where
+necessary.
+
+
+This patch (of 3):
+
+With MGLRU enabled, clean page cache that was reparented from a removed
+memory cgroup can stay unreclaimable for as long as the parent has no
+other evictable folios on the same node.
+
+try_to_shrink_lruvec() derives its scan count from
+lruvec_evictable_size(), and with a count of 0 it runs neither eviction
+nor aging. lruvec_evictable_size() adds up nr_pages[] only for the
+generations from min_seq to max_seq. That sum is complete only if the
+count of a generation is 0 by the time min_seq advances past it.
+
+But try_to_inc_min_seq() ignores the counts: it advances min_seq past a
+generation as soon as the lists of that generation are empty. A folio
+that folio_update_gen() promoted is counted in its new generation, but
+stays on the list of the generation that it came from. Normally min_seq
+stops at that list, before it reaches the new generation.
+
+Reparenting moves each list and each count to the same index in the
+parent, where that index can stand for a different age:
+
+    index (seq % MAX_NR_GENS)    0  1  2  3
+    seq in the child             0  1  2  3
+    seq in the parent            4  5  6  3
+
+    folio F:  on folios[0], counted in nr_pages[3]
+    child:    folios[0] holds min_seq at 0
+    parent:   folios[3] is empty, so min_seq goes from 3 to 4
+    sum:      nr_pages[0] + nr_pages[1] + nr_pages[2] = 0, without F
+
+The fix used here is to add up nr_pages[] of all MAX_NR_GENS generations
+in lruvec_evictable_size().
+
+[baohua@kernel.org: Rebased onto mm-new and added comments]
+Link: https://lore.kernel.org/20261129143759.96221-1-baohua@kernel.org
+Link: https://patch.msgid.link/20261129143759.96221-2-baohua@kernel.org
+Fixes: 163bc3d68c9f ("mm/mglru: restructure the reclaim loop")
 Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: James Bottomley <james.bottomley@hansenpartnership.com>
-Cc: Hagen Paul Pfeifer <hagen@jauu.net>
-Cc: <stable@vger.kernel.org>
+Acked-by: Kairui Song <kasong@tencent.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Ridong Chen <ridong.chen@linux.dev>
+Cc: Yu Zhao <yuzhao@google.com>
 
- mm/hmm.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ mm/vmscan.c |    9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
---- a/mm/hmm.c~mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault
-+++ a/mm/hmm.c
-@@ -28,6 +28,7 @@
- #include <linux/pci-p2pdma.h>
- #include <linux/mmu_notifier.h>
- #include <linux/memory_hotplug.h>
-+#include <linux/secretmem.h>
+--- a/mm/vmscan.c~mm-mglru-count-all-generations-as-evictable
++++ a/mm/vmscan.c
+@@ -4262,8 +4262,6 @@ static void lruvec_evictable_size(struct
+ 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
+ 	struct mem_cgroup *memcg = lruvec_memcg(lruvec);
+ 	int nid = lruvec_pgdat(lruvec)->node_id;
+-	DEFINE_MAX_SEQ(lruvec);
+-	DEFINE_MIN_SEQ(lruvec);
  
- #include "internal.h"
- 
-@@ -598,7 +599,7 @@ static int hmm_vma_walk_test(unsigned lo
- 
- 	if (!vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT) &&
- 	    !vma_test_single_mask(vma, VMA_SHADOW_STACK) &&
--	    vma_test(vma, VMA_READ_BIT))
-+	    !vma_is_secretmem(vma) && vma_test(vma, VMA_READ_BIT))
- 		return 0;
- 
- 	/*
-@@ -611,6 +612,9 @@ static int hmm_vma_walk_test(unsigned lo
- 	 *
- 	 * Devices must not gain ordinary write access to shadow stacks.
- 	 *
-+	 * secretmem folios have no direct map and drivers are not aware of
-+	 * that; refuse such mappings, just like GUP does.
-+	 *
- 	 * If a fault is requested for an unsupported range then it is a hard
- 	 * failure.
- 	 */
+ 	nr[LRU_GEN_ANON] = 0;
+ 	nr[LRU_GEN_FILE] = 0;
+@@ -4271,7 +4269,12 @@ static void lruvec_evictable_size(struct
+ 	for_each_evictable_type(type, swappiness) {
+ 		if (type == LRU_GEN_ANON && !can_reclaim_anon_pages(memcg, nid, sc))
+ 			continue;
+-		for (seq = min_seq[type]; seq <= max_seq; seq++)
++		/*
++		 * Reparenting can leave folios accounted for in
++		 * generations outside [min_seq, max_seq]. Count
++		 * them as well to ensure reclaim makes progress.
++		 */
++		for (seq = 0; seq < MAX_NR_GENS; seq++)
+ 			nr[type] += lruvec_gen_size(lrugen, type, seq, max_zone);
+ 	}
+ }
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
