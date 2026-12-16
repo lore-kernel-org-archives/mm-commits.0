@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381423;
-	b=07aqKluOQcEN7CbSCo/o0eMWoElRggcomK++fxGYb9O0YeXH0/ukB0DCrv8NvjtDN4MO
-	 DD9eEqwj4GgTvVX841WzSqZW8N8znx9bEGPEpv8Lgw39Z3bWXhP/av8JB7wUAHt4LyHjB
-	 QT7k4PnPROd24gXInfGSQCcOxAnJ0/k3gLXGtlIvuQsFx7ukBJHvR4lMu+09VkkvwGpVd
-	 o/gOtzcIWfvvSuX9zlYC697ljthgfEBRHt+BPYwpdtedQU7XoZNkr7g22vKPiL1ntOMSa
-	 M5NAv+bXFmM3gOneJpXwODrX3n6MjMT68sqSy/ApXZEGaJWQ+Ts1LC/dI7dPsrThEcw==
+	t=1797381424;
+	b=XI9j1VwqRk7ymgDRUUuYLvwoWu1zZcy/IDBSBuO4Ti7ZYcHXOuff2DN7aTcGiDzWVjYV
+	 eMOFrVJNcu1hTDKurgDtn6vax8gy5FPw5EMbGM5L8sm6N2ufhDLMPGUClF7McEBLgAsz6
+	 XlyIRMgom12LsDt6ZrzbXUGoEJ8fPSW4tOC1yvRvGOSVb4uPUQbVGxByE5LTI4o7JTvgu
+	 +A6Ve0cbRHq9l9qKF6eyL6QATKWB9Y60dkPp1alyKGPcThnx+h2QPLveEQrd/QWbtUq2E
+	 A1qKy7A/fst/NaTxw3SRqPR56sh/PKNoAD27a2/CU4SeiEk7XSn1d5iAtxWl9kTChxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381424;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=MtyVQPz/gQpleT9Odw9MXDQYGPxMkkoNb4lKbiWL2Gk=;
-	b=lkKz4CzPf7wjHL2cs+YRzJtVUVf5+EZzlHmyc7XYWbHk3SpWnOoFXk5DhOfC+hlW2PRl
-	 8s1sGvybScRmMBaEK54cG50ANNhqy7epWZAcuLuC7RtYOwu2RG5OQbbFVH6L6D1LG7VHK
-	 m6vg5JGAdqFgWcbbUf7j6aG2+Y1y+EEc9VDCl2uLZLn7sPvafeM0LJBloDXqA67t10l2A
-	 8K4pKOOpi3Mi72x+CqgVicUWbHL9HNupA+DRwZyzhAef7zjb5KOI2wF60M/2Qt7JVpN2c
-	 nhJPwyQle87IDVbk6J3mAdTY/wZ9RIKErnSk4wjwK/XlhGuKVpsW4a7frwG9cLRtu4Q==
+	bh=h4DPl9txBJIUliUW+7gUeB6ix+BM7v2RcwqeDQxaCZs=;
+	b=Z0dXrqSMZB5kgdePoZUqp+0mPHpQDKo9ov6JZHuhA5wJiQwRAVH4T4+IIrOyfWlIG9O1
+	 AENHPyjbRJUEXkIlmdRhrZC3DEDLKAMVy3HpnRupKoIseAEhXgiXsqKKaNubt0pSAS/en
+	 foQGLvFVDJvLDs59BYG1yJsJFN/FBgjEdkK1Rn6YiHAmGHAt8ZnZHM0DoJUceHueQ2tz9
+	 ZNxncWDTPaSYjjSGd1L64Ld7apks9AUL5MYCsU1LeWVdTw4hvlXusc23hDiolEBCkXzAj
+	 bM4No22bvtlBC7wfNOU/YXiTExHhPlLBMivVNDCjCAAStJa3r7JFpGHSDjmBWQRwQpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vQz8rHJm;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TepsD2Ib;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28CE8606A31D
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F364606A324
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:37:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=vQz8rHJm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A78681F00936;
-	Wed, 16 Dec 2026 00:37:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TepsD2Ib
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4A0F1F00936;
+	Wed, 16 Dec 2026 00:37:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381422;
-	bh=MtyVQPz/gQpleT9Odw9MXDQYGPxMkkoNb4lKbiWL2Gk=;
+	d=linux-foundation.org; s=korg; t=1797381424;
+	bh=h4DPl9txBJIUliUW+7gUeB6ix+BM7v2RcwqeDQxaCZs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=vQz8rHJm7y5AS7bOvZkZhEHyUqYBth2argNROI5gBLNN9JNzw0zFfZ+LcIDbWIW90
-	 i+/mh9CovTPgF/9dTt+xKlR2iHsjGIoXJQ5grjUq8/ciyMgFQia2w5tRjrOLGB4kYe
-	 3B3V2azhNvIo58SmglE0U3x8HFkER5yTztaxvF1Y=
-Date: Tue, 15 Dec 2026 16:37:02 -0800
+	b=TepsD2IbMpiWnRVFC5sqh2BRQXUJUqFj6vCzWQWFklKW8BOKMXrY/fIJiehcc4iMH
+	 /OhhH02vNBM/ds4OgME/LcyEOb7e13u76PNzYNRewl/qA24e583AxwiuuywM2z8X4/
+	 mOd9Bi25+2dxKMexQMO3hWYuNCky/rqQExnbVecA=
+Date: Tue, 15 Dec 2026 16:37:03 -0800
 To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
 	yuanchu@google.com,ying.huang@linux.alibaba.com,xu.xin@linux.dev,
 	wufan@kernel.org,willy@infradead.org,weixugc@google.com,
@@ -62,10 +62,10 @@ To: mm-commits@vger.kernel.org,zohar@linux.ibm.com,ziy@nvidia.com,
 	alexander.shishkin@linux.intel.com,adrian.hunter@intel.com,acme@kernel.org,
 	ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-9-bf3fade93064@kernel.org>
-References: <20261124-late-2026-vma-flags-v2-9-bf3fade93064@kernel.org>
-Subject: [merged mm-stable] apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch removed from -mm tree
-Message-Id: <20261216003702.A78681F00936@smtp.kernel.org>
+In-Reply-To: <20261124-late-2026-vma-flags-v2-10-bf3fade93064@kernel.org>
+References: <20261124-late-2026-vma-flags-v2-10-bf3fade93064@kernel.org>
+Subject: [merged mm-stable] ima-convert-vma-flag-tests-to-use-vma_flags_t.patch removed from -mm tree
+Message-Id: <20261216003703.E4A0F1F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -77,27 +77,28 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: apparmor: convert VMA flag tests to use vma_flags_t
+     Subject: ima: convert VMA flag tests to use vma_flags_t
 has been removed from the -mm tree.  Its filename was
-     apparmor-convert-vma-flag-tests-to-use-vma_flags_t.patch
+     ima-convert-vma-flag-tests-to-use-vma_flags_t.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: apparmor: convert VMA flag tests to use vma_flags_t
-Date: Tue, 24 Nov 2026 17:08:01 +0000
+Subject: ima: convert VMA flag tests to use vma_flags_t
+Date: Tue, 24 Nov 2026 17:08:02 +0000
 
 Replace use of the legacy vm_flags_t flags with vma_flags_t values in the
-AppArmor mprotect LSM hook.
+IMA mprotect LSM hook.
 
 No functional change intended.
 
-Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-9-bf3fade93064@kernel.org
+Link: https://patch.msgid.link/20261124-late-2026-vma-flags-v2-10-bf3fade93064@kernel.org
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Mimi Zohar <zohar@linux.ibm.com>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Jason Gunthorpe <jgg@ziepe.ca>
 Cc: John Hubbard <jhubbard@nvidia.com>
@@ -165,7 +166,6 @@ Cc: Georgia Garcia <georgia.garcia@canonical.com>
 Cc: Paul Moore <paul@paul-moore.com>
 Cc: James Morris <jmorris@namei.org>
 Cc: Serge E. Hallyn <serge@hallyn.com>
-Cc: Mimi Zohar <zohar@linux.ibm.com>
 Cc: Roberto Sassu <roberto.sassu@huawei.com>
 Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
 Cc: Eric Snowberg <eric.snowberg@oracle.com>
@@ -173,20 +173,20 @@ Cc: Fan Wu <wufan@kernel.org>
 Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
 Cc: Ondrej Mosnáček <omosnacek@gmail.com>
 
- security/apparmor/lsm.c |    2 +-
+ security/integrity/ima/ima_main.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/security/apparmor/lsm.c~apparmor-convert-vma-flag-tests-to-use-vma_flags_t
-+++ a/security/apparmor/lsm.c
-@@ -591,7 +591,7 @@ static int apparmor_file_mprotect(struct
- 				  unsigned long reqprot, unsigned long prot)
- {
- 	return common_mmap(OP_FMPROT, vma->vm_file, prot,
--			   !(vma->vm_flags & VM_SHARED) ? MAP_PRIVATE : 0);
-+			   !vma_test(vma, VMA_SHARED_BIT) ? MAP_PRIVATE : 0);
- }
+--- a/security/integrity/ima/ima_main.c~ima-convert-vma-flag-tests-to-use-vma_flags_t
++++ a/security/integrity/ima/ima_main.c
+@@ -556,7 +556,7 @@ static int ima_file_mprotect(struct vm_a
  
- #ifdef CONFIG_IO_URING
+ 	/* Is mprotect making an mmap'ed file executable? */
+ 	if (!(ima_policy_flag & IMA_APPRAISE) || !vma->vm_file ||
+-	    !(prot & PROT_EXEC) || (vma->vm_flags & VM_EXEC))
++	    !(prot & PROT_EXEC) || vma_test(vma, VMA_EXEC_BIT))
+ 		return 0;
+ 
+ 	security_current_getlsmprop_subj(&prop);
 _
 
 Patches currently in -mm which might be from ljs@kernel.org are
