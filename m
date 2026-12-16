@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381526;
-	b=F14TysMsw30OMCT5CdiHHT7V6PcdCzM06zDR1o9QfNhgNJ+yCrG76gGMOK/CNBk962Vx
-	 pgacjbKXQ7wlhKoJfJEBdhuqvuAPk1EjBMN3okEoQu35GHvRzNqOvssVgoORMXpqP6D+b
-	 zDoGAxqizmG+dTnGFfayqMmMbeE+HFjcvpAktSa314/KmcHgqHiP9rzx7tNol+u6EALfF
-	 +qRqpxxE+aPw8JWjFmnujXVVAd+2vkBXE7b6nuFlbm7pU3ilURz3vAyRgReYllg5Z8Fmq
-	 Gn8O/ZP883QSUAsWOrwn6G1xaZNWCLVsTD14XoI7LET8XrSu2x+WaHI1PMiNDQ5v+Ww==
+	t=1797381527;
+	b=zIhe2r+GFzxJS/JmcVJbqbFpkfCrhA6t8+3FLWnkhED1tp+FKwemV3Rt87cN/Q+S0HpU
+	 v9KVO8q29mA/hnfh0OP4KtIBkD3vGoIDvr7zkkdWmNjBZcGCMOXLuEhof6zwDeLCtHD4n
+	 PpVN/rxuXvuLwKuViZAO+X7L5+/yUyW4cLC/5WCNChlyGTbu1UVNjPpKaSIq0ki0hizMR
+	 kDOJDICNS4/Q961ttpuS6EBC6BluOq1wQ+cTAmef5G90mrBwzW2r3V0yw+0rPUisZJkHg
+	 e6Bp7BlKuLlK9ZDFn8aCPtZX5GPVsjf13C4ivI+f6jwZJqQICLqVkXf5L0zndSjVayQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381527;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=BnB3RdY9WtDlB3K4wSNWTyXs3T14tTZaOFvuODNcDBc=;
-	b=EB5w2Pu4UjiUUoBqgnzFjEiSRF4DIqlfaIToXNU2wAvvupGdb+SVEwTN7P7ystE3i2+5
-	 K960JvNTLEFJ1l0sJYmhDUV2JU9QKul3l9YBW7Ll2dbwHcK2+gl/OkMfK+0vqbn4bW+hg
-	 nZ/1jbHxJlf1n7YBVGRCnZzdEDInKqt0hpdEzMeI7VaQbvGueEaydB90SuddqXGSD6zQc
-	 +bqm5W9pr42wBO2LykmUU+VAAv6qyqWuydNuAqRVJDUs/FX/KbPivPScg9GwHO/Wpg3si
-	 EGMW3tVry4Rs4ogMFqx/AMdYEA/mLnO+tN4ZwmrRn/F5lfJYEcx8w+aqLmWNZO0Y6Dg==
+	bh=ZfQAQN3rMVZDQwyZDvADZ8YRH9H0ztml8hGhDYhqW2g=;
+	b=3jTQhc3hNotDp0/K1fZkgNqaqfXFfTWh4uQR9gzLngUbshIwXYJ5j6W5vTIviDWPC8m9
+	 MS7bT2xGNhBSotdPw7hXUtydHZEkp0ff5DHYF6BqjGtd8bFbhB0VLei5ft0aopRYXHf/S
+	 HNrP645jnDE9ylyRuE8/8RXguA5hIWFyuLbv93W9pGaGjMYQD5CLWjLT6yKsoOGK8oOfL
+	 +zXcaFEQWFP9aRDzebeDaXVIhBgFIRsdFiVl5HjNlY38i/GnUhFJoRRh+QRvnoK5M7B5n
+	 eFW472Tabf4SXA9nfTlwPHryP8GbZikYY2s+j9ihlQoUVpdkFk/745EL/1E8tfeZI/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Goisz4qT;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mz7lzJu3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2FDF606A31F
-	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:38:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DCC2606A31D
+	for <mm-commits@vger.kernel.org>; Wed, 16 Dec 2026 00:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Goisz4qT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C45F1F00936;
-	Wed, 16 Dec 2026 00:38:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mz7lzJu3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C6141F00936;
+	Wed, 16 Dec 2026 00:38:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381525;
-	bh=BnB3RdY9WtDlB3K4wSNWTyXs3T14tTZaOFvuODNcDBc=;
+	d=linux-foundation.org; s=korg; t=1797381527;
+	bh=ZfQAQN3rMVZDQwyZDvADZ8YRH9H0ztml8hGhDYhqW2g=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Goisz4qTnvAIEGnKvBkk4Wj3/hpViA7GQONfSvCRh2BaG3FVTC4jdYEeb72dJtwP8
-	 cYe6pX9KI9ZTEoFOmIt9ZuJOqa7kV+cI4St2fIXkB1EcusFpSdHGoE1rYHtzP74VJb
-	 +Ty69AYBEVp7hBnofjCKIqFgyED6g6fnpqO6MMu0=
-Date: Tue, 15 Dec 2026 16:38:45 -0800
+	b=mz7lzJu3KKGsc65GSegqQ0pgtFPqfqGiDeyaf8FiRDL+FFuKtDOZth3k5gmIUii36
+	 VZ6nN34KzU1saB1ii6QxLdHy/P/XIRGrt3ztOXJrGLJuVeiJvkU1A0lfa3AvtF24Xk
+	 rJpi9SepYF1U8TroCA2TOgBDsAmjqB3tCMet98rE=
+Date: Tue, 15 Dec 2026 16:38:46 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,zhaozhengzhuo@uniontech.com,
 	yuzhao@google.com,yuanchu@google.com,youngjun.park@lge.com,
 	ying.huang@linux.alibaba.com,willy@infradead.org,weixugc@google.com,
@@ -54,10 +54,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,zhaozhengzhuo@uniontech.com,
 	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
 	akpm@linux-foundation.org,kasong@tencent.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209-mglru-fg-v9-13-9a20fce0c70d@tencent.com>
-References: <20261209-mglru-fg-v9-13-9a20fce0c70d@tencent.com>
-Subject: [merged mm-stable] mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch removed from -mm tree
-Message-Id: <20261216003845.9C45F1F00936@smtp.kernel.org>
+In-Reply-To: <20261209-mglru-fg-v9-14-9a20fce0c70d@tencent.com>
+References: <20261209-mglru-fg-v9-14-9a20fce0c70d@tencent.com>
+Subject: [merged mm-stable] mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch removed from -mm tree
+Message-Id: <20261216003847.4C6141F00936@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -69,32 +69,44 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/khugepaged: convert to LRU refs based operations for MGLRU
+     Subject: mm/madvise: adapt for LRU refs based operations for MGLRU
 has been removed from the -mm tree.  Its filename was
-     mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru.patch
+     mm-madvise-adapt-for-lru-refs-based-operations-for-mglru.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Kairui Song <kasong@tencent.com>
-Subject: mm/khugepaged: convert to LRU refs based operations for MGLRU
-Date: Wed, 09 Dec 2026 04:24:43 +0800
+Subject: mm/madvise: adapt for LRU refs based operations for MGLRU
+Date: Wed, 09 Dec 2026 04:24:44 +0800
 
-For MGLRU, PG_referenced is only the lowest bit of the folio LRU refs
-count, so folios with nonzero even refs no longer have the bit set.
-folio_pte_referenced() testing the raw bit misses hot folios at
-refs 2, 4 or 6, under-counting the referenced folios of a candidate range
-and aborting otherwise good collapses with SCAN_LACK_REFERENCED_PAGE.
+For the active/inactive LRU, madvise clears PG_referenced so that one more
+access is not enough to reactivate a folio, and keeps PG_workingset on a
+folio demoted out of the active list so its refault is still accounted as
+a workingset refault (PSI).
 
-Test the refs count directly when MGLRU is enabled, mirroring the
-smaps conversion with folio_test_lru_refs(), which also covers PG_young.
-The classical LRU keeps the plain bit test.
+MGLRU keeps that history in the folio's refs count instead, which now
+lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
+those bits directly corrupts the count. The two hints want different
+things:
 
-Link: https://patch.msgid.link/20261209-mglru-fg-v9-13-9a20fce0c70d@tencent.com
+- MADV_COLD resets the count in folio_deactivate(), which also requests
+  deactivation.
+- MADV_PAGEOUT clears non-workingset refs and caps the rest at
+  LRU_REFS_WORKINGSET after isolation, before handing the folio to
+  reclaim_pages(). The hint marks the folio as cold, so the
+  eviction shadow records the capped count and does not inflate the
+  eviction/refault counters of the hot tiers that drive aging, while
+  folios at or above the workingset threshold keep their PSI
+  classification.
+
+PG_young is cleared for both LRUs as before, so the referenced walk does
+not count stale history as a recent access.
+
+Link: https://patch.msgid.link/20261209-mglru-fg-v9-14-9a20fce0c70d@tencent.com
 Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
@@ -136,6 +148,7 @@ Cc: Tal Zussman <tz2294@columbia.edu>
 Cc: Kairui Song <ryncsn@gmail.com>
 Cc: Xiang Liu <liuxiang.277@bytedance.com>
 Cc: Ehab Ababneh <ehab.ababneh@intel.com>
+Cc: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
 Cc: wang lian <lianux.mm@gmail.com>
 Cc: Joanne Koong <joannelkoong@gmail.com>
 Cc: Hui Zhu <hui.zhu@linux.dev>
@@ -144,20 +157,86 @@ Cc: Tianyi Chen <hi@tychen.cc>
 Cc: Aveline Noir <jm5905938@gmail.com>
 Cc: Ridong Chen <ridong.chen@linux.dev>
 
- mm/khugepaged.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/madvise.c |   50 +++++++++++++++++++++++++++++++++++--------------
+ 1 file changed, 36 insertions(+), 14 deletions(-)
 
---- a/mm/khugepaged.c~mm-khugepaged-convert-to-lru-refs-based-operations-for-mglru
-+++ a/mm/khugepaged.c
-@@ -579,7 +579,7 @@ static bool folio_pte_referenced(struct
- 		struct vm_area_struct *vma, unsigned long addr, pte_t pteval)
- {
- 	/* The folio was referenced previously ... */
--	if (folio_test_young(folio) || folio_test_referenced(folio))
-+	if (folio_test_lru_refs(folio))
- 		return true;
- 	/* ... or the PTE mapping was recently used */
- 	return pte_young(pteval) || mmu_notifier_test_young(vma->vm_mm, addr);
+--- a/mm/madvise.c~mm-madvise-adapt-for-lru-refs-based-operations-for-mglru
++++ a/mm/madvise.c
+@@ -368,6 +368,38 @@ static inline int madvise_folio_pte_batc
+ 				     FPB_MERGE_YOUNG_DIRTY);
+ }
+ 
++static void madvise_cold_prep_folio(struct folio *folio)
++{
++	/*
++	 * For the active/inactive LRU, a folio demoted out of the active
++	 * list should have PG_workingset so its refault is still accounted
++	 * as a workingset refault, and the referenced bit always needs to
++	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
++	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
++	 */
++	if (!lru_gen_enabled()) {
++		folio_clear_lru_refs(folio);
++		if (folio_test_active(folio))
++			folio_set_workingset(folio);
++	} else {
++		folio_test_clear_young(folio);
++	}
++}
++
++static void madvise_pageout_prep_folio(struct folio *folio)
++{
++	unsigned int refs = folio_lru_refs(folio);
++
++	/*
++	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
++	 * the rest at it: MADV suggests the folio is cold, so the eviction shadow
++	 * should not record its hotness in the high tier counters, but
++	 * the workingset classification is preserved for PSI.
++	 */
++	if (lru_gen_enabled())
++		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
++}
++
+ static int madvise_cold_or_pageout_pte_range(pmd_t *pmd,
+ 				unsigned long addr, unsigned long end,
+ 				struct mm_walk *walk)
+@@ -442,12 +474,10 @@ static int madvise_cold_or_pageout_pte_r
+ 			tlb_remove_pmd_tlb_entry(tlb, pmd, addr);
+ 		}
+ 
+-		folio_clear_referenced(folio);
+-		folio_test_clear_young(folio);
+-		if (folio_test_active(folio))
+-			folio_set_workingset(folio);
++		madvise_cold_prep_folio(folio);
+ 		if (pageout) {
+ 			if (folio_isolate_lru(folio)) {
++				madvise_pageout_prep_folio(folio);
+ 				if (folio_test_unevictable(folio))
+ 					folio_putback_lru(folio);
+ 				else
+@@ -552,18 +582,10 @@ restart:
+ 			tlb_remove_tlb_entries(tlb, pte, nr, addr);
+ 		}
+ 
+-		/*
+-		 * We are deactivating a folio for accelerating reclaiming.
+-		 * VM couldn't reclaim the folio unless we clear PG_young.
+-		 * As a side effect, it makes confuse idle-page tracking
+-		 * because they will miss recent referenced history.
+-		 */
+-		folio_clear_referenced(folio);
+-		folio_test_clear_young(folio);
+-		if (folio_test_active(folio))
+-			folio_set_workingset(folio);
++		madvise_cold_prep_folio(folio);
+ 		if (pageout) {
+ 			if (folio_isolate_lru(folio)) {
++				madvise_pageout_prep_folio(folio);
+ 				if (folio_test_unevictable(folio))
+ 					folio_putback_lru(folio);
+ 				else
 _
 
 Patches currently in -mm which might be from kasong@tencent.com are
