@@ -1,47 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620459;
-	b=ZLbJMZQCuqS9Zse1JlBy42j0FKEzabvYEt+B9gBvMFap9uCnLk59NNEjFxMvFNGmvqYn
-	 3TZlpy43McTm1o0FSBFoUCfkauq8SXPgjqStnlxE/DvdIRKr1Q8TXdpt9BlOd57ZKUnat
-	 pmICiqGim/rGjyaRQA7SCbQkgYE0m4ps/cMXbwTJ4cqwmwdieX5qGRvbXUWUps707caQb
-	 TCMqRIAmrcxEVm05+R4WD/eupQGtuzi74a+J4XDHZmot74TOZu72awLp5XZ6Mw2jZK/gf
-	 EpYlG9hbXpu1uywyhL9ov2osdDrADx23sTzZrb/+JBaSW18A5GINxD1MK4aX9gljBrg==
+	t=1797626434;
+	b=LJrr0U5/wAemkAhyG+4YDRvmI+SHD3iVoMMMH9h/j8VdFuNTGqtTtip4ofDaSmOuFM5m
+	 oq005rmghpeMmilVkDuMx4WQoNXH693DRLs0X9B0F1UWwHOtPy45F1xOt4mJH9QPd0++A
+	 +DEzBp35dkMZKiwI5k0PeGDopVfefCnO/JZHb4kHjSssI/QDLHNTH8iYCZuSiKHI54jrS
+	 euGPzXwx3mQCNomDp93JYparxp4kFK/Pai8ze2URT4bg2OXCdPNf+wgtY4yPSqMKzFdVx
+	 lrzmE3eCVKS60cDo39YlEZ6RIgP1zpORmO/ZBMdM6DUhXsNIoJV+lcZtV8i6aoUfO4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620459;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=wmS/GXr8nCC7mdTtYtTpDf4ptCqfTTNME9ZxP3sMnFA=;
-	b=5GdJrq5T37fDrbmxdeZvkcD34PalP8SZ6uq6gABywCSecClB0McWty/JrPBmwRmmPVLt
-	 x4s4OMMpittdS2VC0XrP50/A2ZapUhppqTMTEegH2VZaQqGeLF0Gdb7SKq5Tcwo710Gjl
-	 tBONWBXI+5iQri5GSKanr0s6QpsRItNPHGbrkcuj70yWlFGuUZq8KXYJEvexNb15CQw/M
-	 B89deWa4G7dkPjZxFhTfFwRRpvRTczgTvw0kGw87WRFIWeQeh6cpwM7b1g7n1d2WxShCX
-	 pSjKuTNkxU1WJphqJ2f7KcxZCVI9SZm6CoIZ+gNMPaiBigKsHLIiYFVLjMVSbuVTR5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626434;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=jD1pNbNR0bAn6r0vJLSh9kFGtuPum/uK9JG9XOK2ptc=;
+	b=TgMpeuwdE7lC2msjzwgbUHV2BLJwpC/4K+ZVlK7AJd/QikctAgebImTE/Xj926I7OVUi
+	 G1BG3eWKB87qq+C8csnWiIN28LYToU82tuyrOCHO6S+HdYi5k/2jeSnJBAt/TwQ5qp5AH
+	 agLt22JsWLj7NiXHTeGo0t1hrGUHtYr9pFjzvgpzVkqAgUEQsIzJHRa9MisDQIfmboMhK
+	 heeNAYyAzTp2SZ4HjTkJogCfZPtEQtN+rKYri1pT/+LtxKVWWkmql8e9lOeLyeelEN8pX
+	 nSGPFXAU17TgyHgmnka7ixgfEftrYsm2Y1u63DBTRCuhXYF+MDfxrgS+KUOfai+LRnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GoXmZaGA;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uSCBSJc5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB91606A32D;
-	Fri, 18 Dec 2026 19:00:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 055E5606A333
+	for <mm-commits@vger.kernel.org>; Fri, 18 Dec 2026 20:40:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GoXmZaGA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7705E1F000D9;
-	Fri, 18 Dec 2026 19:00:59 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uSCBSJc5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51E611F000D9;
+	Fri, 18 Dec 2026 20:40:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797620459;
-	bh=wmS/GXr8nCC7mdTtYtTpDf4ptCqfTTNME9ZxP3sMnFA=;
-	h=Date:To:From:Subject;
-	b=GoXmZaGAHdpyn9vLqEL2byWU5VbhCbNjHCn4pR//3C0vc5Y3ZFFGD+flvt6HvW0Oc
-	 DAr++UAGjR3dZKoImKmeuCIO+yvqmte1w/9gHfELqnop8sab5rnV2iyj4RB05E2n1Y
-	 zLszwM5Ny4edssMmt4T1V6dk5HhMXS3MAPgri3i0=
-Date: Fri, 18 Dec 2026 11:00:59 -0800
-To: mm-commits@vger.kernel.org,x-professor@outlook.com,stable@vger.kernel.org,
-	manfred@colorfullife.com,legion@kernel.org,inanna@recursion.wtf,
-	ebiederm@xmission.com,dave@stgolabs.net,akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1797626433;
+	bh=jD1pNbNR0bAn6r0vJLSh9kFGtuPum/uK9JG9XOK2ptc=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=uSCBSJc5jaI6Og/Q5614KYtZnTIdYHzQ8CkbLrsuFV0a4/T/pPbaXj+pvekQQiRq5
+	 gl6QmhAqa2AQg9l9FkPaDUzl+dTEmNamvZfLCGsS4ob8+rSgqtU39i8+lYGSi8bS3D
+	 CRg1WsnDRQ66tw/JhDojzn2VmAD9HwszGxm+VTK0=
+Date: Fri, 18 Dec 2026 12:40:32 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,shuah@kernel.org,
+	rppt@kernel.org,osalvador@suse.de,muchun.song@linux.dev,mhocko@suse.com,
+	lylin1023@gmail.com,liam@infradead.org,david@kernel.org,
+	bxrrosbusiness@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-Subject: + ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch added to mm-nonmm-unstable branch
-Message-Id: <20261218190059.7705E1F000D9@smtp.kernel.org>
+In-Reply-To: <20261208173952.565813-1-bxrrosbusiness@gmail.com>
+References: <20261208173952.565813-1-bxrrosbusiness@gmail.com>
+Subject: + selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests.patch added to mm-new branch
+Message-Id: <20261218204033.51E611F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,15 +57,26 @@ Precedence: list
 
 
 The patch titled
-     Subject: ipc/sem: scan a raised semaphore's waiters once per semop()
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
+     Subject: selftests/mm: don't hardcode /mnt/huge in hugetlb cgroup tests
+has been added to the -mm mm-new branch.  Its filename is
+     selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests.patch
 
-This patch will later appear in the mm-nonmm-unstable branch at
+This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
+
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -76,149 +91,168 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: ipc/sem: scan a raised semaphore's waiters once per semop()
-Date: Thu, 17 Dec 2026 14:40:00 -0800
+From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+Subject: selftests/mm: don't hardcode /mnt/huge in hugetlb cgroup tests
+Date: Tue, 08 Dec 2026 17:39:52 +0000
 
-A user can make one semop() call hold a semaphore set's lock, with
-preemption disabled, for many seconds.  With 2000 tasks sleeping on one
-semaphore, a semop() of 100000 operations on that semaphore (a 600kB
-array) spent 12.2 seconds in update_queue() on a 64-CPU x86_64 KVM guest.
-A task doing semop() on another semaphore of the same set was held up for
-the same 12.2 seconds.  With this patch that semop() takes 1.3ms.  In a
-slower emulated guest, 300000 operations ran for 59 seconds and the
-kernel reported
+charge_reserved_hugetlb.sh and hugetlb_reparenting_test.sh mount
+hugetlbfs on /mnt/huge, which they create first. When / is read-only,
+as in a virtme-ng guest, mkdir fails and the tests fail:
 
-	watchdog: BUG: soft lockup - CPU#2 stuck for 26s! [semtest:67]
+  mkdir: cannot create directory '/mnt/huge': Read-only file system
 
-The user has to be root in a user namespace which owns an IPC namespace.
-Where unprivileged user namespaces are allowed, any local user gets that
-with "unshare -Ur -i", and rootless container tools set things up the same
-way.  Ubuntu's default AppArmor policy lets only selected programs create
-user namespaces, so there it takes one of those programs.
+Use a directory created with mktemp -d instead, as both scripts already
+do for the cgroup mount point, and remove it on exit from the existing
+trap, now moved into a function. Its commands can fail when nothing is
+mounted, so ignore their errors, as charge_reserved_hugetlb.sh has
+set -e enabled by then. Also use the variable in the one place of
+hugetlb_reparenting_test.sh that still had /mnt/huge written out.
 
-After a semop() which changed the set, do_smart_update() calls
-update_queue() for each operation which raised a semaphore, and
-update_queue() walks all the tasks which sleep on that semaphore.  If many
-operations name the same semaphore, only the first walk can wake anything:
-the tasks on a semaphore's own queue wait to decrement that semaphore and
-nothing else, so nothing raises it in between.  With N such operations and
-W sleepers that is N * W calls to perform_atomic_semop() under sem_lock().
+In charge_reserved_hugetlb.sh, only unmount when the directory is a
+mount point, since it now exists before the first mount.
 
-N is limited by SEMOPM in kernel.sem, 500 by default.  But since
-commit 50ec499b9a43 ("sysctl: allow change system v ipc sysctls inside
-ipc namespace") the owner of an IPC namespace can raise SEMOPM as far as
-INT_MAX.
-
-Mark a semaphore when do_smart_update() has scanned its queue, skip it for
-the rest of that semop() and clear the marks afterwards.  The mark fits a
-hole in struct sem, which stays at 64 bytes on x86_64.  Like semval, it is
-only touched under the semaphore's lock or the array lock.
-
-The cost is the second loop, which clears the marks: a large semop() on
-distinct semaphores, which never rescanned anything, is 5 to 12% slower,
-about 1ns per operation.  Small semop() calls are unaffected.
-
-perform_atomic_semop() and do_smart_wakeup_zero() still look at each
-operation with the lock held, so the hold time remains linear in SEMOPM.
-
-Fixes: 50ec499b9a43 ("sysctl: allow change system v ipc sysctls inside ipc namespace")
+Link: https://patch.msgid.link/20261208173952.565813-1-bxrrosbusiness@gmail.com
+Fixes: 29750f71a9b4 ("hugetlb_cgroup: add hugetlb_cgroup reservation tests")
+Signed-off-by: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Inanna Malick <inanna@recursion.wtf>
-Cc: Alexey Gladkov <legion@kernel.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Eric W. Biederman <ebiederm@xmission.com>
-Cc: Manfred Spraul <manfred@colorfullife.com>
-Cc: Yingjie Wang <x-professor@outlook.com>
-Cc: <stable@vger.kernel.org>
----
-Tested on a 64-CPU x86_64 KVM guest, CPUs pinned, host governor
-"performance".  Before and after, one .config.  Median (range):
+Tested-by: Kurt Lin <lylin1023@gmail.com>
+  Link: https://lore.kernel.org/20261212185934.4042112-1-lylin1023@gmail.com
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@suse.de>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
 
-                                     before                after
-  semop() of nsops ops alternately +1 and -1 on one semaphore
-  with W sleepers, ms per semop():
-    W=1000 nsops=10000         198 (183-203)        0.19 (0.19-0.23)
-    W=2000 nsops=100000      12199 (11719-12462)    1.3 (1.1-1.4)
-  semop() of nsops raises then lowers on distinct semaphores of a
-  set of nsems, no sleepers, us per semop():
-    nsems=32000 nsops=64      0.76 (0.74-0.79)     0.80 (0.79-0.84)
-    nsems=32000 nsops=600     5.49 (5.41-5.54)     6.09 (5.90-6.13)
-    nsems=32000 nsops=32000    279 (278-280)        312 (310-313)
-    nsems=64 nsops=64         0.74 (0.74-0.75)     0.78 (0.78-0.80)
-  stress-ng --sem-sysv 64, ops/s:
-                             39371 (39305-39775)  39313 (39103-39702)
+ tools/testing/selftests/mm/charge_reserved_hugetlb.sh  |   38 +++++-----
+ tools/testing/selftests/mm/hugetlb_reparenting_test.sh |   11 ++
+ 2 files changed, 30 insertions(+), 19 deletions(-)
 
-A task doing semop() on another semaphore of the set waited as long as
-the large semop() took.  Cycle counts follow the times.
-
-Wakeups, on a KASAN, lockdep and slab_debug kernel, checked against a
-model of the SysV rules (who wakes, who stays asleep, final values,
-GETNCNT and GETZCNT, EIDRM at IPC_RMID): 13 fixed cases (up to 3000
-operations on one semaphore with 24 sleepers, raises first or last, 600
-distinct semaphores with duplicates, wait-for-zero sleepers, a semop()
-failing at its last operation with EAGAIN, ERANGE and EFBIG, SEM_UNDO
-exits, SETVAL, SETALL, a large semop() which sleeps) and 1200 random ones,
-all correct.  60 seconds of 256 tasks mixing large semop() with SETVAL,
-SETALL, IPC_RMID, undo exits and timed sleepers: no warning.
-
- ipc/sem.c |   12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
---- a/ipc/sem.c~ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop
-+++ a/ipc/sem.c
-@@ -103,6 +103,7 @@ struct sem {
- 	 */
- 	struct pid *sempid;
- 	spinlock_t	lock;	/* spinlock for fine-grained semtimedop */
-+	bool		scanned; /* do_smart_update() did update_queue() */
- 	struct list_head pending_alter; /* pending single-sop operations */
- 					/* that alter the semaphore */
- 	struct list_head pending_const; /* pending single-sop operations */
-@@ -1073,13 +1074,22 @@ static void do_smart_update(struct sem_a
- 			 *   semaphore ops won't be able to run: If the
- 			 *   previous value was too small, then the new
- 			 *   value will be too small, too.
-+			 *
-+			 * Scan each of them once, however many operations
-+			 * name it: a rescan cannot wake anyone, and it
-+			 * walks all the sleepers with the array locked.
- 			 */
- 			for (i = 0; i < nsops; i++) {
--				if (sops[i].sem_op > 0) {
-+				struct sem *sem = &sma->sems[sops[i].sem_num];
-+
-+				if (sops[i].sem_op > 0 && !sem->scanned) {
-+					sem->scanned = true;
- 					otime |= update_queue(sma,
- 							      sops[i].sem_num, wake_q);
- 				}
- 			}
-+			for (i = 0; i < nsops; i++)
-+				sma->sems[sops[i].sem_num].scanned = false;
- 		}
- 	}
- 	if (otime)
+--- a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh~selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests
++++ a/tools/testing/selftests/mm/charge_reserved_hugetlb.sh
+@@ -17,7 +17,13 @@ if ! command -v killall >/dev/null 2>&1;
+ fi
+ 
+ nr_hugepgs=$(cat /proc/sys/vm/nr_hugepages)
+-trap 'echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages' EXIT INT TERM
++huge_mnt=$(mktemp -d) || exit 1
++function exit_cleanup() {
++  umount "$huge_mnt" 2>/dev/null  || true
++  rmdir "$huge_mnt" 2>/dev/null || true
++  echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages
++}
++trap exit_cleanup EXIT INT TERM
+ 
+ fault_limit_file=limit_in_bytes
+ reservation_limit_file=rsvd.limit_in_bytes
+@@ -65,10 +71,10 @@ function cleanup() {
+     echo $$ >$cgroup_path/tasks
+   fi
+ 
+-  if [[ -e /mnt/huge ]]; then
+-    rm -rf /mnt/huge/*
+-    umount /mnt/huge || echo error
+-    rmdir /mnt/huge
++  if mountpoint -q "$huge_mnt"; then
++    rm -rf "${huge_mnt:?}"/*
++    umount $huge_mnt || echo error
++    rmdir $huge_mnt
+   fi
+   if [[ -e $cgroup_path/hugetlb_cgroup_test ]]; then
+     rmdir $cgroup_path/hugetlb_cgroup_test
+@@ -296,10 +302,10 @@ function cleanup_hugetlb_memory() {
+   fi
+   set -e
+ 
+-  if [[ -e /mnt/huge ]]; then
+-    rm -rf /mnt/huge/*
+-    umount /mnt/huge
+-    rmdir /mnt/huge
++  if mountpoint -q "$huge_mnt"; then
++    rm -rf "${huge_mnt:?}"/*
++    umount $huge_mnt
++    rmdir $huge_mnt
+   fi
+ }
+ 
+@@ -326,11 +332,11 @@ function run_test() {
+ 
+   setup_cgroup "hugetlb_cgroup_test" "$cgroup_limit" "$reservation_limit"
+ 
+-  mkdir -p /mnt/huge
+-  mount -t hugetlbfs -o pagesize=${MB}M none /mnt/huge
++  mkdir -p $huge_mnt
++  mount -t hugetlbfs -o pagesize=${MB}M none $huge_mnt
+ 
+   write_hugetlbfs_and_get_usage "hugetlb_cgroup_test" "$size" "$populate" \
+-    "$write" "/mnt/huge/test" "$method" "$private" "$expect_failure" \
++    "$write" "$huge_mnt/test" "$method" "$private" "$expect_failure" \
+     "$reserve"
+ 
+   cleanup_hugetlb_memory "hugetlb_cgroup_test"
+@@ -382,11 +388,11 @@ function run_multiple_cgroup_test() {
+   setup_cgroup "hugetlb_cgroup_test1" "$cgroup_limit1" "$reservation_limit1"
+   setup_cgroup "hugetlb_cgroup_test2" "$cgroup_limit2" "$reservation_limit2"
+ 
+-  mkdir -p /mnt/huge
+-  mount -t hugetlbfs -o pagesize=${MB}M none /mnt/huge
++  mkdir -p $huge_mnt
++  mount -t hugetlbfs -o pagesize=${MB}M none $huge_mnt
+ 
+   write_hugetlbfs_and_get_usage "hugetlb_cgroup_test1" "$size1" \
+-    "$populate1" "$write1" "/mnt/huge/test1" "$method" "$private" \
++    "$populate1" "$write1" "$huge_mnt/test1" "$method" "$private" \
+     "$expect_failure" "$reserve"
+ 
+   hugetlb_difference1=$hugetlb_difference
+@@ -405,7 +411,7 @@ function run_multiple_cgroup_test() {
+   local reservation_usage_before_second_write=$(cat $cgroup1_reservation_usage)
+ 
+   write_hugetlbfs_and_get_usage "hugetlb_cgroup_test2" "$size2" \
+-    "$populate2" "$write2" "/mnt/huge/test2" "$method" "$private" \
++    "$populate2" "$write2" "$huge_mnt/test2" "$method" "$private" \
+     "$expect_failure" "$reserve"
+ 
+   hugetlb_difference2=$hugetlb_difference
+--- a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh~selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests
++++ a/tools/testing/selftests/mm/hugetlb_reparenting_test.sh
+@@ -12,7 +12,12 @@ if [[ $(id -u) -ne 0 ]]; then
+ fi
+ 
+ nr_hugepgs=$(cat /proc/sys/vm/nr_hugepages)
+-trap 'echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages' EXIT INT TERM
++function exit_cleanup() {
++  umount "$MNT" 2>/dev/null || true
++  rmdir "$MNT" 2>/dev/null || true
++  echo "$nr_hugepgs" > /proc/sys/vm/nr_hugepages
++}
++trap exit_cleanup EXIT INT TERM
+ 
+ usage_file=usage_in_bytes
+ 
+@@ -48,7 +53,7 @@ else
+     do_umount=1
+   fi
+ fi
+-MNT='/mnt/huge'
++MNT=$(mktemp -d) || exit 1
+ 
+ function get_machine_hugepage_size() {
+   hpz=$(grep -i hugepagesize /proc/meminfo)
+@@ -193,7 +198,7 @@ rmdir $CGROUP_ROOT/test1
+ mkdir $CGROUP_ROOT/test1
+ 
+ echo uncharge
+-rm -rf /mnt/huge/*
++rm -rf "$MNT"/*
+ 
+ cleanup
+ 
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from bxrrosbusiness@gmail.com are
 
-userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
-userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
-selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
-lib-test_xarray-fix-lockdep-splat-in-check_xa_root_offset.patch
-mm-kasan-dont-ignore-allocation-failures-when-adding-the-zero-shadow.patch
-mm-huge_memory-dont-try-order-1-splits-of-anonymous-folios-from-debugfs.patch
-mm-huge_memory-dont-try-unsupported-splits-of-swap-cache-folios-from-debugfs.patch
-mm-ksm-keep-a-full-migrated-ksm-folios-rmap_items-on-its-stable-node.patch
-mm-ksm-keep-a-migrated-ksm-folios-rmap_items-when-the-chain-allocation-fails.patch
-lib-test_hmm-dont-call-memremap_pages-under-mmap_lock.patch
-lib-test_hmm-take-migration_lock-when-evicting-device-pages-on-close.patch
-lib-test_hmm-fix-null-dereference-when-a-thp-migration-runs-out-of-device-pages.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
-loongarch-avoid-elf32-relocation-overflow-in-debug-builds.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests.patch
 
