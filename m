@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642730;
-	b=xf/xg3lqsAsoZHloWX8Cjsepxv+IE942XiV9lGN6PRh33wSTf8UJHBRZ2cJFf87zzJEs
-	 0N28aFrRU3e4KuoOGbp+zQuruZRzuViY+IzJJIVMqZ8qU+N4CnOunVCYTmDP5pL5H3QbJ
-	 xG/tNOmQcsNs7WSzmZcpqz2yuoc+MTTlTEmS8osUF86oCsj7YuEJbi0H5q9tcU3poM1Cm
-	 DA/bxiVxweh5ZsweKSmNP4XUMilGxx9JcO2TW82dUD/V5YpPw44owE34DTd8G/9lHDjt3
-	 QXGuvgd4pJJwb/xVPOjqP1su1mcKhZFg1vtPTLKNjzv3hNh+8BpW+JGCypv7UgFdyNA==
+	t=1797642732;
+	b=TGaNB6dGd7brWR2uWokq23bYSZ0BQ0xDNjsTNusOUPs0RXteXD96vGIDMp1umt53bjlJ
+	 jQ12qoNqMf8mKfMLWzLHkxzXpHnCvUgJiMbVtfLMwp3PvxHFlOa2ySFVJ84aCk+LfIhcB
+	 pH2e7KWaTel5KQZBVDCI0uTIXQqSMbDvl2aw82p7Z6q6/5oe1Y294Wf4i8YOjM/8yvSXo
+	 CiVb7Ks9GVDTgJ/3aJnVTgN03J5RbXdCoIYTxYWa2cD5hy1ndTvFM75tQJ52kk6/vRy4k
+	 lS5k2WkDTEGPXIMHhaJ9y6w4+svI1wHbKSsjCkj1hO6yXKRo6x/Z+TRSXcisc3rR6Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642732;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=x+NIzTwRrnqDw3yTM/f19LhzslAv6H+gd9MV1Z5fvTg=;
-	b=tla3OFh8GAYr2xfdiz107oLaerF+FairzfHZ8HQHxU0La0hfyBKdJOe1K+G7nCATluVU
-	 G6vukz63QRzJWXCTWvTft3qsI+7umnB1xIyw595svq7VVIF4PgASvqYR+wBMLNmenNvGL
-	 58E0y2m4F7dA1iB8MKGiEZM1g8U1laHC1VFsjutlIL53yML6BxqDDLVVKlluwSTTY5v5/
-	 3lywZWTuVdW7dNKXjL1lTrI1u4324TxOcX+z9GkTX5+3fQJKb8lVPy9Y8KE7YMm4fDF+o
-	 kd2+C8x8/PPo386n4bfG8N3Gu8kIPxUPKlFiKoa5HOvrWJXbK1KUQ8XUBAIXIP8jfSw==
+	bh=ZpdVlk7+rBAn7i3QA6BlYR21HqeyyR8Wa2qlXrz2sY4=;
+	b=huJHMxt2dfLRmfpT6z+X3qLvU7ninyoWRCIyVQYo+COC845Uc0moj2E04WgheeKWLQUI
+	 SVi7pBbDloApT9Dhq8BWTyWTj+RVZiiiPX1RFX83jsryAr917FkZSzP8x9bAXY96z/xop
+	 rPSL93XOQhgEDZMIQTs/NbDRn4e/Qfwre1nwORgd5ey6Nq/wnkK3FXbcI9r/p95LEgy6w
+	 wz8UZV+HblkkuB7D7+fVlcjvkw9IZT7lX/ueE7HR4QAcH2piXkt1OHuF9Bn5LTxOiqJiv
+	 wFaG5Pb9iajrCeBgkg6PtmpAI2C1yT57y6bmFazw3lbtPm1lMlCC13Th7nqt/WKAAow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dzB3oCzZ;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bFCcesNL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C765606A32D
-	for <mm-commits@vger.kernel.org>; Sat, 19 Dec 2026 01:12:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4928D606A32D
+	for <mm-commits@vger.kernel.org>; Sat, 19 Dec 2026 01:12:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dzB3oCzZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946551F000DB;
-	Sat, 19 Dec 2026 01:12:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bFCcesNL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9C651F000D9;
+	Sat, 19 Dec 2026 01:12:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797642729;
-	bh=x+NIzTwRrnqDw3yTM/f19LhzslAv6H+gd9MV1Z5fvTg=;
+	d=linux-foundation.org; s=korg; t=1797642731;
+	bh=ZpdVlk7+rBAn7i3QA6BlYR21HqeyyR8Wa2qlXrz2sY4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=dzB3oCzZarc3eQcn5QXM4MfmZt55CID06kucXEdGHrxsSui2HI0BMLHhLWFgP60tW
-	 sINFZrDHLCxtQK2BDyyC/p9OJesqmXBrIq8GCeFuMdTiQw7JzhdpXaIaAT0li59C1p
-	 nh0oxnbSJFXYEgVB1pvax3rksbDSgmdQ1Rrjw95Y=
-Date: Fri, 18 Dec 2026 17:12:09 -0800
+	b=bFCcesNLcgusou9Yh+Q+EdGFigS0lyBrjWcWkB/8izyS1B3E8Zr30kqwQCoy9XalP
+	 h8Mfo9FQxzB7WqXjLOUWs9AwypKc6FIWo67D3/8luRjEzibAF0HOXlPM+WiJiEeDtF
+	 n5HJiFh6DD51+JkEc2qsd36LZGy/TfVB411minrM=
+Date: Fri, 18 Dec 2026 17:12:11 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
 	jlbec@evilplan.org,heming.zhao@suse.com,siddh.raman.pant@oracle.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <ec93e6c9b4736b5ed99edb5f9159568d80d91164.1797582668.git.siddh.raman.pant@oracle.com>
-References: <ec93e6c9b4736b5ed99edb5f9159568d80d91164.1797582668.git.siddh.raman.pant@oracle.com>
-Subject: + ocfs2-reject-xattr-names-that-overlap-the-header-or-entries.patch added to mm-nonmm-unstable branch
-Message-Id: <20261219011209.946551F000DB@smtp.kernel.org>
+In-Reply-To: <5cdcbc7e86e2708c1e02058fd66c8749d7a382fd.1797582668.git.siddh.raman.pant@oracle.com>
+References: <5cdcbc7e86e2708c1e02058fd66c8749d7a382fd.1797582668.git.siddh.raman.pant@oracle.com>
+Subject: + ocfs2-reject-xattr-bucket-entries-that-overlap-the-header.patch added to mm-nonmm-unstable branch
+Message-Id: <20261219011211.C9C651F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2: reject xattr names that overlap the header or entries
+     Subject: ocfs2: reject xattr bucket entries that overlap the header
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-reject-xattr-names-that-overlap-the-header-or-entries.patch
+     ocfs2-reject-xattr-bucket-entries-that-overlap-the-header.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-reject-xattr-names-that-overlap-the-header-or-entries.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-reject-xattr-bucket-entries-that-overlap-the-header.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,20 +80,36 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Siddh Raman Pant <siddh.raman.pant@oracle.com>
-Subject: ocfs2: reject xattr names that overlap the header or entries
-Date: Fri, 18 Dec 2026 14:02:30 +0530
+Subject: ocfs2: reject xattr bucket entries that overlap the header
+Date: Fri, 18 Dec 2026 14:02:31 +0530
 
-ocfs2_validate_xattr_entries_flat() checks where a name ends, but
-allows it to start inside the header or the entry array. A lookup
-can then return entry metadata as the xattr value.
+A bucket stores the xattr header and entry array before the names and
+values. The bounds check allows a name to start inside the header. If
+the name is empty, its value starts at that same offset and can overlap
+xh_check, the field that stores the bucket's CRC and ECC.
 
-Require the name to start after the entry array and before the end
-of xattr storage.
+OCFS2 computes those check values over the whole bucket with xh_check
+cleared so the checksum does not include itself. To verify a read,
+ocfs2_block_check_validate_bhs() saves the stored CRC and ECC, clears
+xh_check in the cached buffer, recomputes the CRC, then restores the
+saved fields. The caller holds osb_xattr_lock during verification and
+releases it before validating the xattr entries.
 
-Link: https://patch.msgid.link/ec93e6c9b4736b5ed99edb5f9159568d80d91164.1797582668.git.siddh.raman.pant@oracle.com
-Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
+Two readers can hold the inode and xattr locks in shared mode. While
+one verifies the checksum, the other can read an external value root
+that overlaps xh_check and see a zero cluster count in place of the
+stored CRC.
+
+Require each name to start after the entry array before computing a
+pointer to its value. Use the bucket-relative offset because the entry
+array can span multiple blocks.
+
+Link: https://patch.msgid.link/5cdcbc7e86e2708c1e02058fd66c8749d7a382fd.1797582668.git.siddh.raman.pant@oracle.com
+Fixes: 2cf82b46d5e4 ("ocfs2: validate external xattr entries when reading metadata")
 Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Sashiko AI <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/cover.1796465362.git.siddh.raman.pant@oracle.com?part=3
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
@@ -102,18 +118,18 @@ Cc: Heming Zhao <heming.zhao@suse.com>
  fs/ocfs2/xattr.c |    3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/fs/ocfs2/xattr.c~ocfs2-reject-xattr-names-that-overlap-the-header-or-entries
+--- a/fs/ocfs2/xattr.c~ocfs2-reject-xattr-bucket-entries-that-overlap-the-header
 +++ a/fs/ocfs2/xattr.c
-@@ -1128,7 +1128,8 @@ static int ocfs2_validate_xattr_entries_
+@@ -1280,7 +1280,8 @@ static int ocfs2_validate_xattr_bucket(s
  		if (ret)
  			return ret;
  
--		if (name_offset > nv_limit ||
+-		if (name_offset >= region_size || block_off >= bucket->bu_blocks)
 +		if (name_offset < struct_size(xh, xh_entries, xattr_count) ||
-+		    name_offset >= nv_limit ||
- 		    xe->xe_name_len > nv_limit - name_offset)
++		    name_offset >= region_size || block_off >= bucket->bu_blocks)
  			return ocfs2_error(sb,
- 					   "Invalid xattr in block %llu: entry %d name is out of bounds\n",
+ 					   "Invalid xattr bucket %llu: entry %d name is out of bounds\n",
+ 					   (unsigned long long)blkno, i);
 _
 
 Patches currently in -mm which might be from siddh.raman.pant@oracle.com are
