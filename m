@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642746;
-	b=knoV7Cnqr4c3QR+RM7pbEPaWCPsk6k1xqSFFIp1cmuxkaSmILdMXDn7P9FjAmN3iMmw3
-	 NB6wL7W2KlUWoeYErnAhMopKEHSLABTga4xidm440vBFRcbm8nJUvzAeWkWXfr+0zwcpJ
-	 f7taAMdJXFxse0w6bNxQ6hN2okAasuUfJinhzuAVUv75yk1m6OBFCyFI4cmOa7bLtAkLS
-	 X5V8bxUJrQfEwLj6Q/EBWmxN6vsWu5TP5ZJ0Pbg61Z7xg+kZ0E157DXBYn+iRh6vk0VyW
-	 jGi0rTBnMaFXValEf/bwgBr9AS98oWC1zFAuyCdD4rkaAeicwMU/5aJcSr0PUBHArwA==
+	t=1797642748;
+	b=bfELHRrkgY42b2GhTMNIuMHcS3ufPXLe3TEU0SGMdqcZ8V3Qi+gBBXjZkj399CSLJl2Y
+	 HkXqBrV7C9SdaZGh3pwHzaYypCdmDG+QxJpxA17bv8dCeZThH6YIf+E4mbO3xO1UtZrzY
+	 2Dcv79EKki2JAl8/6eHnEPSBGa0wShpV47f5cIprGZpbQJ+7sR2nwiV++T8cDf9KYOZ27
+	 S5pd5YGOwA7C5UNXzJwgO0JXssqXaIg8e/yHcmdHU1HkwFB6xZ3wToRqYVm5309aP0dWO
+	 wPr4PLgGN8tI4t9+k4/a7Ol0h7nKT9SxLhwiNoYGnsy4f9iUcqGrPriEtpgFDQrBYbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642748;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=92r8oO0/4wufmFmnlXFIptB25OWjRs2xcUNCatnlASs=;
-	b=EynmpFVSS2kPCN7mNbRYFSEeKQ1V6B0m7HTVqbfg32V6zBT37OXw3TNHphrXAEI1NT7y
-	 0apu7TmuufCC+PjWpTGvN65u/7wbr7dLX+3SCU8xAYAhA53c19IPJa6hkHbpWv/WAWd7R
-	 e5X3RvZ5RfVEhupfJcsbXbnqwl/xkAUAdPo39i1oJe9CGhB9/R1H9CO524lt+p+VUMUwN
-	 s8ZSoqc7tFrc3DCCwzua8fmcKslNmC6d/E8am8hxRVe072Ts322KKFqfOiiDltT9Wa0yE
-	 tfMBKwMR3K6tPxs8fQ+KkX9t4t05X0Kc1KZ2RxuUiCJESx0/1Q5sTQxQDVKu1SeRuTg==
+	bh=oMxpiXeRjlJ5W5m+5chQU/AnDbAuKZLPUUvKE9bL/eA=;
+	b=zcF6GQmGjFLNxdHJ48xHDd8KoGWhyvhbL9yUImZPkZqGDp1hX5bHOvgcroeClkfVF4C5
+	 tMrXfE9agdGtbhjX8juWxGc0qd+Dsy14G6cjdnct7/lMkHEh2cY5LBBzusYwHIBqMx7rI
+	 RwARe90w3hMc5VZjMjn5E1xc1Acn201er9AoPQdRxkSX4a8Zh9pnthUThhxgJSKI+rgiS
+	 a/gvxLKFvro9ztTaH+VVkrpY+MwjGdIWrCfh+sObU2xP+Ul3QQWDKZ3oEyobggCQz+xpI
+	 hsUJ2cVNBKuuXMhtjibrYLxtgjxr7MR9KsU9i7Sw6hZRqAIZUvSIHSV8vIvr1ods0WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YUvSoJQm;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NeTBW5Oa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E621F606A32D
-	for <mm-commits@vger.kernel.org>; Sat, 19 Dec 2026 01:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26279606A32D
+	for <mm-commits@vger.kernel.org>; Sat, 19 Dec 2026 01:12:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YUvSoJQm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7756F1F000D9;
-	Sat, 19 Dec 2026 01:12:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=NeTBW5Oa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B882C1F000D9;
+	Sat, 19 Dec 2026 01:12:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797642745;
-	bh=92r8oO0/4wufmFmnlXFIptB25OWjRs2xcUNCatnlASs=;
+	d=linux-foundation.org; s=korg; t=1797642747;
+	bh=oMxpiXeRjlJ5W5m+5chQU/AnDbAuKZLPUUvKE9bL/eA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=YUvSoJQm5AoB+ScpfRDQXqaazfn2ENL8UpEMHXfQVfubur5ipw7NEy8h4yOzPGxCq
-	 gEKfJMkK0LVOW2+HgQzf8NySoyXtltph6hv3YQ3nJt279ykPwTg38t4Va4I+ZG3Mb1
-	 E96kh9h6k271poYVKFriMf9bG7cbvIgRtxm8a/6w=
-Date: Fri, 18 Dec 2026 17:12:25 -0800
+	b=NeTBW5OaK7J3Yscr+lAayaVz6lTC5JR3W4TtsWCc+ColRzyrj0uwijfv2zg2fKTuD
+	 XUp/D3JNdxUxXFwPfLuMfSM6er/CxIO9RzhsUdjyZnQse9jr4PN8bZw3yXwwYvlRQA
+	 FMVPDYfbhpNo2lWfzLeJ1Ea6yXMVl29HkErXDPTw=
+Date: Fri, 18 Dec 2026 17:12:27 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
 	jlbec@evilplan.org,heming.zhao@suse.com,siddh.raman.pant@oracle.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <4bb51960c8e66f2c192f60a8c2182c685c52877f.1797582668.git.siddh.raman.pant@oracle.com>
-References: <4bb51960c8e66f2c192f60a8c2182c685c52877f.1797582668.git.siddh.raman.pant@oracle.com>
-Subject: + ocfs2-reject-overlapping-entries-in-xattr-blocks.patch added to mm-nonmm-unstable branch
-Message-Id: <20261219011225.7756F1F000D9@smtp.kernel.org>
+In-Reply-To: <2258ac160528cc5ed9f9073abb9eeae895db2c64.1797582668.git.siddh.raman.pant@oracle.com>
+References: <2258ac160528cc5ed9f9073abb9eeae895db2c64.1797582668.git.siddh.raman.pant@oracle.com>
+Subject: + ocfs2-copy-all-xattr-names-and-values-when-converting-a-block.patch added to mm-nonmm-unstable branch
+Message-Id: <20261219011227.B882C1F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2: reject overlapping entries in xattr blocks
+     Subject: ocfs2: copy all xattr names and values when converting a block
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-reject-overlapping-entries-in-xattr-blocks.patch
+     ocfs2-copy-all-xattr-names-and-values-when-converting-a-block.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-reject-overlapping-entries-in-xattr-blocks.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-copy-all-xattr-names-and-values-when-converting-a-block.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,89 +80,98 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Siddh Raman Pant <siddh.raman.pant@oracle.com>
-Subject: ocfs2: reject overlapping entries in xattr blocks
-Date: Fri, 18 Dec 2026 14:02:37 +0530
+Subject: ocfs2: copy all xattr names and values when converting a block
+Date: Fri, 18 Dec 2026 14:02:38 +0530
 
-ocfs2_validate_xattr_entries_flat() checks each entry in isolation.
-If two name/value pairs overlap, removing one can shift the other's
-name past the end of the block. Copying the cached block into a
-bucket carries the bad offset into the next name comparison.
+ocfs2_cp_xattr_block_to_bucket() starts copying names and values at
+the offset in the last entry. Resizing an earlier xattr can move its
+name and value to a lower offset without changing its position in the
+entry array. If the block then fills up, conversion skips those bytes
+and the resized attribute can no longer be found.
 
-Use a bitmap to track the storage occupied by each pair, including
-alignment padding and space for an external value root. Reject a pair
-that overlaps another before compaction can move it.
+Find the lowest name offset across all entries, as the block allocator
+already does, and copy from there to the end of the block.
 
-A Sashiko review of another patch exposed this missing overlap check.
-
-Link: https://patch.msgid.link/4bb51960c8e66f2c192f60a8c2182c685c52877f.1797582668.git.siddh.raman.pant@oracle.com
-Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
+Link: https://patch.msgid.link/2258ac160528cc5ed9f9073abb9eeae895db2c64.1797582668.git.siddh.raman.pant@oracle.com
+Fixes: 012255961c9e ("ocfs2: Enable xattr set in index btree")
 Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko AI <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261204152650.349289-1-siddh.raman.pant@oracle.com?part=1
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 
- fs/ocfs2/xattr.c |   18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ fs/ocfs2/xattr.c |   27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
---- a/fs/ocfs2/xattr.c~ocfs2-reject-overlapping-entries-in-xattr-blocks
+--- a/fs/ocfs2/xattr.c~ocfs2-copy-all-xattr-names-and-values-when-converting-a-block
 +++ a/fs/ocfs2/xattr.c
-@@ -9,6 +9,7 @@
-  * Copyright (C) 2001-2003 Andreas Gruenbacher, <agruen@suse.de>
-  */
+@@ -2077,11 +2077,10 @@ static int ocfs2_xa_block_can_reuse(stru
+ 		namevalue_size_xi(xi);
+ }
  
-+#include <linux/bitmap.h>
- #include <linux/capability.h>
- #include <linux/fs.h>
- #include <linux/types.h>
-@@ -1196,15 +1197,16 @@ static int ocfs2_validate_xattr_entries_
- 					     struct ocfs2_xattr_header *xh,
- 					     size_t region_size)
+-static int ocfs2_xa_block_get_free_start(struct ocfs2_xa_loc *loc)
++static int ocfs2_xattr_min_offset(struct ocfs2_xattr_header *xh, int free_start)
  {
-+	DECLARE_BITMAP(used, OCFS2_MAX_BLOCKSIZE / OCFS2_XATTR_ALIGN) = {};
- 	u16 xattr_count = le16_to_cpu(xh->xh_count);
- 	size_t entries_limit = region_size;
- 	size_t nv_limit = region_size;
- 	size_t max_entries;
- 	int i, ret;
+-	struct ocfs2_xattr_header *xh = loc->xl_header;
+ 	int i, count = le16_to_cpu(xh->xh_count);
+-	int offset, free_start = loc->xl_size;
++	int offset;
  
--	if (region_size < sizeof(*xh))
-+	if (region_size < sizeof(*xh) || region_size > OCFS2_MAX_BLOCKSIZE)
- 		return ocfs2_error(sb,
--				   "Invalid xattr in block %llu: region size %zu is too small\n",
-+				   "Invalid xattr in block %llu: invalid region size %zu\n",
- 				   (unsigned long long)blkno, region_size);
+ 	for (i = 0; i < count; i++) {
+ 		offset = le16_to_cpu(xh->xh_entries[i].xe_name_offset);
+@@ -2092,6 +2091,11 @@ static int ocfs2_xa_block_get_free_start
+ 	return free_start;
+ }
  
- 	max_entries = (entries_limit - sizeof(*xh)) /
-@@ -1219,7 +1221,7 @@ static int ocfs2_validate_xattr_entries_
- 	for (i = 0; i < xattr_count; i++) {
- 		struct ocfs2_xattr_entry *xe = &xh->xh_entries[i];
- 		size_t name_offset = le16_to_cpu(xe->xe_name_offset);
--		size_t value_offset, value_size;
-+		size_t value_offset, value_size, first, end;
- 
- 		ret = ocfs2_validate_xattr_entry(sb, blkno, xe);
- 		if (ret)
-@@ -1250,6 +1252,16 @@ static int ocfs2_validate_xattr_entries_
- 					   "Invalid xattr in block %llu: entry %d value is out of bounds\n",
- 					   (unsigned long long)blkno, i);
- 
-+		first = name_offset / OCFS2_XATTR_ALIGN;
-+		end = (value_offset + value_size) / OCFS2_XATTR_ALIGN;
++static int ocfs2_xa_block_get_free_start(struct ocfs2_xa_loc *loc)
++{
++	return ocfs2_xattr_min_offset(loc->xl_header, loc->xl_size);
++}
 +
-+		if (find_next_bit(used, end, first) < end)
-+			return ocfs2_error(sb,
-+					   "Invalid xattr in block %llu: entry %d overlaps another entry\n",
-+					   (unsigned long long)blkno, i);
-+
-+		bitmap_set(used, first, end - first);
-+
- 		ret = ocfs2_validate_xattr_value_root(sb, blkno, xe,
- 						      (void *)xh + value_offset);
- 		if (ret)
+ static int ocfs2_xa_block_check_space(struct ocfs2_xa_loc *loc,
+ 				      struct ocfs2_xattr_info *xi)
+ {
+@@ -4805,7 +4809,6 @@ static void ocfs2_cp_xattr_block_to_buck
+ 	int i, blocksize = inode->i_sb->s_blocksize;
+ 	int blks = ocfs2_blocks_per_xattr_bucket(inode->i_sb);
+ 	u16 offset, size, off_change;
+-	struct ocfs2_xattr_entry *xe;
+ 	struct ocfs2_xattr_block *xb =
+ 				(struct ocfs2_xattr_block *)xb_bh->b_data;
+ 	struct ocfs2_xattr_header *xb_xh = &xb->xb_attrs.xb_header;
+@@ -4822,11 +4825,8 @@ static void ocfs2_cp_xattr_block_to_buck
+ 		memset(bucket_block(bucket, i), 0, blocksize);
+ 
+ 	/*
+-	 * An empty block has no names or values to carry over, and the
+-	 * xh_entries[count - 1] below would be xh_entries[-1].  Leave the
+-	 * bucket empty, but carry over the hash ocfs2_xa_remove_entry() left
+-	 * in the block's xh_entries[0] so that the bucket still holds the key
+-	 * it is looked up by.
++	 * An empty bucket still needs the hash ocfs2_xa_remove_entry()
++	 * left in the block's first entry.
+ 	 */
+ 	if (!count) {
+ 		xh->xh_num_buckets = cpu_to_le16(1);
+@@ -4837,13 +4837,12 @@ static void ocfs2_cp_xattr_block_to_buck
+ 	}
+ 
+ 	/*
+-	 * Since the xe_name_offset is based on ocfs2_xattr_header,
+-	 * there is a offset change corresponding to the change of
+-	 * ocfs2_xattr_header's position.
++	 * Resizing an xattr can move its name/value pair below the last
++	 * entry's pair. Copy from the lowest name offset in the block.
+ 	 */
+ 	off_change = offsetof(struct ocfs2_xattr_block, xb_attrs.xb_header);
+-	xe = &xb_xh->xh_entries[count - 1];
+-	offset = le16_to_cpu(xe->xe_name_offset) + off_change;
++	offset = ocfs2_xattr_min_offset(xb_xh, blocksize - off_change);
++	offset += off_change;
+ 	size = blocksize - offset;
+ 
+ 	/* copy all the names and values. */
 _
 
 Patches currently in -mm which might be from siddh.raman.pant@oracle.com are
