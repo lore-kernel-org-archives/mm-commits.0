@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642732;
-	b=TGaNB6dGd7brWR2uWokq23bYSZ0BQ0xDNjsTNusOUPs0RXteXD96vGIDMp1umt53bjlJ
-	 jQ12qoNqMf8mKfMLWzLHkxzXpHnCvUgJiMbVtfLMwp3PvxHFlOa2ySFVJ84aCk+LfIhcB
-	 pH2e7KWaTel5KQZBVDCI0uTIXQqSMbDvl2aw82p7Z6q6/5oe1Y294Wf4i8YOjM/8yvSXo
-	 CiVb7Ks9GVDTgJ/3aJnVTgN03J5RbXdCoIYTxYWa2cD5hy1ndTvFM75tQJ52kk6/vRy4k
-	 lS5k2WkDTEGPXIMHhaJ9y6w4+svI1wHbKSsjCkj1hO6yXKRo6x/Z+TRSXcisc3rR6Jg==
+	t=1797642734;
+	b=ZN0niadFK8PfZYWnY/h+IpggXvSnx7mliXYNkJELw1huqTy6V1wMicjHzjKV8jmgXeKi
+	 CXDp+g6NDLv9Hl1+rD7DO1TL7Pufjb7aRM1A7QeTse5Ad2t4w7iQ73lnfXTifvcflIFxr
+	 306P56Q8dcrqvjczJ4WJQDxjeLD2p9w+XM2NGIX4RIz3+ZjiHf/irJWYWJ8L1itnKH5lA
+	 9WUPSmwoDV8s5MIuaPI7OlOiz/HTBQQjotZp93+Y7d39AiDDoo3AF0lG5bsez866V+B4A
+	 MqrhD1Ehsv5JZRTYxAsj1Ld183b6+Ti1cteDag+PeRpMV2UqmIumKVoZpMrTsfX0QPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642734;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ZpdVlk7+rBAn7i3QA6BlYR21HqeyyR8Wa2qlXrz2sY4=;
-	b=huJHMxt2dfLRmfpT6z+X3qLvU7ninyoWRCIyVQYo+COC845Uc0moj2E04WgheeKWLQUI
-	 SVi7pBbDloApT9Dhq8BWTyWTj+RVZiiiPX1RFX83jsryAr917FkZSzP8x9bAXY96z/xop
-	 rPSL93XOQhgEDZMIQTs/NbDRn4e/Qfwre1nwORgd5ey6Nq/wnkK3FXbcI9r/p95LEgy6w
-	 wz8UZV+HblkkuB7D7+fVlcjvkw9IZT7lX/ueE7HR4QAcH2piXkt1OHuF9Bn5LTxOiqJiv
-	 wFaG5Pb9iajrCeBgkg6PtmpAI2C1yT57y6bmFazw3lbtPm1lMlCC13Th7nqt/WKAAow==
+	bh=ETNuOCI5M0dTTylinTX/Ot5kxOch8Vk/qs7AsV9LeEE=;
+	b=QHngSXkcB+2MEqwJQwKRvjCMx15hn5rj6/u0mJBVzc5MVA0LQOh5oUpMrlbSq8QEiiDv
+	 LuK+GTj0c0NSU8BoTWMGhZeGl8+QVWs1cyhvseZRN/vR7WO3hdH3hsh0wEDtJ5tLPRnts
+	 ghASj+1jXPUicQrN/o772Be3cSHcJJUMc7Fb975oWEFa87HDKonAK1NAgl5FXZz/dwxDG
+	 PDNG2oU8nW8XAriq8oSjT6QnX2Lzjt/a2spNP6aapTdz/c71XAOhSbvb8mNqMbXsvyEt2
+	 c98PqTaqUs/0J9v5mIt8N9xdVaHKl8xlBJyEOrn2ueWAHNdqyNKNRYMzCmlrni8Q+wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bFCcesNL;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="s/NWtF9u";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4928D606A32D
-	for <mm-commits@vger.kernel.org>; Sat, 19 Dec 2026 01:12:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C8B606A32F
+	for <mm-commits@vger.kernel.org>; Sat, 19 Dec 2026 01:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bFCcesNL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9C651F000D9;
-	Sat, 19 Dec 2026 01:12:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=s/NWtF9u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F92F1F000D9;
+	Sat, 19 Dec 2026 01:12:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797642731;
-	bh=ZpdVlk7+rBAn7i3QA6BlYR21HqeyyR8Wa2qlXrz2sY4=;
+	d=linux-foundation.org; s=korg; t=1797642734;
+	bh=ETNuOCI5M0dTTylinTX/Ot5kxOch8Vk/qs7AsV9LeEE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=bFCcesNLcgusou9Yh+Q+EdGFigS0lyBrjWcWkB/8izyS1B3E8Zr30kqwQCoy9XalP
-	 h8Mfo9FQxzB7WqXjLOUWs9AwypKc6FIWo67D3/8luRjEzibAF0HOXlPM+WiJiEeDtF
-	 n5HJiFh6DD51+JkEc2qsd36LZGy/TfVB411minrM=
-Date: Fri, 18 Dec 2026 17:12:11 -0800
+	b=s/NWtF9uuoWRUOAjShpK6IzTPuzClctAkz90H3Glj7Nt91vFEKk+eXuAzueGhnYsP
+	 vLnhXLw+qrkudXlLq0KSYAey7OiG084NZHbulkOGEk4fTvP6fI57Ndxw0npBacgkGa
+	 WcOwR7SwbzAsc8Loh//0Zcec9QDn//+SoBqOcp1I=
+Date: Fri, 18 Dec 2026 17:12:13 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
 	jlbec@evilplan.org,heming.zhao@suse.com,siddh.raman.pant@oracle.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <5cdcbc7e86e2708c1e02058fd66c8749d7a382fd.1797582668.git.siddh.raman.pant@oracle.com>
-References: <5cdcbc7e86e2708c1e02058fd66c8749d7a382fd.1797582668.git.siddh.raman.pant@oracle.com>
-Subject: + ocfs2-reject-xattr-bucket-entries-that-overlap-the-header.patch added to mm-nonmm-unstable branch
-Message-Id: <20261219011211.C9C651F000D9@smtp.kernel.org>
+In-Reply-To: <18578c063ca3379b67669d8cb1802123348e6ce5.1797582668.git.siddh.raman.pant@oracle.com>
+References: <18578c063ca3379b67669d8cb1802123348e6ce5.1797582668.git.siddh.raman.pant@oracle.com>
+Subject: + ocfs2-check-the-layout-of-cached-xattr-blocks.patch added to mm-nonmm-unstable branch
+Message-Id: <20261219011214.0F92F1F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2: reject xattr bucket entries that overlap the header
+     Subject: ocfs2: check the layout of cached xattr blocks
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-reject-xattr-bucket-entries-that-overlap-the-header.patch
+     ocfs2-check-the-layout-of-cached-xattr-blocks.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-reject-xattr-bucket-entries-that-overlap-the-header.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-check-the-layout-of-cached-xattr-blocks.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,32 +80,34 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Siddh Raman Pant <siddh.raman.pant@oracle.com>
-Subject: ocfs2: reject xattr bucket entries that overlap the header
-Date: Fri, 18 Dec 2026 14:02:31 +0530
+Subject: ocfs2: check the layout of cached xattr blocks
+Date: Fri, 18 Dec 2026 14:02:32 +0530
 
-A bucket stores the xattr header and entry array before the names and
-values. The bounds check allows a name to start inside the header. If
-the name is empty, its value starts at that same offset and can overlap
-xh_check, the field that stores the bucket's CRC and ECC.
+An inode's metadata cache records disk block numbers. A cache hit
+skips the read validator, even if the block entered the cache through
+a different path. In particular, an external xattr value is plain data
+and reading it does not run a metadata validator.
 
-OCFS2 computes those check values over the whole bucket with xh_check
-cleared so the checksum does not include itself. To verify a read,
-ocfs2_block_check_validate_bhs() saves the stored CRC and ECC, clears
-xh_check in the cached buffer, recomputes the CRC, then restores the
-saved fields. The caller holds osb_xattr_lock during verification and
-releases it before validating the xattr entries.
+On a corrupt filesystem, an inode can point to its own on-disk inode
+as its xattr block. Lookup then interprets inode fields as attribute
+names and values. Another way to reach the same bypass is for an
+external value and the inode's xattr block to share a disk block.
+Reading the value first lets subsequent xattr operations use entries
+that would have failed validation on a disk read. If setxattr()
+reuses an entry whose value size is zero but whose extent root still
+claims allocated clusters, resizing can fail. The error path assumes
+the old size was nonzero and hits BUG_ON(!orig_value_size).
 
-Two readers can hold the inode and xattr locks in shared mode. While
-one verifies the checksum, the other can read an external value root
-that overlaps xh_check and see a zero cluster count in place of the
-stored CRC.
+Reject a pointer to the inode itself and check the block layout on
+every xattr block lookup. Keep the layout check in the disk validator
+too, so a malformed block fails before the read can mark it cached.
+Keep checksum verification in the disk validator because a dirty
+buffer can carry its previous checksum until the journal freezes it
+for writing.
 
-Require each name to start after the entry array before computing a
-pointer to its value. Use the bucket-relative offset because the entry
-array can span multiple blocks.
-
-Link: https://patch.msgid.link/5cdcbc7e86e2708c1e02058fd66c8749d7a382fd.1797582668.git.siddh.raman.pant@oracle.com
-Fixes: 2cf82b46d5e4 ("ocfs2: validate external xattr entries when reading metadata")
+Link: https://patch.msgid.link/18578c063ca3379b67669d8cb1802123348e6ce5.1797582668.git.siddh.raman.pant@oracle.com
+Link: https://sashiko.dev/#/patchset/cover.1796629656.git.siddh.raman.pant@oracle.com?part=7
+Fixes: 970e4936d7d1 ("ocfs2: Validate metadata only when it's read from disk.")
 Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Sashiko AI <sashiko-bot@kernel.org>
@@ -115,21 +117,81 @@ Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 
- fs/ocfs2/xattr.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/ocfs2/xattr.c |   38 ++++++++++++++++++++++++++++++++------
+ 1 file changed, 32 insertions(+), 6 deletions(-)
 
---- a/fs/ocfs2/xattr.c~ocfs2-reject-xattr-bucket-entries-that-overlap-the-header
+--- a/fs/ocfs2/xattr.c~ocfs2-check-the-layout-of-cached-xattr-blocks
 +++ a/fs/ocfs2/xattr.c
-@@ -1280,7 +1280,8 @@ static int ocfs2_validate_xattr_bucket(s
- 		if (ret)
- 			return ret;
+@@ -416,6 +416,8 @@ static int ocfs2_validate_xattr_entries_
+ 					     size_t region_size);
+ static int ocfs2_validate_xattr_bucket(struct ocfs2_xattr_bucket *bucket,
+ 				       u64 blkno);
++static int ocfs2_check_xattr_block_layout(struct super_block *sb,
++					  struct buffer_head *bh);
  
--		if (name_offset >= region_size || block_off >= bucket->bu_blocks)
-+		if (name_offset < struct_size(xh, xh_entries, xattr_count) ||
-+		    name_offset >= region_size || block_off >= bucket->bu_blocks)
- 			return ocfs2_error(sb,
- 					   "Invalid xattr bucket %llu: entry %d name is out of bounds\n",
- 					   (unsigned long long)blkno, i);
+ /* Read the xattr bucket at xb_blkno */
+ static int ocfs2_read_xattr_bucket(struct ocfs2_xattr_bucket *bucket,
+@@ -497,7 +499,6 @@ static int ocfs2_validate_xattr_block(st
+ 				      struct buffer_head *bh)
+ {
+ 	int rc;
+-	struct ocfs2_extent_list *el;
+ 	struct ocfs2_xattr_block *xb =
+ 		(struct ocfs2_xattr_block *)bh->b_data;
+ 
+@@ -514,9 +515,15 @@ static int ocfs2_validate_xattr_block(st
+ 	if (rc)
+ 		return rc;
+ 
+-	/*
+-	 * Errors after here are fatal
+-	 */
++	return ocfs2_check_xattr_block_layout(sb, bh);
++}
++
++static int ocfs2_check_xattr_block_layout(struct super_block *sb,
++					  struct buffer_head *bh)
++{
++	struct ocfs2_extent_list *el;
++	struct ocfs2_xattr_block *xb =
++		(struct ocfs2_xattr_block *)bh->b_data;
+ 
+ 	if (!OCFS2_IS_VALID_XATTR_BLOCK(xb)) {
+ 		return ocfs2_error(sb,
+@@ -613,12 +620,31 @@ static int ocfs2_read_xattr_block(struct
+ 	int rc;
+ 	struct buffer_head *tmp = *bh;
+ 
++	if (xb_blkno == OCFS2_I(inode)->ip_blkno)
++		return ocfs2_error(inode->i_sb,
++				   "Inode %llu points to itself as its xattr block\n",
++				   (unsigned long long)xb_blkno);
++
+ 	rc = ocfs2_read_block(INODE_CACHE(inode), xb_blkno, &tmp,
+ 			      ocfs2_validate_xattr_block);
++	if (rc)
++		return rc;
+ 
+-	/* If ocfs2_read_block() got us a new bh, pass it up. */
+-	if (!rc && !*bh)
++	/*
++	 * A cache hit can return a block previously read as external value
++	 * data. Check its layout before interpreting it as xattr metadata.
++	 * Only verify ECC on disk reads because the journal updates the
++	 * checksum when it freezes the buffer for writing.
++	 */
++	rc = ocfs2_check_xattr_block_layout(inode->i_sb, tmp);
++	if (rc) {
++		/* The block may later be allocated to this inode. */
++		ocfs2_remove_from_cache(INODE_CACHE(inode), tmp);
++		if (!*bh)
++			brelse(tmp);
++	} else if (!*bh) {
+ 		*bh = tmp;
++	}
+ 
+ 	return rc;
+ }
 _
 
 Patches currently in -mm which might be from siddh.raman.pant@oracle.com are
