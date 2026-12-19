@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642743;
-	b=fEZTCDV0rmdlkhb7Q/RDTzl/t2q3Oqqz4b45xo/ddfkyT4BC7WBkQMwRfAY/Y9z5d3oX
-	 yv6zeUr5kHTrnlGF9Cq1idlAuoyUbC/njtol07HXmdogZDhIoA4PGHUjFKXQJ8oJBnODt
-	 aj1D2XNoQ15HQGZXnDJii1ornjFvhexgPPwAkQM3J6cC6DbYzhDNbKtz1UvtWKyiQM6+d
-	 f0X+cdxfjF2k4LGpVUPxde5jiZDsHk6U+7SVivgXJ3aPOCj5pqEAvLIt6mpLtiIVHc751
-	 5C3OXOAgWGnq6NJH7Ra+l2dKaXsIrxwnkGVWzReGzXEO6RkGpYmH1pMv6oezKwYY2pg==
+	t=1797642746;
+	b=knoV7Cnqr4c3QR+RM7pbEPaWCPsk6k1xqSFFIp1cmuxkaSmILdMXDn7P9FjAmN3iMmw3
+	 NB6wL7W2KlUWoeYErnAhMopKEHSLABTga4xidm440vBFRcbm8nJUvzAeWkWXfr+0zwcpJ
+	 f7taAMdJXFxse0w6bNxQ6hN2okAasuUfJinhzuAVUv75yk1m6OBFCyFI4cmOa7bLtAkLS
+	 X5V8bxUJrQfEwLj6Q/EBWmxN6vsWu5TP5ZJ0Pbg61Z7xg+kZ0E157DXBYn+iRh6vk0VyW
+	 jGi0rTBnMaFXValEf/bwgBr9AS98oWC1zFAuyCdD4rkaAeicwMU/5aJcSr0PUBHArwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642743;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642746;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=PIPl3OSYNpX2EyDPb6JR6JKrw+za4xjPtz3l6BEDbFE=;
-	b=Wm+S5i5M7zbS+aq3Xh7hFN5YuronOoHFCTKtmUONRJHFzhi5HAUFg5h5BfDvuVM5L+tA
-	 s1ZsrFB1b1RmhLeuHj0Ugzud3SGeW83BwgSlxl9HU1ZPKBszBejcCMBcTIkmgNkqOLlUn
-	 j89UZPUN09G9IJ6hGWuCWZWLBewmlGnBCLZyJPq1dJnrQ/j+oE3iFF7UDyj9q2Mi71lMo
-	 XRoBxHDy5XH9c51RLRIS8RfMU1ws7dImqZUsOnI5uh/efv5FeVewNIMqWXeBGxyQIfZ9N
-	 W1wqXVvraDLTdTmI7Nuxw+DRIC1O/d9vtzZGCoxo6ySE7mW8bd7yC5K4w7xA+AWnSlQ==
+	bh=92r8oO0/4wufmFmnlXFIptB25OWjRs2xcUNCatnlASs=;
+	b=EynmpFVSS2kPCN7mNbRYFSEeKQ1V6B0m7HTVqbfg32V6zBT37OXw3TNHphrXAEI1NT7y
+	 0apu7TmuufCC+PjWpTGvN65u/7wbr7dLX+3SCU8xAYAhA53c19IPJa6hkHbpWv/WAWd7R
+	 e5X3RvZ5RfVEhupfJcsbXbnqwl/xkAUAdPo39i1oJe9CGhB9/R1H9CO524lt+p+VUMUwN
+	 s8ZSoqc7tFrc3DCCwzua8fmcKslNmC6d/E8am8hxRVe072Ts322KKFqfOiiDltT9Wa0yE
+	 tfMBKwMR3K6tPxs8fQ+KkX9t4t05X0Kc1KZ2RxuUiCJESx0/1Q5sTQxQDVKu1SeRuTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pmCtRklK;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YUvSoJQm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDDA606A32D
-	for <mm-commits@vger.kernel.org>; Sat, 19 Dec 2026 01:12:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E621F606A32D
+	for <mm-commits@vger.kernel.org>; Sat, 19 Dec 2026 01:12:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=pmCtRklK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4BB1F000D9;
-	Sat, 19 Dec 2026 01:12:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=YUvSoJQm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7756F1F000D9;
+	Sat, 19 Dec 2026 01:12:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797642743;
-	bh=PIPl3OSYNpX2EyDPb6JR6JKrw+za4xjPtz3l6BEDbFE=;
+	d=linux-foundation.org; s=korg; t=1797642745;
+	bh=92r8oO0/4wufmFmnlXFIptB25OWjRs2xcUNCatnlASs=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=pmCtRklKHI8eBDK8lo4lMm0T7v8kp67W54xKLkc4oqR4e3FLyUXaKPXXJUenqd84u
-	 evK9zNtOnUx8kjWOcI/0tCisaVuTr4xUN9n8PDwzWVO9NJdAiTLBKhqqxqR4HatUFo
-	 W7xOxet4oVW2W9o2Bc1zGAciCT14p+BxXF+ZtlQw=
-Date: Fri, 18 Dec 2026 17:12:22 -0800
+	b=YUvSoJQm5AoB+ScpfRDQXqaazfn2ENL8UpEMHXfQVfubur5ipw7NEy8h4yOzPGxCq
+	 gEKfJMkK0LVOW2+HgQzf8NySoyXtltph6hv3YQ3nJt279ykPwTg38t4Va4I+ZG3Mb1
+	 E96kh9h6k271poYVKFriMf9bG7cbvIgRtxm8a/6w=
+Date: Fri, 18 Dec 2026 17:12:25 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
 	jlbec@evilplan.org,heming.zhao@suse.com,siddh.raman.pant@oracle.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <5150e5a60aef7fbf0d8578c1e62fb16aaabf9a6c.1797582668.git.siddh.raman.pant@oracle.com>
-References: <5150e5a60aef7fbf0d8578c1e62fb16aaabf9a6c.1797582668.git.siddh.raman.pant@oracle.com>
-Subject: + ocfs2-reject-misaligned-xattr-name-offsets.patch added to mm-nonmm-unstable branch
-Message-Id: <20261219011223.3C4BB1F000D9@smtp.kernel.org>
+In-Reply-To: <4bb51960c8e66f2c192f60a8c2182c685c52877f.1797582668.git.siddh.raman.pant@oracle.com>
+References: <4bb51960c8e66f2c192f60a8c2182c685c52877f.1797582668.git.siddh.raman.pant@oracle.com>
+Subject: + ocfs2-reject-overlapping-entries-in-xattr-blocks.patch added to mm-nonmm-unstable branch
+Message-Id: <20261219011225.7756F1F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2: reject misaligned xattr name offsets
+     Subject: ocfs2: reject overlapping entries in xattr blocks
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-reject-misaligned-xattr-name-offsets.patch
+     ocfs2-reject-overlapping-entries-in-xattr-blocks.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-reject-misaligned-xattr-name-offsets.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-reject-overlapping-entries-in-xattr-blocks.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,51 +80,89 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Siddh Raman Pant <siddh.raman.pant@oracle.com>
-Subject: ocfs2: reject misaligned xattr name offsets
-Date: Fri, 18 Dec 2026 14:02:36 +0530
+Subject: ocfs2: reject overlapping entries in xattr blocks
+Date: Fri, 18 Dec 2026 14:02:37 +0530
 
-OCFS2 packs name/value pairs backwards from the end of xattr storage.
-ocfs2_xa_block_add_namevalue() subtracts the aligned size of a new
-pair from the lowest existing offset. If that offset is misaligned,
-each new pair inherits the misalignment.
+ocfs2_validate_xattr_entries_flat() checks each entry in isolation.
+If two name/value pairs overlap, removing one can shift the other's
+name past the end of the block. Copying the cached block into a
+bucket carries the bad offset into the next name comparison.
 
-Check the alignment of xe_name_offset relative to the end of xattr
-storage in ocfs2_validate_xattr_entries_flat().
+Use a bitmap to track the storage occupied by each pair, including
+alignment padding and space for an external value root. Reject a pair
+that overlaps another before compaction can move it.
 
-Link: https://patch.msgid.link/5150e5a60aef7fbf0d8578c1e62fb16aaabf9a6c.1797582668.git.siddh.raman.pant@oracle.com
+A Sashiko review of another patch exposed this missing overlap check.
+
+Link: https://patch.msgid.link/4bb51960c8e66f2c192f60a8c2182c685c52877f.1797582668.git.siddh.raman.pant@oracle.com
 Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
 Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Sashiko AI <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261204152650.349289-1-siddh.raman.pant@oracle.com?part=1
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 
- fs/ocfs2/xattr.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/ocfs2/xattr.c |   18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
---- a/fs/ocfs2/xattr.c~ocfs2-reject-misaligned-xattr-name-offsets
+--- a/fs/ocfs2/xattr.c~ocfs2-reject-overlapping-entries-in-xattr-blocks
 +++ a/fs/ocfs2/xattr.c
-@@ -79,6 +79,7 @@ struct ocfs2_xattr_set_ctxt {
- #define OCFS2_XATTR_ROOT_SIZE	(sizeof(struct ocfs2_xattr_def_value_root))
- #define OCFS2_XATTR_INLINE_SIZE	80
- #define OCFS2_XATTR_HEADER_GAP	4
-+#define OCFS2_XATTR_ALIGN	(OCFS2_XATTR_ROUND + 1)
- #define OCFS2_XATTR_FREE_IN_IBODY	(OCFS2_MIN_XATTR_INLINE_SIZE \
- 					 - sizeof(struct ocfs2_xattr_header) \
- 					 - OCFS2_XATTR_HEADER_GAP)
-@@ -1231,6 +1232,11 @@ static int ocfs2_validate_xattr_entries_
- 					   "Invalid xattr in block %llu: entry %d name is out of bounds\n",
+@@ -9,6 +9,7 @@
+  * Copyright (C) 2001-2003 Andreas Gruenbacher, <agruen@suse.de>
+  */
+ 
++#include <linux/bitmap.h>
+ #include <linux/capability.h>
+ #include <linux/fs.h>
+ #include <linux/types.h>
+@@ -1196,15 +1197,16 @@ static int ocfs2_validate_xattr_entries_
+ 					     struct ocfs2_xattr_header *xh,
+ 					     size_t region_size)
+ {
++	DECLARE_BITMAP(used, OCFS2_MAX_BLOCKSIZE / OCFS2_XATTR_ALIGN) = {};
+ 	u16 xattr_count = le16_to_cpu(xh->xh_count);
+ 	size_t entries_limit = region_size;
+ 	size_t nv_limit = region_size;
+ 	size_t max_entries;
+ 	int i, ret;
+ 
+-	if (region_size < sizeof(*xh))
++	if (region_size < sizeof(*xh) || region_size > OCFS2_MAX_BLOCKSIZE)
+ 		return ocfs2_error(sb,
+-				   "Invalid xattr in block %llu: region size %zu is too small\n",
++				   "Invalid xattr in block %llu: invalid region size %zu\n",
+ 				   (unsigned long long)blkno, region_size);
+ 
+ 	max_entries = (entries_limit - sizeof(*xh)) /
+@@ -1219,7 +1221,7 @@ static int ocfs2_validate_xattr_entries_
+ 	for (i = 0; i < xattr_count; i++) {
+ 		struct ocfs2_xattr_entry *xe = &xh->xh_entries[i];
+ 		size_t name_offset = le16_to_cpu(xe->xe_name_offset);
+-		size_t value_offset, value_size;
++		size_t value_offset, value_size, first, end;
+ 
+ 		ret = ocfs2_validate_xattr_entry(sb, blkno, xe);
+ 		if (ret)
+@@ -1250,6 +1252,16 @@ static int ocfs2_validate_xattr_entries_
+ 					   "Invalid xattr in block %llu: entry %d value is out of bounds\n",
  					   (unsigned long long)blkno, i);
  
-+		if (!IS_ALIGNED(nv_limit - name_offset, OCFS2_XATTR_ALIGN))
-+			return ocfs2_error(sb,
-+					   "Invalid xattr in block %llu: entry %d name offset %zu is misaligned\n",
-+					   (unsigned long long)blkno, i, name_offset);
++		first = name_offset / OCFS2_XATTR_ALIGN;
++		end = (value_offset + value_size) / OCFS2_XATTR_ALIGN;
 +
- 		value_offset = name_offset + OCFS2_XATTR_SIZE(xe->xe_name_len);
- 		if (value_offset > nv_limit)
- 			return ocfs2_error(sb,
++		if (find_next_bit(used, end, first) < end)
++			return ocfs2_error(sb,
++					   "Invalid xattr in block %llu: entry %d overlaps another entry\n",
++					   (unsigned long long)blkno, i);
++
++		bitmap_set(used, first, end - first);
++
+ 		ret = ocfs2_validate_xattr_value_root(sb, blkno, xe,
+ 						      (void *)xh + value_offset);
+ 		if (ret)
 _
 
 Patches currently in -mm which might be from siddh.raman.pant@oracle.com are
