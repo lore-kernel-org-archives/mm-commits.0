@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756307;
-	b=em/FcyIq3TfKB+j4KY4S+Hypa9l+7GL4gL9ca4uUXBrcgpakVuYdsdzWDqJj+AmWswJT
-	 yuqneU3PSd3we5WOeXDkNQcfOrjQlOs7GGDmyEt4y7ybSQBs3TUTbaAHdLOqORJ2vKzJG
-	 d1Z93wSQzuri4pGoCGjLiJSf44OqvBMFkFlTDEtBD/kawM2CADVKHqM5LYfXkJC1OJxEH
-	 W8SWdK6CLIsxJ7k0a4gEP1R6+XEfeIgS8ehZc2g/GBWaC4jlW3URXSETgSKBEFxfY3EU1
-	 kfGH1TjJkS9zlxt/btCRrBCXlPh0pyGkOqz8ltI4YOlbjZwLXDV+J7i9bjiIASSTW2g==
+	t=1797756310;
+	b=LW452iGqOstVz8BC3WHbV7YuhpP9IdeNCJ4LPSVNy6D65iX017BDCftil/lXh3JZec5M
+	 CoB6tpUSXvFpc6jLWYmGQXYOXh6oFoc4tflehGrpJy3GKYLc38o6HDLznfrUhBv0Ddkik
+	 SoWujMr5j7qJRSX28L9LEJPyP+tvKsAQAkpDq/atXvp/0LLnyqU0kdjCyLCX22A8+jXSd
+	 rlmL3XEpsmKBXX7zG6ex6KvLLV/2oQ4OH07oM7PAlJzr1Qh7b4+Sm3g4wHnsh2PLx7J/n
+	 1EGymLqRbM6wq1wv9nYRrlfv0RfOpCof1SAghpQ3NFTI8BiK0g0Xdw+lQ5x+bdLPACQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756310;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=lhhbqLrbnziILETnAin/vY6/i69tFea5NvDPdKbI0xA=;
-	b=huuvtCKo54uMskqNDOBifJe44kmoRPLrFScphcn2CRFipfjBFld9cvmpqKi0QrpSGzgZ
-	 hs84YQhkJevXIRi96oH5kZZpH7qWsitJ5aDNMxCaJsDSV6JizooKmX4lll9bgiov+M9k0
-	 s3ZmTbPq64aALhMr0cw9hREkwP0H0v80q+LB/MPETXrSjdTnWRnjhQWq9mQAD48ctmJEJ
-	 eavgRiY0bsBOEAl1VruiP1dbRljvfUokgGyZFMXalG/qNBuYTgIlV0JmFmht0QRa9tDBV
-	 fnDCvmTsYFmcu8eiYJZAWwVto4KOYQxUEWRjK8XM/hYFOgXiM8lEr0SDpIeftFJcXiA==
+	bh=HI28cT003cJ0DvNAPvsY+8hdJkJmlkkLk/6fqaAER2U=;
+	b=ajBP2bmhkqhYppUuGHWgImT+DGQJUp2L3UbaI72Rv1eVN0Bl1RA8VMnPyQgoqoQ9FVsy
+	 neCn0LsX+OLscZuw8YRbhZRFoJfcv8UUFIaAfaUUJMM2i4Ih06EytFwPDPQ7Xx3CsJw2r
+	 7x+Tgr/b5vdGDL9cGxAC+3+rejiI/b41D5g2i1m/Pewc8XJVFt6Vw6nkAIXyy0aN7/DWe
+	 nKP4JlE1d6dtgFIv3+ePCo9ZRlsA8feDaUclFcFu2F6RJ8Mg7L87CroHTPt2JFZO+MeH+
+	 gijEtXZ+rg4K9iDSEw4K6qfcx5Lq4/pGAEKHBgXgcJmtbtoYyym+kM5izkDnlyT8GKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="uempS/Rh";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bXv9gshu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D92FC606A31A
-	for <mm-commits@vger.kernel.org>; Sun, 20 Dec 2026 08:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5B9606A31A
+	for <mm-commits@vger.kernel.org>; Sun, 20 Dec 2026 08:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uempS/Rh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 598AB1F000D9;
-	Sun, 20 Dec 2026 08:45:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bXv9gshu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A0C21F000D9;
+	Sun, 20 Dec 2026 08:45:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797756307;
-	bh=lhhbqLrbnziILETnAin/vY6/i69tFea5NvDPdKbI0xA=;
+	d=linux-foundation.org; s=korg; t=1797756309;
+	bh=HI28cT003cJ0DvNAPvsY+8hdJkJmlkkLk/6fqaAER2U=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=uempS/Rh7VSs71/bJ3KNK/eD3dTfZgyLSgAuth+2SvxwQPZJZNCkl6vJZUqKQNIrP
-	 UoFdSgSiakiwjeWKH8s/gH2ERas+RwupLJAIdbefny0Xlvz7EUytXM2UXihRoLBGm4
-	 aL1SGHITS3wnTZswfOJ3YeIpunkh5x6V7YHlUxjw=
-Date: Sun, 20 Dec 2026 00:45:06 -0800
+	b=bXv9gshuB36xii383N6qoYR+qTWiJtUunUnXTO8eS9oSD37EAEC+IDNCAgDRZbh29
+	 D+b4AY+rMDm9ymA3AA8XVvGImeoYfXd9NlKRFmWLF1uIAEc/Trex1Nvmmkro2lhFmx
+	 A1v+hyHbssrzTDH4w1tSZVphdRL8AzjaDwSoLm3o=
+Date: Sun, 20 Dec 2026 00:45:09 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
 	jlbec@evilplan.org,heming.zhao@suse.com,djwong@kernel.org,sashal@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261219235051.3716192-1-sashal@kernel.org>
-References: <20261219235051.3716192-1-sashal@kernel.org>
-Subject: + ocfs2-dont-unlock-the-rw-lock-twice-when-remapping-within-one-file.patch added to mm-nonmm-unstable branch
-Message-Id: <20261220084507.598AB1F000D9@smtp.kernel.org>
+In-Reply-To: <20261219235051.3716192-2-sashal@kernel.org>
+References: <20261219235051.3716192-2-sashal@kernel.org>
+Subject: + ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks.patch added to mm-nonmm-unstable branch
+Message-Id: <20261220084509.9A0C21F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2: don't unlock the RW lock twice when remapping within one file
+     Subject: ocfs2: use separate lockdep subclasses for the remap cluster locks
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-dont-unlock-the-rw-lock-twice-when-remapping-within-one-file.patch
+     ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-dont-unlock-the-rw-lock-twice-when-remapping-within-one-file.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,29 +80,35 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Sasha Levin <sashal@kernel.org>
-Subject: ocfs2: don't unlock the RW lock twice when remapping within one file
-Date: Sat, 19 Dec 2026 18:50:50 -0500
+Subject: ocfs2: use separate lockdep subclasses for the remap cluster locks
+Date: Sat, 19 Dec 2026 18:50:51 -0500
 
-When a remap within one file fails to take the inode cluster lock,
-ocfs2_reflink_inodes_lock() releases the inode's RW cluster lock at
-out_rw2 and again at out_i2, although it took that lock only once.  On a
-cluster mount the second release can hit BUG_ON(!lockres->l_ex_holders) in
-ocfs2_dec_holders(), for example when a signal interrupts a FICLONERANGE
-within one file on a mount with the "intr" option:
+ocfs2_reflink_inodes_lock() takes the RW cluster locks of two inodes, both
+at subclass 0, and then their inode cluster locks, both at
+OI_LS_REFLINK_TARGET.  On a cluster mount lockdep sees one class taken
+twice and reports recursive locking on the first clone, dedupe or
+copy_file_range() between two files, then turns itself off:
 
-  kernel BUG at fs/ocfs2/dlmglue.c:857!
-  RIP: 0010:ocfs2_cluster_unlock+0x352/0x360
-  Call Trace:
-   ocfs2_rw_unlock+0xff/0x140
-   ocfs2_reflink_inodes_lock+0x42f/0x770
-   ocfs2_remap_file_range+0x16a/0x450
-   vfs_clone_file_range+0x2fc/0x540
+  WARNING: possible recursive locking detected
+  remap/573 is trying to acquire lock:
+  ff11000111a581d8 (Write/Read){+.+.}-{0:0}, at: ocfs2_reflink_inodes_lock+0x142/0x770
+  but task is already holding lock:
+  ff11000111a58fd8 (Write/Read){+.+.}-{0:0}, at: ocfs2_reflink_inodes_lock+0xb1/0x770
 
-Release the second RW lock only when two inodes were locked.
+Both pairs are always taken in i_ino order, so this is a false positive. 
+Sharing OI_LS_REFLINK_TARGET with the new inode of OCFS2_IOC_REFLINK also
+joins the two paths in lockdep: a clone within a file followed by
+OCFS2_IOC_REFLINK reports a circular dependency through ip_alloc_sem.  The
+ioctl holds the source's i_rwsem throughout, which a remap of that file
+takes first, so this cannot deadlock either.
 
-Found while reading the code around a lockdep report from slockdep.
+Add ocfs2_rw_lock_nested(), take the second RW lock with
+SINGLE_DEPTH_NESTING, and give the two inode locks subclasses of their
+own, OI_LS_REMAP1 and OI_LS_REMAP2.
 
-Link: https://patch.msgid.link/20261219235051.3716192-1-sashal@kernel.org
+Found with slockdep.
+
+Link: https://patch.msgid.link/20261219235051.3716192-2-sashal@kernel.org
 Fixes: 29ac8e856cb3 ("ocfs2: implement the VFS clone_range, copy_range, and dedupe_range features")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
@@ -112,21 +118,84 @@ Cc: Joel Becker <jlbec@evilplan.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 Cc: Darrick J. Wong <djwong@kernel.org>
 
- fs/ocfs2/refcounttree.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/ocfs2/dlmglue.c      |    5 +++--
+ fs/ocfs2/dlmglue.h      |    5 ++++-
+ fs/ocfs2/refcounttree.c |    8 +++-----
+ 3 files changed, 10 insertions(+), 8 deletions(-)
 
---- a/fs/ocfs2/refcounttree.c~ocfs2-dont-unlock-the-rw-lock-twice-when-remapping-within-one-file
+--- a/fs/ocfs2/dlmglue.c~ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks
++++ a/fs/ocfs2/dlmglue.c
+@@ -1755,7 +1755,7 @@ bail:
+ 	return ret;
+ }
+ 
+-int ocfs2_rw_lock(struct inode *inode, int write)
++int ocfs2_rw_lock_nested(struct inode *inode, int write, int subclass)
+ {
+ 	int status, level;
+ 	struct ocfs2_lock_res *lockres;
+@@ -1772,7 +1772,8 @@ int ocfs2_rw_lock(struct inode *inode, i
+ 
+ 	level = write ? DLM_LOCK_EX : DLM_LOCK_PR;
+ 
+-	status = ocfs2_cluster_lock(osb, lockres, level, 0, 0);
++	status = __ocfs2_cluster_lock(osb, lockres, level, 0, 0, subclass,
++				      _RET_IP_);
+ 	if (status < 0)
+ 		mlog_errno(status);
+ 
+--- a/fs/ocfs2/dlmglue.h~ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks
++++ a/fs/ocfs2/dlmglue.h
+@@ -100,6 +100,8 @@ enum {
+ 	OI_LS_RENAME1,
+ 	OI_LS_RENAME2,
+ 	OI_LS_REFLINK_TARGET,
++	OI_LS_REMAP1,
++	OI_LS_REMAP2,
+ };
+ 
+ int ocfs2_dlm_init(struct ocfs2_super *osb);
+@@ -123,7 +125,8 @@ void ocfs2_refcount_lock_res_init(struct
+ void ocfs2_lock_res_free(struct ocfs2_lock_res *res);
+ int ocfs2_create_new_inode_locks(struct inode *inode);
+ int ocfs2_drop_inode_locks(struct inode *inode);
+-int ocfs2_rw_lock(struct inode *inode, int write);
++int ocfs2_rw_lock_nested(struct inode *inode, int write, int subclass);
++#define ocfs2_rw_lock(i, w) ocfs2_rw_lock_nested(i, w, 0)
+ int ocfs2_try_rw_lock(struct inode *inode, int write);
+ void ocfs2_rw_unlock(struct inode *inode, int write);
+ int ocfs2_open_lock(struct inode *inode);
+--- a/fs/ocfs2/refcounttree.c~ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks
 +++ a/fs/ocfs2/refcounttree.c
-@@ -4942,7 +4942,8 @@ out_cl1:
- 	ocfs2_inode_unlock(inode1, 1);
- 	brelse(bh1);
- out_rw2:
--	ocfs2_rw_unlock(inode2, 1);
-+	if (!same_inode)
-+		ocfs2_rw_unlock(inode2, 1);
- out_i2:
- 	ocfs2_rw_unlock(inode1, 1);
- out_i1:
+@@ -4883,7 +4883,7 @@ int ocfs2_reflink_inodes_lock(struct ino
+ 		goto out_i1;
+ 	}
+ 	if (!same_inode) {
+-		status = ocfs2_rw_lock(inode2, 1);
++		status = ocfs2_rw_lock_nested(inode2, 1, SINGLE_DEPTH_NESTING);
+ 		if (status) {
+ 			mlog_errno(status);
+ 			goto out_i2;
+@@ -4902,8 +4902,7 @@ int ocfs2_reflink_inodes_lock(struct ino
+ 		mlog_errno(-ENOLCK);
+ 
+ 	/* lock id1 */
+-	status = ocfs2_inode_lock_nested(inode1, &bh1, 1,
+-					 OI_LS_REFLINK_TARGET);
++	status = ocfs2_inode_lock_nested(inode1, &bh1, 1, OI_LS_REMAP1);
+ 	if (status < 0) {
+ 		if (status != -ENOENT)
+ 			mlog_errno(status);
+@@ -4912,8 +4911,7 @@ int ocfs2_reflink_inodes_lock(struct ino
+ 
+ 	/* lock id2 */
+ 	if (!same_inode) {
+-		status = ocfs2_inode_lock_nested(inode2, &bh2, 1,
+-						 OI_LS_REFLINK_TARGET);
++		status = ocfs2_inode_lock_nested(inode2, &bh2, 1, OI_LS_REMAP2);
+ 		if (status < 0) {
+ 			if (status != -ENOENT)
+ 				mlog_errno(status);
 _
 
 Patches currently in -mm which might be from sashal@kernel.org are
