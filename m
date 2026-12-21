@@ -1,50 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797840846;
-	b=0EXVXnKSZSfr5dKIkbdtrO4ExqlUXAtjwhn3IWMxpMWlHAY3QvA4xT6TwYhEDV2Wmh1s
-	 CJVHfNgLkHzQBJaRPKrMQjbicoJMzCwU53r7sxlCt1K8ma7NO8I0Rpbg3603q9a5/VZLZ
-	 YNcYDjTYSdCsFZIC5+106GMi5dc012XPvcIyLFEeTSHqcAOuSyCVif/XEVldEoUrCelF3
-	 6lXa8e9JkejO2QIVoE2vpAL4LtEkLdq6sqfYVESjg/WdeGAmZ99P/+6QZvk/LywdAg1DV
-	 C6C7KeoBQS4OqXagLU7XyXrAr3tfGEgZrRIifo7V69olrrd/qeqElk21CxF6R5IC4fQ==
+	t=1797862721;
+	b=0ChGi4ByfCkWfsBaUgk7JTP08VS8+tA8cNstCmyiw6q//4BW4ZLkZSv1csUeCV0T4Q75
+	 wVd5Rum1fQzP+PxyXDf9J+fRuibOsmPuTc7Rh+GUD9AFoRf0Jf1e6zOTerV94571G7KOi
+	 V+CYj2v3jyCznY722uDRIVnNhvIzzFXhTdQ9ZQDFU6QsClhgooRD+oRcvizjs6caBttMG
+	 jQlWE8WYQOJKgrIDWGfQT9m5ogcX+G153jA/ac3RuQPsHDYYF2Ebjl7tJJzUHVH+Il9vH
+	 V9hZcEHA1/DfTqTlwkiU2ahq7knI1vMe/fLy+51zDyq8gc3GmlaCV06tC5gsuoIwETA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797840846;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=IPgHooE51ESkQ146jJDJBEBFK+DbnApjsAogUQEwZEk=;
-	b=yD3ejptc/+FKq+THC5iO2UXDNFk8LeWyJt5eq3V9OdF9FibRPzY3ohWtlS+cDqR1tgGz
-	 hhYH1+nacQWlqClO5Om0lcmaMBqXT4qRA68l/5hQdrh9DFuYCtRQmD9yH/1wjsm4Cgtqm
-	 guzackN9kFWiNiGfqU1p8zdC2Xcq4uoBDh61ellT6lLVaOfUM1rOBfZ8+2nKGZ3eVEKnH
-	 CQGQLkmkzJIQNDtFBKQMKORSvqHfnAboeLc6qjplVnpK5Et+LmeZy0u1K/Y+2aTNa3MiR
-	 Zqf/xe/DIxkpZxFo/gbjCHG9aWKSBlscI2sPIf4HgIjwI5NWJQZNcEEBYifGwS3p6QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797862721;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=JzqpLaJkI23rSIJqEjB/0NXTcDW+gfLiHKiQBFLjE04=;
+	b=DiNGe8vGxpf5AuqE3loYDKD0h+GwyD2xc2am5l49+q+MSaJ9va1FjaZYew6dPEPJEOzP
+	 HKBRfJ5+CkupnVDut6lY5g820SgBTqCoGKZpR2w0tsdbYzWKijB3R/T77XqZ/SDLHThT4
+	 KDJonZKsQXvOdm/RK8xZQ5cTgjdLuwy/iwp+OnMHyyjkZ2uXsPaAbC33T0zcvOMdDqqMR
+	 RdenK8DqgKMWHAVf7OKWklYYmbLIC2NWaOR+Y9hvSgROAJCO3ISnCG+OxvS53riphZzYd
+	 CPydS7/ZJHpL06Bph903Td/cYU0RlEhLq9IYLYgX6vFdm6ujclX4P34yNgHJQHiILEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fE5Ulfdh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=C6SrOIZk;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A7D606A336;
-	Mon, 21 Dec 2026 08:14:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64DDA606A31A
+	for <mm-commits@vger.kernel.org>; Mon, 21 Dec 2026 14:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64DDA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=fE5Ulfdh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26DFE1F000D9;
-	Mon, 21 Dec 2026 08:14:06 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=C6SrOIZk
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4eb2bb4c578so3248667f8f.0
+        for <mm-commits@vger.kernel.org>; Mon, 21 Dec 2026 06:18:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797840846;
-	bh=IPgHooE51ESkQ146jJDJBEBFK+DbnApjsAogUQEwZEk=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=fE5Ulfdhb6/TFWljOxMim8tjhTAvv5HN0Ei4sFMcJie2QLGcmNCOJOonb+iZw0WJN
-	 ll8U147XTQS/cOKoVK9NZGgXQ5ghmkfmgKOPAyFh8FxAwcIKtT5AG00scgrfm2F+9x
-	 w733j6+zcOPY48FwlmqHI6UG5dcoIehgKqqqvyH4=
-Date: Mon, 21 Dec 2026 00:14:05 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
-	jlbec@evilplan.org,heming.zhao@suse.com,cucdylandeng@gmail.com,
-	joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261219133950.2368714-1-joseph.qi@linux.alibaba.com>
-References: <20261219133950.2368714-1-joseph.qi@linux.alibaba.com>
-Subject: + ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch added to mm-nonmm-hotfixes-unstable branch
-Message-Id: <20261221081406.26DFE1F000D9@smtp.kernel.org>
+        d=chrisdown.name; s=google; t=1797862720; x=1798467520; darn=vger.kernel.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=JzqpLaJkI23rSIJqEjB/0NXTcDW+gfLiHKiQBFLjE04=;
+        b=C6SrOIZkNXM301y9aVTArmC2YYpvPdtgCz7BgigPHbeN2oDF5QG+57veXXy2teUnH4
+         Akj9TPpP8Fh19pj1/+I4ZvuJgbY2/kYBAGY46420WAOryD72djgOENf2hf6ResaUpm+k
+         sYygvbSgvgu8/xylHug31uAhaCmB0PA0PziE8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797862720; x=1798467520;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JzqpLaJkI23rSIJqEjB/0NXTcDW+gfLiHKiQBFLjE04=;
+        b=om53vyTPAvz4vx3P4guyPnaNDWexqKMogQyhEROLfiJZGdSAk5t8RJOvl7qFrfnRgu
+         LCF1wYyEaWdVILKBEAUE48J+8gg1rzW8dGeFXI1x1D3+87e3jf9PQ0eFiVkyRLq+6ZHL
+         ZC7fTmso9nUtn+xYIxWtyBToAACIy8nRvglatRy809n8wRmXitfaQWFnEwDDJ9Fe5KAc
+         biE5bnZfe5Mywcczh/c/jkq+cy0/lO4kBoOq1uMTdz1y+qpPrYK/P45tOOJvnpRQMrpZ
+         X4jDvOQb/WhMoXbPDZz2Uzg5o5uj0e7vFeB5QEQtwmN95iLWNMuE4k8byeLaOVIwg7Jv
+         j35w==
+X-Forwarded-Encrypted: i=1; AL+hErFqtSyK+LyZnhITzwCwkKjT8VpfeVwJ1jVaH0Xlgjq6Qq/B/5GnC2rPNs3xn0I6WX2IsL5JIPD8IlJ/@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/WYkC8eklA6Dg9FkSw+ynzJ0JIzZQZCJyw3hnpvJCSL/UjykW
+	pCTsuBncsrEZOk7l7hXqSwWnXShBKWn7r50ubyyQ42NF4yrD6doQ98IpIiBQ8FMmvnw=
+X-Gm-Gg: AZFdTZfc5sL6P6OBB117aNXBqT5MCVuB/0C/30YLO+g60ke3A+F1KDv5PsqOslgzz5Y
+	66gmR2gm+T9wVuwC0VpFYNcNgmYsLXPwUPO0RM+fHgqQGWeJ2eWmNr/VlXSdGadxWil+4H6afz9
+	OfY/x9KuK1bmdDKP7mhPhMfM0kBpCemk1GQy6v+Il78BErfx+uDyDJPxnFcPi7xYjt/EH4f/Hoi
+	twEsQlE2PX04TDgDl9o2vcRSr6SnNDOFAD5RNca8p3qYOXzVEZj6eLHqVUYcNLmggtLmCPrbudA
+	CaXosnBCYMAF+tZzZmNm78W3ZX/Gm83lKQz7wd4HokXkrYCdA34wbqv06Dxj3iKL3OOLwWkDGOe
+	BMZB/zQ1OxsdRr00r9RQogSsaJbepUjJGqozH3q3Awgq6aBGF3krUdvcXchTyvnEWA7RZnMxxkV
+	PqIAUbcZhxPM6BeQmG7N5E0xsKtFCc4eEQbaGDtLeiUvhOB5mWuGa0o2pmidz2eGC+GiEkSoJtv
+	JktSgR/974C71EI2z6K8LUSoRyorPVdI2t4QGz+nWvS7sKeIuWRI14D5qHrM7iw4Znado0nAmad
+	UzilrO5n4VJp9kMv5y4vwHgseUadXu2HiXVC8m6ypIeqOfLQXuubKuNdHQ71jHD17cMK3AZo+PP
+	w/h6DVrj8CQmT/WyVAre8r6UoZVc6tQOLYjm2lL4lTQaLvz94i/LYefOvZDUf8oUA9FdlwPhqcc
+	I7/+1UacrtrtyCWDPSTNvLDJqcQgkkZJIciH+0a020AsfqSpcUPY5jOO214fSlFHMA0cgQL7r2o
+	aEgvGhY
+X-Received: by 2002:a5d:5c89:0:b0:492:7efe:3fc4 with SMTP id ffacd0b85a97d-4eef68e269emr10336996f8f.21.1797862719237;
+        Mon, 21 Dec 2026 06:18:39 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a00::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef510accc5sm16449743f8f.59.2026.12.21.06.18.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 06:18:38 -0800 (PST)
+Date: Mon, 21 Dec 2026 14:18:35 +0000
+From: Chris Down <chris@chrisdown.name>
+To: kernel test robot <lkp@intel.com>
+Cc: "Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	oe-kbuild-all@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	mm-commits@vger.kernel.org,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Subject: Re: [akpm-mm:mm-unstable 173/211] WARNING: modpost: vmlinux: section
+ mismatch in reference: constrain_rate_if_locked+0x30 (section: .text) ->
+ start_kernel (section: .init.text)
+Message-ID: <ayk1Oy2sUyGgmZlv@chrisdown.name>
+References: <20261221075710.RamxOrYX-lkp@intel.com>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -53,105 +101,25 @@ List-Subscribe: <mailto:mm-commits+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221075710.RamxOrYX-lkp@intel.com>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
+To save anyone else looking, this is the same 32-bit LoongArch randconfig
+business as the reports Andrew looked at last week [0].
 
-The patch titled
-     Subject: ocfs2: reserve extend credits in ocfs2_add_refcount_flag()
-has been added to the -mm mm-nonmm-hotfixes-unstable branch.  Its filename is
-     ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch
+Andrew's workaround in e7ef501f86dc ("LoongArch: avoid ELF32 relocation
+overflow in debug builds") [1] is in mm-nonmm-unstable but not in
+mm-unstable, hence this.
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch
+(Also, -fno-merge-debug-strings only removes the .debug_str labels. In the
+x86 assembly for a few files I spot chekced those were a fifth to a half of
+the local labels needing a relocation, so I wonder if a larger config may
+still go over.)
 
-This patch will later appear in the mm-nonmm-hotfixes-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Chris
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: ocfs2: reserve extend credits in ocfs2_add_refcount_flag()
-Date: Sat, 19 Dec 2026 21:39:50 +0800
-
-ocfs2_add_refcount_flag() reserves metadata blocks for a data extent tree
-split via ocfs2_extend_meta_needed(data_et->et_root_el), but starts the
-transaction with only credits = 1 plus the refcount-tree credits from
-ocfs2_calc_refcount_meta_credits().  It never adds
-ocfs2_calc_extend_credits() for data_et itself.
-
-ocfs2_mark_extent_refcounted() can split data_et and grow the tree
-(ocfs2_grow_tree() -> ocfs2_shift_tree_depth() / ocfs2_add_branch()). 
-When the extent list is full, dirtying the root, the edge blocks, the new
-extent block and the suballocator bitmap consumes more credits than were
-reserved, so jbd2_journal_dirty_metadata() hits
-WARN_ON_ONCE(jbd2_handle_buffer_credits(handle) <= 0), returns -ENOSPC and
-aborts the journal, forcing the filesystem read-only:
-
-  WARNING: fs/jbd2/transaction.c:1598 at jbd2_journal_dirty_metadata
-  ocfs2_journal_dirty (fs/ocfs2/journal.c:846)
-  ocfs2_grow_tree (fs/ocfs2/alloc.c:1476)
-  ocfs2_split_and_insert (fs/ocfs2/alloc.c:4990)
-  ocfs2_split_extent (fs/ocfs2/alloc.c:5172)
-  ocfs2_change_extent_flag (fs/ocfs2/alloc.c:5269)
-  ocfs2_add_refcount_flag (fs/ocfs2/refcounttree.c:3753)
-  ocfs2_reflink_remap_extent (fs/ocfs2/refcounttree.c:4613)
-  ocfs2_remap_file_range (fs/ocfs2/file.c:2788)
-  vfs_copy_file_range (fs/read_write.c:1581)
-
-This is reachable on a clean refcount-enabled volume with no fault
-injection: a file whose inode extent list is full, reflinked in a way that
-splits an extent.
-
-Initialize credits with ocfs2_calc_extend_credits(sb, data_et->et_root_el)
-instead of 1.  That already accounts for the root_el / dinode update plus
-the suballocator and extent-block updates, matching what
-ocfs2_lock_refcount_allocators() does for ocfs2_add_refcounted_extent().
-
-Link: https://patch.msgid.link/20261219133950.2368714-1-joseph.qi@linux.alibaba.com
-Fixes: 110a045aca62 ("ocfs2: Add normal functions for reflink a normal file's extents.")
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Closes: https://lore.kernel.org/ocfs2-devel/20261219061426.3847801-1-cucdylandeng@gmail.com/
-Reviewed-by: Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: <stable@vger.kernel.org>
-
- fs/ocfs2/refcounttree.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
---- a/fs/ocfs2/refcounttree.c~ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag
-+++ a/fs/ocfs2/refcounttree.c
-@@ -3713,12 +3713,13 @@ int ocfs2_add_refcount_flag(struct inode
- {
- 	int ret;
- 	handle_t *handle;
--	int credits = 1, ref_blocks = 0;
-+	int credits = 0, ref_blocks = 0;
- 	struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
- 	struct ocfs2_alloc_context *meta_ac = NULL;
- 
- 	/* We need to be able to handle at least an extent tree split. */
- 	ref_blocks = ocfs2_extend_meta_needed(data_et->et_root_el);
-+	credits = ocfs2_calc_extend_credits(inode->i_sb, data_et->et_root_el);
- 
- 	ret = ocfs2_calc_refcount_meta_credits(inode->i_sb,
- 					       ref_ci, ref_root_bh,
-_
-
-Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
-
-ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch
-ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
-
+[0]: https://lore.kernel.org/r/20261215175413.ae14a4603e9e36f62eae2265@linux-foundation.org
+[1]: https://lore.kernel.org/r/91ea80ca73e64519bf037c036390d4e1.1@linux-foundation.org
