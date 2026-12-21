@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756348;
-	b=NueRH/TGwWQTAu7tF6/o5F+iSw/9SfAxIsUwj7XOREkpGsdxGSbjDF2z+N37pe/UyfIf
-	 C+ZlN2SJB3sRYEaK0/pwh6NonhRgaAD0qox2Okw0cUwDSZQbEOWFdxS4lhXAY/qEbVdgX
-	 JLkK/eXLB7K/j+o46jKmHogUBGvo+QmbJnQxYhAuW/wA9Iara+MJuOoPiCygbWN6Y3O7x
-	 pO291IgRz+0srHTynG1IVBlAA5sOFMbHBqT8Q3bklddVNgPcKKyOSiz+z0b4JL0SOWcYf
-	 JwMSdTWRO0ss/e0iADJP7x/OeV0jZOFfKzJp02/1Ep9iAvsIeK1aHM2aB2RPiJweLDQ==
+	t=1797826922;
+	b=HdtebEcavA6+pupZouuNjevaupFs8F2rr52vV0tbVPZckONUYXgpMA9cpfNTPPks6IN/
+	 ap7dTFiONZOqqmWLfRUzYqt7IYs0RNy3TIjvKVMhvcUGW+tuTnBvXqJFNChVchIJgVyot
+	 etSqGj+8AdLXr81x0zMMODd3JvdtMCfF4xz4H/fLKGZ/bdyUyTTLxjJ0tDANaN32XR7+c
+	 Bwl2S4uOKAoxPwTmXeNk7ksdjsgfAUm3kLq8Cr/H8WEDD2KBttKa+OvEMT+KlV5sm8Y9T
+	 FnY8U6QHSpyt7/9E0JJi13lef8YKBl/aW8zJdIP5kBAPzcIEy5DM6pHNBwFbIt+kpww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797826922;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=UrMBv73ztHF50qDtqs6ITDg1acNONtOdAdk+nSHyLVI=;
-	b=dKLzKjqagFMctfnLLtIYHL1+pldwxhq7R/6oceLtq4pFcMBKgJPl7HXOjcd8G7tSACVb
-	 pZwTkQgodcX4OJlSSOx1VBk9w5bBGKGR4dG+SUAXmOU4WUSRNAb+0riJHt02RjEgj2Sbi
-	 2xtPN9JjaTTLmiBYOeXC6exjOzGTFdiU3U/nIkIHSbbAgijJkBMErplJcJrpe3Colj+Vo
-	 vY0ckYsMox16u2CjwT8VR4ORSLa0N9KOASqf+7nIJd7kMwUn8oAVOkdE+nLiEj92gq9Yp
-	 jhsyIrksqiDIIlb5W6uqlgr+IEvjFBSpg8S2vJctqVc3p5wtN0tbLaw/MaEv01F0kOw==
+	bh=QJPtxsjOBDVYaMdlGBz65nPakTK3OmSFTh9CV2E7IRk=;
+	b=g5l+2y0n7UhZAd52c6TFR95EeXIWu0uxb7Wg3OowP3j0ChJXsaMGDyYzsniB1SjMJOPU
+	 WWLSgk0JfzEwHvQTvptvLuDF0hBI7ngvtriQZnZGuNBrlvLE69/e2SGpqm+Bqn7aJqWDh
+	 OqtxdC7vlZs9/XJaD6ExXBuCON42icQkBaNOnNlxIIhaXDDB5z+6gTFRI4cIaliMVfgCx
+	 v+sJMY9ANVxUZ5z79jgMjd3MEde0fomM3VRNK6KOgrczgBtHCgdPBnx/qCrBjQ5zMwk60
+	 J52MGkB16l6MTzhXhoVc+sD/7ZfCJq0WStBUkWXFEk/GEbArh7BJHZj50DxLZMBPDMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1NV3W6T5;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="G3Cq24/J";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD012606A31A
-	for <mm-commits@vger.kernel.org>; Sun, 20 Dec 2026 08:45:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51DB8606A31A
+	for <mm-commits@vger.kernel.org>; Mon, 21 Dec 2026 04:22:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1NV3W6T5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3818B1F000D9;
-	Sun, 20 Dec 2026 08:45:48 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=G3Cq24/J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 523F01F000DA;
+	Mon, 21 Dec 2026 04:22:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797756348;
-	bh=UrMBv73ztHF50qDtqs6ITDg1acNONtOdAdk+nSHyLVI=;
+	d=linux-foundation.org; s=korg; t=1797826921;
+	bh=QJPtxsjOBDVYaMdlGBz65nPakTK3OmSFTh9CV2E7IRk=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=1NV3W6T5j6vmhKLEYftikwTEBWbZ19ntNv31a9qpdavTWWKCGVupCf+kuAt5aFdgp
-	 fhdfB9yq2syXZgg2sKIFqU/+rtx00BfaE1KF539wrgrE1oHEhaDkvMf2ArgjSzFMOx
-	 WmA3NkhfKO5JWVt4GLgS9Y8TmnEutFPkX+IdAVuc=
-Date: Sun, 20 Dec 2026 00:45:47 -0800
-To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
-	jlbec@evilplan.org,heming.zhao@suse.com,sashal@kernel.org,
-	akpm@linux-foundation.org
+	b=G3Cq24/Jl5CM5otcfGRjfhD1IRREandfWoZr4vMp/T/t0xxpI2TdjvHTtqdS0DOBt
+	 lgGD0CyzJqQRfRgdmUdmguTVLj0FinKZktVZvw8IyO13l4BMuC2avGhOQCJSPjHxTI
+	 a/S+tRJU0wCnFczv0Ac7rosdYfbFAfR9cEuM1swI=
+Date: Sun, 20 Dec 2026 20:22:00 -0800
+To: mm-commits@vger.kernel.org,mark@fasheh.com,junxiao.bi@oracle.com,
+	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,jack@suse.com,
+	heming.zhao@suse.com,bailuyao1997@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261219235049.3714362-1-sashal@kernel.org>
-References: <20261219235049.3714362-1-sashal@kernel.org>
-Subject: + ocfs2-dlm-fix-lock-order-inversion-in-dlm_reset_mleres_owner.patch added to mm-nonmm-unstable branch
-Message-Id: <20261220084548.3818B1F000D9@smtp.kernel.org>
+In-Reply-To: <20261220165959.3834244-1-bailuyao1997@gmail.com>
+References: <20261220165959.3834244-1-bailuyao1997@gmail.com>
+Subject: + ocfs2-fix-unlock-of-unheld-dir-lock-in-ocfs2_symlink-error-path.patch added to mm-nonmm-unstable branch
+Message-Id: <20261221042201.523F01F000DA@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2/dlm: fix lock order inversion in dlm_reset_mleres_owner()
+     Subject: ocfs2: fix unlock of unheld dir lock in ocfs2_symlink() error path
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-dlm-fix-lock-order-inversion-in-dlm_reset_mleres_owner.patch
+     ocfs2-fix-unlock-of-unheld-dir-lock-in-ocfs2_symlink-error-path.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-dlm-fix-lock-order-inversion-in-dlm_reset_mleres_owner.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-fix-unlock-of-unheld-dir-lock-in-ocfs2_symlink-error-path.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,91 +79,75 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Sasha Levin <sashal@kernel.org>
-Subject: ocfs2/dlm: fix lock order inversion in dlm_reset_mleres_owner()
-Date: Sat, 19 Dec 2026 18:50:49 -0500
+From: Luyao Bai <bailuyao1997@gmail.com>
+Subject: ocfs2: fix unlock of unheld dir lock in ocfs2_symlink() error path
+Date: Sun, 20 Dec 2026 16:59:59 +0000
 
-dlm_clean_master_list() calls dlm_reset_mleres_owner() with
-dlm->master_lock held, and the __dlm_lookup_lockres() there takes
-res->spinlock to test DLM_LOCK_RES_DROPPING_REF.  The documented order,
-which dlm_master_request_handler() follows, is res->spinlock before
-dlm->master_lock.  When a node dies during a lockres migration, lockdep on
-a node that holds the lockres can report a circular dependency, and then
-turns itself off:
+When dquot_initialize(dir) fails, ocfs2_symlink() jumps to bail.  The bail
+path always calls ocfs2_inode_unlock(dir, 1), but the parent directory
+cluster lock is only taken later with ocfs2_inode_lock().
 
-  WARNING: possible circular locking dependency detected
-  o2hb-hb8/377 is trying to acquire lock:
-  (&res->spinlock){+.+.}-{3:3}, at: __dlm_lookup_lockres+0xb7/0x150
-  but task is already holding lock:
-  (&dlm->master_lock){+.+.}-{3:3}, at: dlm_clean_master_list+0x10a/0xbf0
+On a cluster mount this drops an EX holder that was never taken: it hits
+BUG_ON(!lockres->l_ex_holders) in ocfs2_dec_holders(), or, if another task
+holds the lock, steals its holder count.
 
-Look the lockres up with __dlm_lookup_lockres_full(), which takes no
-lockres lock, and test DLM_LOCK_RES_DROPPING_REF after dropping
-dlm->master_lock.  As before, a lockres with that flag set counts as not
-found and the walk goes on.  Update the comment in
-dlm_clean_master_list(), which said that the walk restarts whenever a
-lockres is found.
+Return the error directly, as ocfs2_mknod(), ocfs2_link() and
+ocfs2_unlink() do for the same failure, and as ocfs2_symlink() itself does
+when taking the lock fails.
 
-Found with slockdep.
+This was found with an experimental script that looks for error gotos
+whose cleanup chain releases something the function has not acquired yet. 
+We wrote it for a research project that turns review feedback on earlier
+kernel patches into search rules.  The hit was then checked by an AI code
+review agent, and I confirmed it by reading the code.
 
-Link: https://patch.msgid.link/20261219235049.3714362-1-sashal@kernel.org
-Fixes: ba2bf2185121 ("ocfs2_dlm: fix cluster-wide refcounting of lock resources")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The bug was then reproduced in a QEMU guest on v7.4-rc7-58-gdb76e4b3b62c:
+an ocfs2 volume with usrquota and grpquota on a one-node o2cb cluster, and
+symlink(2) in a directory whose owner has no quota structure in memory
+yet, with the allocation in dquot_initialize() made to fail by fault
+injection (fail-nth):
+
+  (p43_symlink,514,1):ocfs2_symlink:1846 ERROR: status = -12
+  kernel BUG at fs/ocfs2/dlmglue.c:857!
+  RIP: 0010:__ocfs2_cluster_unlock+0x108/0x110 [ocfs2]
+  Call Trace:
+   ocfs2_symlink+0x174/0x1910 [ocfs2]
+   vfs_symlink+0x86/0x180
+
+With this patch the same test gets -ENOMEM from symlink(2) each time
+the allocation fails there, and the kernel keeps running.
+
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
+
+Link: https://patch.msgid.link/20261220165959.3834244-1-bailuyao1997@gmail.com
+Fixes: 9c89fe0af826 ("ocfs2: Handle error from dquot_initialize()")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reviewed-by: Heming Zhao <heming.zhao@suse.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Jan Kara <jack@suse.com>
+Cc: Junxiao Bi <junxiao.bi@oracle.com>
 
- fs/ocfs2/dlm/dlmmaster.c |   19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ fs/ocfs2/namei.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/ocfs2/dlm/dlmmaster.c~ocfs2-dlm-fix-lock-order-inversion-in-dlm_reset_mleres_owner
-+++ a/fs/ocfs2/dlm/dlmmaster.c
-@@ -3303,13 +3303,20 @@ static struct dlm_lock_resource *dlm_res
- 	struct dlm_lock_resource *res;
+--- a/fs/ocfs2/namei.c~ocfs2-fix-unlock-of-unheld-dir-lock-in-ocfs2_symlink-error-path
++++ a/fs/ocfs2/namei.c
+@@ -1851,7 +1851,7 @@ static int ocfs2_symlink(const struct mn
+ 	status = dquot_initialize(dir);
+ 	if (status) {
+ 		mlog_errno(status);
+-		goto bail;
++		return status;
+ 	}
  
- 	/* Find the lockres associated to the mle and set its owner to UNK */
--	res = __dlm_lookup_lockres(dlm, mle->mname, mle->mnamelen,
--				   mle->mnamehash);
-+	res = __dlm_lookup_lockres_full(dlm, mle->mname, mle->mnamelen,
-+					mle->mnamehash);
- 	if (res) {
- 		spin_unlock(&dlm->master_lock);
- 
--		/* move lockres onto recovery list */
- 		spin_lock(&res->spinlock);
-+		if (res->state & DLM_LOCK_RES_DROPPING_REF) {
-+			spin_unlock(&res->spinlock);
-+			dlm_lockres_put(res);
-+			spin_lock(&dlm->master_lock);
-+			return NULL;
-+		}
-+
-+		/* move lockres onto recovery list */
- 		dlm_set_lockres_owner(dlm, res, DLM_LOCK_RES_OWNER_UNKNOWN);
- 		dlm_move_lockres_to_recovery_list(dlm, res);
- 		spin_unlock(&res->spinlock);
-@@ -3436,11 +3443,7 @@ top:
- 			     "%u to %u!\n", dlm->name, dead_node, mle->master,
- 			     mle->new_master);
- 
--			/* If we find a lockres associated with the mle, we've
--			 * hit this rare case that messes up our lock ordering.
--			 * If so, we need to drop the master lock so that we can
--			 * take the lockres lock, meaning that we will have to
--			 * restart from the head of list. */
-+			/* if a lockres was reset, the mle has been put */
- 			res = dlm_reset_mleres_owner(dlm, mle);
- 			if (res)
- 				/* restart */
+ 	sb = dir->i_sb;
 _
 
-Patches currently in -mm which might be from sashal@kernel.org are
+Patches currently in -mm which might be from bailuyao1997@gmail.com are
 
-rapidio-tsi721_dma-call-terminate_all-callbacks-without-the-channel-lock.patch
-rapidio-tsi721_dma-reject-oversized-sg-entries-in-prep.patch
-ocfs2-dlm-fix-lock-order-inversion-in-dlm_reset_mleres_owner.patch
-ocfs2-dont-unlock-the-rw-lock-twice-when-remapping-within-one-file.patch
-ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks.patch
+ocfs2-fix-unlock-of-unheld-dir-lock-in-ocfs2_symlink-error-path.patch
 
