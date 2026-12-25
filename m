@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798161769;
-	b=uMxD2z8X1Ua5lJTmXHQhUu2qrB+DE2mZllszwOHtnZXo8y/LvnRIEfAHTMGHAzh/85AY
-	 ysYqXLFCgu9cFj31xlb5EklSRpMeiSyWnzZOJ7V/ChPaDzQysNxZlPpfFZQ68oEF4fu1D
-	 WfylMBTZ0ihdqKmNNjnjBdAZSRhcHvi/EOL3Zr8HP5PDsw4wpgvxKCg0RonVknrK62I+4
-	 nCRVe63C7pJoYXDqK2XFxt8yN5jGLSBcaXLVbcWPCuhJz793KgsxIqcUHfyyB7L6u14M2
-	 LoRNNCBosIKlCoh9nrxHi3/an4PTPjp41WVd9Nh2r90Pc/7rg4QlLBDURcPSQoHE3Mg==
+	t=1798161816;
+	b=wl0B3NaEublwTPPrE8wlo3T+kYl4bYAL3J1Z1pj7AUHNNq1QSvvDeLNq0FffC0enPzmg
+	 tUzusr4uQacwbQAcKr4itfLrexzZ+ra4xUXY+EWc1zqsZQoONDFnlJIMmsNX6Tmg/K4GY
+	 GJ+fyNQFhPPG/N0LrFG2/fX15YI8iNoZ4bPlVhSRvXa8gR0tb3KcV+TCIsNvut7w259dc
+	 cL0CuNz6foxS5U6/Vgr4MGFWtAEWr4ftEDwuO//0i8NmT6yL/bfBzvUmF/Tlk7wVhLUTe
+	 bf2u1yakDLKJwMUPgfRzWQvq7vsMNloruHZXCPoCUrXuSsISEgxUAfQYsF+nd/AOJtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798161769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161816;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Xtvxba8sDeA/KUinpR5kTN+vcQbeOTB9Vjk0nRSQuVg=;
-	b=BwdVpvcG1OgKC09wBCBppAlXW7dV6fwMif8Bddw04vRMEf8W06t06jnK/v3F5JYbhSyD
-	 6Tn5ZxGKz8a5b0ls4SkTEWEW4eHCGmKEykYxjtj8Ztdf7h5sUKSqGpE9QHYcbvJ2Dn7iN
-	 JnvU2UBH1jGS32YWXgOG893rUDA2EL3P9xAJTr6M6Mf0GAmYN7rO+kodeP+KRz2uIgNZq
-	 b7KSHeoa4a5Ubqg1cqwIz4rC7+wVZDEW1RbfHlLTk/2RrHq5O9QpaQR9FLw/ZCBAqe8Ds
-	 Na+Mq++pK9NTG+OscZuuciKNYuUhmxJ4fdLleOruEcEK0NaqiY0X10+DzIo/YvvTp7w==
+	bh=a71NGTUBxoQj4g2TaYn8ISn5DTNrWXae3j/pyw8sfoU=;
+	b=lahmalc3WdtjIcwNUWwl0TnrKXD+Bpp/BFkJBfpkncSw5hP/S3ZBU11g/ULZbKyYCXE8
+	 2nwz8OVaF17shoIwbd6eqbCcr95CNldQ6NBk8pu+gi20BPAlzqyAd1s0fqfS5hm7ZT85A
+	 CVPsK4a9KS+TMSMXEzsAuUWASkHNYDy58flBfqFzqfKrCXoEyfHknWnWABeh5wTpUY4E7
+	 1usKEsI0p2ycQjRNeiMCzsBYrdQ4/xq8HCn8oQDUNuv+7mrSdZws1ynd488E7SyhODawW
+	 KxZI2r95+44bJRqIU1cdYmLJLKLCtedQF7ioUwzdMdIfXJgfLgLYmQYdBPcCoQegZYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="D/UtCgHc";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BfdmIumO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E878606A31A
-	for <mm-commits@vger.kernel.org>; Fri, 25 Dec 2026 01:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCED5606A31A
+	for <mm-commits@vger.kernel.org>; Fri, 25 Dec 2026 01:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=D/UtCgHc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA6221F000D9;
-	Fri, 25 Dec 2026 01:22:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BfdmIumO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 692981F000D9;
+	Fri, 25 Dec 2026 01:23:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798161769;
-	bh=Xtvxba8sDeA/KUinpR5kTN+vcQbeOTB9Vjk0nRSQuVg=;
+	d=linux-foundation.org; s=korg; t=1798161816;
+	bh=a71NGTUBxoQj4g2TaYn8ISn5DTNrWXae3j/pyw8sfoU=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=D/UtCgHcVhsE9otTQn0F3jZtzu3rAgtvb6atWBy81d1z1EmC8bnLYaX2dgReRt6HO
-	 Cf53Ipei0JpMZAqO8mzCNOD9p5PwLq3eO11tKWdk4CrsKM+4S3eR89Sg6eQiBtuVwr
-	 qu7hu5C5PTP9dNY/qMPBqFYzA0hpgXmQ4dAyTzNg=
-Date: Thu, 24 Dec 2026 17:22:48 -0800
+	b=BfdmIumOyS7LYg08pHVw7XIE7vK3JqAL2zuV6jOT0cxLZ6x3weVYm5zmWJRWA4GeC
+	 luiFx+pkrqF7JZQdFyNMf7pxCuDvgCvYlTFE4+5MyYb6jKMsZKC/+7uqCyY6SZ57As
+	 eJVK333dWU9HV0a56hQRkMwFeLJbsWdGNyKkE32M=
+Date: Thu, 24 Dec 2026 17:23:36 -0800
 To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
 	jlbec@evilplan.org,heming.zhao@suse.com,sashal@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261221132041.1884170-2-sashal@kernel.org>
-References: <20261221132041.1884170-2-sashal@kernel.org>
-Subject: + ocfs2-dlm-do-not-lose-a-node-death-to-a-quick-rejoin.patch added to mm-nonmm-unstable branch
-Message-Id: <20261225012248.EA6221F000D9@smtp.kernel.org>
+In-Reply-To: <20261222103021.2405353-1-sashal@kernel.org>
+References: <20261222103021.2405353-1-sashal@kernel.org>
+Subject: + ocfs2-dlm-move-the-mle-count-when-a-block-mle-becomes-a-master-mle.patch added to mm-nonmm-unstable branch
+Message-Id: <20261225012336.692981F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2/dlm: do not lose a node death to a quick rejoin
+     Subject: ocfs2/dlm: move the MLE count when a BLOCK MLE becomes a MASTER MLE
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-dlm-do-not-lose-a-node-death-to-a-quick-rejoin.patch
+     ocfs2-dlm-move-the-mle-count-when-a-block-mle-becomes-a-master-mle.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-dlm-do-not-lose-a-node-death-to-a-quick-rejoin.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-dlm-move-the-mle-count-when-a-block-mle-becomes-a-master-mle.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,31 +80,28 @@ and is updated there most days
 
 ------------------------------------------------------
 From: Sasha Levin <sashal@kernel.org>
-Subject: ocfs2/dlm: do not lose a node death to a quick rejoin
-Date: Mon, 21 Dec 2026 08:20:41 -0500
+Subject: ocfs2/dlm: move the MLE count when a BLOCK MLE becomes a MASTER MLE
+Date: Tue, 22 Dec 2026 05:30:21 -0500
 
-On an o2cb cluster, a task mastering a lock resource can hang in D state
-when a node it waits for dies and joins the domain again between two of
-the task's rechecks, which are up to five seconds apart.  Now that a BLOCK
-MLE whose expected master dies becomes a MASTER MLE, so can a task that
-was blocked on that master.  A later request for the same name from a
-higher-numbered node, which can be the restarted node, then hangs behind
-it, and both can stay stuck indefinitely.
+When a DLM_MLE_BLOCK entry becomes a DLM_MLE_MASTER entry, debugfs
+dlm_state keeps counting it under Blocking.  After its release Blocking
+stays one too high and Mastery one too low, so a domain with no entries
+left can show a negative Mastery count.  dlm_clean_block_mle() makes this
+conversion when the expected master of a name dies while a local task
+waits on it, and dlm_restart_lock_mastery() makes it too.
 
-dlm_wait_for_lock_mastery() notices a node death only because the dead
-node is missing from the MLE's node_map but still in its vote_map.  The
-join sets the node_map bit again, so a death and a join between two
-rechecks leave both maps equal, and the waiter keeps waiting for a
-response or an assert that may never come.
-
-Record in a MASTER MLE that a node left its node_map, which a join does
-not undo, and have a waiter with no master yet restart mastery with the
-reset it already does for a node that went down.
+dlm_init_mle() counts an entry in dlm->mle_cur_count[] under its type and
+dlm_mle_release() removes it under the type it has then, but neither
+conversion moves the count.  Move it where the type changes, in one helper
+used at both places.  The helper leaves an entry that is already a MASTER
+entry alone, since the waiter of an entry converted by
+dlm_clean_block_mle() can still reach the conversion in
+dlm_restart_lock_mastery().
 
 Found while reviewing a fix for a report from slockdep.
 
-Link: https://patch.msgid.link/20261221132041.1884170-2-sashal@kernel.org
-Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Link: https://patch.msgid.link/20261222103021.2405353-1-sashal@kernel.org
+Fixes: 2041d8fdcec7 ("ocfs2/dlm: Track number of mles")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
@@ -112,98 +109,47 @@ Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
 
- fs/ocfs2/dlm/dlmcommon.h |    1 +
- fs/ocfs2/dlm/dlmmaster.c |   35 ++++++++++++++++++++++++-----------
- 2 files changed, 25 insertions(+), 11 deletions(-)
+ fs/ocfs2/dlm/dlmmaster.c |   15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
---- a/fs/ocfs2/dlm/dlmcommon.h~ocfs2-dlm-do-not-lose-a-node-death-to-a-quick-rejoin
-+++ a/fs/ocfs2/dlm/dlmcommon.h
-@@ -51,6 +51,7 @@ struct dlm_master_list_entry {
- 	unsigned long node_map[BITS_TO_LONGS(O2NM_MAX_NODES)];
- 	u8 master;
- 	u8 new_master;
-+	u8 node_gone;
- 	enum dlm_mle_type type;
- 	struct o2hb_callback_func mle_hb_up;
- 	struct o2hb_callback_func mle_hb_down;
---- a/fs/ocfs2/dlm/dlmmaster.c~ocfs2-dlm-do-not-lose-a-node-death-to-a-quick-rejoin
+--- a/fs/ocfs2/dlm/dlmmaster.c~ocfs2-dlm-move-the-mle-count-when-a-block-mle-becomes-a-master-mle
 +++ a/fs/ocfs2/dlm/dlmmaster.c
-@@ -266,6 +266,7 @@ static void dlm_init_mle(struct dlm_mast
- 	bitmap_zero(mle->response_map, O2NM_MAX_NODES);
- 	mle->master = O2NM_MAX_NODES;
- 	mle->new_master = O2NM_MAX_NODES;
-+	mle->node_gone = 0;
- 	mle->inuse = 0;
- 
- 	BUG_ON(mle->type != DLM_MLE_BLOCK &&
-@@ -361,10 +362,13 @@ static void dlm_mle_node_down(struct dlm
- {
- 	spin_lock(&mle->spinlock);
- 
--	if (!test_bit(idx, mle->node_map))
-+	if (!test_bit(idx, mle->node_map)) {
- 		mlog(0, "node %u already removed from nodemap!\n", idx);
--	else
-+	} else {
- 		clear_bit(idx, mle->node_map);
-+		if (mle->type == DLM_MLE_MASTER)
-+			mle->node_gone = 1;
-+	}
- 
- 	spin_unlock(&mle->spinlock);
- }
-@@ -1036,7 +1040,8 @@ recheck:
- 	spin_lock(&mle->spinlock);
- 	m = mle->master;
- 	map_changed = !bitmap_equal(mle->vote_map, mle->node_map,
--				    O2NM_MAX_NODES);
-+				    O2NM_MAX_NODES) ||
-+		      (mle->node_gone && m == O2NM_MAX_NODES);
- 	voting_done = bitmap_equal(mle->vote_map, mle->response_map,
- 				   O2NM_MAX_NODES);
- 
-@@ -1201,6 +1206,15 @@ static int dlm_bitmap_diff_iter_next(str
- 	return bit;
+@@ -1216,6 +1216,17 @@ static void dlm_mle_reset_votes(struct d
+ 		set_bit(dlm->node_num, mle->maybe_map);
  }
  
-+static void dlm_mle_reset_votes(struct dlm_ctxt *dlm,
-+				struct dlm_master_list_entry *mle)
++static void dlm_mle_block_to_master(struct dlm_ctxt *dlm,
++				    struct dlm_master_list_entry *mle)
 +{
-+	bitmap_zero(mle->maybe_map, O2NM_MAX_NODES);
-+	bitmap_zero(mle->response_map, O2NM_MAX_NODES);
-+	bitmap_copy(mle->vote_map, mle->node_map, O2NM_MAX_NODES);
 +	if (mle->type != DLM_MLE_BLOCK)
-+		set_bit(dlm->node_num, mle->maybe_map);
++		return;
++
++	atomic_dec(&dlm->mle_cur_count[DLM_MLE_BLOCK]);
++	atomic_inc(&dlm->mle_cur_count[DLM_MLE_MASTER]);
++	mle->type = DLM_MLE_MASTER;
 +}
- 
++
  static int dlm_restart_lock_mastery(struct dlm_ctxt *dlm,
  				    struct dlm_lock_resource *res,
-@@ -1276,18 +1290,17 @@ static int dlm_restart_lock_mastery(stru
- 
- 			/* now blank out everything, as if we had never
- 			 * contacted anyone */
--			bitmap_zero(mle->maybe_map, O2NM_MAX_NODES);
--			bitmap_zero(mle->response_map, O2NM_MAX_NODES);
--			/* reset the vote_map to the current node_map */
--			bitmap_copy(mle->vote_map, mle->node_map,
--				    O2NM_MAX_NODES);
--			/* put myself into the maybe map */
--			if (mle->type != DLM_MLE_BLOCK)
--				set_bit(dlm->node_num, mle->maybe_map);
-+			dlm_mle_reset_votes(dlm, mle);
- 		}
- 		ret = -EAGAIN;
- 		node = dlm_bitmap_diff_iter_next(&bdi, &sc);
- 	}
-+
-+	if (mle->node_gone) {
-+		mle->node_gone = 0;
-+		dlm_mle_reset_votes(dlm, mle);
-+		ret = -EAGAIN;
-+	}
- 	return ret;
- }
- 
+ 				    struct dlm_master_list_entry *mle,
+@@ -1282,7 +1293,7 @@ static int dlm_restart_lock_mastery(stru
+ 						     dlm->name,
+ 						     res->lockname.len,
+ 						     res->lockname.name);
+-						mle->type = DLM_MLE_MASTER;
++						dlm_mle_block_to_master(dlm, mle);
+ 						mle->mleres = res;
+ 					}
+ 				}
+@@ -3383,7 +3394,7 @@ static void dlm_clean_block_mle(struct d
+ 		 */
+ 		mlog(0, "node %u was expected master\n", dead_node);
+ 		if (mle->inuse)
+-			mle->type = DLM_MLE_MASTER;
++			dlm_mle_block_to_master(dlm, mle);
+ 		atomic_set(&mle->woken, 1);
+ 		spin_unlock(&mle->spinlock);
+ 		wake_up(&mle->wq);
 _
 
 Patches currently in -mm which might be from sashal@kernel.org are
@@ -215,4 +161,5 @@ ocfs2-dont-unlock-the-rw-lock-twice-when-remapping-within-one-file.patch
 ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks.patch
 ocfs2-dlm-do-not-leave-a-block-mle-hashed-without-its-reference.patch
 ocfs2-dlm-do-not-lose-a-node-death-to-a-quick-rejoin.patch
+ocfs2-dlm-move-the-mle-count-when-a-block-mle-becomes-a-master-mle.patch
 
