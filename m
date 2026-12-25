@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798161866;
-	b=nCLgEyjohh1cXjVoRz0ghsRBae0kTEIZUBL0YeZuLDc5W/Ox0CafcpeOegELYjpt+XNy
-	 tkUKyC9NQPrZA6YI98CZ3Aqa5fJRFD7Zau0qUCDUwEC7Wa6kdfv3YjEqsmm1QeGgBTSeg
-	 X5pidy2fS/Yg+hrOrN/Yu3tlgioaVyusnWGUMtW9dvcDX8D/pSZQcsFl8vNQLlbh46+F5
-	 JQ0JcJAiFc5iFC7Cn4z8cMmTvzudoqGYT6pDOm9sSNDF636YIT/CxmakGNG+cPz1U2gJf
-	 AYFUIkdnLm3UHAzTsrZYYEcUBLDARvJp11hY9cqEn2Ir7is03XuluJ8h3dKJ3tPPAAw==
+	t=1798161974;
+	b=Db76chTRGI/9ARKDFhSU7x7X6gRaloR9PGZ2raETE9yMB6MTBSGyPL7MyigT6C4w7xVG
+	 +CMY0JovhQyXVLMxg14uko4SM2LO+kqF93n8jIdk/N2gj6DM6tzLqHzGtxk0zd606cYrN
+	 iYz5U9t2pP6bkaHaj/kotWwDSSPaaclXNHkFDMil/rsGBlNFtF/oAoMe/U6bLLejhs+f3
+	 b43B9rt+Hpfv0QZd15NBG3ReVx0pEEQnBlbUf6O4mZO/slWD8UmwLepUZ57ezKjRPu7Re
+	 54SZkCXstRW96qi4P1MOx9JUTRASw8hWwm+6RxCZv992C3sKfYxBFu9t6PMhEKHtI9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798161866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161974;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=GtdJnOiTRBrlh3DIQu7Os4g/CfX1MIleG/OF9Q78uxk=;
-	b=hyid69kCcAQ+Wso1YtDKt8cq0lh1MuSUKO8yoNNlJP4J30mxPbFmyCaaH7wguH/wgjNl
-	 KRPyIgVbdJPqb+KKWPEkqksW48ikBf2gJr2Jlb8T031B6GomsJ+d64WFwjYaVz5Tuim88
-	 79kqktryhzBMfH8eue+4CkB+Fyvi6871swS0ZT6AmEKXKPNSwlTygDGiGtopXNz32O4/o
-	 KzIyWadyfOwz+qRScOagdaXeuXGqiDiHNQd4mw1O7XOqWZfsNX5r9YqouJUpHYHaSCEc4
-	 SOonWm6mNSvzDthFO7p4OVYeDbBeHHQJ/IX4SELHY+PRtcpa8Gg7rFgqPu+X6MjtQJQ==
+	bh=r14VkehZx8cp7Y69/MTF5E3r8MPtBwZNkKogrrxWjZI=;
+	b=IsIlH3MySSCd6SuTNg6VjVKt5kWA51FErzmfmafNOU2gEPK/rskNvS2v9rA9OX5+A990
+	 UCKEM4x40OwwccPaXSAeXEzAO01SwJZaztXP6zm7TcUNzwq58yfyu5Dvx4355yRuRpWJ9
+	 1tliv2reWLd/TfFDO17KqK+oR5loOn69bSVvf75Hjg8yd2QWlUp41j/3NjXeMVhlorQyY
+	 p9IJi48FRm8xxT9/E4AhueKIJMIM5l3C5zUzqTOCyuZFN2KcLrMDM3qIx5He3xogxWdj4
+	 v/ul0u1QSy6xqSGPjk84hyzIQeJRVpgNvpexwiBk6rkhqm46z8awnYcxr76IXYqjeTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PKns2QUY;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RVNDcMi7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BECB2606A31A
-	for <mm-commits@vger.kernel.org>; Fri, 25 Dec 2026 01:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 986B1606A31A;
+	Fri, 25 Dec 2026 01:26:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=PKns2QUY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D3B91F000D9;
-	Fri, 25 Dec 2026 01:24:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RVNDcMi7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261601F000DA;
+	Fri, 25 Dec 2026 01:26:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798161866;
-	bh=GtdJnOiTRBrlh3DIQu7Os4g/CfX1MIleG/OF9Q78uxk=;
+	d=linux-foundation.org; s=korg; t=1798161974;
+	bh=r14VkehZx8cp7Y69/MTF5E3r8MPtBwZNkKogrrxWjZI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=PKns2QUYch8nkoSJ2CmxNomZ1Q82dMUFCvUZhto1EEsRskxB7FToFXJ6m8utiQ5N8
-	 OqLaE9vXl9tfCOi/D88X0c1kxH+ATIWU4Re6TVKw8q69K2HLnZF6YSn0nkrs6sy3kd
-	 XqGgBIvOEnNTvjEMzY3IcT5hyqTujknc6krJc374=
-Date: Thu, 24 Dec 2026 17:24:25 -0800
-To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
-	jlbec@evilplan.org,heming.zhao@suse.com,sashal@kernel.org,
-	akpm@linux-foundation.org
+	b=RVNDcMi7t4Dm0pNZKBIS7WTdKFIT2GrZC+1KspD0c7M1z7mj6du2qX0Kjm/gIX8SL
+	 tw0KE4pRZgsLtSgy+osaNxop/0uc4TitixOvA/0lQPsl2PPNwcaZuFMVZ+mldqrtjC
+	 RlIKvrVqTvmAguhKWVRG8Hqt+s9NNwA0B2h1K2C8=
+Date: Thu, 24 Dec 2026 17:26:13 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
+	co+a87f9952fe94a8d8@bugs.sh,xmei5@asu.edu,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261222103019.2405322-1-sashal@kernel.org>
-References: <20261222103019.2405322-1-sashal@kernel.org>
-Subject: + ocfs2-dlm-do-not-grant-a-new-lock-twice-when-its-master-dies.patch added to mm-nonmm-unstable branch
-Message-Id: <20261225012426.4D3B91F000D9@smtp.kernel.org>
+In-Reply-To: <20261223005851.2879646-1-xmei5@asu.edu>
+References: <20261223005851.2879646-1-xmei5@asu.edu>
+Subject: + ocfs2-bound-namelen-in-dlm_master_requery_handler.patch added to mm-nonmm-unstable branch
+Message-Id: <20261225012614.261601F000DA@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2/dlm: do not grant a new lock twice when its master dies
+     Subject: ocfs2: bound namelen in dlm_master_requery_handler
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-dlm-do-not-grant-a-new-lock-twice-when-its-master-dies.patch
+     ocfs2-bound-namelen-in-dlm_master_requery_handler.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-dlm-do-not-grant-a-new-lock-twice-when-its-master-dies.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-bound-namelen-in-dlm_master_requery_handler.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,133 +79,65 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Sasha Levin <sashal@kernel.org>
-Subject: ocfs2/dlm: do not grant a new lock twice when its master dies
-Date: Tue, 22 Dec 2026 05:30:19 -0500
+From: Xiang Mei <xmei5@asu.edu>
+Subject: ocfs2: bound namelen in dlm_master_requery_handler
+Date: Tue, 22 Dec 2026 17:58:51 -0700
 
-When the master of an o2dlm lock resource dies right after granting a new
-lock to another node, that node can get two ASTs for one dlmlock() call. 
-ocfs2_dlmfs then hits the BUG in user_ast() and ocfs2 can hit the BUG() in
-ocfs2_locking_ast(), so the surviving node oopses as well.
+dlm_master_requery_handler() reads req->namelen, a u8 that comes straight
+off the wire, and uses it as a length over req->name[], which is
+O2NM_MAX_NAME_LEN (64) bytes:
 
-The master queues the AST of a lock it grants at once before it sends the
-CREATE reply, and the two are sent by different threads, so the AST can
-arrive first.  If the master then dies before the reply goes out,
-dlm_proxy_ast_handler() has already moved the lock to the granted list and
-runs the AST, but dlmlock_remote() sees the request fail, takes the lock
-off the granted list and dlmlock() retries, so the new master can grant it
-again.  If recovery scans the lock before dlmlock_remote() gets to it, it
-hits the BUG_ON() in dlm_move_lockres_to_recovery_list() instead.
+	hash = dlm_lockid_hash(req->name, req->namelen);
+	res = __dlm_lookup_lockres(dlm, req->name, req->namelen, hash);
 
-Treat such a lock as granted: recovery keeps it on the granted list, and
-dlmlock_remote() keeps it when the reply was lost or recovery kept it.
+Nothing bounds it first, so a node in the domain can set namelen to 255
+and make the receiver read 191 bytes past the end of the array.  req->name
+sits at offset 32 of the o2net receive page, a whole alloc_page(), so the
+read stays inside the allocation and trips neither a fault nor KASAN.
 
- (dlm-d8,388,0):user_ast:132 ERROR: Lockres h0_17, requested ivmode. flags 0x1
- kernel BUG at fs/ocfs2/dlmfs/userdlm.c:132!
- RIP: 0010:user_ast+0x4fb/0x500
- Call Trace:
-  dlm_do_local_ast+0x2dc/0x440
-  dlm_thread+0x2ec1/0x3910
-  kthread+0x31b/0x3f0
+The protocol maximum is DLM_LOCKID_NAME_MAX, and dlm_do_master_requery()
+only ever sends res->lockname.len, which cannot exceed it, so conforming
+requery traffic is unaffected.  Reject an oversized name, as the other
+o2dlm receive handlers already do; this one is the exception.
 
-Found while reviewing a fix for a report from slockdep.
+Return DLM_LOCK_RES_OWNER_UNKNOWN rather than an error: it is the reply
+the handler already gives for a name it does not know, and
+dlm_do_master_requery() does BUG_ON(status < 0) on anything other than
+-ENOMEM, so returning an error would panic the sender.
 
-Link: https://patch.msgid.link/20261222103019.2405322-1-sashal@kernel.org
+Link: https://patch.msgid.link/20261223005851.2879646-1-xmei5@asu.edu
 Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: <co+a87f9952fe94a8d8@bugs.sh>
 Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: <stable@vger.kernel.org>
 
- fs/ocfs2/dlm/dlmlock.c     |   20 +++++++++++++++++---
- fs/ocfs2/dlm/dlmrecovery.c |    3 +++
- 2 files changed, 20 insertions(+), 3 deletions(-)
+ fs/ocfs2/dlm/dlmrecovery.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/fs/ocfs2/dlm/dlmlock.c~ocfs2-dlm-do-not-grant-a-new-lock-twice-when-its-master-dies
-+++ a/fs/ocfs2/dlm/dlmlock.c
-@@ -42,7 +42,8 @@ static u64 dlm_next_cookie = 1;
- 
- static enum dlm_status dlm_send_remote_lock_request(struct dlm_ctxt *dlm,
- 					       struct dlm_lock_resource *res,
--					       struct dlm_lock *lock, int flags);
-+					       struct dlm_lock *lock, int flags,
-+					       bool *reply_lost);
- static void dlm_init_lock(struct dlm_lock *newlock, int type,
- 			  u8 node, u64 cookie);
- static void dlm_lock_release(struct kref *kref);
-@@ -204,6 +205,7 @@ static enum dlm_status dlmlock_remote(st
- {
- 	enum dlm_status status = DLM_DENIED;
- 	int lockres_changed = 1;
-+	bool reply_lost = false;
- 
- 	mlog(0, "type=%d, lockres %.*s, flags = 0x%x\n",
- 	     lock->ml.type, res->lockname.len,
-@@ -229,10 +231,19 @@ static enum dlm_status dlmlock_remote(st
- 
- 	/* spec seems to say that you will get DLM_NORMAL when the lock
- 	 * has been queued, meaning we need to wait for a reply here. */
--	status = dlm_send_remote_lock_request(dlm, res, lock, flags);
-+	status = dlm_send_remote_lock_request(dlm, res, lock, flags,
-+					      &reply_lost);
- 
- 	spin_lock(&res->spinlock);
- 	res->state &= ~DLM_LOCK_RES_IN_PROGRESS;
-+	/*
-+	 * The proxy AST can grant the lock before the reply comes.  Keep
-+	 * that grant if the reply was then lost, or if recovery already
-+	 * kept the lock as granted and cleared lock_pending.
-+	 */
-+	if ((reply_lost || !lock->lock_pending) &&
-+	    dlm_lock_on_list(&res->granted, lock))
-+		status = DLM_NORMAL;
- 	lock->lock_pending = 0;
- 	if (status != DLM_NORMAL) {
- 		if (status == DLM_RECOVERING &&
-@@ -286,7 +297,8 @@ static enum dlm_status dlmlock_remote(st
-  */
- static enum dlm_status dlm_send_remote_lock_request(struct dlm_ctxt *dlm,
- 					       struct dlm_lock_resource *res,
--					       struct dlm_lock *lock, int flags)
-+					       struct dlm_lock *lock, int flags,
-+					       bool *reply_lost)
- {
- 	struct dlm_create_lock create;
- 	int tmpret, status = 0;
-@@ -320,6 +332,8 @@ static enum dlm_status dlm_send_remote_l
- 			ret = DLM_RECOVERING;
- 		else
- 			ret = dlm_err_to_dlm_status(tmpret);
-+		/* the only error after which the master may have granted it */
-+		*reply_lost = tmpret == -EHOSTDOWN;
+--- a/fs/ocfs2/dlm/dlmrecovery.c~ocfs2-bound-namelen-in-dlm_master_requery_handler
++++ a/fs/ocfs2/dlm/dlmrecovery.c
+@@ -1718,6 +1718,13 @@ int dlm_master_requery_handler(struct o2
+ 		return master;
  	}
  
- 	return ret;
---- a/fs/ocfs2/dlm/dlmrecovery.c~ocfs2-dlm-do-not-grant-a-new-lock-twice-when-its-master-dies
-+++ a/fs/ocfs2/dlm/dlmrecovery.c
-@@ -2081,6 +2081,9 @@ void dlm_move_lockres_to_recovery_list(s
- 				     res->lockname.len, res->lockname.name);
- 				dlm_revert_pending_convert(res, lock);
- 				lock->convert_pending = 0;
-+			} else if (lock->lock_pending &&
-+				   i == DLM_GRANTED_LIST) {
-+				lock->lock_pending = 0;
- 			} else if (lock->lock_pending) {
- 				/* remove pending lock requests completely */
- 				BUG_ON(i != DLM_BLOCKED_LIST);
++	if (req->namelen > DLM_LOCKID_NAME_MAX) {
++		mlog(ML_ERROR, "%s: invalid name length %u in master requery\n",
++		     dlm->name, req->namelen);
++		dlm_put(dlm);
++		return master;
++	}
++
+ 	hash = dlm_lockid_hash(req->name, req->namelen);
+ 
+ 	spin_lock(&dlm->spinlock);
 _
 
-Patches currently in -mm which might be from sashal@kernel.org are
+Patches currently in -mm which might be from xmei5@asu.edu are
 
-rapidio-tsi721_dma-call-terminate_all-callbacks-without-the-channel-lock.patch
-rapidio-tsi721_dma-reject-oversized-sg-entries-in-prep.patch
-ocfs2-dlm-fix-lock-order-inversion-in-dlm_reset_mleres_owner.patch
-ocfs2-dont-unlock-the-rw-lock-twice-when-remapping-within-one-file.patch
-ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks.patch
-ocfs2-dlm-do-not-leave-a-block-mle-hashed-without-its-reference.patch
-ocfs2-dlm-do-not-lose-a-node-death-to-a-quick-rejoin.patch
-ocfs2-dlm-move-the-mle-count-when-a-block-mle-becomes-a-master-mle.patch
-ocfs2-dlm-do-not-grant-a-new-lock-twice-when-its-master-dies.patch
+ocfs2-bound-namelen-in-dlm_master_requery_handler.patch
 
