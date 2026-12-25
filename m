@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798160362;
-	b=iX8/vEGBkYL8M1FvHPP8qTi+V9MBMysxNxhoo0jHhymXXnklEAFaAsxPNVvHMpAz5+cY
-	 hbJBmMEbSGrRHjLXpYr47PeH3vLw2EFqcMTE59zoeZKOwB8I5pgDV0G462IsCRRxR6uzM
-	 uiggQyonLYloj3FByVKs8GNyASN8AJuh7tZBnLVBFjVxkiIQeCZ50pfrqQoElrPfMg4SE
-	 fGe4rVHErwVon1Ryc4X20JEqj7R+24z7QbXHBrH2kHcbZprB/6CvWAtt8J/9fbM/pVEMM
-	 JUfBx3x7RodGq0vwwstQipWY9nDSWIz4tN1+iR6bmDWwOTDZBLcI0Z33rFY1sugvDzQ==
+	t=1798160364;
+	b=1TTMaUD4kzQdmvu5WgfxUeLAeBgs1RgyjiyV39AO9u9nIbBGRZP1qUkxzHcT6RXiGOY0
+	 is2o4bDJOKL0md8MPs+s7uHJbJkwHuisbTW7WWwA4Etz0OOKP5ME8kcnfS30VIuihkOF/
+	 05KgOMNgvzrzF0lxzvsDJmMZf5tWSDwxtpSCxLkq6mTD26TaYKZAmOHYax74kuh6ytl+U
+	 JDkLjG/paEB9229wngquHRRi6zBUExULf25LKn5MPknUh4qxWg/aoVXq5ERaCx6j1mWCI
+	 1PIFA/UWwcOvrVBj6Vixzmwuu/sEZ7IkeqAjxn+vDYpyXsHtrohBDuk/5xLHn8mjC0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798160362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798160364;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=4gMTHtZkznapTe1eTuN8GLK+2sP6e+UE0PLtoRdm3VI=;
-	b=ZCsqdh6dLYqKf5RbUwLmASxKWib8+T3exqbE675Zx3n6FJuPp4tCc/pHYg/QyaPdL6Ek
-	 JYuclqgG+6gj1Br9x/6gAMN2Uc9dIXTsOCjs6fPF588uH3hZq5dIUYFA4E2lNLdBE3kuB
-	 mS8bgvT71NN7xg1k3JZUKjWAgZ5YQ09DkuX2of3QNsUbFH9ONPW9nDuw1M2t5RwHyabVZ
-	 hxFckOwcbeu+6mm5z31G7xHguVVoY80NI2vjZakDXtsVmu8FWsnZ7S63ne9HgnzjsNn8U
-	 NlA+h94+McUn5iq05T0gAE1cVwTXZPo5MWZCGHSHd7TqFBAFjchq/qUMXnE2xBh2huQ==
+	bh=EWI+9Vqfh2SiXeejGQ2AwcJZZU+N1r9PiAmcf3tOQRA=;
+	b=EVZ2iOK2mygFa1HnSX3W/H5eFhmNCjAfH5xsJArwJoxdDwqF9fC12eAUTVeOj+6Ey6Zt
+	 XlPpI9VomUrHUgFOOGPQdOhATuX9P6zEdFfrf2rUUMp+yTT3jKCetuZqIpPGObmSBOoPs
+	 Ya7Q9SdCvr41EiuBUXtBfXjSrVDE7EOYSzYQKPkeEgFYf6e3C/ehv0NRbolQIkWwG7Rru
+	 8SvYOqMkrRmev3qbnsDquOsxpxrk2wmK8ZWp/pUc9Q2vcg3BDn3/VvV3L1aQecIzS57Bs
+	 3H9w08y5RbUvd8IHo6kUKWoaO/JZlhTlaLwJX36y4rgxQJE8TFEkj9BKrFgFGt3s1oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QpfwHtBq;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="DTPXRPT/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25B33606A31A
-	for <mm-commits@vger.kernel.org>; Fri, 25 Dec 2026 00:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F9BA606A31A
+	for <mm-commits@vger.kernel.org>; Fri, 25 Dec 2026 00:59:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QpfwHtBq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A087A1F000D9;
-	Fri, 25 Dec 2026 00:59:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DTPXRPT/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E15A31F000D9;
+	Fri, 25 Dec 2026 00:59:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798160361;
-	bh=4gMTHtZkznapTe1eTuN8GLK+2sP6e+UE0PLtoRdm3VI=;
+	d=linux-foundation.org; s=korg; t=1798160364;
+	bh=EWI+9Vqfh2SiXeejGQ2AwcJZZU+N1r9PiAmcf3tOQRA=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=QpfwHtBqBwVPVBx/wg5w35zG4K75WM47Y2b2JyS0fKUwmfEcALrI/knqqEAapnirY
-	 5GMyAoJlj1LJ/APCWFRruv7U2eXL1ZKrxTpc3amyFWTyaKPHNXMMdOAVpuK94utyoz
-	 9K7uuXipc1yb9w6dyRDnrjjFM9bkbD+LEpfTikjw=
-Date: Thu, 24 Dec 2026 16:59:21 -0800
-To: mm-commits@vger.kernel.org,tongweilin@linux.alibaba.com,
-	stefan.wiehler@nokia.com,leitao@debian.org,david@kernel.org,
-	2024302183046@whu.edu.cn,catalin.marinas@arm.com,akpm@linux-foundation.org
+	b=DTPXRPT/IKe0TfX5kMlacqJojwY+gEWzViWSMuTW9wQlh1iiozS1nnrKVd7TVJCUg
+	 TUilxSQsKRV6XydBWdhIssA46ruID8advNOFi0SDF0HKXt67NA1cBwkYpojFlW5/FO
+	 w6bkqTepOvl+aCoRgz8/Sl8qrAjfEfi6Tvy9zs9A=
+Date: Thu, 24 Dec 2026 16:59:23 -0800
+To: mm-commits@vger.kernel.org,stefan.wiehler@nokia.com,leitao@debian.org,
+	david@kernel.org,catalin.marinas@arm.com,2024302183046@whu.edu.cn,
+	tongweilin@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261222161059.2390225-3-catalin.marinas@arm.com>
-References: <20261222161059.2390225-3-catalin.marinas@arm.com>
-Subject: + mm-kmemleak-do-not-block-the-scan-thread-on-scan_mutex.patch added to mm-new branch
-Message-Id: <20261225005921.A087A1F000D9@smtp.kernel.org>
+In-Reply-To: <20261222161059.2390225-4-catalin.marinas@arm.com>
+References: <20261222161059.2390225-4-catalin.marinas@arm.com>
+Subject: + mm-kmemleak-hold-scan_mutex-while-freeing-the-kmemleak-objects.patch added to mm-new branch
+Message-Id: <20261225005923.E15A31F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm: kmemleak: do not block the scan thread on scan_mutex
+     Subject: mm: kmemleak: hold scan_mutex while freeing the kmemleak objects
 has been added to the -mm mm-new branch.  Its filename is
-     mm-kmemleak-do-not-block-the-scan-thread-on-scan_mutex.patch
+     mm-kmemleak-hold-scan_mutex-while-freeing-the-kmemleak-objects.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-kmemleak-do-not-block-the-scan-thread-on-scan_mutex.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-kmemleak-hold-scan_mutex-while-freeing-the-kmemleak-objects.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -90,53 +90,56 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Catalin Marinas <catalin.marinas@arm.com>
-Subject: mm: kmemleak: do not block the scan thread on scan_mutex
-Date: Tue, 22 Dec 2026 16:10:53 +0000
+From: Weilin Tong <tongweilin@linux.alibaba.com>
+Subject: mm: kmemleak: hold scan_mutex while freeing the kmemleak objects
+Date: Tue, 22 Dec 2026 16:10:54 +0000
 
-Writing "scan=off" or "scan=N" stops the scan thread while holding
-scan_mutex. If the scan thread has passed its stop check and waits on
-that mutex, kthread_stop() never returns and both tasks hang.
+If kmemleak is disabled before kmemleak_init() initialises object_cache,
+put_object() frees the objects directly rather than via call_rcu() and
+mem_pool_free() reuses object->object_list. A /sys/kernel/debug/kmemleak
+reader walking object_list while kmemleak_do_cleanup() frees the objects
+can end up following mem_pool_free_list.
 
-Use an interruptible mutex wait. kthread_stop() sets TIF_NOTIFY_SIGNAL
-since commit a7c01fa93aeb ("signal: break out of wait loops on
-kthread_stop()") and wakes the scan thread, which rechecks the stop
-condition and exits.
+Keep scan_mutex, also taken by the readers, held until the objects have
+been freed.
 
-Link: https://patch.msgid.link/20261222161059.2390225-3-catalin.marinas@arm.com
-Fixes: 3c7b4e6b8be4 ("kmemleak: Add the base support")
+[catalin.marinas@arm.com: rewrote the commit log and the comment]
+Link: https://patch.msgid.link/20261222161059.2390225-4-catalin.marinas@arm.com
+Link: https://lore.kernel.org/r/149d93f2cfe20d355f4d9882ce2bf99030217772.1793871596.git.tongweilin@linux.alibaba.com
+Fixes: c5665868183f ("mm: kmemleak: use the memory pool for early allocations")
+Signed-off-by: Weilin Tong <tongweilin@linux.alibaba.com>
 Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-ebeb15e5-7e6f-4398-8d28-5a750a157d70
-Cc: Weilin Tong <tongweilin@linux.alibaba.com>
+Closes: https://sashiko.dev/#/bug/linux-d77f60bf-0c5d-45b7-9d6d-ed6028762c74
 Cc: Keqin Zhang <2024302183046@whu.edu.cn>
 Cc: Breno Leitao <leitao@debian.org>
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Stefan Wiehler <stefan.wiehler@nokia.com>
 
- mm/kmemleak.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ mm/kmemleak.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/mm/kmemleak.c~mm-kmemleak-do-not-block-the-scan-thread-on-scan_mutex
+--- a/mm/kmemleak.c~mm-kmemleak-hold-scan_mutex-while-freeing-the-kmemleak-objects
 +++ a/mm/kmemleak.c
-@@ -2267,7 +2267,9 @@ static int kmemleak_scan_thread(void *ar
- 	while (!kthread_should_stop()) {
- 		signed long timeout = READ_ONCE(jiffies_scan_wait);
+@@ -2614,12 +2614,13 @@ static void kmemleak_do_cleanup(struct w
+ 	 * function.
+ 	 */
+ 	WRITE_ONCE(kmemleak_free_enabled, 0);
+-	mutex_unlock(&scan_mutex);
  
--		mutex_lock(&scan_mutex);
-+		/* avoid deadlock with kthread_stop() callers holding scan_mutex */
-+		if (mutex_lock_interruptible(&scan_mutex))
-+			continue;
- 		kmemleak_scan();
- 		mutex_unlock(&scan_mutex);
++	/* scan_mutex prevents the report readers from walking the freed objects */
+ 	if (!kmemleak_found_leaks)
+ 		__kmemleak_do_cleanup();
+ 	else
+ 		pr_info("Kmemleak disabled without freeing internal data. Reclaim the memory with \"echo clear > /sys/kernel/debug/kmemleak\".\n");
++	mutex_unlock(&scan_mutex);
+ }
  
+ static DECLARE_WORK(cleanup_work, kmemleak_do_cleanup);
 _
 
-Patches currently in -mm which might be from catalin.marinas@arm.com are
+Patches currently in -mm which might be from tongweilin@linux.alibaba.com are
 
-mm-kmemleak-ignore-the-kasan-tags-when-splitting-an-object.patch
-mm-kmemleak-do-not-block-the-scan-thread-on-scan_mutex.patch
-mm-kmemleak-stop-the-scan-thread-with-scan_mutex-held.patch
-mm-kmemleak-track-partial-frees-until-the-scanning-has-stopped.patch
+mm-kmemleak-hold-scan_mutex-while-freeing-the-kmemleak-objects.patch
 
