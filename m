@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798160366;
-	b=Ifg75TSNv+hq7bxy1SFBrvPV+rD3NE8AKlrUrmEGPURJOOfetRBaUcaCMlyjOfFv8rm6
-	 +cu/Oom3kVbCIF9dDhYmf8ukuzZq+5VQmcQ+HlSEQAY5oT3zMonjkgOV8mqcDqyk5gHga
-	 4YIEe/6mKH3HvWRnUhh1hnzmCMmuQ+u++MRe3x4UR0A6uyGRTjt1BMaoTtv0vht6SUGQo
-	 UFQ1jkxUaTQfSHwPCoJxC2miPe8H1zEEL7kY+DHyF3QeaquK4hTuG6KK9+B2aVEMhFDiJ
-	 WJ9e+n1QC9f8sBkVn3YAYqRtDdZHzRVgI4dO74XMfUyXgPRur5hcokvzzhy5C4i9gyA==
+	t=1798161767;
+	b=s3H/JBEGqk5W8iUNQKP/4oWEMGOb4pU7jGdjPJA5mp75B+HZF72MDyReu5bfPMSHiVjs
+	 KqhKykL0YY7YVZoBq+O442nOSOY2OLdCryNEzqTDWoyqztScHUVBmqlhEhLCOe7+9Y/0x
+	 6oxcDYL7s+1PRhGvundQmbdX1SyrsmTXyTTU3FfMLQEQljompV0Mv5Ho7pq8U57FHcOj0
+	 IwYwXNK8BQ/JLC9slk2zwwZCnjp48UhTLL07YTAhxVRSk1+FrMLoUZxRya3etrPZaF99C
+	 SADUDnP1ReJAL/jPigW+S/TGtuAoYq/ZNhc3fL62ivZYdTsZhO+E/hnZIBFDas/sRNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798160366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161767;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ttq+uBdYVnvyc8wm8TDDTeUWZDAF6RfPj3tn50ZZPlU=;
-	b=t4AIIzqXosNiI8/631RPyy8vcSD5/1wYIGB1ZhsQyRFNPs2l7zp3svt3+aPx8TywOmJz
-	 JI0eXnpE5emi6fC1RlLkMgB5buePxX/MX+cLhBHdI42WUKGKVaTa3V3fVCI1GMEXuBhP9
-	 KkEucSWOR2DEWRcmJFJWb2VQTPDdCPhbQWFIIxehN3VMD03BlJOcrblsqYaT01+HCE0W8
-	 LgMP9lAkNoMMeJZ39as16x6kXeZ9GkFle7Opq9p6tlf0UOTkCQQ41IRN2yFY5uRlbaLrF
-	 vC/mhr258u4IvBTd3jCg406cgqU33BuCyFpwMVaA/22uG1+SmwgLkxhTtky8XoqOXAQ==
+	bh=pAbcpTVIJeVSCKxfskfd8x6IEq2T6q79ZPt9max3vqI=;
+	b=AJMXybB7ILmGOhmoAHP70/79THU3PN1jTlSiF24Z5ZkmHNHjq3b+Hba/1Vg4dhsBfQwq
+	 gRmqanEIbAMp8FiygV4YDi0qcvIYZaCEHJMG5mXcSWYuvdxJVCfM2bOwyBvxqc3ZKB1dq
+	 MV+e00NzM+8ndWGjHzm2MS52q1+AZ2Xg3cRL8JXsn12KuDTcfVAcoi2hieetopeWHdHT1
+	 nyqRpTDS60EmErtpGgJtPaA7CUTJY6dr5U+4dSM33/iMPtqrGiW56Fj2Oi+AzBRW2UnyM
+	 wePfWBisI1CIFX5hJJvG10XGwxu2JucXsaBkIyu/DHUomQTPKaGa81y3AQ/dziCKkGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TUlhCsVw;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="1/PAsSws";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D56606A31A
-	for <mm-commits@vger.kernel.org>; Fri, 25 Dec 2026 00:59:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2756C606A31A
+	for <mm-commits@vger.kernel.org>; Fri, 25 Dec 2026 01:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TUlhCsVw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C1CA1F000D9;
-	Fri, 25 Dec 2026 00:59:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=1/PAsSws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18021F000D9;
+	Fri, 25 Dec 2026 01:22:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798160366;
-	bh=ttq+uBdYVnvyc8wm8TDDTeUWZDAF6RfPj3tn50ZZPlU=;
+	d=linux-foundation.org; s=korg; t=1798161766;
+	bh=pAbcpTVIJeVSCKxfskfd8x6IEq2T6q79ZPt9max3vqI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TUlhCsVweA5uNdUlLfKOqF+2iJ7Ej+ltvOM79sRw/ftL2UZCjRbpudLt9h+kqbWDQ
-	 /cNqMxlf9Ehy7yp7w+ehpGfxh43OoNy1owjKz/CjawAEpF8QPyYUqwjEh3T3KKT2uV
-	 vGRuLVA0WHIZN2J7hUflwKJYcpd9Ut44mAzcmxVU=
-Date: Thu, 24 Dec 2026 16:59:25 -0800
-To: mm-commits@vger.kernel.org,tongweilin@linux.alibaba.com,
-	stefan.wiehler@nokia.com,leitao@debian.org,david@kernel.org,
-	2024302183046@whu.edu.cn,catalin.marinas@arm.com,akpm@linux-foundation.org
+	b=1/PAsSwsxmBV+p+P3wJpoeSdsokQkI/MjERWHo4H9v0IWnCfIqW8zo9vgM1Ff7b7+
+	 yjR/3lOdVbNh26cJZOjWRIhD0sQ2I1EZYb8ojZZe5QzHgdK8FsT/sLiwaBin2u2IAw
+	 MLllq91BM0vb0aQNPxEdxksrW0L5MyrPaOqig5zk=
+Date: Thu, 24 Dec 2026 17:22:46 -0800
+To: mm-commits@vger.kernel.org,mark@fasheh.com,joseph.qi@linux.alibaba.com,
+	jlbec@evilplan.org,heming.zhao@suse.com,sashal@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261222161059.2390225-5-catalin.marinas@arm.com>
-References: <20261222161059.2390225-5-catalin.marinas@arm.com>
-Subject: + mm-kmemleak-stop-the-scan-thread-with-scan_mutex-held.patch added to mm-new branch
-Message-Id: <20261225005926.2C1CA1F000D9@smtp.kernel.org>
+In-Reply-To: <20261221132041.1884170-1-sashal@kernel.org>
+References: <20261221132041.1884170-1-sashal@kernel.org>
+Subject: + ocfs2-dlm-do-not-leave-a-block-mle-hashed-without-its-reference.patch added to mm-nonmm-unstable branch
+Message-Id: <20261225012246.A18021F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,26 +56,15 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm: kmemleak: stop the scan thread with scan_mutex held
-has been added to the -mm mm-new branch.  Its filename is
-     mm-kmemleak-stop-the-scan-thread-with-scan_mutex-held.patch
+     Subject: ocfs2/dlm: do not leave a BLOCK MLE hashed without its reference
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     ocfs2-dlm-do-not-leave-a-block-mle-hashed-without-its-reference.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-kmemleak-stop-the-scan-thread-with-scan_mutex-held.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-dlm-do-not-leave-a-block-mle-hashed-without-its-reference.patch
 
-This patch will later appear in the mm-new branch at
+This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -90,78 +79,91 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Catalin Marinas <catalin.marinas@arm.com>
-Subject: mm: kmemleak: stop the scan thread with scan_mutex held
-Date: Tue, 22 Dec 2026 16:10:55 +0000
+From: Sasha Levin <sashal@kernel.org>
+Subject: ocfs2/dlm: do not leave a BLOCK MLE hashed without its reference
+Date: Mon, 21 Dec 2026 08:20:40 -0500
 
-kmemleak_do_cleanup() stops the scan thread before taking scan_mutex. A
-concurrent "scan=off" or "scan=N" write can stop the same thread,
-calling kthread_stop() twice on it. The second call can use the
-task_struct after its last reference has been dropped. A "scan=on" or
-"scan=N" write that passed its kmemleak_enabled check before the disable
-can also start a new thread after the old one has been stopped, which
-then keeps scanning with free tracking stopped. So can
-kmemleak_late_init(), as it checks kmemleak_error before taking
-scan_mutex.
+When the node expected to master a lock name dies while a local task waits
+for that mastery in dlm_get_lock_resource(), the task hangs, unkillable,
+and when any node later masters the name the MLE is freed under it:
 
-Take scan_mutex before stopping the scan thread and do not start a new
-one once kmemleak_enabled is cleared. This relies on the scan thread
-waiting for scan_mutex interruptibly, see commit "mm: kmemleak: do not
-block the scan thread on scan_mutex", otherwise it would deadlock.
+  BUG: KASAN: slab-use-after-free in dlm_get_lock_resource+0x2d61/0x3370
+  Read of size 8 at addr ff1100001798c520 by task python3/441
+   dlm_get_lock_resource+0x2d61/0x3370
+   dlmlock+0x5e8/0x1d70
+  Freed by task 441:
+   __dlm_put_mle+0x3c7/0x5c0
+   dlm_get_lock_resource+0x2d34/0x3370
+  kernel BUG at fs/ocfs2/dlm/dlmmaster.c:224!
 
-Link: https://patch.msgid.link/20261222161059.2390225-5-catalin.marinas@arm.com
-Fixes: 5f369f374ba4 ("mm: kmemleak: do not acquire scan_mutex in kmemleak_do_cleanup()")
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+A BLOCK MLE holds a base reference for the assert_master of the node it
+waits on.  When that node dies, dlm_clean_block_mle() drops the reference
+but leaves the MLE hashed as a BLOCK MLE, so a restarted
+dlm_clean_master_list() walk or a later assert_master drops it again.  It
+also detaches the MLE from heartbeat events before the node down is
+reported, so the waiter never restarts mastery.
+
+Drop the base reference together with the BLOCK entry: unhash the MLE if
+nobody waits on it, otherwise turn it into a MASTER MLE that stays
+attached to heartbeat events, so the waiter restarts mastery among the
+live nodes.
+
+Found while reading the code around a lockdep report from slockdep.
+
+Link: https://patch.msgid.link/20261221132041.1884170-1-sashal@kernel.org
+Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-c33597ea-2b64-4f63-88e2-d70a5fa0dd28
-Cc: Weilin Tong <tongweilin@linux.alibaba.com>
-Cc: Keqin Zhang <2024302183046@whu.edu.cn>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Stefan Wiehler <stefan.wiehler@nokia.com>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
 
- mm/kmemleak.c |    7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ fs/ocfs2/dlm/dlmmaster.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
---- a/mm/kmemleak.c~mm-kmemleak-stop-the-scan-thread-with-scan_mutex-held
-+++ a/mm/kmemleak.c
-@@ -2289,7 +2289,7 @@ static int kmemleak_scan_thread(void *ar
-  */
- static void start_scan_thread(void)
- {
--	if (scan_thread)
-+	if (scan_thread || !READ_ONCE(kmemleak_enabled))
- 		return;
- 	scan_thread = kthread_run(kmemleak_scan_thread, NULL, "kmemleak");
- 	if (IS_ERR(scan_thread)) {
-@@ -2299,7 +2299,8 @@ static void start_scan_thread(void)
+--- a/fs/ocfs2/dlm/dlmmaster.c~ocfs2-dlm-do-not-leave-a-block-mle-hashed-without-its-reference
++++ a/fs/ocfs2/dlm/dlmmaster.c
+@@ -3361,17 +3361,24 @@ static void dlm_clean_block_mle(struct d
+ 		     "master\n", dead_node);
+ 		spin_unlock(&mle->spinlock);
+ 	} else {
+-		/* Must drop the refcount by one since the assert_master will
+-		 * never arrive. This may result in the mle being unlinked and
+-		 * freed, but there may still be a process waiting in the
+-		 * dlmlock path which is fine. */
++		/*
++		 * The base ref of a BLOCK mle belongs to the assert_master
++		 * of the expected master, which will never arrive. Drop it
++		 * together with the BLOCK entry. A local waiter keeps the
++		 * mle as a MASTER mle, still attached to heartbeat events so
++		 * that it sees the node down and restarts mastery.
++		 */
+ 		mlog(0, "node %u was expected master\n", dead_node);
++		if (mle->inuse)
++			mle->type = DLM_MLE_MASTER;
+ 		atomic_set(&mle->woken, 1);
+ 		spin_unlock(&mle->spinlock);
+ 		wake_up(&mle->wq);
+ 
+-		/* Do not need events any longer, so detach from heartbeat */
+-		__dlm_mle_detach_hb_events(dlm, mle);
++		if (!mle->inuse) {
++			__dlm_unlink_mle(dlm, mle);
++			__dlm_mle_detach_hb_events(dlm, mle);
++		}
+ 		__dlm_put_mle(mle);
+ 	}
  }
- 
- /*
-- * Stop the automatic memory scanning thread.
-+ * Stop the automatic memory scanning thread. This function must be called
-+ * with the scan_mutex held.
-  */
- static void stop_scan_thread(void)
- {
-@@ -2604,9 +2605,9 @@ static void __kmemleak_do_cleanup(void)
-  */
- static void kmemleak_do_cleanup(struct work_struct *work)
- {
-+	mutex_lock(&scan_mutex);
- 	stop_scan_thread();
- 
--	mutex_lock(&scan_mutex);
- 	/*
- 	 * Once it is made sure that kmemleak_scan has stopped, it is safe to no
- 	 * longer track object freeing. Ordering of the scan thread stopping and
 _
 
-Patches currently in -mm which might be from catalin.marinas@arm.com are
+Patches currently in -mm which might be from sashal@kernel.org are
 
-mm-kmemleak-ignore-the-kasan-tags-when-splitting-an-object.patch
-mm-kmemleak-do-not-block-the-scan-thread-on-scan_mutex.patch
-mm-kmemleak-stop-the-scan-thread-with-scan_mutex-held.patch
-mm-kmemleak-track-partial-frees-until-the-scanning-has-stopped.patch
+rapidio-tsi721_dma-call-terminate_all-callbacks-without-the-channel-lock.patch
+rapidio-tsi721_dma-reject-oversized-sg-entries-in-prep.patch
+ocfs2-dlm-fix-lock-order-inversion-in-dlm_reset_mleres_owner.patch
+ocfs2-dont-unlock-the-rw-lock-twice-when-remapping-within-one-file.patch
+ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks.patch
+ocfs2-dlm-do-not-leave-a-block-mle-hashed-without-its-reference.patch
+ocfs2-dlm-do-not-lose-a-node-death-to-a-quick-rejoin.patch
 
