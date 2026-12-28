@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798422137;
-	b=igQRQDSqg0YvDtxs0mqFwjDn6f1NWP4z8Prg6hSTOqcjw8ADidLlYWw+PMHs3SzbOxfq
-	 2frTmT1YMFpb7AH95WOmvDQeqaNs/4SUr4c2GjY83dYtpol9sUcNcz5UBi+y+HU4xnMOS
-	 Yt9Yx7KOWVz+qpZK625GVYBjenkOJ5dMKlW6kkrOnPBBQu22Jc4F9MtammciKDU6V0/LV
-	 LKSeHjCqqzoLNv4RUlSUtXrZcp2OxraUrY2y2meuWk8XqEbFNPwai+7DnvujqdyEdXoTv
-	 YtuxAfvlQaVkwxzdtmdUlEx/09pYSqUfFiuKr9RvUGmASuaPLV+qwvOthAA4A2I6zmw==
+	t=1798422825;
+	b=cJS+lU5PR3qCHAMrZwYIil5Pb/tW4Xoxzh+jbYBB1o4WEqbxNTNIfaUGJxBo3hyp8J0e
+	 efhYUVu1AB9gK3+YhbUUpkhrC76jS8wPeg78XfLVjifZBjza94Su/MO91sTvWYQbFjNa6
+	 EEFkoD6CgMjFxOuzhEuhNejUpqVFb59IcBzA0vCCO7d09dBe42apnfAvUS4H8l2CkDE+d
+	 MyxgTGK+/7nx9mfJun+jN/2Nnni1IlXEnYn+uu0XE4lFmDWvR8nNBF25KY3U/Y85oXYqA
+	 28eBbMixArkV0urfGY+hZ9LWr7+aBx0P/Mbzr0FQcXSFqy7Kj6sILmPKRzn/xU6sn4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798422137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422825;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/FehbFE5NdHnFUbQA/s/osmWRUvburRno2I/WmNnLps=;
-	b=aWbClNliWB/xQHMJbVKraUtVBntWzBARbd1p2A0V4C+ps4DKTCbGTlP/95U9gmkrVagp
-	 bOMz/vEwLdSgjn8AsivhGcRScDpllxkm+7R0VpIGmPTkl/lhXvG18AAwfX6P+bMpf8z9a
-	 Ktij1aHx0ZazEgiWHHRek89tCd4eo2Mb2Guxkf5aQoQ4rF1ErmBYgOQ58CGbaN2fO5+Bt
-	 YRRvtFAq1NL+tw7T8m4xX3DzWsUaSN6oO1mdsFB1Hoer1BLm65JmV/JRzZAXR5C2IV9Cw
-	 fiStRfjnFXBJT+GuczZ4WCMHc4Qns9+EgVhzJSHKx3QQeZ/rzj/rUESo4uehFqjxU3A==
+	bh=VssKiVL4cBV1N+Z1twdxqbGLHRI3xVjWMejpo7GXvzE=;
+	b=jrsxhZheORjBFkfWqadjot29qUX7DFWeQuzKxNOTrqf7Qg4iP5caq+5mH2QVpOPoAUux
+	 4R18TH92CQO0gtfXJ8tT2ZNqQ4tmudsQZopzhKvXH5ZSMhtLJoUqY8pzY4TAEpPkpwL4v
+	 jiLy5UUhyKSN8HCPSK+TqwAlwcX1JkQTVu6j/FHNNbzm+RQbL6362bPv0JmLGIMEyD0DI
+	 GPayiZrkv4VMrxfKsDJ1t1Ls4b9zHoNtKsYmfbAHWqCJyfP5siYS9ssgv7zdWK7Drqodd
+	 P0H86OXD7buPoyi/KfFP5+GQS84VjrT2mKW1OfntuCoRRCeSZIIEKgWzj670b2uZq7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nBEqznwa;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HeMFvauP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442A0606A31F
-	for <mm-commits@vger.kernel.org>; Mon, 28 Dec 2026 01:42:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650FC606A31F;
+	Mon, 28 Dec 2026 01:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nBEqznwa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAE9F1F000D9;
-	Mon, 28 Dec 2026 01:42:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HeMFvauP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674661F000DA;
+	Mon, 28 Dec 2026 01:53:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798422136;
-	bh=/FehbFE5NdHnFUbQA/s/osmWRUvburRno2I/WmNnLps=;
+	d=linux-foundation.org; s=korg; t=1798422824;
+	bh=VssKiVL4cBV1N+Z1twdxqbGLHRI3xVjWMejpo7GXvzE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=nBEqznwaeJTbhhfo9vWQD/MO9oYY+ZsyVCNMB1fD7wq0VCm0TCy2NY2lRCfl1wJf4
-	 3utplFvs/6anq2KcCCFGX1wW6FTRWztN5s6leBV+cZQ0VPbHoAP7JVv2CzMH7xWkbF
-	 EBJeK0Qacf1U6ZPbql8tu8+MuKFYCzIYinZJcBEA=
-Date: Sun, 27 Dec 2026 17:42:16 -0800
-To: mm-commits@vger.kernel.org,johannes@sipsolutions.net,joe@perches.com,
-	pmenzel@molgen.mpg.de,akpm@linux-foundation.org
+	b=HeMFvauPDMFDhwDM82SUipgoRKuEtEYMMf84kLc6GeM8x95d+EZ0QyPqeN7mFafUH
+	 7mj0wb/KVwe7UIYVWkKymGE3+IfdpYfBr9ZLjNbPOLCytlxK54yXxDs61itJyDpfVg
+	 +1Px/u48w+JjARD9puCy2nVgVTNrVl0MLisJhQlI=
+Date: Sun, 27 Dec 2026 17:53:43 -0800
+To: mm-commits@vger.kernel.org,vbabka@kernel.org,stable@vger.kernel.org,
+	rppt@kernel.org,mhocko@suse.com,liam@infradead.org,david@kernel.org,
+	nicolebarnes6102@outlook.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261225225238.344769-2-pmenzel@molgen.mpg.de>
-References: <20261225225238.344769-2-pmenzel@molgen.mpg.de>
-Subject: + get_maintainerignore-add-wey-yi-guy.patch added to mm-nonmm-unstable branch
-Message-Id: <20261228014216.CAE9F1F000D9@smtp.kernel.org>
+In-Reply-To: <DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
+References: <DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com>
+Subject: + mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch added to mm-hotfixes-unstable branch
+Message-Id: <20261228015344.674661F000DA@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,14 +56,14 @@ Precedence: list
 
 
 The patch titled
-     Subject: .get_maintainer.ignore: add Wey-Yi Guy
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     get_maintainerignore-add-wey-yi-guy.patch
+     Subject: mm/cma_debug: use debugfs_create_u32() for order_per_bit
+has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
+     mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/get_maintainerignore-add-wey-yi-guy.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch
 
-This patch will later appear in the mm-nonmm-unstable branch at
+This patch will later appear in the mm-hotfixes-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 Before you just go and hit "reply", please:
@@ -78,37 +79,52 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: .get_maintainer.ignore: add Wey-Yi Guy
-Date: Fri, 25 Dec 2026 23:52:38 +0100
+From: luna chan <nicolebarnes6102@outlook.com>
+Subject: mm/cma_debug: use debugfs_create_u32() for order_per_bit
+Date: Wed, 16 Dec 2026 11:26:37 +0000
 
-Wey-Yi was removed as iwlwifi maintainer in commit 6161b02b934b ("iwlwifi:
-list Emmanuel in maintainers file") in 2013, having moved on, and the
-Intel address no longer works.  But Wey-Yi signed off almost 1500 wireless
-commits, so get_maintainer.pl still suggests the address, for example, for
-patches with a Fixes: tag referencing one of them.
+cma_debugfs_add_one() registers the order_per_bit debugfs file with
+cma_debugfs_fops and passes &cma->order_per_bit as private data. 
+cma_debugfs_get() casts that pointer to unsigned long * and reads an
+unsigned long, while struct cma defines order_per_bit as unsigned int.
 
-No replacement address is known, so an entry in .mailmap is not possible.
+On 64-bit architectures, reading order_per_bit performs an 8-byte load
+from a 4-byte field and reads 4 bytes past order_per_bit into the adjacent
+spinlock_t lock.  Userspace sees corrupted non-zero values that change
+after lock acquisitions on that CMA area.
 
-Link: https://patch.msgid.link/20261225225238.344769-2-pmenzel@molgen.mpg.de
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Use debugfs_create_u32() for order_per_bit so debugfs performs a 32-bit
+read and keeps the same decimal output format.
+
+Link: https://patch.msgid.link/DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com
+Fixes: 28b24c1fc8c2 ("mm: cma: debugfs interface")
+Signed-off-by: luna chan <nicolebarnes6102@outlook.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>
-Cc: Joe Perches <joe@perches.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: <stable@vger.kernel.org>
 
- .get_maintainer.ignore |    1 +
- 1 file changed, 1 insertion(+)
+ mm/cma_debug.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/.get_maintainer.ignore~get_maintainerignore-add-wey-yi-guy
-+++ a/.get_maintainer.ignore
-@@ -11,3 +11,4 @@ Krzysztof Kozlowski <krzysztof.kozlowski
- Marc Gonzalez <marc.w.gonzalez@free.fr>
- Nathan Chancellor <nathan@kernel.org>
- Ralf Baechle <ralf@linux-mips.org>
-+Wey-Yi Guy <wey-yi.w.guy@intel.com>
+--- a/mm/cma_debug.c~mm-cma_debug-use-debugfs_create_u32-for-order_per_bit
++++ a/mm/cma_debug.c
+@@ -170,8 +170,7 @@ static void cma_debugfs_add_one(struct c
+ 	debugfs_create_file("alloc", 0200, tmp, cma, &cma_alloc_fops);
+ 	debugfs_create_file("free", 0200, tmp, cma, &cma_free_fops);
+ 	debugfs_create_file("count", 0444, tmp, &cma->count, &cma_debugfs_fops);
+-	debugfs_create_file("order_per_bit", 0444, tmp,
+-			    &cma->order_per_bit, &cma_debugfs_fops);
++	debugfs_create_u32("order_per_bit", 0444, tmp, &cma->order_per_bit);
+ 	debugfs_create_file("used", 0444, tmp, cma, &cma_used_fops);
+ 	debugfs_create_file("maxchunk", 0444, tmp, cma, &cma_maxchunk_fops);
+ 
 _
 
-Patches currently in -mm which might be from pmenzel@molgen.mpg.de are
+Patches currently in -mm which might be from nicolebarnes6102@outlook.com are
 
-get_maintainerignore-add-wey-yi-guy.patch
+mm-cma_debug-use-debugfs_create_u32-for-order_per_bit.patch
 
