@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443629;
-	b=idSQWcESwBYyvDezfb+rLVLT2IQdAqYQeS8b7YGewIVZ4miBdK8vZx7/vck7RVb0rvEj
-	 Vbd4/1EcDdY0GET+SV5nXV/rMjazrXv3OrIXLcqodNhjjxAASsbyS7VI1N8EoOPt32osb
-	 PzBzXq9JhB0F955nGssVLNkI4vdZtLA9CGuQ3Ag1sXkGF7NIJQMNAuH9wUoDDy+KdH6a/
-	 QrZF9uOT7vkwy13IafvYEHpxiFOQJU0HrQ1Op5ztsEk2xdNALuCeVXCQbDtZmdIYHOsoV
-	 pn9ZWp2Xa9TE/WtxgOAAxBaNxaRuZj84kzj2KFsxTK4sLbYyWtGNDg8QPyhawfWE8tg==
+	t=1798446006;
+	b=YjUdVOdUAxvCZOjuQvJLFPBsSVYnSuQ6tumeXfSkX1KZVgK+q9kstXysWtBWVsI1lCcR
+	 ZBnjTKPlxJt2VC/chiBa7ZY9/01HCA89A9drC1bOPqDYXsRCUQzlNjzNricWTQpmoSR1x
+	 POr5flQ3mnxH2ZoB0nsx9cN37rdRbyA0YksDPVoMfv3rsO5B29eLFFf1YflFHw6x7I3BO
+	 tV79DQujv6ASptIz5hj8+LMx1xdvKzo/IBK1Pq15l9BnxpQ+g7RSOXTASZydkVUD9ckYU
+	 /BIC8TolBekfRGSMURl0IEPXWOdo1LaH7u130nvy9Mpue75FcAuQ36SkEXxbpuxbnJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446006;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Ts/O1+KK1eN1mBU0Z3ms9YQu/nTQwGuoxNidnlvF+9k=;
-	b=w9PfgDoDHQD4s6UdSx+QT0OaKesB8syVLygUw9g4SHcm4pZwapPIs/qVLPo5YSzkXw21
-	 huYc6pe9ej3NaWA/2/II8kz+rQlvaZt1/I8u/SclBFKkrHB8fQE88HviTRyZwscmY2t+j
-	 707Cn+7TrzzR7253EA6gwOWZNckoQ/AZMtBawB1zu95XLp2m/vUU4ePgrKT1bMdm9L2wk
-	 dZvtQkMMb8zhWHJk6v4VT1cbBldP9jSWklNgh8fh8duMbgjabBsVEU/l+Ogr9MFt71UKz
-	 vaNEkIwGrBj4DNDVvDRE1aSMjVjVYHnYQi5FxP1zeR/B6o7v7Vy3C/l2bPb+KaJm9+g==
+	bh=lVwfe7Idyk93TkiZXmSpNKGiYn4AhW7d9QiQ4oeX0iI=;
+	b=2eKbORwLA5jcwMlHYoaj8vY0ymIcx7QQCaahLpHKmf5pzLApYLC7xzVay9f15UvlTUle
+	 Bc9y2xbBBE/DOkwtrTFNCc04FxDIge+767U6Gk0OFBffAsUiKptrKMhjWQIw/uHoGxTUx
+	 EoWEnxstI14DXKitCpNEODVZpqoq48yI7HKo+3COVKLIK94K29XGIo35kfFk8lFXbr9t4
+	 fYZFJaxe8CH1az54ak3++qUQVxFEJF50i+GnJ9VQiwAgH3XNYx0ydrJth2W93heWTwa7Y
+	 ZEq+4qMRn0CMUehGP/cGAU7tjOH9og0qTWomdw9RgBx/SvLK+uQY7zMj6gT+js7h1OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=p+m92jgO;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y9kEOxXy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2750D606A31F
-	for <mm-commits@vger.kernel.org>; Mon, 28 Dec 2026 07:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D2D606A31F;
+	Mon, 28 Dec 2026 08:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=p+m92jgO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93E791F000D9;
-	Mon, 28 Dec 2026 07:40:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y9kEOxXy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F431F000DA;
+	Mon, 28 Dec 2026 08:20:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798443628;
-	bh=Ts/O1+KK1eN1mBU0Z3ms9YQu/nTQwGuoxNidnlvF+9k=;
+	d=linux-foundation.org; s=korg; t=1798446005;
+	bh=lVwfe7Idyk93TkiZXmSpNKGiYn4AhW7d9QiQ4oeX0iI=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=p+m92jgOBOJbYokSRPo+3JoDWAVFg+CFOw0rOxHY4BwC0MQxEjkB5jOpiZOVna+0U
-	 UBJaACc3AIVe4Xq/wvExKEQ8W/t0KHNDZSy4cHzhg5kqL4HpMcfY7Oo+cpD/L1nEji
-	 JU9FcTtYj47wVPkNvA2R3z4N1ojkKcmH7OCMAB7U=
-Date: Sun, 27 Dec 2026 23:40:28 -0800
-To: mm-commits@vger.kernel.org,thehajime@gmail.com,surenb@google.com,
-	sj@kernel.org,shuah@kernel.org,peterz@infradead.org,hao.ge@linux.dev,
-	brauner@kernel.org,aniketgattani@google.com,abhishekbapat@google.com,
-	zenghui.yu@linux.dev,akpm@linux-foundation.org
+	b=Y9kEOxXyUisRpv++zA3XiIMWQUqZLxiYk7fWkUlOvUp41Lpon/PRCXr1SYHbclkqF
+	 xzc/uH+YvwcXJ/kLsLgNbQsUvBCoM6UKyHiZ5wxeIZEWxdanV0MIbh/bGTswDrTVn3
+	 LyWdKFJQz2iAcYvSp/wDBxZb887MbwROCG7A9CJE=
+Date: Mon, 28 Dec 2026 00:20:05 -0800
+To: mm-commits@vger.kernel.org,tytso@mit.edu,stable@vger.kernel.org,
+	mark@fasheh.com,jlbec@evilplan.org,jack@suse.cz,huk23@m.fudan.edu.cn,
+	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261108072735.36842-1-zenghui.yu@linux.dev>
-References: <20261108072735.36842-1-zenghui.yu@linux.dev>
-Subject: + selftests-add-missing-generated-files-to-gitignore.patch added to mm-nonmm-unstable branch
-Message-Id: <20261228074028.93E791F000D9@smtp.kernel.org>
+In-Reply-To: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
+References: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
+Subject: [to-be-updated] jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno.patch removed from -mm tree
+Message-Id: <20261228082005.D5F431F000DA@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,103 +55,78 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The patch titled
-     Subject: selftests: add missing generated files to .gitignore
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     selftests-add-missing-generated-files-to-gitignore.patch
+The quilt patch titled
+     Subject: jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
+has been removed from the -mm tree.  Its filename was
+     jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-add-missing-generated-files-to-gitignore.patch
-
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+This patch was dropped because an updated version will be issued
 
 ------------------------------------------------------
-From: Zenghui Yu <zenghui.yu@linux.dev>
-Subject: selftests: add missing generated files to .gitignore
-Date: Sun, 08 Nov 2026 15:27:35 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
+Date: Sat, 19 Dec 2026 10:42:56 +0800
 
-Add .gitignore entries for test binaries that are generated during a build
-but leave git status dirty, and add the missing .gitignore files for the
-alloc_tag and nommu directories.
+journal_fail_superblock() clears journal->j_sb_buffer when the journal
+superblock cannot be validated or reset, so that jbd2_journal_destroy()
+will not write back a bogus superblock.  jbd2_journal_destroy() guards
+j_sb_buffer before writing the superblock, but it first calls
+jbd2_journal_abort() when jbd2_check_fs_dev_write_error() reports a
+writeback error, and jbd2_journal_abort() ->
+jbd2_journal_update_sb_errno() dereferences j_sb_buffer unconditionally:
 
-Link: https://patch.msgid.link/20261108072735.36842-1-zenghui.yu@linux.dev
-Signed-off-by: Zenghui Yu <zenghui.yu@linux.dev>
+  BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
+  Write of size 8 at addr 0000000000000000
+  jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
+  jbd2_journal_abort (fs/jbd2/journal.c:2628)
+  jbd2_journal_destroy (fs/jbd2/journal.c:2179)
+  ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
+  ocfs2_mount_volume (fs/ocfs2/super.c:1817)
+
+This is reachable when mounting a corrupted ocfs2 image:
+ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load() ->
+journal_reset() fails with "Journal too short" and NULLs j_sb_buffer; the
+mount error path destroys the journal and, if a fs-dev writeback error is
+recorded, aborts it and dereferences the NULL j_sb_buffer.
+
+Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is NULL;
+there is no superblock buffer to update in that case.  This also covers
+the ext4 caller.
+
+Link: https://patch.msgid.link/20261219024256.504843-1-joseph.qi@linux.alibaba.com
+Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Shuah Khan <shuah@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Hao Ge <hao.ge@linux.dev>
-Cc: Abhishek Bapat <abhishekbapat@google.com>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Aniket Gattani <aniketgattani@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Hajime Tazaki <thehajime@gmail.com>
+Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
+Closes: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
+Reviewed-by: Jan Kara <jack@suse.cz>
+Cc: Theodore Ts'o <tytso@mit.edu>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: <stable@vger.kernel.org>
 
- tools/testing/selftests/alloc_tag/.gitignore  |    2 ++
- tools/testing/selftests/coredump/.gitignore   |    2 ++
- tools/testing/selftests/exec/.gitignore       |    4 ++++
- tools/testing/selftests/membarrier/.gitignore |    1 +
- tools/testing/selftests/nommu/.gitignore      |    3 +++
- 5 files changed, 12 insertions(+)
+ fs/jbd2/journal.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/tools/testing/selftests/alloc_tag/.gitignore a/tools/testing/selftests/alloc_tag/.gitignore
-new file mode 100644
---- /dev/null
-+++ a/tools/testing/selftests/alloc_tag/.gitignore
-@@ -0,0 +1,2 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+allocinfo_ioctl_test
---- a/tools/testing/selftests/coredump/.gitignore~selftests-add-missing-generated-files-to-gitignore
-+++ a/tools/testing/selftests/coredump/.gitignore
-@@ -4,3 +4,5 @@ coredump_socket_test
- coredump_socket_protocol_test
- coredump_signal_test
- coredump_worker_test
-+coredump_notify_signal_helper
-+coredump_notify_signal_test
---- a/tools/testing/selftests/exec/.gitignore~selftests-add-missing-generated-files-to-gitignore
-+++ a/tools/testing/selftests/exec/.gitignore
-@@ -30,5 +30,9 @@ binfmt_transparent_interp
- binfmt_misc_loader
- binfmt_loader_payload
- binfmt_loader_payload_static
-+binfmt_bind_interp
-+binfmt_misc_delim
-+binfmt_misc_disabled
-+binfmt_misc_selfpin
- *.bpf.o
- vmlinux.h
---- a/tools/testing/selftests/membarrier/.gitignore~selftests-add-missing-generated-files-to-gitignore
-+++ a/tools/testing/selftests/membarrier/.gitignore
-@@ -1,3 +1,4 @@
- # SPDX-License-Identifier: GPL-2.0-only
- membarrier_test_multi_thread
- membarrier_test_single_thread
-+membarrier_rseq_stress
-diff --git a/tools/testing/selftests/nommu/.gitignore a/tools/testing/selftests/nommu/.gitignore
-new file mode 100644
---- /dev/null
-+++ a/tools/testing/selftests/nommu/.gitignore
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+nommu_mmap_test
-+nommu_mremap_test
+--- a/fs/jbd2/journal.c~jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno
++++ a/fs/jbd2/journal.c
+@@ -2057,6 +2057,10 @@ void jbd2_journal_update_sb_errno(journa
+ 	if (!journal->j_sb_buffer)
+ 		return;
+ 
++	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
++	if (!journal->j_sb_buffer)
++		return;
++
+ 	lock_buffer(journal->j_sb_buffer);
+ 	errcode = journal->j_errno;
+ 	if (errcode == -ESHUTDOWN)
 _
 
-Patches currently in -mm which might be from zenghui.yu@linux.dev are
+Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
 
-selftests-add-missing-generated-files-to-gitignore.patch
+ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch
+jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure.patch
+ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
 
