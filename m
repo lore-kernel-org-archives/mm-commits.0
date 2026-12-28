@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438824;
-	b=RLp3LxUullh+aRGMds6BW+TEe7evzrP04o0Bqe4f5xuQoATOFXdX86XGOTApOtxBYQXz
-	 afebSYFOxyfzyM7vGV8/XdhUL06M5IhmJAJhrvpV90fuRLU/XNomT4RU3Yvllqy2b3u/7
-	 fZ8hAcC5WcrLarLRt+vpcf66iCv6mnrCfAKbShzai1cPmUmRSmR+nJadoUAs8b5MnERVp
-	 gWOzOJ/Y+Y+xO/46C66C5O+LHye6mzXxkaiWIMive8N3drSpWDxHUYQt/9vOLRacnMSqQ
-	 8kixynDGVDx9V8bjZwtlnh8BlVZxrivHBJm5cTG07aEEFxrLx7xFvvDD9aXiCRzUkwg==
+	t=1798438829;
+	b=W+Gnlo6JcigMOUw3mRjfMa1ODC5tDwAlhuu08S9RawIdpCOz4M3uKhPwYMH7FtvRIFp/
+	 CauB9a7+J1yGp5xa5zUFi8EmSF53v29sEB7rBI2tzIVUXqeXujXDN5L7FF64uCROBUmIq
+	 k6KN5KC0e65Y6tMES/cNP4tElUkJj1d/4U0AQez6kZlKzIN9N9nfMXUMZ22tdM2OlOwdf
+	 OFZOx8OcitWxjVr97iWAEpczZ6rSgEIrB1RvtsLjVFotus9g/XwxYlymza6GR4Hbt6nlb
+	 vd75LPFvOQYgtBzmJSfTqSVY0o8axhmXJ3oFMuNFlmeR6BbtbBh3tx9/lidKYEUXw5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798438829;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Q79ZHHu6Cq+22p21AnE8eH2qMEsQAlI8uzArwkKPir0=;
-	b=M6wDVK5n7lzssm/UWrJESjVZZ3fYyW1FnpUMo7gX1fnO2WOnlNyX4ucb+TXe9BIVcl2E
-	 KnUa9HJS9aelt2NaaW7ISwZqbVAh6uVXudmT5/12cVXJSPAF82/lUVFCrcLgkVGz/aF4t
-	 QhlQJPOzkVVyaATfeAUMYIYa94zptqzHXj2fioV+nHuGKdaZmBfyaTqLXzTpJ2g/J/3gI
-	 W7cbpX36+NlX/Hdtcyvm4H3KurCHSPK7VYLG4R65VmAEiZLUrUoU8JJePJNI0bHatoP0r
-	 Ip/je+hS2uRPsXfAxD4gvDuMNSKFLKL4vhQe11jnU8chDsEwezQHQXIvrhpEU+LBqmw==
+	bh=ipG2F3hhuhF9b11LTSO+VCvbKqcBSfikcPjvADXCoGY=;
+	b=FFU0sFTrrRwjJTnv6VgXsraPZuoCrjrpGw55gO/VorZ6BdHXoledLm6x3J8V7N4CcZt0
+	 G2b+s/Z9Yln4K7nKYsiZo3/v4OXOEHFrC1c3WuicJOOhjaDyBfbJMXINCukgRVq9R0VO0
+	 09krwDZe9A+LRcQ87dFV6DAqGWEypG7k3CHcZpcaK7m8r8JKRMzceGiyylpVNXrzyZce7
+	 dXtgqu3pGpCA8D9VbhduxsgBf38367LjhTE99sjA83nIlGxj3J7IuxFKNTwhXgAiUIpXv
+	 sFOf1Y1NT+zGbwDAyj/acAj/q5m0wtc2AWRbvJA44WYp2B4MfUvlVr57EJc2k5INcYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0EPgHwSM;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DbebdtB7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BD8606A31F
-	for <mm-commits@vger.kernel.org>; Mon, 28 Dec 2026 06:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66874606A31F
+	for <mm-commits@vger.kernel.org>; Mon, 28 Dec 2026 06:20:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=0EPgHwSM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 213C11F000DA;
-	Mon, 28 Dec 2026 06:20:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DbebdtB7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9451F000D9;
+	Mon, 28 Dec 2026 06:20:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798438824;
-	bh=Q79ZHHu6Cq+22p21AnE8eH2qMEsQAlI8uzArwkKPir0=;
+	d=linux-foundation.org; s=korg; t=1798438828;
+	bh=ipG2F3hhuhF9b11LTSO+VCvbKqcBSfikcPjvADXCoGY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=0EPgHwSMiphBrvIJi69SOTSYiejno3OZIv06sgI/EfUQqW7iCVRPY/X+OeUWqZe4D
-	 uL926F6Mle/zu1vHR1I1TTXaL4+Frt3DBVMmZqflm887z/HTEq4d2sMbERznwv/Kja
-	 U6McYqg9zlf9PxdMQYoxUQct59qLXNZ92P4DSzLY=
-Date: Sun, 27 Dec 2026 22:20:23 -0800
-To: mm-commits@vger.kernel.org,willy@infradead.org,malhyuk97@gmail.com,
-	akpm@linux-foundation.org
+	b=DbebdtB7h7tkAF7t0IhQ/JwvImw1svSzI9U5sYjN2HczsZsty/HwSbgtFBn0BjP/I
+	 UinI79iwGKRxDnjOK+jQi/tzdvEIA/yHxqF16o1zA/ffDlGl2UzU55pAkJUvB/4S47
+	 Gjfq+bay6FGdwT7x1zv+SGXTcSp8CUpnpHo332j4=
+Date: Sun, 27 Dec 2026 22:20:28 -0800
+To: mm-commits@vger.kernel.org,willy@infradead.org,nickolai@csail.mit.edu,
+	malhyuk97@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
 In-Reply-To: <20261212150802.177832-1-malhyuk97@gmail.com>
 References: <20261212150802.177832-1-malhyuk97@gmail.com>
-Subject: + radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed.patch added to mm-new branch
-Message-Id: <20261228062024.213C11F000DA@smtp.kernel.org>
+Subject: + xarray-clear-the-parent-slot-before-freeing-the-node.patch added to mm-new branch
+Message-Id: <20261228062028.CE9451F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: radix tree test suite: check that XArray nodes are unlinked before they are freed
+     Subject: xarray: clear the parent slot before freeing the node
 has been added to the -mm mm-new branch.  Its filename is
-     radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed.patch
+     xarray-clear-the-parent-slot-before-freeing-the-node.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/xarray-clear-the-parent-slot-before-freeing-the-node.patch
 
 This patch will later appear in the mm-new branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -89,134 +89,88 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: radix tree test suite: check that XArray nodes are unlinked before they are freed
-Date: Sun, 13 Dec 2026 17:36:23 -0800
+From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+Subject: xarray: clear the parent slot before freeing the node
+Date: Sun, 13 Dec 2026 00:08:02 +0900
 
-Check that xas_delete_node() removes a node from its parent's slot, or
-from xa_head, before it passes the node to call_rcu().  Otherwise an RCU
-walker which starts after the grace period has begun can still reach the
-node and use it after it has been freed.
+xas_delete_node() passes the node to xa_node_free(), which queues it with
+call_rcu(), before it clears the pointer that still reaches the node:
+xa_head for a root node, or parent->slots[offset] otherwise.  A lockless
+walker that loads that pointer after the grace period has started can
+climb into the node through it and read the node after it is freed, the
+same way xas_find(), xas_find_marked(), xas_next() and xas_prev() step
+into a slot.
 
-The check is in the userspace build only: xarray-shared.c wraps the
-call_rcu() in lib/xarray.c and counts nodes which are still reachable from
-the array under test when they are queued.  Erasing the only entry of a
-two-level array frees a leaf node and then the root node.
+This is the teardown-side counterpart of the bug 9378306c5d3d ("xarray:
+clear the new head's parent before freeing the old head") fixed in
+xas_shrink().  radix_tree_delete_node() unlinks the node before freeing
+it.
 
-This test fails until "xarray: clear the parent slot before freeing the
-node" is applied: both nodes are still linked when they are queued.
+Clear xa_head / the parent slot before freeing the node.
 
-Link: https://lore.kernel.org/20261212150802.177832-1-malhyuk97@gmail.com
+Found by auditing the node teardown paths for the same free-before-unlink
+ordering after 9378306c5d3d.
+
+Link: https://patch.msgid.link/20261212150802.177832-1-malhyuk97@gmail.com
+Fixes: 58d6ea3085f2 ("xarray: Add XArray unconditional store operations")
+Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matthew Wilcox <willy@infradead.org>
-Cc: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>
 ---
-Tested with tools/testing/radix-tree's xarray program: without the fix
-check_free_unlinked() sees two linked frees and fails, with only the
-leaf or only the root half of the fix it sees one, and with the fix it
-sees none and the whole suite passes.
+Tested on x86_64 with lockdep.  The reader was xa_find() from
+/proc/net/dev, the writer was deletion of dummy network devices
+(xa_erase() on net->dev_by_index).
 
- tools/testing/radix-tree/xarray.c    |   17 ++++++++++++++++
- tools/testing/shared/xarray-shared.c |   26 +++++++++++++++++++++++++
- tools/testing/shared/xarray-shared.h |    4 +++
- 3 files changed, 47 insertions(+)
+Without the patch, 5 minutes unmodified: no failure, but 4032 of 4159
+nodes were still linked from their parent when passed to call_rcu().
+With a test delay that holds a reader in the node after the grace period
+has started, and KASAN on, a hit in 20 seconds:
 
---- a/tools/testing/radix-tree/xarray.c~radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed
-+++ a/tools/testing/radix-tree/xarray.c
-@@ -10,8 +10,25 @@
- #undef XA_DEBUG
- #include "../../../lib/test_xarray.c"
+  BUG: KASAN: slab-use-after-free in xas_find+0x605/0x730
+
+freed by the RCU callback of the node erased by unlist_netdevice().
+
+With KASAN off, and the freed node made to be reallocated for another
+xarray (staged by the test; 60 seconds of ordinary stores on another
+CPU never got the node), xa_find() returned an entry of that other
+xarray in 2 of 236 windows, and dev_seq_next() used it as a net_device:
+
+  BUG: kernel NULL pointer dereference, address: 00000000000001a9
+  RIP: dev_seq_next+0x56/0x80
+
+With the patch and the same delays: 3267 windows, no KASAN or lockdep
+report, 0 of 4159 nodes linked when freed, and in the 60 second run with
+reuse no BUG, oops or WARNING.  test_xarray.ko passed 158825714 of
+158825714.  Not run: other architectures, readers other than xa_find().
+
+ lib/xarray.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+--- a/lib/xarray.c~xarray-clear-the-parent-slot-before-freeing-the-node
++++ a/lib/xarray.c
+@@ -503,16 +503,17 @@ static void xas_delete_node(struct xa_st
+ 		parent = xa_parent_locked(xas->xa, node);
+ 		xas->xa_node = parent;
+ 		xas->xa_offset = node->offset;
+-		xa_node_free(node);
  
-+/*
-+ * Erasing the only entry frees a leaf node and then the root node; both
-+ * must be unlinked before they are freed.
-+ */
-+static void check_free_unlinked(void)
-+{
-+	DEFINE_XARRAY(xa);
-+
-+	xa_store(&xa, XA_CHUNK_SIZE, xa_mk_value(0), GFP_KERNEL);
-+	xa_linked_frees = 0;
-+	xa_check_unlinked = &xa;
-+	xa_erase(&xa, XA_CHUNK_SIZE);
-+	xa_check_unlinked = NULL;
-+	XA_BUG_ON(&xa, xa_linked_frees);
-+}
-+
- void xarray_tests(void)
- {
-+	check_free_unlinked();
- 	xarray_checks();
- 	xarray_exit();
- }
---- a/tools/testing/shared/xarray-shared.c~radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed
-+++ a/tools/testing/shared/xarray-shared.c
-@@ -1,5 +1,31 @@
- // SPDX-License-Identifier: GPL-2.0-or-later
+ 		if (!parent) {
+ 			xas->xa->xa_head = NULL;
+ 			xas->xa_node = XAS_BOUNDS;
++			xa_node_free(node);
+ 			return;
+ 		}
  
- #include "xarray-shared.h"
-+#include <linux/radix-tree.h>
-+
-+struct xarray *xa_check_unlinked;
-+unsigned int xa_linked_frees;
-+
-+/*
-+ * An RCU walker which starts after the grace period has begun can still
-+ * find a node which is reachable from xa_head, so count those.
-+ */
-+static void xa_check_call_rcu(struct rcu_head *head,
-+		void (*func)(struct rcu_head *head))
-+{
-+	struct xa_node *node = container_of(head, struct xa_node, rcu_head);
-+	struct xa_node *parent;
-+
-+	while (xa_check_unlinked && (parent = node->parent) &&
-+	       parent->slots[node->offset] == xa_mk_node(node))
-+		node = parent;
-+	if (xa_check_unlinked && !node->parent &&
-+	    xa_check_unlinked->xa_head == xa_mk_node(node))
-+		xa_linked_frees++;
-+	trace_call_rcu(head, func);
-+}
-+
-+#undef call_rcu
-+#define call_rcu(x, y) xa_check_call_rcu(x, y)
- 
- #include "../../../lib/xarray.c"
---- a/tools/testing/shared/xarray-shared.h~radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed
-+++ a/tools/testing/shared/xarray-shared.h
-@@ -5,4 +5,8 @@
- #define XA_DEBUG
- #include "shared.h"
- 
-+struct xarray;
-+extern struct xarray *xa_check_unlinked;
-+extern unsigned int xa_linked_frees;
-+
- #endif /* __XARRAY_SHARED_H__ */
+ 		parent->slots[xas->xa_offset] = NULL;
+ 		parent->count--;
++		xa_node_free(node);
+ 		XA_NODE_BUG_ON(parent, parent->count > XA_CHUNK_SIZE);
+ 		node = parent;
+ 		xas_update(xas, node);
 _
 
-Patches currently in -mm which might be from akpm@linux-foundation.org are
+Patches currently in -mm which might be from malhyuk97@gmail.com are
 
-userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
-userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
-selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
-lib-test_xarray-fix-lockdep-splat-in-check_xa_root_offset.patch
-radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed.patch
-mm-kasan-dont-ignore-allocation-failures-when-adding-the-zero-shadow.patch
-mm-huge_memory-dont-try-order-1-splits-of-anonymous-folios-from-debugfs.patch
-mm-huge_memory-dont-try-unsupported-splits-of-swap-cache-folios-from-debugfs.patch
-mm-ksm-keep-a-full-migrated-ksm-folios-rmap_items-on-its-stable-node.patch
-mm-ksm-keep-a-migrated-ksm-folios-rmap_items-when-the-chain-allocation-fails.patch
-lib-test_hmm-dont-call-memremap_pages-under-mmap_lock.patch
-lib-test_hmm-take-migration_lock-when-evicting-device-pages-on-close.patch
-lib-test_hmm-fix-null-dereference-when-a-thp-migration-runs-out-of-device-pages.patch
-selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests-fix.patch
-selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests-fix-2.patch
-ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-loongarch-avoid-elf32-relocation-overflow-in-debug-builds.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
+xarray-clear-the-parent-slot-before-freeing-the-node.patch
 
