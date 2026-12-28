@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426164;
-	b=cUq/ILCihax4ldreGTAz/HjOjVW6RGn4Ne8fivb26OZ4yNh8toQe6ISx9W8TC1rKqPKC
-	 H58L++1bVuirhqUlEEVkg3YPcZ1ZXLgOePvAyPiFfdRJ/LWAGxZR3tjAfEi+pg0AHgMZ1
-	 6yhd8ZDRfeXn2/vrJDxTSUsjkgEVTmSEaYdkxOtV4E3JqnxfGejlIXfCjT346PKdY6Tj8
-	 SDv0+MhCRIgxGNIrjvlHfcFMkkbaX4qQuky9f+NzOqDY30hQDYqsDl2cEI4acQKx45K6H
-	 WdHyWIzgX8XQecXFeYRgIB/E+fBoaqOdGg7l+xb27qWQGzQjgUMdqE86O2w3SDP1GRg==
+	t=1798426295;
+	b=1CWEYDetLpj7i597F+KjY4vObejNOhETJFKRYbu9hbt8piRzt4JjpKpCMYK/IJmOq+1I
+	 HaZLMSxDm+8cdpKh9ebKbL2hMkZ9TCrySzE65uHMLmLv6U1hP8n5UztNJiGxeMb4eIOaD
+	 B3QuSd/qzJFI/2PuQmRw3+4yo7yVEqSTrtn4aAwSkA7ZkZPJIKFYxiaYgbQJVQEPJl+OJ
+	 dYtaKl+eD+nYetkQSX5NxFxFlKAXRovYDK7H/d+lW5inYi57K9g9AGSV0IQyFmeptHBjR
+	 HE+dLRonu7VjgKZVw129kfc8pPjQfECSzrYvzC96/HV3Za9z4qrHBGNZqD69njbXq1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426295;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=ntMf0hhHC9kTglszUm/SkWuYvoeEPc6EBs4rvT3M4RM=;
-	b=zPiJsi6m4xfJw6HO6TIbuCDTT5MZlP+rsXJ350eFq4FDoAZBSpW+GvfAfInUEh394xXm
-	 fMKuTuEj8wrA8xvdw20OUTYd6yoHELCVGTXQbFBl5tvDR3zMuCQ5Jj6Ep1gh18H3yyaxD
-	 DeYeBPIXWA/Vf456QCM/isKkY/cTNv9ygKkHSnOh1AGq9WVXa6oQlUN29graGr3kIY6tY
-	 KB0xKv4+n9Y7tjHa4Bt2e+oG1KGD8AGEjRW6SneiSYpMdvsbzyXjIRT/0p5eyxS6SpN4N
-	 1oaQ4HdlvM91M5ADbiagO/cUSrW5hOUr51Swb/7/JlbcmscE/npLKSezMxbUbpN7o2w==
+	bh=tf9z+SwHUjvochOU1hsgzkDKN4jSfxpUwM0NukktIoo=;
+	b=aBdxmPQpVjMwnK6RHxXvs9z/a1+1nO29xYOPzyrFB+YwwN4Nr8viByxCEeJaOXFhfS7t
+	 8bkhcm9xoRfTh1QF1sUjwNtBccKubLQDfirCJZwDSJP5AQsnkfT7zVsvEjOZ2heAOgEHq
+	 95qwGufx9Tz6n/+pH6Xj1HYHZXt6O/C1nHEuoj7r49YBvkhOOYT0tTdx7BkkDOAIQJA4g
+	 mNNeZ8FgtT2LUGLhYUKfcS0OCF4UNptdFM9iT95fMW+/2BfcoCTQ30MooiAk87MvtNKCl
+	 fjuQk1ir1BrqdgpaOzB7ZwhPrCrdSXjtHXpvUjl1p00Z85uiFRqKM2QDiGcoATSEoCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="RLy/1U75";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=erBXQXVw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED42F606A31F
-	for <mm-commits@vger.kernel.org>; Mon, 28 Dec 2026 02:49:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B531606A31F;
+	Mon, 28 Dec 2026 02:51:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=RLy/1U75
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 660181F000D9;
-	Mon, 28 Dec 2026 02:49:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=erBXQXVw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B7C31F000DA;
+	Mon, 28 Dec 2026 02:51:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798426163;
-	bh=ntMf0hhHC9kTglszUm/SkWuYvoeEPc6EBs4rvT3M4RM=;
+	d=linux-foundation.org; s=korg; t=1798426295;
+	bh=tf9z+SwHUjvochOU1hsgzkDKN4jSfxpUwM0NukktIoo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=RLy/1U75DmEoKA/7vfPM82Ix3GBeTMOie7nlaWn5jr69r8fbSyia0mTL+iUs6FK/r
-	 ftoYAfU/fvIOp/ihRfRvi913njjLz8LpmA5jQDv6QtqU+1OSUNjVlL+OCQJ8pDN49G
-	 JCXUvdndJ04r3u4er9i7LMkXbkZdxPnYpqDV9voQ=
-Date: Sun, 27 Dec 2026 18:49:22 -0800
-To: mm-commits@vger.kernel.org,w@1wt.eu,vbabka@kernel.org,surenb@google.com,
-	rppt@kernel.org,paul@paul-moore.com,mhocko@suse.com,mason@kernel.org,
-	ljs@kernel.org,liam@infradead.org,kees@kernel.org,david@kernel.org,
-	chris@chrisdown.name,akpm@linux-foundation.org
+	b=erBXQXVwk8kOeSx96AVsz78DPeuqc7gzRbzOHTBsiWB+M/ut6MeHoPNVY9+JVp+da
+	 +npOLWxt5HvOZYcRpEwgG1qS5dOIg4h4iKAONGfTm9QWAKfOF4SLP1L+mYOhR2UP1P
+	 fKGyUN86XIxJfZiNyfl53n0RML0qJ3Cqw+chow3k=
+Date: Sun, 27 Dec 2026 18:51:34 -0800
+To: mm-commits@vger.kernel.org,tytso@mit.edu,stable@vger.kernel.org,
+	mark@fasheh.com,jlbec@evilplan.org,jack@suse.cz,huk23@m.fudan.edu.cn,
+	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
-References: <e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name>
-Subject: + mm-unify-get_cmdline-and-proc-pid-cmdline.patch added to mm-new branch
-Message-Id: <20261228024923.660181F000D9@smtp.kernel.org>
+In-Reply-To: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
+References: <20261219072958.1277992-1-joseph.qi@linux.alibaba.com>
+Subject: + jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure.patch added to mm-nonmm-hotfixes-unstable branch
+Message-Id: <20261228025135.0B7C31F000DA@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,26 +56,15 @@ Precedence: list
 
 
 The patch titled
-     Subject: mm: unify get_cmdline() and /proc/pid/cmdline
-has been added to the -mm mm-new branch.  Its filename is
-     mm-unify-get_cmdline-and-proc-pid-cmdline.patch
+     Subject: jbd2: fix NULL superblock deref and lost error on journal load failure
+has been added to the -mm mm-nonmm-hotfixes-unstable branch.  Its filename is
+     jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-unify-get_cmdline-and-proc-pid-cmdline.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure.patch
 
-This patch will later appear in the mm-new branch at
+This patch will later appear in the mm-nonmm-hotfixes-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
 
 Before you just go and hit "reply", please:
    a) Consider who else should be cc'ed
@@ -91,456 +79,97 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Chris Down <chris@chrisdown.name>
-Subject: mm: unify get_cmdline() and /proc/pid/cmdline
-Date: Sun, 20 Dec 2026 09:26:08 -0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: jbd2: fix NULL superblock deref and lost error on journal load failure
+Date: Sat, 19 Dec 2026 15:29:58 +0800
 
-get_cmdline() and /proc/pid/cmdline each have their own code with its own
-nuances, despite largely doing the same job.
+journal_fail_superblock() clears journal->j_sb_buffer when the journal
+superblock cannot be validated or reset, so that jbd2_journal_destroy()
+will not write back a bogus superblock.  Two problems remain on that path.
 
-Unfortunately this has caused some divergences over the years.  For
-example, /proc dropped FOLL_FORCE in 2016 and started passing FOLL_ANON in
-2018, but get_cmdline() didn't catch up to that until recently.  The two
-have also come to disagree about tasks that overwrite their arguments, as
-setproctitle() does.
+First, jbd2_journal_destroy() calls jbd2_journal_abort() when
+jbd2_check_fs_dev_write_error() reports a writeback error, before it
+checks j_sb_buffer.  jbd2_journal_abort() ->
+jbd2_journal_update_sb_errno() dereferences j_sb_buffer unconditionally,
+so a NULL j_sb_buffer crashes:
 
-In terms of archaeology, commit 21a6457a79a0 ("proc: Update get
-proc_pid_cmdline() to use mm.h helpers") made /proc call get_cmdline(),
-but get_cmdline() can only fill one buffer from the start of the
-arguments, so commit c2c0bb44620d ("proc: fix PAGE_SIZE limit of
-/proc/$PID/cmdline") gave /proc a reader of its own.
+  BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
+  Write of size 8 at addr 0000000000000000
+  jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
+  jbd2_journal_abort (fs/jbd2/journal.c:2628)
+  jbd2_journal_destroy (fs/jbd2/journal.c:2179)
+  ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
+  ocfs2_mount_volume (fs/ocfs2/super.c:1817)
 
-Let's move /proc's get_mm_cmdline() to mm/util.c and have it copy to an
-iov_iter instead of a user buffer.  /proc/pid/cmdline itself doesn't
-change.
+This is reachable when mounting a corrupted ocfs2 image:
+ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load() ->
+journal_reset() fails with "Journal too short" and NULLs j_sb_buffer; the
+mount error path destroys the journal and aborts it on a recorded fs-dev
+writeback error.  Gating that abort on the fs-dev errseq, rather than the
+checkpoint IO error flag, is what lets it fire on mount failure.
 
-Here is a list of get_cmdline() changes made to match it up with /proc:
+Second, that writeback error is passed to jbd2_journal_abort() but not to
+the return value, and the only other place setting err (-EIO) is inside
+the if (journal->j_sb_buffer) block.  With j_sb_buffer NULL,
+jbd2_journal_destroy() returns 0 even though it aborted the journal. 
+ocfs2_journal_shutdown() then treats the destroy as successful and calls
+ocfs2_journal_toggle_dirty(osb, 0, 0), clearing the dirty flag so the next
+mount skips recovery that should have run.
 
-- Before it would treat a task as having used setproctitle() when the
-  last byte it read wasn't NUL if the arguments were shorter than the
-  buffer. Now it looks at the last byte of the arguments as /proc does.
-- Before it would append the environment to a title wherever the
-  environment was. Now it only reads on if the environment starts
-  immediately after the arguments.
-- Before it would leave the NUL out of the length it returned for a
-  title. Now it counts the NUL, as it always has for ordinary arguments.
-  Both of its callers trim trailing NULs.
-- Before it would look the mm up again in access_process_vm(), so an
-  exec in between could perhaps have it read the new mm at the old
-  addresses. Now it uses one mm throughout.
-- Before it would read the arguments once exec had set arg_end. Now it
-  waits for env_end as /proc does.
-- Before it would truncate the argument length to 32 bits, now it does
-  not.
+Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is NULL
+(there is no superblock buffer to update; this also covers the ext4
+caller), and propagate the writeback error to jbd2_journal_destroy()'s
+return value so the caller does not mark the journal clean after a failed
+writeback.
 
-get_cmdline() also reads through a bounce page now as /proc does, and
-returns 0 if it can't allocate one. Both of its callers allocate with
-GFP_KERNEL right before they call it so that seems fine.
-
-Link: https://patch.msgid.link/e9037120674765c4b54c6bea454fb100b88442d7.1797724915.git.chris@chrisdown.name
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Link: https://patch.msgid.link/20261219072958.1277992-1-joseph.qi@linux.alibaba.com
+Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Chris Mason <mason@kernel.org>
-Cc: Willy Tarreau <w@1wt.eu>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
+Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
+Closes: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
+Reviewed-by: Jan Kara <jack@suse.cz>
+Tested-by: Kun Hu <huk23@m.fudan.edu.cn>
+  Link: https://lore.kernel.org/4BA2885F-BB3A-4197-BBC0-BBCD51B4E279@m.fudan.edu.cn
+Cc: Theodore Ts'o <tytso@mit.edu>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: <stable@vger.kernel.org>
 
- fs/proc/base.c     |  133 ---------------------------------
- include/linux/mm.h |    3 
- mm/util.c          |  173 ++++++++++++++++++++++++++++++++++---------
- 3 files changed, 145 insertions(+), 164 deletions(-)
+ fs/jbd2/journal.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/fs/proc/base.c~mm-unify-get_cmdline-and-proc-pid-cmdline
-+++ a/fs/proc/base.c
-@@ -49,6 +49,7 @@
-  */
+--- a/fs/jbd2/journal.c~jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure
++++ a/fs/jbd2/journal.c
+@@ -2053,6 +2053,10 @@ void jbd2_journal_update_sb_errno(journa
+ 	journal_superblock_t *sb = journal->j_superblock;
+ 	int errcode;
  
- #include <linux/uaccess.h>
-+#include <linux/uio.h>
- 
- #include <linux/errno.h>
- #include <linux/time.h>
-@@ -222,145 +223,19 @@ static int proc_root_link(struct dentry
- 	return get_task_root(task, path);
- }
- 
--/*
-- * If the user used setproctitle(), we just get the string from
-- * user space at arg_start, and limit it to a maximum of one page.
-- */
--static ssize_t get_mm_proctitle(struct mm_struct *mm, char __user *buf,
--				size_t count, unsigned long pos,
--				unsigned long arg_start)
--{
--	char *page;
--	int ret, got;
--
--	if (pos >= PAGE_SIZE)
--		return 0;
--
--	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
--	if (!page)
--		return -ENOMEM;
--
--	ret = 0;
--	got = access_remote_vm(mm, arg_start, page, PAGE_SIZE, FOLL_ANON);
--	if (got > 0) {
--		int len = strnlen(page, got);
--
--		/* Include the NUL character if it was found */
--		if (len < got)
--			len++;
--
--		if (len > pos) {
--			len -= pos;
--			if (len > count)
--				len = count;
--			len -= copy_to_user(buf, page+pos, len);
--			if (!len)
--				len = -EFAULT;
--			ret = len;
--		}
--	}
--	kfree(page);
--	return ret;
--}
--
--static ssize_t get_mm_cmdline(struct mm_struct *mm, char __user *buf,
--			      size_t count, loff_t *ppos)
--{
--	unsigned long arg_start, arg_end, env_start, env_end;
--	unsigned long pos, len;
--	char *page, c;
--
--	/* Check if process spawned far enough to have cmdline. */
--	if (!mm->env_end)
--		return 0;
--
--	spin_lock(&mm->arg_lock);
--	arg_start = mm->arg_start;
--	arg_end = mm->arg_end;
--	env_start = mm->env_start;
--	env_end = mm->env_end;
--	spin_unlock(&mm->arg_lock);
--
--	if (arg_start >= arg_end)
--		return 0;
--
--	/*
--	 * We allow setproctitle() to overwrite the argument
--	 * strings, and overflow past the original end. But
--	 * only when it overflows into the environment area.
--	 */
--	if (env_start != arg_end || env_end < env_start)
--		env_start = env_end = arg_end;
--	len = env_end - arg_start;
--
--	/* We're not going to care if "*ppos" has high bits set */
--	pos = *ppos;
--	if (pos >= len)
--		return 0;
--	if (count > len - pos)
--		count = len - pos;
--	if (!count)
--		return 0;
--
--	/*
--	 * Magical special case: if the argv[] end byte is not
--	 * zero, the user has overwritten it with setproctitle(3).
--	 *
--	 * Possible future enhancement: do this only once when
--	 * pos is 0, and set a flag in the 'struct file'.
--	 */
--	if (access_remote_vm(mm, arg_end-1, &c, 1, FOLL_ANON) == 1 && c)
--		return get_mm_proctitle(mm, buf, count, pos, arg_start);
--
--	/*
--	 * For the non-setproctitle() case we limit things strictly
--	 * to the [arg_start, arg_end[ range.
--	 */
--	pos += arg_start;
--	if (pos < arg_start || pos >= arg_end)
--		return 0;
--	if (count > arg_end - pos)
--		count = arg_end - pos;
--
--	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
--	if (!page)
--		return -ENOMEM;
--
--	len = 0;
--	while (count) {
--		int got;
--		size_t size = min_t(size_t, PAGE_SIZE, count);
--
--		got = access_remote_vm(mm, pos, page, size, FOLL_ANON);
--		if (got <= 0)
--			break;
--		got -= copy_to_user(buf, page, got);
--		if (unlikely(!got)) {
--			if (!len)
--				len = -EFAULT;
--			break;
--		}
--		pos += got;
--		buf += got;
--		len += got;
--		count -= got;
--	}
--
--	kfree(page);
--	return len;
--}
--
- static ssize_t get_task_cmdline(struct task_struct *tsk, char __user *buf,
- 				size_t count, loff_t *pos)
- {
- 	struct mm_struct *mm;
-+	struct iov_iter to;
- 	ssize_t ret;
- 
- 	mm = get_task_mm(tsk);
- 	if (!mm)
- 		return 0;
- 
--	ret = get_mm_cmdline(mm, buf, count, pos);
-+	iov_iter_ubuf(&to, ITER_DEST, buf, count);
-+	ret = get_mm_cmdline(mm, &to, *pos);
- 	mmput(mm);
- 	return ret;
- }
---- a/include/linux/mm.h~mm-unify-get_cmdline-and-proc-pid-cmdline
-+++ a/include/linux/mm.h
-@@ -3661,6 +3661,9 @@ bool folio_mark_dirty_lock(struct folio
- bool set_page_dirty(struct page *page);
- int set_page_dirty_lock(struct page *page);
- 
-+struct iov_iter;
-+ssize_t get_mm_cmdline(struct mm_struct *mm, struct iov_iter *to,
-+		       unsigned long pos);
- int get_cmdline(struct task_struct *task, char *buffer, int buflen);
- 
- /*
---- a/mm/util.c~mm-unify-get_cmdline-and-proc-pid-cmdline
-+++ a/mm/util.c
-@@ -28,6 +28,7 @@
- #include <linux/page_idle.h>
- 
- #include <linux/uaccess.h>
-+#include <linux/uio.h>
- 
- #include <kunit/visibility.h>
- 
-@@ -1015,26 +1016,65 @@ error:
- 	return -ENOMEM;
- }
- 
-+static ssize_t get_mm_proctitle(struct mm_struct *mm, struct iov_iter *to,
-+				size_t count, unsigned long pos,
-+				unsigned long arg_start)
-+{
-+	char *page;
-+	int ret, got;
++	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
++	if (!journal->j_sb_buffer)
++		return;
 +
-+	if (pos >= PAGE_SIZE)
-+		return 0;
-+
-+	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
-+	if (!page)
-+		return -ENOMEM;
-+
-+	ret = 0;
-+	got = access_remote_vm(mm, arg_start, page, PAGE_SIZE, FOLL_ANON);
-+	if (got > 0) {
-+		int len = strnlen(page, got);
-+
-+		if (len < got)
-+			len++;
-+
-+		if (len > pos) {
-+			len -= pos;
-+			if (len > count)
-+				len = count;
-+			len = copy_to_iter(page + pos, len, to);
-+			if (!len)
-+				len = -EFAULT;
-+			ret = len;
-+		}
-+	}
-+	kfree(page);
-+	return ret;
-+}
-+
- /**
-- * get_cmdline() - copy the cmdline value to a buffer.
-- * @task:     the task whose cmdline value to copy.
-- * @buffer:   the buffer to copy to.
-- * @buflen:   the length of the buffer. Larger cmdline values are truncated
-- *            to this length.
-+ * get_mm_cmdline() - read the command line of an mm.
-+ * @mm:  the mm whose command line to read.
-+ * @to:  where to copy it to.
-+ * @pos: the offset in the command line to start reading at.
-  *
-- * Return: the size of the cmdline field copied. Note that the copy does
-- * not guarantee an ending NULL byte.
-+ * This is what /proc/pid/cmdline shows. The caller must hold an mm_users
-+ * reference on @mm, as from get_task_mm().
-+ *
-+ * Return: the number of bytes copied, 0 at the end of the command line,
-+ * or a negative error code if nothing was copied.
-  */
--int get_cmdline(struct task_struct *task, char *buffer, int buflen)
-+ssize_t get_mm_cmdline(struct mm_struct *mm, struct iov_iter *to,
-+		       unsigned long pos)
- {
--	int res = 0;
--	unsigned int len;
--	struct mm_struct *mm = get_task_mm(task);
- 	unsigned long arg_start, arg_end, env_start, env_end;
--	if (!mm)
--		goto out;
--	if (!mm->arg_end)
--		goto out_mm;	/* Shh! No looking before we're done */
-+	size_t count = iov_iter_count(to);
-+	unsigned long len;
-+	char *page, c;
-+
-+	/* Check if process spawned far enough to have cmdline. */
-+	if (!mm->env_end)
-+		return 0;
- 
- 	spin_lock(&mm->arg_lock);
- 	arg_start = mm->arg_start;
-@@ -1043,34 +1083,97 @@ int get_cmdline(struct task_struct *task
- 	env_end = mm->env_end;
- 	spin_unlock(&mm->arg_lock);
- 
--	len = arg_end - arg_start;
-+	if (arg_start >= arg_end)
-+		return 0;
- 
--	if (len > buflen)
--		len = buflen;
-+	/*
-+	 * We allow setproctitle() to overwrite the argument
-+	 * strings, and overflow past the original end. But
-+	 * only when it overflows into the environment area.
-+	 */
-+	if (env_start != arg_end || env_end < env_start)
-+		env_start = env_end = arg_end;
-+	len = env_end - arg_start;
- 
--	res = access_process_vm(task, arg_start, buffer, len, FOLL_ANON);
-+	if (pos >= len)
-+		return 0;
-+	if (count > len - pos)
-+		count = len - pos;
-+	if (!count)
-+		return 0;
- 
- 	/*
--	 * If the nul at the end of args has been overwritten, then
--	 * assume application is using setproctitle(3).
-+	 * Magical special case: if the argv[] end byte is not
-+	 * zero, the user has overwritten it with setproctitle(3).
+ 	lock_buffer(journal->j_sb_buffer);
+ 	errcode = journal->j_errno;
+ 	if (errcode == -ESHUTDOWN)
+@@ -2175,8 +2179,10 @@ int jbd2_journal_destroy(journal_t *jour
  	 */
--	if (res > 0 && buffer[res-1] != '\0' && len < buflen) {
--		len = strnlen(buffer, res);
--		if (len < res) {
--			res = len;
--		} else {
--			len = env_end - env_start;
--			if (len > buflen - res)
--				len = buflen - res;
--			res += access_process_vm(task, env_start,
--						 buffer + res, len, FOLL_ANON);
--			res = strnlen(buffer, res);
-+	if (access_remote_vm(mm, arg_end-1, &c, 1, FOLL_ANON) == 1 && c)
-+		return get_mm_proctitle(mm, to, count, pos, arg_start);
-+
-+	/*
-+	 * For the non-setproctitle() case we limit things strictly
-+	 * to the [arg_start, arg_end[ range.
-+	 */
-+	pos += arg_start;
-+	if (pos < arg_start || pos >= arg_end)
-+		return 0;
-+	if (count > arg_end - pos)
-+		count = arg_end - pos;
-+
-+	page = kmalloc(PAGE_SIZE, GFP_KERNEL);
-+	if (!page)
-+		return -ENOMEM;
-+
-+	len = 0;
-+	while (count) {
-+		int got;
-+		size_t size = min_t(size_t, PAGE_SIZE, count);
-+
-+		got = access_remote_vm(mm, pos, page, size, FOLL_ANON);
-+		if (got <= 0)
-+			break;
-+		got = copy_to_iter(page, got, to);
-+		if (unlikely(!got)) {
-+			if (!len)
-+				len = -EFAULT;
-+			break;
- 		}
-+		pos += got;
-+		len += got;
-+		count -= got;
+ 	if (!is_journal_aborted(journal)) {
+ 		int ret = jbd2_check_fs_dev_write_error(journal);
+-		if (ret)
++		if (ret) {
+ 			jbd2_journal_abort(journal, ret);
++			err = ret;
++		}
  	}
--out_mm:
-+
-+	kfree(page);
-+	return len;
-+}
-+
-+/**
-+ * get_cmdline() - copy the cmdline value to a buffer.
-+ * @task:     the task whose cmdline value to copy.
-+ * @buffer:   the buffer to copy to.
-+ * @buflen:   the length of the buffer. Larger cmdline values are truncated
-+ *            to this length.
-+ *
-+ * This copies the start of what /proc/pid/cmdline shows for @task.
-+ *
-+ * Return: the size of the cmdline field copied. Note that the copy does
-+ * not guarantee an ending NULL byte.
-+ */
-+int get_cmdline(struct task_struct *task, char *buffer, int buflen)
-+{
-+	struct kvec kvec = { .iov_base = buffer, .iov_len = buflen };
-+	struct mm_struct *mm;
-+	struct iov_iter to;
-+	ssize_t res;
-+
-+	mm = get_task_mm(task);
-+	if (!mm)
-+		return 0;
-+
-+	iov_iter_kvec(&to, ITER_DEST, &kvec, 1, buflen);
-+	res = get_mm_cmdline(mm, &to, 0);
- 	mmput(mm);
--out:
--	return res;
-+
-+	return res > 0 ? res : 0;
- }
  
- /**
+ 	if (journal->j_sb_buffer) {
 _
 
-Patches currently in -mm which might be from chris@chrisdown.name are
+Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
 
-memcg-mark-the-css_dying-read-in-memcg_is_dying-as-a-data-race.patch
-mm-unify-get_cmdline-and-proc-pid-cmdline.patch
+ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch
+jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure.patch
+ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
 
