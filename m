@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446006;
-	b=YjUdVOdUAxvCZOjuQvJLFPBsSVYnSuQ6tumeXfSkX1KZVgK+q9kstXysWtBWVsI1lCcR
-	 ZBnjTKPlxJt2VC/chiBa7ZY9/01HCA89A9drC1bOPqDYXsRCUQzlNjzNricWTQpmoSR1x
-	 POr5flQ3mnxH2ZoB0nsx9cN37rdRbyA0YksDPVoMfv3rsO5B29eLFFf1YflFHw6x7I3BO
-	 tV79DQujv6ASptIz5hj8+LMx1xdvKzo/IBK1Pq15l9BnxpQ+g7RSOXTASZydkVUD9ckYU
-	 /BIC8TolBekfRGSMURl0IEPXWOdo1LaH7u130nvy9Mpue75FcAuQ36SkEXxbpuxbnJQ==
+	t=1798482580;
+	b=Fm3Pcjy3nZGmbfv8qjEOqEIQUyDL6rVeuJGecmyRwpN24/qpSamva1mkeF/0XXtgNSZS
+	 GkhSTQXeaArrXtRsllAZbfKpFM8kucx3MPP98pOuufhRVZg34BZhKXXgmKQonUFyScVzj
+	 f64071AA63CC/LzDOlapY6HTbUJ5Dm3Fio7rCX1Ma4/t2faconD2Go5bGdBhJWNTFmFrm
+	 Vch5v2HoJjFBmtt6ITz092P04sap/JY4rHz8VMwvEXGNRudVfMfiPHgHTGFvf3tDG2ojz
+	 K+QyP8fVY8VM7tqoLgHWaaTqnHrlNEibgrV89bbMFzTuxWUIUVqR053Iq/SZr1coIXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482580;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=lVwfe7Idyk93TkiZXmSpNKGiYn4AhW7d9QiQ4oeX0iI=;
-	b=2eKbORwLA5jcwMlHYoaj8vY0ymIcx7QQCaahLpHKmf5pzLApYLC7xzVay9f15UvlTUle
-	 Bc9y2xbBBE/DOkwtrTFNCc04FxDIge+767U6Gk0OFBffAsUiKptrKMhjWQIw/uHoGxTUx
-	 EoWEnxstI14DXKitCpNEODVZpqoq48yI7HKo+3COVKLIK94K29XGIo35kfFk8lFXbr9t4
-	 fYZFJaxe8CH1az54ak3++qUQVxFEJF50i+GnJ9VQiwAgH3XNYx0ydrJth2W93heWTwa7Y
-	 ZEq+4qMRn0CMUehGP/cGAU7tjOH9og0qTWomdw9RgBx/SvLK+uQY7zMj6gT+js7h1OA==
+	bh=kwCRAlWYG9t9T8O19uburq7KWG5pM0c41y7FQIRBhTY=;
+	b=jwEZnIm5YyTHdLWke55W1U8CbOVpVQyjivWVTYlqSL8N6f5mL8/kkWuj8/uz4MHGzhm/
+	 B22Z8OpcaiuLC1V3fSwn3fpXPgbYZlTIIdJUu9OXsCPXPTiDkUw5JvcteEaQS/yoD6wKQ
+	 LvDEtyXSpeRh1SizL2NfZ9BHXpafNHI5XSEky3O597elzH+mHHUBslnLZbvaYQzFY+gqO
+	 yuu9KCsO2Bm8K77fPZgNmzYIdUW0M4KX/gE9oim8RRm24BWYbyX4mEPxNenpX01vilqH1
+	 jNLz4hUM7TqsYhGqJjLLPtb8oi9o16uJw6DfV7rKp7NrsWvhym6m7g8BPhQByCZ/4JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y9kEOxXy;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XBdVXJKJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57D2D606A31F;
-	Mon, 28 Dec 2026 08:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E78606A31F;
+	Mon, 28 Dec 2026 18:29:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y9kEOxXy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5F431F000DA;
-	Mon, 28 Dec 2026 08:20:05 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XBdVXJKJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE8221F000DA;
+	Mon, 28 Dec 2026 18:29:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798446005;
-	bh=lVwfe7Idyk93TkiZXmSpNKGiYn4AhW7d9QiQ4oeX0iI=;
+	d=linux-foundation.org; s=korg; t=1798482579;
+	bh=kwCRAlWYG9t9T8O19uburq7KWG5pM0c41y7FQIRBhTY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Y9kEOxXyUisRpv++zA3XiIMWQUqZLxiYk7fWkUlOvUp41Lpon/PRCXr1SYHbclkqF
-	 xzc/uH+YvwcXJ/kLsLgNbQsUvBCoM6UKyHiZ5wxeIZEWxdanV0MIbh/bGTswDrTVn3
-	 LyWdKFJQz2iAcYvSp/wDBxZb887MbwROCG7A9CJE=
-Date: Mon, 28 Dec 2026 00:20:05 -0800
-To: mm-commits@vger.kernel.org,tytso@mit.edu,stable@vger.kernel.org,
-	mark@fasheh.com,jlbec@evilplan.org,jack@suse.cz,huk23@m.fudan.edu.cn,
-	heming.zhao@suse.com,joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
+	b=XBdVXJKJTZTf6BEvmj+TG+iHf0OXsw8ApCp+OSn29E4yXuZp7VmenF52Atv5utSMd
+	 cvdC4Jj/DJ05C7sQGSZS6RyeNaD9RaTViSAOPbuFjHYHqfN/A4L6MVPpC+S+U3Uh7o
+	 ZJMdAnIAMNMV1C4cMMB1wLBtWwh9DkOiHjuq6AjE=
+Date: Mon, 28 Dec 2026 10:29:39 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
+	jlbec@evilplan.org,heming.zhao@suse.com,cucdylandeng@gmail.com,
+	joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
-References: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
-Subject: [to-be-updated] jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno.patch removed from -mm tree
-Message-Id: <20261228082005.D5F431F000DA@smtp.kernel.org>
+In-Reply-To: <20261228111412.3681598-1-joseph.qi@linux.alibaba.com>
+References: <20261228111412.3681598-1-joseph.qi@linux.alibaba.com>
+Subject: + ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks.patch added to mm-nonmm-hotfixes-unstable branch
+Message-Id: <20261228182939.AE8221F000DA@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,78 +55,207 @@ List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
 
 
-The quilt patch titled
-     Subject: jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
-has been removed from the -mm tree.  Its filename was
-     jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno.patch
+The patch titled
+     Subject: ocfs2: fix inline xattr space accounting for fast symlinks
+has been added to the -mm mm-nonmm-hotfixes-unstable branch.  Its filename is
+     ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks.patch
 
-This patch was dropped because an updated version will be issued
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks.patch
+
+This patch will later appear in the mm-nonmm-hotfixes-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
 ------------------------------------------------------
 From: Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: jbd2: guard j_sb_buffer in jbd2_journal_update_sb_errno()
-Date: Sat, 19 Dec 2026 10:42:56 +0800
+Subject: ocfs2: fix inline xattr space accounting for fast symlinks
+Date: Mon, 28 Dec 2026 19:14:12 +0800
 
-journal_fail_superblock() clears journal->j_sb_buffer when the journal
-superblock cannot be validated or reset, so that jbd2_journal_destroy()
-will not write back a bogus superblock.  jbd2_journal_destroy() guards
-j_sb_buffer before writing the superblock, but it first calls
-jbd2_journal_abort() when jbd2_check_fs_dev_write_error() reports a
-writeback error, and jbd2_journal_abort() ->
-jbd2_journal_update_sb_errno() dereferences j_sb_buffer unconditionally:
+A fast symlink stores its target in id2.i_symlink, which is the same
+inline area that inline xattrs use, and it stores the terminating NUL as
+well.  The target therefore occupies i_size + 1 bytes, but
+ocfs2_xattr_has_space_inline() computes the free space as
+ocfs2_fast_symlink_chars() - i_size, one byte too many.
 
-  BUG: KASAN: null-ptr-deref in jbd2_journal_update_sb_errno
-  Write of size 8 at addr 0000000000000000
-  jbd2_journal_update_sb_errno (fs/jbd2/journal.c:2056)
-  jbd2_journal_abort (fs/jbd2/journal.c:2628)
-  jbd2_journal_destroy (fs/jbd2/journal.c:2179)
-  ocfs2_journal_shutdown (fs/ocfs2/journal.c:1126)
-  ocfs2_mount_volume (fs/ocfs2/super.c:1817)
+With 4096-byte blocks and the default 256-byte s_xattr_inline_size,
+ocfs2_fast_symlink_chars() is 3904 and the inline xattr header starts at
+dinode offset 3840.  For a 3648-byte target ocfs2_symlink() copies 3649
+bytes, so the NUL lands exactly on 3840, yet the free space is computed as
+256 and inline xattrs are still allowed.  ocfs2_xattr_ibody_init() shrinks
+nothing for a fast symlink, so writing the first entry sets xh_count,
+whose low byte overwrites the NUL.  After a remount
+ocfs2_dinode_has_unterminated_fast_symlink() then rejects the inode:
 
-This is reachable when mounting a corrupted ocfs2 image:
-ocfs2_journal_init() marks the journal loaded, then jbd2_journal_load() ->
-journal_reset() fails with "Journal too short" and NULLs j_sb_buffer; the
-mount error path destroys the journal and, if a fs-dev writeback error is
-recorded, aborts it and dereferences the NULL j_sb_buffer.
+  strnlen((char *)di->id2.i_symlink, i_size + 1) != i_size
 
-Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is NULL;
-there is no superblock buffer to update in that case.  This also covers
-the ext4 caller.
+For longer targets the free space does drop below s_xattr_inline_size, but
+ocfs2_calc_security_init() never learns the target length: it predicts
+inline space from the parent directory's blocksize and the xattr entry
+sizes alone.  So it reserves no external xattr block, while
+ocfs2_xattr_ibody_init() returns -ENOSPC and __ocfs2_xattr_set_handle()
+falls back to creating one with the allocation context that was never
+reserved:
 
-Link: https://patch.msgid.link/20261219024256.504843-1-joseph.qi@linux.alibaba.com
-Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
+  kernel BUG at fs/ocfs2/suballoc.c:2213!
+  BUG_ON(!ac)
+  ocfs2_claim_metadata
+  ocfs2_create_xattr_block
+  ocfs2_xattr_block_set
+  __ocfs2_xattr_set_handle
+  ocfs2_xattr_set_handle
+  ocfs2_init_security_set
+  ocfs2_symlink
+
+Both need an actively labeling LSM (Smack or SELinux).  The NUL is
+overwritten at a target length of exactly ocfs2_fast_symlink_chars() -
+s_xattr_inline_size, and the BUG_ON triggers from one byte above that up
+to ocfs2_fast_symlink_chars() - 1.  With 4096-byte blocks and the default
+256-byte inline size those are 3648 and 3649..3903 respectively.  512-byte
+blocks already reserve the block unconditionally, and a slow symlink uses
+an extent list which leaves plenty of inline space, so neither is
+affected.
+
+Count the NUL in ocfs2_xattr_has_space_inline(), and pass the target
+length that will become i_size into ocfs2_calc_security_init() so that it
+reserves using the same expression.  Reserving the metadata block alone
+would not be enough, because the set path would still prefer the inline
+area and overwrite the NUL.  The reservation takes the existing branch, so
+the block and OCFS2_XATTR_BLOCK_CREATE_CREDITS are reserved together and
+the fallback no longer runs with a NULL context or on an unextended
+handle.  ocfs2_symlink() already frees xattr_ac on both the success and
+error paths.
+
+The runtime setxattr path does not have the reservation problem because
+ocfs2_calc_xattr_set_need() conservatively reserves a metadata block
+whenever the inode has no xattr block yet, and ocfs2_calc_xattr_init()
+likewise forces an external block for a new inline-data directory.
+
+Link: https://patch.msgid.link/20261228111412.3681598-1-joseph.qi@linux.alibaba.com
+Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
+Fixes: 534eadddc1de ("ocfs2: add ocfs2_init_security in during file create")
 Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
-Closes: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
-Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: Theodore Ts'o <tytso@mit.edu>
-Cc: Heming Zhao <heming.zhao@suse.com>
+Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+Closes: https://lore.kernel.org/ocfs2-devel/20261226064408.564922-1-cucdylandeng@gmail.com/
+Reviewed-by: Heming Zhao <heming.zhao@suse.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
 Cc: <stable@vger.kernel.org>
 
- fs/jbd2/journal.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ fs/ocfs2/namei.c |    3 ++-
+ fs/ocfs2/xattr.c |   32 +++++++++++++++++++++++++++++---
+ fs/ocfs2/xattr.h |    3 ++-
+ 3 files changed, 33 insertions(+), 5 deletions(-)
 
---- a/fs/jbd2/journal.c~jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno
-+++ a/fs/jbd2/journal.c
-@@ -2057,6 +2057,10 @@ void jbd2_journal_update_sb_errno(journa
- 	if (!journal->j_sb_buffer)
- 		return;
+--- a/fs/ocfs2/namei.c~ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks
++++ a/fs/ocfs2/namei.c
+@@ -1917,7 +1917,8 @@ static int ocfs2_symlink(const struct mn
  
-+	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
-+	if (!journal->j_sb_buffer)
-+		return;
+ 	/* calculate meta data/clusters for setting security xattr */
+ 	if (si.enable) {
+-		status = ocfs2_calc_security_init(dir, &si, &want_clusters,
++		status = ocfs2_calc_security_init(dir, &si, l - 1,
++						  &want_clusters,
+ 						  &xattr_credits, &xattr_ac);
+ 		if (status < 0) {
+ 			mlog_errno(status);
+--- a/fs/ocfs2/xattr.c~ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks
++++ a/fs/ocfs2/xattr.c
+@@ -683,6 +683,7 @@ static int ocfs2_xe_entry_usage(struct o
+ 
+ int ocfs2_calc_security_init(struct inode *dir,
+ 			     struct ocfs2_security_xattr_info *si,
++			     unsigned int symlink_len,
+ 			     int *want_clusters,
+ 			     int *xattr_credits,
+ 			     struct ocfs2_alloc_context **xattr_ac)
+@@ -691,19 +692,39 @@ int ocfs2_calc_security_init(struct inod
+ 	int ret = 0;
+ 	struct ocfs2_super *osb = OCFS2_SB(dir->i_sb);
+ 	int s_size = 0;
++	unsigned int fast_chars = ocfs2_fast_symlink_chars(dir->i_sb);
++	bool want_meta;
+ 
+ 	for (i = 0; i < si->count; i++)
+ 		s_size += ocfs2_xattr_entry_real_size(
+ 				strlen(si->xattrs[i].name),
+ 				si->xattrs[i].value_len);
+ 
++	want_meta = dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
++		    s_size > OCFS2_XATTR_FREE_IN_IBODY;
 +
- 	lock_buffer(journal->j_sb_buffer);
- 	errcode = journal->j_errno;
- 	if (errcode == -ESHUTDOWN)
++	/*
++	 * A fast symlink keeps its target, including the terminating NUL, in
++	 * the same inline area that inline xattrs use, so a long target leaves
++	 * less than s_xattr_inline_size bytes free there.
++	 * ocfs2_xattr_has_space_inline() then refuses the inline area and the
++	 * security xattr has to go into an external block, which the set path
++	 * cannot create without a context reserved here.  symlink_len is the
++	 * target length that will become i_size, and the free space computed
++	 * below must match ocfs2_xattr_has_space_inline() exactly, NUL
++	 * included.  A slow symlink uses an extent list instead and has plenty
++	 * of inline space left.
++	 */
++	if (symlink_len < fast_chars &&
++	    fast_chars - symlink_len - 1 < osb->s_xattr_inline_size)
++		want_meta = true;
++
+ 	/*
+ 	 * The max space of security xattr taken inline is
+ 	 * 256(name) + 80(value) + 16(entry) = 352 bytes,
+ 	 * So reserve one metadata block for it is ok.
+ 	 */
+-	if (dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
+-	    s_size > OCFS2_XATTR_FREE_IN_IBODY) {
++	if (want_meta) {
+ 		ret = ocfs2_reserve_new_metadata_blocks(osb, 1, xattr_ac);
+ 		if (ret) {
+ 			mlog_errno(ret);
+@@ -3036,8 +3057,13 @@ static int ocfs2_xattr_has_space_inline(
+ 		struct ocfs2_inline_data *idata = &di->id2.i_data;
+ 		free = le16_to_cpu(idata->id_count) - le64_to_cpu(di->i_size);
+ 	} else if (ocfs2_inode_is_fast_symlink(inode)) {
++		/*
++		 * The target is stored with its terminating NUL, so it takes
++		 * i_size + 1 bytes.  Counting only i_size would let the inline
++		 * xattr header start on the NUL and overwrite it.
++		 */
+ 		free = ocfs2_fast_symlink_chars(inode->i_sb) -
+-			le64_to_cpu(di->i_size);
++			le64_to_cpu(di->i_size) - 1;
+ 	} else {
+ 		struct ocfs2_extent_list *el = &di->id2.i_list;
+ 		free = (le16_to_cpu(el->l_count) -
+--- a/fs/ocfs2/xattr.h~ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks
++++ a/fs/ocfs2/xattr.h
+@@ -62,7 +62,8 @@ int ocfs2_init_security_set(handle_t *,
+ 			    struct ocfs2_alloc_context *);
+ int ocfs2_calc_security_init(struct inode *,
+ 			     struct ocfs2_security_xattr_info *,
+-			     int *, int *, struct ocfs2_alloc_context **);
++			     unsigned int, int *, int *,
++			     struct ocfs2_alloc_context **);
+ 
+ struct ocfs2_acl_state;
+ void ocfs2_calc_xattr_init(struct inode *dir, umode_t mode,
 _
 
 Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
 
 ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch
 jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure.patch
+ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks.patch
 ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
 
