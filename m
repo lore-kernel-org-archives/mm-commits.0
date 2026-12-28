@@ -1,51 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798421850;
-	b=r+nZlaa6QrGSGELkvFdLG9FB91h/oCRlgorRuQ9WM+VDS1n41NN+Am0wHGbc7ciC70Tp
-	 VVJU5qm/BXQVz3bUS71DH9G8nY0EyTae7dQw+3mDp8UX2tc5mKLJ6wzPqaM0UQ5gAsO5Q
-	 115Xta+8pCvhRFEBBrvyosam5i3BCFeW/T2Wx+IvddIKH7HvRg7V8RXwqKCHsxC5IGGN5
-	 Sy4VcHMEHdB3PqnaUhsqgS9P8uwoFVh5n5E3Wh/6JvBV332RIn7eGKz3bg1rM+68AbkR8
-	 HywlCp0CVw8Qz4pnZsolPBhdrM2pRQ0NCdf4gVseNqpBqDGF1qahVMtxuGTKhJkBi3g==
+	t=1798422057;
+	b=gP+iluW1udQ59t/nz2muDCvHio6piw/yw0MZMMq2qzzaCvNBntByXoqvJ3FP9QcacJR8
+	 111bcUCcOlCtMcCe0e2hduHW73OnGkvAWId6Zjt/yLQUYICmArFFNklWoPb9uBhgUx5ni
+	 UpLZdi9CM5R/LXEVQ9xVxT0YJhtR20dBOdGZRvNpjTa2C/QdtgxVH15Uu5VYP09QTV5yT
+	 bLQ5uy0frUItqj+CS3tuR80TABf5HTaoBx10jwNz+/2NXIiOTFMj6DfEJJBKk3wYUJR/j
+	 rVcIzfl1SsAoYS9biaYMfyEp9fNpSa8TaJghCpxIBJrSWvZV4ow6csvOQqc4vMMfdKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798421850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422057;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=WeDVlsbyONaeyAvOk8AcOwGJ8d8wF/GujRa2R3wcdes=;
-	b=EMvwA2mmpRa2sYKjgJ6UvFpryXj7qwrkNaOgiWA/yMbKC+usos3z2XTplI5LPaTIVMMF
-	 xTGyJh+4XJ2ku/ukPqpG/HfPFezHzIpE1lwp70UslE44VkX7/bkgA2tIq+AFc/EL8oeBo
-	 R9/0xsDJdUF7vUYVsnZTJOopsgUaKrh/+FZY2+OB8IazGKJfDEwt0NyamPuIowcv8V0Oa
-	 H7eFvcwN2GcfKQFw9b8Lyy9byc/adeljgIYu4wKq/r+vR6KkrbqN7fi+wZwmDM3PN//gI
-	 haIdDvoxchqj3nqBJkY+IvNf1/mAKY7ldzr+vYLiaWowc7mWGP1FTg1XZnwAJrPAqUg==
+	bh=gl3YRsDHMD2rCvdh9u4JcsYsfm64chF+LSS4+wHiWDo=;
+	b=Nyzz6AX9Xs0Qn10tAmA3Tu/m2PlTTIs2H5k2AmZXAk5NXmajmWzLDA1RgI/UYZ0M30Rr
+	 kEPZouIk9CEniKfQA2Xg7aDKlB6JTFH20OIONNvjjW0jWWF7aTj9VFN9BsVtnFz/5hDT1
+	 9OGTYS3F2Mdj08oFqeOn25XoPXSECTUDSWmG0HNIoS5TMeu/g+0ftMeyly9g/CAi/tD1G
+	 Bf/UAvY81GmY6RrI/tqjJYol1l3OHJWxyJzxqpVQyfh1yYRHONWktuhfNhXpQAjXoiND3
+	 an4Hyx+7bYRrAxdQmK5DznOsYuMHHOLZef8ItlVo3m4CEL+jSnSwHPu19hGnIeAy1gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TzNLu7TP;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nPjx4sE6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49663606A31F
-	for <mm-commits@vger.kernel.org>; Mon, 28 Dec 2026 01:37:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEDB606A31F
+	for <mm-commits@vger.kernel.org>; Mon, 28 Dec 2026 01:40:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TzNLu7TP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABDF11F000D9;
-	Mon, 28 Dec 2026 01:37:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nPjx4sE6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 252171F000DA;
+	Mon, 28 Dec 2026 01:40:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798421849;
-	bh=WeDVlsbyONaeyAvOk8AcOwGJ8d8wF/GujRa2R3wcdes=;
+	d=linux-foundation.org; s=korg; t=1798422057;
+	bh=gl3YRsDHMD2rCvdh9u4JcsYsfm64chF+LSS4+wHiWDo=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=TzNLu7TPvFqa7ToAK5ujHnn2VD+gafSUCsMAH7rxeCrie0gDDMvP0QxMj8gTEdgvA
-	 fD7R2GU1n+DDSOzIjOSAw6uNm9RR/kPKT6NlQy8ujTuVdx+hataYf1DQO/Jo5Yaw72
-	 xUsM6coIV+r2DmVklrDuGyqyxJJ0dIVaHu4dpB+4=
-Date: Sun, 27 Dec 2026 17:37:29 -0800
-To: mm-commits@vger.kernel.org,
-	syzbot+018e6f695ad9bccb182a@syzkaller.appspotmail.com,
-	hirofumi@mail.parknet.co.jp,brauner@kernel.org,matthias.goergens@gmail.com,
-	akpm@linux-foundation.org
+	b=nPjx4sE6t2kQbaEW7nqXP2uHXG2Bo/bOTJp+bn02dw4QS6XqLT0aGg1VKnpzzPla3
+	 Drma0EM/oU3uFDzwViaKSq2d08oRcoLw7KjWLy1vCopwMmAiAUs66hPQB9VrcD9YX3
+	 yTa34W0Vg99L3eNXp+7r65iZad7bMBXtfv1MURW8=
+Date: Sun, 27 Dec 2026 17:40:56 -0800
+To: mm-commits@vger.kernel.org,raemoar63@gmail.com,kees@kernel.org,
+	david@davidgow.net,brendan.higgins@linux.dev,andy@kernel.org,
+	akafelixab@gmail.com,yinshibai114@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261223075203.1930310-1-matthias.goergens@gmail.com>
-References: <20261223075203.1930310-1-matthias.goergens@gmail.com>
-Subject: + fat-mark-the-race-when-copying-a-fat-block-to-its-mirror.patch added to mm-nonmm-unstable branch
-Message-Id: <20261228013729.ABDF11F000D9@smtp.kernel.org>
+In-Reply-To: <179829001994.15208.2866272516152050934@gmail.com>
+References: <179829001994.15208.2866272516152050934@gmail.com>
+Subject: + lib-tests-string_helpers-test-sysfs-string-matching-boundaries.patch added to mm-nonmm-unstable branch
+Message-Id: <20261228014057.252171F000DA@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -57,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: fat: mark the race when copying a FAT block to its mirror
+     Subject: lib/tests: string_helpers: test sysfs string matching boundaries
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     fat-mark-the-race-when-copying-a-fat-block-to-its-mirror.patch
+     lib-tests-string_helpers-test-sysfs-string-matching-boundaries.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/fat-mark-the-race-when-copying-a-fat-block-to-its-mirror.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-tests-string_helpers-test-sysfs-string-matching-boundaries.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -80,52 +79,76 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Matthias Goergens <matthias.goergens@gmail.com>
-Subject: fat: mark the race when copying a FAT block to its mirror
-Date: Wed, 23 Dec 2026 15:52:03 +0800
+From: Taiqi Ding <yinshibai114@gmail.com>
+Subject: lib/tests: string_helpers: test sysfs string matching boundaries
+Date: Sat, 26 Dec 2026 21:00:19 +0800
 
-syzbot reports a data race between fat16_ent_put() and fat_mirror_bhs():
-fat_mirror_bhs() copies a block of the primary FAT to the backup FAT while
-another task updates an entry in that block.
+Exercise the sysfs comparison through sysfs_match_string() with one and
+two trailing newlines.  Check both sides of the explicit count boundary
+with __sysfs_match_string().
 
-This is only about the KCSAN report; I know of no effect on disk.  I/O
-errors aside, every task mirrors the block after its own update, and the
-backup buffer's lock orders the copies, so if a copy catches an entry in
-the middle of an update, a later copy replaces it.
+Place a valid entry after a NULL in the same array so an implementation
+that skips the terminator can be distinguished from one that stops there.
 
-Mark the copy with data_race() and say in a comment why it is harmless.
-
-Link: https://patch.msgid.link/20261223075203.1930310-1-matthias.goergens@gmail.com
-Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
+Link: https://patch.msgid.link/179829001994.15208.2866272516152050934@gmail.com
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+018e6f695ad9bccb182a@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=018e6f695ad9bccb182a
-Acked-by: OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
-Cc: Christian Brauner <brauner@kernel.org>
+Tested-by: Felix Huang <akafelixab@gmail.com>
+  Link: https://lore.kernel.org/azBvzn3c8qHeF8is@fe-arch-pc.localdomain
+Cc: Kees Cook <kees@kernel.org>
+Cc: Andy Shevchenko <andy@kernel.org>
+Cc: Brendan Higgins <brendan.higgins@linux.dev>
+Cc: David Gow <david@davidgow.net>
+Cc: Rae Moar <raemoar63@gmail.com>
 
- fs/fat/fatent.c |    8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ lib/tests/string_helpers_kunit.c |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
---- a/fs/fat/fatent.c~fat-mark-the-race-when-copying-a-fat-block-to-its-mirror
-+++ a/fs/fat/fatent.c
-@@ -396,7 +396,13 @@ static int fat_mirror_bhs(struct super_b
- 			}
- 			/* Avoid race with userspace read via bdev */
- 			lock_buffer(c_bh);
--			memcpy(c_bh->b_data, bhs[n]->b_data, sb->s_blocksize);
-+			/*
-+			 * This can race with ->ent_put() on the primary block.
-+			 * That is harmless: whoever changes an entry mirrors
-+			 * the block again afterwards, replacing this copy.
-+			 */
-+			data_race(memcpy(c_bh->b_data, bhs[n]->b_data,
-+					 sb->s_blocksize));
- 			set_buffer_uptodate(c_bh);
- 			unlock_buffer(c_bh);
- 			mmb_mark_buffer_dirty(c_bh,
+--- a/lib/tests/string_helpers_kunit.c~lib-tests-string_helpers-test-sysfs-string-matching-boundaries
++++ a/lib/tests/string_helpers_kunit.c
+@@ -8,11 +8,13 @@
+ 
+ #include <linux/array_size.h>
+ #include <linux/bug.h>
++#include <linux/errno.h>
+ #include <linux/limits.h>
+ #include <linux/module.h>
+ #include <linux/random.h>
+ #include <linux/slab.h>
+ #include <linux/sprintf.h>
++#include <linux/string.h>
+ #include <linux/string_helpers.h>
+ #include <linux/types.h>
+ 
+@@ -621,11 +623,25 @@ static void test_escape(struct kunit *te
+ 		test_string_escape(test, "escape 1", escape1, i, TEST_STRING_2_DICT_1);
+ }
+ 
++static void test_sysfs_match_string(struct kunit *test)
++{
++	static const char * const names[] = { "red", "blue", NULL, "green" };
++
++	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "blue\n"), 1);
++	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "blue\n\n"), -EINVAL);
++
++	/* Neither the explicit count nor the first NULL may be crossed. */
++	KUNIT_EXPECT_EQ(test, __sysfs_match_string(names, 1, "blue"), -EINVAL);
++	KUNIT_EXPECT_EQ(test, __sysfs_match_string(names, 2, "blue"), 1);
++	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "green"), -EINVAL);
++}
++
+ static struct kunit_case string_helpers_test_cases[] = {
+ 	KUNIT_CASE(test_get_size),
+ 	KUNIT_CASE(test_upper_lower),
+ 	KUNIT_CASE(test_unescape),
+ 	KUNIT_CASE(test_escape),
++	KUNIT_CASE(test_sysfs_match_string),
+ 	{}
+ };
+ 
 _
 
-Patches currently in -mm which might be from matthias.goergens@gmail.com are
+Patches currently in -mm which might be from yinshibai114@gmail.com are
 
-fat-mark-the-race-when-copying-a-fat-block-to-its-mirror.patch
+lib-tests-string_helpers-test-sysfs-string-matching-boundaries.patch
 
