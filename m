@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798422057;
-	b=gP+iluW1udQ59t/nz2muDCvHio6piw/yw0MZMMq2qzzaCvNBntByXoqvJ3FP9QcacJR8
-	 111bcUCcOlCtMcCe0e2hduHW73OnGkvAWId6Zjt/yLQUYICmArFFNklWoPb9uBhgUx5ni
-	 UpLZdi9CM5R/LXEVQ9xVxT0YJhtR20dBOdGZRvNpjTa2C/QdtgxVH15Uu5VYP09QTV5yT
-	 bLQ5uy0frUItqj+CS3tuR80TABf5HTaoBx10jwNz+/2NXIiOTFMj6DfEJJBKk3wYUJR/j
-	 rVcIzfl1SsAoYS9biaYMfyEp9fNpSa8TaJghCpxIBJrSWvZV4ow6csvOQqc4vMMfdKA==
+	t=1798422137;
+	b=igQRQDSqg0YvDtxs0mqFwjDn6f1NWP4z8Prg6hSTOqcjw8ADidLlYWw+PMHs3SzbOxfq
+	 2frTmT1YMFpb7AH95WOmvDQeqaNs/4SUr4c2GjY83dYtpol9sUcNcz5UBi+y+HU4xnMOS
+	 Yt9Yx7KOWVz+qpZK625GVYBjenkOJ5dMKlW6kkrOnPBBQu22Jc4F9MtammciKDU6V0/LV
+	 LKSeHjCqqzoLNv4RUlSUtXrZcp2OxraUrY2y2meuWk8XqEbFNPwai+7DnvujqdyEdXoTv
+	 YtuxAfvlQaVkwxzdtmdUlEx/09pYSqUfFiuKr9RvUGmASuaPLV+qwvOthAA4A2I6zmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798422057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798422137;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=gl3YRsDHMD2rCvdh9u4JcsYsfm64chF+LSS4+wHiWDo=;
-	b=Nyzz6AX9Xs0Qn10tAmA3Tu/m2PlTTIs2H5k2AmZXAk5NXmajmWzLDA1RgI/UYZ0M30Rr
-	 kEPZouIk9CEniKfQA2Xg7aDKlB6JTFH20OIONNvjjW0jWWF7aTj9VFN9BsVtnFz/5hDT1
-	 9OGTYS3F2Mdj08oFqeOn25XoPXSECTUDSWmG0HNIoS5TMeu/g+0ftMeyly9g/CAi/tD1G
-	 Bf/UAvY81GmY6RrI/tqjJYol1l3OHJWxyJzxqpVQyfh1yYRHONWktuhfNhXpQAjXoiND3
-	 an4Hyx+7bYRrAxdQmK5DznOsYuMHHOLZef8ItlVo3m4CEL+jSnSwHPu19hGnIeAy1gA==
+	bh=/FehbFE5NdHnFUbQA/s/osmWRUvburRno2I/WmNnLps=;
+	b=aWbClNliWB/xQHMJbVKraUtVBntWzBARbd1p2A0V4C+ps4DKTCbGTlP/95U9gmkrVagp
+	 bOMz/vEwLdSgjn8AsivhGcRScDpllxkm+7R0VpIGmPTkl/lhXvG18AAwfX6P+bMpf8z9a
+	 Ktij1aHx0ZazEgiWHHRek89tCd4eo2Mb2Guxkf5aQoQ4rF1ErmBYgOQ58CGbaN2fO5+Bt
+	 YRRvtFAq1NL+tw7T8m4xX3DzWsUaSN6oO1mdsFB1Hoer1BLm65JmV/JRzZAXR5C2IV9Cw
+	 fiStRfjnFXBJT+GuczZ4WCMHc4Qns9+EgVhzJSHKx3QQeZ/rzj/rUESo4uehFqjxU3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nPjx4sE6;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nBEqznwa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BEDB606A31F
-	for <mm-commits@vger.kernel.org>; Mon, 28 Dec 2026 01:40:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442A0606A31F
+	for <mm-commits@vger.kernel.org>; Mon, 28 Dec 2026 01:42:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nPjx4sE6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 252171F000DA;
-	Mon, 28 Dec 2026 01:40:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=nBEqznwa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAE9F1F000D9;
+	Mon, 28 Dec 2026 01:42:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798422057;
-	bh=gl3YRsDHMD2rCvdh9u4JcsYsfm64chF+LSS4+wHiWDo=;
+	d=linux-foundation.org; s=korg; t=1798422136;
+	bh=/FehbFE5NdHnFUbQA/s/osmWRUvburRno2I/WmNnLps=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=nPjx4sE6t2kQbaEW7nqXP2uHXG2Bo/bOTJp+bn02dw4QS6XqLT0aGg1VKnpzzPla3
-	 Drma0EM/oU3uFDzwViaKSq2d08oRcoLw7KjWLy1vCopwMmAiAUs66hPQB9VrcD9YX3
-	 yTa34W0Vg99L3eNXp+7r65iZad7bMBXtfv1MURW8=
-Date: Sun, 27 Dec 2026 17:40:56 -0800
-To: mm-commits@vger.kernel.org,raemoar63@gmail.com,kees@kernel.org,
-	david@davidgow.net,brendan.higgins@linux.dev,andy@kernel.org,
-	akafelixab@gmail.com,yinshibai114@gmail.com,akpm@linux-foundation.org
+	b=nBEqznwaeJTbhhfo9vWQD/MO9oYY+ZsyVCNMB1fD7wq0VCm0TCy2NY2lRCfl1wJf4
+	 3utplFvs/6anq2KcCCFGX1wW6FTRWztN5s6leBV+cZQ0VPbHoAP7JVv2CzMH7xWkbF
+	 EBJeK0Qacf1U6ZPbql8tu8+MuKFYCzIYinZJcBEA=
+Date: Sun, 27 Dec 2026 17:42:16 -0800
+To: mm-commits@vger.kernel.org,johannes@sipsolutions.net,joe@perches.com,
+	pmenzel@molgen.mpg.de,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <179829001994.15208.2866272516152050934@gmail.com>
-References: <179829001994.15208.2866272516152050934@gmail.com>
-Subject: + lib-tests-string_helpers-test-sysfs-string-matching-boundaries.patch added to mm-nonmm-unstable branch
-Message-Id: <20261228014057.252171F000DA@smtp.kernel.org>
+In-Reply-To: <20261225225238.344769-2-pmenzel@molgen.mpg.de>
+References: <20261225225238.344769-2-pmenzel@molgen.mpg.de>
+Subject: + get_maintainerignore-add-wey-yi-guy.patch added to mm-nonmm-unstable branch
+Message-Id: <20261228014216.CAE9F1F000D9@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +55,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: lib/tests: string_helpers: test sysfs string matching boundaries
+     Subject: .get_maintainer.ignore: add Wey-Yi Guy
 has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     lib-tests-string_helpers-test-sysfs-string-matching-boundaries.patch
+     get_maintainerignore-add-wey-yi-guy.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-tests-string_helpers-test-sysfs-string-matching-boundaries.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/get_maintainerignore-add-wey-yi-guy.patch
 
 This patch will later appear in the mm-nonmm-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,76 +78,37 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Taiqi Ding <yinshibai114@gmail.com>
-Subject: lib/tests: string_helpers: test sysfs string matching boundaries
-Date: Sat, 26 Dec 2026 21:00:19 +0800
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Subject: .get_maintainer.ignore: add Wey-Yi Guy
+Date: Fri, 25 Dec 2026 23:52:38 +0100
 
-Exercise the sysfs comparison through sysfs_match_string() with one and
-two trailing newlines.  Check both sides of the explicit count boundary
-with __sysfs_match_string().
+Wey-Yi was removed as iwlwifi maintainer in commit 6161b02b934b ("iwlwifi:
+list Emmanuel in maintainers file") in 2013, having moved on, and the
+Intel address no longer works.  But Wey-Yi signed off almost 1500 wireless
+commits, so get_maintainer.pl still suggests the address, for example, for
+patches with a Fixes: tag referencing one of them.
 
-Place a valid entry after a NULL in the same array so an implementation
-that skips the terminator can be distinguished from one that stops there.
+No replacement address is known, so an entry in .mailmap is not possible.
 
-Link: https://patch.msgid.link/179829001994.15208.2866272516152050934@gmail.com
-Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+Link: https://patch.msgid.link/20261225225238.344769-2-pmenzel@molgen.mpg.de
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Felix Huang <akafelixab@gmail.com>
-  Link: https://lore.kernel.org/azBvzn3c8qHeF8is@fe-arch-pc.localdomain
-Cc: Kees Cook <kees@kernel.org>
-Cc: Andy Shevchenko <andy@kernel.org>
-Cc: Brendan Higgins <brendan.higgins@linux.dev>
-Cc: David Gow <david@davidgow.net>
-Cc: Rae Moar <raemoar63@gmail.com>
+Cc: Johannes Berg <johannes@sipsolutions.net>
+Cc: Joe Perches <joe@perches.com>
 
- lib/tests/string_helpers_kunit.c |   16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ .get_maintainer.ignore |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/lib/tests/string_helpers_kunit.c~lib-tests-string_helpers-test-sysfs-string-matching-boundaries
-+++ a/lib/tests/string_helpers_kunit.c
-@@ -8,11 +8,13 @@
- 
- #include <linux/array_size.h>
- #include <linux/bug.h>
-+#include <linux/errno.h>
- #include <linux/limits.h>
- #include <linux/module.h>
- #include <linux/random.h>
- #include <linux/slab.h>
- #include <linux/sprintf.h>
-+#include <linux/string.h>
- #include <linux/string_helpers.h>
- #include <linux/types.h>
- 
-@@ -621,11 +623,25 @@ static void test_escape(struct kunit *te
- 		test_string_escape(test, "escape 1", escape1, i, TEST_STRING_2_DICT_1);
- }
- 
-+static void test_sysfs_match_string(struct kunit *test)
-+{
-+	static const char * const names[] = { "red", "blue", NULL, "green" };
-+
-+	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "blue\n"), 1);
-+	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "blue\n\n"), -EINVAL);
-+
-+	/* Neither the explicit count nor the first NULL may be crossed. */
-+	KUNIT_EXPECT_EQ(test, __sysfs_match_string(names, 1, "blue"), -EINVAL);
-+	KUNIT_EXPECT_EQ(test, __sysfs_match_string(names, 2, "blue"), 1);
-+	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "green"), -EINVAL);
-+}
-+
- static struct kunit_case string_helpers_test_cases[] = {
- 	KUNIT_CASE(test_get_size),
- 	KUNIT_CASE(test_upper_lower),
- 	KUNIT_CASE(test_unescape),
- 	KUNIT_CASE(test_escape),
-+	KUNIT_CASE(test_sysfs_match_string),
- 	{}
- };
- 
+--- a/.get_maintainer.ignore~get_maintainerignore-add-wey-yi-guy
++++ a/.get_maintainer.ignore
+@@ -11,3 +11,4 @@ Krzysztof Kozlowski <krzysztof.kozlowski
+ Marc Gonzalez <marc.w.gonzalez@free.fr>
+ Nathan Chancellor <nathan@kernel.org>
+ Ralf Baechle <ralf@linux-mips.org>
++Wey-Yi Guy <wey-yi.w.guy@intel.com>
 _
 
-Patches currently in -mm which might be from yinshibai114@gmail.com are
+Patches currently in -mm which might be from pmenzel@molgen.mpg.de are
 
-lib-tests-string_helpers-test-sysfs-string-matching-boundaries.patch
+get_maintainerignore-add-wey-yi-guy.patch
 
