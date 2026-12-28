@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438829;
-	b=W+Gnlo6JcigMOUw3mRjfMa1ODC5tDwAlhuu08S9RawIdpCOz4M3uKhPwYMH7FtvRIFp/
-	 CauB9a7+J1yGp5xa5zUFi8EmSF53v29sEB7rBI2tzIVUXqeXujXDN5L7FF64uCROBUmIq
-	 k6KN5KC0e65Y6tMES/cNP4tElUkJj1d/4U0AQez6kZlKzIN9N9nfMXUMZ22tdM2OlOwdf
-	 OFZOx8OcitWxjVr97iWAEpczZ6rSgEIrB1RvtsLjVFotus9g/XwxYlymza6GR4Hbt6nlb
-	 vd75LPFvOQYgtBzmJSfTqSVY0o8axhmXJ3oFMuNFlmeR6BbtbBh3tx9/lidKYEUXw5w==
+	t=1798442863;
+	b=bC1DBaBK0ghfl8S50YE20HtPahYE3YIAFty7NBcgnCXeYxXjUbfS/kWwFj6lJjcOkzxW
+	 O5ACdMgRYyg1iT+sCe4QIL2F7i0cvVhhaXniL0eXhc8X7HNuAAdqZom9i+07xGhI2+DSf
+	 fJVE2/+NtqMdxhK0nShUI/5agA/x82l250XySxyYn6WUGAkEQxQnb6KLxZc37jrgc1V7J
+	 HYFCjZIF9DtqM7gi9EwwhUGTMk4HZ9ty8OhmveyjrOBZXUJlP6qG80OEJ6kcXq3X6yLFg
+	 qHcJuPoWa2vGkEFWrV6Z5YXMYddG1mLTfPmX7m6fyZxMJ7acG/RPTwP0pvgcexkXolQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438829;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=ipG2F3hhuhF9b11LTSO+VCvbKqcBSfikcPjvADXCoGY=;
-	b=FFU0sFTrrRwjJTnv6VgXsraPZuoCrjrpGw55gO/VorZ6BdHXoledLm6x3J8V7N4CcZt0
-	 G2b+s/Z9Yln4K7nKYsiZo3/v4OXOEHFrC1c3WuicJOOhjaDyBfbJMXINCukgRVq9R0VO0
-	 09krwDZe9A+LRcQ87dFV6DAqGWEypG7k3CHcZpcaK7m8r8JKRMzceGiyylpVNXrzyZce7
-	 dXtgqu3pGpCA8D9VbhduxsgBf38367LjhTE99sjA83nIlGxj3J7IuxFKNTwhXgAiUIpXv
-	 sFOf1Y1NT+zGbwDAyj/acAj/q5m0wtc2AWRbvJA44WYp2B4MfUvlVr57EJc2k5INcYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442863;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=IuOCWuajwDFAhUxNl6KWFVXCFkaEwGdM1g3MouDNffo=;
+	b=Q2gXHwFyXOc7M0nTS27QRTPed8u8q5w59dAo0EkVNfiaZsGM71d2Pk2L9p7JrOuEcsAd
+	 LjQpXzR1CnsxNpZWORgrvqg9CG8KAG9krRzSlfUSxb+DYZ7mFVXaqxmUaBXSNYfvy7JXh
+	 tb40tuoPCqFeHbzj6ebVhtj4VxslE0f6zcTaRNiu2IK8B1Nacnq0JeOXv2QR7LWib7CvC
+	 MXVsRjLsNqO/Dld0Iex+WWbWXp4m3POrK0kIHqbDXNPpIKCkt9C0I8Kty7zt024hXfUG1
+	 USyJlx9qPZfseYDc9Z5SVkTFCHQuX9nPRTP93/kxT0ZlGfE4ZwCXQmBIEyWHPd7y7yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DbebdtB7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="oN3ueJH/";
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66874606A31F
-	for <mm-commits@vger.kernel.org>; Mon, 28 Dec 2026 06:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62641606A684;
+	Mon, 28 Dec 2026 07:27:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62641606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=DbebdtB7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9451F000D9;
-	Mon, 28 Dec 2026 06:20:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798438828;
-	bh=ipG2F3hhuhF9b11LTSO+VCvbKqcBSfikcPjvADXCoGY=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=DbebdtB7h7tkAF7t0IhQ/JwvImw1svSzI9U5sYjN2HczsZsty/HwSbgtFBn0BjP/I
-	 UinI79iwGKRxDnjOK+jQi/tzdvEIA/yHxqF16o1zA/ffDlGl2UzU55pAkJUvB/4S47
-	 Gjfq+bay6FGdwT7x1zv+SGXTcSp8CUpnpHo332j4=
-Date: Sun, 27 Dec 2026 22:20:28 -0800
-To: mm-commits@vger.kernel.org,willy@infradead.org,nickolai@csail.mit.edu,
-	malhyuk97@gmail.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261212150802.177832-1-malhyuk97@gmail.com>
-References: <20261212150802.177832-1-malhyuk97@gmail.com>
-Subject: + xarray-clear-the-parent-slot-before-freeing-the-node.patch added to mm-new branch
-Message-Id: <20261228062028.CE9451F000D9@smtp.kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oN3ueJH/
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798442852; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=IuOCWuajwDFAhUxNl6KWFVXCFkaEwGdM1g3MouDNffo=;
+	b=oN3ueJH/vWzh4XbhulZoxxRSLFwz7kTshNRnG2xw2pd5ReZrPC/h06F9K0CkMbVeVosX+8odBzfCTckrt2fNnJq4/tdYblu9EgehC6Yxf3bNQRF2ZlBtkHxSASz82c+BubFnJPqcBG2Ff3meFPUbpnEy0X2t/8GK4Zhaz6zrgTc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XIrgoAD_1798442851;
+Received: from 30.221.145.232(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XIrgoAD_1798442851 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 28 Dec 2026 15:27:31 +0800
+Message-ID: <79c38486-0412-4916-8145-58af13c85d32@linux.alibaba.com>
+Date: Mon, 28 Dec 2026 15:27:30 +0800
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -52,125 +52,43 @@ List-Subscribe: <mailto:mm-commits+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: + jbd2-guard-j_sb_buffer-in-jbd2_journal_update_sb_errno.patch
+ added to mm-nonmm-hotfixes-unstable branch
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: mm-commits@vger.kernel.org, tytso@mit.edu, stable@vger.kernel.org,
+ mark@fasheh.com, jlbec@evilplan.org, jack@suse.cz, huk23@m.fudan.edu.cn,
+ heming.zhao@suse.com
+References: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
+ <20261228025539.259371F000DA@smtp.kernel.org>
+ <40994dc2-a774-4818-a390-c4ce62ab160d@linux.alibaba.com>
+ <20261227221240.785ba960e344c1f02b19cf80@linux-foundation.org>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <20261227221240.785ba960e344c1f02b19cf80@linux-foundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
-The patch titled
-     Subject: xarray: clear the parent slot before freeing the node
-has been added to the -mm mm-new branch.  Its filename is
-     xarray-clear-the-parent-slot-before-freeing-the-node.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/xarray-clear-the-parent-slot-before-freeing-the-node.patch
+On 12/28/26 2:12 PM, Andrew Morton wrote:
+> On Mon, 28 Dec 2026 11:05:25 +0800 Joseph Qi <joseph.qi@linux.alibaba.com> wrote:
+> 
+>> Hi,
+>>
+>> This is updated with v2:
+>> https://lore.kernel.org/linux-ext4/20261219072958.1277992-1-joseph.qi@linux.alibaba.com/
+>>
+>> And I see you've already picked into -mm tree. So we can drop this version.
+> 
+> I'm all confused.  What I merged is the same as v2, except it has Jan's
+> r-b and Kun's tested-by?
+> 
+> So what did v2 actually alter?
+> 
 
-This patch will later appear in the mm-new branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+v2 changed the Fixes tag pinted out by Sashiko.
+And also fixed the return value once the crash is gone.
 
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
-
-The mm-new branch of mm.git is not included in linux-next
-
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-Subject: xarray: clear the parent slot before freeing the node
-Date: Sun, 13 Dec 2026 00:08:02 +0900
-
-xas_delete_node() passes the node to xa_node_free(), which queues it with
-call_rcu(), before it clears the pointer that still reaches the node:
-xa_head for a root node, or parent->slots[offset] otherwise.  A lockless
-walker that loads that pointer after the grace period has started can
-climb into the node through it and read the node after it is freed, the
-same way xas_find(), xas_find_marked(), xas_next() and xas_prev() step
-into a slot.
-
-This is the teardown-side counterpart of the bug 9378306c5d3d ("xarray:
-clear the new head's parent before freeing the old head") fixed in
-xas_shrink().  radix_tree_delete_node() unlinks the node before freeing
-it.
-
-Clear xa_head / the parent slot before freeing the node.
-
-Found by auditing the node teardown paths for the same free-before-unlink
-ordering after 9378306c5d3d.
-
-Link: https://patch.msgid.link/20261212150802.177832-1-malhyuk97@gmail.com
-Fixes: 58d6ea3085f2 ("xarray: Add XArray unconditional store operations")
-Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>
----
-Tested on x86_64 with lockdep.  The reader was xa_find() from
-/proc/net/dev, the writer was deletion of dummy network devices
-(xa_erase() on net->dev_by_index).
-
-Without the patch, 5 minutes unmodified: no failure, but 4032 of 4159
-nodes were still linked from their parent when passed to call_rcu().
-With a test delay that holds a reader in the node after the grace period
-has started, and KASAN on, a hit in 20 seconds:
-
-  BUG: KASAN: slab-use-after-free in xas_find+0x605/0x730
-
-freed by the RCU callback of the node erased by unlist_netdevice().
-
-With KASAN off, and the freed node made to be reallocated for another
-xarray (staged by the test; 60 seconds of ordinary stores on another
-CPU never got the node), xa_find() returned an entry of that other
-xarray in 2 of 236 windows, and dev_seq_next() used it as a net_device:
-
-  BUG: kernel NULL pointer dereference, address: 00000000000001a9
-  RIP: dev_seq_next+0x56/0x80
-
-With the patch and the same delays: 3267 windows, no KASAN or lockdep
-report, 0 of 4159 nodes linked when freed, and in the 60 second run with
-reuse no BUG, oops or WARNING.  test_xarray.ko passed 158825714 of
-158825714.  Not run: other architectures, readers other than xa_find().
-
- lib/xarray.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
---- a/lib/xarray.c~xarray-clear-the-parent-slot-before-freeing-the-node
-+++ a/lib/xarray.c
-@@ -503,16 +503,17 @@ static void xas_delete_node(struct xa_st
- 		parent = xa_parent_locked(xas->xa, node);
- 		xas->xa_node = parent;
- 		xas->xa_offset = node->offset;
--		xa_node_free(node);
- 
- 		if (!parent) {
- 			xas->xa->xa_head = NULL;
- 			xas->xa_node = XAS_BOUNDS;
-+			xa_node_free(node);
- 			return;
- 		}
- 
- 		parent->slots[xas->xa_offset] = NULL;
- 		parent->count--;
-+		xa_node_free(node);
- 		XA_NODE_BUG_ON(parent, parent->count > XA_CHUNK_SIZE);
- 		node = parent;
- 		xas_update(xas, node);
-_
-
-Patches currently in -mm which might be from malhyuk97@gmail.com are
-
-xarray-clear-the-parent-slot-before-freeing-the-node.patch
-
+Thanks,
+Joseph
