@@ -1,51 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617369;
-	b=Ku8mnKa+DM1xyw0Zqsxp9qXOWVhekthoKZc7Dzt78DyUuEH/Nvxz+8uxRmXGjiNhnOCc
-	 +n/veH/s2pJRh7MgXUDxSu77y5tcUDaKbmIHOAyk516tMdKJtYxyfhZlhYqPTCAxHFmPN
-	 5xAV5YhwQ1wTkbif9LaPS1JLj2dmBrTlHz3SfxHavGCNhNUEkOb+B2YsAlMmeYwZgC0Ak
-	 L8nVZ1Dq8Vbo9KQ3t+ztXTz+c0BGMJo9ziqvW2p30ZSKKB3jwtC7zWHSBxBn0krSYcAQW
-	 YBUAIarMTMH/kfvTnPXOQ+xpL6aWY+Ly78nVk2iqdM15ezqDgotaxuV4D4MvvTXOunw==
+	t=1798618412;
+	b=sbG7njostXqopn5MVLkrJKBQ8DeAkLkRoyg5J8ReGTfgmvWAzkfGuIEwyH6CYuqTGrgP
+	 mUYWQ6VlGYrboLG+wpogQM7aGD5oRu1kx5y8Fk28BiqEOjwYTvSsuMQCyvoK3nKzuQILj
+	 8RxjqQpdODPb0NvQFVDFdl6ulGhGpEXotJ6yCVSMquLs1tSKEZitZzDMla0o1Sj8gd0ZG
+	 Dbpqej9xA6usbcwiHQ+FOPqAcHw3blRNPjc5/WOXmoc+UeuD/1tF1EFX6Kd6a+zHrdBqN
+	 3VQq3RiRy3UuTyGVgDzvMv2Hp0S29QYS45XR8gW1m06cFBBf6x/3TBvBlTSGOzbawYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617369;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=tqT/scuy3vsRlin+LiIY8UIK3oNiJ7g5IROjTaBIzBE=;
-	b=tBMMFDs+xEhMwUVzdJqeY5nDkgbKTRP2mg6uH5eFgDF9bxRa2IcRBhbqieiyH+/xV18A
-	 +5Up9z50+/tC+xx43/HS5CIFAGPDFfb91CBPlxQVaYkxLirUJdTHyL4JwzPh0QGrze4Pi
-	 48CNqxKpkRmhkjV/mjnCp2I3XvZlL7CbhL8vDkSk4kvyDbwy5UetUYyzhhd3JqHmWtlw6
-	 b7WShmoWvkVwx7+DaisQOcmnjRI27tWToknWFjteCEyZ8q41gE1pJz0uFNk+lHq4uwuMg
-	 B2jP7nI6zV95To2nuylmBzW0/UobJnSu2WPjF4f5as6pla00pN8eUqg8oY9CWX2iGtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618412;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=jI8EFIjSHpnmYoLYn5RzW693WMhaB/4R94h1rgKFQ/4=;
+	b=r/Td2TUoZRWO5ddPUBeEmx/+k5bLe4omMIdx0Sa22wQ/F9rFIvSdZ2W+JK9tBJ7I6NED
+	 l6hG0voIMqU8dIX9wYDN3wpqIZD3q5cKFvSQwkLWx44aAX71TtWdNHVDvRXyZSoHg21ca
+	 uJo8U63G4fVmcdZKBJnufQnk9dYnjgl7bw9TdQo2esU047rUREepJ6/MLAcUYzut3poeP
+	 BtHMrulyD9GrPOJTfCbecWaYQ+1SfkZ02X5I1/7Ctmb+HxCQJk3uJTx1oxtK8+ibZm0Z/
+	 pPWU/B89ZlYMSSUIqRWP3qYtHbe2fNFi+3LEefBHBuQfwOY6ZwFDoDiO/E3njQoVXWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JoWh4CAL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01C0A606A335
-	for <mm-commits@vger.kernel.org>; Wed, 30 Dec 2026 07:56:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=JoWh4CAL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6094D1F000DA;
-	Wed, 30 Dec 2026 07:56:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798617368;
-	bh=tqT/scuy3vsRlin+LiIY8UIK3oNiJ7g5IROjTaBIzBE=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=JoWh4CALw/cUGeyTmmbb1cXTigPj96r0Q84djMU3hktTCOgfSajz/yzhNL90ktQR8
-	 iRonKdy9YG9uGdN0p53PjLLrH0RLgf7ELQ/oo6Hr9kd9H2fsGd8WIOYAQYU+bcd5i4
-	 PDp7CQhtAQOBzesYdYd30pWYW1a57iHupAPrWddA=
-Date: Tue, 29 Dec 2026 23:56:07 -0800
-To: mm-commits@vger.kernel.org,
-	syzbot+9920ce8b8f9a33afffaa@syzkaller.appspotmail.com,mark@fasheh.com,
-	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
-	akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261230070347.10241-1-heming.zhao@suse.com>
-References: <20261230070347.10241-1-heming.zhao@suse.com>
-Subject: + ocfs2-cluster-free-default-configfs-groups-on-release.patch added to mm-nonmm-unstable branch
-Message-Id: <20261230075608.6094D1F000DA@smtp.kernel.org>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4B41B606A6A4
+	for <mm-commits@vger.kernel.org>; Wed, 30 Dec 2026 08:13:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B41B606A6A4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.10.130.252])
+	by gateway (Coremail) with SMTP id _____8CxfdIovTRrE34tAA--.15938S3;
+	Wed, 30 Dec 2026 16:13:28 +0800 (CST)
+Received: from slurm-master.loongson.cn (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJCx4OAmvTRrTbkAAA--.1677S2;
+	Wed, 30 Dec 2026 16:13:26 +0800 (CST)
+From: zhaozhou <zhaozhou@loongson.cn>
+To: akpm@linux-foundation.org
+Cc: binutils@sourceware.org,
+	xuchenghua@loongson.cn,
+	liuzhensong@loongson.cn,
+	lkp@intel.com,
+	hca@linux.ibm.com,
+	oe-kbuild-all@lists.linux.dev,
+	david@kernel.org,
+	linux-mm@kvack.org,
+	mm-commits@vger.kernel.org,
+	rppt@kernel.org,
+	mengqinggang@loongson.cn,
+	xry111@aosc.io,
+	zhaozhou@loongson.cn
+Subject: Re: [akpm-mm:mm-unstable 174/211] WARNING: modpost: vmlinux: section mismatch in reference: tc_cls_act_func_proto+0x3c (section: .text) -> hung_task_init (section: .init.text)
+Date: Wed, 30 Dec 2026 16:13:18 +0800
+Message-Id: <20261230081318.33173-1-zhaozhou@loongson.cn>
+X-Mailer: git-send-email 2.20.1
+In-Reply-To: <20261215175413.ae14a4603e9e36f62eae2265@linux-foundation.org>
+References: <20261215194853.JJ9WajCp-lkp@intel.com> <20261215175413.ae14a4603e9e36f62eae2265@linux-foundation.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -54,146 +63,44 @@ List-Subscribe: <mailto:mm-commits+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:mm-commits+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:mm-commits+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJCx4OAmvTRrTbkAAA--.1677S2
+X-CM-SenderInfo: p2kd06hkrxqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
+	ZEXasCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29K
+	BjDU0xBIdaVrnRJUUUP0b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26c
+	xKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vE
+	j48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxV
+	AFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x02
+	67AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6x
+	ACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E
+	87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82
+	IYc2Ij64vIr41l4c8EcI0En4kS14v26r126r1DMxAqzxv26xkF7I0En4kS14v26r126r1D
+	MxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v26r126r1DMI8I3I0E5I8CrVAFwI
+	0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y
+	0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxV
+	WUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1l
+	IxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8P5r7UUUU
+	U==
 
+On Tue, 15 Dec 2026 17:54:13 -0800, Andrew Morton wrote:
+> LoongArch GAS keeps a local symbol for each referenced DWARF string.
 
-The patch titled
-     Subject: ocfs2/cluster: free default configfs groups on release
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ocfs2-cluster-free-default-configfs-groups-on-release.patch
+Hi Andrew,
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-cluster-free-default-configfs-groups-on-release.patch
+Thanks for the report. I posted a patch to the binutils list to reduce
+the number of local symbols that LoongArch GAS retains:
 
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+  https://sourceware.org/pipermail/binutils/2026-December/153622.html
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+I reworked your original patch and extended it to cover eligible
+relocations against local symbols in other non-code sections in
+addition to .debug_str.
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+Do you have any feedback or suggestions on this? I look forward to
+your reply.
 
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Heming Zhao <heming.zhao@suse.com>
-Subject: ocfs2/cluster: free default configfs groups on release
-Date: Wed, 30 Dec 2026 15:03:45 +0800
-
-When a cluster directory is created in configfs,
-o2nm_cluster_group_make_group() dynamically allocates both a struct
-o2nm_node_group and a struct o2hb_heartbeat_group (via
-o2hb_alloc_hb_set()) and attaches them as default subgroups of
-cluster->cl_group.
-
-When the cluster directory is removed, or when configfs_mkdir() unwinds
-after link_group(), o2nm_cluster_group_drop_item() calls
-configfs_remove_default_groups() to drop the default groups' references.
-
-However, neither o2hb_heartbeat_group_type nor o2nm_node_group_type
-defines ct_item_ops with a release callback, so config_item_cleanup()
-clears ci_name and returns without freeing either object.  As a result,
-both allocations are leaked on cluster teardown, triggering kmemleak
-reports of unreferenced objects allocated in o2hb_alloc_hb_set() via
-o2nm_cluster_group_make_group().
-
-To fix this, Add release callbacks for o2hb_heartbeat_group_type and
-o2nm_node_group_type, so both default groups are freed when their
-config_item reference count drops to zero.  Also initialise the node group
-before linking it as a default group, so the item is fully set up before
-it becomes reachable.
-
-Link: https://patch.msgid.link/20261230070347.10241-1-heming.zhao@suse.com
-Fixes: a7f6a5fb4bde ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Signed-off-by: Heming Zhao <heming.zhao@suse.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: <syzbot+9920ce8b8f9a33afffaa@syzkaller.appspotmail.com>
-Closes: https://syzkaller.appspot.com/bug?extid=9920ce8b8f9a33afffaa
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-
- fs/ocfs2/cluster/heartbeat.c   |   10 ++++++++++
- fs/ocfs2/cluster/nodemanager.c |   18 ++++++++++++++----
- 2 files changed, 24 insertions(+), 4 deletions(-)
-
---- a/fs/ocfs2/cluster/heartbeat.c~ocfs2-cluster-free-default-configfs-groups-on-release
-+++ a/fs/ocfs2/cluster/heartbeat.c
-@@ -2374,7 +2374,17 @@ static const struct configfs_group_opera
- 	.drop_item	= o2hb_heartbeat_group_drop_item,
- };
- 
-+static void o2hb_heartbeat_group_release(struct config_item *item)
-+{
-+	o2hb_free_hb_set(to_config_group(item));
-+}
-+
-+static const struct configfs_item_operations o2hb_heartbeat_group_item_ops = {
-+	.release	= o2hb_heartbeat_group_release,
-+};
-+
- static const struct config_item_type o2hb_heartbeat_group_type = {
-+	.ct_item_ops	= &o2hb_heartbeat_group_item_ops,
- 	.ct_group_ops	= &o2hb_heartbeat_group_group_ops,
- 	.ct_attrs	= o2hb_heartbeat_group_attrs,
- 	.ct_owner	= THIS_MODULE,
---- a/fs/ocfs2/cluster/nodemanager.c~ocfs2-cluster-free-default-configfs-groups-on-release
-+++ a/fs/ocfs2/cluster/nodemanager.c
-@@ -419,14 +419,12 @@ struct o2nm_node_group {
- 	/* some stuff? */
- };
- 
--#if 0
- static struct o2nm_node_group *to_o2nm_node_group(struct config_group *group)
- {
- 	return group ?
- 		container_of(group, struct o2nm_node_group, ns_group)
- 		: NULL;
- }
--#endif
- 
- static ssize_t o2nm_cluster_attr_write(const char *page, ssize_t count,
-                                        unsigned int *val)
-@@ -652,7 +650,19 @@ static const struct configfs_group_opera
- 	.drop_item	= o2nm_node_group_drop_item,
- };
- 
-+static void o2nm_node_group_release(struct config_item *item)
-+{
-+	struct o2nm_node_group *ns = to_o2nm_node_group(to_config_group(item));
-+
-+	kfree(ns);
-+}
-+
-+static const struct configfs_item_operations o2nm_node_group_item_ops = {
-+	.release	= o2nm_node_group_release,
-+};
-+
- static const struct config_item_type o2nm_node_group_type = {
-+	.ct_item_ops	= &o2nm_node_group_item_ops,
- 	.ct_group_ops	= &o2nm_node_group_group_ops,
- 	.ct_owner	= THIS_MODULE,
- };
-@@ -712,10 +722,10 @@ static struct config_group *o2nm_cluster
- 
- 	config_group_init_type_name(&cluster->cl_group, name,
- 				    &o2nm_cluster_type);
--	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
--
- 	config_group_init_type_name(&ns->ns_group, "node",
- 				    &o2nm_node_group_type);
-+
-+	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
- 	configfs_add_default_group(o2hb_group, &cluster->cl_group);
- 
- 	rwlock_init(&cluster->cl_nodes_lock);
-_
-
-Patches currently in -mm which might be from heming.zhao@suse.com are
-
-ocfs2-cluster-free-default-configfs-groups-on-release.patch
+Thanks,
+zhaozhou
 
