@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798661856;
-	b=cylbs+KLJ0BVKjYR3lamfGYpd0Q4NwUn3GQASVCvLUYvak7MvZ90CSrEjvJ2zELig8bC
-	 AVLtOR/EJIUNU3u+QFvJ3idLypP5ic+ngfabAAaGa9gVTQXocstibI/tcqwYrK/gBWhkV
-	 W0xGqjdd+Ktx8FE2njcVUAA8f2EZXykinokTL9Qnx4IKeMfUUMSgwdjVPPjzKtFBHUkfV
-	 f+q0HOKcmPl0UD9+y4je8smxW0PPgplpKwqZV7nGMv1eHzze9pvPs3OIwEMGrEMYu471s
-	 5aiwlMYelqmldQSgaPR6jjN4A55rvlndSG/wQ11BsVvam98YA3CWvSEKYAcJfkbKxOg==
+	t=1798661872;
+	b=ISoWxcmhmqXFvAhda8+NI/Ntxtg3OmhJGEkPpLphOktHIYesvAEc1SrRj39a9P0pXo7k
+	 FqaSlDHwUUS2hY4hFdtkG+g1lakP/juOCTLasNOrzRlldXjkhPNjs02Lf8g/jB3tTJhA2
+	 SQ0oc8iwiUaqyrDyqs0cTjPOTjoCWoOwZRk0en6ePjOBu2NoSR0Pp49TD+ipdEMzrVyur
+	 es2bnKnzh2JDYt/Qp8NDDMxYCTj2f5fCUBat+jAlNi41uUqkvSIE6CRbJmaHe9mi/QzFE
+	 B1gcoAAMciCbS9iHsSH5Gs1678PBIcxBeNmfThjPdfmOmdHt3NNDxXEt9IJ3yZksf+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661872;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=WnCp1InrddG5VUxk+G32XqXt2Q/WberMbY9mXaCGORg=;
-	b=HI8tGeNfe9MCpfMGwmNr0a8FwYsr7casxjZjvgNbd/XEDzCq2wQCgWSAMv0SK6RLGwlw
-	 /fXeC4qq285OkGibyvMNRNTk0bnN+jk2763+cyvdxACdkoFyUtSXBn+yDqMgZtFvoCF3D
-	 wjRvc/z8zI57uZ3XS85YffScIsMFeHUdyCw9i/dKC9Sxjib8diBaFhbeOw+upxVH151AA
-	 24p4azDAEAIwnkfgpC+oN5xK11tfOXSJVABACG8EAeeoPGEFXSwy9L/00XYJiXuV9HRWj
-	 w7m2EHamQHEV782F7YSD+OYnysfqdpq9Mhenc4Wk6HIoiLOm+zECTrRoxn5xUAd+4pw==
+	bh=F/a1upVfl5Yvxn0/A0kygxgBq49+OX/E+H1uwWGKVZE=;
+	b=QZx355MdPIqeSJF86ViYVCd8YihZhnIDZ+cnVqUngMccY8R/EjVNt3IAwRlm+TkWgOL6
+	 fiPE2uCi4U8CrdbcSZc92YIqSB53I2FDvAhPz+vY9NVh8excKrHXMwqJmfcuHIUfGfy/N
+	 GInjpYijUve72rpgdesWJAuRx+Zg2wsstMdIemhtXT/PxL6DFo3aT9oGQDa30dwqDE0c1
+	 AeBJFSHJ37WDqLyuzFF8kGYP25LYHEEXiTKeF0z5unpIW2V5ZcTerJRiexb2s449gire9
+	 hZy9d4BfVY0bxb/HxItm8naBTXkiq4lE2KVvDJwSh+HGGikPpMJ4aJRopg4yki9UPPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FrUZ9rDw;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zi5Rcx3i;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC1DD606A683
-	for <mm-commits@vger.kernel.org>; Wed, 30 Dec 2026 20:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2229E606A31F
+	for <mm-commits@vger.kernel.org>; Wed, 30 Dec 2026 20:17:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FrUZ9rDw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D7B1F000DB;
-	Wed, 30 Dec 2026 20:17:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zi5Rcx3i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACDBB1F000DA;
+	Wed, 30 Dec 2026 20:17:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798661856;
-	bh=WnCp1InrddG5VUxk+G32XqXt2Q/WberMbY9mXaCGORg=;
+	d=linux-foundation.org; s=korg; t=1798661871;
+	bh=F/a1upVfl5Yvxn0/A0kygxgBq49+OX/E+H1uwWGKVZE=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=FrUZ9rDweMgzYwISn/lRfVgmP9ZJSrdwhoa1HJHWhrqxZElgIy9rWA5Y0ibVyitfK
-	 U3xMXEw1NBtTj/rxyiRW6cS0pGYwNH44PJETmByJKd9D3WTjladWXtW5nzXrATLxBa
-	 qfOXOUImqUUoYPTtB6alei55OqkK6dkwByRUjqbU=
-Date: Wed, 30 Dec 2026 12:17:36 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,lienze@kylinos.cn,
-	jm5905938@gmail.com,davidgow@davidgow.net,brendan.higgins@linux.dev,
-	saileshnandanavanam@gmail.com,akpm@linux-foundation.org
+	b=zi5Rcx3i2aS2GwYgDUWRWB8A0Zeup+LaNTOU0PPdgsYn45IXAciyP6qrdLr/CF4SH
+	 J393x/QNi3zEonFwzJ6JZTmhNCbWiqJVictPiixRlLWMTv7eobqUTJG/RbOK0CFyqp
+	 eOq4qgB3De6aYXHFHbTZKNSz/l/Rb/ah9l0bUUSw=
+Date: Wed, 30 Dec 2026 12:17:51 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,shuah@kernel.org,
+	saileshnandanavanam@gmail.com,lienze@kylinos.cn,jm5905938@gmail.com,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153021.90142-5-sj@kernel.org>
-References: <20261124153021.90142-5-sj@kernel.org>
-Subject: [merged damon.git] mm-damon-tests-core-kunit-add-test-for-damon_call.patch removed from -mm tree
-Message-Id: <20261230201736.83D7B1F000DB@smtp.kernel.org>
+In-Reply-To: <20261124153021.90142-4-sj@kernel.org>
+References: <20261124153021.90142-4-sj@kernel.org>
+Subject: [merged damon.git] selftests-damon-damos_quota-skip-the-last-sample-when-counting-exceeds.patch removed from -mm tree
+Message-Id: <20261230201751.ACDBB1F000DA@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,78 +56,62 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/tests/core-kunit: add test for damon_call()
+     Subject: selftests/damon/damos_quota: skip the last sample when counting exceeds
 has been removed from the -mm tree.  Its filename was
-     mm-damon-tests-core-kunit-add-test-for-damon_call.patch
+     selftests-damon-damos_quota-skip-the-last-sample-when-counting-exceeds.patch
 
 This patch was dropped because it was merged into damon.git
 
 ------------------------------------------------------
-From: Sailesh Nandanavanam <saileshnandanavanam@gmail.com>
-Subject: mm/damon/tests/core-kunit: add test for damon_call()
-Date: Tue, 24 Nov 2026 07:30:20 -0800
+From: Aveline Noir <jm5905938@gmail.com>
+Subject: selftests/damon/damos_quota: skip the last sample when counting exceeds
+Date: Tue, 24 Nov 2026 07:30:19 -0800
 
-A newly allocated damon_ctx has call_controls_obsolete set, meaning no
-kdamond is available to handle call requests.  damon_call() should
-return -ECANCELED in that case instead of queueing the request and
-waiting forever.  When call_controls_obsolete is unset and
-damon_call_control->repeat is set, damon_call() should return 0
-without waiting for kdamond.  Add a kunit test for the two cases.
+damos_quota.py expects qt_exceeds to be increased for every sample whose
+tried_bytes equals the quota.  The kernel increases it only when the next
+quota window starts, so the last full window may still be pending when
+the workload exits.  The test then fails with an expected count one
+higher than the actual one, e.g., 15 < 16.
 
-Link: https://patch.msgid.link/20261124153021.90142-5-sj@kernel.org
-Signed-off-by: Sailesh Nandanavanam <saileshnandanavanam@gmail.com>
+Do not count the last sample.  Also drop the sorting of the samples, so
+that the last one is the latest.
+
+Link: https://patch.msgid.link/20261124153021.90142-4-sj@kernel.org
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Aveline Noir <jm5905938@gmail.com>
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Brendan Higgins <brendan.higgins@linux.dev>
-Cc: David Gow <davidgow@davidgow.net>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Sailesh Nandanavanam <saileshnandanavanam@gmail.com>
 Cc: Enze Li <lienze@kylinos.cn>
 
- mm/damon/tests/core-kunit.h |   22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ tools/testing/selftests/damon/damos_quota.py |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/mm/damon/tests/core-kunit.h~mm-damon-tests-core-kunit-add-test-for-damon_call
-+++ a/mm/damon/tests/core-kunit.h
-@@ -2516,6 +2516,27 @@ static void damos_test_sz_ops_filter_pas
- 	damon_destroy_ctx(c);
- }
+--- a/tools/testing/selftests/damon/damos_quota.py~selftests-damon-damos_quota-skip-the-last-sample-when-counting-exceeds
++++ a/tools/testing/selftests/damon/damos_quota.py
+@@ -53,15 +53,16 @@ def main():
+         wss_collected.append(scheme.tried_bytes)
+         nr_quota_exceeds = scheme.stats.qt_exceeds
  
-+static void damon_test_call(struct kunit *test)
-+{
-+	struct damon_ctx *ctx;
-+	struct damon_call_control control = {};
-+	int ret;
-+
-+	ctx = damon_new_ctx();
-+	if (!ctx)
-+		kunit_skip(test, "ctx alloc fail");
-+
-+	ret = damon_call(ctx, &control);
-+	KUNIT_EXPECT_EQ(test, ret, -ECANCELED);
-+
-+	ctx->call_controls_obsolete = false;
-+	control.repeat = true;
-+	ret = damon_call(ctx, &control);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	damon_destroy_ctx(ctx);
-+}
-+
- static struct kunit_case damon_test_cases[] = {
- 	KUNIT_CASE(damon_test_target),
- 	KUNIT_CASE(damon_test_regions),
-@@ -2561,6 +2582,7 @@ static struct kunit_case damon_test_case
- 	KUNIT_CASE(damos_test_esz_goal_temporal),
- 	KUNIT_CASE(damon_test_last_region_quota_reset),
- 	KUNIT_CASE(damos_test_sz_ops_filter_passed_last),
-+	KUNIT_CASE(damon_test_call),
- 	{},
- };
+-    wss_collected.sort()
+     nr_expected_quota_exceeds = 0
+-    for wss in wss_collected:
++    for idx, wss in enumerate(wss_collected):
+         if wss > sz_quota:
+             print('quota is not kept: %s > %s' % (wss, sz_quota))
+             print('collected samples are as below')
+             print('\n'.join(['%d' % wss for wss in wss_collected]))
+             exit(1)
+-        if wss == sz_quota:
++        # qt_exceeds is updated when the next quota window starts, so skip
++        # the last sample, whose window may still be pending.
++        if wss == sz_quota and idx < len(wss_collected) - 1:
+             nr_expected_quota_exceeds += 1
  
+     if nr_quota_exceeds < nr_expected_quota_exceeds:
 _
 
-Patches currently in -mm which might be from saileshnandanavanam@gmail.com are
+Patches currently in -mm which might be from jm5905938@gmail.com are
 
 
