@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798661856;
-	b=Br1Nkul7nvTDY7m/Z2TG4niaAgwwVveN6CZKb94dtiJivxPbq6VCAdepHNVzlzlYc35l
-	 Z3uRbH9W3BVS16ugEyA0ToW8qxpVMaCvK0aqLpIj/gDo+ChWgog4XKolMztZbaXUJ1XBq
-	 0fWJsSe0SQDjaiPnURllvGwP4bztqvSsxCgv0OSnRA3KL5jvy38NuJKDWQ3iFfCyjoMx0
-	 aKQCODAIAJ4mFQLvd3AsJPhBDdgMG/xVYC7Iy3Ib0TbkCOOA7KsZ7oNCA1a5nQHaqyztn
-	 1UpXGw0OP5u5GTqnnZVcF7Troif0Y6+oCTHwqo+kuM/6fLB8WhVQwjvl5W3LmdRZpJQ==
+	b=cylbs+KLJ0BVKjYR3lamfGYpd0Q4NwUn3GQASVCvLUYvak7MvZ90CSrEjvJ2zELig8bC
+	 AVLtOR/EJIUNU3u+QFvJ3idLypP5ic+ngfabAAaGa9gVTQXocstibI/tcqwYrK/gBWhkV
+	 W0xGqjdd+Ktx8FE2njcVUAA8f2EZXykinokTL9Qnx4IKeMfUUMSgwdjVPPjzKtFBHUkfV
+	 f+q0HOKcmPl0UD9+y4je8smxW0PPgplpKwqZV7nGMv1eHzze9pvPs3OIwEMGrEMYu471s
+	 5aiwlMYelqmldQSgaPR6jjN4A55rvlndSG/wQ11BsVvam98YA3CWvSEKYAcJfkbKxOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798661856;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=rycvJB9Mfa4qrRD0MR5UR65y5pw/FAyoBEThPQhiXQo=;
-	b=zfNTH5SbRX0wJtQV8ZUmK23kt1XCUgAnY/BD6IpZwZyYoTWr9zVmF6kR8C5R4tZAUWa3
-	 yhXI2e0QZAbqslrHQPoZqIqPY6IcvkSxUUlgQg7ftd0pwXjXIBSsDPdXCOKbKrj7l4b7h
-	 CjKnjNmjn2bbKgH2Oz1C7y9Xcabg9oD2ycN1wgte5GvDk7gJVL99bAI/fv2buyiD/rgfz
-	 Am+TN15if6WYtezTNFdfRK74pNekcWu25c00zeOdQVoald+mt7sjGG9igI8hGagykyUv6
-	 ylj5dTeTmnxzihsurNBIzWwTnZugny8kuwVJ/tsP91S0MB9KGH+d8nZJglz70Yk8cxA==
+	bh=WnCp1InrddG5VUxk+G32XqXt2Q/WberMbY9mXaCGORg=;
+	b=HI8tGeNfe9MCpfMGwmNr0a8FwYsr7casxjZjvgNbd/XEDzCq2wQCgWSAMv0SK6RLGwlw
+	 /fXeC4qq285OkGibyvMNRNTk0bnN+jk2763+cyvdxACdkoFyUtSXBn+yDqMgZtFvoCF3D
+	 wjRvc/z8zI57uZ3XS85YffScIsMFeHUdyCw9i/dKC9Sxjib8diBaFhbeOw+upxVH151AA
+	 24p4azDAEAIwnkfgpC+oN5xK11tfOXSJVABACG8EAeeoPGEFXSwy9L/00XYJiXuV9HRWj
+	 w7m2EHamQHEV782F7YSD+OYnysfqdpq9Mhenc4Wk6HIoiLOm+zECTrRoxn5xUAd+4pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=C2PwAIqu;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FrUZ9rDw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE76606A685
-	for <mm-commits@vger.kernel.org>; Wed, 30 Dec 2026 20:17:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC1DD606A683
+	for <mm-commits@vger.kernel.org>; Wed, 30 Dec 2026 20:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=C2PwAIqu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 605D51F000DA;
-	Wed, 30 Dec 2026 20:17:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FrUZ9rDw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D7B1F000DB;
+	Wed, 30 Dec 2026 20:17:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798661855;
-	bh=rycvJB9Mfa4qrRD0MR5UR65y5pw/FAyoBEThPQhiXQo=;
+	d=linux-foundation.org; s=korg; t=1798661856;
+	bh=WnCp1InrddG5VUxk+G32XqXt2Q/WberMbY9mXaCGORg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=C2PwAIquYtE6y/qPauxOQD7H7N6XZCEI8viFtXKSY278X4Qu0+uClhV8RB3PSRmf7
-	 JNUil1lFl+RKvEui5skgjabCbWQZLF+FC/E784iL0yNOdCc/CKHwbTHwp1TJ7H2mck
-	 mI0SJm7y5NzDXi520Mmv/n4sanlARXQ8OghI066Y=
-Date: Wed, 30 Dec 2026 12:17:34 -0800
-To: mm-commits@vger.kernel.org,sj@kernel.org,saileshnandanavanam@gmail.com,
-	lienze@kylinos.cn,jm5905938@gmail.com,akpm@linux-foundation.org
+	b=FrUZ9rDweMgzYwISn/lRfVgmP9ZJSrdwhoa1HJHWhrqxZElgIy9rWA5Y0ibVyitfK
+	 U3xMXEw1NBtTj/rxyiRW6cS0pGYwNH44PJETmByJKd9D3WTjladWXtW5nzXrATLxBa
+	 qfOXOUImqUUoYPTtB6alei55OqkK6dkwByRUjqbU=
+Date: Wed, 30 Dec 2026 12:17:36 -0800
+To: mm-commits@vger.kernel.org,sj@kernel.org,lienze@kylinos.cn,
+	jm5905938@gmail.com,davidgow@davidgow.net,brendan.higgins@linux.dev,
+	saileshnandanavanam@gmail.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261124153021.90142-3-sj@kernel.org>
-References: <20261124153021.90142-3-sj@kernel.org>
-Subject: [merged damon.git] mm-damon-core-skip-apply_probes-when-no-probes-are-installed.patch removed from -mm tree
-Message-Id: <20261230201735.605D51F000DA@smtp.kernel.org>
+In-Reply-To: <20261124153021.90142-5-sj@kernel.org>
+References: <20261124153021.90142-5-sj@kernel.org>
+Subject: [merged damon.git] mm-damon-tests-core-kunit-add-test-for-damon_call.patch removed from -mm tree
+Message-Id: <20261230201736.83D7B1F000DB@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -55,51 +56,78 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/core: skip apply_probes() when no probes are installed
+     Subject: mm/damon/tests/core-kunit: add test for damon_call()
 has been removed from the -mm tree.  Its filename was
-     mm-damon-core-skip-apply_probes-when-no-probes-are-installed.patch
+     mm-damon-tests-core-kunit-add-test-for-damon_call.patch
 
 This patch was dropped because it was merged into damon.git
 
 ------------------------------------------------------
-From: Aveline Noir <jm5905938@gmail.com>
-Subject: mm/damon/core: skip apply_probes() when no probes are installed
-Date: Tue, 24 Nov 2026 07:30:18 -0800
+From: Sailesh Nandanavanam <saileshnandanavanam@gmail.com>
+Subject: mm/damon/tests/core-kunit: add test for damon_call()
+Date: Tue, 24 Nov 2026 07:30:20 -0800
 
-While measuring vaddr monitoring overhead, I noticed that kdamond calls
-apply_probes() every sampling interval even if no probes are installed.
-The vaddr callback walks the page tables for each region's sample, and
-paddr looks up a folio and takes a reference if it can. There are no
-probe hits to count in either case.
+A newly allocated damon_ctx has call_controls_obsolete set, meaning no
+kdamond is available to handle call requests.  damon_call() should
+return -ECANCELED in that case instead of queueing the request and
+waiting forever.  When call_controls_obsolete is unset and
+damon_call_control->repeat is set, damon_call() should return 0
+without waiting for kdamond.  Add a kunit test for the two cases.
 
-Skip the callback when the probe list is empty. Ordinary access checks
-still run, and installed probes with zero weight are still applied.
-
-Link: https://patch.msgid.link/20261124153021.90142-3-sj@kernel.org
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Link: https://patch.msgid.link/20261124153021.90142-5-sj@kernel.org
+Signed-off-by: Sailesh Nandanavanam <saileshnandanavanam@gmail.com>
 Signed-off-by: SJ Park <sj@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Aveline Noir <jm5905938@gmail.com>
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 Reviewed-by: SJ Park <sj@kernel.org>
-Cc: Sailesh Nandanavanam <saileshnandanavanam@gmail.com>
+Cc: Brendan Higgins <brendan.higgins@linux.dev>
+Cc: David Gow <davidgow@davidgow.net>
 Cc: Enze Li <lienze@kylinos.cn>
 
- mm/damon/core.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/damon/tests/core-kunit.h |   22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
---- a/mm/damon/core.c~mm-damon-core-skip-apply_probes-when-no-probes-are-installed
-+++ a/mm/damon/core.c
-@@ -4231,7 +4231,7 @@ static int kdamond_fn(void *data)
+--- a/mm/damon/tests/core-kunit.h~mm-damon-tests-core-kunit-add-test-for-damon_call
++++ a/mm/damon/tests/core-kunit.h
+@@ -2516,6 +2516,27 @@ static void damos_test_sz_ops_filter_pas
+ 	damon_destroy_ctx(c);
+ }
  
- 		if (!access_check_disabled && ctx->ops.check_accesses)
- 			max_merge_score = ctx->ops.check_accesses(ctx);
--		if (ctx->ops.apply_probes) {
-+		if (ctx->ops.apply_probes && !list_empty(&ctx->probes)) {
- 			if (time_after_eq(ctx->passed_sample_intervals,
- 						next_aggregation_sis) &&
- 					access_check_disabled)
++static void damon_test_call(struct kunit *test)
++{
++	struct damon_ctx *ctx;
++	struct damon_call_control control = {};
++	int ret;
++
++	ctx = damon_new_ctx();
++	if (!ctx)
++		kunit_skip(test, "ctx alloc fail");
++
++	ret = damon_call(ctx, &control);
++	KUNIT_EXPECT_EQ(test, ret, -ECANCELED);
++
++	ctx->call_controls_obsolete = false;
++	control.repeat = true;
++	ret = damon_call(ctx, &control);
++	KUNIT_EXPECT_EQ(test, ret, 0);
++
++	damon_destroy_ctx(ctx);
++}
++
+ static struct kunit_case damon_test_cases[] = {
+ 	KUNIT_CASE(damon_test_target),
+ 	KUNIT_CASE(damon_test_regions),
+@@ -2561,6 +2582,7 @@ static struct kunit_case damon_test_case
+ 	KUNIT_CASE(damos_test_esz_goal_temporal),
+ 	KUNIT_CASE(damon_test_last_region_quota_reset),
+ 	KUNIT_CASE(damos_test_sz_ops_filter_passed_last),
++	KUNIT_CASE(damon_test_call),
+ 	{},
+ };
+ 
 _
 
-Patches currently in -mm which might be from jm5905938@gmail.com are
+Patches currently in -mm which might be from saileshnandanavanam@gmail.com are
 
-selftests-damon-damos_quota-skip-the-last-sample-when-counting-exceeds.patch
 
