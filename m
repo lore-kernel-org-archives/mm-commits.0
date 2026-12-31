@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798681540;
-	b=Ep3Gcnn7EiglL17FJ4NC4yKtUg2CgCi77M33f6igTaoHGy4GWt3w8v27hirWOQVjzIJl
-	 LgjnYbMlp94tasiliUmQFtR4pizOZFj3id6ptSJiVTkjorMDvkPvkdBDp+Ehe09I9e8P+
-	 RYhgcGftYStdZfs8saeBqM1ezrh7SqtvetGcckJoTOkglT4eDlieHevpltkf/KksCTYvu
-	 RCd+tXczBmVQdzebWYmDMC2X727+Hiqy41pS6VMh5e9adtJy+Ym3seA1nie2Qp8PcMPAY
-	 cw9RWrr/qyCwlIsPbvN4LWuIXTtx6ypyX/a/5NolApjU4rUqDct3MNCw/7XLYJtHYng==
+	t=1798686780;
+	b=Fzp/R6nQlaEd/JUVaY28QnfmdgsXscp8rSM0Xs/C4+IOgbjG1yY4M226OP39ZKXgrhOh
+	 5BmLzxXSl5ri5plAu+WyHaOFhsCMI2xdbbffGCglLuOzd44fEPBAvDbcn2UiBkEyDk4ee
+	 HFGQ17UmDRNlBkdUJETqLzqNCESM7lcyWs4uHY2H4QavjLQPERNJ31kOBUJbgKlXi4SsJ
+	 3Uv2M+NZiBuxivQptivEN9jrOmXmTWnLtc+cwcWEgHMPf71ti9t8yhZevMWcHYHuwk3Oq
+	 NmTP0uXzz2o6ZeR1uMMlx7vxhjz77RGR/ocDimQPqE/5vSSEk4Be7zEHy6TbJ6BfhhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798681540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798686780;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=xPBEDkDBfxiSQG7VoqdjFB5tqX0afcSsKsJkkvkzZ1Y=;
-	b=0aRVqZ+qGXqlKtNX4jATOfkwYDFLSxsdvWzlSoY4jFv1xn52xj/eRnWd5OHV0BUUUahh
-	 ILC9kn4QXN0MVbqSdAbJPY713iwcGN09bGWzM5JdtOL2k5zCDrhX5nu90MKX5G6dMnuK/
-	 ZRJb/9i7zbgFqRY8NtCCcAw1eS89h1M7UpA3sfQ7JVWONhY+kMz9klx56qU2PM0CjEjnp
-	 VvkM/evVSmYL1Vec7HY5xTuLLiJ+nn6v38FX/8W15bhuqT34+BwggEpq5ihY46K7QEiXo
-	 zl64ZdNZ/96v+SXRwTXD7vTUn4BT6FpS7IG0xHLPcGm9oHPKdOA6UIDXVRAMbYiQgvg==
+	bh=jaH5GujxvrZnhH2RJcibTSoRe8zWYN6Li5jJR4/G8n0=;
+	b=uMJ0Nrcv7P3KGI+O6CW3+ThvzAajsZmWDTPKGFh0DlIpO5F/tw5H0ar7hBQuYWLGd+ql
+	 N6AoFVLR6lmFaTAsowTQncPR8PljwSnIpoxrlFTm6xBEQz0n8PftwyvGmOmHTLi1dxgQY
+	 U+mzcyC6B6L8Fv7TVjVYTz84XUVQRsvPPC1CeUKtkQlBKEUT2C8nKUapyLVXoKyqiFDj+
+	 jxwy0g96SlIT8NBZKTI8rIM4oMCGpvCO4pjwWIlflC/90nHa3u7oxeBuaZIOdoLZ778Qw
+	 6ByfeSFpt3xXEJdy5Wppem7pqsea+uiTd+M8bi33+8reoFlZ9oShxH71OlDD4TPesZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FTFVWE+j;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xBHmqHiJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5008D606A31F;
-	Thu, 31 Dec 2026 01:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9535F606A31F;
+	Thu, 31 Dec 2026 03:13:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FTFVWE+j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D01681F000DA;
-	Thu, 31 Dec 2026 01:45:39 +0000 (UTC)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xBHmqHiJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0209B1F000DA;
+	Thu, 31 Dec 2026 03:12:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798681539;
-	bh=xPBEDkDBfxiSQG7VoqdjFB5tqX0afcSsKsJkkvkzZ1Y=;
+	d=linux-foundation.org; s=korg; t=1798686780;
+	bh=jaH5GujxvrZnhH2RJcibTSoRe8zWYN6Li5jJR4/G8n0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=FTFVWE+jQuZlz0QRYa3t7w41IJxUMudkBgd5PziSaPBwOoyeeefdrDS22TADT6IkG
-	 +qAKAy5FxAO6O0MfY4fatFjyAFS8+DRpJ+nN1fIK8Khkh7qFUueMWlCWQGx7ECsM4H
-	 OGa2iK8gbjdwdHM2MawzSpfCaYyeYrLLCTsuQWZs=
-Date: Wed, 30 Dec 2026 17:45:39 -0800
+	b=xBHmqHiJBfFe2m1KoGEMRImKiwEVol8EvP9PUELQ2nZzEjWMmrrzPfQmkqqeLsm7r
+	 kDyjnDjm3BPx/oQnYk1XaadSw32aHM4BY9GoPd4pDH9JKcHA+RBA3KiLy69xrgVvRI
+	 L97xWBMiizt1DD7tUn5mcRD4qTWz/HsBao1QBR6A=
+Date: Wed, 30 Dec 2026 19:12:59 -0800
 To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
-	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,heming.zhao@suse.com,
-	sashal@kernel.org,akpm@linux-foundation.org
+	jlbec@evilplan.org,heming.zhao@suse.com,cucdylandeng@gmail.com,
+	joseph.qi@linux.alibaba.com,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261230204332.4149380-1-sashal@kernel.org>
-References: <20261230204332.4149380-1-sashal@kernel.org>
-Subject: + ocfs2-dlm-dont-bug-on-a-lock-without-an-lvb-in-a-migration.patch added to mm-nonmm-hotfixes-unstable branch
-Message-Id: <20261231014539.D01681F000DA@smtp.kernel.org>
+In-Reply-To: <20261231030116.1879066-1-joseph.qi@linux.alibaba.com>
+References: <20261231030116.1879066-1-joseph.qi@linux.alibaba.com>
+Subject: + ocfs2-dont-retry-an-indexed-xattr-set-after-value-growth-failed.patch added to mm-nonmm-hotfixes-unstable branch
+Message-Id: <20261231031300.0209B1F000DA@smtp.kernel.org>
 X-Mailing-List: mm-commits@vger.kernel.org
 List-Id: <mm-commits.vger.kernel.org>
 List-Post: <mailto:mm-commits@vger.kernel.org>
@@ -56,12 +56,12 @@ Precedence: list
 
 
 The patch titled
-     Subject: ocfs2/dlm: don't BUG() on a lock without an LVB in a migration
+     Subject: ocfs2: don't retry an indexed xattr set after value growth failed
 has been added to the -mm mm-nonmm-hotfixes-unstable branch.  Its filename is
-     ocfs2-dlm-dont-bug-on-a-lock-without-an-lvb-in-a-migration.patch
+     ocfs2-dont-retry-an-indexed-xattr-set-after-value-growth-failed.patch
 
 This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-dlm-dont-bug-on-a-lock-without-an-lvb-in-a-migration.patch
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ocfs2-dont-retry-an-indexed-xattr-set-after-value-growth-failed.patch
 
 This patch will later appear in the mm-nonmm-hotfixes-unstable branch at
     git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
@@ -79,82 +79,104 @@ branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 and is updated there most days
 
 ------------------------------------------------------
-From: Sasha Levin <sashal@kernel.org>
-Subject: ocfs2/dlm: don't BUG() on a lock without an LVB in a migration
-Date: Wed, 30 Dec 2026 15:43:32 -0500
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: ocfs2: don't retry an indexed xattr set after value growth failed
+Date: Thu, 31 Dec 2026 11:01:16 +0800
 
-A node that leaves an o2dlm domain, as ocfs2 does on unmount, can hit the
-BUG() in dlm_prepare_lvb_for_migration() ("Mismatched lvb").  If it stays
-up, the lock resource stays in the migrating state, and tasks on other
-nodes can hang waiting for their locks on it.
+ocfs2_xa_prepare_entry() sets ctxt->set_abort when it cannot grow an
+external xattr value, so that the caller does not try the set again with
+an allocation context that has already been partly consumed. 
+ocfs2_xattr_block_set() and __ocfs2_xattr_set_handle() honour the flag,
+but the two indexed helpers only test for -ENOSPC and retry anyway.
 
-A node that becomes master through recovery or migration rebuilds the
-locks of the other nodes in dlm_process_recovery_data().  It saves the LVB
-that came with them in the lock resource but, unless the holder was
-writing it, not in the rebuilt locks.  A PR lock that it grants later gets
-the LVB from the lock resource.  If a rebuilt PR lock then waits for EX on
-the converting list and the master leaves, the migration looks at the
-granted lock with the LVB first, and then at the rebuilt one without. 
-Removing a dlmfs directory in that state gives
+The first attempt can legitimately claim some clusters and then fail. 
+ocfs2_reserve_suballoc_bits() validates the reservation against the
+allocator's i_total - i_used, while each candidate bit is also filtered
+through ocfs2_test_bg_bit_allocatable(), which rejects bits still present
+in jbd2's b_committed_data.  With min_bits of 1 a short claim is allowed,
+so on a nearly full filesystem the value growth claims part of what it
+asked for and then returns -ENOSPC.  ac_bits_given is never rolled back,
+and ocfs2_xa_cleanup_value_truncate() deliberately leaves the claimed
+clusters alone.
 
- kernel BUG at fs/ocfs2/dlm/dlmrecovery.c:1200!
- RIP: 0010:dlm_send_one_lockres+0x114e/0x1160
- Call Trace:
-  dlm_empty_lockres+0x17f1/0x2500
-  dlm_unregister_domain+0x40a/0x11d0
-  o2cb_cluster_disconnect+0xa8/0xe0
-  ocfs2_cluster_disconnect+0x75/0x170
-  dlmfs_evict_inode+0x15f/0x270
-  evict+0x487/0x8b0
-  vfs_rmdir+0x380/0x5a0
+ocfs2_xattr_set_entry_bucket() then defragments the bucket and calls
+ocfs2_xa_set() again, and ocfs2_xattr_set_entry_index_block() adds a
+bucket and calls the bucket helper again.  Because
+ocfs2_add_clusters_in_btree() passes the requested length straight to
+__ocfs2_claim_clusters() without clamping it to the reservation remainder,
+the retry asks for the full length again and trips
 
-Ignore a lock without an LVB instead.  That is already what happens if it
-comes before the locks with one.
+  kernel BUG at fs/ocfs2/suballoc.c:2084!
+  BUG_ON(bits_wanted > (ac->ac_bits_wanted - ac->ac_bits_given))
+  ocfs2_claim_suballoc_bits
+  __ocfs2_claim_clusters
+  ocfs2_add_clusters_in_btree
+  ocfs2_xattr_value_truncate
+  ocfs2_xa_value_truncate
+  ocfs2_xa_set
+  ocfs2_xattr_set_entry_bucket
+  ocfs2_xattr_set_entry_index_block
+  ocfs2_xattr_block_set
+  __ocfs2_xattr_set_handle
+  ocfs2_xattr_set
 
-Don't copy the LVB to the rebuilt locks, as that changes migrations that
-work today: while the nodes are updated one by one, a node without this
-change would then get the LVB, and could hit the BUG() when it leaves.
+With a 16 KiB value on a 4096 byte block and cluster size the reservation
+is six clusters; three get claimed, and the retry asks for four against a
+remainder of three.
 
-Found while analysing a report from slockdep, a static lock-order checker.
+Honour set_abort in both gates.  Both are needed: with only the bucket
+gate fixed, the index helper still adds a bucket, which spends another
+cluster, and its retry re-enters the bucket helper whose first
+ocfs2_xa_set() asks for the full length again.  With only the index gate
+fixed, the panic above still happens inside the first bucket call, before
+that gate is reached.
 
-Link: https://patch.msgid.link/20261230204332.4149380-1-sashal@kernel.org
-Fixes: 6714d8e86bf4 ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Bailing out early is safe.  ocfs2_xa_cleanup_value_truncate() has already
+restored the value, no new bucket or cluster has been allocated, and
+-ENOSPC propagates to ocfs2_xattr_set(), which commits the transaction and
+frees both allocation contexts.
+
+Link: https://patch.msgid.link/20261231030116.1879066-1-joseph.qi@linux.alibaba.com
+Fixes: 5f5261acb059 ("ocfs2: Don't retry xattr set in case value extension fails.")
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reported-by: Yifan Deng <cucdylandeng@gmail.com>
+Closes: https://lore.kernel.org/ocfs2-devel/20261230155512.2852332-1-cucdylandeng@gmail.com/
+Cc: Heming Zhao <heming.zhao@suse.com>
 Cc: Mark Fasheh <mark@fasheh.com>
 Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
 Cc: <stable@vger.kernel.org>
 
- fs/ocfs2/dlm/dlmrecovery.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ fs/ocfs2/xattr.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/fs/ocfs2/dlm/dlmrecovery.c~ocfs2-dlm-dont-bug-on-a-lock-without-an-lvb-in-a-migration
-+++ a/fs/ocfs2/dlm/dlmrecovery.c
-@@ -1190,6 +1190,10 @@ static void dlm_prepare_lvb_for_migratio
- 	if (!memcmp(mres->lvb, lock->lksb->lvb, DLM_LVB_LEN))
- 		return;
- 
-+	/* A lock that was rebuilt on a new master can be without an lvb */
-+	if (dlm_lvb_is_empty(lock->lksb->lvb))
-+		return;
-+
- 	mlog(ML_ERROR, "Mismatched lvb in lock cookie=%u:%llu, name=%.*s, "
- 	     "node=%u\n",
- 	     dlm_get_lock_cookie_node(be64_to_cpu(lock->ml.cookie)),
+--- a/fs/ocfs2/xattr.c~ocfs2-dont-retry-an-indexed-xattr-set-after-value-growth-failed
++++ a/fs/ocfs2/xattr.c
+@@ -6162,7 +6162,7 @@ static int ocfs2_xattr_set_entry_bucket(
+ 		xs->here = loc.xl_entry;
+ 		goto out;
+ 	}
+-	if (ret != -ENOSPC) {
++	if ((ret != -ENOSPC) || ctxt->set_abort) {
+ 		mlog_errno(ret);
+ 		goto out;
+ 	}
+@@ -6240,7 +6240,7 @@ static int ocfs2_xattr_set_entry_index_b
+ 	ret = ocfs2_xattr_set_entry_bucket(inode, xi, xs, ctxt);
+ 	if (!ret)
+ 		goto out;
+-	if (ret != -ENOSPC) {
++	if ((ret != -ENOSPC) || ctxt->set_abort) {
+ 		mlog_errno(ret);
+ 		goto out;
+ 	}
 _
 
-Patches currently in -mm which might be from sashal@kernel.org are
+Patches currently in -mm which might be from joseph.qi@linux.alibaba.com are
 
-ocfs2-dlm-dont-bug-on-a-lock-without-an-lvb-in-a-migration.patch
-rapidio-tsi721_dma-call-terminate_all-callbacks-without-the-channel-lock.patch
-rapidio-tsi721_dma-reject-oversized-sg-entries-in-prep.patch
-ocfs2-dlm-fix-lock-order-inversion-in-dlm_reset_mleres_owner.patch
-ocfs2-dont-unlock-the-rw-lock-twice-when-remapping-within-one-file.patch
-ocfs2-use-separate-lockdep-subclasses-for-the-remap-cluster-locks.patch
-ocfs2-dlm-do-not-leave-a-block-mle-hashed-without-its-reference.patch
-ocfs2-dlm-do-not-lose-a-node-death-to-a-quick-rejoin.patch
-ocfs2-dlm-move-the-mle-count-when-a-block-mle-becomes-a-master-mle.patch
-ocfs2-dlm-do-not-grant-a-new-lock-twice-when-its-master-dies.patch
+ocfs2-reserve-extend-credits-in-ocfs2_add_refcount_flag.patch
+jbd2-fix-null-superblock-deref-and-lost-error-on-journal-load-failure.patch
+ocfs2-fix-inline-xattr-space-accounting-for-fast-symlinks.patch
+ocfs2-dont-retry-an-indexed-xattr-set-after-value-growth-failed.patch
+ocfs2-uncache-and-release-quota-block-on-extension-error-path.patch
 
